@@ -24,7 +24,7 @@ const MainGuide = () => {
                 <span className="step-line staff-line"><GiLightningHelix aria-hidden="true" />Lightning to spawn (Thor),</span>{" "}
                 <span className="step-line staff-line"><GiWhirlwind aria-hidden="true" />Wind to Middle (Odin),</span>{" "}
                 <span className="step-line staff-line"><FaRegSnowflake aria-hidden="true" />Ice to Church (Freya),</span>{" "}
-                <span className="step-line staff-line"><GiFireTail aria-hidden="true" />Fire on the new pedestal in the dig site</span>
+                <span className="step-line staff-line"><GiFireTail aria-hidden="true" />Fire to the dig site pedestal</span>
               </li>
               <li><strong>Rain Fire:</strong>{" "}
                 <span className="step-line">Obtain Air Strike Monkeys.</span>{" "}
