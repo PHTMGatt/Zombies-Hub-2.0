@@ -1,4 +1,10 @@
-/* Lightning Staff page: seven tappable switches, four across. Sparks until set, then green. */
+/* Lightning Staff page: seven tappable switches, four across. Sparks until set, then green.
+   The grid follows the widget's own width (Bryen 2026-12-03: labels overlapped and cards were too narrow):
+   four across only while each card keeps 85px (the longest word, "Downstairs", needs 67px), then three, then two. */
+.origins-module .lightning-switches {
+  container-type: inline-size;
+}
+
 .origins-module .lightning-switches__head {
   display: flex;
   align-items: baseline;
@@ -64,6 +70,12 @@
 .origins-module .lightning-switch__dial {
   position: relative;
   display: grid;
+}
+
+/* The dial grows with the card on wide layouts (56px on phones, up to 76px on desktop). */
+.origins-module .lightning-switch__dial .switch-dial {
+  width: clamp(56px, 15cqi, 76px);
+  height: clamp(56px, 15cqi, 76px);
 }
 
 .origins-module .lightning-switch__dial .switch-dial__arm {
@@ -151,6 +163,29 @@
   color: #f1e7ff;
   font-size: 1rem;
   line-height: 1.4;
+}
+
+@container (max-width: 358px) {
+  .origins-module .lightning-switches .lightning-switches__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Three across: Reset and Sound sit side by side and fill the last row. */
+  .origins-module .lightning-switches .lightning-switches__controls {
+    grid-column: span 2;
+    flex-direction: row;
+  }
+}
+
+@container (max-width: 252px) {
+  .origins-module .lightning-switches .lightning-switches__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .origins-module .lightning-switches .lightning-switches__controls {
+    grid-column: auto;
+    flex-direction: column;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

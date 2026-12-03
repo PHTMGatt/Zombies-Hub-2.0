@@ -84,6 +84,49 @@
   box-shadow: 0 0 10px rgba(187, 134, 252, 0.3);
 }
 
+/*
+ * Lightning desktop layout (Bryen 2026-12-03: the right column ran below the Piano Code Chart and the switch
+ * cards were too narrow). Same cards, same places: Parts | Puzzle Notes on top, Piano Code Chart | Switches
+ * below. Each row shares one height, so the chart and the switches end together, and the wider right column
+ * gives every switch card room for its label. Phones keep the one-column stack from the 900px rule below.
+ */
+@media screen and (min-width: 901px) {
+  .lightning-staff .staff-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'parts notes'
+      'chart switches';
+  }
+
+  .lightning-staff .left-column,
+  .lightning-staff .right-column {
+    display: contents;
+  }
+
+  .lightning-staff .parts-section {
+    grid-area: parts;
+  }
+
+  .lightning-staff .notes-section {
+    grid-area: notes;
+  }
+
+  .lightning-staff .chart-section {
+    grid-area: chart;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* If the switches are the taller card, the chart sits centred in the spare height instead of above a gap. */
+  .lightning-staff .chart-section .lightning-code {
+    margin-block: auto;
+  }
+
+  .lightning-staff .switch-speedrun {
+    grid-area: switches;
+  }
+}
+
 ul {
   list-style-type: disc;
   padding-left: 1.5rem;
