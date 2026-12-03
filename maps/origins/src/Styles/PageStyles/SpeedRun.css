@@ -134,6 +134,8 @@
   white-space: nowrap;
 }
 .origins-module .speedrun-watch:hover { text-decoration: underline; }
+/* On top of the title, whose letters reach 4px above its line on upright phones and took the bottom of the Back tap. */
+.origins-module :is(.speedrun-back, .speedrun-watch) { position: relative; z-index: 1; }
 
 /* ---- 2. The battlefield, under the header and behind the top of the panel ---- */
 .origins-module .speedrun-scene {

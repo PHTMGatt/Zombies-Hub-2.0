@@ -251,6 +251,18 @@ audio {
   opacity: 1;
 }
 
+/* The Kronorium link is one 19px line. This band makes it a 44px tap target without moving anything:
+   it reaches into the empty line above (24px) and the gap above the audio players (20px). */
+.main-guide .credits a {
+  position: relative;
+}
+
+.main-guide .credits a::before {
+  content: "";
+  position: absolute;
+  inset: -12px 0 -13px;
+}
+
 /* Keeps the card sides clear of the robot art. */
 .main-guide .guide-section {
   box-shadow:

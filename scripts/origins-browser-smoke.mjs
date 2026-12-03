@@ -49,6 +49,23 @@ const pinnedPanel = (page, selector) => page.evaluate((sel) => {
   return { pinned, top: box.top, bottom: box.bottom, heading: heading.top, sticky: getComputedStyle(panel).position === 'sticky', inner: panel.scrollHeight - panel.clientHeight };
 }, selector);
 
+// The real tap height through a control's centre: elementFromPoint walked up and down until something else is on top,
+// so an invisible ::before band counts and a neighbour's overflowing letters do not.
+const tapHeight = async (locator) => {
+  await locator.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  return locator.evaluate((el) => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => {
+    const box = el.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    const own = (at) => { const hit = document.elementFromPoint(x, at); return !!hit && (hit === el || el.contains(hit)); };
+    let up = 0;
+    while (up < 200 && own(y - up - 1)) up += 1;
+    let down = 0;
+    while (down < 200 && own(y + down + 1)) down += 1;
+    resolve(own(y) ? up + down + 1 : 0);
+  }))));
+};
+
 // Waits until the page has stopped scrolling (the hub sets smooth scrolling unless motion is reduced).
 const settle = (page) => page.evaluate(() => new Promise((resolve) => {
   let last = -1;
@@ -113,6 +130,8 @@ try {
       for (const action of actions) assert(steps[index].text.includes(action), `${stepName} keeps the action "${action}"`);
     }
     assert.equal(await page.locator('main audio').count(), 2, 'the OG main guide keeps both audio players');
+    const kronorium = await tapHeight(page.locator('.main-guide .credits a'));
+    assert(kronorium >= 44, `${name}: the Kronorium link is a 44px tap target (${kronorium}px)`);
     for (const old of ['og', 'step-details']) {
       await page.goto(`${base}/maps/origins/${old}`, { waitUntil: 'networkidle' });
       assert.equal(new URL(page.url()).pathname, '/maps/origins', `/${old} redirects to the main guide`);
@@ -163,7 +182,8 @@ try {
       const back = page.locator('a.speedrun-back');
       assert.equal(await back.getAttribute('href'), '/side-easter-eggs', `${route}: top link leads to Side Easter Eggs`);
       assert.equal((await back.textContent()).trim(), '← Side Easter Eggs', `${route}: top link says where it goes`);
-      assert((await back.boundingBox()).height >= 44, `${route}: top link is a 44px target`);
+      const backTap = await tapHeight(back);
+      assert(backTap >= 44, `${route}: top link is a 44px tap target (${backTap}px)`);
       const foot = page.locator('footer.speedrun-footer .speedrun-foot');
       assert.equal(await foot.getByRole('link', { name: 'Origins Main Guide' }).getAttribute('href'), '/maps/origins', `${route}: footer leads to the Origins Main Guide`);
       assert.equal(await foot.getByRole('link', { name: '← Back to Side Easter Eggs' }).getAttribute('href'), '/side-easter-eggs', `${route}: footer leads back to Side Easter Eggs`);
