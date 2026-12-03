@@ -41,14 +41,14 @@
   background-color: rgba(255, 255, 255, 0.08);
 }
 
-/* Element palette: --el is the OG tab color (labels, icons, underline); --el-glow is each staff
-   page's own accent (Fire #ff3b3b, Lightning #bb86fc), used only for the soft glow. */
+/* Element palette: --el is the OG tab color (labels, icons, underline); --el-glow is the game's own
+   BO3 staff HUD color (ElementalStaffsWidget: ice #00E3FF, fire #E66169, wind #FFD940, lightning #A300FF), used only for the glow. */
 .nav-link { --el: #ffffff; --el-glow: #ffffff; }
 .nav-link.main { --el: #6dc2ff; --el-glow: #6dc2ff; --move: og-nav-nod 0.5s ease-out; --idle: og-nav-breathe 3.6s ease-in-out infinite; }
-.nav-link.ice { --el: #78e8e1; --el-glow: #78e8e1; --move: og-nav-turn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); --idle: og-nav-breathe 3.6s ease-in-out infinite; }
-.nav-link.fire { --el: #ff7844; --el-glow: #ff3b3b; --move: og-nav-flicker 0.55s ease-out; --idle: og-nav-ember 2.8s linear infinite; }
-.nav-link.wind { --el: #ffe657; --el-glow: #ffe657; --move: og-nav-gust 0.6s ease-out; --idle: og-nav-breathe 3.6s ease-in-out infinite; }
-.nav-link.lightning { --el: #d8a8ff; --el-glow: #bb86fc; --move: og-nav-jolt 0.4s linear; --idle: og-nav-arc 4.2s linear infinite; }
+.nav-link.ice { --el: #78e8e1; --el-glow: #00e3ff; --move: og-nav-turn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); --idle: og-nav-breathe 3.6s ease-in-out infinite; }
+.nav-link.fire { --el: #ff7844; --el-glow: #e66169; --move: og-nav-flicker 0.55s ease-out; --idle: og-nav-ember 2.8s linear infinite; }
+.nav-link.wind { --el: #ffe657; --el-glow: #ffd940; --move: og-nav-gust 0.6s ease-out; --idle: og-nav-breathe 3.6s ease-in-out infinite; }
+.nav-link.lightning { --el: #d8a8ff; --el-glow: #a300ff; --move: og-nav-jolt 0.4s linear; --idle: og-nav-arc 4.2s linear infinite; }
 
 .nav-link svg {
   font-size: 18px;
