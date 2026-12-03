@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { GiValve } from 'react-icons/gi';
 import valveSolutions from '../data/valveSolutions';
 
 export const VALVE_LOCATIONS = [
@@ -54,6 +55,8 @@ export default function ValveSolverTool() {
 
   return (
     <div className="gorod-valve-tool">
+      {/* Just the two inputs on this row, so each select keeps the room to show "Department Store";
+          Reset sits with the result it clears. */}
       <div className="gorod-valve-controls">
         <div className="gorod-valve-fields">
           <label className="gorod-valve-field is-green" style={dot(greenValve)}>
@@ -79,22 +82,23 @@ export default function ValveSolverTool() {
             </select>
           </label>
         </div>
-
-        {(greenValve || cylinderLocation) && (
-          <button type="button" className="gorod-valve-reset" onClick={reset}>Reset</button>
-        )}
       </div>
 
       {!greenValve || !cylinderLocation ? (
         <div className="gorod-valve-empty">
+          {/* Shown only where the empty box fills the column beside the map (ValveSolver.css). */}
+          <GiValve className="gorod-valve-empty__icon" aria-hidden="true" focusable="false" />
           <strong>Select both locations.</strong>
           <span>Your five valve settings appear here.</span>
         </div>
       ) : solution ? (
         <div className="gorod-valve-solution" aria-live="polite">
-          <p className="gorod-valve-solution__route">
-            <span style={dot(greenValve)}>{greenValve}</span> → <span style={dot(cylinderLocation)}>{cylinderLocation}</span>
-          </p>
+          <div className="gorod-valve-solution__head">
+            <p className="gorod-valve-solution__route">
+              <span style={dot(greenValve)}>{greenValve}</span> → <span style={dot(cylinderLocation)}>{cylinderLocation}</span>
+            </p>
+            <button type="button" className="gorod-valve-reset" onClick={reset}>Reset</button>
+          </div>
           <ol className="gorod-valve-setting-grid">
             {Object.entries(solution.valves).map(([location, setting]) => (
               <li className="gorod-valve-setting" key={location} style={dot(location)}>
@@ -122,6 +126,7 @@ export default function ValveSolverTool() {
         <div className="gorod-valve-empty is-error" aria-live="polite">
           <strong>No stored solution for that combination.</strong>
           <span>Double-check the two locations before changing valves in-game.</span>
+          <button type="button" className="gorod-valve-reset" onClick={reset}>Reset</button>
         </div>
       )}
     </div>

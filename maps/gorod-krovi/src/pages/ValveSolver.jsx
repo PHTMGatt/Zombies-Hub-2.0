@@ -10,9 +10,10 @@ const [generator, timer, whistling, cylinder] = valves.how;
 
 /*
  * Valves tab, in the order you play it: power the generator, read the two inputs, set the five valves,
- * take the cylinder. The map sits beside the solver on wide screens (the two finish at about the same height
- * once settings show); its legend already names each valve spot, so the result rows show those hints only
- * when the map is not beside them.
+ * take the cylinder. On wide screens the map and the last two lines sit beside the solver, and the two
+ * columns finish together: before you pick, the empty result box fills the solver's column; with settings
+ * showing, the solver is about the map column's height. The map legend already names each valve spot, so
+ * the result rows show those hints only when the map is not beside them.
  */
 export default function ValveSolver() {
   return (
@@ -30,18 +31,19 @@ export default function ValveSolver() {
 
       <div className="gk-valves__grid">
         <ValveSolverTool />
-        <figure className="gk-valves__map">
-          <img
-            src={GKMap}
-            alt="Gorod Krovi map with the six valve locations marked"
-            width="1600"
-            height="1040"
-          />
-        </figure>
+        <div className="gk-valves__side">
+          <figure className="gk-valves__map">
+            <img
+              src={GKMap}
+              alt="Gorod Krovi map with the six valve locations marked"
+              width="1600"
+              height="1040"
+            />
+          </figure>
+          <p className="gk-valves__after">{cylinder}</p>
+          {valves.problems.map((line) => <p className="gk-valves__note" key={line}>{line}</p>)}
+        </div>
       </div>
-
-      <p className="gk-valves__after">{cylinder}</p>
-      {valves.problems.map((line) => <p className="gk-valves__note" key={line}>{line}</p>)}
     </div>
   );
 }

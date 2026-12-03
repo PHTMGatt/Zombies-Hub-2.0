@@ -1,6 +1,9 @@
 /*
  * Valves tab: generator → solver → map. Result rows wear the map legend's own marker colours (--valve) and
  * show the valve's three positions with the setting lit, so a row matches its dot on GK_Map.webp at a glance.
+ * From 1100px the solver and the map column (map + the last two lines) sit side by side and finish together:
+ * the grid stretches both, and the empty result box grows to fill the solver's column until settings show.
+ * Narrower, they stack (the solver would get too tall beside a smaller map).
  */
 .gorod-module .gk-valves__grid {
   display: grid;
@@ -8,10 +11,29 @@
   margin-top: 1rem;
 }
 
-@media (min-width: 1000px) {
+@media (min-width: 1100px) {
   .gorod-module .gk-valves__grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    align-items: start;
+  }
+
+  .gorod-module .gk-valves__grid .gorod-valve-tool {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .gorod-module .gk-valves__grid .gorod-valve-empty {
+    flex: 1 1 auto;
+    align-content: center;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .gorod-module .gk-valves__grid .gorod-valve-empty__icon {
+    display: block;
+  }
+
+  .gorod-module .gk-valves__grid .gorod-valve-empty .gorod-valve-reset {
+    justify-self: center;
   }
 }
 
@@ -132,7 +154,8 @@
 }
 
 .gorod-module .gorod-valve-reset {
-  min-height: 48px;
+  flex: none;
+  min-height: 44px;
   padding: 0 1.1rem;
   border: 1px solid rgba(239, 231, 220, 0.22);
   border-radius: 6px;
@@ -168,16 +191,40 @@
   color: var(--gk-bone);
 }
 
+.gorod-module .gorod-valve-empty__icon {
+  display: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-bottom: 0.4rem;
+  color: var(--gk-valve);
+  opacity: 0.5;
+}
+
 .gorod-module .gorod-valve-empty.is-error strong {
   color: var(--gk-warn);
+}
+
+.gorod-module .gorod-valve-empty .gorod-valve-reset {
+  justify-self: start;
+  margin-top: 0.5rem;
 }
 
 .gorod-module .gorod-valve-solution {
   margin-top: 0.9rem;
 }
 
+/* The result's title (green start → cylinder) with Reset beside it. */
+.gorod-module .gorod-valve-solution__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+}
+
 .gorod-module .gorod-valve-solution__route {
-  margin: 0 0 0.55rem;
+  min-width: 0;
+  margin: 0;
   color: var(--gk-ash);
   font-family: var(--gk-display);
   font-size: 1.2rem;
@@ -225,7 +272,7 @@
 }
 
 /* The map's legend names each valve spot; beside the map the rows don't repeat it. */
-@media (min-width: 1000px) {
+@media (min-width: 1100px) {
   .gorod-module .gorod-valve-setting__location small {
     display: none;
   }
