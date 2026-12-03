@@ -1,21 +1,41 @@
-/* Lightning Staff page: seven tappable switches, four across. Sparks until set, then green.
+/* Lightning Staff page: seven tappable switches. Sparks until set, then green.
    The grid follows the widget's own width (Bryen 2026-12-03: labels overlapped and cards were too narrow):
-   four across only while each card keeps 85px (the longest word, "Downstairs", needs 67px), then three, then two. */
+   four across only while each card keeps 85px (the longest word, "Downstairs", needs 67px), then three, then two.
+   Second pass the same day: no purple wireframe. The heading matches the page's other panel headings and the
+   switches are plain tiles, so the panel reads like its neighbours. */
 .origins-module .lightning-switches {
   container-type: inline-size;
 }
 
 .origins-module .lightning-switches__head {
+  position: relative;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.75rem;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
 }
 
-.origins-module .lightning-switches__head h3 {
+/* Same 3px underline as the page's other panel headings. */
+.origins-module .lightning-switches__head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background-color: #bb86fc;
+  opacity: 0.9;
+}
+
+.origins-module .lightning-switches__head h2 {
+  display: flex;
+  align-items: center;
   margin: 0;
-  color: #d8a8ff;
-  font-size: 1.25rem;
+  color: #efd9ff;
+  font-size: 1.4rem;
+  font-weight: 700;
 }
 
 .origins-module .lightning-switches__head span {
@@ -38,12 +58,19 @@
 }
 
 .origins-module .lightning-switches button {
-  border: 1px solid rgba(187, 134, 252, 0.4);
+  border: 1px solid transparent;
   border-radius: 8px;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(255, 255, 255, 0.06);
   color: #f1e7ff;
   font: inherit;
   cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .origins-module .lightning-switches button:hover {
+    background: rgba(255, 255, 255, 0.11);
+  }
 }
 
 .origins-module .lightning-switches button:focus-visible {
@@ -63,8 +90,7 @@
 }
 
 .origins-module .lightning-switches .lightning-switch.is-set {
-  border-color: rgba(125, 255, 191, 0.6);
-  background: rgba(20, 60, 45, 0.45);
+  background: rgba(20, 70, 50, 0.6);
 }
 
 .origins-module .lightning-switch__dial {

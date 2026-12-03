@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SwitchDial, { gameStartAngle, isSet } from './SwitchDial';
 import { playSet, playTurn } from './switchSounds';
+import SkullIcon from '../assets/images/Skull.png';
 import { useSpeedrunUnlock } from './speedrunUnlock';
 import { originsLightningSwitches } from '../../../../shared/data/originsLightning';
 import '../Styles/ComponentStyles/LightningSwitches.css';
@@ -38,7 +39,7 @@ export default function LightningSwitches({ id }) {
   return (
     <section id={id} className="lightning-switches" aria-labelledby="lightning-switches-title">
       <div className="lightning-switches__head">
-        <h3 id="lightning-switches-title">⚡ Switches</h3>
+        <h2 id="lightning-switches-title"><img src={SkullIcon} className="revive-icon" alt="" /> Switches</h2>
         <span role="status">{setCount} / {SWITCHES.length} set</span>
       </div>
 

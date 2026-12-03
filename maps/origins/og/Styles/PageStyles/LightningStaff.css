@@ -75,55 +75,24 @@
   transform: scale(1.02);
 }
 
+/* The switches sit in a plain panel like the others (Bryen 2026-12-03: no purple wireframe around them). */
 .switch-speedrun {
-  background-color: rgba(0, 0, 0, 0.75);
-  border: 2px solid #bb86fc;
-  border-radius: 10px;
-  padding: 1.2rem 1rem;
+  background-color: rgba(0, 0, 0, 0.65);
+  padding: 1.8rem;
+  border-radius: 12px;
   color: #ffffff;
-  box-shadow: 0 0 10px rgba(187, 134, 252, 0.3);
 }
 
 /*
- * Lightning desktop layout (Bryen 2026-12-03: the right column ran below the Piano Code Chart and the switch
- * cards were too narrow). Same cards, same places: Parts | Puzzle Notes on top, Piano Code Chart | Switches
- * below. Each row shares one height, so the chart and the switches end together, and the wider right column
- * gives every switch card room for its label. Phones keep the one-column stack from the 900px rule below.
+ * Lightning desktop layout (Bryen 2026-12-03, second pass: "I don't like the Lightning Staff's four equally sized
+ * panels"; "Ice and Wind have the correct visual hierarchy"). Same grid as Ice and Wind: the parts and the Piano
+ * Code Chart in the wide column, so the chart is the biggest thing on the page; the steps and the switches in the
+ * narrow column; every panel at its natural height. The narrow column never drops below 340px, so the switches
+ * stay three across with room for their labels between 901px and 1200px.
  */
 @media screen and (min-width: 901px) {
   .lightning-staff .staff-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas:
-      'parts notes'
-      'chart switches';
-  }
-
-  .lightning-staff .left-column,
-  .lightning-staff .right-column {
-    display: contents;
-  }
-
-  .lightning-staff .parts-section {
-    grid-area: parts;
-  }
-
-  .lightning-staff .notes-section {
-    grid-area: notes;
-  }
-
-  .lightning-staff .chart-section {
-    grid-area: chart;
-    display: flex;
-    flex-direction: column;
-  }
-
-  /* If the switches are the taller card, the chart sits centred in the spare height instead of above a gap. */
-  .lightning-staff .chart-section .lightning-code {
-    margin-block: auto;
-  }
-
-  .lightning-staff .switch-speedrun {
-    grid-area: switches;
+    grid-template-columns: minmax(0, 2fr) minmax(340px, 1fr);
   }
 }
 
@@ -150,9 +119,6 @@ li {
     gap: 1rem;
   }
 
-  .switch-speedrun {
-    margin-top: 1rem;
-  }
 }
 
 /* Narrow phones: room for four switches across. */
