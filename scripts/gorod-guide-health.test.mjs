@@ -24,8 +24,8 @@ test('Gorod safe trophy includes both the Gauntlet Whelp and melee steps', () =>
 
 test('Gorod final Group 935 challenge uses the keycard, not a motherboard', () => {
   const data = read('maps/gorod-krovi/src/data/gorodRun.js');
-  // The challenges step's warning moved to the Step details data when the main guide went flat (2026-11-16).
-  const main = read('maps/gorod-krovi/src/data/stepDetails.js');
+  // The challenges step carries the keycard rule on the main guide (Step details is gone, Bryen 2026-11-17).
+  const main = read('maps/gorod-krovi/src/data/gorodGuideSteps.jsx');
   const page = read('maps/gorod-krovi/src/pages/TrophyChallenges.jsx');
   for (const source of [data, main, page]) assert.doesNotMatch(source, /motherboard/i);
   assert.match(data, /Group 935 Challenge/i);

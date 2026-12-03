@@ -3789,5 +3789,359 @@
     ],
     "reason": "Bryen 2026-11-29: \"THE SPEED RUN IS ITS OWN SEPERATE GUIDE NEEDS TO LOOK LIEK AND FEEL LIKE IT ITS SPERATE\". Origins header/tab text, not a guide fact.",
     "spec": "Bryen 2026-11-29 Z-S2 Speed Run own guide"
+  },
+  {
+    "text": "Armory part",
+    "layer": "data",
+    "reason": "Gorod: Step details progress-checklist label (chrome). The same three part areas and the build spot stay on the shield step: \"One part per area\" (Armory · Infirmary · Operations Bunker / Department Store) and \"Build: Operations Bunker workbench\".",
+    "spec": "decision:no-step-details:2026-11-17 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Infirmary part",
+    "layer": "data",
+    "reason": "Gorod: Step details progress-checklist label (chrome). The same three part areas and the build spot stay on the shield step: \"One part per area\" (Armory · Infirmary · Operations Bunker / Department Store) and \"Build: Operations Bunker workbench\".",
+    "spec": "decision:no-step-details:2026-11-17 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Bunker / Dept. Store part",
+    "layer": "data",
+    "reason": "Gorod: Step details progress-checklist label (chrome). The same three part areas and the build spot stay on the shield step: \"One part per area\" (Armory · Infirmary · Operations Bunker / Department Store) and \"Build: Operations Bunker workbench\".",
+    "spec": "decision:no-step-details:2026-11-17 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Shield built",
+    "layer": "data",
+    "reason": "Gorod: Step details progress-checklist label (chrome). The same three part areas and the build spot stay on the shield step: \"One part per area\" (Armory · Infirmary · Operations Bunker / Department Store) and \"Build: Operations Bunker workbench\".",
+    "spec": "decision:no-step-details:2026-11-17 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Blue module",
+    "layer": "data",
+    "reason": "Gorod: Step details progress-checklist label (chrome). The step keeps \"Code cylinder → terminal\" Blue/Yellow/Red with their locations and \"Install: Generator by Mule Kick (Operations Bunker)\".",
+    "spec": "decision:no-step-details:2026-11-17 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Yellow module",
+    "layer": "data",
+    "reason": "Gorod: Step details progress-checklist label (chrome). The step keeps \"Code cylinder → terminal\" Blue/Yellow/Red with their locations and \"Install: Generator by Mule Kick (Operations Bunker)\".",
+    "spec": "decision:no-step-details:2026-11-17 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Red module",
+    "layer": "data",
+    "reason": "Gorod: Step details progress-checklist label (chrome). The step keeps \"Code cylinder → terminal\" Blue/Yellow/Red with their locations and \"Install: Generator by Mule Kick (Operations Bunker)\".",
+    "spec": "decision:no-step-details:2026-11-17 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Parts installed",
+    "layer": "data",
+    "reason": "Gorod: Step details progress-checklist label (chrome). The step keeps \"Code cylinder → terminal\" Blue/Yellow/Red with their locations and \"Install: Generator by Mule Kick (Operations Bunker)\".",
+    "spec": "decision:no-step-details:2026-11-17 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Collect one shield part from the Armory area.",
+    "layer": "data",
+    "reason": "Gorod: old Gear tab lines that repeat the shield step's own facts word for word in longer form (\"One part per area\": Armory, Infirmary, Operations Bunker / Department Store; \"Build: Operations Bunker workbench\"). Bryen 2026-12-03: no repeated instructions.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Collect one shield part from the Infirmary area.",
+    "layer": "data",
+    "reason": "Gorod: old Gear tab lines that repeat the shield step's own facts word for word in longer form (\"One part per area\": Armory, Infirmary, Operations Bunker / Department Store; \"Build: Operations Bunker workbench\"). Bryen 2026-12-03: no repeated instructions.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Collect the final shield part from the Operations Bunker / Department Store area.",
+    "layer": "data",
+    "reason": "Gorod: old Gear tab lines that repeat the shield step's own facts word for word in longer form (\"One part per area\": Armory, Infirmary, Operations Bunker / Department Store; \"Build: Operations Bunker workbench\"). Bryen 2026-12-03: no repeated instructions.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Build the completed Guard of Fafnir at the Operations Bunker workbench.",
+    "layer": "data",
+    "reason": "Gorod: old Gear tab lines that repeat the shield step's own facts word for word in longer form (\"One part per area\": Armory, Infirmary, Operations Bunker / Department Store; \"Build: Operations Bunker workbench\"). Bryen 2026-12-03: no repeated instructions.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Gear + Buildables",
+    "layer": "data",
+    "reason": "Gorod: link to the old Gear + Buildables tab. The egg needs no Gear tab (its only content was steps 1-4, now on the main guide); the old URL redirects to #shield. Link chrome, not a fact.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "/maps/gorod-krovi/buildables",
+    "layer": "data",
+    "reason": "Gorod: link to the old Gear + Buildables tab. The egg needs no Gear tab (its only content was steps 1-4, now on the main guide); the old URL redirects to #shield. Link chrome, not a fact.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Follow the green beam",
+    "layer": "data",
+    "reason": "Gorod: three-word sequence labels that repeat the kept line \"Follow each green Groph Module beam, defend the module with zombie kills, and collect the part after it opens.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Defend the module",
+    "layer": "data",
+    "reason": "Gorod: three-word sequence labels that repeat the kept line \"Follow each green Groph Module beam, defend the module with zombie kills, and collect the part after it opens.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Take the part",
+    "layer": "data",
+    "reason": "Gorod: three-word sequence labels that repeat the kept line \"Follow each green Groph Module beam, defend the module with zombie kills, and collect the part after it opens.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Turn on power at Dragon Command, complete the blue, yellow, and red code-cylinder Groph Module defenses, then install all three recovered parts in the generator by Mule Kick.",
+    "layer": "data",
+    "reason": "Gorod: long-form repeat of the network step's glance facts, which keep every part: \"Power: Dragon Command\", \"Code cylinder → terminal\" Blue Dragon Command / Yellow Supply Depot / Red Tank Factory (in their colours), \"Install: Generator by Mule Kick\". Bryen 2026-12-03: no repeated instructions.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Blue cylinder → blue terminal at Dragon Command.",
+    "layer": "data",
+    "reason": "Gorod: long-form repeat of the network step's glance facts, which keep every part: \"Power: Dragon Command\", \"Code cylinder → terminal\" Blue Dragon Command / Yellow Supply Depot / Red Tank Factory (in their colours), \"Install: Generator by Mule Kick\". Bryen 2026-12-03: no repeated instructions.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Yellow cylinder → yellow terminal at Supply Depot.",
+    "layer": "data",
+    "reason": "Gorod: long-form repeat of the network step's glance facts, which keep every part: \"Power: Dragon Command\", \"Code cylinder → terminal\" Blue Dragon Command / Yellow Supply Depot / Red Tank Factory (in their colours), \"Install: Generator by Mule Kick\". Bryen 2026-12-03: no repeated instructions.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Red cylinder → red terminal at Tank Factory.",
+    "layer": "data",
+    "reason": "Gorod: long-form repeat of the network step's glance facts, which keep every part: \"Power: Dragon Command\", \"Code cylinder → terminal\" Blue Dragon Command / Yellow Supply Depot / Red Tank Factory (in their colours), \"Install: Generator by Mule Kick\". Bryen 2026-12-03: no repeated instructions.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Call the dragon",
+    "layer": "data",
+    "reason": "Gorod: checklist labels and summary that repeat the Dragon Strike step: goal \"Fly to the Hatchery / Pack-a-Punch area and survive the lockdown for Dragon Strike.\", \"The final lockdown wave opens all four directions at once.\", \"Call the dragon at the terminal on the upper catwalk in Dragon Command, then climb on its back.\" and \"Clear the zombies and Manglers, then pick up Dragon Strike from its terminal.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Fly to the Hatchery",
+    "layer": "data",
+    "reason": "Gorod: checklist labels and summary that repeat the Dragon Strike step: goal \"Fly to the Hatchery / Pack-a-Punch area and survive the lockdown for Dragon Strike.\", \"The final lockdown wave opens all four directions at once.\", \"Call the dragon at the terminal on the upper catwalk in Dragon Command, then climb on its back.\" and \"Clear the zombies and Manglers, then pick up Dragon Strike from its terminal.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Survive the lockdown",
+    "layer": "data",
+    "reason": "Gorod: checklist labels and summary that repeat the Dragon Strike step: goal \"Fly to the Hatchery / Pack-a-Punch area and survive the lockdown for Dragon Strike.\", \"The final lockdown wave opens all four directions at once.\", \"Call the dragon at the terminal on the upper catwalk in Dragon Command, then climb on its back.\" and \"Clear the zombies and Manglers, then pick up Dragon Strike from its terminal.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Take Dragon Strike",
+    "layer": "data",
+    "reason": "Gorod: checklist labels and summary that repeat the Dragon Strike step: goal \"Fly to the Hatchery / Pack-a-Punch area and survive the lockdown for Dragon Strike.\", \"The final lockdown wave opens all four directions at once.\", \"Call the dragon at the terminal on the upper catwalk in Dragon Command, then climb on its back.\" and \"Clear the zombies and Manglers, then pick up Dragon Strike from its terminal.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Call the dragon, fly to the Pack-a-Punch/Hatchery area, and survive the four-direction lockdown to claim Dragon Strike.",
+    "layer": "data",
+    "reason": "Gorod: checklist labels and summary that repeat the Dragon Strike step: goal \"Fly to the Hatchery / Pack-a-Punch area and survive the lockdown for Dragon Strike.\", \"The final lockdown wave opens all four directions at once.\", \"Call the dragon at the terminal on the upper catwalk in Dragon Command, then climb on its back.\" and \"Clear the zombies and Manglers, then pick up Dragon Strike from its terminal.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "The final lockdown wave opens all directions at once.",
+    "layer": "data",
+    "reason": "Gorod: same fact, now worded \"The final lockdown wave opens all four directions at once.\" to match the step's four-direction lockdown.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Egg warmed",
+    "layer": "data",
+    "reason": "Gorod: checklist labels and long-form lines that repeat the egg step's sequence (shoot it down → Dragon Command nest → wait one round → 3 trials → Hatchery basement incubator → spawn tombstone), its \"Three trials\" (napalm / dragon-fire kills, single-shot penetration multi-kills, melee kills) and \"Warm it with dragon fire or a Dragon Strike.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Napalm trial",
+    "layer": "data",
+    "reason": "Gorod: checklist labels and long-form lines that repeat the egg step's sequence (shoot it down → Dragon Command nest → wait one round → 3 trials → Hatchery basement incubator → spawn tombstone), its \"Three trials\" (napalm / dragon-fire kills, single-shot penetration multi-kills, melee kills) and \"Warm it with dragon fire or a Dragon Strike.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Penetration trial",
+    "layer": "data",
+    "reason": "Gorod: checklist labels and long-form lines that repeat the egg step's sequence (shoot it down → Dragon Command nest → wait one round → 3 trials → Hatchery basement incubator → spawn tombstone), its \"Three trials\" (napalm / dragon-fire kills, single-shot penetration multi-kills, melee kills) and \"Warm it with dragon fire or a Dragon Strike.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Melee trial",
+    "layer": "data",
+    "reason": "Gorod: checklist labels and long-form lines that repeat the egg step's sequence (shoot it down → Dragon Command nest → wait one round → 3 trials → Hatchery basement incubator → spawn tombstone), its \"Three trials\" (napalm / dragon-fire kills, single-shot penetration multi-kills, melee kills) and \"Warm it with dragon fire or a Dragon Strike.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Incubated",
+    "layer": "data",
+    "reason": "Gorod: checklist labels and long-form lines that repeat the egg step's sequence (shoot it down → Dragon Command nest → wait one round → 3 trials → Hatchery basement incubator → spawn tombstone), its \"Three trials\" (napalm / dragon-fire kills, single-shot penetration multi-kills, melee kills) and \"Warm it with dragon fire or a Dragon Strike.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Gauntlet collected",
+    "layer": "data",
+    "reason": "Gorod: checklist labels and long-form lines that repeat the egg step's sequence (shoot it down → Dragon Command nest → wait one round → 3 trials → Hatchery basement incubator → spawn tombstone), its \"Three trials\" (napalm / dragon-fire kills, single-shot penetration multi-kills, melee kills) and \"Warm it with dragon fire or a Dragon Strike.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Shoot down the green Dragon Egg in the Hatchery, warm it in the Dragon Command nest with dragon fire or Dragon Strike, wait one round, complete the three egg trials, then incubate it in the Hatchery basement.",
+    "layer": "data",
+    "reason": "Gorod: checklist labels and long-form lines that repeat the egg step's sequence (shoot it down → Dragon Command nest → wait one round → 3 trials → Hatchery basement incubator → spawn tombstone), its \"Three trials\" (napalm / dragon-fire kills, single-shot penetration multi-kills, melee kills) and \"Warm it with dragon fire or a Dragon Strike.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "After the warm-up round, complete the three egg trials: napalm/dragon-fire zombie kills, single-shot penetration multi-kills, and melee kills.",
+    "layer": "data",
+    "reason": "Gorod: checklist labels and long-form lines that repeat the egg step's sequence (shoot it down → Dragon Command nest → wait one round → 3 trials → Hatchery basement incubator → spawn tombstone), its \"Three trials\" (napalm / dragon-fire kills, single-shot penetration multi-kills, melee kills) and \"Warm it with dragon fire or a Dragon Strike.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Five valves set",
+    "layer": "data",
+    "reason": "Gorod: repeats of the valve step goal (\"Find the green-lit valve and the Master Code Cylinder, set the other five valves, take the cylinder to S.O.P.H.I.A.\"), its Valves tab line \"Once the valves are set correctly, the cylinder releases and can be inserted at Dragon Command.\" and its note \"No settings? Re-check which valve is green and where the cylinder is — both change every game.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Cylinder at Dragon Command",
+    "layer": "data",
+    "reason": "Gorod: repeats of the valve step goal (\"Find the green-lit valve and the Master Code Cylinder, set the other five valves, take the cylinder to S.O.P.H.I.A.\"), its Valves tab line \"Once the valves are set correctly, the cylinder releases and can be inserted at Dragon Command.\" and its note \"No settings? Re-check which valve is green and where the cylinder is — both change every game.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Find the green-lit valve and the Master Code Cylinder, use the valve solution to set the five valves, then take the released cylinder to S.O.P.H.I.A.",
+    "layer": "data",
+    "reason": "Gorod: repeats of the valve step goal (\"Find the green-lit valve and the Master Code Cylinder, set the other five valves, take the cylinder to S.O.P.H.I.A.\"), its Valves tab line \"Once the valves are set correctly, the cylinder releases and can be inserted at Dragon Command.\" and its note \"No settings? Re-check which valve is green and where the cylinder is — both change every game.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "The green-light/cylinder combination changes, so use the dedicated Valve Solver rather than memorizing one arrangement.",
+    "layer": "data",
+    "reason": "Gorod: repeats of the valve step goal (\"Find the green-lit valve and the Master Code Cylinder, set the other five valves, take the cylinder to S.O.P.H.I.A.\"), its Valves tab line \"Once the valves are set correctly, the cylinder releases and can be inserted at Dragon Command.\" and its note \"No settings? Re-check which valve is green and where the cylinder is — both change every game.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Use bullets to rotate S.O.P.H.I.A.’s letter wheels until they spell KRONOS, then confirm the code.",
+    "layer": "data",
+    "reason": "Gorod: long-form repeats of the KRONOS step: goal \"Shoot S.O.P.H.I.A.’s letter wheels to spell KRONOS, then confirm.\" and warning \"Widow’s Wine or Electric Cherry effects can rotate the wheels by accident.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Avoid accidental Widow’s Wine or Electric Cherry effects while setting the letters because they can rotate the wheels.",
+    "layer": "data",
+    "reason": "Gorod: long-form repeats of the KRONOS step: goal \"Shoot S.O.P.H.I.A.’s letter wheels to spell KRONOS, then confirm.\" and warning \"Widow’s Wine or Electric Cherry effects can rotate the wheels by accident.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "The safe trophy needs the Gauntlet of Siegfried — finish the egg first.",
+    "layer": "data",
+    "reason": "Gorod: repeat of the safe trophy line kept on the main guide and Trophies tab: \"After earning the Gauntlet of Siegfried, release the Whelp at the locked safe, then heavy-melee/punch the safe with the Gauntlet to reveal the sixth trophy.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Take the Power Core",
+    "layer": "data",
+    "reason": "Gorod: checklist labels and loadout sentence that repeat the power-core step: its Boss tab line (collect the Power Core, Gauntlet Whelp at spawn delivers it to Nikolai, return to S.O.P.H.I.A., enter the boss route) and its \"Bring\" list (Strong perks · PaP Ray Gun Mark 3 · Fresh shield · In Plain Sight).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Gauntlet Whelp at spawn",
+    "layer": "data",
+    "reason": "Gorod: checklist labels and loadout sentence that repeat the power-core step: its Boss tab line (collect the Power Core, Gauntlet Whelp at spawn delivers it to Nikolai, return to S.O.P.H.I.A., enter the boss route) and its \"Bring\" list (Strong perks · PaP Ray Gun Mark 3 · Fresh shield · In Plain Sight).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Back to S.O.P.H.I.A.",
+    "layer": "data",
+    "reason": "Gorod: checklist labels and loadout sentence that repeat the power-core step: its Boss tab line (collect the Power Core, Gauntlet Whelp at spawn delivers it to Nikolai, return to S.O.P.H.I.A., enter the boss route) and its \"Bring\" list (Strong perks · PaP Ray Gun Mark 3 · Fresh shield · In Plain Sight).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Enter the boss route",
+    "layer": "data",
+    "reason": "Gorod: checklist labels and loadout sentence that repeat the power-core step: its Boss tab line (collect the Power Core, Gauntlet Whelp at spawn delivers it to Nikolai, return to S.O.P.H.I.A., enter the boss route) and its \"Bring\" list (Strong perks · PaP Ray Gun Mark 3 · Fresh shield · In Plain Sight).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Before entering, bring strong perks, a Pack-a-Punched Ray Gun Mark 3 if available, a fresh shield, and In Plain Sight if you have it.",
+    "layer": "data",
+    "reason": "Gorod: checklist labels and loadout sentence that repeat the power-core step: its Boss tab line (collect the Power Core, Gauntlet Whelp at spawn delivers it to Nikolai, return to S.O.P.H.I.A., enter the boss route) and its \"Bring\" list (Strong perks · PaP Ray Gun Mark 3 · Fresh shield · In Plain Sight).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Use the shield to protect yourself from the dragon’s fire.",
+    "layer": "data",
+    "reason": "Gorod: a second copy of the dragon fight (old walkthrough list). The Boss tab's Dragon Phase keeps every fact: \"When a wounded weak point opens, focus the Ray Gun Mark 3 on that exposed area.\", \"Keep the shield between you and incoming dragon fire when repositioning.\", \"Repeat the exposed-weak-point cycle as the dragon lands at its different positions.\" plus the weak-point order Right wing → Belly → Neck.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Repeat each landing",
+    "layer": "data",
+    "reason": "Gorod: a second copy of the dragon fight (old walkthrough list). The Boss tab's Dragon Phase keeps every fact: \"When a wounded weak point opens, focus the Ray Gun Mark 3 on that exposed area.\", \"Keep the shield between you and incoming dragon fire when repositioning.\", \"Repeat the exposed-weak-point cycle as the dragon lands at its different positions.\" plus the weak-point order Right wing → Belly → Neck.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Dragon lands",
+    "layer": "data",
+    "reason": "Gorod: a second copy of the dragon fight (old walkthrough list). The Boss tab's Dragon Phase keeps every fact: \"When a wounded weak point opens, focus the Ray Gun Mark 3 on that exposed area.\", \"Keep the shield between you and incoming dragon fire when repositioning.\", \"Repeat the exposed-weak-point cycle as the dragon lands at its different positions.\" plus the weak-point order Right wing → Belly → Neck.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Nikolai exposes a weak point",
+    "layer": "data",
+    "reason": "Gorod: a second copy of the dragon fight (old walkthrough list). The Boss tab's Dragon Phase keeps every fact: \"When a wounded weak point opens, focus the Ray Gun Mark 3 on that exposed area.\", \"Keep the shield between you and incoming dragon fire when repositioning.\", \"Repeat the exposed-weak-point cycle as the dragon lands at its different positions.\" plus the weak-point order Right wing → Belly → Neck.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Ray Gun Mark 3 on the wound",
+    "layer": "data",
+    "reason": "Gorod: a second copy of the dragon fight (old walkthrough list). The Boss tab's Dragon Phase keeps every fact: \"When a wounded weak point opens, focus the Ray Gun Mark 3 on that exposed area.\", \"Keep the shield between you and incoming dragon fire when repositioning.\", \"Repeat the exposed-weak-point cycle as the dragon lands at its different positions.\" plus the weak-point order Right wing → Belly → Neck.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "In the first boss phase, let Nikolai expose each dragon weak point as it lands, then damage the wounded areas with the Ray Gun Mark 3.",
+    "layer": "data",
+    "reason": "Gorod: a second copy of the dragon fight (old walkthrough list). The Boss tab's Dragon Phase keeps every fact: \"When a wounded weak point opens, focus the Ray Gun Mark 3 on that exposed area.\", \"Keep the shield between you and incoming dragon fire when repositioning.\", \"Repeat the exposed-weak-point cycle as the dragon lands at its different positions.\" plus the weak-point order Right wing → Belly → Neck.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Repeat the weak-point cycle across the dragon’s landing positions until the dragon dies.",
+    "layer": "data",
+    "reason": "Gorod: a second copy of the dragon fight (old walkthrough list). The Boss tab's Dragon Phase keeps every fact: \"When a wounded weak point opens, focus the Ray Gun Mark 3 on that exposed area.\", \"Keep the shield between you and incoming dragon fire when repositioning.\", \"Repeat the exposed-weak-point cycle as the dragon lands at its different positions.\" plus the weak-point order Right wing → Belly → Neck.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Lit sections + upper left / right",
+    "layer": "data",
+    "reason": "Gorod: a second copy of the Nikolai fight (old walkthrough list). The Boss tab's Nikolai Phase keeps every fact: \"Use In Plain Sight as the phase begins, destroy the exposed mech weak points, then shoot the center when it opens.\", \"Focus the lit mech sections and the upper left/right weak points first.\", \"Once those are destroyed, the middle opens for the finishing damage.\" plus the targets (2 torso lights, 2 shoulder cores).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Center opens",
+    "layer": "data",
+    "reason": "Gorod: a second copy of the Nikolai fight (old walkthrough list). The Boss tab's Nikolai Phase keeps every fact: \"Use In Plain Sight as the phase begins, destroy the exposed mech weak points, then shoot the center when it opens.\", \"Focus the lit mech sections and the upper left/right weak points first.\", \"Once those are destroyed, the middle opens for the finishing damage.\" plus the targets (2 torso lights, 2 shoulder cores).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Finish it",
+    "layer": "data",
+    "reason": "Gorod: a second copy of the Nikolai fight (old walkthrough list). The Boss tab's Nikolai Phase keeps every fact: \"Use In Plain Sight as the phase begins, destroy the exposed mech weak points, then shoot the center when it opens.\", \"Focus the lit mech sections and the upper left/right weak points first.\", \"Once those are destroyed, the middle opens for the finishing damage.\" plus the targets (2 torso lights, 2 shoulder cores).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Trigger In Plain Sight, destroy Nikolai’s exposed mech weak points with the Ray Gun Mark 3, then finish the center once it opens.",
+    "layer": "data",
+    "reason": "Gorod: a second copy of the Nikolai fight (old walkthrough list). The Boss tab's Nikolai Phase keeps every fact: \"Use In Plain Sight as the phase begins, destroy the exposed mech weak points, then shoot the center when it opens.\", \"Focus the lit mech sections and the upper left/right weak points first.\", \"Once those are destroyed, the middle opens for the finishing damage.\" plus the targets (2 torso lights, 2 shoulder cores).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Focus the lit mech sections and upper left/right weak points first.",
+    "layer": "data",
+    "reason": "Gorod: a second copy of the Nikolai fight (old walkthrough list). The Boss tab's Nikolai Phase keeps every fact: \"Use In Plain Sight as the phase begins, destroy the exposed mech weak points, then shoot the center when it opens.\", \"Focus the lit mech sections and the upper left/right weak points first.\", \"Once those are destroyed, the middle opens for the finishing damage.\" plus the targets (2 torso lights, 2 shoulder cores).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
   }
 ]
