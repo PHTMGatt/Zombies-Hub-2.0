@@ -19,16 +19,17 @@ const ROUTES = [
 ];
 const TABS = ['Main Guide', 'Ice Staff', 'Fire Staff', 'Wind Staff', 'Lightning Staff'];
 // The nine Main Steps in order, each with its action or actions (eleven in all; two steps hold two each).
+// 2026-12-03 Guide Writing Standard (Bryen): Rain Fire names the seal, Fist of Iron 20 kills, Raise Hell the staffs + 100 kills, Freedom the blue rock (CoD Wiki, ee/origins.md).
 const MAIN_STEPS = [
   ['Craft All Staffs', '(Ice, Fire, Wind, Lightning)'],
   ['Secure the Keys:', 'Upgrade all staffs'],
   ['Ascend from Darkness:', 'Place staffs inside robots: Lightning to spawn (Thor), Wind to Middle (Odin), Ice to Church (Freya)'],
-  ['Rain Fire:', 'Obtain Air Strike Monkeys.', 'Enter accessible robot and press red button, then throw air-strike at Gen5'],
+  ['Rain Fire:', 'Obtain Air Strike Monkeys.', 'Enter accessible robot, press red button, then throw air-strike on the seal behind Gen5'],
   ['Unleash the Horde:', 'Obtain Maxis Drone and throw it into the hole.', 'Kill 10 to 15 Panzer Soldiers'],
   ['Skewer the Winged Beast:', 'In Zombie Blood, shoot down the plane, then kill its pilot (clockwise runner)'],
-  ['Wield a Fist of Iron:', 'Punch white-arm zombies under Pack-a-Punch until rock drops'],
-  ['Raise Hell:', 'Enter Agartha and get 50–100 kills with Thunder Fists (achievement)'],
-  ['Freedom:', 'If you want the cutscene, throw Maxis into the sky while in Agartha'],
+  ['Wield a Fist of Iron:', 'Punch 20 white-arm zombies under Pack-a-Punch until rock drops'],
+  ['Raise Hell:', 'Staffs on their Agartha pedestals, then 100 kills with Thunder Fists (achievement)'],
+  ['Freedom:', 'For the cutscene, throw Maxis into the sky in Agartha, then hold use on the blue rock'],
 ];
 const results = [];
 

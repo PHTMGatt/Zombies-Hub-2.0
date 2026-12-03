@@ -28,16 +28,16 @@ const MainGuide = () => {
               </li>
               <li><strong>Rain Fire:</strong>{" "}
                 <span className="step-line">Obtain Air Strike Monkeys.</span>{" "}
-                <span className="step-line">Enter accessible robot and press red button, then throw air-strike at Gen5</span>
+                <span className="step-line">Enter accessible robot, press red button, then throw air-strike on the seal behind Gen5</span>
               </li>
               <li><strong>Unleash the Horde:</strong>{" "}
                 <span className="step-line">Obtain Maxis Drone and throw it into the hole.</span>{" "}
                 <span className="step-line">Kill 10 to 15 Panzer Soldiers</span>
               </li>
               <li><strong>Skewer the Winged Beast:</strong> In Zombie Blood, shoot down the plane, then kill its pilot (clockwise runner)</li>
-              <li><strong>Wield a Fist of Iron:</strong> Punch white-arm zombies under <span className="one-line">Pack-a-Punch</span> until rock drops</li>
-              <li><strong>Raise Hell:</strong> Enter Agartha and get 50–100 kills with Thunder Fists (achievement)</li>
-              <li><strong>Freedom:</strong> If you want the cutscene, throw Maxis into the sky while in Agartha</li>
+              <li><strong>Wield a Fist of Iron:</strong> Punch 20 white-arm zombies under <span className="one-line">Pack-a-Punch</span> until rock drops</li>
+              <li><strong>Raise Hell:</strong> Staffs on their Agartha pedestals, then 100 kills with Thunder Fists (achievement)</li>
+              <li><strong>Freedom:</strong> For the cutscene, throw Maxis into the sky in Agartha, then hold use on the blue rock</li>
             </ol>
           </section>
 
@@ -47,7 +47,7 @@ const MainGuide = () => {
             </h2>
             <ol className="guide-steps" role="list">
               <li>Obtain Thunder Fists (fill all 4 soul boxes with 50 kills)</li>
-              <li>Get stone at tank station, purify with souls in church, bring back without touching mud</li>
+              <li>Get stone at tank station, purify it with melee kills in church, bring back without touching mud</li>
               <li>Have all upgraded staffs</li>
               <li>Release 10–15 Panzers</li>
               <li>Destroy plane in Zombie Blood mode</li>
@@ -65,6 +65,7 @@ const MainGuide = () => {
             <ul>
               <li>Get Juggernog before round 8</li>
               <li>Get staffs early</li>
+              <li>Keep all 6 generators on while building and placing the staffs</li>
               <li>Leave a zombie to get all staffs and upgrade them</li>
               <li>Fill soul boxes early and obtain Thunder Fists before round 18</li>
               <li>Use upgraded staffs to revive teammates with D-Pad</li>
