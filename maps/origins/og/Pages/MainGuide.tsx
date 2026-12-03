@@ -1,6 +1,6 @@
 import React from "react";
 import { FaRegSnowflake } from "react-icons/fa";
-import { GiLightningHelix, GiWhirlwind } from "react-icons/gi";
+import { GiFireTail, GiLightningHelix, GiWhirlwind } from "react-icons/gi";
 import SkullIcon from "../../src/assets/images/Skull.png";
 import Audio1 from "../../src/assets/audio/origins_robot.mp3";
 import Audio2 from "../../src/assets/audio/zombie_intro.mp3";
@@ -23,7 +23,8 @@ const MainGuide = () => {
               <li><strong>Ascend from Darkness:</strong> Place staffs inside robots:{" "}
                 <span className="step-line staff-line"><GiLightningHelix aria-hidden="true" />Lightning to spawn (Thor),</span>{" "}
                 <span className="step-line staff-line"><GiWhirlwind aria-hidden="true" />Wind to Middle (Odin),</span>{" "}
-                <span className="step-line staff-line"><FaRegSnowflake aria-hidden="true" />Ice to Church (Freya)</span>
+                <span className="step-line staff-line"><FaRegSnowflake aria-hidden="true" />Ice to Church (Freya),</span>{" "}
+                <span className="step-line staff-line"><GiFireTail aria-hidden="true" />Fire on the new pedestal in the dig site</span>
               </li>
               <li><strong>Rain Fire:</strong>{" "}
                 <span className="step-line">Obtain Air Strike Monkeys.</span>{" "}
@@ -33,8 +34,8 @@ const MainGuide = () => {
                 <span className="step-line">Obtain Maxis Drone and throw it into the hole.</span>{" "}
                 <span className="step-line">Kill 10 to 15 Panzer Soldiers</span>
               </li>
+              <li><strong>Skewer the Winged Beast:</strong> In Zombie Blood, shoot down the plane, then kill its pilot (clockwise runner)</li>
               <li><strong>Wield a Fist of Iron:</strong> Punch white-arm zombies under <span className="one-line">Pack-a-Punch</span> until rock drops</li>
-              <li><strong>Skewer the Winged Beast:</strong> Kill the zombie while in Zombie Blood mode (clockwise runner)</li>
               <li><strong>Raise Hell:</strong> Enter Agartha and get 50–100 kills with Thunder Fists (achievement)</li>
               <li><strong>Freedom:</strong> If you want the cutscene, throw Maxis into the sky while in Agartha</li>
             </ol>
