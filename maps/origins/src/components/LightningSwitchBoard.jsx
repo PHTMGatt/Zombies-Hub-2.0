@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import SwitchDial, { DIRECTION_ANGLE, isSet, randomAngle } from './SwitchDial';
+import SwitchDial, { DIRECTION_ANGLE, gameStartAngle, isSet } from './SwitchDial';
 import switchMap from '../assets/images/speedrun_switch_map.webp';
 import { playSet, playTurn } from './switchSounds';
 import {
@@ -19,17 +19,18 @@ const SPOTS = {
   excavation: [837, 562],
 };
 
-const randomAngles = () => Object.fromEntries(originsLightningSwitchRoute.map((item) => [item.id, randomAngle()]));
+// Every dial starts where the match starts it, so each takes exactly the presses shown above the map; Reset goes back there.
+const startAngles = () => Object.fromEntries(originsLightningSwitchRoute.map((item) => [item.id, gameStartAngle(item)]));
 
 /*
  * Speed Run's switches: Bryen's map as one big interactive picture, with a working dial over each painted one.
- * Dials start in random directions, and each tap turns one 90 degrees clockwise until it
- * points the right way. The painted arrows beside the switches are removed; only each dial has a pointer.
+ * Dials start in the game's fixed match-start positions (Bryen 2026-12-03: same starts as the Lightning Staff page),
+ * and each tap turns one 90 degrees clockwise until it points the right way. The painted arrows beside the switches are removed; only each dial has a pointer.
  * The map is for Speed Run only (Bryen, 2026-11-29). Speed Run itself is unlocked on the Lightning Staff page
  * (LightningSwitches.jsx). Below the map: every final position as text, which also covers small phones.
  */
 export default function LightningSwitchBoard({ extraSlot = null, showLocations = false, id }) {
-  const [angles, setAngles] = useState(randomAngles);
+  const [angles, setAngles] = useState(startAngles);
   const [sound, setSound] = useState(true);
   const total = originsLightningSwitchRoute.length;
   const setCount = originsLightningSwitchRoute.filter((item) => isSet(item, angles[item.id])).length;
@@ -51,7 +52,7 @@ export default function LightningSwitchBoard({ extraSlot = null, showLocations =
         </p>
         <div className="switch-board__controls">
           <button type="button" aria-pressed={sound} onClick={() => setSound(!sound)}>{sound ? 'Sound on' : 'Sound off'}</button>
-          <button type="button" onClick={() => setAngles(randomAngles())}>Reset</button>
+          <button type="button" onClick={() => setAngles(startAngles())}>Reset</button>
         </div>
       </div>
 

@@ -105,7 +105,7 @@ export const originsLightningSwitchVerification = {
   game: 'Black Ops III · Zombies Chronicles · Origins',
   rule: 'Arrow = the rounded inner end of the switch inside the ring. The flat handle sticking outside the ring points 180° opposite.',
   guideConvention: 'Many text guides describe the protruding handle instead. Their directions therefore look opposite to the arrows used here, but they represent the same final switch position.',
-  clickRule: 'Switches start in random directions. Each press turns one 90° clockwise. Stop when its red arrow matches.',
+  clickRule: 'Switches start in the same place every match. Each press turns one 90° clockwise. Stop when its red arrow matches.',
   note: 'The seven switches can be pre-set before the Lightning Staff piano step. Once that upgrade step is active, a correctly positioned switch stops sparking.',
 };
 
