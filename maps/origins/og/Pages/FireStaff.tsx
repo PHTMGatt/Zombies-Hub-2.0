@@ -27,8 +27,8 @@ const FireStaff = () => {
             </h2>
             <ul>
               <li>Place the Gramophone at the Fire Tunnel (between Gen 1 and Gen 3) to open the Crazy Place</li>
-              <li>In the Crazy Place, kill about 30 zombies with the Fire Staff on the metal grates until all four cauldrons are lit</li>
-              <li>Upstairs in the Church, read the four lit symbols left to right; downstairs by the tank, shoot the matching torches with the Fire Staff in that order</li>
+              <li>In the Crazy Place, kill 32 zombies with the Fire Staff on each of the 4 metal grates until all four cauldrons are lit</li>
+              <li>Upstairs in the Church, read the four lit symbols; downstairs by the tank, shoot the 4 matching torches with the Fire Staff, all within 15 seconds</li>
             </ul>
             <img src={FireCode} alt="Fire Staff code: church symbols and their torch numbers 11, 5, 9, 7, 6, 3 and the blood-marked torch (4)" className="fire-code" />
           </section>
@@ -42,7 +42,7 @@ const FireStaff = () => {
             <ul>
               <li>Rotate the Excavation Site rings until all four are red</li>
               <li>Shoot the red orb with the Fire Staff</li>
-              <li>Place the staff on its Crazy Place pedestal and charge it with zombie kills</li>
+              <li>Place the staff on its Crazy Place pedestal and charge it with 20 zombie kills</li>
             </ul>
           </section>
         </div>

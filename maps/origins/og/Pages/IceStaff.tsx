@@ -49,7 +49,7 @@ const IceStaff = () => {
               </li>
               <li>Rotate the Excavation Site rings until all four are blue</li>
               <li>Shoot the blue orb with the Ice Staff</li>
-              <li>Place the staff on its Crazy Place pedestal and charge it with zombie kills</li>
+              <li>Place the staff on its Crazy Place pedestal and charge it with 20 zombie kills</li>
             </ul>
           </section>
         </div>

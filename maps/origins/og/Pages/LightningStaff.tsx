@@ -40,7 +40,7 @@ const LightningStaff = () => {
               <li>In the Crazy Place, shoot the three chords from the chart on the bottom-row triangles, numbered 1–7 from the left</li>
               <li>Rotate the Excavation Site rings until all four are purple</li>
               <li>Shoot the purple orb with the Lightning Staff</li>
-              <li>Place the staff on its Crazy Place pedestal and charge it with zombie kills</li>
+              <li>Place the staff on its Crazy Place pedestal and charge it with 20 zombie kills</li>
             </ul>
           </section>
 

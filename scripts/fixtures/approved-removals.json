@@ -4284,5 +4284,44 @@
     ],
     "reason": "Bryen 2026-12-03: disputed fact settled from game scripts (zm_tomb_ee_main_step_7: 100 kills inside the Crazy Place, any weapon, with all 4 upgraded staffs on their pedestals; BO2 and BO3). Now \"All 4 upgraded staffs on pedestals, then 100 Crazy Place kills (achievement)\".",
     "spec": "Bryen 2026-12-03 disputed facts: game scripts, BO2 github.com/plutoniummod/t6-scripts and BO3 github.com/shiversoftdev/t7-source"
+  },
+  {
+    "text": "Place the staff on its Crazy Place pedestal and charge it with zombie kills",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/ice-staff",
+      "/maps/origins/fire-staff",
+      "/maps/origins/wind-staff",
+      "/maps/origins/lightning-staff"
+    ],
+    "reason": "Bryen 2026-12-03: disputed fact settled from game scripts (zm_tomb_main_quest: 20 charges per staff; BO2 and BO3). Now \"Place the staff on its Crazy Place pedestal and charge it with 20 zombie kills\".",
+    "spec": "Bryen 2026-12-03 disputed facts: game scripts, BO2 github.com/plutoniummod/t6-scripts and BO3 github.com/shiversoftdev/t7-source"
+  },
+  {
+    "text": "In the Crazy Place, kill about 30 zombies with the Fire Staff on the metal grates until all four cauldrons are lit",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/fire-staff"
+    ],
+    "reason": "Bryen 2026-12-03: disputed fact settled from game scripts (zm_tomb_quest_fire: 32 kills on each of the 4 grates; BO2 and BO3). Now \"In the Crazy Place, kill 32 zombies with the Fire Staff on each of the 4 metal grates until all four cauldrons are lit\".",
+    "spec": "Bryen 2026-12-03 disputed facts: game scripts, BO2 github.com/plutoniummod/t6-scripts and BO3 github.com/shiversoftdev/t7-source"
+  },
+  {
+    "text": "Upstairs in the Church, read the four lit symbols left to right; downstairs by the tank, shoot the matching torches with the Fire Staff in that order",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/fire-staff"
+    ],
+    "reason": "Bryen 2026-12-03: disputed fact settled from game scripts (zm_tomb_quest_fire: any order; each torch burns 15 seconds, and the 4 matching torches must burn at once; BO2 and BO3). Now \"Upstairs in the Church, read the four lit symbols; downstairs by the tank, shoot the 4 matching torches with the Fire Staff, all within 15 seconds\".",
+    "spec": "Bryen 2026-12-03 disputed facts: game scripts, BO2 github.com/plutoniummod/t6-scripts and BO3 github.com/shiversoftdev/t7-source"
+  },
+  {
+    "text": "Shoot all three smoking stone balls with the Wind Staff so the smoke blows toward the Excavation Site",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/wind-staff"
+    ],
+    "reason": "Bryen 2026-12-03: disputed fact settled from game scripts (zm_tomb_quest_air: the smoke turns the way the Wind Staff shot travels; BO2 and BO3). Now \"Shoot each smoking stone ball with the Wind Staff from the far side, toward the Excavation Site\".",
+    "spec": "Bryen 2026-12-03 disputed facts: game scripts, BO2 github.com/plutoniummod/t6-scripts and BO3 github.com/shiversoftdev/t7-source"
   }
 ]

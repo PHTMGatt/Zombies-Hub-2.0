@@ -38,7 +38,7 @@ const WindStaff = () => {
               <li>Place the Gramophone at the Wind Tunnel (Gen 4) to open the Crazy Place</li>
               <li>In the Crazy Place, shoot the four rings above the portal with the Wind Staff until they match the code</li>
               <li>
-                Shoot all three smoking stone balls with the Wind Staff so the smoke blows toward the Excavation Site
+                Shoot each smoking stone ball with the Wind Staff from the far side, toward the Excavation Site
                 <ul className="spot-list">
                   <li>Gen 4: between the generator and the Wind Tunnel</li>
                   <li>Gen 5: through the window left of Stamin-Up</li>
@@ -47,7 +47,7 @@ const WindStaff = () => {
               </li>
               <li>Rotate the Excavation Site rings until all four are yellow</li>
               <li>Shoot the yellow orb with the Wind Staff</li>
-              <li>Place the staff on its Crazy Place pedestal and charge it with zombie kills</li>
+              <li>Place the staff on its Crazy Place pedestal and charge it with 20 zombie kills</li>
             </ul>
           </section>
         </div>
