@@ -13,25 +13,24 @@ const FireStaff = () => {
               <img src={ReviveIcon} className="revive-icon" alt="Revive Icon" /> Fire Staff Parts
             </h2>
             <ul>
-              <li>Part 1: Dropped by Panzer at round 8</li>
-              <li>Part 2: In the tank path at Church — jump off to reach it</li>
-              <li>Part 3: In the tank path at spawn — jump off to reach it</li>
-              <li>Red Record: Near tank station or church</li>
+              <li>Part 1: Dropped by the first Panzer (round 8)</li>
+              <li>Part 2: Reward chest beside Generator 6 — power Gen 6 to open it</li>
+              <li>Part 3: Shoot down the flaming plane over the Excavation Site (once the Church path is open); the part lands by the scaffolding</li>
+              <li>Red Record: Church — downstairs by the tank, upstairs on the benches, or on a box at Gen 6</li>
               <li>Gramophone: Inside Excavation Site</li>
             </ul>
           </section>
 
           <section className="staff-section">
             <h2>
-              <img src={ReviveIcon} className="revive-icon" alt="Revive Icon" /> Crazy Place Puzzle
+              <img src={ReviveIcon} className="revive-icon" alt="Revive Icon" /> Cauldrons & Torch Code
             </h2>
             <ul>
-              <li>Go through Fire Tunnel with Gramophone</li>
-              <li>Place Gramophone on red pedestal and enter the portal</li>
-              <li>Shoot the correct fire symbols on the wall</li>
-              <li>Use code: 11 - 5 - 9 - 7 - 6 - 3 - 4</li>
+              <li>Place the Gramophone at the Fire Tunnel (between Gen 1 and Gen 3) to open the Crazy Place</li>
+              <li>In the Crazy Place, kill about 30 zombies with the Fire Staff on the metal grates until all four cauldrons are lit</li>
+              <li>Upstairs in the Church, read the four lit symbols left to right; downstairs by the tank, shoot the matching torches with the Fire Staff in that order</li>
             </ul>
-            <img src={FireCode} alt="Fire Staff Code" className="fire-code" />
+            <img src={FireCode} alt="Fire Staff code: church symbols and their torch numbers 11, 5, 9, 7, 6, 3 and the blood-marked torch (4)" className="fire-code" />
           </section>
         </div>
 
@@ -41,12 +40,9 @@ const FireStaff = () => {
               <img src={ReviveIcon} className="revive-icon" alt="Revive Icon" /> Fire Staff Upgrade
             </h2>
             <ul>
-              <li>Fill four fire cauldrons in Agartha with zombie souls</li>
-              <li>Return to the Excavation Site</li>
-              <li>Turn all rings to RED using the levers</li>
-              <li>Shoot the glowing orb beneath with Fire Staff</li>
-              <li>Return to Crazy Place and place the staff on red pedestal</li>
-              <li>Kill zombies nearby to upgrade the staff</li>
+              <li>Rotate the Excavation Site rings until all four are red</li>
+              <li>Shoot the red orb with the Fire Staff</li>
+              <li>Place the staff on its Crazy Place pedestal and charge it with zombie kills</li>
             </ul>
           </section>
         </div>

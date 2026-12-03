@@ -17,7 +17,7 @@ const IceStaff = () => {
               <li>2nd Part: Random dig spot while it’s snowing (Middle Area)</li>
               <li>3rd Part: Random dig spot while it’s snowing (Church Area)</li>
               <li>Gramophone: Inside the middle excavation site</li>
-              <li>Blue Record: In the Ice Tunnel (Right of Church, Gen 6)</li>
+              <li>Blue Record: Inside the Tank Station building (Gen 2)</li>
             </ul>
           </section>
 
@@ -26,11 +26,10 @@ const IceStaff = () => {
               <img src={ReviveIcon} className="revive-icon" alt="Revive Icon" /> Crazy Place & Code
             </h2>
             <ul>
-              <li>Place the Gramophone at the Ice Tunnel (Right of Church, Gen 6)</li>
-              <li>Enter The Crazy Place</li>
-              <li>Shoot the Ice Code with Ice Staff</li>
+              <li>Place the Gramophone at the Ice Tunnel (Right of Church, Gen 6) to open the Crazy Place</li>
+              <li>With the Ice Staff, shoot the ceiling stone that matches the symbol on the wall; repeat until solved</li>
             </ul>
-            <img src={IceIcon} alt="Ice Code" className="ice-icon" />
+            <img src={IceIcon} alt="Ice Code: each wall symbol and its matching ceiling stone" className="ice-icon" />
           </section>
         </div>
 
@@ -40,13 +39,17 @@ const IceStaff = () => {
               <img src={ReviveIcon} className="revive-icon" alt="Revive Icon" /> Ice Staff Upgrade
             </h2>
             <ul>
-              <li>Go back to the main map</li>
-              <li>Freeze the 3 dripping gravestones with the Ice Staff, then break them</li>
-              <li>Enter the bottom of the Excavation Site</li>
-              <li>Rotate the rings using levers until they are all BLUE</li>
-              <li>Use the Ice Staff to shoot the blue orb at the bottom</li>
-              <li>Go back to the Crazy Place and place the Ice Staff on the blue pedestal</li>
-              <li>Kill zombies near the pedestal until the staff is upgraded</li>
+              <li>
+                Shoot all three tombstones with the Ice Staff, then destroy them with a bullet-based weapon
+                <ul className="spot-list">
+                  <li>Gen 4: mud pit beside the generator, outside the map</li>
+                  <li>Gen 4: next mud pit over, at the base of the Excavation Site</li>
+                  <li>Gen 2: mud behind the Tank Station, by the giant robot hand</li>
+                </ul>
+              </li>
+              <li>Rotate the Excavation Site rings until all four are blue</li>
+              <li>Shoot the blue orb with the Ice Staff</li>
+              <li>Place the staff on its Crazy Place pedestal and charge it with zombie kills</li>
             </ul>
           </section>
         </div>
