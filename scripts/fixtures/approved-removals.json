@@ -4161,5 +4161,540 @@
     "layer": "data",
     "reason": "Gorod: merged into the egg step's ordered route, which keeps every fact once: \"Warm it in the Dragon Command nest — dragon fire or a Dragon Strike\", \"Incubator (Hatchery basement) — charge it with zombie souls\", \"Spawn tombstone — once the egg cools: Gauntlet of Siegfried\". Bryen 2026-12-03: no repeated instructions.",
     "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Buildables",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi",
+      "/maps/gorod-krovi/trophies",
+      "/maps/gorod-krovi/valves",
+      "/maps/gorod-krovi/buildables",
+      "/maps/gorod-krovi/boss"
+    ],
+    "reason": "Gorod: old tab label. Love and War needs no Gear tab: its three builds are steps 1-4 of the main guide, and /buildables now lands on step 1. Nav chrome, not a fact.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Gear + Buildables",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi"
+    ],
+    "reason": "Gorod: link to the removed Gear tab (its facts are steps 1-4 on the same page). Link chrome.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Armory part",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi"
+    ],
+    "reason": "Gorod: progress-checklist labels (chrome). The shield step still shows \"One part per area: Armory · Infirmary · Operations Bunker / Department Store\" and \"Build: Operations Bunker workbench\".",
+    "spec": "decision:no-step-details:2026-11-17 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Infirmary part",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi"
+    ],
+    "reason": "Gorod: progress-checklist labels (chrome). The shield step still shows \"One part per area: Armory · Infirmary · Operations Bunker / Department Store\" and \"Build: Operations Bunker workbench\".",
+    "spec": "decision:no-step-details:2026-11-17 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Bunker / Dept. Store part",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi"
+    ],
+    "reason": "Gorod: progress-checklist labels (chrome). The shield step still shows \"One part per area: Armory · Infirmary · Operations Bunker / Department Store\" and \"Build: Operations Bunker workbench\".",
+    "spec": "decision:no-step-details:2026-11-17 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Shield built",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi"
+    ],
+    "reason": "Gorod: progress-checklist labels (chrome). The shield step still shows \"One part per area: Armory · Infirmary · Operations Bunker / Department Store\" and \"Build: Operations Bunker workbench\".",
+    "spec": "decision:no-step-details:2026-11-17 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Not working?",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi"
+    ],
+    "reason": "Gorod: section labels (chrome). The lines under them are still on the guide: the shield's part-spawn note and the three run notes (solo or co-op, Ray Gun Mark 3, 115 minutes) at the top.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Before you start",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi"
+    ],
+    "reason": "Gorod: section labels (chrome). The lines under them are still on the guide: the shield's part-spawn note and the three run notes (solo or co-op, Ray Gun Mark 3, 115 minutes) at the top.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Keep the Guard of Fafnir / Dragon Shield available throughout the run; it is required for the egg and trophy progression.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi"
+    ],
+    "reason": "Gorod: repeat of the shield step on the same page: \"Build the Dragon Shield and keep it all run — the egg and a trophy need it.\" and \"The shield is required for the egg progression and one of the silver trophies.\" Bryen 2026-12-03: no repeats.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Keep the two most location-heavy parts of Love and War in one focused reference instead of burying them inside the main run.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/trophies"
+    ],
+    "reason": "Gorod: page blurbs, kicker labels, toggle buttons and chip counts (chrome). Both lists are now on screen together under \"Six silver trophies\" and \"S.O.P.H.I.A. challenges\"; every trophy method, objective, rule and tip stays.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Recognize the task, then execute",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/trophies"
+    ],
+    "reason": "Gorod: page blurbs, kicker labels, toggle buttons and chip counts (chrome). Both lists are now on screen together under \"Six silver trophies\" and \"S.O.P.H.I.A. challenges\"; every trophy method, objective, rule and tip stays.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Each card gives you the objective and the one thing most likely to make the challenge fail.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/trophies"
+    ],
+    "reason": "Gorod: page blurbs, kicker labels, toggle buttons and chip counts (chrome). Both lists are now on screen together under \"Six silver trophies\" and \"S.O.P.H.I.A. challenges\"; every trophy method, objective, rule and tip stays.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Challenge Board",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/trophies"
+    ],
+    "reason": "Gorod: page blurbs, kicker labels, toggle buttons and chip counts (chrome). Both lists are now on screen together under \"Six silver trophies\" and \"S.O.P.H.I.A. challenges\"; every trophy method, objective, rule and tip stays.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Six Trophies",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/trophies"
+    ],
+    "reason": "Gorod: page blurbs, kicker labels, toggle buttons and chip counts (chrome). Both lists are now on screen together under \"Six silver trophies\" and \"S.O.P.H.I.A. challenges\"; every trophy method, objective, rule and tip stays.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Silver Trophies",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/trophies"
+    ],
+    "reason": "Gorod: page blurbs, kicker labels, toggle buttons and chip counts (chrome). Both lists are now on screen together under \"Six silver trophies\" and \"S.O.P.H.I.A. challenges\"; every trophy method, objective, rule and tip stays.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Important",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/trophies"
+    ],
+    "reason": "Gorod: page blurbs, kicker labels, toggle buttons and chip counts (chrome). Both lists are now on screen together under \"Six silver trophies\" and \"S.O.P.H.I.A. challenges\"; every trophy method, objective, rule and tip stays.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Tip:",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/trophies"
+    ],
+    "reason": "Gorod: page blurbs, kicker labels, toggle buttons and chip counts (chrome). Both lists are now on screen together under \"Six silver trophies\" and \"S.O.P.H.I.A. challenges\"; every trophy method, objective, rule and tip stays.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "6 trophies",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/trophies"
+    ],
+    "reason": "Gorod: page blurbs, kicker labels, toggle buttons and chip counts (chrome). Both lists are now on screen together under \"Six silver trophies\" and \"S.O.P.H.I.A. challenges\"; every trophy method, objective, rule and tip stays.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "6 challenges",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/trophies"
+    ],
+    "reason": "Gorod: page blurbs, kicker labels, toggle buttons and chip counts (chrome). Both lists are now on screen together under \"Six silver trophies\" and \"S.O.P.H.I.A. challenges\"; every trophy method, objective, rule and tip stays.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "01",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/trophies"
+    ],
+    "reason": "Gorod: zero-padded trophy numbers; the trophies are still numbered 1-6 on silver medallions (CSS counter).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "02",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/trophies"
+    ],
+    "reason": "Gorod: zero-padded trophy numbers; the trophies are still numbered 1-6 on silver medallions (CSS counter).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "03",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/trophies"
+    ],
+    "reason": "Gorod: zero-padded trophy numbers; the trophies are still numbered 1-6 on silver medallions (CSS counter).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "04",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/trophies"
+    ],
+    "reason": "Gorod: zero-padded trophy numbers; the trophies are still numbered 1-6 on silver medallions (CSS counter).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "05",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/trophies"
+    ],
+    "reason": "Gorod: zero-padded trophy numbers; the trophies are still numbered 1-6 on silver medallions (CSS counter).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "06",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/trophies"
+    ],
+    "reason": "Gorod: zero-padded trophy numbers; the trophies are still numbered 1-6 on silver medallions (CSS counter).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Randomized challenge order",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/trophies"
+    ],
+    "reason": "Gorod: repeats of the rule shown once at the top of the challenge list: \"The first five challenge types can appear in a different order. The Group 935 keycard lockdown always comes last after those five are complete.\" Bryen 2026-12-03: no repeats.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "This challenge always comes last after the other five are complete.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/trophies"
+    ],
+    "reason": "Gorod: repeats of the rule shown once at the top of the challenge list: \"The first five challenge types can appear in a different order. The Group 935 keycard lockdown always comes last after those five are complete.\" Bryen 2026-12-03: no repeats.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Choose where the green light starts and where the Master Code Cylinder is located. The solver returns the five valve settings for that game.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/valves"
+    ],
+    "reason": "Gorod: page blurb, chip labels and callout label (chrome). The solver's own fields say what to choose (\"Green light starts at\", \"Master Cylinder is at\") and the result lists the five settings.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Randomized puzzle",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/valves"
+    ],
+    "reason": "Gorod: page blurb, chip labels and callout label (chrome). The solver's own fields say what to choose (\"Green light starts at\", \"Master Cylinder is at\") and the result lists the five settings.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "5 settings",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/valves"
+    ],
+    "reason": "Gorod: page blurb, chip labels and callout label (chrome). The solver's own fields say what to choose (\"Green light starts at\", \"Master Cylinder is at\") and the result lists the five settings.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "S.O.P.H.I.A. setup",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/valves"
+    ],
+    "reason": "Gorod: page blurb, chip labels and callout label (chrome). The solver's own fields say what to choose (\"Green light starts at\", \"Master Cylinder is at\") and the result lists the five settings.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "What to look for",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/valves"
+    ],
+    "reason": "Gorod: page blurb, chip labels and callout label (chrome). The solver's own fields say what to choose (\"Green light starts at\", \"Master Cylinder is at\") and the result lists the five settings.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Find the valve with the green light, then find the air-vent location holding the Master Code Cylinder. Those two locations are the only inputs the solver needs.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/valves"
+    ],
+    "reason": "Gorod: reworded with the CoD Wiki's own terms (notes 2026-11-26): \"Note which valve is lit green. Never touch the whistling valve: it holds the Master Code Cylinder.\" Same two inputs, plus the do-not-touch rule.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Quest Gear",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "reason": "Gorod: old Gear page title, blurb and kickers (chrome). The page is gone; its three builds are steps 1, 2 and 4 of the main guide, where /buildables now lands.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Buildables + Gear",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "reason": "Gorod: old Gear page title, blurb and kickers (chrome). The page is gone; its three builds are steps 1, 2 and 4 of the main guide, where /buildables now lands.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Only the equipment that matters to Love and War. Find the piece you need, build it, and get back to the run.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "reason": "Gorod: old Gear page title, blurb and kickers (chrome). The page is gone; its three builds are steps 1, 2 and 4 of the main guide, where /buildables now lands.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Required Gear",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "reason": "Gorod: old Gear page title, blurb and kickers (chrome). The page is gone; its three builds are steps 1, 2 and 4 of the main guide, where /buildables now lands.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Quest Assembly",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "reason": "Gorod: old Gear page title, blurb and kickers (chrome). The page is gone; its three builds are steps 1, 2 and 4 of the main guide, where /buildables now lands.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Quest Specialist",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "reason": "Gorod: old Gear page title, blurb and kickers (chrome). The page is gone; its three builds are steps 1, 2 and 4 of the main guide, where /buildables now lands.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Guard of Fafnir (Dragon Shield)",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "reason": "Gorod: the shield build, kept once on main guide step 1 \"Guard of Fafnir\": \"Build the Dragon Shield…\", \"One part per area: Armory · Infirmary · Operations Bunker / Department Store\", \"Build: Operations Bunker workbench\".",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Collect one shield part from the Armory area.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "reason": "Gorod: the shield build, kept once on main guide step 1 \"Guard of Fafnir\": \"Build the Dragon Shield…\", \"One part per area: Armory · Infirmary · Operations Bunker / Department Store\", \"Build: Operations Bunker workbench\".",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Collect one shield part from the Infirmary area.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "reason": "Gorod: the shield build, kept once on main guide step 1 \"Guard of Fafnir\": \"Build the Dragon Shield…\", \"One part per area: Armory · Infirmary · Operations Bunker / Department Store\", \"Build: Operations Bunker workbench\".",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Collect the final shield part from the Operations Bunker / Department Store area.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "reason": "Gorod: the shield build, kept once on main guide step 1 \"Guard of Fafnir\": \"Build the Dragon Shield…\", \"One part per area: Armory · Infirmary · Operations Bunker / Department Store\", \"Build: Operations Bunker workbench\".",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Build the completed Guard of Fafnir at the Operations Bunker workbench.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "reason": "Gorod: the shield build, kept once on main guide step 1 \"Guard of Fafnir\": \"Build the Dragon Shield…\", \"One part per area: Armory · Infirmary · Operations Bunker / Department Store\", \"Build: Operations Bunker workbench\".",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Dragon Network Controller",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "reason": "Gorod: the network build, kept once on main guide step 2 \"Power + Dragon Network\" (Code cylinder → terminal: Blue Dragon Command, Yellow Supply Depot, Red Tank Factory; Install: Generator by Mule Kick (Operations Bunker)) and step 3 (fly to the Hatchery / Pack-a-Punch area).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Complete the blue Code Cylinder Groph Module defense from Dragon Command.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "reason": "Gorod: the network build, kept once on main guide step 2 \"Power + Dragon Network\" (Code cylinder → terminal: Blue Dragon Command, Yellow Supply Depot, Red Tank Factory; Install: Generator by Mule Kick (Operations Bunker)) and step 3 (fly to the Hatchery / Pack-a-Punch area).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Complete the yellow Code Cylinder Groph Module defense from Supply Depot.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "reason": "Gorod: the network build, kept once on main guide step 2 \"Power + Dragon Network\" (Code cylinder → terminal: Blue Dragon Command, Yellow Supply Depot, Red Tank Factory; Install: Generator by Mule Kick (Operations Bunker)) and step 3 (fly to the Hatchery / Pack-a-Punch area).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Complete the red Code Cylinder Groph Module defense from Tank Factory.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "reason": "Gorod: the network build, kept once on main guide step 2 \"Power + Dragon Network\" (Code cylinder → terminal: Blue Dragon Command, Yellow Supply Depot, Red Tank Factory; Install: Generator by Mule Kick (Operations Bunker)) and step 3 (fly to the Hatchery / Pack-a-Punch area).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Install all three recovered parts into the generator in the Operations Bunker / Mule Kick area.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "reason": "Gorod: the network build, kept once on main guide step 2 \"Power + Dragon Network\" (Code cylinder → terminal: Blue Dragon Command, Yellow Supply Depot, Red Tank Factory; Install: Generator by Mule Kick (Operations Bunker)) and step 3 (fly to the Hatchery / Pack-a-Punch area).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Completing this assembly enables the dragon network so you can ride to the Hatchery / Pack-a-Punch area.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "reason": "Gorod: the network build, kept once on main guide step 2 \"Power + Dragon Network\" (Code cylinder → terminal: Blue Dragon Command, Yellow Supply Depot, Red Tank Factory; Install: Generator by Mule Kick (Operations Bunker)) and step 3 (fly to the Hatchery / Pack-a-Punch area).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Shoot down the Dragon Egg in the Hatchery and place it in a nest.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "reason": "Gorod: an older, vaguer copy of the egg (\"the required rounds\", an \"egg lockdown\" no source names). Main guide step 4 keeps the sourced route (CoD Wiki notes 2026-11-26: nest under dragon fire → wait one round → napalm / penetration / melee trials → Hatchery incubator → spawn tombstone); the Gauntlet's later uses stay on the safe trophy and the Groph Module Drop challenge.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Let the dragon breathe on the egg, wait the required rounds, then pick it back up.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "reason": "Gorod: an older, vaguer copy of the egg (\"the required rounds\", an \"egg lockdown\" no source names). Main guide step 4 keeps the sourced route (CoD Wiki notes 2026-11-26: nest under dragon fire → wait one round → napalm / penetration / melee trials → Hatchery incubator → spawn tombstone); the Gauntlet's later uses stay on the safe trophy and the Groph Module Drop challenge.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Fill the egg with Napalm Zombie kills, penetration multi-kills, then melee kills.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "reason": "Gorod: an older, vaguer copy of the egg (\"the required rounds\", an \"egg lockdown\" no source names). Main guide step 4 keeps the sourced route (CoD Wiki notes 2026-11-26: nest under dragon fire → wait one round → napalm / penetration / melee trials → Hatchery incubator → spawn tombstone); the Gauntlet's later uses stay on the safe trophy and the Groph Module Drop challenge.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Complete the Hatchery egg lockdown, wait the required rounds, then place the finished egg at spawn to receive the Gauntlet.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "reason": "Gorod: an older, vaguer copy of the egg (\"the required rounds\", an \"egg lockdown\" no source names). Main guide step 4 keeps the sourced route (CoD Wiki notes 2026-11-26: nest under dragon fire → wait one round → napalm / penetration / melee trials → Hatchery incubator → spawn tombstone); the Gauntlet's later uses stay on the safe trophy and the Groph Module Drop challenge.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "The Gauntlet is used later for the final trophy and the Groph Module drop challenge.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "reason": "Gorod: an older, vaguer copy of the egg (\"the required rounds\", an \"egg lockdown\" no source names). Main guide step 4 keeps the sourced route (CoD Wiki notes 2026-11-26: nest under dragon fire → wait one round → napalm / penetration / melee trials → Hatchery incubator → spawn tombstone); the Gauntlet's later uses stay on the safe trophy and the Groph Module Drop challenge.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Final Battle",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/boss"
+    ],
+    "reason": "Gorod: kicker and label (chrome).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Recommended:",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/boss"
+    ],
+    "reason": "Gorod: kicker and label (chrome).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Two phases. Bring a fresh shield, strong perks, and preferably a Pack-a-Punched Ray Gun Mark 3.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/boss"
+    ],
+    "reason": "Gorod: the loadout, kept once on main guide step 9 \"Bring: Strong perks · PaP Ray Gun Mark 3 · Fresh shield · In Plain Sight\"; the two phases are the Boss tab's two sections.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Fresh Shield",
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/boss"
+    ],
+    "reason": "Gorod: the loadout, kept once on main guide step 9 \"Bring: Strong perks · PaP Ray Gun Mark 3 · Fresh shield · In Plain Sight\"; the two phases are the Boss tab's two sections.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
   }
 ]
