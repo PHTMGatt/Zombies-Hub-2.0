@@ -25,8 +25,8 @@ const MAIN_STEPS = [
   ['Ascend from Darkness:', 'Place staffs inside robots: Lightning to spawn (Thor), Wind to Middle (Odin), Ice to Church (Freya)'],
   ['Rain Fire:', 'Obtain Air Strike Monkeys.', 'Enter accessible robot and press red button, then throw air-strike at Gen5'],
   ['Unleash the Horde:', 'Obtain Maxis Drone and throw it into the hole.', 'Kill 10 to 15 Panzer Soldiers'],
+  ['Skewer the Winged Beast:', 'In Zombie Blood, shoot down the plane, then kill its pilot (clockwise runner)'],
   ['Wield a Fist of Iron:', 'Punch white-arm zombies under Pack-a-Punch until rock drops'],
-  ['Skewer the Winged Beast:', 'Kill the zombie while in Zombie Blood mode (clockwise runner)'],
   ['Raise Hell:', 'Enter Agartha and get 50–100 kills with Thunder Fists (achievement)'],
   ['Freedom:', 'If you want the cutscene, throw Maxis into the sky while in Agartha'],
 ];
