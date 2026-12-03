@@ -3764,15 +3764,6 @@
     "spec": "Bryen 2026-11-29 Lightning switches"
   },
   {
-    "text": "Turn counts assume the switch is still in its untouched match-start position. If you already interacted with it, ignore the count and use the final arrow.",
-    "layer": "rendered",
-    "routes": [
-      "/maps/origins/speed-run/lightning"
-    ],
-    "reason": "Bryen 2026-11-29: switch starts are random ('Use random starts'). The notes Bryen pasted say not to rely on a fixed number of presses.",
-    "spec": "Bryen 2026-11-29 Lightning switches"
-  },
-  {
     "text": "Practice turns",
     "layer": "rendered",
     "routes": [
@@ -4248,5 +4239,14 @@
     ],
     "reason": "Weapon requirement added: \"purify it with melee kills in church\" (ee/origins.md: melee kills clean the tablet).",
     "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Practice turns",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/lightning-staff"
+    ],
+    "reason": "The old redesign's Practice button on the switch board (\"Switch Positions / Final positions / Practice turns\"). Bryen removed it from the board on 2026-11-29 because the dials are always tappable; the OG Lightning Staff page's own switches (LightningSwitches.jsx) are always tappable too. Not caught then: content-browser-smoke stopped at the Speed Run Lightning \"×\" failure before it reached this route.",
+    "spec": "Bryen 2026-11-29 Lightning switches; Bryen 2026-12-03: resolve the Speed Run failure"
   }
 ]

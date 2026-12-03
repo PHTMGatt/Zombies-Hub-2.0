@@ -3,10 +3,8 @@ import { Link } from 'react-router-dom';
 import LightningSwitchBoard from '../../components/LightningSwitchBoard';
 import SwitchDial, { DIRECTION_ANGLE } from '../../components/SwitchDial';
 import originsSpeedRun from '../../../../../shared/data/originsSpeedRun';
-import {
-  originsLightningSwitchRoute,
-  originsLightningSwitchVerification,
-} from '../../../../../shared/data/originsLightning';
+import { originsLightningSwitchRoute } from '../../../../../shared/data/originsLightning';
+import { SWITCH_PRESSES, SWITCH_PRESS_RULE } from '../../data/lightningSwitchPresses';
 import { switchWhen } from './routePlan';
 
 const hildaless = originsSpeedRun.hildalessLightning;
@@ -18,7 +16,7 @@ export default function SpeedRunLightning() {
       <p className="speedrun-glance" role="group" aria-label="All seven switches at a glance">
         {originsLightningSwitchRoute.map((item) => (
           <span key={item.id}>
-            {item.shortLabel} <strong>{item.arrow}</strong>
+            {item.shortLabel} <strong>×{SWITCH_PRESSES[item.id]} {item.arrow}</strong>
           </span>
         ))}
       </p>
@@ -46,7 +44,7 @@ export default function SpeedRunLightning() {
             </li>
           ))}
         </ol>
-        <p className="speedrun-fineprint">{originsLightningSwitchVerification.clickRule}</p>
+        <p className="speedrun-fineprint">{SWITCH_PRESS_RULE}</p>
       </section>
 
       <section className="speedrun-card speedrun-card--alt">

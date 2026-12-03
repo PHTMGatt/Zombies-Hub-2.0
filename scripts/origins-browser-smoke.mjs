@@ -125,11 +125,19 @@ try {
     assert.equal(await page.locator('.lightning-switches__unlocked').count(), 0, 'no Speed Run link before the switches are set');
     const dials = page.locator('.lightning-switch');
     assert.equal(await dials.count(), 7, 'the Lightning Staff page has seven switches');
-    // Random starts can, rarely, be solved already: turn one away so a tap always finishes it.
-    if (await page.locator('.lightning-switch:not(.is-set)').count() === 0) await dials.first().click();
-    for (const dial of await dials.all()) {
-      for (let tap = 0; tap < 3 && !(await dial.getAttribute('class')).includes('is-set'); tap += 1) await dial.click();
-      assert((await dial.getAttribute('class')).includes('is-set'), 'a switch is set within three clockwise turns');
+    // The switches start where the game starts them (zm_tomb_quest_elec.gsc, the same in BO2 and BO3), so none is set
+    // and each needs exactly the game's presses. Reset goes back to those starts.
+    const PRESSES = [['Spawn', 2], ['Gen 2', 3], ['Gen 4', 2], ['Gen 5', 3], ['Excavation', 3], ['Downstairs Church', 2], ['Upstairs Church', 1]];
+    assert.equal(await page.locator('.lightning-switch.is-set').count(), 0, 'no switch is set where the game starts them');
+    await dials.first().click();
+    await page.getByRole('button', { name: 'Reset' }).click();
+    for (const [index, [label, presses]] of PRESSES.entries()) {
+      const dial = dials.nth(index);
+      assert.equal((await dial.getAttribute('aria-label')).split(':')[0], label, `switch ${index + 1} is ${label}`);
+      for (let tap = 1; tap <= presses; tap += 1) {
+        await dial.click();
+        assert.equal((await dial.getAttribute('class')).includes('is-set'), tap === presses, `${label} is set after exactly ${presses} presses (press ${tap})`);
+      }
     }
     await page.locator('.lightning-switches__unlocked').click();
     await page.locator('.speedrun-tabs').waitFor();
@@ -138,6 +146,8 @@ try {
     // The switch strip is named for screen readers, and its demo link is a full tap target.
     await page.goto(`${base}/maps/origins/speed-run/lightning`, { waitUntil: 'networkidle' });
     assert.equal(await page.getByRole('group', { name: 'All seven switches at a glance' }).count(), 1, 'the switch strip is a named group');
+    const glance = await page.getByRole('group', { name: 'All seven switches at a glance' }).locator('span').allTextContents();
+    assert.deepEqual(glance.map((text) => text.replace(/\s+/g, ' ').trim()), ['Spawn ×2 →', 'Gen 2 ×3 ↑', 'Gen 5 ×3 ↑', 'Gen 4 ×2 ↓', 'Church Lower ×2 ←', 'Church Upper ×1 ↓', 'Excavation ×3 ↓'], 'the strip gives each switch its presses from the match start');
     assert((await page.locator('.speedrun-alt-foot a').boundingBox()).height >= 44, 'the hildaless demo link is a 44px target');
     for (const route of ['/maps/origins/speed-run/prep', '/maps/origins/speed-run/lightning', '/maps/origins/speed-run']) {
       await page.goto(`${base}${route}`, { waitUntil: 'networkidle' });

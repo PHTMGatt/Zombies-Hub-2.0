@@ -1,10 +1,13 @@
 import React, { useId } from 'react';
+import { SWITCH_PRESSES } from '../data/lightningSwitchPresses';
 
 // Clockwise degrees (screen space) that turn the base drawing — rounded end pointing right — to each direction.
 export const DIRECTION_ANGLE = { Right: 0, Down: 90, Left: 180, Up: 270 };
 
-// Each switch starts in a random direction (Bryen's decision, 2026-11-29), and each press turns it 90 degrees
-// clockwise. It is set when it points in its final direction, never after a fixed number of presses.
+// Each press turns a switch 90 degrees clockwise; it is set when it points in its final direction.
+// The game starts every switch in a fixed place (../data/lightningSwitchPresses.js): that many presses short of set.
+export const gameStartAngle = (item) => (((DIRECTION_ANGLE[item.direction] - SWITCH_PRESSES[item.id] * 90) % 360) + 360) % 360;
+// The Speed Run map still starts its switches in random directions (Speed Run v2, waiting on Bryen's GOOD/BAD).
 export const randomAngle = () => Math.floor(Math.random() * 4) * 90;
 export const isSet = (item, angle) => (angle - DIRECTION_ANGLE[item.direction]) % 360 === 0;
 

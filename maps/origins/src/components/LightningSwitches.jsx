@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import SwitchDial, { isSet, randomAngle } from './SwitchDial';
+import SwitchDial, { gameStartAngle, isSet } from './SwitchDial';
 import { playSet, playTurn } from './switchSounds';
 import { useSpeedrunUnlock } from './speedrunUnlock';
 import { originsLightningSwitches } from '../../../../shared/data/originsLightning';
@@ -17,7 +17,8 @@ const SWITCHES = [
   ['church-upstairs', 'Upstairs Church'],
 ].map(([id, label]) => ({ ...originsLightningSwitches.find((item) => item.id === id), label }));
 
-const startAngles = () => SWITCHES.map(randomAngle);
+// Every switch starts where the game starts it, so each needs exactly the game's presses; Reset goes back there.
+const startAngles = () => SWITCHES.map(gameStartAngle);
 
 export default function LightningSwitches({ id }) {
   const { unlocked, unlock } = useSpeedrunUnlock();
