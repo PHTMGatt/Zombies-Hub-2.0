@@ -3789,5 +3789,464 @@
     ],
     "reason": "Bryen 2026-11-29: \"THE SPEED RUN IS ITS OWN SEPERATE GUIDE NEEDS TO LOOK LIEK AND FEEL LIKE IT ITS SPERATE\". Origins header/tab text, not a guide fact.",
     "spec": "Bryen 2026-11-29 Z-S2 Speed Run own guide"
+  },
+  {
+    "text": "1-3-6",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/lightning-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. The chords repeated the Piano Code Chart beside them (\"Use code: 1-3-6 / 3-5-7 / 2-4-6\"); they stay in the chart and in its alt text.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "3-5-7",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/lightning-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. The chords repeated the Piano Code Chart beside them (\"Use code: 1-3-6 / 3-5-7 / 2-4-6\"); they stay in the chart and in its alt text.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "2-4-6",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/lightning-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. The chords repeated the Piano Code Chart beside them (\"Use code: 1-3-6 / 3-5-7 / 2-4-6\"); they stay in the chart and in its alt text.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Go back to the main map",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/ice-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. Travel only.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Enter the bottom of the Excavation Site",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/ice-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. Travel only; \"Rotate the Excavation Site rings until all four are blue\" keeps the place.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Enter The Crazy Place",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/ice-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. Travel only; merged into \"Place the Gramophone at the Ice Tunnel (Right of Church, Gen 6) to open the Crazy Place\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Freeze the 3 dripping gravestones with the Ice Staff, then break them",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/ice-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. Replaced by Bryen's own wording \"Shoot all three tombstones with the Ice Staff, then destroy them with a bullet-based weapon\" with the three spots listed underneath (Accelerated Ideas Ice Staff, BO3; gamecreationblueprint, BO2).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Rotate the rings using levers until they are all BLUE",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/ice-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. Bryen's wording: \"Rotate the Excavation Site rings until all four are blue\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Use the Ice Staff to shoot the blue orb at the bottom",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/ice-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. Bryen's wording: \"Shoot the blue orb with the Ice Staff\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Go back to the Crazy Place and place the Ice Staff on the blue pedestal",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/ice-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. Bryen's wording: \"Place the staff on its Crazy Place pedestal and charge it with zombie kills\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Kill zombies near the pedestal until the staff is upgraded",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/ice-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. Same step as Bryen's \"…and charge it with zombie kills\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Shoot the Ice Code with Ice Staff",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/ice-staff"
+    ],
+    "reason": "Made exact: \"With the Ice Staff, shoot the ceiling stone that matches the symbol on the wall; repeat until solved\" (Accelerated Ideas Ice Staff, BO3).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Blue Record: In the Ice Tunnel (Right of Church, Gen 6)",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/ice-staff"
+    ],
+    "reason": "Wrong place, corrected to \"Blue Record: Inside the Tank Station building (Gen 2)\" (Accelerated Ideas Ice Staff, BO3: inside the building next to Generator 2; SegmentNext, BO2: a shelf in the room by the second generator). The Ice Tunnel location stays in the Crazy Place step.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Part 2: In the tank path at Church — jump off to reach it",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/fire-staff"
+    ],
+    "reason": "Wrong part (that is the Lightning Staff), corrected to \"Part 2: Reward chest beside Generator 6 — power Gen 6 to open it\" (itemlevel.net Fire Staff, BO2; Accelerated Ideas Fire Staff, BO3; SegmentNext, BO2).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Part 3: In the tank path at spawn — jump off to reach it",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/fire-staff"
+    ],
+    "reason": "Wrong part (that is the Lightning Staff), corrected to the flaming plane over the Excavation Site (itemlevel.net Fire Staff, BO2; Accelerated Ideas Fire Staff, BO3; SegmentNext, BO2).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Part 1: Dropped by Panzer at round 8",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/fire-staff"
+    ],
+    "reason": "Reworded to \"Part 1: Dropped by the first Panzer (round 8)\"; same facts.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Red Record: Near tank station or church",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/fire-staff"
+    ],
+    "reason": "Wrong place (\"tank station\" is Generator 2), corrected to its three Church spots: downstairs by the tank, upstairs on the benches, or on a box at Gen 6 (itemlevel.net Fire Staff, BO2; Accelerated Ideas Fire Staff, BO3).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Crazy Place Puzzle",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/fire-staff"
+    ],
+    "reason": "Section heading renamed \"Cauldrons & Torch Code\": the chart decodes the Church symbols into torch numbers, not a Crazy Place wall.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Go through Fire Tunnel with Gramophone",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/fire-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. Merged into \"Place the Gramophone at the Fire Tunnel (between Gen 1 and Gen 3) to open the Crazy Place\" (tunnel place: itemlevel.net, BO2).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Place Gramophone on red pedestal and enter the portal",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/fire-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. Merged into the Fire Tunnel line above.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Shoot the correct fire symbols on the wall",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/fire-staff"
+    ],
+    "reason": "Wrong place, corrected: the symbols are read upstairs in the Church and the matching torches shot downstairs by the tank with the Fire Staff (itemlevel.net Fire Staff, BO2; Accelerated Ideas Fire Staff, BO3; SegmentNext, BO2; ee/origins.md, CoD Wiki).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Use code: 11 - 5 - 9 - 7 - 6 - 3 - 4",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/fire-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. It repeated the Fire code chart beside it; the numbers stay in the chart and in its alt text.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Fill four fire cauldrons in Agartha with zombie souls",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/fire-staff"
+    ],
+    "reason": "Made exact and moved above the chart, in step order: \"In the Crazy Place, kill about 30 zombies with the Fire Staff on the metal grates until all four cauldrons are lit\" (CoD Wiki Staff of Fire via origins-revelations-audit 2026-11-14; itemlevel.net, BO2: roughly 30).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Return to the Excavation Site",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/fire-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. Travel only.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Turn all rings to RED using the levers",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/fire-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. Bryen's Ice pattern: \"Rotate the Excavation Site rings until all four are red\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Shoot the glowing orb beneath with Fire Staff",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/fire-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. Bryen's Ice pattern: \"Shoot the red orb with the Fire Staff\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Return to Crazy Place and place the staff on red pedestal",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/fire-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. Bryen's Ice pattern: \"Place the staff on its Crazy Place pedestal and charge it with zombie kills\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Kill zombies nearby to upgrade the staff",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/fire-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. Same step as \"…and charge it with zombie kills\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Yellow Record: Near Generator 5 (Stamin-Up or around wind tunnel)",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/wind-staff"
+    ],
+    "reason": "Wrong tunnel (the Wind Tunnel is at Generator 4), corrected to \"Stamin-Up or the Lightning Tunnel\" (Accelerated Ideas Wind Staff, BO3: workbench in the tunnel at Generator 5; powerupgaming Wind Staff, BO3: crates/table at the Lightning Tunnel).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Open the Wind Tunnel with the Gramophone",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/wind-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. Merged into \"Place the Gramophone at the Wind Tunnel (Gen 4) to open the Crazy Place\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Enter the Crazy Place",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/wind-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. Travel only.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Shoot the Wind Puzzle Code on the wall",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/wind-staff"
+    ],
+    "reason": "Made exact: \"In the Crazy Place, shoot the four rings above the portal with the Wind Staff until they match the code\" (Accelerated Ideas Wind Staff, BO3; SegmentNext, BO2: rotate the stone rings with the Wind Staff).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Blow the 3 smoking stone balls toward the Excavation Site with the Wind Staff",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/wind-staff"
+    ],
+    "reason": "Bryen's Ice pattern: \"Shoot all three smoking stone balls with the Wind Staff so the smoke blows toward the Excavation Site\" with the three spots listed underneath (Accelerated Ideas Wind Staff, BO3; powerupgaming Wind Staff, BO3).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Align yellow rings in Excavation Site",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/wind-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. Bryen's Ice pattern: \"Rotate the Excavation Site rings until all four are yellow\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Shoot the orb below with Wind Staff",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/wind-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. Bryen's Ice pattern: \"Shoot the yellow orb with the Wind Staff\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Place Wind Staff in pedestal and kill zombies to upgrade",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/wind-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. Bryen's Ice pattern: \"Place the staff on its Crazy Place pedestal and charge it with zombie kills\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Part 1: On the tank path, near Generator 2 (jump off)",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/lightning-staff"
+    ],
+    "reason": "Made exact: \"Tank Church → Gen 2: past Gen 4, jump right onto the wooden platform before the Gen 2 trench\" (Accelerated Ideas Lightning Staff, BO3; CoD Wiki wording in maps/origins/src/data/originsPlaces.js).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Part 2: On the tank path, near Generator 3 (jump off)",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/lightning-staff"
+    ],
+    "reason": "Wrong place, corrected to \"Tank Gen 2 → Church: jump left onto the Excavation Site scaffolding\" (Accelerated Ideas Lightning Staff, BO3; CoD Wiki via origins-revelations-audit 2026-11-14).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Part 3: Final piece also on tank route (must ride multiple times)",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/lightning-staff"
+    ],
+    "reason": "Made exact: \"Tank Gen 2 → Church: jump right onto the snowy walkway just before the Church\" (Accelerated Ideas Lightning Staff, BO3). The three lines name both tank legs, so riding more than once stays implied.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Purple Record: Near Generator 4 or on tank path",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/lightning-staff"
+    ],
+    "reason": "Made exact: \"Near Generator 4 (by Jug, or at the bottom of the Wind Tunnel)\". No source read lists a tank-path spot (Accelerated Ideas Lightning Staff, BO3; SegmentNext, BO2: near the Juggernaut).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Go through Lightning Tunnel with Gramophone",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/lightning-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. Merged into \"Place the Gramophone at the Lightning Tunnel (Gen 5) to open the Crazy Place\" (Accelerated Ideas Lightning Staff, BO3: tunnel by Generator 5).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Enter Crazy Place and solve the piano note puzzle",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/lightning-staff"
+    ],
+    "reason": "Made exact: \"In the Crazy Place, shoot the three chords from the chart on the bottom-row triangles, numbered 1–7 from the left\" (Accelerated Ideas Lightning Staff, BO3).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Use code: 1-3-6 / 3-5-7 / 2-4-6",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/lightning-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. It repeated the Piano Code Chart beside it; the chords stay in the chart and in its alt text.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Align purple lights inside Excavation Site (turn all rings)",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/lightning-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. Bryen's Ice pattern: \"Rotate the Excavation Site rings until all four are purple\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Shoot orb underneath with Lightning Staff",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/lightning-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. Bryen's Ice pattern: \"Shoot the purple orb with the Lightning Staff\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Place staff on pedestal in Crazy Place & get kills",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/lightning-staff"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant instruction. Bryen's Ice pattern: \"Place the staff on its Crazy Place pedestal and charge it with zombie kills\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Enter accessible robot and press red button, then throw air-strike at Gen5",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins"
+    ],
+    "reason": "Made exact: \"…throw air-strike on the seal behind Gen5\" (ee/origins.md, CoD Wiki: the cracked stone circle behind and right of Generator 5).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Punch white-arm zombies under Pack-a-Punch until rock drops",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins"
+    ],
+    "reason": "Count added: \"Punch 20 white-arm zombies…\" (ee/origins.md, CoD Wiki: 20 Crusaders per player).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Enter Agartha and get 50–100 kills with Thunder Fists (achievement)",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins"
+    ],
+    "reason": "Missing requirement and count fixed: \"Staffs on their Agartha pedestals, then 100 kills with Thunder Fists (achievement)\" (ee/origins.md, CoD Wiki: all 4 staffs on their Crazy Place pedestals, 100 kills).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "If you want the cutscene, throw Maxis into the sky while in Agartha",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins"
+    ],
+    "reason": "Missing action added: \"For the cutscene, throw Maxis into the sky in Agartha, then hold use on the blue rock\" (ee/origins.md, CoD Wiki: hold interact on the blue rock in the centre).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Get stone at tank station, purify with souls in church, bring back without touching mud",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins"
+    ],
+    "reason": "Weapon requirement added: \"purify it with melee kills in church\" (ee/origins.md: melee kills clean the tablet).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
   }
 ]
