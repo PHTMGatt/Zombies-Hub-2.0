@@ -19,16 +19,17 @@ const ROUTES = [
 ];
 const TABS = ['Main Guide', 'Ice Staff', 'Fire Staff', 'Wind Staff', 'Lightning Staff'];
 // The nine Main Steps in order, each with its action or actions (eleven in all; two steps hold two each).
-// 2026-12-03 Guide Writing Standard (Bryen): Rain Fire names the seal, Fist of Iron 20 kills, Raise Hell the staffs + 100 kills, Freedom the blue rock (CoD Wiki, ee/origins.md).
+// 2026-12-03 Guide Writing Standard (Bryen): Rain Fire names the seal, Fist of Iron 20 kills, Freedom the blue rock (CoD Wiki, ee/origins.md);
+// 8 Panzers and Raise Hell's staffs + 100 Crazy Place kills settled from the game scripts (zm_tomb_ee_main_step_4 / _step_7, BO2 and BO3).
 const MAIN_STEPS = [
   ['Craft All Staffs', '(Ice, Fire, Wind, Lightning)'],
   ['Secure the Keys:', 'Upgrade all staffs'],
   ['Ascend from Darkness:', 'Place staffs inside robots: Lightning to spawn (Thor), Wind to Middle (Odin), Ice to Church (Freya)'],
   ['Rain Fire:', 'Obtain Air Strike Monkeys.', 'Enter accessible robot, press red button, then throw air-strike on the seal behind Gen5'],
-  ['Unleash the Horde:', 'Obtain Maxis Drone and throw it into the hole.', 'Kill 10 to 15 Panzer Soldiers'],
+  ['Unleash the Horde:', 'Obtain Maxis Drone and throw it into the hole.', 'Kill 8 Panzer Soldiers (up to 4 at once)'],
   ['Skewer the Winged Beast:', 'In Zombie Blood, shoot down the plane, then kill its pilot (clockwise runner)'],
   ['Wield a Fist of Iron:', 'Punch 20 white-arm zombies under Pack-a-Punch until rock drops'],
-  ['Raise Hell:', 'Staffs on their Agartha pedestals, then 100 kills with Thunder Fists (achievement)'],
+  ['Raise Hell:', 'All 4 upgraded staffs on pedestals, then 100 Crazy Place kills (achievement)'],
   ['Freedom:', 'For the cutscene, throw Maxis into the sky in Agartha, then hold use on the blue rock'],
 ];
 const results = [];

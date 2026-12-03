@@ -32,11 +32,11 @@ const MainGuide = () => {
               </li>
               <li><strong>Unleash the Horde:</strong>{" "}
                 <span className="step-line">Obtain Maxis Drone and throw it into the hole.</span>{" "}
-                <span className="step-line">Kill 10 to 15 Panzer Soldiers</span>
+                <span className="step-line">Kill 8 Panzer Soldiers (up to 4 at once)</span>
               </li>
               <li><strong>Skewer the Winged Beast:</strong> In Zombie Blood, shoot down the plane, then kill its pilot (clockwise runner)</li>
               <li><strong>Wield a Fist of Iron:</strong> Punch 20 white-arm zombies under <span className="one-line">Pack-a-Punch</span> until rock drops</li>
-              <li><strong>Raise Hell:</strong> Staffs on their Agartha pedestals, then 100 kills with Thunder Fists (achievement)</li>
+              <li><strong>Raise Hell:</strong> All 4 upgraded staffs on pedestals, then 100 Crazy Place kills (achievement)</li>
               <li><strong>Freedom:</strong> For the cutscene, throw Maxis into the sky in Agartha, then hold use on the blue rock</li>
             </ol>
           </section>
@@ -46,10 +46,10 @@ const MainGuide = () => {
               <img src={SkullIcon} alt="Icon" className="revive-icon" /> Elemental Fist
             </h2>
             <ol className="guide-steps" role="list">
-              <li>Obtain Thunder Fists (fill all 4 soul boxes with 50 kills)</li>
+              <li>Obtain Thunder Fists (fill all 4 soul boxes, 30 kills each)</li>
               <li>Get stone at tank station, purify it with melee kills in church, bring back without touching mud</li>
               <li>Have all upgraded staffs</li>
-              <li>Release 10–15 Panzers</li>
+              <li>Release 8 Panzers</li>
               <li>Destroy plane in Zombie Blood mode</li>
               <li>Place Staffs in Freya, Odin, Thor</li>
               <li>Punch white-arm zombies under Pack-a-Punch and get stone (everyone must do this)</li>

@@ -4248,5 +4248,41 @@
     ],
     "reason": "The old redesign's Practice button on the switch board (\"Switch Positions / Final positions / Practice turns\"). Bryen removed it from the board on 2026-11-29 because the dials are always tappable; the OG Lightning Staff page's own switches (LightningSwitches.jsx) are always tappable too. Not caught then: content-browser-smoke stopped at the Speed Run Lightning \"×\" failure before it reached this route.",
     "spec": "Bryen 2026-11-29 Lightning switches; Bryen 2026-12-03: resolve the Speed Run failure"
+  },
+  {
+    "text": "Kill 10 to 15 Panzer Soldiers",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins"
+    ],
+    "reason": "Bryen 2026-12-03: disputed fact settled from game scripts (zm_tomb_ee_main_step_4: exactly 8 Panzers, at most 4 alive at once; BO2 and BO3). Now \"Kill 8 Panzer Soldiers (up to 4 at once)\".",
+    "spec": "Bryen 2026-12-03 disputed facts: game scripts, BO2 github.com/plutoniummod/t6-scripts and BO3 github.com/shiversoftdev/t7-source"
+  },
+  {
+    "text": "Release 10–15 Panzers",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins"
+    ],
+    "reason": "Bryen 2026-12-03: disputed fact settled from game scripts (zm_tomb_ee_main_step_4: exactly 8 Panzers; BO2 and BO3). Now \"Release 8 Panzers\".",
+    "spec": "Bryen 2026-12-03 disputed facts: game scripts, BO2 github.com/plutoniummod/t6-scripts and BO3 github.com/shiversoftdev/t7-source"
+  },
+  {
+    "text": "Obtain Thunder Fists (fill all 4 soul boxes with 50 kills)",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins"
+    ],
+    "reason": "Bryen 2026-12-03: disputed fact settled from game scripts (zm_tomb_challenges: 30 souls per box, 4 boxes; BO2 and BO3). Now \"Obtain Thunder Fists (fill all 4 soul boxes, 30 kills each)\".",
+    "spec": "Bryen 2026-12-03 disputed facts: game scripts, BO2 github.com/plutoniummod/t6-scripts and BO3 github.com/shiversoftdev/t7-source"
+  },
+  {
+    "text": "Staffs on their Agartha pedestals, then 100 kills with Thunder Fists (achievement)",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins"
+    ],
+    "reason": "Bryen 2026-12-03: disputed fact settled from game scripts (zm_tomb_ee_main_step_7: 100 kills inside the Crazy Place, any weapon, with all 4 upgraded staffs on their pedestals; BO2 and BO3). Now \"All 4 upgraded staffs on pedestals, then 100 Crazy Place kills (achievement)\".",
+    "spec": "Bryen 2026-12-03 disputed facts: game scripts, BO2 github.com/plutoniummod/t6-scripts and BO3 github.com/shiversoftdev/t7-source"
   }
 ]
