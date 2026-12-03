@@ -36,11 +36,11 @@ const LightningStaff = () => {
               <img src={ReviveIcon} className="revive-icon" alt="Revive Icon" /> Puzzle Notes
             </h2>
             <ul>
-              <li>Place the Gramophone at the Lightning Tunnel (Gen 5) to open the Crazy Place</li>
-              <li>In the Crazy Place, shoot the three chords from the chart on the bottom-row triangles, numbered 1–7 from the left</li>
-              <li>Rotate the Excavation Site rings until all four are purple</li>
-              <li>Shoot the purple orb with the Lightning Staff</li>
-              <li>Place the staff on its Crazy Place pedestal and charge it with 20 zombie kills</li>
+              <li>Shoot the three chords on the bottom-row triangles</li>
+              <li>Set all seven switches</li>
+              <li>Turn Excavation rings purple</li>
+              <li>Shoot the purple orb</li>
+              <li>Place staff on pedestal and get 20 kills</li>
             </ul>
           </section>
 

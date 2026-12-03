@@ -26,8 +26,7 @@ const IceStaff = () => {
               <img src={ReviveIcon} className="revive-icon" alt="Revive Icon" /> Crazy Place & Code
             </h2>
             <ul>
-              <li>Place the Gramophone at the Ice Tunnel (Right of Church, Gen 6) to open the Crazy Place</li>
-              <li>With the Ice Staff, shoot the ceiling stone that matches the symbol on the wall; repeat until solved</li>
+              <li>Shoot the ceiling stone that matches each wall symbol</li>
             </ul>
             <img src={IceIcon} alt="Ice Code: each wall symbol and its matching ceiling stone" className="ice-icon" />
           </section>
@@ -47,9 +46,9 @@ const IceStaff = () => {
                   <li>Gen 2: mud behind the Tank Station, by the giant robot arm</li>
                 </ul>
               </li>
-              <li>Rotate the Excavation Site rings until all four are blue</li>
-              <li>Shoot the blue orb with the Ice Staff</li>
-              <li>Place the staff on its Crazy Place pedestal and charge it with 20 zombie kills</li>
+              <li>Turn Excavation rings blue</li>
+              <li>Shoot the blue orb</li>
+              <li>Place staff on pedestal and get 20 kills</li>
             </ul>
           </section>
         </div>
