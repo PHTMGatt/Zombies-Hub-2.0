@@ -54,6 +54,7 @@ function SummoningKey() {
                 className="sk-button"
               >
                 {entry.name}
+                <span className="sk-where">{entry.where}</span>
               </button>
             ))}
           </div>

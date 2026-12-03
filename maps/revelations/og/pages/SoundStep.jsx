@@ -82,6 +82,7 @@ function SoundStep() {
                       {groupedData[area].map((spot, index) => (
                         <button key={index} onClick={() => handleClick(spot.start)}>
                           {spot.label}
+                          <span className="sk-where">{spot.where}</span>
                         </button>
                       ))}
                     </div>

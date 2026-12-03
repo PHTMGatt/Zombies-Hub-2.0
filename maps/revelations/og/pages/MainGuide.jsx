@@ -65,9 +65,20 @@ const MainGuide = () => {
           <div className="rev-step-detail">
             <h2 className="rev-step-title">{current.title}</h2>
             <p className="rev-step-text">{renderDetail(current)}</p>
+            {/* Hub (sourced 2026-12-03): steps with a hunt list their spots under the step. */}
+            {current.spots && (
+              <ul className="rev-step-spots">
+                {current.spots.map((spot) => (
+                  <li key={spot.area}><strong>{spot.area}:</strong> {spot.where}</li>
+                ))}
+              </ul>
+            )}
           </div>
-        
-          <div className="rev-step-extra">
+        </div>
+
+        {/* Hub 2026-12-03: the tips are the grid's third child (desktop: under the answer; landscape phones: full width
+            under both columns, so the sticky answer never covers them). */}
+        <div className="rev-step-extra">
   <h3 className="tip-header">Advanced EE Tips</h3>
 
   <ul className="tip-list">
@@ -90,10 +101,6 @@ const MainGuide = () => {
     </li>
   </ul>
 </div>
-
-
-
-        </div>
       </div>
     </div>
   );

@@ -249,3 +249,6 @@
   outline: 3px solid #8dd8ff;
   outline-offset: 3px;
 }
+
+/* 2026-12-03: the area name buttons were 43px; 44px tap height. */
+.rev-eggs .egg-card-button { min-height: 44px; }
