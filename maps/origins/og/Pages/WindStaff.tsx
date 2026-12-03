@@ -38,6 +38,7 @@ const WindStaff = () => {
               <li>Open the Wind Tunnel with the Gramophone</li>
               <li>Enter the Crazy Place</li>
               <li>Shoot the Wind Puzzle Code on the wall</li>
+              <li>Blow the 3 smoking stone balls toward the Excavation Site with the Wind Staff</li>
               <li>Align yellow rings in Excavation Site</li>
               <li>Shoot the orb below with Wind Staff</li>
               <li>Place Wind Staff in pedestal and kill zombies to upgrade</li>

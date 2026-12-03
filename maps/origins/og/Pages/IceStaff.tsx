@@ -41,6 +41,7 @@ const IceStaff = () => {
             </h2>
             <ul>
               <li>Go back to the main map</li>
+              <li>Freeze the 3 dripping gravestones with the Ice Staff, then break them</li>
               <li>Enter the bottom of the Excavation Site</li>
               <li>Rotate the rings using levers until they are all BLUE</li>
               <li>Use the Ice Staff to shoot the blue orb at the bottom</li>
