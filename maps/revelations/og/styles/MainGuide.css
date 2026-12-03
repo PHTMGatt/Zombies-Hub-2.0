@@ -306,3 +306,6 @@
 @media (max-width: 900px) {
   .rev-main .rev-step-spots { font-size: 1.05rem; }
 }
+
+/* 2026-12-03: the tombstone code never breaks across lines. */
+.rev-main .rev-step-text .rev-code { white-space: nowrap; }
