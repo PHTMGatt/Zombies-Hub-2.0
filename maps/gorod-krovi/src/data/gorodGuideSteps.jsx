@@ -27,7 +27,6 @@ const phase = (title) => gorodRun.find((entry) => entry.title === title);
 const lines = (entry) => [entry.summary, ...entry.details];
 const network = phase('Power + Dragon Network Controller');
 const strike = phase('Ride the Dragon + Get Dragon Strike');
-const egg = phase('Warm the Dragon Egg + Earn Siegfried');
 const valves = phase('Solve the Valve Network');
 const core = phase('Take the Power Core + Open the Boss Fight');
 const [dragon, nikolai] = gorodBossPhases;
@@ -99,16 +98,18 @@ const gorodGuideSteps = [
     title: 'Dragon Egg → Gauntlet',
     goal: 'Warm the egg, wait one round, finish three trials, incubate it, cash it in at spawn.',
     refs: [
-      { type: 'sequence', items: ['Shoot the egg down (Hatchery)', 'Warm it in the Dragon Command nest', 'Wait one round', '3 trials', 'Incubator (Hatchery basement)', 'Spawn tombstone'] },
+      // The route in order: each short step with only the detail it needs. Egg spot: CoD Wiki (green egg on the
+      // rafters by the sewer), Gameranx (broken floorboards above the chute), Accelerated Ideas (sewer entrance,
+      // look up), read 2026-11-26 / 2026-12-03. Warm, incubate and tombstone details: gorodRun.js egg phase.
+      { type: 'facts', ordered: true, items: [
+        { k: 'Shoot the egg down (Hatchery)', v: 'on the rafters above the sewer chute' },
+        { k: 'Warm it in the Dragon Command nest', v: 'dragon fire or a Dragon Strike' },
+        { k: 'Wait one round', v: '' },
+        { k: '3 trials', v: '' },
+        { k: 'Incubator (Hatchery basement)', v: 'charge it with zombie souls' },
+        { k: 'Spawn tombstone', v: 'once the egg cools: Gauntlet of Siegfried' },
+      ] },
       { type: 'chips', label: 'Three trials', items: ['Napalm / dragon-fire kills', 'Single-shot penetration multi-kills', 'Melee kills'] },
-    ],
-    how: [
-      // CoD Wiki (green egg on the rafters by the sewer), Gameranx (broken floorboards above the chute) and Accelerated
-      // Ideas (sewer entrance, look up), read 2026-11-26 / 2026-12-03.
-      'The green egg sits on the rafters above the Hatchery sewer chute: shoot it down.',
-      'Warm it with dragon fire or a Dragon Strike.',
-      egg.details.find((line) => line.startsWith('Place the trial-complete egg')),
-      egg.details.find((line) => line.startsWith('When the cooled egg is ready')),
     ],
   },
   {

@@ -1,4 +1,5 @@
-// Love and War phases the guide steps read (steps 2-5 and 9). Trophies, challenges and the boss phases have their own lists below.
+// Love and War phases the guide steps read (steps 2, 3, 5 and 9; the egg phase is the record scripts/gorod-guide-health.test.mjs checks).
+// Trophies, challenges and the boss phases have their own lists below.
 export const gorodRun = [
   {
     title: 'Power + Dragon Network Controller',

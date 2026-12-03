@@ -1,246 +1,288 @@
-.gorod-valve-page {
-  --guide-accent: #ff704d;
-  --guide-accent-soft: rgba(183, 47, 21, 0.18);
-  --guide-panel: rgba(13, 8, 7, 0.8);
-  --guide-panel-strong: rgba(10, 6, 5, 0.95);
-  --guide-border: rgba(255, 112, 77, 0.2);
-  --guide-text: #fff4ee;
-  --guide-muted: #d5bbb1;
-
-  width: min(100% - 2rem, 1120px);
-  margin: 0 auto;
-  padding: 3rem 0 5rem;
-}
-
-.gorod-valve-page .zh-guide-hero {
-  background:
-    linear-gradient(135deg, rgba(161, 40, 18, 0.25), transparent 44%),
-    rgba(11, 7, 6, 0.84);
-}
-
-.gorod-valve-note {
-  width: min(100%, 940px);
-  margin: -0.6rem auto 2rem;
-  box-sizing: border-box;
-}
-
-.gorod-valve-workspace {
-  padding: 1rem;
-  border: 1px solid rgba(255, 112, 77, 0.17);
-  border-radius: 18px;
-  background:
-    linear-gradient(135deg, rgba(148, 37, 16, 0.12), transparent 45%),
-    rgba(8, 6, 5, 0.84);
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.34);
-}
-
-.gorod-valve-map-wrap {
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 14px;
-  background: rgba(0, 0, 0, 0.3);
-}
-
-.gorod-valve-map {
-  display: block;
-  width: 100%;
-  max-height: 520px;
-  object-fit: contain;
-}
-
-.gorod-valve-controls {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 0.8rem;
+/*
+ * Valves tab: generator → solver → map. Result rows wear the map legend's own marker colours (--valve) and
+ * show the valve's three positions with the setting lit, so a row matches its dot on GK_Map.webp at a glance.
+ */
+.gorod-module .gk-valves__grid {
+  display: grid;
+  gap: 1.25rem;
   margin-top: 1rem;
 }
 
-.gorod-valve-fields {
-  flex: 1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.8rem;
-}
-
-.gorod-valve-fields label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  color: #dfc5bb;
-  font-size: 0.8rem;
-  font-weight: 750;
-}
-
-.gorod-valve-fields select {
-  min-height: 46px;
-  width: 100%;
-  padding: 0.55rem 0.7rem;
-  color: #fff5f0;
-  font: inherit;
-  font-size: 0.9rem;
-  border: 1px solid rgba(255, 112, 77, 0.24);
-  border-radius: 10px;
-  outline: none;
-  background: rgba(8, 7, 7, 0.94);
-}
-
-.gorod-valve-fields select:focus {
-  border-color: rgba(255, 133, 98, 0.65);
-  box-shadow: 0 0 0 3px rgba(255, 112, 77, 0.4);
-}
-
-.gorod-valve-reset {
-  min-height: 46px;
-  padding: 0.55rem 0.95rem;
-  color: #e4c6bb;
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 750;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 10px;
-  background: rgba(25, 14, 11, 0.72);
-  cursor: pointer;
-}
-
-.gorod-valve-reset:hover {
-  color: #fff;
-  border-color: rgba(255, 112, 77, 0.3);
-}
-
-.gorod-valve-empty,
-.gorod-valve-solution {
-  margin-top: 1rem;
-  padding: 1rem;
-  border: 1px solid rgba(255, 112, 77, 0.14);
-  border-radius: 14px;
-  background: rgba(5, 5, 5, 0.54);
-}
-
-.gorod-valve-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.2rem;
-  color: #bea79e;
-  text-align: center;
-}
-
-.gorod-valve-empty strong {
-  color: #f4ded5;
-}
-
-.gorod-valve-empty.is-error {
-  border-color: rgba(255, 173, 75, 0.23);
-}
-
-.gorod-valve-solution__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.8rem;
-  color: #be9c90;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.gorod-valve-solution__header strong {
-  color: #ffae8b;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.gorod-valve-setting-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.55rem;
-}
-
-.gorod-valve-setting {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 0.55rem;
-  min-height: 54px;
-  padding: 0.55rem 0.65rem;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 10px;
-  background: rgba(13, 8, 7, 0.8);
-}
-
-.gorod-valve-setting__number {
-  width: 26px;
-  height: 26px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #1c0904;
-  font-size: 0.72rem;
-  font-weight: 900;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #ffb28d, #ff6742);
-}
-
-.gorod-valve-setting__location {
-  color: #f1e2db;
-  font-size: 0.86rem;
-  font-weight: 700;
-}
-
-.gorod-valve-setting__location small {
-  display: block;
-  margin-top: 0.1rem;
-  color: #c4aaa0;
-  font-size: 0.74rem;
-  font-weight: 500;
-  line-height: 1.3;
-}
-
-.gorod-valve-setting strong {
-  min-width: 28px;
-  color: #ffb28d;
-  font-size: 1.05rem;
-  text-align: center;
-}
-
-.gorod-valve-message {
-  margin: 0;
-  color: #ead9d2;
-  text-align: center;
-}
-
-@media (max-width: 760px) {
-  .gorod-valve-page {
-    width: min(100% - 1rem, 720px);
-    padding: 1.75rem 0 3rem;
+@media (min-width: 1000px) {
+  .gorod-module .gk-valves__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: start;
   }
+}
 
-  .gorod-valve-controls {
-    flex-direction: column;
-    align-items: stretch;
-  }
+.gorod-module .gk-valves__steps {
+  display: grid;
+  gap: 0.45rem 2.5rem;
+  margin: 1rem 0 0;
+  padding-left: 1.25rem;
+}
 
-  .gorod-valve-setting-grid {
+@media (min-width: 1000px) {
+  .gorod-module .gk-valves__steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 520px) {
-  .gorod-valve-fields,
-  .gorod-valve-setting-grid {
-    grid-template-columns: 1fr;
-  }
+.gorod-module .gk-valves__steps li::marker {
+  color: var(--gk-valve);
+  font-family: var(--gk-display);
+  font-weight: 700;
+}
 
-  .gorod-valve-solution__header {
-    flex-direction: column;
-    align-items: flex-start;
+.gorod-module .gk-valves__after {
+  margin: 0.9rem 0 0;
+  font-weight: 600;
+}
+
+.gorod-module .gk-valves__note {
+  margin: 0.35rem 0 0;
+  color: var(--gk-ash);
+  font-size: 0.9rem;
+}
+
+.gorod-module .gk-valves__map {
+  margin: 0;
+}
+
+.gorod-module .gk-valves__map img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--gk-line);
+  border-radius: 8px;
+}
+
+.gorod-module .gorod-valve-tool {
+  margin-top: 0;
+  padding: 1rem;
+  border: 1px solid var(--gk-line);
+  border-radius: 8px;
+  background: rgba(239, 231, 220, 0.04);
+}
+
+.gorod-module .gorod-valve-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.gorod-module .gorod-valve-fields {
+  flex: 1 1 20rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.gorod-module .gorod-valve-field {
+  display: grid;
+  gap: 0.3rem;
+  color: var(--gk-ash);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.gorod-module .gorod-valve-field > span {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* The two inputs: the valve lit green, and the whistling valve holding the cylinder. */
+.gorod-module .gorod-valve-field > span::before {
+  content: '';
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+}
+
+.gorod-module .gorod-valve-field.is-green > span::before {
+  background: var(--gk-valve);
+  box-shadow: 0 0 7px var(--gk-valve);
+}
+
+.gorod-module .gorod-valve-field.is-cylinder > span::before {
+  border: 2px solid var(--gk-silver);
+}
+
+.gorod-module .gorod-valve-field select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 0.55rem;
+  border: 1px solid rgba(239, 231, 220, 0.18);
+  border-left: 4px solid var(--valve, rgba(239, 231, 220, 0.18));
+  border-radius: 6px;
+  background: #1a1816;
+  color: var(--gk-bone);
+  color-scheme: dark;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.gorod-module .gorod-valve-field select:focus-visible {
+  outline: 2px solid var(--gk-valve);
+  outline-offset: 2px;
+}
+
+.gorod-module .gorod-valve-reset {
+  min-height: 48px;
+  padding: 0 1.1rem;
+  border: 1px solid rgba(239, 231, 220, 0.22);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--gk-bone);
+  font-family: var(--gk-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gorod-module .gorod-valve-reset:hover {
+  border-color: var(--gk-bone);
+}
+
+.gorod-module .gorod-valve-reset:focus-visible {
+  outline: 2px solid var(--gk-bone);
+  outline-offset: 2px;
+}
+
+.gorod-module .gorod-valve-empty {
+  display: grid;
+  gap: 0.15rem;
+  margin-top: 0.9rem;
+  padding: 0.85rem 1rem;
+  border: 1px dashed rgba(239, 231, 220, 0.2);
+  border-radius: 6px;
+  color: var(--gk-ash);
+  font-size: 0.95rem;
+}
+
+.gorod-module .gorod-valve-empty strong {
+  color: var(--gk-bone);
+}
+
+.gorod-module .gorod-valve-empty.is-error strong {
+  color: var(--gk-warn);
+}
+
+.gorod-module .gorod-valve-solution {
+  margin-top: 0.9rem;
+}
+
+.gorod-module .gorod-valve-solution__route {
+  margin: 0 0 0.55rem;
+  color: var(--gk-ash);
+  font-family: var(--gk-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.gorod-module .gorod-valve-solution__route span {
+  color: var(--valve);
+}
+
+.gorod-module .gorod-valve-setting-grid {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gorod-module .gorod-valve-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.55rem 0.45rem 0.8rem;
+  border-left: 4px solid var(--valve);
+  border-radius: 6px;
+  background: rgba(239, 231, 220, 0.05);
+}
+
+.gorod-module .gorod-valve-setting__location {
+  display: grid;
+  min-width: 0;
+  color: var(--gk-ink);
+  font-family: var(--gk-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.gorod-module .gorod-valve-setting__location small {
+  color: var(--gk-ash);
+  font-family: system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 400;
+}
+
+/* The map's legend names each valve spot; beside the map the rows don't repeat it. */
+@media (min-width: 1000px) {
+  .gorod-module .gorod-valve-setting__location small {
+    display: none;
   }
 }
 
-/* Inside the guide step the tool sits in a narrower column: let the settings reflow by width, not viewport. */
-.gorod-valve-tool.is-compact .gorod-valve-setting-grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+.gorod-module .gorod-valve-dial {
+  flex: none;
+  display: flex;
+  gap: 0.3rem;
+}
+
+.gorod-module .gorod-valve-dial > * {
+  display: grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 50%;
+  font-family: var(--gk-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.gorod-module .gorod-valve-dial > span {
+  border: 1px solid rgba(239, 231, 220, 0.14);
+  color: rgba(239, 231, 220, 0.38);
+}
+
+.gorod-module .gorod-valve-dial > strong {
+  background: var(--valve);
+  color: #100e0d;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.45), 0 0 10px color-mix(in srgb, var(--valve) 55%, transparent);
+}
+
+.gorod-module .gorod-valve-setting.is-cylinder {
+  border-left-style: dashed;
+  background: transparent;
+}
+
+.gorod-module .gorod-valve-leave {
+  flex: 0 1 12rem;
+  text-align: right;
+  color: var(--gk-ash);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .gorod-module .gorod-valve-tool {
+    padding: 0.8rem;
+  }
+
+  .gorod-module .gorod-valve-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gorod-module .gorod-valve-dial > * {
+    width: 1.95rem;
+    height: 1.95rem;
+  }
 }

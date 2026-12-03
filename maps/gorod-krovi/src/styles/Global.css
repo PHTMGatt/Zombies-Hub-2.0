@@ -1,61 +1,111 @@
+/*
+ * Gorod Krovi: Stalingrad 1945, soot and steel, the red dragon's eye as the one accent. Colour elsewhere is
+ * functional, the game's own codes: cylinder blue / yellow / red, the green-lit valve, silver trophies,
+ * Nikolai's amber weak points. Headings and tabs in Rajdhani (bundled), body in the hub's font.
+ */
 .gorod-module {
-  --gorod-accent: #ff704d;
-  --gorod-text: #efe5e1;
-  --gorod-muted: #c4aaa0;
+  --gk-panel: rgba(15, 13, 12, 0.94);
+  --gk-line: rgba(239, 231, 220, 0.12);
+  --gk-bone: #efe7dc;
+  --gk-ink: #fbf4ea;
+  --gk-ash: #b9afa3;
+  --gk-ember: #ff5a3c;
+  --gk-ember-soft: #ff9a80;
+  --gk-warn: #ffc2b3;
+  --gk-valve: #5fe08c;
+  --gk-silver: #d2d8df;
+  --gk-amber: #ffb347;
+  --gk-display: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
 
   position: relative;
   min-height: calc(100vh - var(--hub-nav-height));
   display: flex;
   flex-direction: column;
-  color: var(--gorod-text);
-  font-family: 'Segoe UI', sans-serif;
+  color: var(--gk-bone);
   background:
-    linear-gradient(rgba(4, 4, 5, 0.38), rgba(7, 4, 4, 0.56)),
+    linear-gradient(rgba(7, 6, 6, 0.5), rgba(7, 6, 6, 0.7)),
     url('../assets/GK_BG.webp') center / cover fixed no-repeat;
   isolation: isolate;
 }
 
-.gorod-module::before {
-  content: '';
-  position: fixed;
-  inset: var(--hub-nav-height) 0 0;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 18% 28%, rgba(140, 31, 13, 0.12), transparent 34%),
-    radial-gradient(circle at 82% 62%, rgba(219, 83, 32, 0.08), transparent 36%);
-  z-index: 0;
-}
-
-.gorod-module > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* Route content fills the column so the footer stays pinned to the bottom of short pages. */
+/* Route content fills the column so the footer stays at the bottom of short pages. */
 .gorod-module > .gorod-content {
   flex: 1 0 auto;
   width: 100%;
-}
-
-.gorod-module .glass-card {
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  border-radius: 1rem;
-  background: rgba(8, 7, 7, 0.62);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  padding-bottom: 2rem;
 }
 
 .gorod-module a {
   color: inherit;
 }
 
-.gorod-module button,
-.gorod-module select {
+.gorod-module :is(button, select) {
   font-family: inherit;
+}
+
+/* One dark panel per page so text never rides on the artwork. */
+.gorod-module :is(.gk-guide, .gk-page) {
+  box-sizing: border-box;
+  width: min(100% - 1.5rem, 76rem);
+  margin: 1rem auto 0;
+  padding: clamp(1rem, 2.4vw, 1.75rem) clamp(1rem, 2.6vw, 2.25rem);
+  border: 1px solid var(--gk-line);
+  border-radius: 10px;
+  background: var(--gk-panel);
+}
+
+.gorod-module .gk-page__head h2 {
+  margin: 0;
+  color: var(--gk-ink);
+  font-family: var(--gk-display);
+  font-size: clamp(1.6rem, 2.6vw, 2rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.gorod-module .gk-page__head p {
+  max-width: 70ch;
+  margin: 0.3rem 0 0;
+  color: var(--gk-ash);
+}
+
+/* "Back to step N" (shared BackToStep), lined up with the panel's left edge. */
+.gorod-module a.gk-back {
+  width: fit-content;
+  margin: 0.75rem 0 0 max(0.75rem, calc((100% - 76rem) / 2));
+  border-color: rgba(239, 231, 220, 0.22);
+  background: rgba(15, 13, 12, 0.88);
+  color: var(--gk-bone);
+}
+
+.gorod-module a.gk-back:hover {
+  border-color: var(--gk-ember);
 }
 
 @media (max-width: 720px) {
   .gorod-module {
     background-attachment: scroll;
+  }
+}
+
+@media (max-width: 600px) {
+  .gorod-module :is(.gk-guide, .gk-page) {
+    width: calc(100% - 1rem);
+    margin-top: 0.5rem;
+    padding: 0.9rem 0.85rem 1.1rem;
+  }
+
+  .gorod-module a.gk-back {
+    margin-left: 0.5rem;
+  }
+}
+
+/* Print: plain black on white, like the rest of the hub (apps/hub global print rules). */
+@media print {
+  .gorod-module,
+  .gorod-module :is(.gk-guide, .gk-page) {
+    border: 0;
+    background: #fff;
+    color: #000;
   }
 }

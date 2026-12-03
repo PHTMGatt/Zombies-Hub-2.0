@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
 import valveSolutions from '../data/valveSolutions';
-import '../styles/ValveSolver.css';
 
 export const VALVE_LOCATIONS = [
   'Dragon Command',
@@ -21,11 +20,25 @@ export const VALVE_HINTS = {
   'Tank Factory': 'Ground floor, opposite the metal walkways',
 };
 
+// The map legend's own marker colours (GK_Map.webp), so a result row matches its dot on the map.
+export const VALVE_COLORS = {
+  'Dragon Command': '#ff3045',
+  Armory: '#ff9c22',
+  'Supply Depot': '#ffe42a',
+  Infirmary: '#2fbf57',
+  'Tank Factory': '#33d9f0',
+  'Department Store': '#9a5cff',
+};
+
+const SETTINGS = [1, 2, 3];
+const dot = (location) => (location ? { '--valve': VALVE_COLORS[location] } : undefined);
+
 /*
- * The valve solver itself: pick where the green light starts and where the Master Code Cylinder is,
- * get the five valve settings (the cylinder's own valve is left alone). Used by the Valve Solver page and embedded in the guide's valve step.
+ * The valve solver: pick where the green light starts and where the Master Code Cylinder is, get the five
+ * valve settings. Each result row shows the valve's three positions with its setting lit in the valve's map
+ * colour; the cylinder's own (whistling) valve is listed last as the one to leave alone.
  */
-export default function ValveSolverTool({ compact = false }) {
+export default function ValveSolverTool() {
   const [greenValve, setGreenValve] = useState('');
   const [cylinderLocation, setCylinderLocation] = useState('');
 
@@ -40,10 +53,10 @@ export default function ValveSolverTool({ compact = false }) {
   };
 
   return (
-    <div className={`gorod-valve-tool${compact ? ' is-compact' : ''}`}>
+    <div className="gorod-valve-tool">
       <div className="gorod-valve-controls">
         <div className="gorod-valve-fields">
-          <label>
+          <label className="gorod-valve-field is-green" style={dot(greenValve)}>
             <span>Green light starts at</span>
             <select
               value={greenValve}
@@ -57,7 +70,7 @@ export default function ValveSolverTool({ compact = false }) {
             </select>
           </label>
 
-          <label>
+          <label className="gorod-valve-field is-cylinder" style={dot(cylinderLocation)}>
             <span>Master Cylinder is at</span>
             <select value={cylinderLocation} onChange={(e) => setCylinderLocation(e.target.value)}>
               <option value="">Choose location</option>
@@ -79,27 +92,31 @@ export default function ValveSolverTool({ compact = false }) {
         </div>
       ) : solution ? (
         <div className="gorod-valve-solution" aria-live="polite">
-          <div className="gorod-valve-solution__header">
-            <span>Solution</span>
-            <strong>{greenValve} → {cylinderLocation}</strong>
-          </div>
-
-          {solution.message ? (
-            <p className="gorod-valve-message">{solution.message}</p>
-          ) : (
-            <div className="gorod-valve-setting-grid">
-              {Object.entries(solution.valves).map(([location, setting], index) => (
-                <div className="gorod-valve-setting" key={location}>
-                  <span className="gorod-valve-setting__number">{index + 1}</span>
-                  <span className="gorod-valve-setting__location">
-                    {location}
-                    {VALVE_HINTS[location] && <small>{VALVE_HINTS[location]}</small>}
-                  </span>
-                  <strong>{setting}</strong>
-                </div>
-              ))}
-            </div>
-          )}
+          <p className="gorod-valve-solution__route">
+            <span style={dot(greenValve)}>{greenValve}</span> → <span style={dot(cylinderLocation)}>{cylinderLocation}</span>
+          </p>
+          <ol className="gorod-valve-setting-grid">
+            {Object.entries(solution.valves).map(([location, setting]) => (
+              <li className="gorod-valve-setting" key={location} style={dot(location)}>
+                <span className="gorod-valve-setting__location">
+                  {location}
+                  {VALVE_HINTS[location] && <small>{VALVE_HINTS[location]}</small>}
+                </span>
+                <span className="gorod-valve-dial" aria-label={`Setting ${setting}`} role="img">
+                  {SETTINGS.map((position) => (position === setting
+                    ? <strong key={position} aria-hidden="true">{position}</strong>
+                    : <span key={position} aria-hidden="true">{position}</span>))}
+                </span>
+              </li>
+            ))}
+            <li className="gorod-valve-setting is-cylinder" style={dot(cylinderLocation)}>
+              <span className="gorod-valve-setting__location">
+                {cylinderLocation}
+                {VALVE_HINTS[cylinderLocation] && <small>{VALVE_HINTS[cylinderLocation]}</small>}
+              </span>
+              <span className="gorod-valve-leave">Leave it: whistling valve</span>
+            </li>
+          </ol>
         </div>
       ) : (
         <div className="gorod-valve-empty is-error" aria-live="polite">

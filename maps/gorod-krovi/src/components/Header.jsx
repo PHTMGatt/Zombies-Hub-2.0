@@ -1,44 +1,45 @@
-import React, { useEffect, useRef } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import React from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { GiBattleMech, GiDragonHead, GiTrophyCup, GiValve } from 'react-icons/gi';
 import '../styles/Header.css';
 import banner from '../assets/GK_Banner.webp';
 
 const BASE = '/maps/gorod-krovi';
+const trim = (path) => path.replace(/\/+$/, '') || '/';
 
-const Header = () => {
-  const { pathname } = useLocation();
-  const navRef = useRef(null);
+/*
+ * Four tabs, each wearing the colour the game gives that mechanic: the red dragon (guide), the green-lit valve,
+ * the silver trophies, Nikolai's amber weak points. The current tab's icon glows; hovering plays one small move.
+ * /step-details (old links) shows the guide, so Guide is the current tab there.
+ */
+const TABS = [
+  { to: BASE, label: 'Guide', Icon: GiDragonHead, tone: 'ember', current: (path) => path === BASE || path === `${BASE}/step-details` },
+  { to: `${BASE}/valves`, label: 'Valves', Icon: GiValve, tone: 'valve' },
+  { to: `${BASE}/trophies`, label: 'Trophies + Challenges', Icon: GiTrophyCup, tone: 'silver' },
+  { to: `${BASE}/boss`, label: 'Boss Fight', Icon: GiBattleMech, tone: 'amber' },
+];
 
-  // On phones the pills are a swipeable row; keep the current page's pill in view (row only, never the page).
-  useEffect(() => {
-    const row = navRef.current;
-    const active = row?.querySelector('.gorod-nav-link.active');
-    if (!row || !active || row.scrollWidth <= row.clientWidth) return;
-    const rowBox = row.getBoundingClientRect();
-    const activeBox = active.getBoundingClientRect();
-    row.scrollLeft += activeBox.left - rowBox.left - (rowBox.width - activeBox.width) / 2;
-  }, [pathname]);
-
+export default function Header() {
+  const path = trim(useLocation().pathname);
   return (
     <header className="gorod-header" style={{ backgroundImage: `url(${banner})` }}>
-      <div className="gorod-header__overlay" />
       <div className="gorod-header__content">
         <div className="gorod-header__identity">
           <h1 className="gorod-header__title">Gorod Krovi</h1>
           <p className="gorod-header__subtitle">Love and War</p>
         </div>
-
-        <nav className="gorod-header__nav" ref={navRef} aria-label="Gorod Krovi guide navigation">
-          <NavLink end to={BASE} className="gorod-nav-link">Guide</NavLink>
-          <NavLink to={`${BASE}/valves`} className="gorod-nav-link">Valve Solver</NavLink>
-          <NavLink to={`${BASE}/trophies`} className="gorod-nav-link">Trophies</NavLink>
-          <NavLink to={`${BASE}/buildables`} className="gorod-nav-link">Buildables</NavLink>
-          <NavLink to={`${BASE}/boss`} className="gorod-nav-link">Boss Fight</NavLink>
-          <NavLink to={`${BASE}/step-details`} className="gorod-nav-link">Step details</NavLink>
+        <nav className="gorod-header__tabs" aria-label="Gorod Krovi guide navigation">
+          {TABS.map(({ to, label, Icon, tone, current }) => {
+            const isCurrent = current ? current(path) : path === to;
+            return (
+              <Link key={to} to={to} className={`gk-tab gk-tab--${tone}`} aria-current={isCurrent ? 'page' : undefined}>
+                <Icon className="gk-tab__icon" aria-hidden="true" focusable="false" />
+                <span className="gk-tab__label">{label}</span>
+              </Link>
+            );
+          })}
         </nav>
       </div>
     </header>
   );
-};
-
-export default Header;
+}

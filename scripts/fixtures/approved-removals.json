@@ -4143,5 +4143,23 @@
     "layer": "data",
     "reason": "Gorod: a second copy of the Nikolai fight (old walkthrough list). The Boss tab's Nikolai Phase keeps every fact: \"Use In Plain Sight as the phase begins, destroy the exposed mech weak points, then shoot the center when it opens.\", \"Focus the lit mech sections and the upper left/right weak points first.\", \"Once those are destroyed, the middle opens for the finishing damage.\" plus the targets (2 torso lights, 2 shoulder cores).",
     "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Place the trial-complete egg in the Hatchery basement Incubator and charge it with zombie souls.",
+    "layer": "data",
+    "reason": "Gorod: merged into the egg step's ordered route, which keeps every fact once: \"Warm it in the Dragon Command nest — dragon fire or a Dragon Strike\", \"Incubator (Hatchery basement) — charge it with zombie souls\", \"Spawn tombstone — once the egg cools: Gauntlet of Siegfried\". Bryen 2026-12-03: no repeated instructions.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "When the cooled egg is ready, return it to the spawn tombstone to receive the Gauntlet of Siegfried.",
+    "layer": "data",
+    "reason": "Gorod: merged into the egg step's ordered route, which keeps every fact once: \"Warm it in the Dragon Command nest — dragon fire or a Dragon Strike\", \"Incubator (Hatchery basement) — charge it with zombie souls\", \"Spawn tombstone — once the egg cools: Gauntlet of Siegfried\". Bryen 2026-12-03: no repeated instructions.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
+  },
+  {
+    "text": "Warm it with dragon fire or a Dragon Strike.",
+    "layer": "data",
+    "reason": "Gorod: merged into the egg step's ordered route, which keeps every fact once: \"Warm it in the Dragon Command nest — dragon fire or a Dragon Strike\", \"Incubator (Hatchery basement) — charge it with zombie souls\", \"Spawn tombstone — once the egg cools: Gauntlet of Siegfried\". Bryen 2026-12-03: no repeated instructions.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 + Guide Writing Standard 2026-12-03 (gw/gorod-krovi-1203)"
   }
 ]

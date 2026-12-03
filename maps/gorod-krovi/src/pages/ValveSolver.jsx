@@ -1,45 +1,47 @@
 import React from 'react';
 import ValveSolverTool from '../components/ValveSolverTool';
 import GKMap from '../assets/GK_Map.webp';
-import {
-  GuideHero,
-  GuideCallout,
-  GuideChip,
-} from '../../../../shared/ui/GuideLayout';
+import gorodGuideSteps from '../data/gorodGuideSteps';
 import '../styles/ValveSolver.css';
 
-const ValveSolver = () => {
+const valves = gorodGuideSteps.find((step) => step.id === 'valves');
+// how: [generator, timer, whistling valve, cylinder → Dragon Command] (gorodRun.js "Solve the Valve Network").
+const [generator, timer, whistling, cylinder] = valves.how;
+
+/*
+ * Valves tab, in the order you play it: power the generator, read the two inputs, set the five valves,
+ * take the cylinder. The map sits beside the solver on wide screens (the two finish at about the same height
+ * once settings show); its legend already names each valve spot, so the result rows show those hints only
+ * when the map is not beside them.
+ */
+export default function ValveSolver() {
   return (
-    <div className="gorod-valve-page">
-      <GuideHero
-        kicker="Gorod Krovi"
-        title="Valve Solver"
-        description="Choose where the green light starts and where the Master Code Cylinder is located. The solver returns the five valve settings for that game."
-      >
-        <GuideChip>Randomized puzzle</GuideChip>
-        <GuideChip>5 settings</GuideChip>
-        <GuideChip>S.O.P.H.I.A. setup</GuideChip>
-      </GuideHero>
+    <div className="gk-page gk-valves gorod-valve-page">
+      <header className="gk-page__head">
+        <h2>Valve Solver</h2>
+        <p>{valves.goal}</p>
+      </header>
 
-      <GuideCallout label="What to look for" tone="info" className="gorod-valve-note">
-        Find the valve with the green light, then find the air-vent location holding the Master Code Cylinder. Those two locations are the only inputs the solver needs.
-      </GuideCallout>
+      <ol className="gk-valves__steps">
+        <li>{generator} {timer}</li>
+        {/* CoD Wiki (2026-11-26): the whistling valve holds the cylinder; the green one is where the light starts. */}
+        <li>Note which valve is lit green. {whistling}</li>
+      </ol>
 
-      <section className="gorod-valve-workspace">
-        <div className="gorod-valve-map-wrap">
+      <div className="gk-valves__grid">
+        <ValveSolverTool />
+        <figure className="gk-valves__map">
           <img
             src={GKMap}
             alt="Gorod Krovi map with the six valve locations marked"
             width="1600"
             height="1040"
-            className="gorod-valve-map"
           />
-        </div>
+        </figure>
+      </div>
 
-        <ValveSolverTool />
-      </section>
+      <p className="gk-valves__after">{cylinder}</p>
+      {valves.problems.map((line) => <p className="gk-valves__note" key={line}>{line}</p>)}
     </div>
   );
-};
-
-export default ValveSolver;
+}
