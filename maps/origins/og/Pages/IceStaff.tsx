@@ -44,7 +44,7 @@ const IceStaff = () => {
                 <ul className="spot-list">
                   <li>Gen 4: mud pit beside the generator, outside the map</li>
                   <li>Gen 4: next mud pit over, at the base of the Excavation Site</li>
-                  <li>Gen 2: mud behind the Tank Station, by the giant robot hand</li>
+                  <li>Gen 2: mud behind the Tank Station, by the giant robot arm</li>
                 </ul>
               </li>
               <li>Rotate the Excavation Site rings until all four are blue</li>
