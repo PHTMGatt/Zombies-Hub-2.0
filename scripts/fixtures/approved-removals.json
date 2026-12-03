@@ -3754,16 +3754,6 @@
     "spec": "decision:zombies-pure-og:2026-11-23; Bryen 2026-11-27 pure-OG restore"
   },
   {
-    "text": "Spawn: grab the Maxis Drone brain, spin the spawn Lightning dial twice, hit GobbleGum, then start Gen 1.",
-    "layer": "rendered",
-    "routes": [
-      "/maps/origins/speed-run",
-      "/side-easter-eggs/origins-speedrun"
-    ],
-    "reason": "Bryen 2026-11-29: switch starts are random ('Use random starts'). The notes Bryen pasted say not to rely on a fixed number of presses.",
-    "spec": "Bryen 2026-11-29 Lightning switches"
-  },
-  {
     "text": "Practice turns",
     "layer": "rendered",
     "routes": [

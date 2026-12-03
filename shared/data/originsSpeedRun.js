@@ -64,7 +64,7 @@ export const originsSpeedRun = {
       timestamp: 59,
       summary: 'Set the run with money, early round nukes, the first Wind part, the spawn Ice piece, Ice disc, G-Strike tablet, and Lightning dial progress.',
       details: [
-        'Spawn: grab the Maxis Drone brain, set the spawn Lightning dial to its arrow, hit GobbleGum, then start Gen 1.',
+        'Spawn: grab the Maxis Drone brain, spin the spawn Lightning dial twice, hit GobbleGum, then start Gen 1.',
         'Go Gen 3 first, grab the shovel, and dig the Gen 3 trench spot on the way.',
         'At Gen 2, watch the first robot while finishing the generator and clearing Tank Station collectibles.',
         'Desired exit state: Thor/spawn Wind piece, spawn Ice piece, Ice disc, and G-Strike tablet.',
