@@ -3,6 +3,11 @@ import React, { useId } from 'react';
 // Clockwise degrees (screen space) that turn the base drawing — rounded end pointing right — to each direction.
 export const DIRECTION_ANGLE = { Right: 0, Down: 90, Left: 180, Up: 270 };
 
+// Each switch starts in a random direction (Bryen's decision, 2026-11-29), and each press turns it 90 degrees
+// clockwise. It is set when it points in its final direction, never after a fixed number of presses.
+export const randomAngle = () => Math.floor(Math.random() * 4) * 90;
+export const isSet = (item, angle) => (angle - DIRECTION_ANGLE[item.direction]) % 360 === 0;
+
 /*
  * An accurate Lightning Staff switch: a ring with a bar through it. The flat handle sticks out of
  * the ring on one side; the rounded end sits inside the ring and points the arrow direction, marked

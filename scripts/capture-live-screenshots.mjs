@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { criticalRoutes as routes } from './critical-routes.mjs';
+import { criticalRoutes as routes, unlockSpeedRun } from './critical-routes.mjs';
 
 const baseUrl = process.env.ZH_SCREENSHOT_BASE_URL || 'https://zombies-hub-2-0.onrender.com';
 const outputDir = process.env.ZH_SCREENSHOT_DIR || 'screenshots';
@@ -23,6 +23,7 @@ try {
       isMobile: viewport.name === 'mobile',
       hasTouch: viewport.name === 'mobile',
     });
+    await context.addInitScript(unlockSpeedRun);
 
     for (const [name, route] of routes) {
       const page = await context.newPage();

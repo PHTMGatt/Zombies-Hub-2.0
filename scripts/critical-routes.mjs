@@ -68,4 +68,7 @@ export const criticalRoutes = [
   ['revelations-sound', '/maps/revelations/sound-step'],
 ];
 
+// Speed Run is locked until the Lightning switches are set. This init script opens it, for checks of its pages.
+export const unlockSpeedRun = () => window.localStorage.setItem('zh-origins-panel-solved', 'true');
+
 export const criticalRoutePaths = criticalRoutes.map(([, route]) => route);

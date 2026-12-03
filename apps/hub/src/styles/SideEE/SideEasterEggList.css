@@ -112,6 +112,10 @@
   filter: saturate(1.08);
 }
 
+.side-ee-card.is-locked .side-ee-card__art {
+  filter: grayscale(1) brightness(0.5);
+}
+
 .side-ee-card__body {
   flex-grow: 1;
   display: flex;

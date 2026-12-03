@@ -238,3 +238,39 @@
 .rev-step-panel {
   scroll-margin-top: calc(var(--hub-pin-height, var(--hub-nav-height)) + 12px);
 }
+
+/* Main Guide only: more steps on the first screen and a bigger answer. Same look. */
+.rev-main.rev-page { padding: 2rem 2rem 3rem; }
+.rev-main .rev-intro-section { margin-bottom: 0; }
+.rev-main .rev-title { font-size: 2.2rem; margin: 0 0 0.4rem; }
+.rev-main .rev-description { font-size: 1.05rem; line-height: 1.5; margin: 0; }
+.rev-main .rev-grid-split { margin-top: 1.5rem; align-items: start; }
+.rev-main .rev-step-list { gap: 0.3rem; padding: 1rem; max-height: none; }
+.rev-main .rev-step-button { box-sizing: border-box; min-height: 44px; padding: 0.4rem 0.9rem; font-size: 1.05rem; }
+.rev-main .rev-step-button.active,
+.rev-main .rev-step-button.active .rev-step-number { color: #00131c; text-shadow: none; }
+.rev-main .rev-step-title { font-size: 2rem; margin: 0 0 0.75rem; }
+.rev-main .rev-step-text { font-size: 1.4rem; line-height: 1.55; color: #ffffff; margin: 0; }
+.rev-main .rev-step-extra { margin-top: 1rem; }
+
+@media (max-width: 900px) {
+  .rev-main.rev-page { padding: 1rem 0.75rem 2rem; }
+  .rev-main .rev-title { font-size: 1.6rem; }
+  .rev-main .rev-description { font-size: 1rem; line-height: 1.4; }
+  .rev-main .rev-grid-split { gap: 1rem; margin-top: 1rem; }
+  .rev-main .rev-step-list { padding: 0.75rem; }
+  .rev-main .rev-step-detail { min-height: 0; padding: 1.25rem; }
+  .rev-main .rev-step-title { font-size: 1.5rem; }
+  .rev-main .rev-step-text { font-size: 1.25rem; }
+}
+
+/* Landscape phones: the step list and the answer sit side by side. */
+@media (max-width: 950px) and (max-height: 500px) and (orientation: landscape) {
+  .rev-main .rev-grid-split { grid-template-columns: 2fr 3fr; align-items: stretch; }
+  .rev-main .rev-step-detail {
+    position: sticky;
+    top: calc(var(--hub-pin-height, var(--hub-nav-height)) + 8px);
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.92);
+  }
+}

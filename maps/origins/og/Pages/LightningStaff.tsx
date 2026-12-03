@@ -1,6 +1,7 @@
 import React from "react";
 import ReviveIcon from "../../src/assets/images/Skull.png";
 import LightningCode from "../../src/assets/images/lightning_staff_code.webp";
+import LightningSwitches from "../../src/components/LightningSwitches";
 import "../Styles/PageStyles/LightningStaff.css";
 
 const LightningStaff = () => {
@@ -45,17 +46,7 @@ const LightningStaff = () => {
           </section>
 
           <aside className="switch-speedrun">
-            <h3>⚡ Switch Speed Run</h3>
-            <p className="codes"><strong>Codes:</strong> 1-3-6 / 3-5-7 / 2-4-6</p>
-            <ul>
-              <li>Spawn – Left</li>
-              <li>Gen 2 – Down</li>
-              <li>Gen 4 – Up</li>
-              <li>Gen 5 – Down</li>
-              <li>Outside Church – Up</li>
-              <li>Bottom Church – Right</li>
-              <li>Top Church – Up</li>
-            </ul>
+            <LightningSwitches id="switches" />
           </aside>
         </div>
       </div>

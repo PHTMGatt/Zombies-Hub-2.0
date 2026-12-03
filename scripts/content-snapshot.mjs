@@ -10,18 +10,16 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
-import { criticalRoutes } from './critical-routes.mjs';
+import { criticalRoutes, unlockSpeedRun } from './critical-routes.mjs';
 
 export const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
 export const RENDERED_DIR = resolve(import.meta.dirname, 'fixtures/rendered');
 export const renderedPath = (name) => resolve(RENDERED_DIR, `${name}.json`);
 
-// Speed Run used to be locked behind this flag; set it so the baseline records the real Speed Run pages.
-const LEGACY_UNLOCK = () => window.localStorage.setItem('zh-origins-speedrun-unlocked', 'true');
-
 export async function newContentContext(browser) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  await context.addInitScript(LEGACY_UNLOCK);
+  // Unlocked, so the baseline records the real Speed Run pages.
+  await context.addInitScript(unlockSpeedRun);
   return context;
 }
 

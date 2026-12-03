@@ -1,0 +1,28 @@
+/* Development only (LookSwitch.jsx). Plain on purpose: it's a tool, not part of any look. */
+.origins-module .look-switch {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: max(0.5rem, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  display: flex;
+  max-width: calc(100vw - 1rem);
+  border: 1px solid #fff;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #000;
+}
+.origins-module .look-switch a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 0.7rem;
+  color: #fff;
+  font: 600 1rem/1 'Segoe UI', system-ui, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.origins-module .look-switch a[aria-current] { background: #fff; color: #000; }
+.origins-module .look-switch a:focus-visible { outline: 3px solid #f5c400; outline-offset: -3px; }
+/* Room to scroll the page's own footer clear of it. */
+.origins-module .speedrun-page:has(.look-switch) { padding-bottom: 64px; }

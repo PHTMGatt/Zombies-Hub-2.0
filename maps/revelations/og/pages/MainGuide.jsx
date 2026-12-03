@@ -33,7 +33,7 @@ const MainGuide = () => {
   };
 
   return (
-    <div className="rev-page">
+    <div className="rev-page rev-main">
       <div className="rev-background" />
 
       {/* Top Title + Description */}

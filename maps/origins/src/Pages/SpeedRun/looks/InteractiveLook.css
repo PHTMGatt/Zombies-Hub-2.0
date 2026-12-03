@@ -1,0 +1,110 @@
+/*
+ * The Interactive 3D look (InteractiveLook.jsx): a soul box in lamplit mud. The warm brown page is the ground the
+ * box stands on, so the picture has no frame. Cold soul light marks where you are; everything else stays warm.
+ */
+.origins-module .speedrun-page--interactive {
+  --sb-mud: #1d1612; /* soulBoxStage.js draws this same colour at the edges of its picture */
+  --sb-panel: #2a211b;
+  --sb-soul: #a8dcff;
+  --sr-bar: #2a211b;
+  --sr-line: rgba(244, 236, 226, 0.24);
+  --sr-text: #f4ece2;
+  --sr-muted: #d9ccbd;
+  --sr-hot: var(--sb-soul);
+  --sr-careful: #ffb08a;
+  --sr-display: Bahnschrift, 'Roboto Condensed', 'Arial Narrow', sans-serif;
+  background: var(--sb-mud);
+}
+.origins-module .speedrun-page--interactive .speedrun-shell { padding-top: 0; }
+
+.origins-module .sb button { border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.origins-module .sb :is(ol, ul) { margin: 0; padding: 0; list-style: none; }
+.origins-module .sb p { margin: 0; }
+/* The site styles every list item and bold word; here they follow this page. */
+.origins-module .sb :is(li, li p, li span, li small, li strong, li b) { color: inherit; }
+.origins-module .sb li { margin: 0; padding: 0; line-height: 1.35; }
+.origins-module .sb :is(h2, strong, b) { font-family: var(--sr-display); font-weight: 700; }
+.origins-module .sb a { color: var(--sb-soul); font-weight: 600; }
+.origins-module .sb :is(a, button):focus-visible { outline: 3px solid var(--sb-soul); outline-offset: -3px; }
+
+.origins-module .sb { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); gap: 0 2.5rem; align-items: start; }
+.origins-module .sb-strip { display: none; }
+.origins-module .sb-side { position: sticky; top: var(--hub-pin-height, var(--hub-nav-height)); }
+.origins-module .sb-stage { margin-inline: -1.5rem; }
+.origins-module .sb-stage[hidden] { display: none; }
+.origins-module .sb-stage canvas { display: block; width: 100%; height: clamp(250px, 45vh, 480px); cursor: grab; touch-action: pan-y; }
+.origins-module .sb-stage canvas:active { cursor: grabbing; }
+
+.origins-module .sb-index ol { display: grid; grid: repeat(4, auto) / auto-flow minmax(0, 1fr); gap: 0 1rem; }
+.origins-module .sb-index > p { color: var(--sr-muted); }
+.origins-module .sb-index button { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr) auto; align-items: center; gap: 0.35rem; width: 100%; min-height: 52px; padding: 0.3rem 0.5rem; line-height: 1.15; }
+.origins-module .sb-index b { font-size: 1.35rem; }
+.origins-module .sb-index button:hover { background: var(--sb-panel); }
+.origins-module .sb :is(.sb-index, .sb-strip) [aria-current] { color: var(--sb-soul); box-shadow: inset 0 -3px var(--sb-soul); }
+
+.origins-module .sb-brief { min-width: 0; padding: 1.25rem 0 2rem; scroll-margin-top: calc(var(--hub-pin-height, var(--hub-nav-height)) + 0.75rem); outline: none; }
+.origins-module .sb-where { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1rem; }
+.origins-module .sb-where a { display: inline-flex; align-items: center; gap: 0.3em; min-height: 44px; }
+.origins-module .sb-brief h2 { margin: 0 0 0.4rem; color: var(--sr-text); font-size: clamp(1.9rem, 3vw, 2.75rem); line-height: 1.05; text-wrap: balance; }
+.origins-module .sb-summary { max-width: 68ch; color: var(--sr-muted); }
+
+/* The cue is what you read at a glance; its full sentence sits under it. */
+.origins-module .sb-steps { margin: 1rem 0; counter-reset: step; }
+.origins-module .sb-steps > li { position: relative; padding: 0.7rem 0 0.7rem 2.75rem; counter-increment: step; }
+.origins-module .sb-steps > li::before { content: counter(step); position: absolute; left: 0; top: 0.6rem; font: 700 1.9rem/1.1 var(--sr-display); color: var(--sr-text); }
+.origins-module .sb-steps strong { font-size: 1.75rem; line-height: 1.1; }
+.origins-module .sb-steps em { margin-left: 0.75rem; color: var(--sb-soul); font-size: 1.125rem; font-style: normal; font-weight: 700; white-space: nowrap; }
+.origins-module .sb-steps .sb-step--careful em { color: var(--sr-careful); }
+.origins-module .sb-steps p { max-width: 68ch; margin-top: 0.2rem; color: var(--sr-muted); font-size: 1.125rem; }
+
+.origins-module .sb-items { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1.25rem; margin-top: 0.75rem; }
+.origins-module .sb-items strong { color: var(--sr-text); font-size: 1.25rem; }
+.origins-module .sb-items ul { display: flex; flex-wrap: wrap; gap: 0.2rem 1.25rem; color: var(--sr-text); font-size: 1.125rem; font-weight: 600; }
+
+.origins-module .sb-more { display: grid; margin-top: 1.25rem; padding: 0.9rem 1rem; background: var(--sb-panel); }
+.origins-module .sb-more strong { color: var(--sb-soul); font-size: 1.4rem; }
+.origins-module .sb-more span { color: var(--sr-text); font-weight: 400; }
+
+.origins-module .sb-turn { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1.5rem; }
+.origins-module .sb-turn button { display: grid; align-content: center; min-height: 68px; padding: 0.5rem 1rem; background: var(--sb-panel); color: var(--sr-text); line-height: 1.2; }
+.origins-module .sb-turn button + button { background: var(--sb-soul); color: #0b1a26; text-align: right; }
+.origins-module .sb-turn button + button:focus-visible { outline-color: #0b1a26; }
+.origins-module .sb-turn button:disabled { background: none; color: var(--sr-muted); cursor: default; }
+.origins-module .sb-turn span { font-size: 1.125rem; font-weight: 700; }
+.origins-module .sb-hint { padding-top: 1.25rem; }
+.origins-module .sb-hint a { display: inline-block; padding-block: 0.6rem; }
+
+/* Phones and narrow windows: numbers, the box, the steps, then the full list. */
+@media (max-width: 1080px) {
+  .origins-module .sb { display: flex; flex-direction: column; align-items: stretch; }
+  .origins-module .sb-side { display: contents; }
+  .origins-module .sb-strip { display: block; background: var(--sb-panel); color: var(--sr-text); }
+  .origins-module .sb-strip ol { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .origins-module .sb-strip button { display: grid; place-items: center; width: 100%; min-height: 48px; }
+  .origins-module .sb-strip b { font-size: 1.4rem; }
+  .origins-module .sb-strip :is(span, small) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .origins-module .sb-stage { margin-inline: 0; }
+  .origins-module .sb-stage canvas { height: 190px; }
+  .origins-module .sb-brief { padding: 0 1rem 1.5rem; }
+  .origins-module .sb-index { order: 1; padding: 0 0.5rem 1rem; }
+  .origins-module .sb-index > p { padding-left: 0.5rem; }
+}
+@media (max-width: 640px) {
+  .origins-module .sb-index ol { grid: auto-flow / minmax(0, 1fr); }
+  .origins-module .sb-stage canvas { height: 150px; }
+}
+/* On any phone, the summary moves below the steps, so the first step is on screen. */
+@media (max-width: 640px), (max-width: 1080px) and (max-height: 500px) {
+  .origins-module .sb-brief { display: flex; flex-direction: column; }
+  .origins-module .sb-brief > header { display: contents; }
+  .origins-module .sb-summary { order: 1; }
+  .origins-module .sb-steps ~ * { order: 2; }
+}
+/* A phone on its side: the box on the left, the steps on the right. */
+@media (min-width: 641px) and (max-width: 1080px) and (max-height: 500px) {
+  .origins-module .sb { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 0; align-items: start; }
+  .origins-module .sb-strip, .origins-module .sb-index { grid-column: 1 / -1; }
+  .origins-module .sb-brief { padding-top: 0.2rem; }
+  .origins-module .sb-brief h2 { font-size: 1.6rem; }
+  .origins-module .sb-steps { margin-top: 0.25rem; }
+}

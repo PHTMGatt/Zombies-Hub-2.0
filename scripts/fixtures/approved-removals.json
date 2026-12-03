@@ -3752,5 +3752,42 @@
     ],
     "reason": "pure-OG restore, Bryen 2026-11-27 'keep it super og'",
     "spec": "decision:zombies-pure-og:2026-11-23; Bryen 2026-11-27 pure-OG restore"
+  },
+  {
+    "text": "Spawn: grab the Maxis Drone brain, spin the spawn Lightning dial twice, hit GobbleGum, then start Gen 1.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/speed-run",
+      "/side-easter-eggs/origins-speedrun"
+    ],
+    "reason": "Bryen 2026-11-29: switch starts are random ('Use random starts'). The notes Bryen pasted say not to rely on a fixed number of presses.",
+    "spec": "Bryen 2026-11-29 Lightning switches"
+  },
+  {
+    "text": "Turn counts assume the switch is still in its untouched match-start position. If you already interacted with it, ignore the count and use the final arrow.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/speed-run/lightning"
+    ],
+    "reason": "Bryen 2026-11-29: switch starts are random ('Use random starts'). The notes Bryen pasted say not to rely on a fixed number of presses.",
+    "spec": "Bryen 2026-11-29 Lightning switches"
+  },
+  {
+    "text": "Practice turns",
+    "layer": "rendered",
+    "routes": [
+      "/maps/origins/speed-run/lightning"
+    ],
+    "reason": "Bryen 2026-11-29: Speed Run gets \"one big interactive img\". The dials on the map are always tappable, so the Practice button is gone.",
+    "spec": "Bryen 2026-11-29 Lightning switches"
+  },
+  {
+    "text": "Little Lost Girl",
+    "layer": "rendered",
+    "routes": [
+      "/side-easter-eggs/origins-speedrun"
+    ],
+    "reason": "Bryen 2026-11-29: \"THE SPEED RUN IS ITS OWN SEPERATE GUIDE NEEDS TO LOOK LIEK AND FEEL LIKE IT ITS SPERATE\". Origins header/tab text, not a guide fact.",
+    "spec": "Bryen 2026-11-29 Z-S2 Speed Run own guide"
   }
 ]

@@ -1,768 +1,648 @@
-/* Origins Speed Run: Origins glass sections with the revive-gold accent. */
-.origins-module .speedrun-page {
-  --sr-gold: #f0c56b;
-  --sr-gold-soft: rgba(240, 197, 107, 0.14);
-  --sr-line: rgba(240, 197, 107, 0.22);
-  --sr-text: #e6eef8;
-  --sr-muted: #a9bccd;
+/*
+ * Origins Speed Run is its own guide (Bryen 2026-11-29), built from three plain parts:
+ *   1. a real header bar: the way out, the title, this guide's three pages, the full video;
+ *   2. the battlefield (SpeedRunScene.jsx): a storm, and a giant iron foot that lands on the panel as you scroll;
+ *   3. one panel: the list of eight checkpoints, and the current checkpoint's briefing read straight down.
+ * An upright phone opens the briefing in place on the list.
+ * Colours come from the map: a snowy, muddy battlefield at night. Storm blues, snow white for words, ice blue for
+ * where you are, ember red only for "careful". The current checkpoint's number takes its staff colour (--c1).
+ * Plain on purpose (Bryen: "bulk and out of place", "sore thumb", "AI slop"): no spaced-out capital labels, no
+ * pill chips, no accent stripes, no oversized numerals or buttons.
+ * OriginsRoutes.jsx puts .speedrun-guide on the map section for these pages only.
+ */
+.origins-module.speedrun-guide {
+  --sr-night: #08121c;
+  --sr-bar: #0c1b2a;
+  --sr-steel: #0f1e2d;
+  --sr-steel-2: #172a3c;
+  --sr-steel-3: #2a4760;
+  --sr-line: rgba(170, 205, 235, 0.18);
+  --sr-text: #edf4fa;
+  --sr-muted: #b4c5d4;
+  /* Ice blue: where you are, links. */
+  --sr-hot: #8fd0ff;
+  --sr-hot-ink: #04121d;
+  --sr-beam: #8fd0ff;
+  /* Ember red: careful. */
+  --sr-careful: #ff7a50;
+  --c1: var(--sr-hot);
+  /* Rajdhani is the Origins guide's own title face (loaded by OriginsRoutes.jsx, weight 700). */
+  --sr-display: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+  --sr-body: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', sans-serif;
 
-  padding: 2rem 1rem 3rem;
-}
+  /* Shared Origins pieces on these pages (the switch board) read these. */
+  --o-panel: var(--sr-steel);
+  --o-text: var(--sr-text);
+  --o-muted: var(--sr-muted);
 
-.origins-module .speedrun-shell {
-  width: min(100%, 1200px);
-  margin: 0 auto;
-  display: grid;
-  /* minmax(0, …): the swipeable rows inside must scroll, not widen the page. */
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem;
-}
-
-.origins-module .speedrun-head,
-.origins-module .speedrun-card,
-.origins-module .speedrun-panel {
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-top: 3px solid var(--sr-gold);
-  border-radius: 12px;
-  background: rgba(0, 0, 0, 0.66);
-  box-shadow: 0 0 15px rgba(240, 197, 107, 0.12);
-}
-
-.origins-module .speedrun-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: 1.5rem 1.75rem;
-}
-
-.origins-module .speedrun-kicker {
-  display: block;
-  color: var(--sr-gold);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.origins-module .speedrun-head h2 {
-  margin: 0.2rem 0 0.4rem;
-  color: #fff;
-  font-size: clamp(2rem, 4vw, 2.8rem);
-  line-height: 1;
-  text-shadow: 0 0 14px rgba(240, 197, 107, 0.3);
-}
-
-.origins-module .speedrun-head p {
-  max-width: 62ch;
-  margin: 0;
+  /* Storm sky at the top, mud at the foot. */
+  background: linear-gradient(180deg, #0a1a2a 0%, #08121c 40%, #0d1319 75%, #17130f 100%);
   color: var(--sr-text);
-  font-size: 1.02rem;
+  font-family: var(--sr-body);
+}
+
+.origins-module.speedrun-guide main { display: flex; }
+
+.origins-module .speedrun-page {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
   line-height: 1.5;
 }
 
-.origins-module .speedrun-watch {
-  flex: 0 0 auto;
-  min-height: 44px;
+.origins-module .speedrun-page :is(a, button):focus-visible { outline: 3px solid var(--sr-text); outline-offset: 2px; }
+.origins-module .speedrun-page :is(p, li, small, dd) { font-size: max(1.0625rem, 1em); line-height: 1.5; }
+
+.origins-module :is(.speedrun-shell, .speedrun-head__inner, .speedrun-foot) {
+  width: min(100%, 1320px);
+  margin: 0 auto;
+  padding-inline: 1.5rem;
+}
+
+/* ---- 1. The header bar ---- */
+.origins-module .speedrun-head {
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid var(--sr-line);
+  background: var(--sr-bar);
+}
+.origins-module .speedrun-head__inner {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  grid-template-areas: 'back title tabs watch';
+  align-items: stretch;
+  gap: 0 1.5rem;
+  min-height: 68px;
+}
+
+.origins-module .speedrun-back {
+  grid-area: back;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.5rem 1.1rem;
-  border-radius: 10px;
-  background: linear-gradient(180deg, #ffd98a, #e2aa45);
-  color: #1c1203;
-  font-weight: 700;
+  min-height: 44px;
+  padding-right: 1.5rem;
+  border-right: 1px solid var(--sr-line);
+  color: var(--sr-muted);
+  font-weight: 600;
   text-decoration: none;
 }
+.origins-module .speedrun-back:hover { color: var(--sr-text); text-decoration: underline; }
 
-.origins-module .speedrun-watch:hover {
-  filter: brightness(1.08);
+.origins-module .speedrun-title { grid-area: title; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.origins-module .speedrun-head h1 {
+  margin: 0;
+  color: var(--sr-text);
+  font-family: var(--sr-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+  white-space: nowrap;
 }
+.origins-module .speedrun-kicker { display: block; color: var(--sr-muted); font-size: 1rem; line-height: 1.25; }
 
-/* Section tabs */
-.origins-module .speedrun-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-}
-
+/* This guide's three pages. */
+.origins-module .speedrun-tabs { grid-area: tabs; justify-self: end; display: flex; align-items: stretch; }
 .origins-module .speedrun-tab {
-  min-height: 58px;
+  min-height: 48px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.1rem;
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--sr-line);
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.55);
-  color: #fff;
+  padding: 0.3rem 1.1rem 0.2rem;
+  border-bottom: 3px solid transparent;
+  color: var(--sr-muted);
   text-decoration: none;
-  transition: border-color 0.18s ease, background 0.18s ease;
+}
+.origins-module .speedrun-tab strong { font-family: var(--sr-display); font-size: 1.2rem; font-weight: 700; line-height: 1.15; white-space: nowrap; }
+.origins-module .speedrun-tab small { color: var(--sr-muted); font-size: 1rem; line-height: 1.2; white-space: nowrap; }
+.origins-module .speedrun-tab:hover { background: rgba(170, 205, 235, 0.06); color: var(--sr-text); }
+.origins-module .speedrun-tab.active { border-bottom-color: var(--sr-hot); color: var(--sr-text); }
+
+.origins-module .speedrun-watch {
+  grid-area: watch;
+  align-self: center;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--sr-hot);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.origins-module .speedrun-watch:hover { text-decoration: underline; }
+
+/* ---- 2. The battlefield, under the header and behind the top of the panel ---- */
+.origins-module .speedrun-scene {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: clamp(300px, 46svh, 460px);
+  overflow: hidden;
+  /* The same storm as plain colours: what shows before the canvas draws, or without WebGL2. */
+  background: linear-gradient(180deg, #172534 0%, #4d6072 38%, #75899a 56%, var(--sr-night) 92%);
+  pointer-events: none;
+}
+.origins-module .speedrun-scene__canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.35s; }
+.origins-module .speedrun-scene__canvas[data-ready] { opacity: 1; }
+.origins-module .speedrun-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 18, 28, 0) 0%, rgba(8, 18, 28, 0) 40%, rgba(8, 18, 28, 0.85) 82%, #08121c 100%);
 }
 
-.origins-module .speedrun-tab strong {
-  font-size: 1.08rem;
+.origins-module .speedrun-shell {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: grid;
+  /* minmax(0, …): nothing inside may widen the page. */
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 1rem;
+  /* The strip of battlefield shows above the panel. */
+  padding-block: clamp(4.5rem, 14svh, 8.5rem) 2rem;
 }
 
-.origins-module .speedrun-tab small {
-  color: var(--sr-muted);
-  font-size: 0.82rem;
-}
-
-.origins-module .speedrun-tab:hover {
-  border-color: rgba(240, 197, 107, 0.55);
-}
-
-.origins-module .speedrun-tab.active {
-  border-color: var(--sr-gold);
-  background: linear-gradient(180deg, rgba(240, 197, 107, 0.22), rgba(240, 197, 107, 0.08));
-  box-shadow: 0 0 16px rgba(240, 197, 107, 0.18);
-}
-
-.origins-module .speedrun-tab.active small {
-  color: #f6dfa8;
-}
-
-/* Route: checkpoint rail + reading panel */
-.origins-module .speedrun-hint {
-  margin: 0 0 0.75rem;
-  color: var(--sr-muted);
-  font-size: 0.95rem;
-}
-
-.origins-module .speedrun-hint a,
-.origins-module .speedrun-foot a {
-  color: var(--sr-gold);
-  font-weight: 700;
-}
-
+/* ---- 3. One panel: the list, and the current checkpoint's briefing ---- */
 .origins-module .speedrun-route__grid {
   display: grid;
-  grid-template-columns: minmax(250px, 300px) minmax(0, 1fr);
-  gap: 1.25rem;
-  align-items: start;
+  grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
+  border: 1px solid var(--sr-line);
+  border-radius: 8px;
+  background: var(--sr-steel);
+  box-shadow: 0 30px 60px -30px #000;
 }
 
-/* --o-pin is the Origins tab row when it is pinned (origins-tokens.css), 0 where it scrolls away. */
-.origins-module .speedrun-rail {
-  position: sticky;
-  top: calc(var(--hub-pin-height, var(--hub-nav-height)) + var(--o-pin) + 0.75rem);
-}
-
-.origins-module .speedrun-rail ol {
-  display: grid;
-  gap: 0.35rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.origins-module .speedrun-rail li {
-  margin: 0;
-  line-height: 1.2;
-}
+/* The list: eight rows. */
+.origins-module .speedrun-rail { min-width: 0; padding: 1rem 0.75rem 1rem; border-right: 1px solid var(--sr-line); }
+.origins-module .speedrun-rail__head { display: flex; justify-content: space-between; padding: 0 0.75rem 0.5rem 3.6rem; color: var(--sr-muted); font-size: 1rem; line-height: 1.3; }
+.origins-module .speedrun-rail ol { position: sticky; top: calc(var(--hub-pin-height, var(--hub-nav-height)) + 0.75rem); display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.origins-module .speedrun-rail li { min-width: 0; margin: 0; line-height: 1.25; }
 
 .origins-module .speedrun-checkpoint {
   width: 100%;
-  min-height: 52px;
+  min-height: 48px;
   display: grid;
   grid-template-columns: 2rem minmax(0, 1fr);
-  gap: 0.65rem;
   align-items: center;
-  padding: 0.45rem 0.7rem 0.45rem 0.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.6);
+  gap: 0.85rem;
+  padding: 0.35rem 0.75rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
   color: var(--sr-muted);
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+  scroll-margin-top: calc(var(--hub-pin-height, var(--hub-nav-height)) + 0.5rem);
 }
-
-.origins-module .speedrun-checkpoint:hover {
-  border-color: rgba(240, 197, 107, 0.4);
-  color: #fff;
-}
-
 .origins-module .speedrun-checkpoint__num {
   width: 2rem;
   height: 2rem;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(240, 197, 107, 0.4);
+  border: 1px solid var(--sr-steel-3);
   border-radius: 50%;
-  color: var(--sr-gold);
+  color: var(--sr-muted);
+  font-family: var(--sr-display);
+  font-size: 1.15rem;
   font-weight: 700;
+  line-height: 1;
 }
+.origins-module .speedrun-checkpoint__copy { min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.origins-module .speedrun-checkpoint__copy strong { font-size: 1.0625rem; font-weight: 600; line-height: 1.25; }
+.origins-module .speedrun-checkpoint__copy small { flex: none; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.origins-module .speedrun-checkpoint:hover { background: rgba(170, 205, 235, 0.07); color: var(--sr-text); }
+/* Done. */
+.origins-module .speedrun-checkpoint.past .speedrun-checkpoint__num { border-color: var(--sr-hot); color: var(--sr-hot); }
+/* Where you are: the number takes the checkpoint's staff colour. */
+.origins-module .speedrun-checkpoint.active { background: rgba(170, 205, 235, 0.07); color: var(--sr-text); }
+.origins-module .speedrun-checkpoint.active .speedrun-checkpoint__num { border-color: var(--c1); background: var(--c1); color: var(--sr-hot-ink); }
 
-.origins-module .speedrun-checkpoint__copy {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-}
-
-.origins-module .speedrun-checkpoint__copy strong {
-  font-size: 0.98rem;
-  font-weight: 700;
-}
-
-.origins-module .speedrun-checkpoint__copy small {
-  color: #8ea3b5;
-  font-size: 0.8rem;
-}
-
-.origins-module .speedrun-checkpoint.past .speedrun-checkpoint__num {
-  background: rgba(240, 197, 107, 0.16);
-}
-
-.origins-module .speedrun-checkpoint.active {
-  border-color: rgba(240, 197, 107, 0.7);
-  background: linear-gradient(90deg, rgba(240, 197, 107, 0.2), rgba(0, 0, 0, 0.6));
-  color: #fff;
-}
-
-.origins-module .speedrun-checkpoint.active .speedrun-checkpoint__num {
-  border-color: transparent;
-  background: var(--sr-gold);
-  color: #1c1203;
-  box-shadow: 0 0 14px rgba(240, 197, 107, 0.55);
-}
-
+/* The briefing: one checkpoint, read straight down. */
 .origins-module .speedrun-panel {
   min-width: 0;
-  padding: 1.5rem 1.75rem 1.4rem;
-  scroll-margin-top: calc(var(--hub-pin-height, var(--hub-nav-height)) + var(--o-pin) + 0.75rem);
+  scroll-margin-top: calc(var(--hub-pin-height, var(--hub-nav-height)) + 0.75rem);
 }
-
 /* Previous / Next move focus here: a keyboard user sees where it went, a mouse user sees nothing. */
 .origins-module .speedrun-panel:focus { outline: none; }
-.origins-module .speedrun-panel:focus-visible { outline: 2px solid rgba(240, 197, 107, 0.6); outline-offset: 3px; }
+.origins-module .speedrun-panel:focus-visible { outline: 3px solid var(--sr-text); outline-offset: -3px; }
+.origins-module .speedrun-panel__card { padding: 1.1rem 2rem 1.5rem; animation: sr-in 0.18s ease-out both; }
+@keyframes sr-in { from { opacity: 0; } }
 
-.origins-module .speedrun-panel__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-  color: var(--sr-gold);
-  font-size: 0.85rem;
+.origins-module .speedrun-panel__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; min-height: 44px; color: var(--sr-muted); }
+.origins-module .speedrun-panel__meta a { min-height: 44px; display: inline-flex; align-items: center; gap: 0.3rem; color: var(--sr-hot); font-weight: 600; }
+
+.origins-module :is(.speedrun-panel, .speedrun-card) h2 {
+  margin: 0 0 0.35rem;
+  color: var(--sr-text);
+  font-family: var(--sr-display);
+  font-size: clamp(1.7rem, 2.3vw, 2.15rem);
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.origins-module .speedrun-panel__meta a {
-  min-height: 34px;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.2rem 0.75rem;
-  border: 1px solid rgba(240, 197, 107, 0.45);
-  border-radius: 999px;
-  color: #ffe4a8;
-  letter-spacing: 0.02em;
-  text-decoration: none;
-  text-transform: none;
-}
-
-.origins-module .speedrun-panel__meta a:hover {
-  background: var(--sr-gold-soft);
-}
-
-.origins-module .speedrun-panel h3,
-.origins-module .speedrun-card h3 {
-  margin: 0.6rem 0 0.4rem;
-  color: #fff;
-  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
   line-height: 1.1;
 }
+.origins-module .speedrun-card h2 { font-size: 1.6rem; }
+.origins-module .speedrun-panel__summary { max-width: 72ch; margin: 0; color: var(--sr-muted); }
 
-.origins-module .speedrun-panel__summary {
-  max-width: 70ch;
-  margin: 0;
-  color: #fff;
-  font-size: 1.08rem;
-  font-weight: 600;
-  line-height: 1.5;
-}
+.origins-module .speedrun-panel__body { margin-top: 1rem; }
+.origins-module .speedrun-panel__after { display: grid; }
 
-.origins-module .speedrun-panel__steps {
-  display: grid;
-  gap: 0.55rem;
-  max-width: 72ch;
-  margin: 1.1rem 0 0;
-  padding: 1rem 0 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  list-style: none;
-  counter-reset: sr-step;
-}
+/* Need first, the switches, leave with: one plain line each, between hairlines. */
+.origins-module :is(.speedrun-need, .speedrun-switches) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.9rem; padding: 0.6rem 0; border-top: 1px solid var(--sr-line); }
+.origins-module .speedrun-panel__body > .speedrun-need { margin-bottom: 1.1rem; border-bottom: 1px solid var(--sr-line); }
+.origins-module .speedrun-panel__after { margin-top: 1.1rem; border-bottom: 1px solid var(--sr-line); }
+.origins-module :is(.speedrun-need, .speedrun-switches) > strong { flex: none; color: var(--sr-muted); font-size: 1.0625rem; font-weight: 600; }
+.origins-module :is(.speedrun-need, .speedrun-switches) ul { display: flex; flex-wrap: wrap; gap: 0 0.25rem; margin: 0; padding: 0; list-style: none; }
+.origins-module :is(.speedrun-need, .speedrun-switches) li { margin: 0; color: var(--sr-text); font-weight: 600; }
+.origins-module :is(.speedrun-need, .speedrun-switches) li:not(:last-child)::after { content: ','; }
+.origins-module .speedrun-switches b { color: var(--sr-hot); font-size: 1.15rem; line-height: 1; white-space: nowrap; }
 
+/* Steps: the action first, the sentence under it, joined by a line. */
+.origins-module .speedrun-panel__steps { margin: 0; padding: 0; list-style: none; counter-reset: sr-step; }
 .origins-module .speedrun-panel__steps li {
   position: relative;
   margin: 0;
-  padding-left: 2.1rem;
+  padding: 0 0 0.95rem 2.9rem;
   color: var(--sr-text);
-  font-size: 1rem;
-  line-height: 1.5;
   counter-increment: sr-step;
 }
-
+.origins-module .speedrun-panel__steps li:last-child { padding-bottom: 0; }
+.origins-module .speedrun-card .speedrun-panel__steps li { padding-block: 0.5rem; border-top: 1px solid var(--sr-line); }
 .origins-module .speedrun-panel__steps li::before {
   content: counter(sr-step);
   position: absolute;
+  z-index: 1;
   left: 0;
-  top: 0.05rem;
-  width: 1.45rem;
-  height: 1.45rem;
+  top: 0;
+  width: 2rem;
+  height: 2rem;
   display: grid;
   place-items: center;
-  border-radius: 6px;
-  background: var(--sr-gold-soft);
-  color: var(--sr-gold);
-  font-size: 0.8rem;
+  border: 1px solid var(--sr-steel-3);
+  border-radius: 50%;
+  background: var(--sr-steel);
+  color: var(--sr-text);
+  font-family: var(--sr-display);
+  font-size: 1.15rem;
   font-weight: 700;
+  line-height: 1;
 }
-
-.origins-module .speedrun-callout {
-  display: grid;
-  gap: 0.15rem;
-  max-width: 72ch;
-  margin-top: 1.1rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid rgba(187, 134, 252, 0.5);
-  border-radius: 10px;
-  background: rgba(187, 134, 252, 0.1);
-  color: #e9dcff;
-  text-decoration: none;
+.origins-module .speedrun-card .speedrun-panel__steps li::before { top: 0.5rem; }
+.origins-module .speedrun-panel .speedrun-panel__steps li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: calc(1rem - 0.5px);
+  top: 2rem;
+  bottom: 0;
+  width: 1px;
+  background: var(--sr-steel-3);
 }
+/* Step 1 is what to do right now. */
+.origins-module .speedrun-panel .speedrun-panel__steps li:first-child::before { border-color: var(--c1); background: var(--c1); color: var(--sr-hot-ink); }
+.origins-module .speedrun-panel__steps li p { max-width: 72ch; margin: 0.05rem 0 0; color: var(--sr-muted); }
 
-.origins-module .speedrun-callout strong {
-  color: #fff;
-  font-size: 1.05rem;
-}
+.origins-module .speedrun-step__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.75rem; min-height: 2rem; }
+.origins-module .speedrun-step__head strong { color: var(--sr-text); font-family: var(--sr-display); font-size: 1.35rem; font-weight: 700; line-height: 1.25; }
+/* The tag: a word in colour, nothing more. Ice blue = same time, ember = careful. */
+.origins-module .speedrun-step__head em { color: var(--sr-muted); font-size: 1rem; font-style: normal; font-weight: 600; white-space: nowrap; }
+.origins-module .speedrun-step--while .speedrun-step__head em { color: var(--sr-beam); }
+.origins-module .speedrun-step--careful .speedrun-step__head em { color: var(--sr-careful); }
 
-.origins-module .speedrun-callout:hover {
-  background: rgba(187, 134, 252, 0.18);
-}
+.origins-module .speedrun-callout { display: grid; margin-top: 1rem; padding: 0.6rem 0; border-block: 1px solid var(--sr-line); color: var(--sr-text); text-decoration: none; }
+.origins-module .speedrun-callout strong { color: var(--sr-hot); font-size: 1.0625rem; }
+.origins-module .speedrun-callout:hover strong { text-decoration: underline; }
 
-.origins-module .speedrun-panel__nav {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.6rem;
-  margin-top: 1.4rem;
-}
-
+/* Previous and Next: two equal, quiet buttons. Next is the ice-blue one. */
+.origins-module .speedrun-panel__nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1.25rem; }
 .origins-module .speedrun-panel__nav button {
   min-width: 0;
-  min-height: 56px;
+  min-height: 48px;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.1rem;
+  align-items: baseline;
+  gap: 0.6rem;
   padding: 0.5rem 0.9rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.03);
-  color: #fff;
+  border: 1px solid var(--sr-steel-3);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--sr-text);
   font: inherit;
   text-align: left;
   cursor: pointer;
 }
+.origins-module .speedrun-panel__nav button:last-child { flex-direction: row-reverse; border-color: var(--sr-hot); color: var(--sr-hot); text-align: right; }
+.origins-module .speedrun-panel__nav button:hover:not(:disabled) { background: rgba(170, 205, 235, 0.08); }
+.origins-module .speedrun-panel__nav button:disabled { border-color: var(--sr-line); color: var(--sr-muted); cursor: default; }
+.origins-module .speedrun-panel__nav small { flex: none; font-weight: 600; }
+.origins-module .speedrun-panel__nav span { min-width: 0; overflow: hidden; color: var(--sr-text); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.origins-module .speedrun-panel__nav button:disabled span { color: var(--sr-muted); }
 
-.origins-module .speedrun-panel__nav button:last-child {
-  align-items: flex-end;
-  text-align: right;
-  border-color: rgba(240, 197, 107, 0.45);
-  background: var(--sr-gold-soft);
-}
-
-.origins-module .speedrun-panel__nav button:hover:not(:disabled) {
-  border-color: var(--sr-gold);
-}
-
-.origins-module .speedrun-panel__nav button:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
-.origins-module .speedrun-panel__nav small {
-  color: var(--sr-gold);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.origins-module .speedrun-panel__nav span {
-  max-width: 100%;
-  overflow: hidden;
-  font-size: 1rem;
-  font-weight: 700;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* Prep */
-.origins-module .speedrun-prep {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-  align-items: start;
-}
-
-.origins-module .speedrun-card {
-  min-width: 0;
-  padding: 1.25rem 1.5rem 1.4rem;
-}
-
-.origins-module .speedrun-card h3 {
-  margin-top: 0;
-  font-size: 1.4rem;
-}
-
-.origins-module .speedrun-checklist {
-  display: grid;
-  gap: 0.55rem;
-  margin: 0.8rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.origins-module .speedrun-checklist li {
-  position: relative;
-  margin: 0;
-  padding: 0.6rem 0.8rem 0.6rem 2.3rem;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--sr-text);
-  font-size: 1rem;
-  line-height: 1.45;
-}
-
-.origins-module .speedrun-checklist li::before {
-  content: '✓';
-  position: absolute;
-  left: 0.8rem;
-  top: 0.6rem;
-  color: var(--sr-gold);
-  font-weight: 700;
-}
-
-.origins-module .speedrun-rules {
-  display: grid;
-  gap: 0.55rem;
-  margin: 0.8rem 0 0;
-}
-
-.origins-module .speedrun-rules > div {
-  padding: 0.65rem 0.85rem;
-  border-left: 3px solid var(--sr-gold);
-  border-radius: 0 10px 10px 0;
-  background: rgba(255, 255, 255, 0.03);
-}
-
-.origins-module .speedrun-rules dt {
-  color: var(--sr-gold);
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.origins-module .speedrun-rules dd {
-  margin: 0.15rem 0 0;
-  color: var(--sr-text);
-  font-size: 1rem;
-  line-height: 1.45;
-}
-
-/* Lightning */
-.origins-module .speedrun-lightning {
-  display: grid;
-  gap: 1.25rem;
-}
-
-.origins-module .speedrun-glance {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0;
-}
-
-.origins-module .speedrun-glance span {
-  padding: 0.35rem 0.7rem;
-  border: 1px solid rgba(187, 134, 252, 0.35);
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.6);
-  color: #e9dcff;
-  font-size: 0.95rem;
-}
-
-.origins-module .speedrun-glance strong {
-  color: #fff;
-}
-
-.origins-module .speedrun-lightning__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 1.25rem;
-  align-items: start;
-}
-
-.origins-module .speedrun-switch-order {
-  display: grid;
-  gap: 0.6rem;
-  margin: 0.8rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.origins-module .speedrun-switch-order li {
-  display: grid;
-  grid-template-columns: 30px minmax(0, 1fr);
-  gap: 0.65rem;
-  align-items: start;
-  margin: 0;
-  line-height: 1.35;
-}
-
-.origins-module .speedrun-switch-order strong {
+.origins-module .speedrun-hint { margin: 0.5rem 0 0; color: var(--sr-text); }
+.origins-module .speedrun-hint a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sr-hot); font-weight: 600; }
+.origins-module .speedrun-about { max-width: 75ch; margin: 0; color: var(--sr-muted); }
+/* The footprint fills the empty corner beside the hint and the intro. */
+.origins-module .speedrun-print { display: none; }
+.origins-module .speedrun-route + .speedrun-end { display: grid; grid-template-columns: minmax(0, 75ch) minmax(15rem, 1fr); column-gap: 1rem; }
+.origins-module .speedrun-route + .speedrun-end .speedrun-print {
   display: block;
-  color: #fff;
-  font-size: 1rem;
+  justify-self: end;
+  width: min(100%, 38rem);
+  height: auto;
+  margin: -4.4rem 0 -1.4rem;
+  /* Fades out before the image ends, so no straight edge shows. */
+  mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 9%, #000 90%, transparent);
+  mask-composite: intersect;
+  pointer-events: none;
 }
 
-.origins-module .speedrun-switch-order span {
-  color: var(--sr-text);
-  font-size: 0.95rem;
+/* ---- Prep ---- */
+.origins-module .speedrun-card { position: relative; min-width: 0; padding: 1.25rem 1.5rem 1.4rem; border: 1px solid var(--sr-line); border-radius: 10px; border-top: 4px solid var(--sr-steel-3); background: linear-gradient(180deg, #16293b, #0f1e2d 60%); box-shadow: 0 36px 60px -24px #000; }
+.origins-module .speedrun-card--alt { border-top-color: var(--sr-hot); }
+.origins-module .speedrun-card .speedrun-kicker { margin: 0 0 0.35rem; letter-spacing: 0.12em; text-shadow: none; }
+.origins-module .speedrun-prep { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.origins-module .speedrun-checklist { margin: 0.8rem 0 0; padding: 0; list-style: none; }
+.origins-module .speedrun-checklist li { margin: 0; padding: 0.75rem 0; border-top: 1px solid var(--sr-line); }
+.origins-module .speedrun-checklist li p { margin: 0.15rem 0 0; color: var(--sr-muted); }
+.origins-module .speedrun-rules { margin: 0.8rem 0 0; }
+.origins-module .speedrun-rules > div { padding: 0.75rem 0; border-top: 1px solid var(--sr-line); }
+.origins-module .speedrun-rules dt { color: var(--sr-hot); font-family: var(--sr-display); font-size: 1.0625rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.origins-module .speedrun-rules dd { margin: 0.15rem 0 0; color: var(--sr-muted); }
+.origins-module .speedrun-rules dd.speedrun-rules__cue { color: var(--sr-text); font-family: var(--sr-display); font-size: 1.4rem; font-stretch: 88%; font-weight: 600; line-height: 1.2; }
+
+/* ---- Lightning ---- */
+.origins-module .speedrun-lightning { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.origins-module .speedrun-glance { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 1rem; border: 1px solid var(--sr-line); border-radius: 8px; background: var(--sr-steel); }
+.origins-module .speedrun-glance span { padding: 0.3rem 0.75rem; border: 1px solid var(--sr-line); background: var(--sr-steel-2); color: var(--sr-text); font-size: 1.0625rem; font-weight: 600; }
+.origins-module .speedrun-glance strong { color: var(--sr-hot); font-size: 1.2rem; }
+.origins-module.speedrun-guide .switch-board { --switch-accent: var(--sr-hot); border: 1px solid var(--sr-line); border-radius: 0; }
+.origins-module.speedrun-guide .switch-board button:not(.switch-map__dial) { border-color: var(--sr-muted); }
+.origins-module.speedrun-guide .switch-board button[aria-pressed='true'] { border-color: var(--sr-hot); background: rgba(255, 138, 31, 0.14); }
+.origins-module .speedrun-switch-order.speedrun-panel__steps li { padding-right: 3.25rem; }
+.origins-module .speedrun-switch-order .switch-dial { position: absolute; right: 0; top: 0.7rem; }
+.origins-module .speedrun-fineprint { margin: 1rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--sr-line); color: var(--sr-muted); }
+.origins-module .speedrun-alt-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 1rem; }
+.origins-module .speedrun-alt-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sr-hot); font-weight: 700; }
+.origins-module .speedrun-alt-foot p { margin: 0; color: var(--sr-muted); }
+
+/* ---- Locked until all 7 Lightning switches are set ---- */
+.origins-module .speedrun-locked { width: min(100%, 34rem); margin: 2rem auto; border-top-color: var(--sr-hot); text-align: center; }
+.origins-module .speedrun-locked p { margin: 0.25rem 0 1rem; color: var(--sr-text); }
+.origins-module .speedrun-locked__go { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.25rem; background: var(--sr-hot); color: var(--sr-hot-ink); font-weight: 700; text-decoration: none; }
+.origins-module .speedrun-locked__go:hover { text-decoration: underline; }
+
+/* ---- This guide's own footer, with full-height tap targets ---- */
+.origins-module .speedrun-footer { border-top: 1px solid var(--sr-line); background: var(--sr-night); }
+.origins-module .speedrun-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; padding-block: 0.6rem; }
+.origins-module .speedrun-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sr-muted); font-weight: 600; }
+.origins-module .speedrun-foot a:hover { color: var(--sr-text); }
+
+/* Prep, Lightning and the locked page use the same plain panel and the same plain labels. */
+.origins-module .speedrun-card { border-top: 1px solid var(--sr-line); border-radius: 8px; background: var(--sr-steel); box-shadow: 0 30px 60px -30px #000; }
+.origins-module .speedrun-card .speedrun-kicker { margin: 0 0 0.25rem; color: var(--sr-hot); letter-spacing: 0; text-transform: none; font-family: var(--sr-body); }
+.origins-module .speedrun-rules dt { color: var(--sr-hot); font-family: var(--sr-body); font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.origins-module .speedrun-rules dd.speedrun-rules__cue { font-size: 1.35rem; font-stretch: normal; font-weight: 700; }
+.origins-module .speedrun-card .speedrun-step__head { min-height: 0; }
+.origins-module .speedrun-glance span { border-radius: 6px; }
+.origins-module.speedrun-guide .switch-board { border-radius: 8px; }
+.origins-module .speedrun-locked { border-top-color: var(--sr-line); }
+.origins-module .speedrun-locked__go { border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .origins-module .speedrun-scene__canvas { transition: none; }
+  .origins-module .speedrun-panel__card { animation: none; }
 }
 
-.origins-module .speedrun-fineprint {
-  margin: 1rem 0 0;
-  padding-top: 0.75rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--sr-muted);
-  font-size: 0.88rem;
-  line-height: 1.4;
+/* Not wide enough for the header in one row: the three pages drop to their own row. */
+@media (max-width: 1150px) {
+  .origins-module .speedrun-head__inner { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'back title watch' 'tabs tabs tabs'; }
+  .origins-module .speedrun-title { min-height: 60px; }
+  .origins-module .speedrun-tabs { justify-self: start; margin-left: -1.1rem; }
+  .origins-module .speedrun-route__grid { grid-template-columns: minmax(0, 290px) minmax(0, 1fr); }
+  .origins-module .speedrun-panel__card { padding-inline: 1.5rem; }
 }
 
-.origins-module .speedrun-card--alt {
-  border-top-color: #bb86fc;
+/* Small screens, either way up. */
+@media (max-width: 900px), (max-height: 500px) and (orientation: landscape) {
+  .origins-module :is(.speedrun-shell, .speedrun-head__inner, .speedrun-foot) { padding-inline: 1rem; }
+  .origins-module .speedrun-prep { grid-template-columns: minmax(0, 1fr); }
+  .origins-module .speedrun-tab small { display: none; }
+  .origins-module .speedrun-tab { padding-inline: 0.8rem; }
+  .origins-module .speedrun-tabs { margin-left: -0.8rem; }
 }
 
-.origins-module .speedrun-card--alt .speedrun-kicker {
-  color: #d3b0ff;
+/*
+ * An upright phone: one line. The list and the briefing become one column, and the briefing sits right under
+ * its own row (rows are ordered 0, 2, 4…; the briefing takes the odd place after the current row).
+ */
+@media (max-width: 760px) and (orientation: portrait) {
+  .origins-module .speedrun-shell { padding: 5.5rem 0 1.5rem; }
+  .origins-module :is(.speedrun-hint, .speedrun-about) { padding-inline: 1rem; }
+  .origins-module .speedrun-scene { height: 260px; }
+  .origins-module .speedrun-head__inner { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'back watch' 'title title' 'tabs tabs'; gap: 0 0.75rem; }
+  .origins-module .speedrun-back { padding-right: 0; border-right: 0; }
+  .origins-module .speedrun-title { min-height: 0; padding-bottom: 0.4rem; }
+  .origins-module .speedrun-tabs { justify-self: stretch; margin-left: 0; }
+  .origins-module .speedrun-tab { flex: 1 1 0; min-width: 0; padding-inline: 0.3rem; text-align: center; }
+  .origins-module .speedrun-tab strong { font-size: 1.1rem; white-space: normal; }
+
+  .origins-module .speedrun-route__grid { display: flex; flex-direction: column; gap: 0; border-inline: 0; border-radius: 0; }
+  .origins-module :is(.speedrun-rail, .speedrun-rail ol) { display: contents; }
+  .origins-module .speedrun-rail__head { display: none; }
+  .origins-module .speedrun-rail li { order: calc(var(--o) * 2); padding: 1px 0.5rem; }
+  .origins-module .speedrun-rail li:first-child { padding-top: 0.5rem; }
+  .origins-module .speedrun-rail li:last-child { padding-bottom: 0.5rem; }
+  .origins-module .speedrun-panel { order: calc(var(--i) * 2 + 1); border-block: 1px solid var(--sr-line); background: rgba(4, 10, 17, 0.3); }
+  .origins-module .speedrun-checkpoint { min-height: 52px; }
+
+  .origins-module .speedrun-panel__card { padding: 0.5rem 1rem 1.15rem; }
+  .origins-module .speedrun-card { padding: 1rem 1rem 1.15rem; border-inline: 0; border-radius: 0; }
+  .origins-module .speedrun-glance { border-inline: 0; border-radius: 0; }
+  .origins-module .speedrun-panel__nav { grid-template-columns: minmax(0, 1fr); }
+  .origins-module .speedrun-panel__nav span { white-space: normal; }
+  .origins-module .speedrun-locked { margin: 1rem auto; }
+  .origins-module .speedrun-foot { flex-direction: column; align-items: flex-start; }
 }
 
-.origins-module .speedrun-alt-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1rem;
-  margin-top: 1rem;
-}
-
-.origins-module .speedrun-alt-foot a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: #d3b0ff;
-  font-weight: 700;
-}
-
-.origins-module .speedrun-alt-foot p {
-  margin: 0;
-  color: var(--sr-muted);
-  font-size: 0.9rem;
-}
-
-.origins-module .speedrun-foot {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-top: 0.25rem;
-}
-
-/* Full-height tap targets with the same text: the links were 23px tall. */
-.origins-module .speedrun-foot a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-
-@media (max-width: 900px) {
-  .origins-module .speedrun-lightning__grid,
-  .origins-module .speedrun-prep {
-    grid-template-columns: 1fr;
-  }
-
-  .origins-module .speedrun-route__grid {
-    grid-template-columns: minmax(210px, 240px) minmax(0, 1fr);
-    gap: 0.9rem;
-  }
-}
-
-/* Phones: tabs and checkpoints become swipeable rows; the reading panel takes the screen. */
-@media (max-width: 680px) {
-  .origins-module .speedrun-page {
-    padding: 1rem 0.6rem 2rem;
-  }
-
-  .origins-module .speedrun-shell {
-    gap: 0.9rem;
-  }
-
-  .origins-module .speedrun-head {
-    display: block;
-    padding: 1.1rem 1rem;
-  }
-
-  .origins-module .speedrun-head h2 {
-    font-size: 2rem;
-  }
-
-  .origins-module .speedrun-head p {
-    font-size: 0.98rem;
-  }
-
-  .origins-module .speedrun-watch {
-    margin-top: 0.85rem;
-  }
-
-  .origins-module .speedrun-tabs {
-    gap: 0.35rem;
-  }
-
-  .origins-module .speedrun-tab {
-    min-height: 50px;
-    padding: 0.4rem 0.6rem;
-  }
-
-  .origins-module .speedrun-tab strong {
-    font-size: 0.95rem;
-  }
-
-  .origins-module .speedrun-tab small {
-    display: none;
-  }
-
-  .origins-module .speedrun-route__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
-  }
-
-  .origins-module .speedrun-rail {
-    min-width: 0;
-  }
-
-  .origins-module .speedrun-rail {
-    position: static;
-    margin: 0 -0.6rem;
-  }
-
-  .origins-module .speedrun-rail ol {
-    display: flex;
-    gap: 0.4rem;
-    padding: 0.1rem 0.6rem 0.3rem;
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: 0.6rem;
-    scrollbar-width: none;
-    /* Fade only the edge with more checkpoints past it (zh-edge-fade, shared/ui/tokens.css). */
-    --zh-fade: 2rem;
-    --zh-fade-end: var(--zh-fade);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--zh-fade-start), #000 calc(100% - var(--zh-fade-end)), transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 var(--zh-fade-start), #000 calc(100% - var(--zh-fade-end)), transparent);
-  }
-
-  @supports (animation-timeline: scroll()) {
-    .origins-module .speedrun-rail ol {
-      --zh-fade-end: 0px;
-      animation: zh-edge-fade linear both;
-      animation-timeline: scroll(self inline);
-    }
-  }
-
-  .origins-module .speedrun-rail ol::-webkit-scrollbar {
-    display: none;
-  }
-
-  .origins-module .speedrun-rail li {
-    flex: 0 0 auto;
-    scroll-snap-align: start;
-  }
-
-  .origins-module .speedrun-checkpoint {
-    width: 10.5rem;
-    min-height: 58px;
-  }
-
-  .origins-module .speedrun-checkpoint__copy strong {
-    display: -webkit-box;
-    overflow: hidden;
-    font-size: 0.9rem;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-  }
-
-  .origins-module .speedrun-checkpoint__copy small {
-    display: none;
-  }
-
-  .origins-module .speedrun-panel,
-  .origins-module .speedrun-card {
-    padding: 1.1rem 1rem 1.15rem;
-  }
-
-  .origins-module .speedrun-panel__nav span {
-    display: -webkit-box;
-    font-size: 0.92rem;
-    line-height: 1.25;
-    white-space: normal;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-  }
-
-  /* Stacked 44px targets touch, so the gap goes: about the same rhythm as the old 23px links + gap. */
-  .origins-module .speedrun-foot {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-  }
-}
-
+/* A phone held sideways has little height: a one-row header, a compact list, the briefing beside it. */
 @media (max-height: 500px) and (orientation: landscape) {
-  .origins-module .speedrun-rail {
-    position: static;
-  }
+  .origins-module .speedrun-scene { height: 160px; }
+  /* The full video link stays in the footer. */
+  .origins-module .speedrun-head__inner { grid-template-columns: auto auto minmax(0, 1fr); grid-template-areas: 'back title tabs'; gap: 0 1rem; min-height: 50px; }
+  .origins-module .speedrun-back { padding-right: 1rem; }
+  .origins-module .speedrun-title { min-height: 0; }
+  .origins-module :is(.speedrun-kicker, .speedrun-watch) { display: none; }
+  .origins-module .speedrun-head h1 { font-size: 1.4rem; }
+  .origins-module .speedrun-tabs { justify-self: end; margin-left: 0; }
+  .origins-module .speedrun-tab { padding-inline: 0.6rem; }
+  .origins-module .speedrun-tab strong { font-size: 1.1rem; }
+  .origins-module .speedrun-shell { padding-top: 0.6rem; }
+  .origins-module .speedrun-route__grid { grid-template-columns: minmax(0, 262px) minmax(0, 1fr); }
+  .origins-module .speedrun-rail { padding: 0.25rem 0.35rem; }
+  .origins-module .speedrun-rail__head { display: none; }
+  .origins-module .speedrun-rail ol { top: 0.25rem; gap: 0; }
+  .origins-module .speedrun-checkpoint { min-height: 44px; gap: 0.6rem; padding: 0.15rem 0.5rem; }
+  .origins-module .speedrun-checkpoint__copy strong { font-size: 1rem; }
+  .origins-module .speedrun-checkpoint__copy small { display: none; }
+  .origins-module .speedrun-panel__card { padding: 0.25rem 1.1rem 1rem; }
 }
 
-/* The way back to the guide this page belongs to: first thing on the page. */
-.origins-module .speedrun-back {
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 0.9rem;
-  border: 1px solid var(--sr-line);
-  border-radius: 999px;
-  background: rgba(4, 15, 27, 0.72);
-  color: var(--sr-gold);
+/*
+ * ---- The show (Bryen 2026-11-29: "make some dope shit") ----
+ * A tall battlefield in 3D with the words, the snow and the giant foot, the crack it leaves in the panel, and the
+ * current checkpoint's record sliding out from behind the panel in its staff colours. The header bar, the list and
+ * the briefing above stay exactly as readable as they were.
+ */
+.origins-module .speedrun-scene { height: clamp(420px, 68svh, 760px); }
+.origins-module .speedrun-scene::after {
+  background:
+    linear-gradient(180deg, rgba(8, 18, 28, 0) 0%, rgba(8, 18, 28, 0) 72%, #08121c 100%);
+}
+.origins-module .speedrun-shell { padding-top: clamp(11rem, 36svh, 21rem); }
+
+/* Snow: two sheets of flakes falling at different speeds, so the near one passes the far one. */
+.origins-module .speedrun-scene__snow {
+  position: absolute;
+  z-index: 2;
+  inset: -100% 0 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 255, 255, 0.85) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 38% 62%, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
+    radial-gradient(1px 1px at 57% 31%, rgba(255, 255, 255, 0.8) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 76% 79%, rgba(255, 255, 255, 0.75) 50%, transparent 51%),
+    radial-gradient(1px 1px at 91% 44%, rgba(255, 255, 255, 0.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 24% 88%, rgba(255, 255, 255, 0.65) 50%, transparent 51%);
+  background-size: 260px 260px;
+  animation: sr-snow 16s linear infinite;
+  will-change: transform;
+}
+.origins-module .speedrun-scene__snow--near {
+  background-size: 430px 430px;
+  filter: none;
+  opacity: 0.9;
+  animation-duration: 9s;
+  transform-origin: 50% 100%;
+}
+.origins-module .speedrun-scene__snow--near { background-image:
+    radial-gradient(2.5px 2.5px at 15% 22%, rgba(255, 255, 255, 0.9) 50%, transparent 51%),
+    radial-gradient(3px 3px at 44% 70%, rgba(255, 255, 255, 0.8) 50%, transparent 51%),
+    radial-gradient(2px 2px at 68% 36%, rgba(255, 255, 255, 0.85) 50%, transparent 51%),
+    radial-gradient(2.5px 2.5px at 88% 84%, rgba(255, 255, 255, 0.8) 50%, transparent 51%); }
+@keyframes sr-snow { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-3%, 50%, 0); } }
+
+/* Nobody is here: the snow stops too (SpeedRunScene.jsx). */
+.origins-module .speedrun-scene[data-asleep] .speedrun-scene__snow { animation-play-state: paused; }
+
+/*
+ * The crack the foot leaves. It is under the words, on the panel's own surface, so nothing gets harder to read.
+ * SpeedRunScene.jsx sets data-struck, where the foot lands (--stomp-x) and how big the crack is (--stomp-size).
+ */
+.origins-module :is(.speedrun-route__grid, .speedrun-glance, .speedrun-card) { position: relative; isolation: isolate; }
+.origins-module [data-struck]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: url('../../assets/images/speedrun_crack.svg') calc(var(--stomp-x) - var(--stomp-size) / 2) -1px / var(--stomp-size) auto no-repeat;
+  pointer-events: none;
+}
+.origins-module [data-struck='now']::before { animation: sr-crack 0.34s cubic-bezier(0.1, 0.8, 0.2, 1) both; }
+@keyframes sr-crack {
+  from { clip-path: circle(0 at var(--stomp-x) 0); }
+  to { clip-path: circle(calc(var(--stomp-size) * 0.62) at var(--stomp-x) 0); }
+}
+
+/* The record: black vinyl with grooves, a label in the staff colours, the checkpoint's number on it. */
+.origins-module .speedrun-route { position: relative; isolation: isolate; }
+.origins-module .speedrun-disc {
+  position: absolute;
+  z-index: -1;
+  right: clamp(1.5rem, 6vw, 6rem);
+  top: clamp(-9.5rem, -11vw, -6rem);
+  width: clamp(12rem, 22vw, 19rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 20deg, rgba(255, 255, 255, 0) 0 8%, rgba(255, 255, 255, 0.16) 12%, rgba(255, 255, 255, 0) 17% 58%, rgba(255, 255, 255, 0.13) 62%, rgba(255, 255, 255, 0) 67%),
+    repeating-radial-gradient(circle, #06090d 0 2px, #141a22 2px 3.5px);
+  box-shadow: 0 0 0 2px #05080b, 0 24px 50px -10px #000;
+  animation: sr-disc 0.75s cubic-bezier(0.2, 0.85, 0.25, 1) both;
+}
+/* The label. */
+.origins-module .speedrun-disc::before {
+  content: '';
+  position: absolute;
+  inset: 31%;
+  border-radius: 50%;
+  background: var(--glow, var(--c1));
+  box-shadow: 0 0 0 4px #05080b;
+}
+/* The spindle hole. */
+.origins-module .speedrun-disc::after { content: ''; position: absolute; inset: 48.4%; border-radius: 50%; background: #05080b; }
+.origins-module .speedrun-disc span {
+  position: relative;
+  transform: translateY(-78%);
+  color: var(--sr-hot-ink);
+  font-family: var(--sr-display);
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
   font-weight: 700;
-  text-decoration: none;
+  line-height: 1;
+}
+@keyframes sr-disc { from { transform: translateY(58%) rotate(-150deg); } }
+
+/* The panel itself gets a harder edge of light now that it has things behind it. */
+.origins-module .speedrun-route__grid { box-shadow: 0 -1px 0 rgba(237, 244, 250, 0.22), 0 40px 80px -30px #000; }
+
+@media (prefers-reduced-motion: reduce) {
+  .origins-module .speedrun-scene__snow { display: none; }
+  .origins-module .speedrun-disc { animation: none; }
+  .origins-module [data-struck]::before { animation: none; }
 }
 
-.origins-module .speedrun-back:hover {
-  border-color: var(--sr-gold);
+@media (max-width: 760px) and (orientation: portrait) {
+  .origins-module .speedrun-scene { height: 400px; }
+  .origins-module .speedrun-shell { padding-top: 11.5rem; }
+  .origins-module .speedrun-disc { right: 0.75rem; top: -4.6rem; width: 7.5rem; }
+  .origins-module .speedrun-disc span { font-size: 1.15rem; }
 }
 
-.origins-module .speedrun-foot {
-  flex-wrap: wrap;
+/* A phone held sideways has no height to spare: the list and briefing come first, the show stays small. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .origins-module .speedrun-scene { height: 190px; }
+  .origins-module .speedrun-shell { padding-top: 0.6rem; }
+  .origins-module .speedrun-disc { display: none; }
 }
 
-/* Calm pass: 16px body, no micro-text. */
-.origins-module .speedrun-page :is(p, li, small, summary, dd) { font-size: max(1.0625rem, 1em); line-height: 1.5; }
-.origins-module .speedrun-page span:not([class*="number"]):not([class*="index"]):not([class*="badge"]) { font-size: max(0.95rem, 1em); letter-spacing: 0; text-transform: none; }
+/* Upright phones: no empty corner, so the footprint closes the page under the intro. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .origins-module .speedrun-route + .speedrun-end { grid-template-columns: minmax(0, 1fr); }
+  .origins-module .speedrun-route + .speedrun-end .speedrun-print { width: 100%; margin: 0.5rem 0 -0.75rem; }
+}
+
+/*
+ * One place, not a picture above a page (Bryen 2026-11-30: "feel like one cohesive experience"). The foot's shadow
+ * lies on the panel and deepens as it comes down, the hatch's gold light reaches the panel's top edge, and frost
+ * dusts that edge under the snow the scene piles on it. SpeedRunScene.jsx sets the two numbers; without WebGL2
+ * they stay 0 and only the frost shows.
+ */
+@property --stomp-shade { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --stomp-glow { syntax: '<number>'; inherits: false; initial-value: 0; }
+.origins-module :is(.speedrun-route__grid, .speedrun-glance, .speedrun-card)::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse calc(var(--stomp-size, 0px) * 0.34) 170px at var(--stomp-x, 50%) 0, rgba(255, 186, 84, calc(var(--stomp-glow) * 0.34)), transparent 70%),
+    radial-gradient(ellipse calc(var(--stomp-size, 0px) * 0.30) 26px at var(--stomp-x, 50%) 0, rgba(0, 0, 0, calc(var(--stomp-shade) * 0.85)), transparent 75%),
+    radial-gradient(ellipse calc(var(--stomp-size, 0px) * 0.42) 130px at var(--stomp-x, 50%) 0, rgba(0, 0, 0, calc(var(--stomp-shade) * 0.5)), transparent 72%),
+    linear-gradient(180deg, rgba(205, 225, 245, 0.11), rgba(205, 225, 245, 0) 3.4rem);
+  pointer-events: none;
+}

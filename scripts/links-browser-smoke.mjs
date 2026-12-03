@@ -6,7 +6,7 @@ import './smoke-ready.mjs'; // first: waits for the app to render after each nav
 // sections get a few seconds). Same-page #links are checked on the page that holds them.
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
-import { criticalRoutePaths } from './critical-routes.mjs';
+import { criticalRoutePaths, unlockSpeedRun } from './critical-routes.mjs';
 import { prerenderRoutes } from './prerender-meta.mjs';
 
 const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
@@ -18,6 +18,7 @@ const problems = [];
 const targets = new Map(); // target (path + search + hash) → first page that links to it
 try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await context.addInitScript(unlockSpeedRun);
   const page = await context.newPage();
 
   const open = async (url) => {

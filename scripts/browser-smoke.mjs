@@ -9,6 +9,7 @@ const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
 const artifactsDir = new URL('../artifacts/', import.meta.url);
 const out = new URL('../artifacts/browser-smoke.json', import.meta.url);
 import { VIEWPORTS } from './smoke-viewports.mjs';
+import { unlockSpeedRun } from './critical-routes.mjs';
 const routes = [
   '/',
   '/allmaps',
@@ -196,6 +197,33 @@ try {
       path: fileURLToPath(new URL(`../artifacts/side-easter-eggs-${width}.png`, import.meta.url)),
       fullPage: true,
     });
+    // Origins Speed Run is locked until the Lightning switches are set: its card and every way in lead to them.
+    const switchesPath = '/maps/origins/lightning-staff#switches';
+    assert.equal(await page.locator('.side-ee-card.is-locked').getAttribute('href'), switchesPath, 'the locked card goes to the switches');
+    for (const route of ['/maps/origins/speed-run', '/maps/origins/speed-run/prep', '/maps/origins/speed-run/lightning', '/side-easter-eggs/origins-speedrun']) {
+      await page.goto(`${base}${route}`, { waitUntil: 'networkidle' });
+      assert.equal(await page.locator('.speedrun-locked__go').getAttribute('href'), switchesPath, `${route} is locked`);
+      assert.equal(await page.locator('.speedrun-tabs').count(), 0, `${route} shows no Speed Run content while locked`);
+      assert.equal(await page.locator('.origins-module.speedrun-guide').count(), 1, `${route} (locked) is the Speed Run guide`);
+      assert.equal(await page.locator('.main-guide').count(), 0, `${route} (locked) has no Origins Main Guide layout`);
+      assert.equal(await page.getByRole('navigation', { name: 'Origins guide navigation' }).count(), 0, `${route} (locked) has no Origins staff tabs`);
+      assert.equal(await page.locator('.origins-module .site-header, .origins-module footer.footer').count(), 0, `${route} (locked) has no Origins header or footer`);
+      assert(!await page.evaluate(() => [...document.querySelectorAll('.origins-module, .origins-module *')].some((el) => /Robot/.test(getComputedStyle(el).backgroundImage))), `${route} (locked) has no Origins robot artwork`);
+      assert.equal(await page.locator('h1').count(), 1, `${route} (locked) has exactly one h1`);
+      assert.equal((await page.locator('.speedrun-head h1').textContent()).trim(), 'Origins Speed Run', `${route} (locked) titles itself in the h1`);
+      const back = page.locator('a.speedrun-back');
+      assert.equal(await back.getAttribute('href'), '/side-easter-eggs', `${route} (locked) top link leads to Side Easter Eggs`);
+      assert.equal((await back.textContent()).trim(), '← Side Easter Eggs', `${route} (locked) top link says where it goes`);
+      assert((await back.boundingBox()).height >= 44, `${route} (locked) top link is a 44px target`);
+      const foot = page.locator('footer.speedrun-footer .speedrun-foot');
+      assert.equal(await foot.getByRole('link', { name: 'Origins Main Guide' }).getAttribute('href'), '/maps/origins', `${route} (locked) footer leads to the Origins Main Guide`);
+      assert.equal(await foot.getByRole('link', { name: '← Back to Side Easter Eggs' }).getAttribute('href'), '/side-easter-eggs', `${route} (locked) footer leads back to Side Easter Eggs`);
+      for (const link of await foot.locator('a').all()) assert((await link.boundingBox()).height >= 44, `${route} (locked) footer link is a 44px target`);
+      await assertNoHorizontalOverflow(page, `${route} (locked)`);
+    }
+    await context.addInitScript(unlockSpeedRun);
+    await page.goto(`${base}/side-easter-eggs`, { waitUntil: 'networkidle' });
+    assert.equal(await page.locator('.side-ee-card.is-locked').count(), 0, 'no card is locked once the switches are set');
     const firstSideTarget = await sideCards.first().getAttribute('href');
     assert(firstSideTarget, 'Side Easter Egg card has a destination');
     await sideCards.first().click();
@@ -211,10 +239,12 @@ try {
     await page.waitForLoadState('networkidle');
     assert.equal(new URL(page.url()).pathname, '/side-easter-eggs', 'Side Easter Egg detail returns to the list');
 
-    // Origins is pure OG (Bryen 2026-11-23): the OG pages under the OG header, five tabs; Speed Run stays a hub page.
+    // Origins is pure OG (Bryen 2026-11-23): the OG pages under the OG header, five tabs; Speed Run is its own guide (Bryen 2026-11-29).
     await page.goto(`${base}/maps/origins`, { waitUntil: 'networkidle' });
     const originsLinks = guideTabs(page);
     assert.equal(await originsLinks.count(), 5, 'Origins has the five OG tabs');
+    assert.equal(await page.getByRole('navigation', { name: 'Origins guide navigation' }).count(), 1, 'the Origins guide keeps its nav');
+    assert.equal(await page.locator('.speedrun-guide').count(), 0, 'the Origins guide is not styled as Speed Run');
     await originsLinks.nth(2).click();
     await page.waitForLoadState('networkidle');
     assert.equal(new URL(page.url()).pathname, '/maps/origins/fire-staff', 'Origins guide navigation reaches its intended route');
@@ -229,10 +259,13 @@ try {
       await assertNoHorizontalOverflow(page, route);
     }
     await page.goto(`${base}/side-easter-eggs/origins-speedrun`, { waitUntil: 'networkidle' });
-    assert.equal(new URL(page.url()).pathname, '/maps/origins/speed-run', 'Old Origins Speed Run address redirects into the Origins guide');
-    await page.getByRole('heading', { name: 'Origins Speed Run', level: 2 }).waitFor();
+    assert.equal(new URL(page.url()).pathname, '/maps/origins/speed-run', 'Old Origins Speed Run address redirects to the Speed Run guide');
+    await page.locator('.speedrun-head').getByRole('heading', { name: 'Origins Speed Run', level: 1 }).waitFor();
     await page.goto(`${base}/maps/origins/speed-run/lightning`, { waitUntil: 'networkidle' });
     assert.equal(await page.locator('.switch-card .switch-dial').count(), 7, 'Speed Run shows all seven Lightning switch dials');
+    await assertImagesLoaded(page, '/maps/origins/speed-run/lightning', '.switch-board__map img');
+    assert.equal(await page.locator('.switch-map__dial').count(), 7, 'every switch on the Speed Run map can be turned');
+    for (const dial of await page.locator('.switch-map__dial').all()) assert((await dial.boundingBox()).width >= 44, 'map switches are 44px targets');
     await assertNoHorizontalOverflow(page, '/maps/origins/speed-run/lightning');
 
     // Mob of the Dead should retain its own guide navigation rather than
