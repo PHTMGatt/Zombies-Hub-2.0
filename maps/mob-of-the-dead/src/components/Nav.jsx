@@ -3,14 +3,23 @@ import { NavLink, useLocation } from 'react-router-dom';
 
 const BASE = '/maps/mob-of-the-dead';
 
+// Each tab wears the colour of the mechanic it covers, the same code the guide's words use (Marked.jsx):
+// Plane = bridge orange, Retriever = Hell's Retriever red, Ending = Afterlife blue (codes and the final flight).
+const TABS = [
+  { to: BASE, label: 'Guide', tone: 'gold', end: true },
+  { to: `${BASE}/plane`, label: 'Plane', tone: 'bridge' },
+  { to: `${BASE}/retriever-skulls`, label: 'Retriever', tone: 'retriever' },
+  { to: `${BASE}/ending`, label: 'Ending', tone: 'afterlife' },
+];
+
 const Nav = () => {
   const { pathname } = useLocation();
   const rowRef = useRef(null);
 
-  // The tabs are a swipeable row on phones; keep the current page's tab in view (row only, never the page).
+  // On narrow screens the row scrolls sideways; keep the current tab in view (the row only, never the page).
   useEffect(() => {
     const row = rowRef.current;
-    const active = row?.querySelector('a.active');
+    const active = row?.querySelector('a[aria-current="page"]');
     if (!row || !active || row.scrollWidth <= row.clientWidth) return;
     const rowBox = row.getBoundingClientRect();
     const activeBox = active.getBoundingClientRect();
@@ -18,14 +27,13 @@ const Nav = () => {
   }, [pathname]);
 
   return (
-    <nav className="nav" aria-label="Mob of the Dead guide navigation">
-      <ul ref={rowRef}>
-        <li><NavLink to={BASE} end>Guide</NavLink></li>
-        <li><NavLink to={`${BASE}/plane`}>Plane</NavLink></li>
-        <li><NavLink to={`${BASE}/retriever-skulls`}>Retriever + Skulls</NavLink></li>
-        <li><NavLink to={`${BASE}/codes`}>Codes</NavLink></li>
-        <li><NavLink to={`${BASE}/final-step`}>Final Fight</NavLink></li>
-        <li><NavLink to={`${BASE}/step-details`}>Step details</NavLink></li>
+    <nav className="mob-tabs" aria-label="Mob of the Dead guide navigation">
+      <ul className="mob-tabs__row" ref={rowRef}>
+        {TABS.map((tab) => (
+          <li key={tab.to}>
+            <NavLink to={tab.to} end={tab.end} className={`mob-tab mob-tab--${tab.tone}`}>{tab.label}</NavLink>
+          </li>
+        ))}
       </ul>
     </nav>
   );

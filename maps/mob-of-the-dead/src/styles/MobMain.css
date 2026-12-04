@@ -1,0 +1,132 @@
+/* Main guide: the whole egg at a glance. Two columns on wide screens, read across in pairs (01 02, 03 04 …) so
+   the next step is always below or beside the last one, never back at the top: a laptop or a landscape phone
+   scrolls straight down. One column on phones. Bold step + one line; the coloured words carry the Afterlife /
+   Retriever / bridge code. */
+.mob-module .mob-main {
+  width: min(100%, 76rem);
+  margin: 0.95rem auto 2.25rem;
+  padding: 0.9rem 1.5rem 0.5rem;
+  background: var(--mob-panel);
+  border: 1px solid var(--mob-line);
+  border-radius: 12px;
+}
+
+.mob-module .mob-start {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 2.25rem;
+  margin: 0;
+  padding: 0 0 0.7rem;
+  list-style: none;
+  border-bottom: 1px solid var(--mob-line);
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+
+.mob-module .mob-start strong {
+  margin-right: 0.3rem;
+  color: var(--mob-ink);
+  font-weight: 700;
+}
+
+.mob-module .mob-steps {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  color: var(--mob-text);
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.mob-module .mob-steps .flat-guide__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mob-module .mob-steps .flat-guide__step {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 0 0.5rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--mob-line);
+  scroll-margin-top: 5rem;
+}
+
+.mob-module .mob-steps .flat-guide__step:first-child {
+  border-top: 0;
+}
+
+.mob-module .mob-steps .flat-guide__num {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--mob-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.mob-module .mob-steps .flat-guide__body {
+  min-width: 0;
+}
+
+.mob-module .mob-steps .flat-guide__title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--mob-ink);
+}
+
+.mob-module .mob-steps .flat-guide__line {
+  margin: 0.2rem 0 0;
+  color: var(--mob-text);
+}
+
+/* Landing on #step (search, Back to step): the title takes the guide's gold. */
+.mob-module .mob-steps .flat-guide__step:target .flat-guide__title {
+  color: var(--mob-gold);
+}
+
+.mob-module .mob-steps .zh-complete {
+  margin: 0.15rem 0 0.2rem;
+}
+
+@media (min-width: 760px) {
+  .mob-module .mob-steps .flat-guide__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.75rem;
+  }
+
+  .mob-module .mob-steps .flat-guide__step {
+    padding: 0.7rem 0;
+  }
+
+  .mob-module .mob-steps .flat-guide__step:nth-child(2) {
+    border-top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .mob-module .mob-main {
+    margin-top: 0.6rem;
+    padding: 0.8rem 0.9rem 0.4rem;
+  }
+
+  .mob-module .mob-start {
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 1rem;
+  }
+
+  .mob-module .mob-steps .flat-guide__step {
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+    padding: 0.7rem 0;
+  }
+
+  .mob-module .mob-steps .flat-guide__num { font-size: 1.35rem; }
+  .mob-module .mob-steps .flat-guide__title { font-size: 1.2rem; }
+  .mob-module .mob-steps { font-size: 1.0625rem; }
+}
