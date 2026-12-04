@@ -326,6 +326,16 @@ const mapData = [
     hoverImage: dlcArt["zombie chronicles"]
   },
   {
+    name: "Ascension",
+    slug: "ascension",
+    game: "Black Ops 3",
+    dlc: "Zombies Chronicles",
+    isEasterEgg: true,
+    coverImage: getCover("BO3", "ascension"),
+    layoutImage: getLayout("BO3", "ascension"),
+    hoverImage: dlcArt["zombie chronicles"]
+  },
+  {
     name: "Shangri-La",
     slug: "shangri-la",
     game: "Black Ops 3",
