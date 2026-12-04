@@ -82,14 +82,15 @@ export default function MapCard({
         setDlcHover(false);
       }}
     >
-      <div className="bg-blur" style={artStyle} aria-hidden="true" />
-      <div className="bg-main" style={artStyle} aria-hidden="true" />
-
-      <div className="map-card__meta" aria-hidden="true">
-        {game && <span className="map-game-chip">{game.replace('Black Ops ', 'BO')}</span>}
-        {badge
-          ? <span className={`map-ee-chip map-ee-chip--${badgeKind}`}>{badge}</span>
-          : eeChip && <span className={`map-ee-chip map-ee-chip--${eeChip.kind}`}>{eeChip.text}</span>}
+      {/* Same anatomy as the hub's video card (shared/ui/VideoCard): art on top, a caption bar under it. */}
+      <div className="map-card__art">
+        <div className="bg-main" style={artStyle} aria-hidden="true" />
+        <div className="map-card__meta" aria-hidden="true">
+          {game && <span className="map-game-chip">{game.replace('Black Ops ', 'BO')}</span>}
+          {badge
+            ? <span className={`map-ee-chip map-ee-chip--${badgeKind}`}>{badge}</span>
+            : eeChip && <span className={`map-ee-chip map-ee-chip--${eeChip.kind}`}>{eeChip.text}</span>}
+        </div>
       </div>
 
       <div className="map-info">
