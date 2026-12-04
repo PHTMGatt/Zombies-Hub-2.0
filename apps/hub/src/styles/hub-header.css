@@ -1,253 +1,166 @@
+/* Hub top bar (Bryen 2026-12-04: "the main nav could get some love"). Solid bar, squared Rajdhani labels
+   (the BO3 menu type the approved Origins header already uses), tabs with a flush bottom indicator. */
 .hub-header {
+  --hh-font: Rajdhani, 'Segoe UI', system-ui, sans-serif;
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 10000;
-  min-height: var(--hub-nav-height);
+  height: var(--hub-nav-height);
   padding: 0 1.5rem;
   display: flex;
-  align-items: center;
-  gap: 2rem;
-  border-bottom: 1px solid var(--zh-border);
-  background: rgba(5, 13, 21, 0.9);
-  box-shadow: 0 14px 42px rgba(0, 0, 0, 0.26);
-  backdrop-filter: blur(18px) saturate(125%);
+  align-items: stretch;
+  gap: 2.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(6, 10, 15, 0.94);
+  backdrop-filter: blur(14px);
 }
 
+/* Brand */
 .hub-header__brand {
+  position: relative;
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  gap: 0.72rem;
-  min-width: 0;
+  gap: 0.7rem;
   color: var(--zh-text);
 }
-
-.hub-header__brand:hover {
-  color: var(--zh-text);
-}
+.hub-header__brand:hover { color: var(--zh-text); }
+.hub-header__brand::before { content: ''; position: absolute; inset: 50% 0 auto 0; height: 44px; transform: translateY(-50%); }
 
 .hub-header__mark {
-  width: 38px;
-  height: 38px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(109, 194, 255, 0.42);
-  border-radius: 10px;
-  color: #071019;
-  background: linear-gradient(135deg, #8ad8ff, var(--zh-accent));
-  box-shadow: 0 8px 24px rgba(46, 155, 230, 0.18);
-  font-size: 0.8rem;
-  font-weight: 900;
-  letter-spacing: 0.04em;
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 4px;
+  color: #06101a;
+  background: var(--zh-accent);
+  font: 700 1rem/1 var(--hh-font);
+  letter-spacing: 0.02em;
 }
 
 .hub-header__brand-copy {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.4rem;
+  gap: 0.45rem;
+  font-family: var(--hh-font);
+  text-transform: uppercase;
 }
+.hub-header__brand-copy strong { font-size: 1.28rem; font-weight: 700; letter-spacing: 0.06em; }
+.hub-header__brand-copy small { color: var(--zh-accent); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; }
 
-.hub-header__brand-copy strong {
-  font-size: 1.05rem;
-  font-weight: 850;
-  letter-spacing: -0.02em;
-}
-
-.hub-header__brand-copy small {
-  color: var(--zh-accent);
-  font-size: 0.72rem;
-  font-weight: 900;
-  letter-spacing: 0.12em;
-}
-
+/* Page links: full-height tabs, indicator flush on the bar's bottom edge */
 .hub-header__nav {
   display: flex;
-  gap: 0.35rem;
-  margin-left: auto;
-  align-items: center;
+  align-items: stretch;
+  gap: 0.25rem;
 }
 
 .hub-header__nav a {
   position: relative;
-  padding: 0.62rem 0.8rem;
-  color: var(--zh-muted);
-  border-radius: 9px;
-  font-size: 0.88rem;
-  font-weight: 700;
-  transition: color 0.16s ease, background 0.16s ease;
-}
-
-/* Invisible 44px-tall tap band (like the footer Source pill): the links keep
-   their compact look, but a thumb that lands just above or below still hits. */
-.hub-header__nav a::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  height: max(44px, 100%);
-  transform: translateY(-50%);
-}
-
-.hub-header__nav a:hover {
-  color: var(--zh-text);
-  background: rgba(255, 255, 255, 0.035);
-}
-
-.hub-header__nav a.active {
-  color: var(--zh-text);
-  background: var(--zh-accent-soft);
-}
-
-.hub-header__nav a.active::after {
-  content: '';
-  position: absolute;
-  left: 0.75rem;
-  right: 0.75rem;
-  bottom: 0.35rem;
-  height: 2px;
-  border-radius: 999px;
-  background: var(--zh-accent);
-  box-shadow: 0 0 12px rgba(109, 194, 255, 0.55);
-}
-
-.hub-header__nav a.hub-header__icon,
-.hub-header__nav a.hub-header__ach {
-  min-width: 44px;
-  min-height: 44px;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 0;
+  padding: 0 0.9rem;
+  color: #8fa0b1;
+  font: 600 1rem/1 var(--hh-font);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transition: color 0.16s ease;
+}
+.hub-header__nav a:hover { color: var(--zh-text); }
+.hub-header__nav a.active { color: var(--zh-text); }
+.hub-header__nav a::after {
+  content: '';
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: -1px;
+  height: 2px;
+  background: var(--zh-accent);
+  transform: scaleX(0);
+  transition: transform 0.18s ease;
+}
+.hub-header__nav a.active::after { transform: scaleX(1); }
+.hub-header__nav a:focus-visible,
+.hub-header__tools a:focus-visible,
+.hub-header__brand:focus-visible { outline: 2px solid var(--zh-accent); outline-offset: -4px; border-radius: 4px; }
+
+/* Tools: labelled Search button + achievements */
+.hub-header__tools {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hub-header__search {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0 0.95rem 0 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  color: #c3ced9;
+  font: 600 0.95rem/1 var(--hh-font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+.hub-header__search:hover { color: var(--zh-text); border-color: rgba(255, 255, 255, 0.3); }
+.hub-header__search.active { color: var(--zh-text); border-color: var(--zh-accent); }
+
+.hub-header__ach {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
   color: var(--zh-gold);
+  transition: background-color 0.16s ease;
 }
+.hub-header__ach:hover, .hub-header__ach.active { background: rgba(240, 197, 107, 0.1); }
 
-.hub-header__nav a.hub-header__icon {
-  color: var(--zh-text);
-}
-
-.hub-header__nav a.hub-header__icon.active::after,
-.hub-header__nav a.hub-header__ach.active::after {
-  left: 0.6rem;
-  right: 0.6rem;
-}
-
+/* Phones (portrait): row 1 brand + tools, row 2 the four links as four equal tabs. Same 90px bar. */
 @media (max-width: 700px) {
   .hub-header {
-    min-height: var(--hub-nav-height);
-    padding: 0.65rem 0.75rem 0.55rem;
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 0.35rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 44px 45px;
+    grid-template-areas: 'brand tools' 'nav nav';
+    padding: 0 0.6rem 0 0.75rem;
+    gap: 0;
   }
-
-  .hub-header__mark {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-  }
-
-  .hub-header__brand-copy strong {
-    font-size: 0.98rem;
-  }
-
+  .hub-header__brand { grid-area: brand; gap: 0.55rem; }
+  .hub-header__mark { width: 28px; height: 28px; font-size: 0.88rem; }
+  .hub-header__brand-copy strong { font-size: 1.12rem; }
+  .hub-header__tools { grid-area: tools; gap: 0.25rem; }
+  .hub-header__search { min-height: 36px; padding: 0 0.7rem; font-size: 0.88rem; }
+  .hub-header__ach { width: 44px; height: 44px; }
   .hub-header__nav {
-    width: 100%;
-    margin-left: 0;
-    gap: 0.2rem;
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    /* The strip scrolls sideways, which clips overflow: pad it so the links'
-       44px tap bands fit, and pull the padding back so nothing moves. */
-    padding-block: 7px;
-    margin-block: -7px;
-    scrollbar-width: none;
-    white-space: nowrap;
+    grid-area: nav;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin: 0 -0.6rem 0 -0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
   }
-
-  /* ...but keep the active underline's glow cut at the link's bottom edge,
-     exactly as the unpadded strip used to clip it. */
-  .hub-header__nav a.active::after {
-    clip-path: inset(-24px -24px -0.35rem -24px);
-  }
-
-  .hub-header__nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .hub-header__nav a {
-    padding: 0.5rem 0.65rem;
-    font-size: 0.8rem;
-  }
-
-  /* Icon links match the text links' height here so the bar stays exactly --hub-nav-height tall. */
-  .hub-header__nav a.hub-header__icon,
-  .hub-header__nav a.hub-header__ach {
-    align-self: stretch;
-    min-height: 0;
-    min-width: 40px;
-    padding: 0.3rem 0.6rem;
-  }
+  .hub-header__nav a { justify-content: center; padding: 0; min-height: 44px; font-size: 0.95rem; letter-spacing: 0.07em; }
+  .hub-header__nav a::after { left: 18%; right: 18%; }
 }
 
-/* Landscape phones: keep the hub bar on one compact row so map content stays above the fold. */
+/* Landscape phones: one compact row; the bar scrolls away with the page (its space stays reserved). */
 @media (max-height: 500px) and (orientation: landscape) {
-  .hub-header {
-    padding: 0 1rem;
-    align-items: center;
-    flex-direction: row;
-    gap: 1rem;
-  }
-
-  .hub-header__mark {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-  }
-
-  .hub-header__nav {
-    width: auto;
-    margin-left: auto;
-  }
-
-  .hub-header__nav a {
-    padding: 0.42rem 0.6rem;
-    font-size: 0.8rem;
-  }
-
-  .hub-header__nav a.active::after {
-    bottom: 0.2rem;
-  }
+  .hub-header { position: absolute; padding: 0 1rem; gap: 1.25rem; }
+  .hub-header__mark { width: 28px; height: 28px; font-size: 0.88rem; }
+  .hub-header__brand-copy strong { font-size: 1.1rem; }
+  .hub-header__nav a { padding: 0 0.65rem; font-size: 0.92rem; min-height: 44px; }
+  .hub-header__nav a::after { left: 0.65rem; right: 0.65rem; }
+  .hub-header__search { min-height: 36px; }
 }
 
-/* Short landscape phones: the bar scrolls away with the page (its space stays reserved), so a 390px-tall
-   screen is not spent on chrome while someone reads a guide mid-match. */
-@media (max-height: 500px) and (orientation: landscape) {
-  .hub-header {
-    position: absolute;
-  }
-}
-
-/* The brand link gets the same 44px tap band as the nav links (no visual change). */
-.hub-header__brand { position: relative; }
-.hub-header__brand::before { content: ''; position: absolute; inset: 50% 0 auto 0; height: 44px; transform: translateY(-50%); }
-
-/* Real 44px boxes for the header links on phones (smokes and assistive tech measure the box, not the
-   ::before band). The negative block margin keeps the header exactly as tall as before. */
-@media (max-width: 700px), (max-height: 500px) and (orientation: landscape) {
-  .hub-header__nav a,
-  .hub-header__nav a.hub-header__icon,
-  .hub-header__nav a.hub-header__ach {
-    display: inline-flex;
-    align-items: center;
-    align-self: center;
-    min-height: 44px;
-    margin-block: -7px;
-  }
-}
-@media (max-width: 700px), (max-height: 500px) and (orientation: landscape) {
-  .hub-header__brand { min-height: 44px; margin-block: -6px; }
+@media (prefers-reduced-motion: reduce) {
+  .hub-header__nav a, .hub-header__nav a::after, .hub-header__search, .hub-header__ach { transition: none; }
 }

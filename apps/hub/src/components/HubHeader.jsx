@@ -1,5 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
+import '@fontsource/rajdhani/latin-600.css';
+import '@fontsource/rajdhani/latin-700.css';
 import '../styles/hub-header.css';
 
 const navClass = ({ isActive }) => (isActive ? 'active' : undefined);
@@ -20,11 +22,15 @@ export default function HubHeader() {
         <NavLink to="/allmaps" className={navClass}>Maps</NavLink>
         <NavLink to="/easter-eggs" className={navClass}>Main EEs</NavLink>
         <NavLink to="/side-easter-eggs" className={navClass}>Side EEs</NavLink>
-        <NavLink to="/search" className={({ isActive }) => `hub-header__icon${isActive ? ' active' : ''}`} aria-label="Search" title="Search">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+      </nav>
+
+      <div className="hub-header__tools">
+        <NavLink to="/search" className={({ isActive }) => `hub-header__search${isActive ? ' active' : ''}`} aria-label="Search" title="Search">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
             <circle cx="10.5" cy="10.5" r="6.5" />
             <path d="M15.5 15.5 21 21" />
           </svg>
+          <span className="hub-header__search-label">Search</span>
         </NavLink>
         <NavLink to="/achievements" className={({ isActive }) => `hub-header__ach${isActive ? ' active' : ''}`} aria-label="Achievements" title="Achievements">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -33,7 +39,7 @@ export default function HubHeader() {
             <path d="M12 11.2l1.1 2.3 2.5.4-1.8 1.8.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.8 2.5-.4z" fill="#071019" />
           </svg>
         </NavLink>
-      </nav>
+      </div>
     </header>
   );
 }
