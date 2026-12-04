@@ -1,154 +1,238 @@
+/*
+ * Header: Griffin Castle itself (the repo's own key art). The round tower and the keep with its red banners stay
+ * clear on the left; the map and egg names and the five tabs sit right, over the storm sky. The tabs hang from an
+ * iron rail like the castle's banners; each bow banner wears its code colour on its top edge and its own sigil, so
+ * Storm (bolt) and Wolf (howl) never read the same. Not pinned: it scrolls away.
+ */
 .de-header {
-  position: fixed;
-  top: var(--hub-nav-height);
-  left: 0;
-  right: 0;
-  z-index: 9000;
-  height: 88px;
-  overflow: hidden;
-  border-bottom: 1px solid rgba(126, 205, 255, 0.16);
-  background: #06101a;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+  position: relative;
+  isolation: isolate;
+  background: var(--de-night);
 }
 
-.de-header__art,
-.de-header__veil {
+/* Only a vignette: dark under the tabs and behind the names, the castle untouched. */
+.de-header__art {
   position: absolute;
   inset: 0;
-  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(to top, rgb(11 16 22 / 0.94) 0%, rgb(11 16 22 / 0.4) 30%, rgb(11 16 22 / 0) 58%),
+    linear-gradient(270deg, rgb(11 16 22 / 0.82) 0%, rgb(11 16 22 / 0.45) 30%, rgb(11 16 22 / 0) 56%),
+    var(--de-castle) 0% 12% / cover no-repeat;
 }
 
-.de-header__art {
-  background: url('../../assets/images/DE-Header1.webp') center 44% / cover no-repeat;
-  filter: saturate(0.78) contrast(1.06) brightness(0.6);
-  transform: scale(1.02);
-}
-
-.de-header__veil {
-  background: linear-gradient(90deg, rgba(2, 8, 15, 0.94), rgba(3, 10, 18, 0.54) 62%, rgba(2, 7, 13, 0.86));
-}
-
-.de-header__content {
-  position: relative;
-  z-index: 2;
-  width: min(1380px, calc(100% - 2rem));
-  height: 100%;
+.de-header__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 1rem;
+  width: var(--de-wrap);
+  min-height: clamp(13rem, 17vw, 16rem);
   margin: 0 auto;
+  padding-top: 1.5rem;
+}
+
+.de-header__title {
+  text-align: right;
+}
+
+.de-module .de-header__title h1 {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.de-header__identity {
-  min-width: 0;
-}
-
-.de-header__title-row {
-  display: flex;
-  align-items: baseline;
-  gap: 0.7rem;
-  min-width: 0;
-}
-
-.de-header__title-row h1 {
+  justify-content: flex-end;
+  gap: 0.6rem;
   margin: 0;
-  color: #f4faff;
-  font-size: clamp(1.75rem, 2.6vw, 2.3rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  text-shadow: 0 0 18px rgba(94, 187, 255, 0.36), 0 3px 12px rgba(0, 0, 0, 0.7);
-  white-space: nowrap;
-}
-
-.de-header__title-row > span {
-  color: #b9cad8;
-  font-size: 0.68rem;
+  color: var(--de-snow);
+  font-family: var(--de-display);
+  font-size: clamp(2.25rem, 4.2vw, 3.5rem);
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 18px rgb(0 0 0 / 0.7);
+}
+
+.de-header__sigil {
+  flex: none;
+  width: 0.95em;
+  height: 0.95em;
+  color: var(--de-frost);
+  filter: drop-shadow(0 2px 8px rgb(0 0 0 / 0.6));
+}
+
+.de-module .de-header__title p {
+  margin: 0.35rem 0 0;
+  color: var(--de-ink);
+  font-family: var(--de-display);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.8);
+}
+
+/* The rail and its banners. */
+.de-tabs__row {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid rgb(237 242 247 / 0.22);
+}
+
+.de-tabs__row > li {
+  display: flex;
+}
+
+.de-module .de-tab {
+  --tab-ink: var(--tab, var(--de-snow));
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  padding: 0.6rem 1.1rem 1.15rem;
+  border-top: 3px solid var(--tab-ink);
+  background: rgb(24 33 44 / 0.92);
+  color: var(--de-frost);
+  font-family: var(--de-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-decoration: none;
   white-space: nowrap;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.55rem), 0 100%);
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
-@media (max-width: 940px) {
-  .de-header__title-row {
-    display: block;
-  }
+.de-module .de-tab:hover {
+  background: var(--de-stone-2);
+  color: var(--de-snow);
+}
 
-  .de-header__title-row > span {
-    display: block;
-    margin-top: 0.14rem;
-    font-size: 0.6rem;
+.de-module .de-tab[aria-current='page'] {
+  background: color-mix(in srgb, var(--tab-ink) 22%, var(--de-stone));
+  color: var(--de-snow);
+}
+
+/* The banner shape clips an outside outline: draw focus inside it. */
+.de-module .de-tab:focus-visible {
+  outline: 2px solid var(--de-snow);
+  outline-offset: -6px;
+}
+
+.de-tab__sigil {
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  color: var(--tab-ink);
+}
+
+.de-tab__short {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .de-module .de-tab {
+    transition: none;
   }
 }
 
-/* Phones: the header scrolls away with the page instead of staying fixed, so during play the screen
-   belongs to the current step (only the hub bar stays). */
-@media (max-width: 720px) {
-  .de-header {
-    position: relative;
-    top: 0;
-    height: auto;
-  }
-
-  .de-header__content {
-    width: calc(100% - 1rem);
-    padding: 0.45rem 0;
-    align-items: stretch;
-    justify-content: center;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-
-  .de-header__identity {
-    text-align: center;
-  }
-
-  .de-header__title-row h1 {
-    font-size: 1.45rem;
-    white-space: normal;
-  }
-
-  .de-header__title-row > span {
+/* Narrow: short names. */
+@media (max-width: 760px) {
+  .de-tab__full {
     display: none;
   }
+
+  .de-tab__short {
+    display: inline;
+  }
 }
 
-/* Landscape phones: title and tabs share one row (the spacer in global.css matches this height). */
-@media (max-height: 500px) and (orientation: landscape) {
-  .de-header {
-    height: 58px;
+/* Phone: the castle on top, the names under it on the left, the five banners sharing the row (sigil over name). */
+@media (max-width: 640px) {
+  .de-header__art {
+    background:
+      linear-gradient(to top, rgb(11 16 22 / 0.96) 0%, rgb(11 16 22 / 0.7) 38%, rgb(11 16 22 / 0) 66%),
+      var(--de-castle) 0% 0% / cover no-repeat;
   }
 
-  .de-header__content {
-    width: calc(100% - 1.25rem);
-    padding: 0;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
+  .de-header__inner {
+    align-items: stretch;
+    min-height: 0;
+    gap: 0.8rem;
+    padding-top: 6.25rem;
   }
 
-  .de-header__identity {
-    flex: 0 0 auto;
+  .de-header__title {
     text-align: left;
   }
 
-  .de-header__title-row h1 {
-    font-size: 1.3rem;
-    white-space: nowrap;
+  .de-module .de-header__title h1 {
+    justify-content: flex-start;
+    font-size: 2.125rem;
   }
 
-  .de-header .de-nav {
-    width: auto;
-    min-width: 0;
+  .de-module .de-header__title p {
+    margin-top: 0.25rem;
+    font-size: 1.0625rem;
+  }
+
+  .de-tabs__row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+
+  .de-module .de-tab {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3rem;
+    min-height: 3.75rem;
+    padding: 0.55rem 0.25rem 1rem;
+    font-size: 1rem;
   }
 }
 
-/* Short landscape phones: the header joins the page flow and scrolls away (global.css drops the spacer). */
+/* Landscape phone: one short row, names left over the tower and banners right. */
 @media (max-height: 500px) and (orientation: landscape) {
-  .de-header {
-    position: relative;
-    top: auto;
+  .de-header__art {
+    background:
+      linear-gradient(to top, rgb(11 16 22 / 0.9) 0%, rgb(11 16 22 / 0.25) 70%),
+      linear-gradient(270deg, rgb(11 16 22 / 0.82) 0%, rgb(11 16 22 / 0.3) 45%, rgb(11 16 22 / 0) 60%),
+      var(--de-castle) 0% 22% / cover no-repeat;
+  }
+
+  .de-header__inner {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    min-height: 0;
+    padding-top: 1.1rem;
+  }
+
+  .de-header__title {
+    padding-bottom: 0.7rem;
+    text-align: left;
+  }
+
+  .de-module .de-header__title h1 {
+    justify-content: flex-start;
+    font-size: 1.75rem;
+  }
+
+  .de-module .de-header__title p {
+    margin-top: 0.15rem;
+    font-size: 0.9375rem;
+  }
+
+  .de-tabs__row {
+    border-top: 0;
+  }
+
+  .de-module .de-tab {
+    min-height: 2.9rem;
+    padding: 0.5rem 0.8rem 1rem;
   }
 }

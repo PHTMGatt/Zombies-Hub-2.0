@@ -1,166 +1,86 @@
-.de-module,
+/*
+ * Der Eisendrache: Griffin Castle at night. The castle key art (--de-backdrop, set in the routes file) stays behind
+ * the whole guide on tablet and desktop, darkened, and the pages sit on stone panels over it; phones keep the castle
+ * in the header only (a fixed background is unreliable there). Cold stone and snow everywhere; the four bow colours
+ * are codes and appear only where a bow is meant (tabs, the quest rows, the Keeper circle tint key, the bow pages).
+ * Type: Rajdhani (the site's loaded face, routes file) for names, numbers and tabs; the hub's Inter for reading.
+ */
+.de-module {
+  --de-night: #0f151d;
+  --de-stone: #18212c;
+  --de-stone-2: #1f2a37;
+  --de-mortar: #2c3a4a;
+  --de-snow: #edf2f7;
+  --de-ink: #dce4ec;
+  --de-frost: #a3b2c3;
+  --de-steel: #7f93a9;
+  --de-display: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+  --de-wrap: min(100% - 2.5rem, 74rem);
+
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--hub-nav-height));
+  color: var(--de-ink);
+  background: var(--de-night);
+  overflow-x: clip;
+}
+
 .de-module *,
 .de-module *::before,
 .de-module *::after {
   box-sizing: border-box;
 }
 
-.de-module {
-  --de-ice: #7bcfff;
-  --de-ice-bright: #b6e8ff;
-  --de-violet: #b89aff;
-  --de-panel: rgba(4, 12, 22, 0.82);
-  --de-panel-strong: rgba(2, 8, 15, 0.94);
-  --de-border: rgba(127, 203, 255, 0.18);
-  --guide-accent: #7bcfff;
-  --guide-accent-soft: rgba(80, 165, 224, 0.16);
-  --guide-panel: rgba(4, 12, 22, 0.8);
-  --guide-panel-strong: rgba(2, 8, 15, 0.94);
-  --guide-border: rgba(127, 203, 255, 0.18);
-  --guide-text: #f1f8ff;
-  --guide-muted: #b9cbd9;
-
-  position: relative;
-  min-height: calc(100vh - var(--hub-nav-height));
-  display: flex;
-  flex-direction: column;
-  color: #eef6ff;
-  font-family: 'Segoe UI', system-ui, sans-serif;
-  background:
-    linear-gradient(180deg, rgba(2, 7, 13, 0.48), rgba(2, 8, 15, 0.75)),
-    url('../assets/images/Der_Eisendrache.webp') center / cover fixed no-repeat;
-  overflow-x: hidden;
-  isolation: isolate;
-}
-
-.de-module::before,
-.de-module::after {
-  content: '';
-  position: fixed;
-  inset: var(--hub-nav-height) 0 0;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.de-module::before {
-  background:
-    radial-gradient(circle at 18% 24%, rgba(63, 157, 224, 0.16), transparent 31%),
-    radial-gradient(circle at 83% 64%, rgba(119, 89, 202, 0.12), transparent 34%),
-    linear-gradient(180deg, rgba(3, 9, 17, 0.04), rgba(1, 5, 10, 0.38));
-  backdrop-filter: blur(1.5px);
-}
-
-.de-module::after {
-  opacity: 0.24;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
-  background-size: 42px 42px;
-  mask-image: linear-gradient(to bottom, rgba(0,0,0,0.4), transparent 75%);
-}
-
-.de-module > * {
-  position: relative;
-  z-index: 1;
-}
-
-.de-module .header-spacer {
-  flex: 0 0 88px;
-  height: 88px;
-}
-
 .de-page-shell {
-  position: relative;
-  z-index: 2;
   flex: 1;
   width: 100%;
 }
 
-.de-module h1,
-.de-module h2,
-.de-module h3,
-.de-module h4,
-.de-module p,
-.de-module ul,
-.de-module ol {
-  margin-top: 0;
+/* "Back to step N" on a bow tab opened from the Main Guide. */
+.de-module a.de-back {
+  display: flex;
+  width: fit-content;
+  max-width: var(--de-wrap);
+  margin: 1.25rem auto 0;
+  margin-left: max(1.25rem, (100% - 74rem) / 2);
+  border-color: var(--de-mortar);
+  border-radius: 4px;
+  color: var(--de-snow);
+  font-family: var(--de-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
 }
 
-.de-module a {
-  color: #8fd4ff;
+.de-module a.de-back:hover {
+  border-color: var(--de-steel);
 }
 
-.de-module a:hover {
-  color: #d1efff;
+.de-module :focus-visible {
+  outline: 2px solid var(--de-snow);
+  outline-offset: 2px;
 }
 
-.de-module button,
-.de-module a {
-  -webkit-tap-highlight-color: transparent;
+/* Screen-reader "Step N:" prefix on each step title (the shared smoke contract reads it). */
+.de-module .flat-guide__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
-.de-phase-anchor {
-  scroll-margin-top: calc(var(--hub-nav-height) + 100px);
-}
-
-@media (max-width: 720px) {
+@media (min-width: 641px) and (min-height: 501px) {
   .de-module {
-    background-attachment: scroll;
-  }
-
-  /* The header is in the page flow on phones; no spacer, and anchors clear only the hub bar. */
-  .de-module .header-spacer {
-    display: none;
-  }
-
-  .de-phase-anchor {
-    scroll-margin-top: calc(var(--hub-nav-height) + 14px);
+    background:
+      linear-gradient(rgb(11 16 22 / 0.72), rgb(11 16 22 / 0.86)) fixed,
+      var(--de-backdrop, none) 30% 40% / cover no-repeat fixed,
+      var(--de-night);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .de-module *,
-  .de-module *::before,
-  .de-module *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+@media (max-width: 640px) {
+  .de-module {
+    --de-wrap: min(100% - 1.5rem, 74rem);
   }
 }
-
-/* Short landscape phones: the header is in the page flow (see Header.css), so no spacer and anchors only
-   clear a little breathing room. */
-@media (max-height: 500px) and (orientation: landscape) {
-  .de-module .header-spacer {
-    display: none;
-  }
-
-  .de-phase-anchor {
-    scroll-margin-top: 14px;
-  }
-}
-
-/*
- * Calm pass (2026-11-16), all Der Eisendrache tab pages (global, loaded by the DE routes):
- * body text reads at 16px+, tab pages sit on one panel, cards lose their borders (no box-in-box).
- */
-.de-module .de-page-shell :is(p, li, small, summary, dd, dt) { font-size: 1.0625rem; line-height: 1.5; }
-.de-module .de-page-shell :is(strong, h4) { font-size: max(1.0625rem, 1em); }
-.de-module .de-page-shell span:not([class*="number"]):not([class*="marker"]) { font-size: max(0.95rem, 1em); letter-spacing: 0; text-transform: none; }
-.de-module .de-page-shell > div:not(.bows-page) {
-  width: min(100% - 1rem, 56rem);
-  margin: 0 auto 2rem;
-  padding: 0.5rem clamp(1rem, 3vw, 1.75rem) 1rem;
-  border-radius: 12px;
-  background: rgba(3, 10, 18, 0.92);
-}
-.de-module .de-page-shell > div:not(.bows-page) :is(section, article, details) {
-  border: 0;
-  border-top: 1px solid rgba(123, 207, 255, 0.16);
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-}
-.de-module :is(.zh-guide-kicker, .zh-guide-hero span, .de-bow-guide header span) { text-transform: none !important; letter-spacing: 0 !important; font-size: 1rem !important; }
-.de-module .de-header__identity small, .de-module .de-header__title-row small { text-transform: none; letter-spacing: 0; font-size: 1rem; }
