@@ -1,3 +1,4 @@
+import VideoCard from '../../../../shared/ui/VideoCard';
 import React, { useState, useRef } from "react";
 import YouTube from "react-youtube";
 import soundStepData from "../data/SoundStepData";
@@ -32,7 +33,7 @@ function SoundStep() {
 
   const opts = {
     width: "100%",
-    height: "400",
+    height: "100%",
     playerVars: {
       autoplay: 0,
       controls: 1,
@@ -58,15 +59,14 @@ function SoundStep() {
         <h1 className="sk-title">Sound Step</h1>
 
         <div className="rev-glow-box">
-          <div className="video-card">
+          <VideoCard video="tt3mpH7Rrfo" title="Sound step" author="CodeNamePizza" note="(Click a section or location to play)">
             <YouTube
               videoId="tt3mpH7Rrfo"
               opts={opts}
               onReady={onPlayerReady}
               className="sk-video"
             />
-            <div className="video-caption">(Click a section or location to play)</div>
-          </div>
+          </VideoCard>
 
           <div className="carousel-wrapper">
             {areaList.map((area, i) => {

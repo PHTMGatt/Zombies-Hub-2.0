@@ -1,3 +1,4 @@
+import VideoCard from '../../../../shared/ui/VideoCard';
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import '../styles/EggLocations.css';
 import eggData from '../data/eggData';
@@ -52,16 +53,16 @@ const EggLocations = () => {
 
         <div className="rev-glow-box">
           <div className={`egg-answer ${currentCard ? 'has-spots' : ''}`} ref={answerRef}>
-            <div className="video-card" ref={playerRef}>
-              <iframe
-                width="100%"
-                height="400"
-                src={`https://www.youtube.com/embed/tt3mpH7Rrfo?start=${videoTimes.start}&end=${videoTimes.end}&autoplay=${autoplay ? 1 : 0}&rel=0`}
-                title="Egg Locations"
-                frameBorder="0"
-                allowFullScreen
+            <div className="rev-video-slot" ref={playerRef}>
+              <VideoCard
+                video="tt3mpH7Rrfo"
+                title="Egg locations"
+                author="CodeNamePizza"
+              note="(Click a section or location to play)"
+                start={videoTimes.start}
+                end={videoTimes.end}
+                autoplay={autoplay}
               />
-              <div className="video-caption">(Click a section or location to play)</div>
             </div>
 
             {currentCard && (

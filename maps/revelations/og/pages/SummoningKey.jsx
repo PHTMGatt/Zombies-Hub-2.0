@@ -1,3 +1,4 @@
+import VideoCard from '../../../../shared/ui/VideoCard';
 import React, { useRef } from 'react';
 import SummoningKeyData from '../data/SummoningKey';
 import YouTube from 'react-youtube';
@@ -19,7 +20,7 @@ function SummoningKey() {
 
   const opts = {
     width: '100%',
-    height: '400',
+    height: '100%',
     playerVars: {
       autoplay: 0,
       controls: 1,
@@ -34,15 +35,14 @@ function SummoningKey() {
         <h1 className="sk-title">Summoning Key Throws</h1>
 
         <div className="rev-glow-box">
-          <div className="video-card">
+          <VideoCard video="tt3mpH7Rrfo" title="Summoning Key throws" author="CodeNamePizza" note="(Choose a throw location to jump in the video)">
             <YouTube
               videoId="tt3mpH7Rrfo"
               opts={opts}
               onReady={onPlayerReady}
               className="sk-video"
             />
-            <div className="video-caption">(Choose a throw location to jump in the video)</div>
-          </div>
+          </VideoCard>
 
           <div className="sk-selected-label">Choose a Throw</div>
 

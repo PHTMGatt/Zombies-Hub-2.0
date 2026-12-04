@@ -1,3 +1,4 @@
+import VideoCard from '../../../../shared/ui/VideoCard';
 import React, { useState } from 'react';
 import upgradeData from '../data/ApothiconUpgradeData';
 import '../styles/ApothiconUpgrade.css';
@@ -20,17 +21,15 @@ const ApothiconUpgrade = () => {
         <h1 className="sk-title">Apothicon Upgrade Locations</h1>
 
         <div className="rev-glow-box">
-          <div className="video-card">
-            <iframe
-              width="100%"
-              height="400"
-              src={`https://www.youtube.com/embed/tt3mpH7Rrfo?start=${videoTimes.start}&end=${videoTimes.end}&autoplay=${autoplay ? 1 : 0}&rel=0`}
-              title="Apothicon Upgrade Video"
-              frameBorder="0"
-              allowFullScreen
-            />
-            <div className="video-caption">(Click a section or location to play)</div>
-          </div>
+          <VideoCard
+            video="tt3mpH7Rrfo"
+            title="Apothicon upgrade"
+            author="CodeNamePizza"
+              note="(Click a section or location to play)"
+            start={videoTimes.start}
+            end={videoTimes.end}
+            autoplay={autoplay}
+          />
 
           <div className="sk-selected-label">{selected.name}</div>
 
