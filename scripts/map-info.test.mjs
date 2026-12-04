@@ -28,3 +28,10 @@ test('a -chronicles slug means the Black Ops 3 remaster; no ?game= falls back to
   assert.equal(mapVariant(mapData, 'nacht-der-untoten', null), nacht[0]);
   for (const map of nacht) assert.equal(mapVariant(mapData, 'nacht-der-untoten', map.game).game, map.game);
 });
+
+test('Zombies Chronicles lists all eight of its remastered maps', async () => {
+  const [{ default: mapData }] = await loadModules(['apps/hub/src/data/mapData.js']);
+  const chronicles = mapData.filter((map) => map.dlc === 'Zombies Chronicles').map((map) => map.slug).sort();
+  assert.deepEqual(chronicles, ['ascension', 'kino-der-toten', 'moon', 'nacht-der-untoten', 'origins', 'shangri-la', 'shi-no-numa', 'verrückt']);
+  for (const map of mapData.filter((entry) => entry.dlc === 'Zombies Chronicles')) assert(map.layoutImage, `${map.slug} has BO3 art`);
+});
