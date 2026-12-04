@@ -140,6 +140,7 @@
 .zets-module .zns-step__links a {
   display: inline-flex;
   align-items: center;
+  min-width: 44px;
   min-height: 44px;
   color: var(--zns-stencil);
   font-family: var(--zns-font-ui);
@@ -161,8 +162,9 @@
   outline-offset: 2px;
 }
 
-/* A step you landed on (#id, "Back to step N") shows in stencil. */
-.zets-module .zns-step:target .zns-step__title {
+/* A step you landed on (#id, "Back to step N") shows in stencil. In the app the landing focuses it
+   (shared useHashFocus); :target alone misses a section the router renders after the page loads. */
+.zets-module .zns-step:is(:target, :focus) .zns-step__title {
   color: var(--zns-stencil);
 }
 

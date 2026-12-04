@@ -12,7 +12,9 @@ import '../styles/MainGuide.css';
  * Seeds of Doubt in the egg's own shape: six set-up steps, then the elevator generator's three missing cogs as one
  * row of three sockets (any order), then the elevator and the boss. Still the flat guide underneath (Bryen,
  * 2026-11-16): each step is a number, a title, one short line and a link to the tab that owns the how-to; every
- * <li> keeps id={step.id} and a "Step N:" heading for deep links, search and "Back to step N".
+ * <li> keeps id={step.id} and a "Step N:" heading for deep links, search and "Back to step N". The shared
+ * flat-guide class names (flat-guide, flat-guide__step, flat-guide__sr, flat-guide__line) stay on for the hub's
+ * guide checks (guide-sequence and step-links smokes); this map's own zns-* classes do the styling.
  */
 const PHASES = [
   { id: 'setup', label: 'Set-up', steps: ['trials', 'skulls', 'bunker', 'kt4', 'reveal', 'masamune'] },
@@ -26,7 +28,7 @@ function StepTitle({ step, n }) {
   const cog = step.title.match(/^(Cog \d) — (.+)$/);
   return (
     <h3 className="zns-step__title">
-      <span className="zns-sr">Step {n}: </span>
+      <span className="zns-sr flat-guide__sr">Step {n}: </span>
       {cog ? (
         <>
           <span className="zns-cog__name">{cog[1]}</span>
@@ -40,7 +42,7 @@ function StepTitle({ step, n }) {
 
 function Step({ step, n, cog }) {
   return (
-    <li className={cog ? 'zns-step zns-cog' : 'zns-step'} id={step.id}>
+    <li className={`flat-guide__step zns-step${cog ? ' zns-cog' : ''}`} id={step.id}>
       {cog ? (
         <span className="zns-cog__socket" aria-hidden="true"><GiCog focusable="false" /></span>
       ) : (

@@ -45,7 +45,8 @@
   line-height: 1.15;
 }
 
-.zets-module .zns-panel:target .zns-panel__title {
+/* The section a link landed on (focused by the shared useHashFocus; :target on a real fragment jump). */
+.zets-module .zns-panel:is(:target, :focus) .zns-panel__title {
   color: var(--zns-stencil);
 }
 
@@ -118,7 +119,7 @@
 /* Places: pedestals, landing spots. A plain list: the place name in its colour, then the spot. No cards. */
 .zets-module .zns-places {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.55rem;
   margin: 0.85rem 0 0;
   padding: 0.6rem 0 0;
   border-top: 1px solid var(--zns-line);
