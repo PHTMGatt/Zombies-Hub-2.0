@@ -1,13 +1,15 @@
 import './smoke-ready.mjs'; // first: waits for the app to render after each navigation
 import { chromium } from 'playwright';
-import { stepDetails } from './smoke-helpers.mjs';
 import assert from 'node:assert/strict';
-import { mainSteps } from './smoke-contract.mjs';
+import { currentTab, guideNav, mainSteps } from './smoke-contract.mjs';
 import fs from 'node:fs/promises';
+import { VIEWPORTS } from './smoke-viewports.mjs';
 
+// Der Eisendrache (2026-12-03): Main Guide + four bow tabs (Storm, Fire, Wolf, Void). The old tabs redirect to the
+// Main Guide step that now holds their facts.
 const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
 const reportUrl = new URL('../artifacts/browser-smoke.json', import.meta.url);
-import { VIEWPORTS } from './smoke-viewports.mjs';
+const BASE = '/maps/der-eisendrache';
 const results = [];
 
 const assertNoHorizontalOverflow = async (page, route) => {
@@ -18,123 +20,112 @@ const assertNoHorizontalOverflow = async (page, route) => {
   assert(scrollWidth <= clientWidth + 1, `${route} overflows horizontally: ${scrollWidth}px > ${clientWidth}px`);
 };
 
-const assertHeaderArtLoaded = async (page, route) => {
-  const background = await page.locator('.de-header__art').evaluate(element => getComputedStyle(element).backgroundImage);
+// The castle art behind an element (header band, or the page backdrop on tablet/desktop) really loads.
+const assertArtLoaded = async (page, selector, what) => {
+  const background = await page.locator(selector).first().evaluate((element) => getComputedStyle(element).backgroundImage);
   const match = background.match(/url\(["']?(.+?)["']?\)/);
-  assert(match?.[1], `${route} has no Der header image URL`);
-  const loaded = await page.evaluate(src => new Promise(resolve => {
+  assert(match?.[1], `${what}: no castle image URL`);
+  const loaded = await page.evaluate((src) => new Promise((resolve) => {
     const image = new Image();
     image.onload = () => resolve(image.naturalWidth > 0);
     image.onerror = () => resolve(false);
     image.src = src;
   }), match[1]);
-  assert(loaded, `${route} failed to load Der header artwork`);
+  assert(loaded, `${what}: the castle art failed to load`);
 };
 
-const bowGuides = [
-  { route: '/maps/der-eisendrache/bows/base', heading: 'Base Bow', required: [/three dragons/i, /Wrath of the Ancients/i] },
-  { route: '/maps/der-eisendrache/bows/electric', heading: 'Storm Bow', required: [/five wall symbols/i, /three urns/i] },
-  { route: '/maps/der-eisendrache/bows/fire', heading: 'Fire Bow', required: [/four total shots/i, /fireplace/i] },
-  { route: '/maps/der-eisendrache/bows/wolf', heading: 'Wolf Bow', required: [/mountain castle struck by lightning/i, /slain king/i] },
-  { route: '/maps/der-eisendrache/bows/void', heading: 'Void Bow', required: [/six skulls/i, /Keeper name/i] },
+const bowPages = [
+  { route: `${BASE}/bows/electric`, heading: 'Storm Bow', required: [/five glowing wind symbols/i, /three urns/i, /20 kills/] },
+  { route: `${BASE}/bows/fire`, heading: 'Fire Bow', required: [/four total shots/i, /fireplace/i, /9 kills/] },
+  { route: `${BASE}/bows/wolf`, heading: 'Wolf Bow', required: [/castle struck by lightning/i, /slain king/i, /holding the base bow/i] },
+  { route: `${BASE}/bows/void`, heading: 'Void Bow', required: [/six skulls/i, /Keeper name/i, /30-second horde/i] },
+];
+
+// Old addresses → the Main Guide step that holds their facts now.
+const redirects = [
+  [`${BASE}/bows`, 'upgrade-bow'],
+  [`${BASE}/bows/base`, 'base-bow'],
+  [`${BASE}/wisps`, 'first-wisps'],
+  [`${BASE}/parts`, 'gear'],
+  [`${BASE}/boss`, 'keeper-boss'],
+  [`${BASE}/step-details#step-4`, 'first-wisps'],
+  [`${BASE}/step-details`, ''],
 ];
 
 const browser = await chromium.launch({ headless: true });
 try {
-  for (const { name: viewportName, width, height } of VIEWPORTS) {
+  for (const { width, height } of VIEWPORTS) {
     const context = await browser.newContext({ viewport: { width, height } });
-    const page = await context.newPage();
-    const errors = [];
-    page.on('pageerror', error => errors.push(error.message));
+    try {
+      const page = await context.newPage();
+      const errors = [];
+      page.on('pageerror', (error) => errors.push(error.message));
 
-    const mainRoute = '/maps/der-eisendrache';
-    let response = await page.goto(`${base}${mainRoute}`, { waitUntil: 'domcontentloaded' });
-    assert(response?.ok(), `${mainRoute} returned ${response?.status()}`);
-    // Flat main guide: no Easter Egg heading on the list; the name stays in the map header.
-    await mainSteps(page).first().waitFor();
-    assert.match(await page.locator('body').innerText(), /My Brother’s Keeper/, 'the Easter Egg name is still on the page');
-    assert.equal(errors.length, 0, `${mainRoute} page errors: ${errors.join('; ')}`);
-    const mainText = await page.locator('.de-home-page').innerText();
-    assert.match(mainText, /local\s*\/\s*offline/i);
-    assert.match(mainText, /unranked/i);
-    assert.match(mainText, /all four bows/i);
-    await assertHeaderArtLoaded(page, mainRoute);
-    assert.equal(await page.locator('.de-nav').count(), 1, 'Der Eisendrache keeps one map-level navigation row');
-    assert.equal(await page.locator('.de-quick-links').count(), 0, 'Der Eisendrache duplicate bottom navigation stays removed');
-    await assertNoHorizontalOverflow(page, mainRoute);
+      let response = await page.goto(`${base}${BASE}`, { waitUntil: 'domcontentloaded' });
+      assert(response?.ok(), `${BASE} returned ${response?.status()}`);
+      await mainSteps(page).first().waitFor();
+      assert.equal(await mainSteps(page).count(), 12, 'Der guide keeps all 12 steps');
+      assert.equal(await page.locator('.de-act__name').count(), 3, 'the steps fall into the egg’s three acts');
+      assert.match(await page.locator('.de-header').innerText(), /My Brother’s Keeper/, 'the header names the Easter Egg');
+      const mainText = await page.locator('.de-guide').innerText();
+      assert.match(mainText, /local\s*\/\s*offline/i);
+      assert.match(mainText, /unranked/i);
+      assert.match(mainText, /all four bows/i);
+      await assertArtLoaded(page, '.de-header__art', `${BASE} header`);
+      if (width > 640 && height > 500) await assertArtLoaded(page, '.de-module', `${BASE} page backdrop`);
+      assert.equal(await guideNav(page).count(), 1, 'Der Eisendrache keeps one map-level navigation row');
+      assert.equal(await guideNav(page).getByRole('link').count(), 5, 'Main Guide + four bow tabs');
+      assert.equal(await currentTab(page).count(), 1, 'one current tab');
+      assert.equal(errors.length, 0, `${BASE} page errors: ${errors.join('; ')}`);
+      await assertNoHorizontalOverflow(page, BASE);
 
-    // One sequence: 12 steps, how-to under "More", and the safe-code note shared by the two steps that need it.
-    await page.evaluate(() => window.localStorage.clear());
-    await page.reload({ waitUntil: 'networkidle' });
-    assert.equal(await mainSteps(page).count(), 12, 'Der guide keeps all 12 steps');
-    assert.match(await page.locator('#past-lab-1 :is(h2, h3)').innerText(), /Past lab/);
-    assert.match(await page.locator('#death-ray-safe :is(h2, h3)').innerText(), /Death Ray/);
-    // Flat main guide: the how-to and the per-game safe-code note live on the Step details tab.
-    const pastLab = await stepDetails(page, base, '/maps/der-eisendrache', 'past-lab-1');
-    assert.equal(await pastLab.locator('.step-details__how').count(), 1, 'Step details shows the how-to');
-    await pastLab.getByLabel('Safe symbol 1').fill('Test');
-    await stepDetails(page, base, '/maps/der-eisendrache', 'death-ray-safe');
-    // The second copy (the Death Ray step's) updates on the next render; wait for it rather than reading once.
-    await page.waitForFunction(() => [...document.querySelectorAll('section.step-details__step input[aria-label="Safe symbol 1"]')].every((input) => input.value === 'Test'), null, { timeout: 15000 })
-      .catch(() => assert.fail('Safe code note carries to the terminal step'));
-    await page.evaluate(() => window.localStorage.clear());
-    results.push({ width, route: mainRoute, passed: true });
+      // The safe-code notepad (step 5) feeds the read-out beside the terminal step (6).
+      await page.evaluate(() => window.localStorage.clear());
+      await page.reload({ waitUntil: 'networkidle' });
+      await page.locator('#past-lab-1').getByLabel('Safe symbol 1').fill('Test');
+      await page.locator('#death-ray-safe .de-safe-readout', { hasText: 'Test' }).waitFor({ timeout: 15000 })
+        .catch(() => assert.fail('the safe code noted in the past shows at the terminal step'));
+      await page.evaluate(() => window.localStorage.clear());
+      results.push({ width, route: BASE, passed: true });
 
-    errors.length = 0;
-    const bowsRoute = '/maps/der-eisendrache/bows';
-    response = await page.goto(`${base}${bowsRoute}`, { waitUntil: 'domcontentloaded' });
-    assert(response?.ok(), `${bowsRoute} returned ${response?.status()}`);
-    await page.getByRole('heading', { name: 'Choose Your Bow', level: 2 }).waitFor();
-    assert.equal(await page.locator('.bow-choice-card').count(), 5, 'Der bow landing keeps base + four upgrade cards');
-    const bowLandingText = await page.locator('.bow-landing').innerText();
-    assert.match(bowLandingText, /local\s*\/\s*offline/i);
-    assert.match(bowLandingText, /all four bows/i);
-    assert.equal(errors.length, 0, `${bowsRoute} page errors: ${errors.join('; ')}`);
-    await assertNoHorizontalOverflow(page, bowsRoute);
-    results.push({ width, route: bowsRoute, passed: true });
+      for (const [from, stepId] of redirects) {
+        errors.length = 0;
+        response = await page.goto(`${base}${from}`, { waitUntil: 'domcontentloaded' });
+        assert(response?.ok(), `${from} returned ${response?.status()}`);
+        await page.waitForURL((url) => url.pathname === BASE && url.hash === (stepId ? `#${stepId}` : ''), { timeout: 15000 })
+          .catch(() => assert.fail(`${from} should land on ${BASE}${stepId ? `#${stepId}` : ''} (at ${page.url()})`));
+        await mainSteps(page).first().waitFor();
+        if (stepId) assert.equal(await page.locator(`li#${stepId}`).count(), 1, `${from}: its step is on the page`);
+        assert.equal(errors.length, 0, `${from} page errors: ${errors.join('; ')}`);
+        results.push({ width, route: from, passed: true });
+      }
 
-    for (const guide of bowGuides) {
+      for (const bow of bowPages) {
+        errors.length = 0;
+        response = await page.goto(`${base}${bow.route}`, { waitUntil: 'domcontentloaded' });
+        assert(response?.ok(), `${bow.route} returned ${response?.status()}`);
+        await page.locator('h2.de-bow__title', { hasText: bow.heading }).waitFor();
+        assert.equal(errors.length, 0, `${bow.route} page errors: ${errors.join('; ')}`);
+        const text = await page.locator('.de-bow').innerText();
+        for (const required of bow.required) assert.match(text, required, `${bow.route} is missing ${required}`);
+        assert.equal(await currentTab(page).count(), 1, `${bow.route} has one current tab`);
+        assert.match(await currentTab(page).innerText(), new RegExp(bow.heading.split(' ')[0]), `${bow.route}: its own tab is current`);
+        await assertNoHorizontalOverflow(page, bow.route);
+        results.push({ width, route: bow.route, passed: true });
+      }
+
       errors.length = 0;
-      response = await page.goto(`${base}${guide.route}`, { waitUntil: 'domcontentloaded' });
-      assert(response?.ok(), `${guide.route} returned ${response?.status()}`);
-      await page.locator('.zh-guide-title', { hasText: guide.heading }).first().waitFor();
-      assert.equal(errors.length, 0, `${guide.route} page errors: ${errors.join('; ')}`);
-      const text = await page.locator('.de-bow-guide').innerText();
-      for (const required of guide.required) assert.match(text, required, `${guide.route} is missing ${required}`);
-      assert.equal(await page.locator('.de-bow-nav__link.is-active').count(), 1, `${guide.route} has one active bow tab`);
-      await assertNoHorizontalOverflow(page, guide.route);
-      results.push({ width, route: guide.route, passed: true });
+      const badRoute = `${BASE}/bows/not-a-bow`;
+      response = await page.goto(`${base}${badRoute}`, { waitUntil: 'domcontentloaded' });
+      assert(response?.ok(), `${badRoute} returned ${response?.status()}`);
+      await page.getByRole('heading', { name: 'This route leads nowhere.', level: 2 }).waitFor();
+      assert(await page.locator('[data-page-not-found]').isVisible(), 'Der nested bow catch-all renders shared NotFound');
+      assert.equal(errors.length, 0, `${badRoute} page errors: ${errors.join('; ')}`);
+      await assertNoHorizontalOverflow(page, badRoute);
+      results.push({ width, route: badRoute, passed: true });
+    } finally {
+      await context.close();
     }
-
-    const focusedRoutes = [
-      { route: '/maps/der-eisendrache/wisps', selector: '.de-wisp-page', required: [/8 Possible Wisp Objects/i, /4 hits per cycle/i, /Second Trip/i] },
-      { route: '/maps/der-eisendrache/parts', selector: '.de-parts-page', required: [/Shield \+ Ragnarok DG-4/i, /Rocket Test Part/i, /Required for boss entry/i] },
-      { route: '/maps/der-eisendrache/boss', selector: '.de-boss-page', required: [/Boss Fight Survival Sheet/i, /Summoning Key/i, /Clock Tower/i] },
-    ];
-
-    for (const guide of focusedRoutes) {
-      errors.length = 0;
-      response = await page.goto(`${base}${guide.route}`, { waitUntil: 'domcontentloaded' });
-      assert(response?.ok(), `${guide.route} returned ${response?.status()}`);
-      await page.locator(guide.selector).waitFor();
-      assert.equal(errors.length, 0, `${guide.route} page errors: ${errors.join('; ')}`);
-      const text = await page.locator(guide.selector).innerText();
-      for (const required of guide.required) assert.match(text, required, `${guide.route} is missing ${required}`);
-      await assertNoHorizontalOverflow(page, guide.route);
-      results.push({ width, route: guide.route, passed: true });
-    }
-
-    errors.length = 0;
-    const badRoute = '/maps/der-eisendrache/bows/not-a-bow';
-    response = await page.goto(`${base}${badRoute}`, { waitUntil: 'domcontentloaded' });
-    assert(response?.ok(), `${badRoute} returned ${response?.status()}`);
-    await page.getByRole('heading', { name: 'This route leads nowhere.', level: 2 }).waitFor();
-    assert(await page.locator('[data-page-not-found]').isVisible(), 'Der nested bow catch-all renders shared NotFound');
-    assert.equal(errors.length, 0, `${badRoute} page errors: ${errors.join('; ')}`);
-    await assertNoHorizontalOverflow(page, badRoute);
-    results.push({ width, route: badRoute, passed: true });
-
-    await context.close();
   }
 } finally {
   await browser.close();
