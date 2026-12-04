@@ -44,3 +44,10 @@ test('route descriptions are per page and only promise a guide where one exists'
   const titles = ['/', '/allmaps', '/easter-eggs', ...maps.flatMap((map) => ['', '/step-details'].map((tab) => `/maps/${map}${tab}`))].map(routeTitle);
   assert.equal(new Set(titles).size, titles.length, 'main and Step details titles are unique');
 });
+
+test('every tab name belongs to a tab a dedicated map still routes', async () => {
+  const { TAB_NAMES } = await import('../apps/hub/src/app/routeMetadata.js');
+  const { mapRoutes } = await import('./prerender-meta.mjs');
+  const tabs = new Set(mapRoutes().map((route) => route.split('/').slice(3).join('/').toLowerCase()).filter(Boolean));
+  for (const key of Object.keys(TAB_NAMES)) assert(tabs.has(key), `TAB_NAMES has "${key}", which no map routes any more`);
+});

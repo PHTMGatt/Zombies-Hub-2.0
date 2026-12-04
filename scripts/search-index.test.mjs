@@ -86,3 +86,12 @@ test('nonsense finds nothing', () => {
   assert.deepEqual(search('zzqx'), []);
   assert.deepEqual(search(''), []);
 });
+
+test('every search entry that opens a map tab points at a real tab, not a redirect or a removed page', async () => {
+  const { mapRoutes } = await import('./prerender-meta.mjs');
+  const tabs = new Set(mapRoutes());
+  for (const entry of SEARCH_ENTRIES.filter((item) => item.to?.startsWith('/maps/'))) {
+    const route = entry.to.split(/[?#]/)[0].replace(/\/+$/, '');
+    assert(tabs.has(route), `search "${entry.title}" opens ${route}, which is not a page of that map (redirected or removed)`);
+  }
+});

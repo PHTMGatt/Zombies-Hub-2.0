@@ -8,11 +8,18 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { VIEWPORTS } from './smoke-viewports.mjs';
 import { settled } from './smoke-helpers.mjs';
+import { mapRoutes } from './prerender-meta.mjs';
+import { SEARCH_ENTRIES } from '../shared/search/searchIndex.js';
 
 const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
+// A Step details case only for a map whose Step details tab is still a page with its own search entry (they turn
+// into redirects as each map moves to a flat guide); Gorod first, else the first map that still has one.
+const details = SEARCH_ENTRIES.filter((entry) => entry.to?.endsWith('/step-details') && mapRoutes().includes(entry.to))
+  .sort((a, b) => (b.map === 'gorod-krovi') - (a.map === 'gorod-krovi'))[0];
+const detailsCase = details ? [[`${details.map === 'gorod-krovi' ? 'gorod' : details.map.replace(/-/g, ' ')} step details`, details.to, /Step details/i]] : [];
 // [query, expected href of the first result, text the opened page must show]
 const cases = [
-  ['gorod step details', '/maps/gorod-krovi/step-details', /Step details/i],
+  ...detailsCase,
   ['ascension', '/easter-eggs/ascension', /Ascension/],
   ['tranzit', '/easter-eggs/tranzit', /TranZit/],
   ['die rise', '/easter-eggs/die-rise', /Die Rise/],

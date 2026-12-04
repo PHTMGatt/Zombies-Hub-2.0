@@ -1,13 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BASELINE_PATH, REMOVALS_PATH, guideStrings, guideTabs, loadGuides } from './guide-content.mjs';
+import { BASELINE_PATH, REMOVALS_PATH, approvedDataRemoval, guideStrings, guideTabs, loadGuides } from './guide-content.mjs';
 
 // Content captured before the guide redesign; presentation work must never drop any of it.
 const baseline = JSON.parse(readFileSync(BASELINE_PATH, 'utf8'));
-const approvedDataRemovals = new Set(
-  JSON.parse(readFileSync(REMOVALS_PATH, 'utf8')).filter((entry) => entry.layer === 'data').map((entry) => entry.text),
-);
+const removals = JSON.parse(readFileSync(REMOVALS_PATH, 'utf8'));
 // A whole tabs block may leave a step only with an approved entry naming it: { tabs: '<guide>/<step>' }.
 const approvedTabRemovals = new Set(
   JSON.parse(readFileSync(REMOVALS_PATH, 'utf8')).filter((entry) => entry.layer === 'data' && entry.tabs).map((entry) => entry.tabs),
@@ -18,9 +16,18 @@ test('every baseline guide string is still in the step data', () => {
   assert.deepEqual(guides.map((entry) => entry.guide).sort(), Object.keys(baseline).sort());
   for (const entry of guides) {
     const current = new Set(guideStrings(entry));
-    const missing = baseline[entry.guide].strings.filter((text) => !current.has(text) && !approvedDataRemovals.has(text));
+    const missing = baseline[entry.guide].strings.filter((text) => !current.has(text) && !approvedDataRemoval(removals, text, entry.guide));
     assert.deepEqual(missing, [], `${entry.guide} lost guide content`);
   }
+});
+
+test('a data removal naming a guide only approves that guide; one without a guide approves any', () => {
+  const list = [{ layer: 'data', text: 'Shared line' }, { layer: 'data', text: 'Pen line', guide: 'shadows-of-evil' }, { layer: 'rendered', text: 'Page line' }];
+  assert(approvedDataRemoval(list, 'Shared line', 'origins'));
+  assert(approvedDataRemoval(list, 'Pen line', 'shadows-of-evil'));
+  assert(!approvedDataRemoval(list, 'Pen line', 'der-eisendrache'), 'scoped to its own guide');
+  assert(!approvedDataRemoval(list, 'Page line', 'origins'), 'rendered entries are not data approvals');
+  for (const entry of removals.filter((item) => item.guide)) assert(Object.hasOwn(baseline, entry.guide), `approved removal names unknown guide "${entry.guide}"`);
 });
 
 test('step ids are unique and anchor-safe', () => {
