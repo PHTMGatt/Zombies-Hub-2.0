@@ -7,7 +7,8 @@ import SafeCodeNote, { SafeCodeReadout } from './SafeCodeNote';
 /*
  * The facts beside a step (Main Guide) or beside a bow quest (bow tabs): one plain slab, the reference types the
  * guide data uses. Every string stays one text node, so the content-preservation smoke can still find it.
- * Bow colours appear only where a bow is meant (the quest rows, the circle tint key).
+ * Bow colours appear only where a bow is meant (the quest rows, the circle tint key). Labels are plain text, not
+ * headings: a step's only heading is its title (search and deep links read it).
  */
 const toneStyle = (tone) => (tone ? { '--tone': tone } : undefined);
 
@@ -103,7 +104,7 @@ export function Ref({ refItem, stepId }) {
   if (!body) return null;
   return (
     <div className={`de-ref de-ref--${type}`}>
-      {label && type !== 'tabs' && <h3 className="de-ref__label">{label}</h3>}
+      {label && type !== 'tabs' && <p className="de-ref__label">{label}</p>}
       {body}
     </div>
   );
