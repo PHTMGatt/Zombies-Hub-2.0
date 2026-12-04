@@ -1,32 +1,37 @@
+/*
+ * Zetsubou No Shima: the island's own colours, all taken from the concept art and the egg.
+ *   stencil  Division 9 lab paint ("LAB B"): step numbers, labels, links
+ *   bone     the skulls; venom the KT-4; steel the cogs; spore the boss and every warning
+ *   blue / rainbow  the bucket water, used only as a code where a step needs that water
+ * Rajdhani (the squared BO3 menu type) for names, numbers and tabs; the system face for reading.
+ */
 .zets-module {
-  --zets-bg-start: #061a0f;
-  --zets-bg-end: #0e2d23;
-  --zets-text: #d9fbe3;
-  --zets-accent: #6effb7;
-  --zets-highlight: #33ffaa;
+  --zns-ink: #eef3ec;
+  --zns-text: #d3ddd7;
+  --zns-muted: #a3b5ae;
+  --zns-panel: rgba(8, 19, 21, 0.9);
+  --zns-panel-2: rgba(238, 243, 236, 0.05);
+  --zns-line: rgba(238, 243, 236, 0.12);
+  --zns-stencil: #dcc96f;
+  --zns-bone: #ece3cc;
+  --zns-venom: #96e062;
+  --zns-steel: #aec4d0;
+  --zns-spore: #ff8c42;
+  --zns-blue: #6fbcff;
+  --zns-font-ui: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+  --zns-font-text: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
 
   position: relative;
   min-height: calc(100vh - var(--hub-nav-height));
   display: flex;
   flex-direction: column;
-  color: var(--zets-text);
-  font-family: 'Segoe UI', sans-serif;
+  color: var(--zns-text);
+  font-family: var(--zns-font-text);
   background:
-    linear-gradient(rgba(2, 9, 6, 0.48), rgba(2, 12, 8, 0.66)),
+    linear-gradient(rgba(3, 10, 11, 0.55), rgba(3, 10, 11, 0.72)),
     url('../assets/images/Zetsubou.webp') center / cover fixed no-repeat;
   overflow-x: hidden;
   isolation: isolate;
-}
-
-.zets-module::before {
-  content: '';
-  position: fixed;
-  inset: var(--hub-nav-height) 0 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 18% 28%, rgba(36, 158, 103, 0.12), transparent 34%),
-    radial-gradient(circle at 82% 68%, rgba(16, 92, 61, 0.1), transparent 38%);
 }
 
 .zets-module > * {
@@ -34,20 +39,70 @@
   z-index: 1;
 }
 
-.zets-module a {
-  color: inherit;
-}
-
 .zets-module button,
 .zets-module select {
   font-family: inherit;
 }
 
-.zets-module > main,
-.zets-module > .zets-main-guide,
-.zets-module > .zets-detail-page,
-.zets-module > .zets-buildables-page {
-  flex: 1;
+/* Read by screen readers, not shown ("Step N: " before each step title). */
+.zets-module .zns-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The bucket water code. */
+.zets-module .zns-water {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.zets-module .zns-water::before {
+  content: '';
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  margin-right: 0.3em;
+  border-radius: 50%;
+  vertical-align: 0.04em;
+  background: currentColor;
+}
+
+.zets-module .zns-water--blue { color: var(--zns-blue); }
+.zets-module .zns-water--rainbow { color: var(--zns-ink); }
+.zets-module .zns-water--rainbow::before {
+  background: conic-gradient(#ff6b6b, #ffd36b, #7ee07e, #6bc0ff, #c38bff, #ff6b6b);
+}
+/* Any water: no colour to match, so no swatch; the words alone carry it. */
+.zets-module .zns-water--any { color: var(--zns-ink); }
+.zets-module .zns-water--any::before { display: none; }
+
+/* "Back to step N" on a tab opened from the main guide: aligned with the page column. */
+.zets-module .zns-back {
+  width: min(100% - 1.5rem, 56rem);
+  margin: 0.75rem auto 0;
+}
+
+.zets-module .zns-back:empty {
+  display: none;
+}
+
+.zets-module .zns-back a.guide-back-to-step {
+  margin: 0;
+  border-color: rgba(220, 201, 111, 0.45);
+  background: var(--zns-panel);
+  color: var(--zns-stencil);
+  font-family: var(--zns-font-ui);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.zets-module .zns-back a.guide-back-to-step:hover {
+  border-color: var(--zns-stencil);
 }
 
 @media (max-width: 720px) {

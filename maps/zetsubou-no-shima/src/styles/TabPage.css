@@ -1,0 +1,261 @@
+/* Tab pages: a title on the art, then plain panels at their natural height in one reading column. */
+.zets-module .zns-page {
+  width: min(100% - 1.5rem, 56rem);
+  margin: 1.1rem auto 2rem;
+  display: grid;
+  gap: 0.85rem;
+  font-family: var(--zns-font-text);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.zets-module .zns-page__head {
+  padding: 0 0.15rem 0.1rem;
+}
+
+.zets-module .zns-page__title {
+  margin: 0;
+  color: var(--zns-ink);
+  font-family: var(--zns-font-ui);
+  font-size: clamp(1.8rem, 1.45rem + 1.1vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+}
+
+.zets-module .zns-page__lead {
+  margin: 0.3rem 0 0;
+  color: var(--zns-ink);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.95);
+}
+
+.zets-module .zns-panel {
+  padding: 0.95rem clamp(1rem, 2.6vw, 1.5rem) 1.1rem;
+  border-radius: 12px;
+  background: var(--zns-panel);
+  scroll-margin-top: 1rem;
+}
+
+.zets-module .zns-panel__title {
+  margin: 0;
+  color: var(--zns-ink);
+  font-family: var(--zns-font-ui);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.zets-module .zns-panel:target .zns-panel__title {
+  color: var(--zns-stencil);
+}
+
+.zets-module .zns-panel__note {
+  margin: 0.15rem 0 0;
+  color: var(--zns-stencil);
+  font-family: var(--zns-font-ui);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.zets-module .zns-panel__text {
+  margin: 0.7rem 0 0;
+}
+
+/* A sequence: stencil numbers, one action per line. */
+.zets-module .zns-seq {
+  counter-reset: zns-seq;
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Not a grid: a step's text can hold inline marks (the water code), and grid would split them into cells. */
+.zets-module .zns-seq > li {
+  counter-increment: zns-seq;
+  position: relative;
+  padding-left: 2.1rem;
+}
+
+.zets-module .zns-seq > li::before {
+  content: counter(zns-seq);
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--zns-stencil);
+  font-family: var(--zns-font-ui);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Plain facts. */
+.zets-module .zns-lines {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zets-module .zns-lines > li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.zets-module .zns-lines > li::before {
+  content: '';
+  position: absolute;
+  left: 0.1rem;
+  top: 0.62em;
+  width: 0.45rem;
+  height: 2px;
+  background: var(--zns-stencil);
+}
+
+/* Places: pedestals, landing spots. A plain list: the place name in its colour, then the spot. No cards. */
+.zets-module .zns-places {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.85rem 0 0;
+  padding: 0.6rem 0 0;
+  border-top: 1px solid var(--zns-line);
+  list-style: none;
+}
+
+.zets-module .zns-places > li {
+  color: var(--zns-text);
+}
+
+.zets-module .zns-places strong {
+  display: block;
+  color: var(--place, var(--zns-bone));
+  font-family: var(--zns-font-ui);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.zets-module .zns-places--landing {
+  --place: var(--zns-steel);
+}
+
+/* Room for a name column: the name and its spot on one line, the spots lined up. */
+@media (min-width: 40rem) {
+  .zets-module .zns-places {
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.3rem 1.1rem;
+  }
+
+  .zets-module .zns-places > li {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+  }
+}
+
+/* Keeper kills by player count. */
+.zets-module .zns-keepers {
+  margin: 0.8rem 0 0;
+  border-collapse: collapse;
+  font-family: var(--zns-font-ui);
+  font-weight: 700;
+}
+
+.zets-module .zns-keepers th,
+.zets-module .zns-keepers td {
+  padding: 0.3rem 1rem;
+  border-bottom: 1px solid var(--zns-line);
+  text-align: center;
+}
+
+.zets-module .zns-keepers tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+.zets-module .zns-keepers th {
+  padding-left: 0;
+  color: var(--zns-muted);
+  font-size: 1.05rem;
+  text-align: left;
+}
+
+.zets-module .zns-keepers td {
+  min-width: 3.2rem;
+  color: var(--zns-ink);
+  font-size: 1.45rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.zets-module .zns-keepers tr:last-child td {
+  color: var(--zns-bone);
+  font-size: 1.75rem;
+}
+
+/* Buildables: a build's three parts in one row when there is room. */
+.zets-module .zns-parts {
+  display: grid;
+  gap: 0.75rem 1.25rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zets-module .zns-parts > li {
+  padding-top: 0.45rem;
+  border-top: 2px solid rgba(150, 224, 98, 0.35);
+}
+
+.zets-module .zns-parts strong {
+  display: block;
+  margin-bottom: 0.1rem;
+  color: var(--zns-ink);
+  font-family: var(--zns-font-ui);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+@media (min-width: 52rem) {
+  .zets-module .zns-parts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.zets-module .zns-build {
+  margin: 0.85rem 0 0;
+  color: var(--zns-ink);
+}
+
+.zets-module .zns-build strong {
+  margin-right: 0.5rem;
+  color: var(--zns-stencil);
+  font-family: var(--zns-font-ui);
+  font-size: 1.1rem;
+}
+
+/* Warnings: spore orange. */
+.zets-module .zns-warn {
+  margin: 0.85rem 0 0;
+  padding: 0.1rem 0 0.1rem 0.75rem;
+  border-left: 3px solid var(--zns-spore);
+  color: var(--zns-ink);
+}
+
+@media (max-width: 640px) {
+  .zets-module .zns-page {
+    margin-top: 0.85rem;
+  }
+
+  .zets-module .zns-panel {
+    padding-inline: 0.9rem;
+  }
+
+  .zets-module .zns-keepers th,
+  .zets-module .zns-keepers td {
+    padding-inline: 0.55rem;
+  }
+}
