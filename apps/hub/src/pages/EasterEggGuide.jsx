@@ -7,6 +7,7 @@ import mapData from '../data/mapData';
 import mapInfo from '../data/mapInfo';
 import ComingSoon from './ComingSoon';
 import { comingSoonSlugs, videoTodoSlugs } from '../data/videoTodo';
+import VideoCard, { youtubeId } from '../../../../shared/ui/VideoCard';
 import '../styles/compStyles/EggGuideCard.css';
 
 // A main Easter Egg with no video guide yet: title, one line, a clearly empty video card and related maps.
@@ -70,10 +71,9 @@ export default function EasterEggGuide() {
     return map ? <VideoPending map={map} slug={slug} /> : <NotFound />;
   }
 
-  const match = guide.videoUrl?.match(/(?:\?v=|\/embed\/|\.be\/)([a-zA-Z0-9_-]{11})/);
-  const embedUrl = match ? `https://www.youtube.com/embed/${match[1]}?rel=0` : null;
+  const videoId = guide.videoUrl ? youtubeId(guide.videoUrl) : null;
 
-  if (!embedUrl) {
+  if (!videoId || videoId.length !== 11) {
     return <VideoPending map={mapData.find(item => item.slug === slug)} slug={slug} guide={guide} />;
   }
 
@@ -86,14 +86,13 @@ export default function EasterEggGuide() {
       </header>
 
       <div className="egg-guide__layout">
-        <div className="egg-card__media egg-guide__video">
-          <iframe
-            src={embedUrl}
-            title={`${guide.title} Easter Egg guide`}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
-        </div>
+        <VideoCard
+          className="egg-guide__video-card"
+          video={videoId}
+          title={`${guide.title} Easter Egg guide`}
+          author={guide.author}
+          lite
+        />
 
         <aside className="egg-guide__sidebar">
           <div className="egg-guide__meta-row">
