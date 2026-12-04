@@ -1,5 +1,5 @@
 import React from 'react';
-import VideoCard from '../../../../shared/ui/VideoCard';
+import VideoCard, { youtubeId } from '../../../../shared/ui/VideoCard';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import sideEEArtwork from '../data/sideEEArtwork';
 import sideEEs from '../data/sideEE';
@@ -64,6 +64,8 @@ export default function SideEEInfo() {
                     nocookie={ee.videoUrl.includes('nocookie')}
                     lite
                   />
+                  {/* Fallback kept as a small muted line (Gandalf 2026-12-04: content kept, not removed). */}
+                  <p className="side-ee-info__fallback"><a href={`https://www.youtube.com/watch?v=${youtubeId(ee.videoUrl)}`} target="_blank" rel="noopener noreferrer">Open the walkthrough on YouTube</a> if the embedded video is unavailable.</p>
                 </section>
               ) : (
                 <SideEECard key={ee.id} title={ee.title} description={ee.description} />
