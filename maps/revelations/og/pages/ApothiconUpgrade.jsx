@@ -21,7 +21,7 @@ const ApothiconUpgrade = () => {
         <h1 className="sk-title">Apothicon Upgrade Locations</h1>
         {/* Hub (sourced 2026-12-03): what to do here; the buttons below name each rock's spot. */}
         <p className="sk-howto">
-          Shoot the floating blue 115 rock at each spot with the Apothicon Servant (aim with its 2 center barbs), then Pack-a-Punch it.
+          Shoot all 5 floating blue 115 rocks with the Servant (aim with its 2 center barbs), then Pack-a-Punch it.
         </p>
 
         <div className="rev-glow-box">
