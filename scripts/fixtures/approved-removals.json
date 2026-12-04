@@ -4248,5 +4248,2291 @@
     ],
     "reason": "Weapon requirement added: \"purify it with melee kills in church\" (ee/origins.md: melee kills clean the tablet).",
     "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Every player completes all three of their own Trials from the challenge tablets near spawn.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Reworded for Main Guide step 1: \"Every player completes all three of their Trials at the challenge tablets near spawn.\" Same facts.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Cog 3 needs every player’s three Trials done.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Kept as the Cog 3 note on /maps/zetsubou-no-shima/cogs#cog-3: \"Needs every player’s three Trials and the Zombie Shield.\"; /maps/zetsubou-no-shima/skull#trials adds that the lightning starts once every player is done.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Grab early",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Label moved from step 1's data to the Main Guide's \"Bring\" / \"Grab early\" lines above step 1 (/maps/zetsubou-no-shima), word for word.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "A bucket",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Kept in the Main Guide's \"Bring\" / \"Grab early\" lines above step 1 (/maps/zetsubou-no-shima): \"A bucket, 2+ seeds, the Zombie Shield and a gas mask for every player.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Anywhere But Here! (Cog 1)",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Kept in the Main Guide's \"Bring\" / \"Grab early\" lines above step 1 (/maps/zetsubou-no-shima): \"Anywhere But Here! in one player’s GobbleGum pack (Cog 1).\" and the /maps/zetsubou-no-shima/cogs#cog-1 note \"One player brings the GobbleGum.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Trial 1",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Tick-list label of the removed task checklist (nothing is ticked any more). The fact stays on /maps/zetsubou-no-shima/skull#trials: \"Every player gets three Trials, one per tier, and must finish all three.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Trial 2",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Tick-list label of the removed task checklist (nothing is ticked any more). The fact stays on /maps/zetsubou-no-shima/skull#trials: \"Every player gets three Trials, one per tier, and must finish all three.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Trial 3",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Tick-list label of the removed task checklist (nothing is ticked any more). The fact stays on /maps/zetsubou-no-shima/skull#trials: \"Every player gets three Trials, one per tier, and must finish all three.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Check the challenge tablets near spawn and have every player complete all three of their own Trials during setup. Every player must finish their three Trials for the quest.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Old Step details line, folded into Main Guide step 1 (\"Every player completes all three of their Trials at the challenge tablets near spawn.\") and /maps/zetsubou-no-shima/skull#trials (\"…must finish all three.\").",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Grab a bucket early because the colored-water plant steps are part of the setup.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Kept in the Main Guide's \"Bring\" / \"Grab early\" lines above step 1 (/maps/zetsubou-no-shima) (\"Grab early: A bucket, 2+ seeds, …\"); each water step names its water (step 3 any water, Cog 2 blue water, the Masamune plant rainbow water).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Anywhere But Here! is required later for one of the three elevator cogs.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Kept in the Main Guide's \"Bring\" / \"Grab early\" lines above step 1 (/maps/zetsubou-no-shima): \"Anywhere But Here! in one player’s GobbleGum pack (Cog 1).\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Match each skull to its symbol pedestal, defend it until clean, return it. Repeat four times.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Old step 2 goal. Main Guide step 2 now reads \"Defend all four skulls on their matching pedestals, then take the Skull of Nan Sapwe and kill the Keepers (20 solo).\" and /maps/zetsubou-no-shima/skull#skulls numbers the actions (take, place on its symbol's pedestal, kill the green-mist zombies until clean, return; four times).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Symbols change every game — match the markings, not an order.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Kept as the /maps/zetsubou-no-shima/skull#skulls note, punctuation only: \"Symbols change every game: match the markings, not an order.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Take a skull",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/skull#skulls action 1: \"Take a bloody skull from the altar.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Matching pedestal",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/skull#skulls action 2: \"Place it on the pedestal with its symbol.\", with the four pedestal spots listed under it.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Defend until clean",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/skull#skulls action 3: \"Kill the green-mist zombies until it is clean.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Return it",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/skull#skulls action 4: \"Return it to the altar. Four times.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Skull 1",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Tick-list label of the removed task checklist (nothing is ticked any more). The count stays on /maps/zetsubou-no-shima/skull#skulls (\"Four skulls\"; \"Return it to the altar. Four times.\").",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Skull 2",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Tick-list label of the removed task checklist (nothing is ticked any more). The count stays on /maps/zetsubou-no-shima/skull#skulls (\"Four skulls\"; \"Return it to the altar. Four times.\").",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Skull 3",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Tick-list label of the removed task checklist (nothing is ticked any more). The count stays on /maps/zetsubou-no-shima/skull#skulls (\"Four skulls\"; \"Return it to the altar. Four times.\").",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Skull 4",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Tick-list label of the removed task checklist (nothing is ticked any more). The count stays on /maps/zetsubou-no-shima/skull#skulls (\"Four skulls\"; \"Return it to the altar. Four times.\").",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Keeper beaten",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Tick-list label of the removed task checklist (nothing is ticked any more). The Keepers are on /maps/zetsubou-no-shima/skull#keepers with their kill counts by player count (20 / 29 / 38 / 47).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Unlocks the Skull of Nan Sapwe",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/skull#keepers: \"…kill the Keepers to charge it.\" and \"Then the Skull is yours…\"; Main Guide step 2 \"take the Skull of Nan Sapwe and kill the Keepers (20 solo)\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Match each skull to its symbol pedestal, defend it until clean, return it, and repeat until all four skulls are complete.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Main Guide step 2 (\"Defend all four skulls on their matching pedestals…\") and /maps/zetsubou-no-shima/skull#skulls actions 1–4 (\"Return it to the altar. Four times.\").",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "After the fourth skull, complete the Keeper encounter to unlock the Skull of Nan Sapwe.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/skull#keepers: \"After the fourth skull, stairs open in front of the altar. Take the Skull of Nan Sapwe from the middle and kill the Keepers to charge it.\" (kill counts: zm_island_skullweapon_quest.gsc).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Power both labs with green and blue water, open the bunker, survive the underwater lockdown, take the three parts.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Corrected: a full bucket of any water powers a lab generator, not only green or blue (zm_island_power.gsc: the generator checks only that the bucket is full, never the water type). Main Guide step 3: \"Power Lab A and Lab B with a full bucket of any water, open the bunker, survive the lockdown, collect the 3 Pack-a-Punch parts.\"",
+    "spec": "COMMON.md Second wave notes: game scripts win (github.com/shiversoftdev/t7-source, scripts/zm/zm_island_*.gsc)"
+  },
+  {
+    "text": "Both labs powered",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Tick-list label of the removed task checklist (nothing is ticked any more). Main Guide step 3 keeps it: \"Power Lab A and Lab B with a full bucket of any water…\".",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Green and blue water on the generators",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Corrected: a full bucket of any water powers a lab generator, not only green or blue (zm_island_power.gsc: the generator checks only that the bucket is full, never the water type). Main Guide step 3 says \"a full bucket of any water\".",
+    "spec": "COMMON.md Second wave notes: game scripts win (github.com/shiversoftdev/t7-source, scripts/zm/zm_island_*.gsc)"
+  },
+  {
+    "text": "Underwater power lockdown",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Tick-list label of the removed task checklist (nothing is ticked any more). Main Guide step 3 keeps it: \"…open the bunker, survive the lockdown…\".",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Pack-a-Punch parts (3)",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Main Guide step 3: \"…collect the 3 Pack-a-Punch parts.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Zombie Shield built",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Tick-list label of the removed task checklist (nothing is ticked any more). The shield is in the Main Guide's \"Bring\" / \"Grab early\" lines above step 1 (/maps/zetsubou-no-shima) and its parts and build are on /maps/zetsubou-no-shima/buildables#shield.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Under Lab A · Lab B tree · bunker AA room",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#shield lists the three parts: Under Lab A, Outside Lab B (large tree, green water side), Bunker (Anti-Aircraft room).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Gas Mask built",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Tick-list label of the removed task checklist (nothing is ticked any more). \"A gas mask for every player\" is in the Main Guide's \"Bring\" / \"Grab early\" lines above step 1 (/maps/zetsubou-no-shima); its parts and build are on /maps/zetsubou-no-shima/buildables#gas-mask.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Crashed plane · Lab B green water · lower docks",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#gas-mask lists the three parts: Crashed plane, Lab B green water, Lower docks.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Power both lab sides, open the bunker, complete the underwater power lockdown, and collect the three Pack-a-Punch parts.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Main Guide step 3: \"Power Lab A and Lab B with a full bucket of any water, open the bunker, survive the lockdown, collect the 3 Pack-a-Punch parts.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Use green and blue water to power the two exterior laboratory generators.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Corrected: a full bucket of any water powers a lab generator, not only green or blue (zm_island_power.gsc: the generator checks only that the bucket is full, never the water type). Main Guide step 3: \"Power Lab A and Lab B with a full bucket of any water…\".",
+    "spec": "COMMON.md Second wave notes: game scripts win (github.com/shiversoftdev/t7-source, scripts/zm/zm_island_*.gsc)"
+  },
+  {
+    "text": "The bunker contains the underwater power sequence and the remaining Pack-a-Punch setup.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Folded into Main Guide step 3 (open the bunker, survive the lockdown, collect the 3 Pack-a-Punch parts).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Build the gas mask and Zombie Shield during this setup so later quest steps are ready.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Kept in the Main Guide's \"Bring\" / \"Grab early\" lines above step 1 (/maps/zetsubou-no-shima) (the Zombie Shield and a gas mask for every player) and step 3's \"Shield + Gas Mask\" link to /maps/zetsubou-no-shima/buildables#shield.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Lab A: one shield piece spawns on the pillars directly underneath Lab A, around the Kuda wall-buy area.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#shield part \"Under Lab A: On the pillars around the Kuda wall-buy.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Lab B: one shield piece spawns on one of the large trees outside the Lab B / Green Water side.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#shield part \"Outside Lab B: On one of the large trees on the green water side.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Bunker AA Platform: the final piece spawns in the Anti-Aircraft room immediately to the right after entering the bunker.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#shield part \"Bunker: In the Anti-Aircraft room, immediately right as you enter.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Plane / Propeller Trap area: collect the cable/tubing piece around the crashed plane and nearby Mystery Box rock area.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#gas-mask part \"Crashed plane: Cable/tubing piece, around the Propeller Trap and the Mystery Box rock.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Lab B / Green Water: collect the face-mask piece from the boxes around the green water, plant-growing spot, or nearby perk machine.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#gas-mask part \"Lab B green water: Face-mask piece, in the boxes by the green water, the plant spot or the perk machine.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Docks / lower zipline area: collect the filtration/respirator piece in the lower bunker-docks section near the zipline and challenge pedestal.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#gas-mask part \"Lower docks: Filtration/respirator piece, by the zipline and the challenge pedestal.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Buildables",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Link label of step 3, now \"Shield + Gas Mask\" pointing at /maps/zetsubou-no-shima/buildables#shield; the tab itself is still called Buildables.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Collect the three parts, then build the KT-4 at its workbench.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Main Guide step 4: \"Collect the 3 parts (scientist vial, spider venom, underwater plant), then build the KT-4.\"; /maps/zetsubou-no-shima/buildables#kt4 \"Build: The KT-4 table in the bunker.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Scientist vial",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Main Guide step 4 names the \"scientist vial\"; /maps/zetsubou-no-shima/buildables#kt4 part \"Around Lab B\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Kill the glowing scientist zombie",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#kt4: \"Kill the glowing scientist zombie (after bunker power) and grab its vial within 20 seconds.\" (zm_island_ww_quest.gsc).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Spider venom",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Main Guide step 4 names the \"spider venom\"; /maps/zetsubou-no-shima/buildables#kt4 part \"Lab A cage\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Spider round: trap one in the Lab A cage",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#kt4 part \"Lab A cage: On a spider round, trap a spider in the cage and take the venom.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Underwater plant",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Main Guide step 4 names the \"underwater plant\"; /maps/zetsubou-no-shima/buildables#kt4 part \"Flooded bunker\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Bottom of the submerged bunker passage",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#kt4 part \"Flooded bunker: The plant at the very bottom, right of Mule Kick. Shoot underwater spores for air.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "KT-4 built",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Tick-list label of the removed task checklist (nothing is ticked any more). Main Guide step 4 \"Build the KT-4\"; parts and table on /maps/zetsubou-no-shima/buildables#kt4.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Kill the glowing scientist zombie for the vial.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#kt4: \"Kill the glowing scientist zombie (after bunker power) and grab its vial within 20 seconds.\" (zm_island_ww_quest.gsc).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Trap a spider in the Lab A cage on a spider round to extract the venom part.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#kt4 part \"Lab A cage: On a spider round, trap a spider in the cage and take the venom.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Collect the underwater plant component in the bunker area.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#kt4 part \"Flooded bunker: The plant at the very bottom, right of Mule Kick. Shoot underwater spores for air.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Mesmerize the hidden blueprint and the concealed elevator panel with the Skull of Nan Sapwe.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Main Guide step 5: \"Mesmerize the blueprint in Living Quarters, then the wall left of the dead elevator.\"; /maps/zetsubou-no-shima/cogs#reveal note \"Mesmerize, with the Skull of Nan Sapwe.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Blueprint revealed",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#reveal action 1 (the blueprint across from the purple water, Living Quarters).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Elevator panel revealed",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#reveal action 2 (the wall left of the dead elevator).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Shows the three missing cogs",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#reveal action 2: \"…: a generator missing three cogs.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "The revealed elevator panel shows the three missing cogs needed for the descent.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#reveal action 2: \"…: a generator missing three cogs.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "This is the point where the quest shifts from setup into the three-cog hunt.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs lead \"Any order, once the generator is revealed.\"; Cog 1 starts \"After the reveal\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Reveal Blueprint",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Link label of step 5 (Reveal the elevator), now \"Reveal spots\" pointing at /maps/zetsubou-no-shima/cogs#reveal; the old Reveal Blueprint page redirects there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "/maps/zetsubou-no-shima/reveal-blueprint",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Step 5 link target, now /maps/zetsubou-no-shima/cogs#reveal; the old URL redirects there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Gather the upgrade ingredients, then build the Masamune at the KT-4 workbench.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Build spot corrected: the Masamune is crafted on the second bench next to the KT-4 bench, with the KT-4 in hand (CoD Wiki KT-4 page, Masamune section). Main Guide step 6: \"Collect the Divinium vial, the Giant Spider fang and the rainbow water plant, then craft the Masamune.\"; /maps/zetsubou-no-shima/buildables#masamune \"Build: The table right of the KT-4 table, KT-4 in hand.\"",
+    "spec": "COMMON.md Accuracy sources: D:/Code/_wt/zh-notes-1126/ee/zetsubou-no-shima.md (CoD Wiki, read in full 2026-11-26)"
+  },
+  {
+    "text": "Rainbow-water plant",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Main Guide step 6 \"the rainbow water plant\"; /maps/zetsubou-no-shima/buildables#masamune part \"Hidden planter\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Hidden underwater wall: seed + rainbow water",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#masamune part \"Hidden planter: Mesmerize the torn blueprint (Living Quarters), then the right wall by the old underwater plant. Plant a seed; water it with rainbow water once a round for three rounds.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Giant Spider fang",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Kept word for word inside Main Guide step 6 (\"…the Giant Spider fang…\"); /maps/zetsubou-no-shima/buildables#masamune part \"Blue water cave\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "From its mouth, before you leave",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#masamune: \"…kill the Giant Spider, take the fang from its mouth.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Divinium vial",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Main Guide step 6 \"the Divinium vial\"; /maps/zetsubou-no-shima/buildables#masamune part \"Lab B cage\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Electrified shield at the Lab B cage (after all Trials)",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#masamune part \"Lab B cage: Melee the cage panel with the electrified shield, …\"; the shield is charged by the altar lightning once every player has finished their Trials (/maps/zetsubou-no-shima/skull#trials, /maps/zetsubou-no-shima/cogs#cog-3).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Masamune built",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Tick-list label of the removed task checklist (nothing is ticked any more). Main Guide step 6 \"…then craft the Masamune.\"; parts and table on /maps/zetsubou-no-shima/buildables#masamune.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Complete the upgraded-weapon ingredient steps, including the rainbow-water plant and giant-spider fang, then build the Masamune.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Main Guide step 6: \"Collect the Divinium vial, the Giant Spider fang and the rainbow water plant, then craft the Masamune.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Rainbow-water plant: Mesmerize the hidden underwater wall/rock, plant a seed, and water it with rainbow water across the required growth cycles before collecting the upgraded plant ingredient.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Made exact from the CoD Wiki KT-4 page: /maps/zetsubou-no-shima/buildables#masamune part \"Hidden planter: Mesmerize the torn blueprint (Living Quarters), then the right wall by the old underwater plant. Plant a seed; water it with rainbow water once a round for three rounds.\", plus the line on getting rainbow water (Sewer Pipe ride).",
+    "spec": "COMMON.md Accuracy sources: D:/Code/_wt/zh-notes-1126/ee/zetsubou-no-shima.md (CoD Wiki, read in full 2026-11-26)"
+  },
+  {
+    "text": "Giant Spider fang: use the KT-4 to clear the webbed entrance, defeat the giant spider, and collect the fang from its mouth before leaving.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#masamune part \"Blue water cave: In the cave behind the blue water pool by Lab A: clear the webs with the KT-4, kill the Giant Spider, take the fang from its mouth.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Electrified-shield vial: after every player completes all three Trials, electrify the shield and use it on the Lab B cage/control setup to obtain the Divinium vial.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#masamune part \"Lab B cage: Melee the cage panel with the electrified shield, ride the cage down into the swamp, take the Divinium vial from the skeleton. …\"; the Trials requirement: /maps/zetsubou-no-shima/skull#trials and the shield note \"Cog 3 and the Masamune vial need it electrified.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "With the elevator quest active, use Anywhere But Here! to reach the hidden room and take the cog.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Main Guide step 7: \"After the reveal, use Anywhere But Here! and take the cog from the floor of the room above Lab A.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Use Anywhere But Here! after the elevator quest is active to reach the hidden room and collect the first cog.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Main Guide step 7 and /maps/zetsubou-no-shima/cogs#cog-1: \"After the reveal, use Anywhere But Here!: it drops you in a secret room above Lab A.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "This is why Anywhere But Here! is treated as a hard prerequisite for the full quest.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Kept in the Main Guide's \"Bring\" / \"Grab early\" lines above step 1 (/maps/zetsubou-no-shima): \"Anywhere But Here! in one player’s GobbleGum pack (Cog 1).\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Cog 1 details",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Link label of step 7, now \"Cog room\" pointing at /maps/zetsubou-no-shima/cogs#cog-1 (no \"details\" links: decision:no-step-details).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "/maps/zetsubou-no-shima/cogs/1",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Step 7 link target, now /maps/zetsubou-no-shima/cogs#cog-1; the old URL redirects there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Grow an artillery shell, fire the AA cannon at the cargo plane, find the cog where it lands.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Main Guide step 8: \"Grow a plant with blue water and one KT-4 shot each round for three rounds, then fire its shell at the cargo plane.\"; landing spots on /maps/zetsubou-no-shima/cogs#cog-2.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Each round, three rounds",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Main Guide step 8 \"…each round for three rounds…\" and /maps/zetsubou-no-shima/cogs#cog-2 \"Each round, for three rounds, …\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Plant a seed",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-2 action 1 begins \"Plant a seed.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Blue Water",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Main Guide step 8 and /maps/zetsubou-no-shima/cogs#cog-2 say \"blue water\" (lower case, marked with the blue water swatch).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Shoot it once (KT-4 / Masamune)",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-2 action 1: \"…and shoot it once with the KT-4 or Masamune.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Then",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Connector of the removed sequence chips; the order stays in the numbered actions on /maps/zetsubou-no-shima/cogs#cog-2.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Shell into the AA cannon",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-2 action 3: \"Load the shell into the Flak 88 on the AA platform.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Shoot down the plane",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-2 action 3: \"Fire as the cargo plane lines up with the barrel…\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Collect the cog",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-2 action 4: \"The cog lands at one of three smoking spots. Pick it up.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Plant round 1",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Tick-list label of the removed task checklist (nothing is ticked any more). The count stays: \"Each round, for three rounds\" (/maps/zetsubou-no-shima/cogs#cog-2) and \"each round for three rounds\" (Main Guide step 8).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Plant round 2",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Tick-list label of the removed task checklist (nothing is ticked any more). The count stays: \"Each round, for three rounds\" (/maps/zetsubou-no-shima/cogs#cog-2) and \"each round for three rounds\" (Main Guide step 8).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Plant round 3",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Tick-list label of the removed task checklist (nothing is ticked any more). The count stays: \"Each round, for three rounds\" (/maps/zetsubou-no-shima/cogs#cog-2) and \"each round for three rounds\" (Main Guide step 8).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Plane down, cog collected",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Tick-list label of the removed task checklist (nothing is ticked any more). /maps/zetsubou-no-shima/cogs#cog-2 actions 3 and 4 (fire at the cargo plane; the cog lands at one of three smoking spots).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Plant a seed, water it with Blue Water and shoot it once with the KT-4 or Masamune each round for three rounds, then collect the artillery shell, load the AA cannon, shoot down the cargo plane, and recover the dropped cog.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Split into /maps/zetsubou-no-shima/cogs#cog-2 actions 1–4 with the same facts.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "The fertilized plant can produce the artillery shell needed for the AA cannon; if it does not, repeat the three-round plant cycle.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-2 action 2: \"Open the pod. It may hold a flak shell, only after the reveal; each miss raises the odds for the next. Grow 3 at once.\" (zm_island_planting.gsc: no shell before the reveal; the chance rises after each miss).",
+    "spec": "COMMON.md Second wave notes: game scripts win (github.com/shiversoftdev/t7-source, scripts/zm/zm_island_*.gsc)"
+  },
+  {
+    "text": "The plane cog can land in one of several locations, so watch where it falls.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-2: \"The cog lands at one of three smoking spots.\" with the three spots listed (zm_island_main_ee_quest.gsc: three landing spots; landmarks from the CoD Wiki notes).",
+    "spec": "COMMON.md Second wave notes: game scripts win (github.com/shiversoftdev/t7-source, scripts/zm/zm_island_*.gsc)"
+  },
+  {
+    "text": "Cog 2 details",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Link label of step 8, now \"Landing spots\" pointing at /maps/zetsubou-no-shima/cogs#cog-2 (no \"details\" links: decision:no-step-details).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "/maps/zetsubou-no-shima/cogs/2",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Step 8 link target, now /maps/zetsubou-no-shima/cogs#cog-2; the old URL redirects there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Charge the shield with the challenge lightning, electrify the zipline panel, drop onto the hidden dock.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Main Guide step 9: \"Charge your shield in the Trials lightning, shock the zipline panel, then ride and melee to drop onto the small dock.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Every player must finish all three of their Trials first.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Kept as the Cog 3 note on /maps/zetsubou-no-shima/cogs#cog-3: \"Needs every player’s three Trials and the Zombie Shield.\" and Main Guide step 1.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Solo",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Label of the removed Solo / Co-op facts on step 9; /maps/zetsubou-no-shima/cogs#cog-3 action 3 is the solo way (\"Ride from the Docks side, shield out, and melee right over the small dock to drop onto it.\").",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Ride the zipline, melee at the drop point",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-3 action 3: \"Ride from the Docks side, shield out, and melee right over the small dock to drop onto it.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Co-op",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Label of the removed Solo / Co-op facts on step 9; kept on /maps/zetsubou-no-shima/cogs#cog-3 action 3: \"Co-op: a teammate shocks the panel to drop the rider.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "A teammate electrifies the panel for the rider",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-3 action 3: \"Co-op: a teammate shocks the panel to drop the rider.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "After every player completes all three of their Trials, charge the Zombie Shield with the challenge lightning, electrify the zipline panel, and drop onto the hidden dock to collect the third cog.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-3 actions 1–4 under the note \"Needs every player’s three Trials and the Zombie Shield.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Cog 3 details",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Link label of step 9, now \"Zipline drop\" pointing at /maps/zetsubou-no-shima/cogs#cog-3 (no \"details\" links: decision:no-step-details).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "/maps/zetsubou-no-shima/cogs/3",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Step 9 link target, now /maps/zetsubou-no-shima/cogs#cog-3; the old URL redirects there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Install all three cogs, put on a fresh gas mask, then descend to the boss arena.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Main Guide step 10: \"Place all three cogs in the generator, then everyone rides down in a fresh gas mask.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Bring",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Label of the removed chips on step 10; /maps/zetsubou-no-shima/elevator-battle#elevator says \"Bring the Masamune and a strong close-range weapon, like a shotgun.\" (The Main Guide's own \"Bring\" line is page text, not step data.)",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Fresh gas mask",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Main Guide step 10 \"…in a fresh gas mask.\"; /maps/zetsubou-no-shima/elevator-battle#elevator \"Everyone rides down in a fresh gas mask: 20 seconds of gas, and no mask means you go down.\" (zm_island_main_ee_quest.gsc).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Masamune",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Named in Main Guide steps 6 and 11 and in every /maps/zetsubou-no-shima/elevator-battle#fight action (\"…with the Masamune\").",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Strong close-range weapon",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/elevator-battle#elevator: \"Bring the Masamune and a strong close-range weapon, like a shotgun.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Three cogs installed",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Tick-list label of the removed task checklist (nothing is ticked any more). Main Guide step 10 and /maps/zetsubou-no-shima/elevator-battle#elevator: \"Place all three cogs in the generator and turn it on.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Install all three cogs in the elevator machinery, prepare a fresh gas mask, then descend to the boss arena.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Main Guide step 10 and /maps/zetsubou-no-shima/elevator-battle#elevator actions 1–2.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Bring the upgraded Masamune and a strong close-range weapon before committing to the descent.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/elevator-battle#elevator: \"Bring the Masamune and a strong close-range weapon, like a shotgun.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Masamune the vine spores, keep moving, and damage the boss whenever its weak point opens.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Made exact from zm_island_takeo_fight.gsc. Main Guide step 11: \"With the Masamune: shoot the 3 vines, then 3 arm spores (one per wave), then the open core.\"",
+    "spec": "COMMON.md Second wave notes: game scripts win (github.com/shiversoftdev/t7-source, scripts/zm/zm_island_*.gsc)"
+  },
+  {
+    "text": "Each damage cycle",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Label of the removed cycle chips; the cycle is /maps/zetsubou-no-shima/elevator-battle#fight actions 2–3 (open arm spore, wave, next spore about a minute later; three waves).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Masamune on the spores",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/elevator-battle#fight action 2: \"Shoot an open arm spore with the Masamune.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Kill Thrashers",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/elevator-battle#fight: \"A wave of zombies, spiders and Thrashers starts: kill them all.\" and \"…a shotgun or the Skull of Nan Sapwe deletes Thrashers.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Weak point opens → hit it",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/elevator-battle#fight actions 3–4 (\"the next arm spore opens\"; \"Then the core opens: shoot it with the Masamune.\").",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Use the Masamune on the vine spores around the arena, keep moving, kill Thrashers, and damage the boss whenever its weak point opens.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Made exact from zm_island_takeo_fight.gsc: /maps/zetsubou-no-shima/elevator-battle#fight actions 1–4 and \"Keep moving: …\".",
+    "spec": "COMMON.md Second wave notes: game scripts win (github.com/shiversoftdev/t7-source, scripts/zm/zm_island_*.gsc)"
+  },
+  {
+    "text": "The fight repeats across several damage cycles; prioritize movement and gas-mask survival.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/elevator-battle#fight \"About a minute after each wave, the next arm spore opens. Three waves.\" and \"Keep moving: the arms slam the ground every 10–20 seconds.\" (zm_island_takeo_fight.gsc); the gas mask: #elevator and the tab lead \"every player needs a gas mask\".",
+    "spec": "COMMON.md Second wave notes: game scripts win (github.com/shiversoftdev/t7-source, scripts/zm/zm_island_*.gsc)"
+  },
+  {
+    "text": "Complete the final damage phase to finish Seeds of Doubt and trigger the ending sequence.",
+    "layer": "data",
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/elevator-battle#fight action 4 \"Then the core opens: shoot it with the Masamune.\" and #rewards \"The cutscene closes Takeo’s story on the island.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Overview",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima",
+      "/maps/zetsubou-no-shima/prerequisites",
+      "/maps/zetsubou-no-shima/reveal-blueprint",
+      "/maps/zetsubou-no-shima/cogs",
+      "/maps/zetsubou-no-shima/cogs/1",
+      "/maps/zetsubou-no-shima/cogs/2",
+      "/maps/zetsubou-no-shima/cogs/3",
+      "/maps/zetsubou-no-shima/buildables",
+      "/maps/zetsubou-no-shima/elevator-battle",
+      "/maps/zetsubou-no-shima/extras"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Old Zetsubou tab labels and their separator. Overview is now the Main Guide; Prerequisites folded into the Main Guide's \"Bring\" / \"Grab early\" lines above step 1 (/maps/zetsubou-no-shima) and the Skull tab; Reveal Blueprint is /maps/zetsubou-no-shima/cogs#reveal. The old URLs redirect to those homes (routes/ZetsubouRoutes.jsx).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Prerequisites",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima",
+      "/maps/zetsubou-no-shima/prerequisites",
+      "/maps/zetsubou-no-shima/reveal-blueprint",
+      "/maps/zetsubou-no-shima/cogs",
+      "/maps/zetsubou-no-shima/cogs/1",
+      "/maps/zetsubou-no-shima/cogs/2",
+      "/maps/zetsubou-no-shima/cogs/3",
+      "/maps/zetsubou-no-shima/buildables",
+      "/maps/zetsubou-no-shima/elevator-battle",
+      "/maps/zetsubou-no-shima/extras"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Old Zetsubou tab labels and their separator. Overview is now the Main Guide; Prerequisites folded into the Main Guide's \"Bring\" / \"Grab early\" lines above step 1 (/maps/zetsubou-no-shima) and the Skull tab; Reveal Blueprint is /maps/zetsubou-no-shima/cogs#reveal. The old URLs redirect to those homes (routes/ZetsubouRoutes.jsx).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Reveal Blueprint",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima",
+      "/maps/zetsubou-no-shima/prerequisites",
+      "/maps/zetsubou-no-shima/reveal-blueprint",
+      "/maps/zetsubou-no-shima/cogs",
+      "/maps/zetsubou-no-shima/cogs/1",
+      "/maps/zetsubou-no-shima/cogs/2",
+      "/maps/zetsubou-no-shima/cogs/3",
+      "/maps/zetsubou-no-shima/buildables",
+      "/maps/zetsubou-no-shima/elevator-battle",
+      "/maps/zetsubou-no-shima/extras"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Old Zetsubou tab labels and their separator. Overview is now the Main Guide; Prerequisites folded into the Main Guide's \"Bring\" / \"Grab early\" lines above step 1 (/maps/zetsubou-no-shima) and the Skull tab; Reveal Blueprint is /maps/zetsubou-no-shima/cogs#reveal. The old URLs redirect to those homes (routes/ZetsubouRoutes.jsx).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Every player must finish all three of their own Trials — Cog 3 depends on it.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Old step 1 warning. Kept as Main Guide step 1 and the Cog 3 note on /maps/zetsubou-no-shima/cogs#cog-3: \"Needs every player’s three Trials and the Zombie Shield.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Every player completes all three of their own Trials from the challenge tablets near spawn.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Reworded for Main Guide step 1: \"Every player completes all three of their Trials at the challenge tablets near spawn.\" Same facts.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Watch out",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Label of the removed warning box on step 1; its warning is kept (Main Guide step 1 and the Cog 3 note on the Cogs tab).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Cog 3 needs every player’s three Trials done.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Kept as the Cog 3 note on /maps/zetsubou-no-shima/cogs#cog-3: \"Needs every player’s three Trials and the Zombie Shield.\"; /maps/zetsubou-no-shima/skull#trials adds that the lightning starts once every player is done.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Anywhere But Here! (Cog 1)",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Kept in the Main Guide's \"Bring\" / \"Grab early\" lines above step 1 (/maps/zetsubou-no-shima): \"Anywhere But Here! in one player’s GobbleGum pack (Cog 1).\" and the /maps/zetsubou-no-shima/cogs#cog-1 note \"One player brings the GobbleGum.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Trial 1",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Tick-list label of the removed task checklist (nothing is ticked any more). The fact stays on /maps/zetsubou-no-shima/skull#trials: \"Every player gets three Trials, one per tier, and must finish all three.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Trial 2",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Tick-list label of the removed task checklist (nothing is ticked any more). The fact stays on /maps/zetsubou-no-shima/skull#trials: \"Every player gets three Trials, one per tier, and must finish all three.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Trial 3",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Tick-list label of the removed task checklist (nothing is ticked any more). The fact stays on /maps/zetsubou-no-shima/skull#trials: \"Every player gets three Trials, one per tier, and must finish all three.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "•",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima",
+      "/maps/zetsubou-no-shima/prerequisites",
+      "/maps/zetsubou-no-shima/reveal-blueprint",
+      "/maps/zetsubou-no-shima/cogs",
+      "/maps/zetsubou-no-shima/cogs/1",
+      "/maps/zetsubou-no-shima/cogs/2",
+      "/maps/zetsubou-no-shima/cogs/3",
+      "/maps/zetsubou-no-shima/buildables",
+      "/maps/zetsubou-no-shima/elevator-battle",
+      "/maps/zetsubou-no-shima/extras"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Old Zetsubou tab labels and their separator. Overview is now the Main Guide; Prerequisites folded into the Main Guide's \"Bring\" / \"Grab early\" lines above step 1 (/maps/zetsubou-no-shima) and the Skull tab; Reveal Blueprint is /maps/zetsubou-no-shima/cogs#reveal. The old URLs redirect to those homes (routes/ZetsubouRoutes.jsx).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Setup Checklist",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/prerequisites"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Prerequisites page; the page is gone (its URL redirects to the Main Guide: the Main Guide's \"Bring\" / \"Grab early\" lines above step 1 (/maps/zetsubou-no-shima) and the Set-up phase, steps 1–6) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "The things that can stall Seeds of Doubt later if you ignore them during the early rounds.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/prerequisites"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Prerequisites page (its intro); the page is gone (its URL redirects to the Main Guide: the Main Guide's \"Bring\" / \"Grab early\" lines above step 1 (/maps/zetsubou-no-shima)) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "3 Trials / player",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/prerequisites",
+      "/maps/zetsubou-no-shima/cogs/3"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Chip; kept as Main Guide step 1, /maps/zetsubou-no-shima/skull#trials and the Cog 3 note \"Needs every player’s three Trials and the Zombie Shield.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "KT-4 / Masamune",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/prerequisites",
+      "/maps/zetsubou-no-shima/cogs/2"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Chip; kept as Main Guide steps 4 and 6 and the Cog 2 note \"Needs the KT-4 or the Masamune.\" (/maps/zetsubou-no-shima/cogs#cog-2).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Run philosophy",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/prerequisites"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Prerequisites page; the page is gone (its URL redirects to the Main Guide) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Do these alongside power, Pack-a-Punch, and skull setup. The goal is to arrive at the three-cog stage with every player’s Trials complete and the specialist, shield, gas mask, and Masamune progression already handled.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/prerequisites"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Run advice, kept as the Main Guide's order: the Set-up phase (Trials, skulls, bunker + Pack-a-Punch, KT-4, reveal, Masamune) comes before \"Three cogs, any order\", with the shield and gas masks in the Main Guide's \"Bring\" / \"Grab early\" lines above step 1 (/maps/zetsubou-no-shima).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Checklist",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/prerequisites"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Prerequisites page; the page is gone (its URL redirects to the Main Guide) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Have these covered before the endgame",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/prerequisites"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Prerequisites page; the page is gone (its URL redirects to the Main Guide) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Bring this GobbleGum into the game. It is required for the hidden-room cog.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/prerequisites"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Kept in the Main Guide's \"Bring\" / \"Grab early\" lines above step 1 (/maps/zetsubou-no-shima) (\"Bring: Anywhere But Here! in one player’s GobbleGum pack (Cog 1).\") and the /maps/zetsubou-no-shima/cogs#cog-1 note \"One player brings the GobbleGum.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "All three Trials — every player",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/prerequisites"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Checklist line; kept as Main Guide step 1 (\"Every player completes all three of their Trials…\") and /maps/zetsubou-no-shima/skull#trials.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Each player must complete their own three challenge tablets during setup; everyone finishing their Trials also unlocks the lightning used for the electrified-shield cog step.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/prerequisites"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Kept on /maps/zetsubou-no-shima/skull#trials: \"Every player gets three Trials, one per tier, and must finish all three.\" and \"Once every player is done, lightning strikes the altar platform every 60–90 seconds. Cog 3 and the Masamune vial need it.\" (zm_island_challenges.gsc, zm_island_main_ee_quest.gsc).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Clean all four skulls and finish the Keeper encounter so Mesmerize is available for hidden quest objects.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/prerequisites"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Kept as Main Guide step 2 and /maps/zetsubou-no-shima/skull#keepers: \"Then the Skull is yours: its Mesmerize reveals the hidden quest objects.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "KT-4 → Masamune",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/prerequisites",
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Chip; kept as Main Guide steps 4 (Build the KT-4) and 6 (Upgrade to the Masamune) and /maps/zetsubou-no-shima/buildables#kt4 \"Grows the Cog 2 shell and becomes the Masamune.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Build the KT-4, then complete the upgrade ingredients before the elevator/boss stretch.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/prerequisites"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Kept as the Main Guide order: step 4 Build the KT-4 and step 6 Upgrade to the Masamune, both before the cogs, the elevator and the boss.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Build it during setup and keep a usable shield for the electrified zipline cog.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/prerequisites"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Kept in the Main Guide's \"Bring\" / \"Grab early\" lines above step 1 (/maps/zetsubou-no-shima) (the Zombie Shield) and /maps/zetsubou-no-shima/buildables#shield: \"Cog 3 and the Masamune vial need it electrified.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Build one during setup and replace it with a fresh mask before the elevator descent.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/prerequisites"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Kept in the Main Guide's \"Bring\" / \"Grab early\" lines above step 1 (/maps/zetsubou-no-shima) (\"a gas mask for every player\"), Main Guide step 10 (\"…rides down in a fresh gas mask.\") and /maps/zetsubou-no-shima/buildables#gas-mask (\"Wear a fresh one for the elevator\").",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "07",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/prerequisites"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Prerequisites page (checklist item number); the page is gone (its URL redirects to the Main Guide) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Bucket + Seeds",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/prerequisites"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Chip; kept in the Main Guide's \"Bring\" / \"Grab early\" lines above step 1 (/maps/zetsubou-no-shima): \"A bucket, 2+ seeds, the Zombie Shield and a gas mask for every player.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Keep the bucket and seeds moving through the colored-water plant steps instead of leaving them until the end.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/prerequisites"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Kept in the Main Guide's \"Bring\" / \"Grab early\" lines above step 1 (/maps/zetsubou-no-shima) (\"Grab early: A bucket, 2+ seeds, …\"); each water step names its water.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Reveal the Elevator Quest",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/reveal-blueprint"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Reveal Blueprint page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/cogs#reveal (\"Reveal the generator\")) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Use the Skull of Nan Sapwe to expose the hidden blueprint and elevator machinery before you start hunting the three cogs.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/reveal-blueprint"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#reveal (note \"Mesmerize, with the Skull of Nan Sapwe.\" and its two actions) and the Cogs lead \"Any order, once the generator is revealed.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "3-cog objective",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/reveal-blueprint"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Chip; the Cogs tab is \"The three cogs\" (/maps/zetsubou-no-shima/cogs) and Main Guide steps 7–9 are the three cogs.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "You are ready when",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/reveal-blueprint"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Reveal Blueprint page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/cogs#reveal) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "The concealed elevator machinery is visible and the panel shows three missing cog positions. At that point the three cog routes are your next objective.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/reveal-blueprint"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#reveal action 2 \"…: a generator missing three cogs.\" with the three cog panels under it.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Quest Trigger",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/reveal-blueprint"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Reveal Blueprint page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/cogs#reveal) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Reveal it in two moves",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/reveal-blueprint"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Reveal Blueprint page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/cogs#reveal, which keeps the two numbered moves) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Reveal the blueprint",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/reveal-blueprint"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#reveal action 1.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Use the Skull of Nan Sapwe on the hidden/torn blueprint in the bunker area to expose the quest information.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/reveal-blueprint"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Made exact from the CoD Wiki: /maps/zetsubou-no-shima/cogs#reveal action 1 \"Mesmerize the blueprint across from the purple water (Living Quarters, Bunker).\"",
+    "spec": "COMMON.md Accuracy sources: D:/Code/_wt/zh-notes-1126/ee/zetsubou-no-shima.md (CoD Wiki, read in full 2026-11-26)"
+  },
+  {
+    "text": "Reveal the elevator machinery",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/reveal-blueprint"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#reveal action 2.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Use Mesmerize again on the concealed wall/panel by the elevator so the broken machinery and three missing cog slots are exposed.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/reveal-blueprint"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Made exact from the CoD Wiki: /maps/zetsubou-no-shima/cogs#reveal action 2 \"Mesmerize the wall left of the dead elevator, across from the AA platform door: a generator missing three cogs.\"",
+    "spec": "COMMON.md Accuracy sources: D:/Code/_wt/zh-notes-1126/ee/zetsubou-no-shima.md (CoD Wiki, read in full 2026-11-26)"
+  },
+  {
+    "text": "The Three Cogs",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading of the old Cogs page, now \"The three cogs\" (sentence case) on the same route, /maps/zetsubou-no-shima/cogs.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Three completely different mini-objectives power the elevator. Pick the cog you are currently working on and ignore the other two.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs lead \"Any order, once the generator is revealed.\", with one panel per cog.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Electrified Shield",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Chip; /maps/zetsubou-no-shima/cogs#cog-3 actions 1–2 (\"The shield stays electrified until you lose it.\").",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Order",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Cogs page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/cogs) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "The cogs do not need to be collected in the order shown here. Route them around your GobbleGum, plant growth, shield charge, and current round.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs lead \"Any order, …\" and the Main Guide phase \"Three cogs, any order\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Cog Routes",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Cogs page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/cogs) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Choose the objective you need",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Cogs page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/cogs) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Anywhere But Here! Room",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs",
+      "/maps/zetsubou-no-shima/cogs/1"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Old title of the Cog 1 page and card, now \"Cog 1 — Anywhere But Here!\" (/maps/zetsubou-no-shima/cogs#cog-1 and Main Guide step 7).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Use the required GobbleGum after the elevator quest is active to reach the hidden room and grab the first cog.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-1: \"After the reveal, use Anywhere But Here!: it drops you in a secret room above Lab A.\" / \"Take the cog from the floor.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Open cog guide →",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Link from the old Cogs page to its three cog pages; the three cogs are now panels on the one Cogs tab (/maps/zetsubou-no-shima/cogs#cog-1, /maps/zetsubou-no-shima/cogs#cog-2, /maps/zetsubou-no-shima/cogs#cog-3).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "AA Cannon Plane",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs",
+      "/maps/zetsubou-no-shima/cogs/2"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Old title of the Cog 2 page and card, now \"Cog 2 — AA Cannon\" (/maps/zetsubou-no-shima/cogs#cog-2 and Main Guide step 8).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Grow the three-round Blue Water + KT-4/Masamune artillery-shell plant, fire the AA cannon at the cargo plane, then recover the cog where it lands.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-2 actions 1–4.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Electrified Zipline Drop",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs",
+      "/maps/zetsubou-no-shima/cogs/3"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Old title of the Cog 3 page and card, now \"Cog 3 — Zipline\" (/maps/zetsubou-no-shima/cogs#cog-3 and Main Guide step 9).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "After every player completes all three Trials, charge the shield with the challenge lightning and use the electrified zipline setup to drop onto the hidden dock.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-3 actions 1–3 under the note \"Needs every player’s three Trials and the Zombie Shield.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Zetsubou No Shima · Cog 1",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/1"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Cog 1 page (kicker); the page is gone (its URL redirects to /maps/zetsubou-no-shima/cogs#cog-1) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "The cleanest cog: once the elevator quest is active, use the required GobbleGum to reach the hidden room and take the cog.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/1"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-1 actions 1–2.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Hidden room",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/1"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Chip; /maps/zetsubou-no-shima/cogs#cog-1: \"…it drops you in a secret room above Lab A.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Fast pickup",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/1"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Chip; /maps/zetsubou-no-shima/cogs#cog-1: \"Take the cog from the floor.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Requirement",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/1"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Cog 1 page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/cogs#cog-1) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Bring Anywhere But Here! into the game before you reach this point. Without it, you cannot complete the full Easter Egg run.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/1"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Kept in the Main Guide's \"Bring\" / \"Grab early\" lines above step 1 (/maps/zetsubou-no-shima) (\"Bring: Anywhere But Here! in one player’s GobbleGum pack (Cog 1).\") and the /maps/zetsubou-no-shima/cogs#cog-1 note \"One player brings the GobbleGum.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Do it in order",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/1",
+      "/maps/zetsubou-no-shima/cogs/2",
+      "/maps/zetsubou-no-shima/cogs/3"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old cog pages; the page is gone (its URL redirects to /maps/zetsubou-no-shima/cogs, where each cog's actions are numbered) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Cog Objective",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/1",
+      "/maps/zetsubou-no-shima/cogs/2",
+      "/maps/zetsubou-no-shima/cogs/3"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old cog pages; the page is gone (its URL redirects to /maps/zetsubou-no-shima/cogs) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Activate the elevator quest",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/1"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-1 action 1 starts \"After the reveal\" (/maps/zetsubou-no-shima/cogs#reveal).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Reveal the hidden blueprint and elevator machinery with the Skull of Nan Sapwe so the three-cog objective is active.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/1"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#reveal and the Cogs lead \"Any order, once the generator is revealed.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Use Anywhere But Here!",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/1"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-1 action 1: \"After the reveal, use Anywhere But Here!: it drops you in a secret room above Lab A.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Trigger the GobbleGum to reach the hidden cog room above the Lab A side of the map.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/1"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-1 action 1: \"…it drops you in a secret room above Lab A.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Grab the cog",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/1"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-1 action 2: \"Take the cog from the floor.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Pick up the cog from inside the hidden room, then exit and continue routing the other two cog objectives.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/1"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-1 action 2: \"Take the cog from the floor. Leave through the hole in the wall.\" (exit from the CoD Wiki notes).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "← Back to all three cogs",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/1",
+      "/maps/zetsubou-no-shima/cogs/2",
+      "/maps/zetsubou-no-shima/cogs/3"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Link back from the old cog pages to the Cogs page; the cogs are panels on that one tab now.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Zetsubou No Shima · Cog 2",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/2"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Cog 2 page (kicker); the page is gone (its URL redirects to /maps/zetsubou-no-shima/cogs#cog-2) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Grow the artillery-shell plant with the full three-round Blue Water + KT-4/Masamune cycle, load the AA cannon, shoot down the cargo plane, and watch where the cog lands.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/2"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-2 actions 1–4.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Blue Water x3 rounds",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/2"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Chip; /maps/zetsubou-no-shima/cogs#cog-2: \"Each round, for three rounds, water it with blue water…\".",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "AA cannon",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/2"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Chip; /maps/zetsubou-no-shima/cogs#cog-2 action 3 (the Flak 88 on the AA platform).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Important",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/2"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Cog 2 page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/cogs#cog-2) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "The artillery-shell plant is not just a Blue Water plant: water it and shoot it once with the KT-4 or Masamune each round for three rounds. If the finished pod does not contain the shell, repeat the plant cycle.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/2"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-2 actions 1–2 (\"Each round, for three rounds, water it with blue water … and shoot it once with the KT-4 or Masamune.\" / \"Open the pod. It may hold a flak shell…; each miss raises the odds for the next.\").",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Grow the artillery-shell plant",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/2"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-2 action 1.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Plant a seed, water it with Blue Water and shoot it once with the KT-4 or Masamune each round for three rounds. Open the finished pod and collect the artillery shell if it spawned.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/2"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-2 actions 1–2.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Load the AA cannon",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/2"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-2 action 3.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Take the shell to the large Anti-Aircraft gun and load it before the cargo plane makes its pass.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/2"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-2 action 3: \"Load the shell into the Flak 88 on the AA platform. … a plane passes every 2–2.5 min.\" (travel wording dropped).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Shoot down the cargo plane",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/2"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-2 action 3.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Fire the AA cannon when the plane is in position, then immediately watch the falling cog.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/2"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-2 action 3 \"Fire as the cargo plane lines up with the barrel: the gun can’t aim…\" and action 4 with the three landing spots.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Possible landing area: outside the bunker.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/2"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-2 landing spot \"Outside the Bunker: The big tree, by the Bowie Knife wall-buy.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Possible landing area: Green Water side.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/2"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-2 landing spot \"Behind Lab B: The meteor, by the green water pool.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Possible landing area: Blue Water side near the spider cage.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/2"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Made exact: /maps/zetsubou-no-shima/cogs#cog-2 landing spot \"Lab A: The back stairs to the zipline.\" (CoD Wiki notes: \"the back stairs to the Lab A zipline\"). Same Lab A / blue water side.",
+    "spec": "COMMON.md Accuracy sources: D:/Code/_wt/zh-notes-1126/ee/zetsubou-no-shima.md (CoD Wiki, read in full 2026-11-26)"
+  },
+  {
+    "text": "Recover the cog",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/2"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-2 action 4.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Go to the landing area you saw and pick up the cog before moving on to the elevator.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/2"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-2 action 4: \"The cog lands at one of three smoking spots. Pick it up.\" (travel wording dropped).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Zetsubou No Shima · Cog 3",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/3"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Cog 3 page (kicker); the page is gone (its URL redirects to /maps/zetsubou-no-shima/cogs#cog-3) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "After every player completes all three Trials, charge the Zombie Shield with the challenge lightning, electrify the zipline setup, and drop onto the hidden dock for the third cog.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/3"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-3 actions 1–4 under the note \"Needs every player’s three Trials and the Zombie Shield.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Failure point",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/3"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Cog 3 page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/cogs#cog-3 (its warning line keeps the failure)) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "The dangerous part is the drop timing. Missing the hidden dock can down or kill you, so clear the area and set the attempt up before riding.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/3"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-3 warning: \"Miss the dock and you fall into the death zone.\" (CoD Wiki notes, common fails).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Charge the shield",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/3"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-3 action 1.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Once every player has completed all three of their Trials, use the challenge lightning/electric reward to charge the Zombie Shield for this step.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/3"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-3 action 1 \"Stand on the altar platform with the shield out when the lightning strikes (every 60–90 seconds). …\" under the note \"Needs every player’s three Trials and the Zombie Shield.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Set the zipline",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/3"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-3 action 2.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Go to the Lab A / Docks zipline and use the electrified-shield setup on the zipline control panel.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/3"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-3 action 2: \"Melee the zipline panel (Lab A ↔ Docks) with the electrified shield.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Drop onto the hidden dock",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/3"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-3 action 3.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Ride from the Docks side toward Lab A and trigger the drop when you are over the hidden pier.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/3"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-3 action 3: \"Ride from the Docks side, shield out, and melee right over the small dock to drop onto it.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Solo: use the electrified setup, ride the zipline, then melee at the correct point to release onto the dock.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/3"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-3 action 3: \"Ride from the Docks side, shield out, and melee right over the small dock to drop onto it.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Co-op: one player rides while another activates/electrifies the panel at the correct moment to drop the rider.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/3"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-3 action 3: \"Co-op: a teammate shocks the panel to drop the rider.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Pick up the cog",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/3"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-3 action 4.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Collect the cog from the hidden dock and return to the main map with the final elevator component.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/3"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/cogs#cog-3 action 4: \"Take the cog from the dock.\" (travel wording dropped).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Buildables + Wonder Weapon",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Old heading of the Buildables page, now \"Buildables\" (/maps/zetsubou-no-shima/buildables); the KT-4 and the Masamune are two of its four panels.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Open only the piece you need: Zombie Shield, Gas Mask, KT-4, or the Masamune upgrade.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Intro of the old Buildables page; the tab now opens \"Four builds, three parts each.\" with one panel per build (#shield, #gas-mask, #kt4, #masamune).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Gear Reference",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Buildables page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/buildables) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Find the missing piece and get back to the run",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Buildables page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/buildables) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Each section keeps spawn regions, the build action, and the important run note together.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Buildables page (its intro); the page is gone (its URL redirects to /maps/zetsubou-no-shima/buildables, where each panel still has the parts, the build and why it matters) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Required quest gear",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Buildables page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/buildables#shield) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Lab A: one shield piece spawns on the pillars directly underneath Lab A, around the Kuda wall-buy area.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#shield part \"Under Lab A: On the pillars around the Kuda wall-buy.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Lab B: one shield piece spawns on one of the large trees outside the Lab B / Green Water side.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#shield part \"Outside Lab B: On one of the large trees on the green water side.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Bunker AA Platform: the final piece spawns in the Anti-Aircraft room immediately to the right after entering the bunker.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#shield part \"Bunker: In the Anti-Aircraft room, immediately right as you enter.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Build / Upgrade:",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Label of the old build lines; each Buildables panel ends with a \"Build\" line (/maps/zetsubou-no-shima/buildables).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Craft the shield at any available buildable workbench. The walkthrough routes the build during the Green Water side setup.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#shield \"Build: Any workbench.\"; when to build it: the Main Guide's \"Bring\" / \"Grab early\" lines above step 1 (/maps/zetsubou-no-shima).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Keep a usable shield. After every player completes all three of their Trials, use the challenge lightning to electrify the shield for the zipline cog step.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#shield \"Cog 3 and the Masamune vial need it electrified.\"; /maps/zetsubou-no-shima/cogs#cog-3 note and action 1 (the altar lightning once every player has finished their Trials).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Required endgame gear",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Buildables page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/buildables#gas-mask) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Plane / Propeller Trap area: collect the cable/tubing piece around the crashed plane and nearby Mystery Box rock area.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#gas-mask part \"Crashed plane: Cable/tubing piece, around the Propeller Trap and the Mystery Box rock.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Lab B / Green Water: collect the face-mask piece from the boxes around the green water, plant-growing spot, or nearby perk machine.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#gas-mask part \"Lab B green water: Face-mask piece, in the boxes by the green water, the plant spot or the perk machine.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Docks / lower zipline area: collect the filtration/respirator piece in the lower bunker-docks section near the zipline and challenge pedestal.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#gas-mask part \"Lower docks: Filtration/respirator piece, by the zipline and the challenge pedestal.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Take all three pieces to a buildable workbench and craft the Gas Mask.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#gas-mask \"Build: Any workbench. …\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Replace it with a fresh mask before the elevator descent. The mask also makes the long underwater Masamune plant step much safer.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#gas-mask \"Build: Any workbench. Wear a fresh one for the elevator; it also makes the long underwater plant step safer.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Wonder Weapon",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Buildables page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/buildables#kt4) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Glowing scientist zombie: kill the glowing scientist and pick up the dropped vial.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#kt4 part \"Around Lab B: Kill the glowing scientist zombie (after bunker power) and grab its vial within 20 seconds.\" (zm_island_ww_quest.gsc).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Lab A spider cage: on a spider round, trap a live spider in the cage and activate the machine to extract the venom/syringe component.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#kt4 part \"Lab A cage: On a spider round, trap a spider in the cage and take the venom.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Deep underwater bunker route: swim down the submerged passage and collect the plant component at the bottom.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#kt4 part \"Flooded bunker: The plant at the very bottom, right of Mule Kick. Shoot underwater spores for air.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Build the KT-4 at its workbench after collecting all three components.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#kt4 \"Build: The KT-4 table in the bunker.\" and Main Guide step 4.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "The KT-4 is required for the plant progression and is later upgraded into the Masamune.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#kt4 note: \"Grows the Cog 2 shell and becomes the Masamune.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "KT-4 upgrade",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Buildables page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/buildables#masamune) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Rainbow-water plant: Mesmerize the hidden underwater wall/rock, plant a seed, and water it with rainbow water across the required growth cycles before collecting the upgraded plant ingredient.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Made exact from the CoD Wiki KT-4 page: /maps/zetsubou-no-shima/buildables#masamune part \"Hidden planter: Mesmerize the torn blueprint (Living Quarters), then the right wall by the old underwater plant. Plant a seed; water it with rainbow water once a round for three rounds.\", plus the line on getting rainbow water (Sewer Pipe ride).",
+    "spec": "COMMON.md Accuracy sources: D:/Code/_wt/zh-notes-1126/ee/zetsubou-no-shima.md (CoD Wiki, read in full 2026-11-26)"
+  },
+  {
+    "text": "Giant Spider fang: use the KT-4 to clear the webbed entrance, defeat the giant spider, and collect the fang from its mouth before leaving.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#masamune part \"Blue water cave: In the cave behind the blue water pool by Lab A: clear the webs with the KT-4, kill the Giant Spider, take the fang from its mouth.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Electrified-shield vial: after every player completes all three Trials, electrify the shield and use it on the Lab B cage/control setup to obtain the Divinium vial.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#masamune part \"Lab B cage: Melee the cage panel with the electrified shield, ride the cage down into the swamp, take the Divinium vial from the skeleton. …\"; the Trials requirement: /maps/zetsubou-no-shima/skull#trials and the shield note \"Cog 3 and the Masamune vial need it electrified.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Return the upgrade ingredients to the KT-4 workbench and collect the Masamune.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Build spot corrected: the Masamune is crafted on the second bench next to the KT-4 bench, with the KT-4 in hand (CoD Wiki KT-4 page, Masamune section). Now /maps/zetsubou-no-shima/buildables#masamune \"Build: The table right of the KT-4 table, KT-4 in hand.\"",
+    "spec": "COMMON.md Accuracy sources: D:/Code/_wt/zh-notes-1126/ee/zetsubou-no-shima.md (CoD Wiki, read in full 2026-11-26)"
+  },
+  {
+    "text": "The Masamune is required for the final elevator/boss sequence and helps produce the artillery-shell plant for Cog 2.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/buildables"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/buildables#masamune note \"The boss fight needs it.\" and the Cog 2 note \"Needs the KT-4 or the Masamune.\" (/maps/zetsubou-no-shima/cogs#cog-2).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Install the three cogs, descend with a fresh Gas Mask, open the arena with the Masamune, and repeat the boss damage cycle four times.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/elevator-battle"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Fight made exact from the game script zm_island_takeo_fight.gsc: four weak points are three arm spores (each starts a wave, about a minute apart) and then the core. /maps/zetsubou-no-shima/elevator-battle lead and #fight; Main Guide step 11 \"With the Masamune: shoot the 3 vines, then 3 arm spores (one per wave), then the open core.\"",
+    "spec": "COMMON.md Second wave notes: game scripts win (github.com/shiversoftdev/t7-source, scripts/zm/zm_island_*.gsc)"
+  },
+  {
+    "text": "3 cogs",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/elevator-battle"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Chip; /maps/zetsubou-no-shima/elevator-battle#elevator \"Place all three cogs in the generator and turn it on.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Fresh Gas Mask",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/elevator-battle"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Chip; /maps/zetsubou-no-shima/elevator-battle#elevator \"Everyone rides down in a fresh gas mask…\" and Main Guide step 10.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Before entering",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/elevator-battle"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Elevator + Boss page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/elevator-battle#elevator) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Replace a damaged Gas Mask before the descent, bring the Masamune, and take a strong shotgun or another reliable Thrasher-killing weapon. Once you go down, play for movement and survival rather than standing still for damage.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/elevator-battle"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/elevator-battle#elevator (\"…in a fresh gas mask\", \"Bring the Masamune and a strong close-range weapon, like a shotgun.\") and #fight \"Keep moving: …\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Final Sequence",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/elevator-battle"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Elevator + Boss page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/elevator-battle) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Elevator to ending",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/elevator-battle"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Elevator + Boss page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/elevator-battle) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Install all three cogs",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/elevator-battle"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/elevator-battle#elevator action 1.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Return to the elevator machinery, place the three recovered cogs, and activate the descent into the lower chamber.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/elevator-battle"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/elevator-battle#elevator action 1: \"Place all three cogs in the generator and turn it on.\" (travel wording dropped).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Clear the vines",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/elevator-battle"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/elevator-battle#fight action 1.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "After the elevator drops, use the Masamune on the glowing vine/spore growths blocking the path into the boss arena.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/elevator-battle"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/elevator-battle#fight action 1: \"Shoot the 3 glowing vines in the hall with the Masamune.\" (count from the CoD Wiki notes).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Start the Giant Thrasher encounter",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/elevator-battle"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/elevator-battle#fight action 2.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Shoot the first active spore to start the fight, then keep rotating around the arena instead of holding one position.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/elevator-battle"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/elevator-battle#fight action 2 (\"Shoot an open arm spore with the Masamune. …\") and \"Keep moving: the arms slam the ground every 10–20 seconds.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Use charged Masamune shots to control the ground and keep the arena manageable.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/elevator-battle"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/elevator-battle#fight: \"Charged Masamune shots clear the ground; …\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Use a shotgun or the Skull of Nan Sapwe to delete normal Thrashers when they pressure the route.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/elevator-battle"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/elevator-battle#fight: \"…a shotgun or the Skull of Nan Sapwe deletes Thrashers.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Avoid spiders and keep moving while the next boss spore becomes available.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/elevator-battle"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/elevator-battle#fight: \"A wave of zombies, spiders and Thrashers starts: kill them all.\" / \"About a minute after each wave, the next arm spore opens.\" / \"Keep moving: …\" (zm_island_takeo_fight.gsc).",
+    "spec": "COMMON.md Second wave notes: game scripts win (github.com/shiversoftdev/t7-source, scripts/zm/zm_island_*.gsc)"
+  },
+  {
+    "text": "Damage Cycle",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/elevator-battle"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Elevator + Boss page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/elevator-battle#fight) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Destroy all four boss spores",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/elevator-battle"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Made exact from zm_island_takeo_fight.gsc: three arm spores, then the core (four weak points; /maps/zetsubou-no-shima/elevator-battle#fight note \"Four weak points, on a timer you can’t speed up.\").",
+    "spec": "COMMON.md Second wave notes: game scripts win (github.com/shiversoftdev/t7-source, scripts/zm/zm_island_*.gsc)"
+  },
+  {
+    "text": "The boss weak-point spores become available one at a time. Repeat the same survival-and-damage cycle four times to finish Seeds of Doubt.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/elevator-battle"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Made exact from zm_island_takeo_fight.gsc: /maps/zetsubou-no-shima/elevator-battle#fight actions 2–4 (an open arm spore starts a wave; the next opens about a minute later; three waves; then the core).",
+    "spec": "COMMON.md Second wave notes: game scripts win (github.com/shiversoftdev/t7-source, scripts/zm/zm_island_*.gsc)"
+  },
+  {
+    "text": "Rewards + Completion",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/extras"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading of the old Extras page, now the \"Rewards\" panel of the Boss Fight tab (/maps/zetsubou-no-shima/elevator-battle#rewards); /extras redirects there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "What Seeds of Doubt gives you after the final Giant Thrasher sequence, plus the few post-completion details worth remembering.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/extras"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Extras page (its intro); the page is gone (its URL redirects to /maps/zetsubou-no-shima/elevator-battle#rewards) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Completion Rewards",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/extras"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Extras page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/elevator-battle#rewards) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "What you actually receive",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/extras"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Extras page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/elevator-battle#rewards) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Quick Revive · Juggernog · Double Tap II · Speed Cola · Mule Kick · Electric Cherry · Widow's Wine · Stamin-Up · Deadshot Daiquiri",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/extras"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/elevator-battle#rewards: \"Every perk on the map: Quick Revive, Juggernog, Double Tap II, Speed Cola, Mule Kick, Electric Cherry, Widow’s Wine, Stamin-Up, Deadshot Daiquiri.\" (commas instead of dots).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Completing the main quest unlocks the Seeds of Doubt achievement/trophy.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/extras"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/elevator-battle#rewards: \"5,000 XP (Horticultural Heroism) and the Seeds of Doubt achievement.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "The completion reward includes 5,000 XP under the Horticultural Heroism reward title.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/extras"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/elevator-battle#rewards: \"5,000 XP (Horticultural Heroism) and the Seeds of Doubt achievement.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Gateworm completion marker",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/extras"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Extras page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/elevator-battle#rewards) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "A Gateworm icon appears for Zetsubou No Shima on the map-selection completion tracker.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/extras"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/elevator-battle#rewards: \"A Gateworm marker for Zetsubou No Shima on the map-select completion tracker.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Perk warning",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/extras"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Extras page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/elevator-battle#rewards (the perk line keeps the warning)) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "The reward does not permanently increase your perk slots. If you go down afterward, the granted perks can still be lost unless another mechanic or GobbleGum protects them.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/extras"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/elevator-battle#rewards perk line: \"Lost if you go down, unless a GobbleGum or another effect protects them; no extra perk slot.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "After the Cutscene",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/extras"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Extras page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/elevator-battle#rewards) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "The run is complete",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/extras"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). Heading or label of the old Extras page; the page is gone (its URL redirects to /maps/zetsubou-no-shima/elevator-battle#rewards) and every line it labelled is kept there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference); decision:no-step-details:2026-11-17 (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "The players return to the boss arena after completion. Use the elevator to get back to the main map if you are continuing the game.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/extras"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/elevator-battle#rewards: \"You return to the arena; the elevator takes you back up.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "The ending resolves Takeo's Zetsubou No Shima story beat and marks this map complete for the Black Ops III Gateworm tracking system.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/extras"
+    ],
+    "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/elevator-battle#rewards: \"The cutscene closes Takeo’s story on the island.\" and \"A Gateworm marker for Zetsubou No Shima on the map-select completion tracker.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
   }
 ]
