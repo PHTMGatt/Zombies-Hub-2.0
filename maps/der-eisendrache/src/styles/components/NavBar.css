@@ -1,0 +1,97 @@
+.de-nav {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.3rem;
+  padding: 0.25rem;
+  border: 1px solid rgba(132, 203, 250, 0.12);
+  border-radius: 12px;
+  background: rgba(2, 8, 14, 0.64);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+  backdrop-filter: blur(10px);
+}
+
+.de-nav__link {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.38rem 0.62rem;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #bfd1df !important;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.de-nav__link:hover {
+  color: #fff !important;
+  border-color: rgba(111, 198, 255, 0.18);
+  background: rgba(83, 169, 229, 0.1);
+  transform: translateY(-1px);
+}
+
+.de-nav__link.is-active {
+  color: #07121c !important;
+  border-color: rgba(161, 221, 255, 0.82);
+  background: linear-gradient(135deg, #9bdcff, #64b6ea);
+  box-shadow: 0 0 18px rgba(83, 181, 242, 0.2);
+}
+
+.de-nav__short {
+  display: none;
+}
+
+@media (max-width: 940px) {
+  .de-nav__link {
+    padding-inline: 0.55rem;
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .de-nav {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-radius: 10px;
+  }
+
+  .de-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .de-nav__link {
+    flex: 1 0 auto;
+    min-width: 58px;
+    min-height: 44px;
+    padding: 0.35rem 0.52rem;
+    font-size: 0.72rem;
+  }
+
+  .de-nav__full {
+    display: none;
+  }
+
+  .de-nav__short {
+    display: inline;
+  }
+}
+
+/* Landscape phones are touch too: full-size tabs (the 58px header still fits them). */
+@media (max-height: 500px) and (orientation: landscape) {
+  .de-module .de-nav__link {
+    min-height: 44px;
+  }
+}
+
+/* Calm pass: readable tab labels and 44px taps. */
+.de-nav__link { min-height: 44px; padding: 0.4rem 0.8rem; font-size: 1rem; letter-spacing: 0; }
+@media (max-width: 700px) { .de-nav__link { font-size: 1rem; } }

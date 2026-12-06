@@ -1,0 +1,223 @@
+.de-wisp-page {
+  --guide-accent: #7bcfff;
+  --guide-accent-soft: rgba(76, 167, 231, 0.13);
+  --guide-panel: rgba(4, 12, 22, 0.74);
+  --guide-panel-strong: rgba(2, 8, 15, 0.92);
+  --guide-border: rgba(123, 207, 255, 0.16);
+  --guide-text: #eef8ff;
+  --guide-muted: #b8cad7;
+
+  width: min(980px, calc(100% - 1.5rem));
+  margin: 0 auto;
+  padding: 1rem 0 2.4rem;
+}
+
+.de-wisp-page .zh-guide-hero {
+  margin-bottom: 0.8rem;
+  background: linear-gradient(90deg, rgba(76, 167, 231, 0.14), transparent 48%);
+}
+
+.de-wisp-sheet {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.de-wisp-section,
+.de-wisp-trip-grid > section,
+.de-wisp-video-reference {
+  border: 1px solid rgba(123, 207, 255, 0.15);
+  border-radius: 10px;
+  background: rgba(3, 10, 18, 0.74);
+}
+
+.de-wisp-section,
+.de-wisp-trip-grid > section {
+  padding: 0.8rem 0.95rem;
+}
+
+.de-wisp-section h2,
+.de-wisp-trip-grid h2 {
+  margin: 0 0 0.5rem;
+  color: #eaf7ff;
+  font-size: 1.15rem;
+}
+
+.de-wisp-rules {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #bed0dc;
+  font-size: 0.85rem;
+}
+
+.de-wisp-rules li {
+  margin: 0.3rem 0;
+  line-height: 1.42;
+}
+
+.de-wisp-rules strong {
+  color: #8bd7ff;
+}
+
+.de-wisp-warning {
+  margin: 0.55rem 0 0;
+  padding: 0.48rem 0.6rem;
+  color: #ffd7b7;
+  font-size: 0.8rem;
+  border-left: 3px solid #ffad66;
+  background: rgba(94, 42, 9, 0.2);
+}
+
+.de-wisp-timestamp {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+  padding: 0.48rem 0.62rem;
+  border: 1px solid rgba(123, 207, 255, 0.25);
+  border-radius: 8px;
+  color: #dff4ff;
+  background: rgba(63, 159, 216, 0.08);
+  text-decoration: none;
+}
+
+.de-wisp-timestamp span {
+  color: #8fb0c3;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 800;
+}
+
+.de-wisp-timestamp strong {
+  color: #8bd7ff;
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+.de-wisp-timestamp:hover,
+.de-wisp-timestamp:focus-visible {
+  border-color: rgba(123, 207, 255, 0.55);
+  background: rgba(63, 159, 216, 0.14);
+}
+
+.de-wisp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 0.7rem;
+}
+
+.de-wisp-location {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: start;
+  padding: 0.38rem 0;
+  border-top: 1px solid rgba(123, 207, 255, 0.08);
+}
+
+.de-wisp-location:nth-child(-n+2) {
+  border-top: 0;
+}
+
+.de-wisp-location > span {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #06131d;
+  background: #7bcfff;
+  font-size: 0.64rem;
+  font-weight: 900;
+}
+
+.de-wisp-location strong,
+.de-wisp-location small {
+  display: block;
+}
+
+.de-wisp-location strong {
+  color: #eef8ff;
+  font-size: 0.82rem;
+}
+
+.de-wisp-location small {
+  margin-top: 0.1rem;
+  color: #9fb5c4;
+  font-size: 0.73rem;
+  line-height: 1.32;
+}
+
+.de-wisp-trip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.de-wisp-trip-grid ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: #b9cbd8;
+  font-size: 0.82rem;
+}
+
+.de-wisp-trip-grid li {
+  margin: 0.25rem 0;
+  line-height: 1.4;
+}
+
+.de-wisp-video-reference {
+  overflow: hidden;
+}
+
+.de-wisp-video-reference > summary {
+  padding: 0.62rem 0.8rem;
+  color: #c8eaff;
+  font-size: 0.8rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.de-wisp-video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-top: 1px solid rgba(123, 207, 255, 0.12);
+  background: #000;
+}
+
+.de-wisp-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 700px) {
+  .de-wisp-page {
+    width: calc(100% - 1rem);
+    padding-top: 0.75rem;
+  }
+
+  .de-wisp-grid,
+  .de-wisp-trip-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .de-wisp-location:nth-child(2) {
+    border-top: 1px solid rgba(123, 207, 255, 0.08);
+  }
+
+  .de-wisp-timestamp {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .de-wisp-timestamp strong {
+    text-align: left;
+  }
+}
