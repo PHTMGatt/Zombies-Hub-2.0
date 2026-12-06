@@ -18,7 +18,7 @@ export default function TrophyChallenges() {
 
       <section className="gk-trophies__part" id="trophy-list" aria-labelledby="gk-trophies-title">
         <h3 id="gk-trophies-title">Six silver trophies</h3>
-        <p className="gk-trophies__lead">Place all six in the Dragon Command challenge board.</p>
+        <p className="gk-trophies__lead">After KRONOS, gather the full set and place the trophies into the Dragon Command challenge board.</p>
         <ol className="gk-trophy-list">
           {gorodTrophies.map((trophy) => (
             <li key={trophy.location}>
@@ -31,7 +31,7 @@ export default function TrophyChallenges() {
 
       <section className="gk-trophies__part" id="challenge-list" aria-labelledby="gk-challenges-title">
         <h3 id="gk-challenges-title">S.O.P.H.I.A. challenges</h3>
-        <p className="gk-trophies__lead is-rule">The first five come in any order. The Group 935 keycard lockdown always comes last.</p>
+        <p className="gk-trophies__lead is-rule">The first five challenge types can appear in a different order. The Group 935 keycard lockdown always comes last after those five are complete.</p>
         <ul className="gk-challenge-list">
           {gorodChallenges.map((challenge) => (
             <li key={challenge.title}>
