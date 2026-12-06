@@ -139,6 +139,8 @@ export const SEARCH_ENTRIES = [
   { map: 'gorod-krovi', kind: 'page', title: 'Side Easter Egg video', to: '/side-easter-eggs/gk', keywords: ['side easter egg', 'side ee', 'video'] },
   { map: 'shadows-of-evil', kind: 'page', title: 'Side Easter Egg video', to: '/side-easter-eggs/soe', keywords: ['side easter egg', 'side ee', 'video'] },
   { map: 'shadows-of-evil', kind: 'guide', title: 'Apothicon Servant parts + side eggs', to: '/side-easter-eggs/soe', keywords: ['apothicon servant', 'servant', 'xenomatter', 'margwa heart', 'tentacle', 'noir', 'black and white', 'meatballs', 'insanity elementals', 'round skip', 'snakeskin boots', 'song'] },
+  { map: 'gorod-krovi', kind: 'guide', title: 'Wings, helmets, Dragon Strike upgrade + side eggs', to: '/side-easter-eggs/gk', keywords: ['dragon wings', 'wings', 'mangler helmet', 'valkyrie helmet', 'helmet', 'upgraded dragon strike', 'dragon strike upgrade', 'iron cross', 'flags', 'tiamats maw', 'tiamat', 'shield upgrade', 'trials', 'free perk', 'dead ended', 'vodka', 'song'] },
+  { map: 'der-eisendrache', kind: 'guide', title: 'Ragnarok, Panzer helmet, Plunger + side eggs', to: '/side-easter-eggs/de', keywords: ['ragnarok', 'ragnarok dg-4', 'panzer helmet', 'claw helmet', 'death machine', 'brm', 'second gondola', 'gondola', 'plunger', 'mega gobblegum', 'plant', 'dead again', 'teddy bears', 'song'] },
 
   // Step details tab of each dedicated map that still has one (search-index.test.mjs drops a map's entry once
   // its Step details becomes a redirect: Origins and Revelations went back to their OG pages)

@@ -8,12 +8,16 @@ import NotFound from '../../../../shared/ui/NotFound';
 import GuideSteps from '../../../../shared/guide/GuideSteps';
 import { kinoSteps } from '../data/sideEE/Kino';
 import { soeSteps, soeSources } from '../data/sideEE/SOE';
+import { gkSteps, gkSources } from '../data/sideEE/GK';
+import { deSteps, deSources } from '../data/sideEE/DE';
+import '../styles/SideEE/SideEEInfo.css';
 
 // Maps whose side eggs are also a checked step list above the video (each item confirmed by two or more guides).
 const SIDE_EE_STEPS = {
+  gk: { steps: gkSteps, sources: gkSources },
+  de: { steps: deSteps, sources: deSources },
   soe: { steps: soeSteps, sources: soeSources },
 };
-import '../styles/SideEE/SideEEInfo.css';
 
 const SIDE_EE_META = {
   'origins-speedrun': { label: 'Origins Speed Run', artwork: sideEEArtwork['origins-speedrun'] },
