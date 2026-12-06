@@ -141,10 +141,8 @@ export const SEARCH_ENTRIES = [
 
   // Step details tab of each dedicated map that still has one (search-index.test.mjs drops a map's entry once
   // its Step details becomes a redirect: Origins and Revelations went back to their OG pages)
-  { map: 'mob-of-the-dead', kind: 'page', title: 'Step details — Pop Goes the Weasel', to: '/maps/mob-of-the-dead/step-details', keywords: ['step details', 'details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
   { map: 'shadows-of-evil', kind: 'page', title: 'Step details — Shadows of Evil', to: '/maps/shadows-of-evil/step-details', keywords: ['step details', 'details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
   { map: 'der-eisendrache', kind: 'page', title: 'Step details — My Brother’s Keeper', to: '/maps/der-eisendrache/step-details', keywords: ['step details', 'details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
-  { map: 'zetsubou-no-shima', kind: 'page', title: 'Step details — Seeds of Doubt', to: '/maps/zetsubou-no-shima/step-details', keywords: ['step details', 'details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
   { map: 'gorod-krovi', kind: 'page', title: 'Step details — Love and War', to: '/maps/gorod-krovi/step-details', keywords: ['step details', 'details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
 
   // Maps without a dedicated step guide: video guide, small card, Coming Soon page or info page (one entry per game)

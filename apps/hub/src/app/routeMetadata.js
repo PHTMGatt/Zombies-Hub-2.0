@@ -24,7 +24,7 @@ const labels = {
 // stale name behind (Origins' 'og' went with the OG restore).
 export const TAB_NAMES = {
   'step-details': 'Step Details', 'speed-run': 'Speed Run', 'speed-run/prep': 'Speed Run Prep', 'speed-run/lightning': 'Speed Run Lightning',
-  'retriever-skulls': 'Retriever + Skulls', 'final-step': 'Final Fight', parts: 'Gear', boss: 'Boss Fight', 'elevator-battle': 'Boss Fight',
+  'retriever-skulls': 'Retriever', parts: 'Gear', boss: 'Boss Fight', 'elevator-battle': 'Boss Fight',
   bows: 'Bows', 'bows/base': 'Base Bow', 'bows/electric': 'Storm Bow', 'bows/fire': 'Fire Bow', 'bows/wolf': 'Wolf Bow', 'bows/void': 'Void Bow',
   valves: 'Valve Solver',
 };
