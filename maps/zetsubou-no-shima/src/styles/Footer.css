@@ -1,61 +1,24 @@
 .zets-module .zets-footer {
-  position: relative;
-  width: 100%;
-  min-height: 58px;
-  margin-top: 0;
+  margin-top: auto;
+  padding: 1.1rem 1rem;
+  border-top: 1px solid rgba(220, 201, 111, 0.25);
+  background: rgba(4, 11, 13, 0.94);
+}
+
+.zets-module .zns-footer__line {
+  margin: 0;
   display: flex;
-  align-items: center;
-  overflow: visible;
-  border-top: 0;
-  background:
-    linear-gradient(to bottom, rgba(3, 12, 8, 0.74), rgba(2, 8, 6, 0.98)),
-    url('../assets/images/Zets_banner.webp') center 72% / cover no-repeat;
-  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.2);
-  isolation: isolate;
-}
-
-.zets-module .zets-footer::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -34px;
-  height: 36px;
-  pointer-events: none;
-  background: linear-gradient(to bottom, transparent, rgba(3, 11, 8, 0.72));
-  filter: blur(4px);
-  opacity: 0.95;
-}
-
-.zets-module .zets-footer__backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 20% 50%, rgba(73, 207, 143, 0.09), transparent 34%),
-    radial-gradient(circle at 80% 50%, rgba(29, 125, 84, 0.08), transparent 34%);
-}
-
-.zets-module .zets-footer__content {
-  position: relative;
-  z-index: 1;
-  width: min(100% - 2rem, 1180px);
-  min-height: 58px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   flex-wrap: wrap;
-  gap: 0.48rem;
-  color: #a6cdb8;
-  font-size: 0.78rem;
-  text-align: center;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.86);
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.2rem 0.75rem;
+  color: var(--zns-stencil);
+  font-family: var(--zns-font-ui);
+  font-size: 1.05rem;
+  font-weight: 700;
 }
 
-.zets-module .zets-footer__content strong {
-  color: #effff7;
-  font-size: 0.86rem;
-  letter-spacing: 0.02em;
+.zets-module .zns-footer__line strong {
+  color: var(--zns-ink);
+  font-size: 1.15rem;
 }

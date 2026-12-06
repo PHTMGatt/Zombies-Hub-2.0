@@ -18,7 +18,7 @@ try {
     await settled(page);
     assert.match(await page.locator('h1').first().textContent(), /coming soon/i, `${name}: Shangri-La route shows Coming Soon`);
     assert.match(await page.locator('.coming-soon__teaser').innerText(), /Progress saving[\s\S]*Coming soon/i, `${name}: the progress-saving teaser is there`);
-    assert.equal(await page.locator('iframe').count(), 0, `${name}: no video player on Coming Soon`);
+    assert.equal(await page.locator('iframe, .zh-video').count(), 0, `${name}: no video player on Coming Soon`);
     assert.match(await page.locator('.coming-soon__map').innerText(), /Shangri-La · Black Ops 1/, `${name}: the empty entry says it is the Black Ops 1 version`);
     await page.locator('.coming-soon__links a', { hasText: /Back to Shangri-La/ }).click();
     await page.waitForURL(/\/maps\/shangri-la/);
@@ -32,18 +32,19 @@ try {
     await page.goto(`${base}/easter-eggs/shangri-la-chronicles`, { waitUntil: 'networkidle' });
     assert.equal(await page.locator('h1').first().textContent(), 'Shangri-La', `${name}: the BO3 Shangri-La entry has its own page`);
     assert.match(await page.locator('.egg-guide__header span').innerText(), /Black Ops 3/, `${name}: the BO3 page is labelled Black Ops 3`);
-    assert.match(await page.locator('.egg-guide__video iframe').getAttribute('src'), /tctR5oCbxWk/, `${name}: BO3 Shangri-La embeds its verified video`);
+    assert.match(await page.locator('.egg-guide__video-card .zh-video__action').getAttribute('href'), /tctR5oCbxWk/, `${name}: BO3 Shangri-La embeds its verified video`);
 
     await page.goto(`${base}/easter-eggs/tranzit`, { waitUntil: 'networkidle' });
     assert.equal(await page.locator('h1').first().textContent(), 'TranZit', `${name}: TranZit has its video page`);
-    assert.match(await page.locator('.egg-guide__video iframe').getAttribute('src'), /0thNmxkIYH0/, `${name}: TranZit embeds its verified video`);
+    assert.match(await page.locator('.egg-guide__video-card .zh-video__action').getAttribute('href'), /0thNmxkIYH0/, `${name}: TranZit embeds its verified video`);
 
     await page.goto(`${base}/easter-eggs/die-rise`, { waitUntil: 'networkidle' });
     assert.equal(await page.locator('h1').first().textContent(), 'Die Rise', `${name}: Die Rise has its video page`);
-    assert.match(await page.locator('.egg-guide__video iframe').getAttribute('src'), /kpMbNt_dyME/, `${name}: Die Rise embeds its verified video`);
+    assert.match(await page.locator('.egg-guide__video-card .zh-video__action').getAttribute('href'), /kpMbNt_dyME/, `${name}: Die Rise embeds its verified video`);
 
     await page.goto(`${base}/easter-eggs/ascension`, { waitUntil: 'networkidle' });
-    assert.equal(await page.locator('iframe').count(), 1, `${name}: Ascension keeps its video`);
+    // Video cards load the player on tap (shared VideoCard, 2026-12-04): count the cards, not iframes.
+    assert.equal(await page.locator('.zh-video').count(), 1, `${name}: Ascension keeps its video`);
     // World at War originals are their own entries, and a map in two games links its other versions.
     await page.goto(`${base}/allmaps`, { waitUntil: 'networkidle' });
     const wawSection = page.locator('.game-section', { has: page.locator('.game-title', { hasText: 'World at War' }) });

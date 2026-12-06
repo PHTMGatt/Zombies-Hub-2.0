@@ -1,7 +1,7 @@
 import React from 'react';
 import '@fontsource/rajdhani/latin-700.css';
 import NotFound from '../../../shared/ui/NotFound';
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 // OG restore (2026-11-22): the original Origins-Guide pages, header, nav and footer, copied from
 // github.com/PHTMGatt/Origins-Guide (d64023e) into maps/origins/og and adapted only for hub routes and asset paths.
 import Header from '../og/components/Header';
@@ -21,10 +21,16 @@ import RobotBg from '../public/images/Robot.webp?url';
 import '../src/Styles/origins-tokens.css';
 
 export default function OriginsRoutes() {
+  // Speed Run is its own guide: its layout brings its own header, tabs, background and footer.
+  const isSpeedRun = /^\/maps\/origins\/speed-run(\/|$)/i.test(useLocation().pathname);
+
   return (
-    <section className="map-module origins-module" style={{ '--origins-bg': `url(${RobotBg})` }}>
+    <section
+      className={`map-module origins-module${isSpeedRun ? ' speedrun-guide' : ''}`}
+      style={{ '--origins-bg': `url(${RobotBg})` }}
+    >
       <div className="layout-container">
-        <Header />
+        {!isSpeedRun && <Header />}
         <main>
           <Routes>
             <Route index element={<MainGuide />} />
@@ -48,7 +54,7 @@ export default function OriginsRoutes() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
-        <Footer />
+        {!isSpeedRun && <Footer />}
       </div>
     </section>
   );

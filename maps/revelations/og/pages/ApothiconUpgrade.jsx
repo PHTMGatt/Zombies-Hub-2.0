@@ -1,3 +1,4 @@
+import VideoCard from '../../../../shared/ui/VideoCard';
 import React, { useState } from 'react';
 import upgradeData from '../data/ApothiconUpgradeData';
 import '../styles/ApothiconUpgrade.css';
@@ -18,19 +19,21 @@ const ApothiconUpgrade = () => {
       <div className="rev-background" />
       <div className="sk-container">
         <h1 className="sk-title">Apothicon Upgrade Locations</h1>
+        {/* Hub (sourced 2026-12-03): what to do here; the buttons below name each rock's spot. */}
+        <p className="sk-howto">
+          Shoot all 5 floating blue 115 rocks with the Servant (aim with its 2 center barbs), then Pack-a-Punch it.
+        </p>
 
         <div className="rev-glow-box">
-          <div className="video-card">
-            <iframe
-              width="100%"
-              height="400"
-              src={`https://www.youtube.com/embed/tt3mpH7Rrfo?start=${videoTimes.start}&end=${videoTimes.end}&autoplay=${autoplay ? 1 : 0}&rel=0`}
-              title="Apothicon Upgrade Video"
-              frameBorder="0"
-              allowFullScreen
-            />
-            <div className="video-caption">(Click a section or location to play)</div>
-          </div>
+          <VideoCard
+            video="tt3mpH7Rrfo"
+            title="Apothicon upgrade"
+            author="CodeNamePizza"
+              note="(Click a section or location to play)"
+            start={videoTimes.start}
+            end={videoTimes.end}
+            autoplay={autoplay}
+          />
 
           <div className="sk-selected-label">{selected.name}</div>
 
@@ -42,6 +45,7 @@ const ApothiconUpgrade = () => {
                 className={`sk-button ${selected.name === item.name ? 'active' : ''}`}
               >
                 {item.name}
+                <span className="sk-where">{item.where}</span>
               </button>
             ))}
           </div>

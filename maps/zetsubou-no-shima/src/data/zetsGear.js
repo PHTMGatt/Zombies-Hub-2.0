@@ -1,46 +1,54 @@
+/*
+ * Buildables tab: the 12 parts of the four builds Seeds of Doubt needs. One line per part: where, then what to do.
+ * Sources: CoD Wiki notes (zh-notes-1126/ee/zetsubou-no-shima.md, KT-4 / Masamune section), codzombiesguides.com
+ * Zetsubou main quest (Mule Kick, Bowie Knife and table landmarks), game scripts zm_island_ww_quest.gsc
+ * (scientist vial, KT-4 and Masamune tables). Gas Mask piece names are the guide's own (codzombiesguides calls
+ * them Strap, Cover and Breathing Tube): open for Bryen (docs/ZETSUBOU-PARTS-EVIDENCE.md).
+ */
 export const zetsGear = [
   {
+    id: 'shield',
     name: 'Zombie Shield',
-    type: 'Required quest gear',
+    why: 'Cog 3 and the Masamune vial need it electrified.',
     parts: [
-      'Lab A: one shield piece spawns on the pillars directly underneath Lab A, around the Kuda wall-buy area.',
-      'Lab B: one shield piece spawns on one of the large trees outside the Lab B / Green Water side.',
-      'Bunker AA Platform: the final piece spawns in the Anti-Aircraft room immediately to the right after entering the bunker.',
+      { place: 'Under Lab A', text: 'On the pillars around the Kuda wall-buy.' },
+      { place: 'Outside Lab B', text: 'On one of the large trees on the green water side.' },
+      { place: 'Bunker', text: 'In the Anti-Aircraft room, immediately right as you enter.' },
     ],
-    build: 'Craft the shield at any available buildable workbench. The walkthrough routes the build during the Green Water side setup.',
-    note: 'Keep a usable shield. After every player completes all three of their Trials, use the challenge lightning to electrify the shield for the zipline cog step.',
+    build: 'Any workbench.',
   },
   {
+    id: 'gas-mask',
     name: 'Gas Mask',
-    type: 'Required endgame gear',
+    why: 'Every player wears one for the elevator.',
     parts: [
-      'Plane / Propeller Trap area: collect the cable/tubing piece around the crashed plane and nearby Mystery Box rock area.',
-      'Lab B / Green Water: collect the face-mask piece from the boxes around the green water, plant-growing spot, or nearby perk machine.',
-      'Docks / lower zipline area: collect the filtration/respirator piece in the lower bunker-docks section near the zipline and challenge pedestal.',
+      { place: 'Crashed plane', text: 'Cable/tubing piece, around the Propeller Trap and the Mystery Box rock.' },
+      { place: 'Lab B green water', text: 'Face-mask piece, in the boxes by the green water, the plant spot or the perk machine.' },
+      { place: 'Lower docks', text: 'Filtration/respirator piece, by the zipline and the challenge pedestal.' },
     ],
-    build: 'Take all three pieces to a buildable workbench and craft the Gas Mask.',
-    note: 'Replace it with a fresh mask before the elevator descent. The mask also makes the long underwater Masamune plant step much safer.',
+    build: 'Any workbench. Wear a fresh one for the elevator; it also makes the long underwater plant step safer.',
   },
   {
+    id: 'kt4',
     name: 'KT-4',
-    type: 'Wonder Weapon',
+    why: 'Grows the Cog 2 shell and becomes the Masamune.',
     parts: [
-      'Glowing scientist zombie: kill the glowing scientist and pick up the dropped vial.',
-      'Lab A spider cage: on a spider round, trap a live spider in the cage and activate the machine to extract the venom/syringe component.',
-      'Deep underwater bunker route: swim down the submerged passage and collect the plant component at the bottom.',
+      { place: 'Around Lab B', text: 'Kill the glowing scientist zombie (after bunker power) and grab its vial within 20 seconds.' },
+      { place: 'Lab A cage', text: 'On a spider round, trap a spider in the cage and take the venom.' },
+      { place: 'Flooded bunker', text: 'The plant at the very bottom, right of Mule Kick. Shoot underwater spores for air.' },
     ],
-    build: 'Build the KT-4 at its workbench after collecting all three components.',
-    note: 'The KT-4 is required for the plant progression and is later upgraded into the Masamune.',
+    build: 'The KT-4 table in the bunker.',
   },
   {
+    id: 'masamune',
     name: 'Masamune',
-    type: 'KT-4 upgrade',
+    why: 'The boss fight needs it.',
     parts: [
-      'Rainbow-water plant: Mesmerize the hidden underwater wall/rock, plant a seed, and water it with rainbow water across the required growth cycles before collecting the upgraded plant ingredient.',
-      'Giant Spider fang: use the KT-4 to clear the webbed entrance, defeat the giant spider, and collect the fang from its mouth before leaving.',
-      'Electrified-shield vial: after every player completes all three Trials, electrify the shield and use it on the Lab B cage/control setup to obtain the Divinium vial.',
+      { place: 'Lab B cage', text: 'Melee the cage panel with the electrified shield, ride the cage down into the swamp, take the Divinium vial from the skeleton. Co-op: one player shocks to open, one shocks to lower; the panel brings it back up.' },
+      { place: 'Blue water cave', text: 'In the cave behind the blue water pool by Lab A: clear the webs with the KT-4, kill the Giant Spider, take the fang from its mouth.' },
+      { place: 'Hidden planter', text: 'Mesmerize the torn blueprint (Living Quarters), then the right wall by the old underwater plant. Plant a seed; water it with rainbow water once a round for three rounds.' },
     ],
-    build: 'Return the upgrade ingredients to the KT-4 workbench and collect the Masamune.',
-    note: 'The Masamune is required for the final elevator/boss sequence and helps produce the artillery-shell plant for Cog 2.',
+    water: 'Rainbow water: start with an empty bucket, ride the Sewer Pipe (Bunker → behind Lab B) and press Use after the 2nd blue section.',
+    build: 'The table right of the KT-4 table, KT-4 in hand.',
   },
 ];

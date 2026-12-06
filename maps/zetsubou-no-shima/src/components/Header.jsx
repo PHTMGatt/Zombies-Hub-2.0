@@ -1,38 +1,19 @@
-import React, { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import React from 'react';
 import Nav from './Nav';
 import '../styles/Header.css';
 
-const Header = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const { pathname } = useLocation();
-
-  // Picking a page closes the menu.
-  useEffect(() => setMenuOpen(false), [pathname]);
-
-  return (
-    <header className="zets-header">
-      <div className="zets-header-content">
-        <div className="zets-header-identity">
-          <h1 className="zets-header-title">Zetsubou No Shima</h1>
-          <p className="zets-header-subtitle">Seeds of Doubt</p>
-        </div>
-
-        <button
-          type="button"
-          className="zets-nav-toggle"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-expanded={menuOpen}
-          aria-label="Toggle Zetsubou guide navigation"
-        >
-          <span aria-hidden="true">☰</span>
-          <span className="toggle-label">{menuOpen ? 'Close' : 'Guide Menu'}</span>
-        </button>
+// The map's name over its own storm (the concept art's lightning sky), the Easter Egg's name in Division 9 stencil
+// khaki, and the five tabs. Never pinned: on phones only the hub bar stays on screen.
+const Header = () => (
+  <header className="zets-header">
+    <div className="zns-header__inner">
+      <div className="zns-header__id">
+        <h1 className="zns-header__title">Zetsubou No Shima</h1>
+        <p className="zns-header__egg">Seeds of Doubt</p>
       </div>
-
-      <Nav isOpen={menuOpen} />
-    </header>
-  );
-};
+      <Nav />
+    </div>
+  </header>
+);
 
 export default Header;

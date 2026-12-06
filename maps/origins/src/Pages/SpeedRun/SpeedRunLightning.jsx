@@ -3,10 +3,9 @@ import { Link } from 'react-router-dom';
 import LightningSwitchBoard from '../../components/LightningSwitchBoard';
 import SwitchDial, { DIRECTION_ANGLE } from '../../components/SwitchDial';
 import originsSpeedRun from '../../../../../shared/data/originsSpeedRun';
-import {
-  originsLightningSwitchRoute,
-  originsLightningSwitchVerification,
-} from '../../../../../shared/data/originsLightning';
+import { originsLightningSwitchRoute } from '../../../../../shared/data/originsLightning';
+import { SWITCH_PRESSES, SWITCH_PRESS_RULE } from '../../data/lightningSwitchPresses';
+import { switchWhen } from './routePlan';
 
 const hildaless = originsSpeedRun.hildalessLightning;
 
@@ -17,41 +16,40 @@ export default function SpeedRunLightning() {
       <p className="speedrun-glance" role="group" aria-label="All seven switches at a glance">
         {originsLightningSwitchRoute.map((item) => (
           <span key={item.id}>
-            {item.shortLabel} <strong>×{item.turnsFromUntouched} {item.arrow}</strong>
+            {item.shortLabel} <strong>×{SWITCH_PRESSES[item.id]} {item.arrow}</strong>
           </span>
         ))}
       </p>
 
-      <div className="speedrun-lightning__grid">
-        <LightningSwitchBoard
-          extraSlot={(
-            <Link to="/maps/origins/lightning-staff">
-              <strong>Lightning Staff guide →</strong>
-              <small>Parts, piano code, Excavation rings</small>
-            </Link>
-          )}
-        />
+      <LightningSwitchBoard
+        extraSlot={(
+          <Link to="/maps/origins/lightning-staff">
+            <strong>Lightning Staff guide →</strong>
+            <small>Parts, piano code, Excavation rings</small>
+          </Link>
+        )}
+      />
 
-        <section className="speedrun-card">
-          <h3>Route order</h3>
-          <ol className="speedrun-switch-order">
-            {originsLightningSwitchRoute.map((item) => (
-              <li key={item.id}>
-                <SwitchDial angle={DIRECTION_ANGLE[item.direction]} size={30} />
-                <div>
-                  <strong>{item.shortLabel} {item.arrow}</strong>
-                  <span>{item.speedrunNote}</span>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <p className="speedrun-fineprint">{originsLightningSwitchVerification.clickRule}</p>
-        </section>
-      </div>
+      <section className="speedrun-card">
+        <h2>Route order</h2>
+        <ol className="speedrun-panel__steps speedrun-switch-order">
+          {originsLightningSwitchRoute.map((item) => (
+            <li key={item.id}>
+              <div className="speedrun-step__head">
+                <strong>{item.shortLabel} {item.arrow}</strong>
+                {switchWhen[item.id] && <em>{switchWhen[item.id]}</em>}
+              </div>
+              <p>{item.speedrunNote}</p>
+              <SwitchDial angle={DIRECTION_ANGLE[item.direction]} size={34} />
+            </li>
+          ))}
+        </ol>
+        <p className="speedrun-fineprint">{SWITCH_PRESS_RULE}</p>
+      </section>
 
       <section className="speedrun-card speedrun-card--alt">
         <span className="speedrun-kicker">Advanced alternate</span>
-        <h3>{hildaless.title}</h3>
+        <h2>{hildaless.title}</h2>
         <p className="speedrun-panel__summary">{hildaless.summary}</p>
         <ol className="speedrun-panel__steps">
           {hildaless.steps.map((step) => <li key={step}>{step}</li>)}

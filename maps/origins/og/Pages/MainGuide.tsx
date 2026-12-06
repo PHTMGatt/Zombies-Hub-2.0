@@ -1,4 +1,6 @@
 import React from "react";
+import { FaRegSnowflake } from "react-icons/fa";
+import { GiFireTail, GiLightningHelix, GiWhirlwind } from "react-icons/gi";
 import SkullIcon from "../../src/assets/images/Skull.png";
 import Audio1 from "../../src/assets/audio/origins_robot.mp3";
 import Audio2 from "../../src/assets/audio/zombie_intro.mp3";
@@ -15,34 +17,43 @@ const MainGuide = () => {
             <h2>
               <img src={SkullIcon} alt="Icon" className="revive-icon" /> Main Steps
             </h2>
-            <ul>
-              <li>Craft All Staffs (Ice, Fire, Wind, Lightning)</li>
-              <li>Upgrade all staffs</li>
-              <li>Place staffs inside robots: Lightning to spawn (Thor), Wind to Middle (Odin), Ice to Church (Freya)</li>
-              <li>Obtain Air Strike Monkeys</li>
-              <li>Enter accessible robot and press red button, then throw air-strike at Gen5</li>
-              <li>Obtain Maxis Drone and throw it into the hole</li>
-              <li>Kill 10 to 15 Panzer Soldiers</li>
-              <li>Punch white-arm zombies under Pack-a-Punch until rock drops</li>
-              <li>Kill the zombie while in Zombie Blood mode (clockwise runner)</li>
-              <li>Enter Agartha and get 50–100 kills with Thunder Fists (achievement)</li>
-              <li>If you want the cutscene, throw Maxis into the sky while in Agartha</li>
-            </ul>
+            <ol className="guide-steps" role="list">
+              <li><strong>Craft All Staffs</strong> (Ice, Fire, Wind, Lightning)</li>
+              <li><strong>Secure the Keys:</strong> Upgrade all staffs</li>
+              <li><strong>Ascend from Darkness:</strong> Place staffs inside robots:{" "}
+                <span className="step-line staff-line"><GiLightningHelix aria-hidden="true" />Lightning to spawn (Thor),</span>{" "}
+                <span className="step-line staff-line"><GiWhirlwind aria-hidden="true" />Wind to Middle (Odin),</span>{" "}
+                <span className="step-line staff-line"><FaRegSnowflake aria-hidden="true" />Ice to Church (Freya),</span>{" "}
+                <span className="step-line staff-line"><GiFireTail aria-hidden="true" />Fire to the dig site pedestal</span>
+              </li>
+              <li><strong>Rain Fire:</strong>{" "}
+                <span className="step-line">Obtain Air Strike Monkeys.</span>{" "}
+                <span className="step-line">Enter accessible robot, press red button, then throw air-strike on the seal behind Gen5</span>
+              </li>
+              <li><strong>Unleash the Horde:</strong>{" "}
+                <span className="step-line">Obtain Maxis Drone and throw it into the hole.</span>{" "}
+                <span className="step-line">Kill 8 Panzer Soldiers (up to 4 at once)</span>
+              </li>
+              <li><strong>Skewer the Winged Beast:</strong> In Zombie Blood, shoot down the plane, then kill its pilot (clockwise runner)</li>
+              <li><strong>Wield a Fist of Iron:</strong> Punch 20 white-arm zombies under <span className="one-line">Pack-a-Punch</span> until rock drops</li>
+              <li><strong>Raise Hell:</strong> All 4 upgraded staffs on pedestals, then 100 Crazy Place kills (achievement)</li>
+              <li><strong>Freedom:</strong> For the cutscene, throw Maxis into the sky in Agartha, then hold use on the blue rock</li>
+            </ol>
           </section>
 
           <section className="guide-section">
             <h2>
               <img src={SkullIcon} alt="Icon" className="revive-icon" /> Elemental Fist
             </h2>
-            <ul>
-              <li>Obtain Thunder Fists (fill all 4 soul boxes with 50 kills)</li>
-              <li>Get stone at tank station, purify with souls in church, bring back without touching mud</li>
+            <ol className="guide-steps" role="list">
+              <li>Obtain Thunder Fists (fill all 4 soul boxes, 30 kills each)</li>
+              <li>Get stone at tank station, purify it with melee kills in church, bring back without touching mud</li>
               <li>Have all upgraded staffs</li>
-              <li>Release 10–15 Panzers</li>
+              <li>Release 8 Panzers</li>
               <li>Destroy plane in Zombie Blood mode</li>
               <li>Place Staffs in Freya, Odin, Thor</li>
               <li>Punch white-arm zombies under Pack-a-Punch and get stone (everyone must do this)</li>
-            </ul>
+            </ol>
           </section>
         </div>
 
@@ -54,6 +65,7 @@ const MainGuide = () => {
             <ul>
               <li>Get Juggernog before round 8</li>
               <li>Get staffs early</li>
+              <li>Keep all 6 generators on while building and placing the staffs</li>
               <li>Leave a zombie to get all staffs and upgrade them</li>
               <li>Fill soul boxes early and obtain Thunder Fists before round 18</li>
               <li>Use upgraded staffs to revive teammates with D-Pad</li>

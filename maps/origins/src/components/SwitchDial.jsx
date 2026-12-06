@@ -1,7 +1,13 @@
 import React, { useId } from 'react';
+import { SWITCH_PRESSES } from '../data/lightningSwitchPresses';
 
 // Clockwise degrees (screen space) that turn the base drawing — rounded end pointing right — to each direction.
 export const DIRECTION_ANGLE = { Right: 0, Down: 90, Left: 180, Up: 270 };
+
+// Each press turns a switch 90 degrees clockwise; it is set when it points in its final direction.
+// The game starts every switch in a fixed place (../data/lightningSwitchPresses.js): that many presses short of set.
+export const gameStartAngle = (item) => (((DIRECTION_ANGLE[item.direction] - SWITCH_PRESSES[item.id] * 90) % 360) + 360) % 360;
+export const isSet = (item, angle) => (angle - DIRECTION_ANGLE[item.direction]) % 360 === 0;
 
 /*
  * An accurate Lightning Staff switch: a ring with a bar through it. The flat handle sticks out of

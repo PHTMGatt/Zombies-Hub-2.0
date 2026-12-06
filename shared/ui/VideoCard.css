@@ -1,0 +1,148 @@
+/* Shared hub video card. Deliberately global and prefixed (.zh-video) so every map renders it the same. */
+.zh-video {
+  --zh-video-accent: #7cc4ff;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #05080d;
+  text-align: left;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  container-type: inline-size;
+}
+
+.zh-video__frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.zh-video__frame iframe,
+.zh-video__frame > div,
+.zh-video__frame > div > iframe {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0;
+  display: block;
+}
+
+.zh-video__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #000;
+  cursor: pointer;
+}
+
+.zh-video__poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.88;
+  transition: opacity 0.18s ease;
+}
+
+.zh-video__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 68px;
+  height: 68px;
+  margin: -34px 0 0 -34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #05080d;
+  background: #fff;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  transition: transform 0.18s ease;
+}
+
+.zh-video__poster:hover img,
+.zh-video__poster:focus-visible img { opacity: 1; }
+.zh-video__poster:hover .zh-video__play,
+.zh-video__poster:focus-visible .zh-video__play { transform: scale(1.06); }
+.zh-video__poster:focus-visible { outline: 3px solid var(--zh-video-accent); outline-offset: -3px; }
+
+.zh-video__bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  padding: 12px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0b1119;
+}
+
+.zh-video__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.zh-video__title {
+  color: #f2f5f8;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zh-video__source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  color: #93a1b2;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.zh-video__note { color: #93a1b2; font-size: 13px; line-height: 1.3; }
+
+.zh-video__segment {
+  color: var(--zh-video-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.zh-video .zh-video__action {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  color: #f2f5f8;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.zh-video .zh-video__action:hover { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.28); }
+.zh-video .zh-video__action:focus-visible { outline: 3px solid var(--zh-video-accent); outline-offset: 2px; }
+
+/* Narrow cards (phones, or a card inside a padded box): title on top, one full-width action under it. */
+@container (max-width: 520px) {
+  .zh-video__bar { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; }
+  .zh-video__title { white-space: normal; }
+  .zh-video__action { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zh-video__poster img, .zh-video__play, .zh-video__action { transition: none; }
+}

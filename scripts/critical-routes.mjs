@@ -1,4 +1,6 @@
-export const criticalRoutes = [
+import { mapRoutes } from './prerender-meta.mjs';
+
+const listedRoutes = [
   ['hub-home', '/'],
   ['hub-all-maps', '/allmaps'],
   ['hub-ee-maps', '/easter-eggs'],
@@ -17,7 +19,6 @@ export const criticalRoutes = [
   ['origins-ice', '/maps/origins/ice-staff'],
   ['origins-wind', '/maps/origins/wind-staff'],
   ['origins-lightning', '/maps/origins/lightning-staff'],
-  ['origins-step-details', '/maps/origins/step-details'],
 
   ['mob-main', '/maps/mob-of-the-dead'],
   ['mob-step-details', '/maps/mob-of-the-dead/step-details'],
@@ -61,11 +62,22 @@ export const criticalRoutes = [
   ['gorod-boss', '/maps/gorod-krovi/boss'],
 
   ['revelations-main', '/maps/revelations'],
-  ['rev-step-details', '/maps/revelations/step-details'],
   ['revelations-apothicon', '/maps/revelations/apothicon-upgrade'],
   ['revelations-eggs', '/maps/revelations/egg-locations'],
   ['revelations-key', '/maps/revelations/summoning-key'],
   ['revelations-sound', '/maps/revelations/sound-step'],
 ];
+// Every page a dedicated map routes is read too, so a new tab (a map's Rituals or Sword tab, say) counts as a place
+// where moved text was kept without anyone adding it here. Named <map>-<tab>; listed names keep their baselines.
+// Redirect tabs (Origins/Revelations step-details, a StepDetailsRedirect) are not pages and are not added.
+const listed = new Set(listedRoutes.map(([, route]) => route));
+export const criticalRoutes = [
+  ...listedRoutes,
+  ...mapRoutes().filter((route) => !listed.has(route)).map((route) => [route.slice('/maps/'.length).replace(/\//g, '-').toLowerCase(), route]),
+];
+
+
+// Speed Run is locked until the Lightning switches are set. This init script opens it, for checks of its pages.
+export const unlockSpeedRun = () => window.localStorage.setItem('zh-origins-panel-solved', 'true');
 
 export const criticalRoutePaths = criticalRoutes.map(([, route]) => route);

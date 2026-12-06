@@ -98,3 +98,15 @@ li {
     gap: 1rem;
   }
 }
+
+/* Spots listed under one step (Bryen 2026-12-03 Guide Writing Standard: locations listed underneath). */
+.ice-staff .spot-list {
+  list-style-type: circle;
+  margin: 0.35rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.ice-staff .spot-list li {
+  margin-bottom: 0.2rem;
+  line-height: 1.5;
+}

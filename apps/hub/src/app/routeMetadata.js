@@ -20,13 +20,15 @@ const labels = {
   '/coming-soon': 'Guide in progress', '/achievements': 'Achievements', '/search': 'Search',
 };
 // Tab names as the guides' own navigation calls them (so a title matches what the page says), keyed by the path after the map.
-const tabNames = {
-  'step-details': 'Step Details', og: 'Original Guide', 'speed-run': 'Speed Run', 'speed-run/prep': 'Speed Run Prep', 'speed-run/lightning': 'Speed Run Lightning',
-  'retriever-skulls': 'Retriever + Skulls', 'final-step': 'Final Fight', parts: 'Gear', boss: 'Boss Fight', 'elevator-battle': 'Boss Fight',
+// Every key must be a tab some map still routes (route-metadata.test.mjs), so a renamed or removed tab cannot leave a
+// stale name behind (Origins' 'og' went with the OG restore).
+export const TAB_NAMES = {
+  'step-details': 'Step Details', 'speed-run': 'Speed Run', 'speed-run/prep': 'Speed Run Prep', 'speed-run/lightning': 'Speed Run Lightning',
+  'retriever-skulls': 'Retriever', parts: 'Gear', boss: 'Boss Fight', 'elevator-battle': 'Boss Fight',
   bows: 'Bows', 'bows/base': 'Base Bow', 'bows/electric': 'Storm Bow', 'bows/fire': 'Fire Bow', 'bows/wolf': 'Wolf Bow', 'bows/void': 'Void Bow',
   valves: 'Valve Solver',
 };
-const tabName = (detail) => tabNames[detail.join('/').toLowerCase()] ?? displayName(detail.at(-1));
+const tabName = (detail) => TAB_NAMES[detail.join('/').toLowerCase()] ?? displayName(detail.at(-1));
 const displayName = (slug) => names[slug] || slug.replace(/([a-z])([A-Z])/g, '$1 $2')
   .split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
 

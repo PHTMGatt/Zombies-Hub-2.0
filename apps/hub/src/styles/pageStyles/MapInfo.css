@@ -4,18 +4,19 @@
 .map-info-container {
   display: flex;
   justify-content: center;
-  padding: 7rem 1rem 3rem;
+  padding: clamp(1.5rem, 5vw, 3.5rem) 1rem 3rem;
 }
 
 /* Card Shell */
+/* Same tile as the hub's map and video cards (2026-12-04): #0b1119, hairline, 12px radius, art on top. */
 .map-info-card {
-  background: #1e1e1e;
-  max-width: 700px;
+  background: #0b1119;
+  max-width: 760px;
   width: 100%;
-  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
-  color: #eee;
+  color: #e6edf3;
   display: flex;
   flex-direction: column;
 }
@@ -27,13 +28,16 @@
 
 .map-info-banner {
   width: 100%;
-  max-height: 350px;
+  aspect-ratio: 16 / 9;
+  max-height: 380px;
   object-fit: cover;
   display: block;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* Banner Label */
+/* Banner Label: the h1 below already names the map, so the white label on the art is not shown. */
 .map-info-banner-overlay {
+  display: none;
   position: absolute;
   bottom: 12px;
   left: 12px;
@@ -48,7 +52,7 @@
 
 /* Mask effect: horizontal fade */
 .map-info-banner-container::after {
-  content: '';
+  content: none;
   position: absolute;
   bottom: 0;
   left: 0;
@@ -63,10 +67,22 @@
 
 /* Details Box */
 .map-info-details {
-  padding: 2rem;
+  padding: 1.5rem 1.75rem 1.75rem;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1rem;
+}
+
+.map-info-details h1 {
+  margin: 0;
+  font: 700 clamp(1.9rem, 4vw, 2.5rem)/1 Rajdhani, 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.map-info-details .info-row strong {
+  color: #8fa0b1;
+  font-weight: 600;
 }
 
 .info-row {
@@ -79,24 +95,32 @@
 
 /* Lore Description */
 .description {
+  margin: 0;
   line-height: 1.6;
-  color: #ddd;
+  color: #c9d3dc;
 }
 
 /* Badges */
-.badge {
-  background: #ffcc00;
-  color: #1e1e1e;
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
-  font-weight: bold;
+/* Guide link: the same bordered 44px action as the video card's "Watch on YouTube". */
+.map-info-details .badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--zh-accent, #6dc2ff);
+  border-radius: 6px;
+  color: #fff;
+  background: transparent;
+  font-weight: 650;
   text-decoration: none;
-  display: inline-block;
+  transition: background-color 0.16s ease;
 }
 
-.no-egg {
-  background: #444;
-  color: #bbb;
+.map-info-details a.badge:hover { background: rgba(109, 194, 255, 0.12); }
+
+.map-info-details .no-egg {
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #9fb0c0;
 }
 
 /* Back Link */
@@ -151,11 +175,10 @@
   }
 
   .map-info-card {
-    border-radius: 6px;
+    border-radius: 10px;
   }
 
-  .badge {
-    font-size: 0.9rem;
-    padding: 0.4rem 0.75rem;
+  .map-info-details .badge {
+    font-size: 0.95rem;
   }
 }

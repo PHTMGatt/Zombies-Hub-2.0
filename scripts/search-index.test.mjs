@@ -68,7 +68,7 @@ test('new entries, empty maps, World at War and Step details tabs are found', ()
     ['ascension', /^Ascension · Black Ops 1/], ['tranzit', /^TranZit/], ['die rise', /^Die Rise/], ['buried', /^Buried/],
     ['the giant', /^The Giant/], ['der riese', /^Der Riese/], ['waw nacht', /^Nacht der Untoten · World at War/],
     ['verruckt world at war', /^Verrückt · World at War/], ['shangri la bo3', /^Shangri-La · Black Ops 3/],
-    ['gorod step details', /^Step details — Love and War/], ['five pentagon', /^Five$/], ['cotd', /^Call of the Dead/],
+    ['shadows step details', /^Step details — Shadows of Evil/], ['five pentagon', /^Five$/], ['cotd', /^Call of the Dead/],
   ];
   for (const [query, expected] of cases) assert.match(top(query) ?? '', expected, `"${query}"`);
   const everything = search('world at war').map((entry) => entry.title).join('|');
@@ -85,4 +85,13 @@ test('a map name alone lists that map, guide first among its results', () => {
 test('nonsense finds nothing', () => {
   assert.deepEqual(search('zzqx'), []);
   assert.deepEqual(search(''), []);
+});
+
+test('every search entry that opens a map tab points at a real tab, not a redirect or a removed page', async () => {
+  const { mapRoutes } = await import('./prerender-meta.mjs');
+  const tabs = new Set(mapRoutes());
+  for (const entry of SEARCH_ENTRIES.filter((item) => item.to?.startsWith('/maps/'))) {
+    const route = entry.to.split(/[?#]/)[0].replace(/\/+$/, '');
+    assert(tabs.has(route), `search "${entry.title}" opens ${route}, which is not a page of that map (redirected or removed)`);
+  }
 });

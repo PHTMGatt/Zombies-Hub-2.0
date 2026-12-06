@@ -38,12 +38,13 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.42rem 0.55rem;
+  min-height: 44px;
+  padding: 0 0.8rem;
   border: 1px solid var(--zh-border);
   border-radius: 8px;
   color: var(--zh-accent);
   background: rgba(109, 194, 255, 0.045);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 800;
   transition: border-color 0.16s ease, background 0.16s ease;
 }

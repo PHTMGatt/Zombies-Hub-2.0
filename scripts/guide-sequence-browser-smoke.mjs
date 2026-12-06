@@ -87,7 +87,7 @@ try {
     coldPage.on('pageerror', (error) => brokenErrors.push(error.message));
     await coldPage.goto(`${base}/maps/origins#100%`, { waitUntil: 'networkidle' });
     await mainSteps(coldPage).first().waitFor();
-    assert.equal(await mainSteps(coldPage).count(), 11, `${name}: guide still renders with a malformed #fragment`);
+    assert.equal(await mainSteps(coldPage).count(), 9, `${name}: guide still renders with a malformed #fragment`);
     assert.deepEqual(brokenErrors, [], `${name}: malformed #fragment errors: ${brokenErrors.join('; ')}`);
     results.push(`${name}: malformed #fragment is harmless`);
     await cold.close();

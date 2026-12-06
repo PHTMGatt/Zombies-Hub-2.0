@@ -1,0 +1,264 @@
+/* Specialist tabs: a title, then plain panels at their natural height. Wide screens place them on a two-column
+   grid (each tab picks its own arrangement so both columns end close together); phones stack them in game order. */
+.mob-module .mob-tab-page {
+  width: min(100%, 76rem);
+  margin: 1.1rem auto 2.25rem;
+}
+
+.mob-module .mob-tab-page__title {
+  margin: 0 0 0.7rem;
+  font-size: clamp(1.55rem, 1.2rem + 1vw, 2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--mob-ink);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.mob-module .mob-tab-page__grid {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+
+.mob-module .mob-block {
+  min-width: 0;
+  padding: 1rem 1.25rem 1.1rem;
+  background: var(--mob-panel);
+  border: 1px solid var(--mob-line);
+  border-radius: 12px;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  scroll-margin-top: 5rem;
+}
+
+.mob-module .mob-block__title {
+  margin: 0 0 0.55rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--mob-ink);
+}
+
+.mob-module .mob-ref__label {
+  margin: 0.9rem 0 0.3rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--mob-muted);
+}
+
+.mob-module .mob-block__title + .mob-ref__label {
+  margin-top: 0;
+}
+
+.mob-module .mob-detail__line {
+  margin: 0.45rem 0 0;
+}
+
+.mob-module .mob-block__title + .mob-detail__line {
+  margin-top: 0;
+}
+
+.mob-module .mob-detail__line + :is(.mob-ref__label, .mob-list, .mob-facts, .mob-seq) {
+  margin-top: 0.7rem;
+}
+
+.mob-module .mob-detail__line--note {
+  color: var(--mob-muted);
+  font-size: 1rem;
+}
+
+/* The one condition that unlocks the codes. */
+.mob-module .mob-detail__key {
+  margin: 0.6rem 0 0;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--mob-gold);
+  color: var(--mob-ink);
+  font-weight: 600;
+}
+
+.mob-module :is(.mob-list, .mob-facts, .mob-seq) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mob-module :is(.mob-list, .mob-facts) > li {
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--mob-line);
+}
+
+.mob-module :is(.mob-list, .mob-facts) > li:first-child {
+  border-top: 0;
+  padding-top: 0.15rem;
+}
+
+.mob-module .mob-facts > li {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, 12.5rem) minmax(0, 1fr);
+  gap: 0.1rem 1rem;
+}
+
+.mob-module .mob-facts__k {
+  color: var(--mob-ink);
+  font-weight: 700;
+}
+
+.mob-module .mob-facts--ordered {
+  counter-reset: mob-fact;
+}
+
+.mob-module .mob-facts--ordered > li {
+  grid-template-columns: 1.6rem minmax(8.5rem, 11.5rem) minmax(0, 1fr);
+  counter-increment: mob-fact;
+}
+
+.mob-module .mob-facts--ordered > li::before {
+  content: counter(mob-fact);
+  color: var(--mob-gold);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ordered actions: the number is the order, nothing else. */
+.mob-module .mob-seq {
+  counter-reset: mob-seq;
+}
+
+.mob-module .mob-seq > li {
+  position: relative;
+  padding: 0.3rem 0 0.3rem 2.05rem;
+  counter-increment: mob-seq;
+}
+
+.mob-module .mob-seq > li::before {
+  content: counter(mob-seq);
+  position: absolute;
+  left: 0;
+  top: 0.32rem;
+  width: 1.45rem;
+  height: 1.45rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(240, 179, 33, 0.14);
+  color: var(--mob-gold);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.mob-module .mob-notes {
+  margin: 0.8rem 0 0;
+  padding: 0.6rem 0 0;
+  list-style: none;
+  border-top: 1px dashed var(--mob-line);
+  color: var(--mob-muted);
+  font-size: 1rem;
+}
+
+.mob-module .mob-notes > li + li {
+  margin-top: 0.3rem;
+}
+
+/* The four prisoner numbers: the Ending tab's main attraction, readable from across the room. */
+.mob-module .mob-codes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0 0 0.85rem;
+  padding: 0;
+  list-style: none;
+}
+
+.mob-module .mob-codes > li {
+  display: grid;
+  place-items: center;
+  padding: 0.5rem 0 0.4rem;
+  border-radius: 10px;
+  background: rgba(240, 179, 33, 0.09);
+  color: var(--mob-gold);
+  font-size: clamp(2.1rem, 1.5rem + 2vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Three short places read better side by side than as a tall list (landscape phones too). */
+@media (min-width: 601px) {
+  .mob-module .mob-list--row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mob-module .mob-list--row > li,
+  .mob-module .mob-list--row > li:first-child {
+    padding: 0.2rem 0.75rem;
+    border-top: 0;
+    border-left: 1px solid var(--mob-line);
+  }
+
+  .mob-module .mob-list--row > li:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (min-width: 900px) {
+  .mob-module .mob-tab-page__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem 1.25rem;
+  }
+
+  .mob-module .mob-tab-page--plane .mob-tab-page__grid {
+    grid-template-areas: 'key parts' 'trips parts';
+    /* The tall parts table must not stretch the key row: the bridge trips follow the key directly. */
+    grid-template-rows: auto 1fr;
+  }
+
+  .mob-module .mob-tab-page--retriever .mob-tab-page__grid {
+    grid-template-areas: 'heads skulls' 'spoon skulls';
+  }
+
+  .mob-module .mob-tab-page--ending .mob-tab-page__grid {
+    /* Staggered rows: each column stacks at its own pace, so no gap opens under the shorter top panel. */
+    grid-template-areas: 'codes audio' 'codes showdown' 'flight showdown';
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .mob-module .mob-block[data-area='parts'] { grid-area: parts; }
+  .mob-module .mob-block[data-area='key'] { grid-area: key; }
+  .mob-module .mob-block[data-area='trips'] { grid-area: trips; }
+  .mob-module .mob-block[data-area='heads'] { grid-area: heads; }
+  .mob-module .mob-block[data-area='skulls'] { grid-area: skulls; }
+  .mob-module .mob-block[data-area='spoon'] { grid-area: spoon; }
+  .mob-module .mob-block[data-area='codes'] { grid-area: codes; }
+  .mob-module .mob-block[data-area='audio'] { grid-area: audio; }
+  .mob-module .mob-block[data-area='flight'] { grid-area: flight; }
+  .mob-module .mob-block[data-area='showdown'] { grid-area: showdown; }
+}
+
+@media (max-width: 600px) {
+  .mob-module .mob-tab-page { margin-top: 0.75rem; }
+
+  .mob-module .mob-block {
+    padding: 0.85rem 0.9rem 0.95rem;
+    font-size: 1.0625rem;
+  }
+
+  .mob-module .mob-block__title { font-size: 1.3rem; }
+
+  .mob-module .mob-facts > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mob-module .mob-facts--ordered > li {
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+  }
+
+  .mob-module .mob-facts--ordered .mob-facts__v {
+    grid-column: 2;
+  }
+
+  .mob-module .mob-codes { gap: 0.35rem; }
+}

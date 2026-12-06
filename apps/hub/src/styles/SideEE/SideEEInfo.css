@@ -184,3 +184,18 @@
     padding-top: 1rem;
   }
 }
+
+/* The embed fallback: one quiet line under the video card. */
+.side-ee-info__fallback {
+  margin: 0.6rem 0 0;
+  color: #8fa0b1;
+  font-size: 0.875rem;
+}
+.side-ee-info__fallback { line-height: 1.5; }
+/* Inline padding widens the tap area to 44px without spreading the wrapped line apart. */
+.side-ee-info__fallback a {
+  padding: 0.85rem 0;
+  color: #b9cbe0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

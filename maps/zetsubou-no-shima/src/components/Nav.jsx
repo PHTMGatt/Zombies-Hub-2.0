@@ -1,21 +1,29 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
+import { GiCarnivorousPlant, GiCog, GiGasMask, GiPlantSeed, GiSkullCrack } from 'react-icons/gi';
 import '../styles/Nav.css';
 
 const BASE = '/maps/zetsubou-no-shima';
 
-const Nav = ({ isOpen }) => {
-  return (
-    <nav className={`zets-nav ${isOpen ? 'open' : ''}`} aria-label="Zetsubou No Shima guide navigation">
-      <NavLink to={BASE} end>Overview</NavLink>
-      <NavLink to={`${BASE}/prerequisites`}>Prerequisites</NavLink>
-      <NavLink to={`${BASE}/reveal-blueprint`}>Reveal Blueprint</NavLink>
-      <NavLink to={`${BASE}/cogs`}>Cogs</NavLink>
-      <NavLink to={`${BASE}/elevator-battle`}>Boss Fight</NavLink>
-      <NavLink to={`${BASE}/buildables`}>Buildables</NavLink>
-      <NavLink to={`${BASE}/step-details`}>Step details</NavLink>
-    </nav>
-  );
-};
+// Five tabs, the egg's own: each icon in its colour from the island (seed khaki, skull bone, KT-4 venom, cog steel,
+// spore orange). One scrolling row on phones; the current tab carries aria-current="page" (NavLink).
+const TABS = [
+  { to: BASE, end: true, label: 'Main Guide', Icon: GiPlantSeed, tone: 'seed' },
+  { to: `${BASE}/skull`, label: 'Skull', Icon: GiSkullCrack, tone: 'bone' },
+  { to: `${BASE}/buildables`, label: 'Buildables', Icon: GiGasMask, tone: 'venom' },
+  { to: `${BASE}/cogs`, label: 'Cogs', Icon: GiCog, tone: 'steel' },
+  { to: `${BASE}/elevator-battle`, label: 'Boss Fight', Icon: GiCarnivorousPlant, tone: 'spore' },
+];
+
+const Nav = () => (
+  <nav className="zns-tabs" aria-label="Zetsubou No Shima guide navigation">
+    {TABS.map(({ to, end, label, Icon, tone }) => (
+      <NavLink key={to} to={to} end={end} className={`zns-tab zns-tab--${tone}`}>
+        <Icon aria-hidden="true" focusable="false" />
+        <span>{label}</span>
+      </NavLink>
+    ))}
+  </nav>
+);
 
 export default Nav;

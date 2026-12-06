@@ -31,8 +31,12 @@ try {
       await page.waitForFunction((stepId) => {
         const step = document.getElementById(stepId);
         if (!step) return false;
-        const top = step.getBoundingClientRect().top;
-        return top >= 0 && top < window.innerHeight * 0.5;
+        const { top, bottom } = step.getBoundingClientRect();
+        if (top >= 0 && top < window.innerHeight * 0.5) return true;
+        // A short page (Mob's two-column desktop guide) cannot scroll a late step any higher: at the scroll end,
+        // a step that is fully on screen counts as in view.
+        const atEnd = window.scrollY >= document.documentElement.scrollHeight - window.innerHeight - 1;
+        return atEnd && top >= 0 && bottom <= window.innerHeight;
       }, id, { timeout: 15000 }).catch(() => assert.fail(`#${id} is not in view after search`));
     };
 
@@ -108,7 +112,7 @@ try {
       ['waw nacht', '/info/nacht-der-untoten?game=World at War'],
       ['shangri la bo3', '/easter-eggs/shangri-la-chronicles'],
       ['shangri la', '/easter-eggs/shangri-la'],
-      ['gorod step details', '/maps/gorod-krovi/step-details'],
+      ['shadows step details', '/maps/shadows-of-evil/step-details'],
     ]) {
       await page.goto(`${base}/search?q=${encodeURIComponent(query)}`, { waitUntil: 'networkidle' });
       const first = page.locator('.zh-search__results a').first();

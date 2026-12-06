@@ -14,6 +14,10 @@ import { createServer } from 'vite';
 const root = resolve(import.meta.dirname, '..');
 export const BASELINE_PATH = resolve(root, 'scripts/fixtures/guide-content.baseline.json');
 export const REMOVALS_PATH = resolve(root, 'scripts/fixtures/approved-removals.json');
+// A "data" removal approves a step-data line for every guide, unless it names one ({ guide: '<guide>' }): the same
+// sentence can be fine to drop from one map and still be needed on another.
+export const approvedDataRemoval = (removals, text, guide) =>
+  removals.some((entry) => entry.layer === 'data' && entry.text === text && (!entry.guide || entry.guide === guide));
 
 export const GUIDES = [
   { guide: 'origins', route: '/maps/origins', file: 'maps/origins/src/data/originsGuide.jsx' },

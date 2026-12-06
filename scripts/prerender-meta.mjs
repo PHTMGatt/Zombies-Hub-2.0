@@ -45,7 +45,10 @@ const ROUTE_FILES = {
 };
 
 // Walks <Route> tags in order, joining nested paths (<Route path="speed-run"><Route path="prep" />…).
-// Skips catch-alls, params, and redirects (element={<Navigate …>}: the destination has its own head).
+// Skips catch-alls, params, and redirects (element={<Navigate …>} or a <…Redirect /> component such as a map's
+// StepDetailsRedirect: the destination has its own head).
+export const isRedirect = (tag) => /<(?:Navigate|\w*Redirect)\b/.test(tag);
+
 export function tabPaths(source) {
   const paths = [];
   const stack = [];
@@ -54,7 +57,7 @@ export function tabPaths(source) {
     const own = (tag.match(/\bpath="([^"]+)"/)?.[1] ?? '').replace(/^\/+|\/+$/g, '');
     const full = [...stack, own].filter(Boolean).join('/');
     if (!tag.endsWith('/>')) stack.push(own);
-    if (own && !full.includes('*') && !full.includes(':') && !/<Navigate\b/.test(tag)) paths.push(full);
+    if (own && !full.includes('*') && !full.includes(':') && !isRedirect(tag)) paths.push(full);
   }
   return [...new Set(paths)];
 }
@@ -67,6 +70,7 @@ export function mapRoutes(readSource = (file) => readFileSync(path.join(root, fi
   });
 }
 
+export const routeFile = (slug) => ROUTE_FILES[slug];
 export const prerenderRoutes = (readSource) => [...HUB_ROUTES, ...mapRoutes(readSource)];
 
 export const escapeAttr = (value) => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

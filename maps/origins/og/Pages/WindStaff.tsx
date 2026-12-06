@@ -16,7 +16,7 @@ const WindStaff = () => {
               <li>Part 1: Inside the robot that steps near spawn</li>
               <li>Part 2: Inside the robot that steps middle (excavation)</li>
               <li>Part 3: Inside the robot that steps near church</li>
-              <li>Yellow Record: Near Generator 5 (Stamin-Up or around wind tunnel)</li>
+              <li>Yellow Record: Near Generator 5 (Stamin-Up or the Lightning Tunnel)</li>
               <li>Gramophone: Inside Excavation Site</li>
             </ul>
           </section>
@@ -25,7 +25,7 @@ const WindStaff = () => {
             <h2>
               <img src={ReviveIcon} className="revive-icon" alt="Revive Icon" /> Wind Puzzle Code
             </h2>
-            <img src={WindCode} alt="Wind Code Chart" className="wind-code" />
+            <img src={WindCode} alt="Wind Code Chart: the four ring symbols, outer to inner" className="wind-code" />
           </section>
         </div>
 
@@ -35,12 +35,18 @@ const WindStaff = () => {
               <img src={ReviveIcon} className="revive-icon" alt="Revive Icon" /> Puzzle Notes
             </h2>
             <ul>
-              <li>Open the Wind Tunnel with the Gramophone</li>
-              <li>Enter the Crazy Place</li>
-              <li>Shoot the Wind Puzzle Code on the wall</li>
-              <li>Align yellow rings in Excavation Site</li>
-              <li>Shoot the orb below with Wind Staff</li>
-              <li>Place Wind Staff in pedestal and kill zombies to upgrade</li>
+              <li>Match the puzzle code</li>
+              <li>
+                Shoot the three smoking stone balls toward Excavation
+                <ul className="spot-list">
+                  <li>Gen 4: between the generator and the Wind Tunnel</li>
+                  <li>Gen 5: through the window left of Stamin-Up</li>
+                  <li>Church: up the tank path behind the Church, on the right behind the barbed wire</li>
+                </ul>
+              </li>
+              <li>Turn Excavation rings yellow</li>
+              <li>Shoot the yellow orb</li>
+              <li>Place staff on pedestal and get 20 kills</li>
             </ul>
           </section>
         </div>

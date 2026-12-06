@@ -8,7 +8,7 @@ import './smoke-ready.mjs'; // first: waits for the app to render after each nav
 //   (the project standard; inline links inside a sentence are exempt, as in WCAG 2.5.8).
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
-import { criticalRoutePaths } from './critical-routes.mjs';
+import { criticalRoutePaths, unlockSpeedRun } from './critical-routes.mjs';
 import { prerenderRoutes } from './prerender-meta.mjs';
 
 const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
@@ -57,6 +57,11 @@ const problems = [];
 try {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const page = await context.newPage();
+  // The locked page first, then every page with Speed Run open.
+  await page.goto(`${base}/maps/origins/speed-run`, { waitUntil: 'networkidle' });
+  await page.locator('.speedrun-locked').waitFor();
+  for (const problem of await page.evaluate(audit)) problems.push(`locked Speed Run: ${problem}`);
+  await context.addInitScript(unlockSpeedRun);
   for (const route of pages) {
     await page.goto(`${base}${route}`, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => !document.querySelector('.zh-status-page[role="status"]'), null, { timeout: 10000 }).catch(() => {});

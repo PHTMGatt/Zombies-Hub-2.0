@@ -1,6 +1,6 @@
 import './smoke-ready.mjs'; // first: waits for the app to render after each navigation
 import { chromium } from 'playwright';
-import { stepDetails, visibleTitle } from './smoke-helpers.mjs';
+import { visibleTitle } from './smoke-helpers.mjs';
 import assert from 'node:assert/strict';
 import { mainSteps } from './smoke-contract.mjs';
 import fs from 'node:fs/promises';
@@ -46,69 +46,58 @@ try {
     await mainSteps(page).first().waitFor();
     assert.match(await page.locator('body').innerText(), /Seeds of Doubt/, 'the Easter Egg name is still on the page');
     assert.equal(errors.length, 0, `${mainRoute} page errors: ${errors.join('; ')}`);
-    const mainText = await page.locator('.zets-main-guide').innerText();
+    const mainText = await page.locator('.zns-guide').innerText();
     assert.match(mainText, /every player/i);
     assert.match(mainText, /all three.*Trials/i);
     await assertCssImageLoaded(page, mainRoute, '.zets-module');
     await assertCssImageLoaded(page, mainRoute, '.zets-header', '::before');
     await assertNoHorizontalOverflow(page, mainRoute);
 
-    // One sequence: 11 steps, the Trials listed as facts on the first step, nothing to tick.
+    // One sequence: 11 steps in three phases (set-up, the three cogs in any order, the descent), nothing to tick.
     await page.reload({ waitUntil: 'networkidle' });
     assert.equal(await mainSteps(page).count(), 11, 'Zetsubou guide should list 11 steps');
     assert.equal(await visibleTitle(page.locator('#skulls :is(h2, h3)')), 'Clean the four skulls');
-    // The Trials facts live on the Step details tab (flat main guide).
-    const trialsText = await (await stepDetails(page, base, mainRoute, 'trials')).innerText();
-    for (const trial of ['Trial 1', 'Trial 2', 'Trial 3']) assert.match(trialsText, new RegExp(trial), `Trials step details list ${trial}`);
-    await page.goto(`${base}${mainRoute}`, { waitUntil: 'networkidle' });
+    assert.equal(await page.locator('.zns-guide .zns-cog').count(), 3, 'the three cogs sit together as one phase');
     assert.equal(errors.length, 0, `${mainRoute} guide errors: ${errors.join('; ')}`);
 
     if (viewportName === 'phone') {
-      // One tab bar on every map: on phones the Zetsubou tabs are a single scrolling row, always shown (no menu toggle).
+      // One tab bar on every map, always shown (no menu toggle). On phones all five tabs are on screen at once.
       assert.equal(await page.getByRole('button', { name: 'Toggle Zetsubou guide navigation' }).isVisible(), false, 'no menu toggle on phones');
-      assert(await page.locator('.zets-nav').isVisible(), 'Zetsubou tabs are visible on phones');
-      await page.locator('.zets-nav').getByRole('link', { name: 'Prerequisites' }).click();
-      await page.waitForURL('**/maps/zetsubou-no-shima/prerequisites');
+      assert(await page.locator('.zns-tabs').isVisible(), 'Zetsubou tabs are visible on phones');
+      const tabBoxes = await page.locator('.zns-tabs a').evaluateAll(links => links.map(link => {
+        const box = link.getBoundingClientRect();
+        return { label: link.textContent.trim(), left: box.left, right: box.right, height: box.height };
+      }));
+      assert.deepEqual(tabBoxes.map(tab => tab.label), ['Main Guide', 'Skull', 'Buildables', 'Cogs', 'Boss Fight']);
+      for (const tab of tabBoxes) {
+        assert(tab.left >= -1 && tab.right <= width + 1, `${tab.label} tab is on screen on phones`);
+        assert(tab.height >= 44, `${tab.label} tab is a 44px target`);
+      }
+      await page.locator('.zns-tabs').getByRole('link', { name: 'Skull' }).click();
+      await page.waitForURL('**/maps/zetsubou-no-shima/skull');
     }
     results.push({ width, route: mainRoute, passed: true });
 
     const focusedRoutes = [
       {
-        route: '/maps/zetsubou-no-shima/prerequisites',
-        selector: '.zets-detail-page',
-        heading: 'Setup Checklist',
-        required: [/each player/i, /three challenge tablets/i],
+        route: '/maps/zetsubou-no-shima/skull',
+        heading: 'Skull of Nan Sapwe',
+        required: [/every player/i, /three Trials/i, /one per tier/i, /10 hits/i, /Keeper kills/i],
       },
       {
         route: '/maps/zetsubou-no-shima/buildables',
-        selector: '.zets-buildables-page',
-        heading: 'Buildables + Wonder Weapon',
-        required: [/Giant Spider fang/i, /every player/i, /Masamune/i],
-        expandDetails: true,
+        heading: 'Buildables',
+        required: [/Giant Spider/i, /fang/i, /every player/i, /Masamune/i, /Rainbow water/i],
       },
       {
         route: '/maps/zetsubou-no-shima/cogs',
-        selector: '.zets-detail-page',
-        heading: 'The Three Cogs',
-        required: [/Blue Water/i, /every player/i],
-      },
-      {
-        route: '/maps/zetsubou-no-shima/cogs/2',
-        selector: '.zets-cog-detail-page',
-        heading: 'AA Cannon Plane',
-        required: [/Blue Water/i, /KT-4|Masamune/i, /each round/i, /three rounds/i],
-      },
-      {
-        route: '/maps/zetsubou-no-shima/cogs/3',
-        selector: '.zets-cog-detail-page',
-        heading: 'Electrified Zipline Drop',
-        required: [/every player/i, /all three.*Trials/i, /challenge lightning/i],
+        heading: 'The three cogs',
+        required: [/Blue Water/i, /KT-4|Masamune/i, /each round/i, /three rounds/i, /every player/i, /three Trials/i, /lightning/i],
       },
       {
         route: '/maps/zetsubou-no-shima/elevator-battle',
-        selector: '.zets-boss-page',
         heading: 'Elevator + Giant Thrasher',
-        required: [/three cogs/i, /fresh Gas Mask/i, /Masamune/i, /four times/i],
+        required: [/three cogs/i, /fresh gas mask/i, /Masamune/i, /four weak points/i, /Three waves/i],
       },
     ];
 
@@ -116,15 +105,33 @@ try {
       errors.length = 0;
       response = await page.goto(`${base}${guide.route}`, { waitUntil: 'domcontentloaded' });
       assert(response?.ok(), `${guide.route} returned ${response?.status()}`);
-      await page.locator('.zh-guide-title', { hasText: guide.heading }).first().waitFor();
+      await page.getByRole('heading', { name: guide.heading, exact: true, level: 2 }).waitFor();
       assert.equal(errors.length, 0, `${guide.route} page errors: ${errors.join('; ')}`);
-      if (guide.expandDetails) {
-        await page.locator('details').evaluateAll(details => details.forEach(detail => { detail.open = true; }));
-      }
-      const text = await page.locator(guide.selector).innerText();
+      const text = await page.locator('main .zns-page').innerText();
       for (const required of guide.required) assert.match(text, required, `${guide.route} is missing ${required}`);
       await assertNoHorizontalOverflow(page, guide.route);
       results.push({ width, route: guide.route, passed: true });
+    }
+
+    // Old addresses keep working: each lands on the part of the new tab set that now holds its content.
+    const oldRoutes = [
+      { route: '/maps/zetsubou-no-shima/prerequisites', path: '/maps/zetsubou-no-shima', hash: '' },
+      { route: '/maps/zetsubou-no-shima/reveal-blueprint', path: '/maps/zetsubou-no-shima/cogs', hash: '#reveal' },
+      { route: '/maps/zetsubou-no-shima/cogs/1', path: '/maps/zetsubou-no-shima/cogs', hash: '#cog-1' },
+      { route: '/maps/zetsubou-no-shima/cogs/2', path: '/maps/zetsubou-no-shima/cogs', hash: '#cog-2' },
+      { route: '/maps/zetsubou-no-shima/cogs/3', path: '/maps/zetsubou-no-shima/cogs', hash: '#cog-3' },
+      { route: '/maps/zetsubou-no-shima/extras', path: '/maps/zetsubou-no-shima/elevator-battle', hash: '#rewards' },
+      { route: '/maps/zetsubou-no-shima/step-details#step-3', path: '/maps/zetsubou-no-shima', hash: '#bunker' },
+    ];
+    for (const old of oldRoutes) {
+      errors.length = 0;
+      response = await page.goto(`${base}${old.route}`, { waitUntil: 'domcontentloaded' });
+      assert(response?.ok(), `${old.route} returned ${response?.status()}`);
+      await page.waitForURL(url => url.pathname.replace(/\/$/, '') === old.path && url.hash === old.hash);
+      if (old.hash) await page.locator(old.hash).waitFor();
+      else await mainSteps(page).first().waitFor();
+      assert.equal(errors.length, 0, `${old.route} page errors: ${errors.join('; ')}`);
+      results.push({ width, route: old.route, passed: true });
     }
 
     errors.length = 0;

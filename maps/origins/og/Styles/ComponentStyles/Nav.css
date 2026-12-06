@@ -41,13 +41,31 @@
   background-color: rgba(255, 255, 255, 0.08);
 }
 
+/* Element palette: --el is the OG tab color (labels, icons, underline); --el-glow is the game's own
+   BO3 staff HUD color (ElementalStaffsWidget: ice #00E3FF, fire #E66169, wind #FFD940, lightning #A300FF), used only for the glow. */
+.nav-link { --el: #ffffff; --el-glow: #ffffff; }
+.nav-link.main { --el: #6dc2ff; --el-glow: #6dc2ff; --move: og-nav-nod 0.5s ease-out; --idle: og-nav-breathe 3.6s ease-in-out infinite; }
+.nav-link.ice { --el: #78e8e1; --el-glow: #00e3ff; --move: og-nav-turn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); --idle: og-nav-breathe 3.6s ease-in-out infinite; }
+.nav-link.fire { --el: #ff7844; --el-glow: #e66169; --move: og-nav-flicker 0.55s ease-out; --idle: og-nav-ember 2.8s linear infinite; }
+.nav-link.wind { --el: #ffe657; --el-glow: #ffd940; --move: og-nav-gust 0.6s ease-out; --idle: og-nav-breathe 3.6s ease-in-out infinite; }
+.nav-link.lightning { --el: #d8a8ff; --el-glow: #a300ff; --move: og-nav-jolt 0.4s linear; --idle: og-nav-arc 4.2s linear infinite; }
+
 .nav-link svg {
   font-size: 18px;
-  transition: transform 0.2s ease;
+  color: var(--el);
+  /* a thin dark halo keeps the colored icons readable on the bright blue header, like the labels' text-shadow */
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9));
+  transition: scale 0.2s ease, filter 0.3s ease;
 }
 
 .nav-link:hover svg {
-  transform: scale(1.1);
+  scale: 1.1;
+}
+
+/* The selected staff's icon glows in its element */
+.nav-link.active svg {
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 4px var(--el-glow));
+  animation: var(--idle);
 }
 
 .nav-link::after {
@@ -57,16 +75,94 @@
   left: 0;
   width: 100%;
   height: 2px;
-  background: transparent;
-  transition: background 0.3s ease;
+  border-radius: 2px;
+  background: var(--el);
+  opacity: 0;
+  transform: scaleX(0);
+  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.2s ease, box-shadow 0.3s ease;
 }
 
-.nav-link:hover::after {
-  background: rgba(255, 255, 255, 0.3);
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  opacity: 0.5;
+  transform: scaleX(1);
 }
 
 .nav-link.active::after {
-  background: currentColor;
+  opacity: 1;
+  transform: scaleX(1);
+  box-shadow: 0 0 8px var(--el-glow);
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid var(--el);
+  outline-offset: 2px;
+}
+
+/* Hover (mouse only, so a tap never leaves a stuck state): the label takes its element color and the
+   icon plays one small move of its own. Every move ends where it starts, so nothing jumps. */
+@media (hover: hover) {
+  .nav-link:hover { color: var(--el); }
+  .nav-link:hover svg { animation: var(--move); }
+  .nav-link.active:hover svg { animation: var(--move), var(--idle); }
+}
+.nav-link:focus-visible { color: var(--el); }
+.nav-link:focus-visible svg { animation: var(--move); }
+
+@keyframes og-nav-nod { /* skull nods */
+  0%, 100% { transform: rotate(0); }
+  35% { transform: rotate(-12deg); }
+  70% { transform: rotate(6deg); }
+}
+@keyframes og-nav-turn { /* snowflake turns one arm (looks the same at 0 and 60deg) */
+  from { transform: rotate(0); }
+  to { transform: rotate(60deg); }
+}
+@keyframes og-nav-flicker { /* flame licks up */
+  0%, 100% { transform: none; }
+  25% { transform: translateY(-1.5px) scaleY(1.12) skewX(-5deg); }
+  50% { transform: translateY(0) scaleY(0.95) skewX(4deg); }
+  75% { transform: translateY(-1px) scaleY(1.05) skewX(-2deg); }
+}
+@keyframes og-nav-gust { /* whirlwind gusts */
+  0%, 100% { transform: none; }
+  30% { transform: translateX(-1.5px) rotate(-14deg); }
+  65% { transform: translateX(1px) rotate(9deg); }
+}
+@keyframes og-nav-jolt { /* bolt jolts */
+  0%, 100% { transform: none; }
+  15% { transform: translate(-1.5px, 0.5px); }
+  30% { transform: translate(1.5px, -0.5px); }
+  45% { transform: translate(-1px, 0); }
+  60% { transform: translate(0.5px, 0); }
+}
+
+/* Idle glows on the selected icon only: slow and small */
+@keyframes og-nav-breathe {
+  0%, 100% { filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 3px var(--el-glow)); }
+  50% { filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 7px var(--el-glow)); }
+}
+@keyframes og-nav-ember {
+  0%, 100% { filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 4px var(--el-glow)); }
+  18% { filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 6px var(--el-glow)); }
+  31% { filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 3px var(--el-glow)); }
+  52% { filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 7px var(--el-glow)); }
+  70% { filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 4px var(--el-glow)); }
+  84% { filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 6px var(--el-glow)); }
+}
+@keyframes og-nav-arc { /* steady, then a quick double flash */
+  0%, 80%, 100% { filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 4px var(--el-glow)); }
+  83% { filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 9px var(--el-glow)) brightness(1.35); }
+  86% { filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 4px var(--el-glow)); }
+  89% { filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 8px var(--el-glow)) brightness(1.25); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link svg,
+  .nav-link.active svg,
+  .nav-link:hover svg,
+  .nav-link:focus-visible svg { animation: none !important; }
+  .nav-link::after { transition: none; }
 }
 
 /* Theme Colors */

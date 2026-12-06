@@ -1,0 +1,226 @@
+/* Lightning Staff page: seven tappable switches. Sparks until set, then green.
+   The grid follows the widget's own width (Bryen 2026-12-03: labels overlapped and cards were too narrow):
+   four across only while each card keeps 85px (the longest word, "Downstairs", needs 67px), then three, then two.
+   Second pass the same day: no purple wireframe. The heading matches the page's other panel headings and the
+   switches are plain tiles, so the panel reads like its neighbours. */
+.origins-module .lightning-switches {
+  container-type: inline-size;
+}
+
+.origins-module .lightning-switches__head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Same 3px underline as the page's other panel headings. */
+.origins-module .lightning-switches__head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background-color: #bb86fc;
+  opacity: 0.9;
+}
+
+.origins-module .lightning-switches__head h2 {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  color: #efd9ff;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.origins-module .lightning-switches__head span {
+  color: #7dffbf;
+  font-weight: 700;
+}
+
+.origins-module .lightning-switches .lightning-switches__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.origins-module .lightning-switches .lightning-switches__grid li {
+  margin: 0;
+  line-height: 1.15;
+}
+
+.origins-module .lightning-switches button {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f1e7ff;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .origins-module .lightning-switches button:hover {
+    background: rgba(255, 255, 255, 0.11);
+  }
+}
+
+.origins-module .lightning-switches button:focus-visible {
+  outline: 2px solid #d8a8ff;
+  outline-offset: 2px;
+}
+
+.origins-module .lightning-switches .lightning-switch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.6rem 0.1rem;
+  text-align: center;
+}
+
+.origins-module .lightning-switches .lightning-switch.is-set {
+  background: rgba(20, 70, 50, 0.6);
+}
+
+.origins-module .lightning-switch__dial {
+  position: relative;
+  display: grid;
+}
+
+/* The dial grows with the card on wide layouts (56px on phones, up to 76px on desktop). */
+.origins-module .lightning-switch__dial .switch-dial {
+  width: clamp(56px, 15cqi, 76px);
+  height: clamp(56px, 15cqi, 76px);
+}
+
+.origins-module .lightning-switch__dial .switch-dial__arm {
+  transform-box: view-box;
+  transform-origin: 32px 32px;
+  transition: transform 0.2s ease-out;
+}
+
+.origins-module .lightning-switch strong {
+  font-size: 0.9rem;
+}
+
+.origins-module .lightning-switch__target {
+  margin-top: auto;
+  color: #d8a8ff;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.origins-module .lightning-switch.is-set .lightning-switch__target {
+  color: #7dffbf;
+}
+
+.origins-module .lightning-switch__spark {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 25%, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 80% 30%, #7fd4ff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 70% 85%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 15% 75%, #7fd4ff 0 1px, transparent 2px);
+  filter: drop-shadow(0 0 4px #36a6dc);
+  animation: lightning-switch-spark 0.9s steps(3) infinite;
+}
+
+@keyframes lightning-switch-spark {
+  0% { opacity: 0.9; transform: rotate(0deg); }
+  33% { opacity: 0.2; transform: rotate(80deg); }
+  66% { opacity: 1; transform: rotate(200deg); }
+  100% { opacity: 0.4; transform: rotate(300deg); }
+}
+
+.origins-module .lightning-switches__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.origins-module .lightning-switches .lightning-switches__controls button {
+  flex: 1;
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.origins-module .lightning-switches .lightning-switches__controls button[aria-pressed='false'] {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+.origins-module .lightning-switches .lightning-switches__unlocked {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  margin-top: 0.75rem;
+  border: 1px solid rgba(125, 255, 191, 0.6);
+  border-radius: 8px;
+  background: rgba(20, 60, 45, 0.6);
+  color: #7dffbf;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.origins-module .lightning-switches .lightning-switches__unlocked:focus-visible {
+  outline: 2px solid #7dffbf;
+  outline-offset: 2px;
+}
+
+.origins-module .lightning-switches__note {
+  margin: 0.75rem 0 0;
+  color: #f1e7ff;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+@container (max-width: 358px) {
+  .origins-module .lightning-switches .lightning-switches__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Three across: Reset and Sound sit side by side and fill the last row. */
+  .origins-module .lightning-switches .lightning-switches__controls {
+    grid-column: span 2;
+    flex-direction: row;
+  }
+}
+
+@container (max-width: 252px) {
+  .origins-module .lightning-switches .lightning-switches__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .origins-module .lightning-switches .lightning-switches__controls {
+    grid-column: auto;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .origins-module .lightning-switch__dial .switch-dial__arm {
+    transition: none;
+  }
+
+  .origins-module .lightning-switch__spark {
+    animation: none;
+    opacity: 0.7;
+  }
+}

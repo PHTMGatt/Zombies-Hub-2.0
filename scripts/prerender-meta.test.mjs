@@ -6,7 +6,8 @@ import path from 'node:path';
 import test from 'node:test';
 import { dedicatedGuideSlugs } from '../apps/hub/src/data/dedicatedGuides.js';
 import { routeDescription, routeTitle } from '../apps/hub/src/app/routeMetadata.js';
-import { HUB_ROUTES, OG_IMAGE, escapeAttr, escapeText, headFor, imageSize, prerender, prerenderRoutes, runPrerender, siteOrigin, tabPaths } from './prerender-meta.mjs';
+import { readFileSync } from 'node:fs';
+import { HUB_ROUTES, OG_IMAGE, isRedirect, routeFile, escapeAttr, escapeText, headFor, imageSize, prerender, prerenderRoutes, runPrerender, siteOrigin, tabPaths } from './prerender-meta.mjs';
 
 const shell = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const origin = siteOrigin(shell);
@@ -18,9 +19,10 @@ test('every hub page, every map and every static map tab gets its own share-prev
   for (const route of HUB_ROUTES) assert(routes.includes(route), `${route} is prerendered`);
   for (const slug of dedicatedGuideSlugs) {
     assert(routes.includes(`/maps/${slug}`), `/maps/${slug} is prerendered`);
-    // Origins and Revelations have no Step details tab (OG restore): the old URL redirects to the main guide.
-    if (slug === 'origins' || slug === 'revelations') assert(!routes.includes(`/maps/${slug}/step-details`), `the ${slug} step-details redirect is not prerendered`);
-    else assert(routes.includes(`/maps/${slug}/step-details`), `/maps/${slug}/step-details is prerendered`);
+    // A Step details tab is prerendered only while it is a real page; once a map redirects it (Origins and
+    // Revelations OG restore, a flat-guide map's StepDetailsRedirect) the old URL is left to its destination.
+    const tag = readFileSync(new URL(`../${routeFile(slug)}`, import.meta.url), 'utf8').match(/<Route\b[^>]*path="step-details"[^>]*>/)?.[0];
+    if (tag) assert.equal(routes.includes(`/maps/${slug}/step-details`), !isRedirect(tag), `/maps/${slug}/step-details prerendered only if it is not a redirect`);
   }
   assert(routes.includes('/maps/origins/speed-run/prep'), 'nested tabs keep their parent path');
   assert(!routes.some((route) => /[*:]/.test(route)), 'no catch-all or param routes');
@@ -35,6 +37,7 @@ test('route parsing joins nested paths and skips redirects, params and catch-all
       <Route path="prep" element={<Prep />} />
     </Route>
     <Route path="old" element={<Navigate to="../new" replace />} />
+    <Route path="step-details" element={<StepDetailsRedirect />} />
     <Route path="cogs/:id" element={<Cog />} />
     <Route path="*" element={<NotFound />} />
   </Route></Routes>`;

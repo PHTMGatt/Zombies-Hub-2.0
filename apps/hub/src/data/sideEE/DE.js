@@ -1,4 +1,98 @@
 // src/data/sideEE/de.js
+// Der Eisendrache side Easter eggs. Checked 2026-12-06 (Zombies dept): every line has two or more independent
+// guides behind it. Details the guides disagree on (left vs right gondola, the Plunger pickup spot, how much the
+// Panzer helmet protects, the BRM tile count) are left out on purpose.
+//
+// Sources
+//   ragnarok: codzombiesguides.com/main-quests/black-ops-3/der-eisendrache ; mmmrkennedy der_eisendrache_guide ; zombiescodex
+//   helmet:   codzombiesguides.com/side-quests/black-ops-3/der-eisendrache/panzer-claw-helmet ; mmmrkennedy ; margwa.net/der-eisendrache ; zombiescodex
+//   undercroft (Death Machine, BRM): zombiescodex ; margwa.net ; mmmrkennedy
+//   gondola:  codzombiesguides.com/side-quests/black-ops-3/der-eisendrache/second-gondola/ ; mmmrkennedy ; margwa.net
+//   plunger:  codzombiesguides.com/side-quests/black-ops-3/der-eisendrache/plunger-melee-weapon/ ; mmmrkennedy ; margwa.net ; zombiescodex
+//   gobblegum: codzombiesguides free-mega-gobblegum ; mmmrkennedy ; margwa.net ; zombiescodex
+//   song:     mmmrkennedy ; margwa.net ; zombiescodex
+export const deSteps = [
+  {
+    id: 'ragnarok',
+    title: 'Ragnarok DG-4',
+    goal: 'Three parts, built at any workbench.',
+    refs: [{
+      type: 'facts',
+      label: 'Parts',
+      items: [
+        { k: '1', v: 'Dropped by the first Panzersoldat you kill' },
+        { k: '2', v: 'Turn on the Death Ray: the part glows in the sky above spawn or above the Death Ray platform. Wundersphere into it and grab it mid-air' },
+        { k: '3', v: 'During a rocket test, flip the lever at the rocket, then the lever beside the teleporter once all 3 lights are green. The part appears in the teleporter' },
+      ],
+    }],
+    problems: ['Part 2 despawns if you are too slow.'],
+  },
+  {
+    id: 'panzer-helmet',
+    title: 'Panzer Claw helmet',
+    goal: 'Shoot down the three ceiling claws, each as a Panzersoldat walks under it, so the claw kills him. After three claw kills the helmet equips itself: less damage from Panzers.',
+    refs: [{
+      type: 'facts',
+      label: 'Claws',
+      items: [
+        { k: '1', v: 'Courtyard walkway by the Wunderfizz room' },
+        { k: '2', v: 'Mule Kick tunnel by Quick Revive' },
+        { k: '3', v: 'Armoury / power-room hallway' },
+      ],
+    }],
+    critical: ['Bullets only: no explosives, no bow splash. One try per claw per game.'],
+  },
+  {
+    id: 'undercroft',
+    title: 'Free Death Machine + hidden BRM',
+    goal: 'In the Undercroft, stand on each of the four pads around the pyramid to start low gravity.',
+    refs: [{
+      type: 'facts',
+      label: 'During low gravity',
+      items: [
+        { k: 'Death Machine', v: 'Wall-run the lone blue tile facing Pack-a-Punch' },
+        { k: 'BRM', v: 'Wall-run all the blue wall tiles to reveal its wall-buy' },
+      ],
+    }],
+  },
+  {
+    id: 'gondola',
+    title: 'Second gondola',
+    goal: 'Right at spawn, hit the departing gondola with a grenade before it leaves. On your fifth Tram Fuse use, the second gondola comes with a reward: Monkey Bombs, or a Pack-a-Punched Man-o-War or Haymaker.',
+  },
+  {
+    id: 'plunger',
+    title: 'Plunger (Clock Tower)',
+    goal: 'Needs the Wrath of the Ancients bow and a Ragnarok. A Panzer killed with the Plunger burns for 60 seconds and kills in one hit.',
+    refs: [{
+      type: 'facts',
+      label: 'In order',
+      items: [
+        { k: 'Tower top', v: 'Charged-shoot the fire symbol, place the Ragnarok at the gears' },
+        { k: 'Clock', v: 'Ground-floor lever starts it: stop it at 9:35. A lightning strike, then an orb above the pyramid' },
+        { k: 'Past', v: 'Undercroft low gravity: wall-run the glowing circle by the pyramid, then grab the Plunger' },
+      ],
+    }],
+  },
+  {
+    id: 'mega-gum',
+    title: 'Free Mega GobbleGum',
+    goal: 'Take the plant from the cabinet right of the Teleporter Room door. During the main quest’s time travel, put it back on the same cabinet. Claim the grown plant when you return.',
+  },
+  {
+    id: 'song',
+    title: 'Song: “Dead Again”',
+    goal: 'Hold Use on three teddy bears: the chair in Samantha’s room · a crate in the jail cell opposite Jugger-Nog · a truck’s passenger seat at the Rocket Pad.',
+  },
+];
+
+export const deSources = [
+  { label: 'mmmrkennedy DE guide', href: 'https://mmmrkennedy.com/games/BO3/der_eisendrache/der_eisendrache_guide' },
+  { label: 'margwa.net', href: 'https://margwa.net/der-eisendrache' },
+  { label: 'Zombies Codex', href: 'https://www.zombiescodex.com/black-ops-3/der-eisendrache/' },
+  { label: 'CoD Zombies Guides', href: 'https://codzombiesguides.com/side-quests/black-ops-3/der-eisendrache/panzer-claw-helmet' },
+];
+
 export default [
   {
     id: 'de-video',

@@ -32,9 +32,12 @@
   padding: 0 1rem;
   color: var(--zh-muted);
   border: 1px solid var(--zh-border);
-  border-radius: 999px;
+  border-radius: 6px;
   cursor: pointer;
-  font-weight: 600;
+  /* Squared Rajdhani labels, as in the hub nav (2026-12-04). */
+  font: 600 1.05rem/1 Rajdhani, 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
 }
 
 .map-filter__option input {
@@ -48,9 +51,9 @@
 .map-filter__option:hover { border-color: var(--zh-border-strong); }
 
 .map-filter__option:has(input:checked) {
-  color: var(--zh-accent);
-  border-color: var(--zh-border-strong);
-  background: var(--zh-accent-soft);
+  color: var(--zh-text);
+  border-color: var(--zh-accent);
+  background: transparent;
 }
 
 .map-filter__option:has(input:focus-visible) {
@@ -61,7 +64,7 @@
 .map-filter__count {
   min-width: 1.6rem;
   padding: 0.1rem 0.4rem;
-  border-radius: 8px;
+  border-radius: 4px;
   color: var(--zh-accent);
   background: var(--zh-accent-soft);
   font-size: 0.8rem;

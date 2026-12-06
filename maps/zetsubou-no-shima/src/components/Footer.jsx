@@ -3,12 +3,10 @@ import '../styles/Footer.css';
 
 const Footer = () => (
   <footer className="zets-footer">
-    <div className="zets-footer__backdrop" aria-hidden="true" />
-    <div className="zets-footer__content">
+    <p className="zns-footer__line">
       <strong>Zetsubou No Shima</strong>
-      <span aria-hidden="true">•</span>
       <span>Seeds of Doubt</span>
-    </div>
+    </p>
   </footer>
 );
 

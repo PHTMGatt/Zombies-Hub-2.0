@@ -138,15 +138,14 @@ export const SEARCH_ENTRIES = [
   { map: 'der-eisendrache', kind: 'page', title: 'Side Easter Egg video', to: '/side-easter-eggs/de', keywords: ['side easter egg', 'side ee', 'video'] },
   { map: 'gorod-krovi', kind: 'page', title: 'Side Easter Egg video', to: '/side-easter-eggs/gk', keywords: ['side easter egg', 'side ee', 'video'] },
   { map: 'shadows-of-evil', kind: 'page', title: 'Side Easter Egg video', to: '/side-easter-eggs/soe', keywords: ['side easter egg', 'side ee', 'video'] },
+  { map: 'shadows-of-evil', kind: 'guide', title: 'Apothicon Servant parts + side eggs', to: '/side-easter-eggs/soe', keywords: ['apothicon servant', 'servant', 'xenomatter', 'margwa heart', 'tentacle', 'noir', 'black and white', 'meatballs', 'insanity elementals', 'round skip', 'snakeskin boots', 'song'] },
+  { map: 'gorod-krovi', kind: 'guide', title: 'Wings, helmets, Dragon Strike upgrade + side eggs', to: '/side-easter-eggs/gk', keywords: ['dragon wings', 'wings', 'mangler helmet', 'valkyrie helmet', 'helmet', 'upgraded dragon strike', 'dragon strike upgrade', 'iron cross', 'flags', 'tiamats maw', 'tiamat', 'shield upgrade', 'trials', 'free perk', 'dead ended', 'vodka', 'song'] },
+  { map: 'der-eisendrache', kind: 'guide', title: 'Ragnarok, Panzer helmet, Plunger + side eggs', to: '/side-easter-eggs/de', keywords: ['ragnarok', 'ragnarok dg-4', 'panzer helmet', 'claw helmet', 'death machine', 'brm', 'second gondola', 'gondola', 'plunger', 'mega gobblegum', 'plant', 'dead again', 'teddy bears', 'song'] },
 
-  // Step details tab of every dedicated map: warnings, how-to lines and tips, one section per step
-  { map: 'origins', kind: 'page', title: 'Step details — Little Lost Girl', to: '/maps/origins/step-details', keywords: ['step details', 'details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
-  { map: 'mob-of-the-dead', kind: 'page', title: 'Step details — Pop Goes the Weasel', to: '/maps/mob-of-the-dead/step-details', keywords: ['step details', 'details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
+  // Step details tab of each dedicated map that still has one (search-index.test.mjs drops a map's entry once
+  // its Step details becomes a redirect: Origins and Revelations went back to their OG pages)
   { map: 'shadows-of-evil', kind: 'page', title: 'Step details — Shadows of Evil', to: '/maps/shadows-of-evil/step-details', keywords: ['step details', 'details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
   { map: 'der-eisendrache', kind: 'page', title: 'Step details — My Brother’s Keeper', to: '/maps/der-eisendrache/step-details', keywords: ['step details', 'details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
-  { map: 'zetsubou-no-shima', kind: 'page', title: 'Step details — Seeds of Doubt', to: '/maps/zetsubou-no-shima/step-details', keywords: ['step details', 'details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
-  { map: 'gorod-krovi', kind: 'page', title: 'Step details — Love and War', to: '/maps/gorod-krovi/step-details', keywords: ['step details', 'details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
-  { map: 'revelations', kind: 'page', title: 'Step details — For The Good Of All', to: '/maps/revelations/step-details', keywords: ['step details', 'details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
 
   // Maps without a dedicated step guide: video guide, small card, Coming Soon page or info page (one entry per game)
   { map: 'ascension', kind: 'page', title: 'Ascension · Black Ops 1 — video guide', to: '/easter-eggs/ascension', keywords: ['video guide', 'bo1', 'first strike', 'casimir', 'space monkey', 'lunar lander'] },

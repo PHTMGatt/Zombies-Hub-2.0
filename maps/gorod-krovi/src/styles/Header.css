@@ -1,202 +1,285 @@
+/*
+ * Map header: the GK banner under a soot wash, "Gorod Krovi" in Rajdhani, "Love and War" in dragon-eye red.
+ * Tabs carry their mechanic's colour on the icon (--tone); the current tab gets a tinted plate, a bar in its
+ * colour and a still glow on its icon. Hover (mouse only) plays one small move per icon that ends where it
+ * starts. Phone: four equal tabs under the title, icon over label. Landscape phone: one row, not pinned.
+ */
 .gorod-module .gorod-header {
   position: sticky;
   top: var(--hub-nav-height);
-  width: 100%;
   z-index: 9000;
-  min-height: 88px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
+  width: 100%;
   isolation: isolate;
+  background-color: #120f0d;
   background-size: cover;
   background-position: center 44%;
   background-repeat: no-repeat;
-  border-bottom: 1px solid rgba(255, 112, 77, 0.14);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+  border-bottom: 1px solid rgba(255, 90, 60, 0.32);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
-.gorod-module .gorod-header__overlay {
+.gorod-module .gorod-header::before {
+  content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(10, 6, 5, 0.92), rgba(20, 8, 5, 0.38) 48%, rgba(8, 5, 4, 0.84));
   z-index: -1;
+  background: linear-gradient(90deg, rgba(12, 10, 9, 0.95) 0%, rgba(14, 10, 8, 0.6) 48%, rgba(12, 10, 9, 0.92) 100%);
 }
 
 .gorod-module .gorod-header__content {
-  width: min(100% - 2rem, 1280px);
-  min-height: 88px;
+  box-sizing: border-box;
+  width: min(100% - 2rem, 76rem);
+  min-height: 84px;
   margin: 0 auto;
+  padding: 0.5rem 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 0.45rem 0;
+  gap: 1.5rem;
 }
 
 .gorod-module .gorod-header__identity {
-  min-width: 0;
+  flex: none;
   display: flex;
-  align-items: baseline;
-  gap: 0.7rem;
-  white-space: nowrap;
+  flex-direction: column;
+  gap: 0.15rem;
 }
 
 .gorod-module .gorod-header__title {
   margin: 0;
-  color: #fff6f1;
-  font-size: clamp(1.8rem, 3vw, 2.35rem);
-  line-height: 1;
-  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.92), 0 0 18px rgba(255, 82, 42, 0.15);
+  color: #fff4ec;
+  font-family: var(--gk-display);
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
 }
 
 .gorod-module .gorod-header__subtitle {
   margin: 0;
-  color: #e7c3b4;
-  font-size: 0.82rem;
-  font-weight: 650;
-  letter-spacing: 0.03em;
+  color: var(--gk-ember-soft);
+  font-family: var(--gk-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
 }
 
-.gorod-module .gorod-header__nav {
+/* Its own class (not the shared pill row in shared/ui/map-tabs.css): Gorod's tabs are its identity piece,
+   like Origins' elemental tabs (Bryen 2026-12-03). Same contract: links in one labelled nav, aria-current,
+   44px+ targets, every tab reachable. */
+.gorod-module .gorod-header__tabs {
+  min-width: 0;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 0.35rem;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-/* Right-aligned (and centred below) with auto margins, not justify-content. The pill row scrolls sideways when
-   it is wider than the screen (shared/ui/map-tabs.css), and a right-aligned or centred row that overflows
-   pushes its first pill off the left edge where it cannot be scrolled to (Guide at 844x390). Auto margins
-   align a row that fits and start at the left edge when it does not. */
-.gorod-module .gorod-header__nav > :first-child { margin-inline-start: auto; }
+.gorod-module .gorod-header__tabs::-webkit-scrollbar {
+  display: none;
+}
 
-.gorod-module .gorod-nav-link {
-  min-height: 32px;
+.gorod-module .gk-tab {
+  --tone: var(--gk-bone);
+  position: relative;
+  flex: none;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 0.3rem 0.62rem;
-  color: #f5ddd3;
-  font-size: 0.74rem;
-  font-weight: 750;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 0.85rem;
+  border-radius: 6px;
+  color: #e9e0d4;
+  font-family: var(--gk-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 999px;
-  background: rgba(14, 8, 6, 0.5);
+  white-space: nowrap;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.gorod-module .gorod-nav-link:hover,
-.gorod-module .gorod-nav-link:focus-visible,
-.gorod-module .gorod-nav-link.active {
-  color: #fff8f4;
-  border-color: rgba(255, 124, 88, 0.42);
-  background: rgba(119, 31, 15, 0.62);
-  outline: none;
+.gorod-module .gk-tab--ember { --tone: var(--gk-ember); --move: gk-snap 0.5s ease-out; }
+.gorod-module .gk-tab--valve { --tone: var(--gk-valve); --move: gk-twist 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.gorod-module .gk-tab--silver { --tone: var(--gk-silver); --move: gk-lift 0.5s ease-out; }
+.gorod-module .gk-tab--amber { --tone: var(--gk-amber); --move: gk-stomp 0.45s ease-out; }
+
+.gorod-module .gk-tab__icon {
+  flex: none;
+  width: 1.35em;
+  height: 1.35em;
+  color: var(--tone);
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9));
 }
 
-/* Keyboard focus must differ from the active tab, which already wears the hover look. */
-.gorod-module .gorod-nav-link:focus-visible {
-  outline: 2px solid #ffb199;
-  outline-offset: 2px;
+.gorod-module .gk-tab::after {
+  content: '';
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 5px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--tone);
+  opacity: 0;
+  transform: scaleX(0.3);
+  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-@media (max-width: 980px) {
-  .gorod-module .gorod-header {
-    min-height: 0;
+.gorod-module .gk-tab[aria-current='page'] {
+  color: #fff;
+  background: color-mix(in srgb, var(--tone) 14%, rgba(12, 10, 9, 0.6));
+}
+
+.gorod-module .gk-tab[aria-current='page']::after {
+  opacity: 1;
+  transform: none;
+}
+
+.gorod-module .gk-tab[aria-current='page'] .gk-tab__icon {
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 6px var(--tone));
+}
+
+/* Inside the tab: the row scrolls (overflow-x), which would clip a ring drawn outside it. */
+.gorod-module .gk-tab:focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: -3px;
+}
+
+@media (hover: hover) {
+  .gorod-module .gk-tab:hover {
+    color: var(--tone);
   }
 
+  .gorod-module .gk-tab:hover::after {
+    opacity: 0.55;
+    transform: none;
+  }
+
+  .gorod-module .gk-tab:hover .gk-tab__icon {
+    animation: var(--move);
+  }
+}
+
+.gorod-module .gk-tab:focus-visible .gk-tab__icon {
+  animation: var(--move);
+}
+
+/* The dragon snaps its jaw. */
+@keyframes gk-snap {
+  0%, 100% { transform: none; }
+  30% { transform: rotate(-11deg) translateX(-1px); }
+  65% { transform: rotate(4deg); }
+}
+
+/* The valve wheel turns and settles back. */
+@keyframes gk-twist {
+  0%, 100% { transform: none; }
+  45% { transform: rotate(-55deg); }
+  75% { transform: rotate(8deg); }
+}
+
+/* The trophy lifts. */
+@keyframes gk-lift {
+  0%, 100% { transform: none; }
+  40% { transform: translateY(-3px); }
+  70% { transform: translateY(0.5px); }
+}
+
+/* The mech stomps. */
+@keyframes gk-stomp {
+  0%, 100% { transform: none; }
+  25% { transform: translateY(-2px); }
+  50% { transform: translateY(1.5px); }
+  72% { transform: translateX(-1px); }
+}
+
+/* Tablets and small laptops: title above, tabs in one row below. */
+@media (max-width: 900px) {
   .gorod-module .gorod-header__content {
-    min-height: 0;
     flex-direction: column;
-    text-align: center;
-    gap: 0.45rem;
-    padding: 0.65rem 0;
+    align-items: stretch;
+    gap: 0.4rem;
+    min-height: 0;
+    padding: 0.55rem 0 0.35rem;
   }
 
   .gorod-module .gorod-header__identity {
-    justify-content: center;
-  }
-
-  .gorod-module .gorod-header__nav > :last-child {
-    margin-inline-end: auto;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.7rem;
   }
 }
 
-/* Phones: identity on one baseline row and the ember pills in a single swipeable row,
-   instead of a stacked title plus a three-row pill grid (184px of sticky header). */
+/* Phones: four equal tabs, icon over label, so all four fit without scrolling. */
 @media (max-width: 560px) {
   .gorod-module .gorod-header__content {
     width: 100%;
-    gap: 0.5rem;
-    padding: 0.6rem 0 0.55rem;
+    gap: 0.25rem;
+    padding: 0.45rem 0 0;
   }
 
   .gorod-module .gorod-header__identity {
-    padding-inline: 0.75rem;
+    padding-inline: 0.85rem;
   }
 
   .gorod-module .gorod-header__title {
-    font-size: 1.65rem;
+    font-size: 1.6rem;
   }
 
-  .gorod-module .gorod-header__nav {
-    width: 100%;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    padding: 2px 0.75rem;
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: 0.75rem;
-    scrollbar-width: none;
-    /* Fade only the edge with more links past it (zh-edge-fade, shared/ui/tokens.css). */
-    --zh-fade: 2rem;
-    --zh-fade-end: var(--zh-fade);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--zh-fade-start), #000 calc(100% - var(--zh-fade-end)), transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 var(--zh-fade-start), #000 calc(100% - var(--zh-fade-end)), transparent);
+  .gorod-module .gorod-header__subtitle {
+    font-size: 0.95rem;
   }
 
-  .gorod-module .gorod-header__nav > :is(:first-child, :last-child) {
-    margin-inline: 0;
+  .gorod-module .gorod-header__tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    overflow: visible;
   }
 
-  @supports (animation-timeline: scroll()) {
-    .gorod-module .gorod-header__nav {
-      --zh-fade-end: 0px;
-      animation: zh-edge-fade linear both;
-      animation-timeline: scroll(self inline);
-    }
+  .gorod-module .gk-tab {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.15rem;
+    min-height: 56px;
+    padding: 0.3rem 0.2rem 0.45rem;
+    border-radius: 0;
+    font-size: 0.86rem;
+    line-height: 1.05;
+    text-align: center;
+    white-space: normal;
   }
 
-  .gorod-module .gorod-header__nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .gorod-module .gorod-nav-link {
-    flex: 0 0 auto;
-    min-height: 44px;
-    padding: 0.35rem 0.8rem;
-    font-size: 0.78rem;
-    scroll-snap-align: start;
+  .gorod-module .gk-tab::after {
+    left: 22%;
+    right: 22%;
+    bottom: 0;
   }
 }
 
-/* Landscape phones: one compact row so the sticky header doesn't eat the short viewport. */
+/* Landscape phones: one compact row that scrolls away with the page. */
 @media (max-height: 500px) and (orientation: landscape) {
-  .gorod-module .gorod-header__content {
-    width: min(100% - 1.5rem, 1280px);
-    flex-direction: row;
-    text-align: left;
-    padding: 0.4rem 0;
+  .gorod-module .gorod-header {
+    position: relative;
+    top: auto;
   }
 
-  /* The identity keeps its full width (it used to shrink and slide under the tabs); the tab row takes the rest and scrolls. */
+  .gorod-module .gorod-header__content {
+    width: min(100% - 1.5rem, 76rem);
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.3rem 0;
+  }
+
   .gorod-module .gorod-header__identity {
-    flex: 0 0 auto;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.1rem;
-    padding-inline: 0;
+    gap: 0.05rem;
   }
 
   .gorod-module .gorod-header__title {
@@ -204,41 +287,25 @@
   }
 
   .gorod-module .gorod-header__subtitle {
-    margin-top: 0;
+    font-size: 0.9rem;
   }
 
-  .gorod-module .gorod-header__nav {
-    min-width: 0;
-    flex-wrap: nowrap;
-  }
-
-  .gorod-module .gorod-nav-link {
+  .gorod-module .gk-tab {
     min-height: 44px;
-    padding: 0.25rem 0.7rem;
+    padding: 0 0.6rem;
+    font-size: 0.98rem;
   }
 }
 
-/* Short landscape phones: the map header scrolls away instead of pinning under the hub bar. */
-@media (max-height: 500px) and (orientation: landscape) {
-  .gorod-module .gorod-header {
-    position: relative;
-    top: auto;
+@media (prefers-reduced-motion: reduce) {
+  .gorod-module .gk-tab,
+  .gorod-module .gk-tab::after {
+    transition: none;
+  }
+
+  .gorod-module .gk-tab .gk-tab__icon,
+  .gorod-module .gk-tab:hover .gk-tab__icon,
+  .gorod-module .gk-tab:focus-visible .gk-tab__icon {
+    animation: none !important;
   }
 }
-
-/* Calm pass: readable tabs, 44px taps. */
-.gorod-module .gorod-nav-link { min-height: 44px; display: inline-flex; align-items: center; font-size: 1rem; letter-spacing: 0; }
-.gorod-module .gorod-header__subtitle { font-size: 1rem; }
-/* Tab pages sit on one dark panel so text never rides on the artwork. */
-.gorod-module .gorod-content > :not(.gorod-main-flat) {
-  width: min(100% - 1.5rem, 56rem);
-  margin: 1rem auto 2rem;
-  padding: 0.75rem clamp(1rem, 3vw, 2rem) 1.5rem;
-  border-radius: 12px;
-  background: rgba(16, 6, 6, 0.93);
-}
-.gorod-module .gorod-content .zh-guide-hero { background: none; border: 0; }
-.gorod-module .gorod-content :is(p, li, small, summary, dd) { font-size: 1.0625rem; line-height: 1.5; }
-.gorod-module .gorod-content :is(strong, h4) { font-size: max(1.0625rem, 1em); }
-.gorod-module .gorod-content span:not([class*="number"]):not([class*="marker"]):not([class*="dot"]) { font-size: max(0.95rem, 1em); letter-spacing: 0; text-transform: none; }
-.gorod-module .gorod-content :is(section, article, details):not(.gorod-valve-solver):not([class*="solver"]) { box-shadow: none; }
