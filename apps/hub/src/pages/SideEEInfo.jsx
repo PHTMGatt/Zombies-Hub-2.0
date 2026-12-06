@@ -8,6 +8,11 @@ import NotFound from '../../../../shared/ui/NotFound';
 import GuideSteps from '../../../../shared/guide/GuideSteps';
 import { kinoSteps } from '../data/sideEE/Kino';
 import { soeSteps, soeSources } from '../data/sideEE/SOE';
+
+// Maps whose side eggs are also a checked step list above the video (each item confirmed by two or more guides).
+const SIDE_EE_STEPS = {
+  soe: { steps: soeSteps, sources: soeSources },
+};
 import '../styles/SideEE/SideEEInfo.css';
 
 const SIDE_EE_META = {
@@ -53,13 +58,12 @@ export default function SideEEInfo() {
             </div>
           ) : (
             <>
-            {mapKey === 'soe' && (
-              // Side eggs and hidden mechanics as a step list, each checked against two or more guides (SOE.js).
+            {SIDE_EE_STEPS[mapKey] && (
               <div className="side-ee-info__guide">
-                <GuideSteps label="Shadows of Evil side Easter Eggs" steps={soeSteps} />
+                <GuideSteps label={`${meta.label} side Easter Eggs`} steps={SIDE_EE_STEPS[mapKey].steps} />
                 <p className="side-ee-info__fallback">
                   Checked against{' '}
-                  {soeSources.map((source, index) => (
+                  {SIDE_EE_STEPS[mapKey].sources.map((source, index) => (
                     <React.Fragment key={source.href}>
                       {index > 0 && ', '}
                       <a href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a>

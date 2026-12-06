@@ -31,8 +31,12 @@ try {
       await page.waitForFunction((stepId) => {
         const step = document.getElementById(stepId);
         if (!step) return false;
-        const top = step.getBoundingClientRect().top;
-        return top >= 0 && top < window.innerHeight * 0.5;
+        const { top, bottom } = step.getBoundingClientRect();
+        if (top >= 0 && top < window.innerHeight * 0.5) return true;
+        // A short page (Mob's two-column desktop guide) cannot scroll a late step any higher: at the scroll end,
+        // a step that is fully on screen counts as in view.
+        const atEnd = window.scrollY >= document.documentElement.scrollHeight - window.innerHeight - 1;
+        return atEnd && top >= 0 && bottom <= window.innerHeight;
       }, id, { timeout: 15000 }).catch(() => assert.fail(`#${id} is not in view after search`));
     };
 
