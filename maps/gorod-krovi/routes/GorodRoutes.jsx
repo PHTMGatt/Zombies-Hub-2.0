@@ -1,5 +1,5 @@
 import React from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import '@fontsource/rajdhani/latin-700.css';
 import NotFound from '../../../shared/ui/NotFound';
 import BackToStep from '../../../shared/guide/BackToStep';
@@ -15,8 +15,17 @@ import '../src/styles/Global.css';
 /*
  * Love and War needs four tabs (Bryen 2026-11-17: the egg shapes the guide, max 5 tabs, no Step details):
  * Guide (every step with its glance facts), Valves (the solver), Trophies + Challenges, Boss Fight.
- * Old links keep working: /step-details shows the guide, /buildables (its parts are steps 1-4) lands on step 1.
+ * Old links keep working: /step-details lands on the guide (its #step-N on that step), /buildables (its parts are steps 1-4) lands on step 1.
  */
+const BASE = '/maps/gorod-krovi';
+
+// The old Step details tab (#step-N) folded into the guide: an old link lands on its step, like Mob and Zetsubou.
+function StepDetailsRedirect() {
+  const { hash } = useLocation();
+  const step = gorodGuideSteps[Number(hash.match(/^#step-(\d+)$/)?.[1]) - 1];
+  return <Navigate to={`${BASE}${step ? `#${step.id}` : ''}`} replace />;
+}
+
 export default function GorodRoutes() {
   return (
     <section className="map-module gorod-module">
@@ -28,7 +37,7 @@ export default function GorodRoutes() {
           <Route path="valves" element={<ValveSolver />} />
           <Route path="trophies" element={<TrophyChallenges />} />
           <Route path="boss" element={<BossFight />} />
-          <Route path="step-details" element={<MainGuide />} />
+          <Route path="step-details" element={<StepDetailsRedirect />} />
           <Route path="buildables" element={<Navigate to="/maps/gorod-krovi#shield" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

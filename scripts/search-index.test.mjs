@@ -68,7 +68,7 @@ test('new entries, empty maps, World at War and Step details tabs are found', ()
     ['ascension', /^Ascension · Black Ops 1/], ['tranzit', /^TranZit/], ['die rise', /^Die Rise/], ['buried', /^Buried/],
     ['the giant', /^The Giant/], ['der riese', /^Der Riese/], ['waw nacht', /^Nacht der Untoten · World at War/],
     ['verruckt world at war', /^Verrückt · World at War/], ['shangri la bo3', /^Shangri-La · Black Ops 3/],
-    ['gorod step details', /^Step details — Love and War/], ['five pentagon', /^Five$/], ['cotd', /^Call of the Dead/],
+    ['shadows step details', /^Step details — Shadows of Evil/], ['five pentagon', /^Five$/], ['cotd', /^Call of the Dead/],
   ];
   for (const [query, expected] of cases) assert.match(top(query) ?? '', expected, `"${query}"`);
   const everything = search('world at war').map((entry) => entry.title).join('|');

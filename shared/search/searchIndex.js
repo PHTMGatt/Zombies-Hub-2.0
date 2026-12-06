@@ -144,7 +144,6 @@ export const SEARCH_ENTRIES = [
   // its Step details becomes a redirect: Origins and Revelations went back to their OG pages)
   { map: 'shadows-of-evil', kind: 'page', title: 'Step details — Shadows of Evil', to: '/maps/shadows-of-evil/step-details', keywords: ['step details', 'details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
   { map: 'der-eisendrache', kind: 'page', title: 'Step details — My Brother’s Keeper', to: '/maps/der-eisendrache/step-details', keywords: ['step details', 'details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
-  { map: 'gorod-krovi', kind: 'page', title: 'Step details — Love and War', to: '/maps/gorod-krovi/step-details', keywords: ['step details', 'details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
 
   // Maps without a dedicated step guide: video guide, small card, Coming Soon page or info page (one entry per game)
   { map: 'ascension', kind: 'page', title: 'Ascension · Black Ops 1 — video guide', to: '/easter-eggs/ascension', keywords: ['video guide', 'bo1', 'first strike', 'casimir', 'space monkey', 'lunar lander'] },
