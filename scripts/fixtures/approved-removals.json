@@ -6599,5 +6599,1336 @@
     ],
     "reason": "Zetsubou No Shima 2026-12-03 rebuild (tabs: Main Guide / Skull / Buildables / Cogs / Boss Fight). /maps/zetsubou-no-shima/elevator-battle#rewards: \"The cutscene closes Takeo’s story on the island.\" and \"A Gateworm marker for Zetsubou No Shima on the map-select completion tracker.\"",
     "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Find the key for your spawn, then shock the nearby generator in Afterlife to drop it.",
+    "layer": "data",
+    "reason": "Corrected: the key hangs at one of two spots picked at random each game, not by spawn (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_alcatraz_sq.gsc setup_master_key), and it drops when its pulley power panel is shocked in Afterlife (zm_alcatraz_sq.gsc key_pulley). Main guide step 1 now: \"In Afterlife, shock the panel beside the hanging key (Cafeteria / Showers entrance or outside the Warden’s Office).\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Cafeteria spawn",
+    "layer": "data",
+    "reason": "Spawn label corrected: the key hangs at one of two spots picked at random each game, not by spawn (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_alcatraz_sq.gsc setup_master_key). The spot stays on the Plane tab under \"Where it hangs\": \"Above the Cafeteria / Showers entrance\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Warden’s Office spawn",
+    "layer": "data",
+    "reason": "Spawn label corrected: the key hangs at one of two spots picked at random each game, not by spawn (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_alcatraz_sq.gsc setup_master_key). The spot stays on the Plane tab under \"Where it hangs\": \"Outside the Warden’s Office, near the Citadel entrance\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Outside the office, near the Citadel entrance",
+    "layer": "data",
+    "reason": "Same spot on the Plane tab under \"Where it hangs\": \"Outside the Warden’s Office, near the Citadel entrance\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Afterlife doorway",
+    "layer": "data",
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: travel instruction removed. The Plane tab keeps the action: \"In Afterlife, shock the power panel beside the key and it drops to the floor.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Shock the generator",
+    "layer": "data",
+    "reason": "Corrected: the key is lowered by its pulley power panel, not a generator (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_alcatraz_sq.gsc key_pulley). Plane tab: \"In Afterlife, shock the power panel beside the key and it drops to the floor.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Pick up the key",
+    "layer": "data",
+    "reason": "Folded into the Plane tab line \"In Afterlife, shock the power panel beside the key and it drops to the floor.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Cafeteria spawn: the key hangs above the Cafeteria / Showers entrance.",
+    "layer": "data",
+    "reason": "The spot is kept on the Plane tab (\"Above the Cafeteria / Showers entrance\"); the spawn link is corrected: the key hangs at one of two spots picked at random each game, not by spawn (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_alcatraz_sq.gsc setup_master_key).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Warden's Office spawn: the key hangs outside the office near the Citadel entrance.",
+    "layer": "data",
+    "reason": "The spot is kept on the Plane tab (\"Outside the Warden’s Office, near the Citadel entrance\"); the spawn link is corrected: the key hangs at one of two spots picked at random each game, not by spawn (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_alcatraz_sq.gsc setup_master_key).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Enter the nearby Afterlife doorway and shock the highlighted generator so the key lowers to the floor.",
+    "layer": "data",
+    "reason": "Plane tab: \"In Afterlife, shock the power panel beside the key and it drops to the floor.\" Travel removed (Bryen 2026-12-03 Guide Writing Standard); generator corrected to the key's pulley power panel (zm_alcatraz_sq.gsc key_pulley).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Key the washer, power it in Afterlife, survive the lockdown",
+    "layer": "data",
+    "reason": "Plane tab parts table, Uniforms — Showers: \"Unlock with the key. In Afterlife, shock the power switch, then start the dryer and survive 30 seconds.\" (30 seconds: Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead), zm_alcatraz_sq.gsc n_dryer_cycle_duration).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Read the three glowing numbers in Afterlife, enter them",
+    "layer": "data",
+    "reason": "Plane tab parts table, Rigging — Citadel Tunnels: \"In Afterlife, read the three glowing numbers and shock the tubes to match, then grab the part within 60 seconds.\" (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_alcatraz_sq_nixie.gsc).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Key the outer gate, Afterlife voltmeter for the inner",
+    "layer": "data",
+    "reason": "Plane tab parts table, Tanks — Docks: \"Unlock the outer gate with the key. In Afterlife, shock the voltmeter to open the inner gate.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Shock the three Docks generators to kill the electric gate",
+    "layer": "data",
+    "reason": "Plane tab parts table, Engine — Warden’s Office: \"In Afterlife, shock the three generators in the Docks generator room to switch off the electric gate, then unlock the door with the key.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Warden’s Key on the glowing green case",
+    "layer": "data",
+    "reason": "Plane tab parts table, Control Valve — Infirmary: \"Unlock the glowing green case (near the Cerberus head / roof access) with the key.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Roof door open",
+    "layer": "data",
+    "reason": "Plane tab parts table, Roof door: \"In Afterlife, take the Infirmary doorway up and shock the voltmeter by the roof door.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Infirmary Afterlife doorway → shock the roof voltmeter",
+    "layer": "data",
+    "reason": "Plane tab parts table, Roof door: \"In Afterlife, take the Infirmary doorway up and shock the voltmeter by the roof door.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Uniforms — Showers / laundry: unlock the washer area with the Warden’s Key, power the machine in Afterlife, start the wash, survive the lockdown, then collect the part.",
+    "layer": "data",
+    "reason": "Same actions in the Plane tab parts table (Uniforms — Showers); the lockdown now has its real length, 30 seconds (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_alcatraz_sq.gsc dryer_trigger_thread).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Rigging — Citadel Tunnels: unlock the number panel, read the three glowing numbers while in Afterlife, enter them on the panel, then collect the lowered elevator part.",
+    "layer": "data",
+    "reason": "Same actions in the Plane tab parts table (Rigging — Citadel Tunnels), plus the 60-second pickup window (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_alcatraz_sq_nixie.gsc n_countdown).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Tanks — Docks: unlock the outer gate with the Warden’s Key and use the Afterlife voltmeter to open the inner gate to the tanks.",
+    "layer": "data",
+    "reason": "Same actions in the Plane tab parts table (Tanks — Docks).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Engine — Warden's Office: shock all three generators in the Docks generator room to disable the electrified office gate, then collect the engine.",
+    "layer": "data",
+    "reason": "Same actions in the Plane tab parts table (Engine — Warden’s Office), plus the key door that only opens after the generators (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_alcatraz_sq.gsc generator_challenge_completed).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Control Valve — Infirmary: use the Warden’s Key on the glowing green case near the Cerberus head / roof access.",
+    "layer": "data",
+    "reason": "Same location and action in the Plane tab parts table (Control Valve — Infirmary): \"Unlock the glowing green case (near the Cerberus head / roof access) with the key.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Roof access: from the Infirmary, enter Afterlife, take the blue doorway to the roof, and shock the roof-door voltmeter.",
+    "layer": "data",
+    "reason": "Same actions in the Plane tab parts table (Roof door): \"In Afterlife, take the Infirmary doorway up and shock the voltmeter by the roof door.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Fly to the Golden Gate Bridge, Pack-a-Punch if needed, then ride the electric chairs back.",
+    "layer": "data",
+    "reason": "Main guide step 3 now: \"Board the plane. On the bridge, the electric chairs switch on 60 seconds after the crash: sit in one to return.\" (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_alcatraz_sq.gsc n_chairs_wait); the Plane tab trip sequence keeps \"Bridge (Pack-a-Punch)\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Brutus can spawn on the bridge, so clear enough space to use Pack-a-Punch and the chairs safely.",
+    "layer": "data",
+    "reason": "The fact stays on the Plane tab (\"Brutus can spawn on the bridge.\"); the advice clause is cut (Bryen 2026-12-03 Guide Writing Standard: concise).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Take the completed plane to the Golden Gate Bridge, use Pack-a-Punch if needed, then return to Alcatraz on the electric chairs.",
+    "layer": "data",
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: repeated the step goal. Plane tab sequence: \"Board the plane\" → \"Bridge (Pack-a-Punch)\" → \"Electric chairs back\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Fuel cans",
+    "layer": "data",
+    "reason": "Plane tab, bridge trips: \"After returning to the prison, the five fuel cans replace the plane parts on the following round.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "At or near the plane-part spots",
+    "layer": "data",
+    "reason": "Plane tab, bridge trips: \"After returning to the prison, the five fuel cans replace the plane parts on the following round.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Head — Broadway Cell Block",
+    "layer": "data",
+    "reason": "Retriever tab, Cerberus heads: \"Kill six zombies next to each head\" over Broadway Cell Block / Infirmary / Docks (six souls: Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead), zm_alcatraz_weap_quest.gsc).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Head — Infirmary",
+    "layer": "data",
+    "reason": "Retriever tab, Cerberus heads: \"Kill six zombies next to each head\" over Broadway Cell Block / Infirmary / Docks (six souls: Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead), zm_alcatraz_weap_quest.gsc).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Head — Docks",
+    "layer": "data",
+    "reason": "Retriever tab, Cerberus heads: \"Kill six zombies next to each head\" over Broadway Cell Block / Infirmary / Docks (six souls: Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead), zm_alcatraz_weap_quest.gsc).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Five fuel cans on the plane",
+    "layer": "data",
+    "reason": "Main guide step 4: \"Bring five fuel cans to the plane …\"; Plane tab: \"From the second trip on, the plane needs all five fuel cans.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Hell’s Retriever collected",
+    "layer": "data",
+    "reason": "Main guide step 4 ends \"then take Hell’s Retriever\"; the Retriever tab gives the pickup spot.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Collect the five fuel cans while feeding all three Cerberus heads with six zombie souls each.",
+    "layer": "data",
+    "reason": "Same facts in main guide step 4: \"Bring five fuel cans to the plane and feed each Cerberus head six souls, then take Hell’s Retriever.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Fuel cans respawn at or near the original plane-part locations; return all five to the rooftop plane before the next trip.",
+    "layer": "data",
+    "reason": "Plane tab: \"After returning to the prison, the five fuel cans replace the plane parts on the following round.\" and \"From the second trip on, the plane needs all five fuel cans.\" (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_alcatraz_sq.gsc).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Feed the Cerberus heads in the Broadway Cell Block, the Infirmary, and the Docks.",
+    "layer": "data",
+    "reason": "Retriever tab, Cerberus heads list: Broadway Cell Block / Infirmary / Docks.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "After all three heads disappear, collect Hell's Retriever from the opened alcove in the Citadel Tunnels between the Showers and the spiral staircase.",
+    "layer": "data",
+    "reason": "Retriever tab, \"Then pick it up\": \"Hell’s Retriever — Citadel Tunnels alcove, between the Showers and the spiral staircase\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Keep Hell's Retriever equipped because the skull and spoon steps require it.",
+    "layer": "data",
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant. The skull and spoon steps each name Hell’s Retriever as the weapon to throw.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Refuel the plane, make the second bridge round-trip, then return to Alcatraz and prepare fuel for trip three.",
+    "layer": "data",
+    "reason": "Main guide step 5: \"Fly to the bridge and back, then advance a round so the fuel cans respawn.\"; Plane tab: \"From the second trip on, the plane needs all five fuel cans.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "After returning, advance the round so the five fuel cans repopulate at the plane-part locations.",
+    "layer": "data",
+    "reason": "Main guide step 5 (\"advance a round so the fuel cans respawn\") + Plane tab (\"the five fuel cans replace the plane parts on the following round\").",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Throw Hell’s Retriever through all five skulls to spawn a free Blundergat in the Warden’s Office.",
+    "layer": "data",
+    "reason": "Main guide step 6: \"Throw Hell’s Retriever through all five blue skulls, then take the free Blundergat from the Warden’s Office.\" Taking it is required for the codes (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_prison_sq_bg.gsc warden_blundergat_obtained).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Use Hell's Retriever to collect all five hidden skulls and spawn the free Blundergat in the Warden's Office.",
+    "layer": "data",
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: repeated the step goal; same facts in main guide step 6 and on the Retriever tab.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Cell Block / Library: inside the toilet of the open cell.",
+    "layer": "data",
+    "reason": "Retriever tab, Five blue skulls table: \"Cell Block / Library — Toilet of the open cell\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Docks: on the third wooden pier pillar.",
+    "layer": "data",
+    "reason": "Retriever tab, Five blue skulls table: \"Docks — Third wooden pier pillar\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Juggernog: on the lamp post outside the perk area.",
+    "layer": "data",
+    "reason": "Retriever tab, Five blue skulls table: \"Juggernog — Lamp post outside the perk\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Rooftop: on the far edge behind the plane.",
+    "layer": "data",
+    "reason": "Retriever tab, Five blue skulls table: \"Rooftop — Far edge behind the plane\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Outside the Warden's Office: on the power-line pole visible from the office window.",
+    "layer": "data",
+    "reason": "Retriever tab, Five blue skulls table: \"Outside the Warden’s Office — Power-line pole, seen from the office window\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "The skulls are visible in Afterlife, but collect them while alive by throwing Hell’s Retriever through their positions.",
+    "layer": "data",
+    "reason": "Retriever tab: \"Throw Hell’s Retriever through each skull.\" + \"Skulls show in Afterlife, but collect them while alive.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Reveal and shock the hidden spoon in Afterlife, then grab the cafeteria spoon with Hell’s Retriever.",
+    "layer": "data",
+    "reason": "Main guide step 7 names each action and weapon: \"Hit the cell poster with Hell’s Retriever, shock the spoon in Afterlife, then throw Hell’s Retriever at the Cafeteria spoon.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Retriever → poster by the Warden’s Office",
+    "layer": "data",
+    "reason": "Retriever tab spoon sequence, step 1: \"Hit the poster in the cell near the Warden’s Office with Hell’s Retriever, Hell’s Redeemer or a frag grenade.\" (weapons: Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead), zm_prison_spoon.gsc).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Shock the spoon (laugh)",
+    "layer": "data",
+    "reason": "Retriever tab spoon sequence, step 2: \"In Afterlife, go through the doorway it opens and shock the spoon on the floor until it vanishes and you hear a laugh.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Retriever → Cafeteria spoon",
+    "layer": "data",
+    "reason": "Retriever tab spoon sequence, step 3: \"From the Cafeteria window, throw Hell’s Retriever at the spoon on the table (back left).\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Spoon shocked",
+    "layer": "data",
+    "reason": "Checklist label; the action is step 2 of the Retriever tab spoon sequence.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Cafeteria spoon collected",
+    "layer": "data",
+    "reason": "Checklist label; the action is step 3 of the Retriever tab spoon sequence.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Throw Hell’s Retriever at the poster in the cell row near the Warden’s Office to reveal the Afterlife symbol and doorway.",
+    "layer": "data",
+    "reason": "Retriever tab: \"Hit the poster in the cell near the Warden’s Office with Hell’s Retriever, Hell’s Redeemer or a frag grenade.\" then \"go through the doorway it opens\" (weapons: Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead), zm_prison_spoon.gsc).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Enter Afterlife through the revealed blue doorway and shock the spoon on the floor until it disappears and you hear the laugh.",
+    "layer": "data",
+    "reason": "Retriever tab: \"In Afterlife, go through the doorway it opens and shock the spoon on the floor until it vanishes and you hear a laugh.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "At the Cafeteria window, throw Hell’s Retriever at the spoon on the table to collect it and finish the required spoon step.",
+    "layer": "data",
+    "reason": "Retriever tab: \"From the Cafeteria window, throw Hell’s Retriever at the spoon on the table (back left).\" (\"back left\": ee/mob-of-the-dead.md, CoD Wiki).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Refuel and make the third round-trip. The Citadel number panel starts cycling afterwards.",
+    "layer": "data",
+    "reason": "Main guide step 8: \"Fly to the bridge and back. With the spoon and the Blundergat taken, the Citadel number panel starts cycling.\" (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_prison_sq_final.gsc stage_one needs all three).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Refuel the plane and complete the third bridge round-trip. The Citadel number panel can now unlock the final story sequence.",
+    "layer": "data",
+    "reason": "Main guide step 8: \"Fly to the bridge and back. With the spoon and the Blundergat taken, the Citadel number panel starts cycling.\" (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_prison_sq_final.gsc stage_one).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "After returning, the Citadel number panel should be cycling rapidly; if it is not, confirm that all three bridge round-trips are complete.",
+    "layer": "data",
+    "reason": "The Ending tab states the full condition instead: \"The panel starts cycling once three bridge trips are done and the spoon and the Blundergat are taken.\" (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_prison_sq_final.gsc stage_one).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "In Afterlife, enter all four prisoner numbers. Any order; you can split them across Afterlife visits.",
+    "layer": "data",
+    "reason": "Main guide step 9 (\"In Afterlife, shock the number tubes to enter 101, 386, 872 and 481, in any order.\") + Ending tab (\"You may split the four numbers across more than one Afterlife session if needed.\").",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Listen for the narration to finish before following the headphone pickups.",
+    "layer": "data",
+    "reason": "Ending tab, Audio trail: \"The first recording plays by itself. Each headphone appears when the last recording ends.\" (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_prison_sq_final.gsc stage_two).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Citadel Tunnels: staircase leading up from the spiral staircase.",
+    "layer": "data",
+    "reason": "Ending tab, Audio trail table: \"1 Citadel Tunnels — Stairs up from the spiral staircase\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Double Tap: the room around the perk on the route back toward the Cell Blocks.",
+    "layer": "data",
+    "reason": "Ending tab, Audio trail table: \"2 Double Tap — The room around the perk\"; the route clause is travel (Bryen 2026-12-03 Guide Writing Standard).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Cell Blocks: the walkway between the Warden's Office and Cafeteria.",
+    "layer": "data",
+    "reason": "Ending tab, Audio trail table: \"3 Cell Blocks — Walkway, Warden’s Office ↔ Cafeteria\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Infirmary: near the entrance from the upper Cell Blocks.",
+    "layer": "data",
+    "reason": "Ending tab, Audio trail table: \"4 Infirmary — By the upper Cell Blocks entrance\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Roof access: the staircase / doorway leading onto the rooftop.",
+    "layer": "data",
+    "reason": "Ending tab, Audio trail table: \"5 Roof access — Stairs / doorway onto the roof\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "In Afterlife, interact with the rooftop plane. No fuel needed — it takes the team to the bridge.",
+    "layer": "data",
+    "reason": "Main guide step 11: \"In Afterlife, use the rooftop plane. No fuel needed; it needs 2+ players with Weasel and nobody downed.\" Ending tab: \"The plane crashes on the bridge.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "This final flight cannot be completed solo.",
+    "layer": "data",
+    "reason": "Main guide step 11 and the Ending tab: \"Needs 2+ players, one of them Weasel, and nobody downed.\" (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_prison_sq_final.gsc).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "There is no normal boarding prompt; interact with the plane while in Afterlife.",
+    "layer": "data",
+    "reason": "Ending tab: sequence \"Enter Afterlife\" → \"Interact with the plane\", and \"No fuel and no boarding prompt.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Revive yourselves from the electric chairs on the bridge to begin the final showdown.",
+    "layer": "data",
+    "reason": "Ending tab: \"The plane crashes on the bridge.\" and the flight sequence ends \"Revive on the electric chairs\"; the Showdown panel follows.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Weasel wins",
+    "layer": "data",
+    "reason": "Label reworded to the action that decides the ending: \"Weasel kills the others\" → \"The cycle is broken\" (ee/mob-of-the-dead.md, CoD Wiki).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Mobsters win",
+    "layer": "data",
+    "reason": "Label reworded to the action that decides the ending: \"The others kill Weasel\" → \"The cycle continues\" (ee/mob-of-the-dead.md, CoD Wiki).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "The final fight is Weasel versus the other mobsters. Weasel wins by killing the others; the others win by killing Weasel.",
+    "layer": "data",
+    "reason": "Main guide step 12 (\"Weasel against the other mobsters.\") + Ending tab table (\"Weasel kills the others — The cycle is broken\" / \"The others kill Weasel — The cycle continues\").",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Weasel is ignored by the zombies during the showdown and has increased durability to offset being outnumbered.",
+    "layer": "data",
+    "reason": "Ending tab, now with the real numbers: \"Weasel gets 2,000 health per opponent; everyone else gets 2,000.\" and \"Zombies ignore Weasel.\" (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_prison_sq_final.gsc).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Retriever + Skulls",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead",
+      "/maps/mob-of-the-dead/plane",
+      "/maps/mob-of-the-dead/retriever-skulls",
+      "/maps/mob-of-the-dead/codes",
+      "/maps/mob-of-the-dead/final-step"
+    ],
+    "reason": "Old tab label, now \"Retriever\". The egg has four tabs: Guide, Plane, Retriever, Ending.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "Final Fight",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead",
+      "/maps/mob-of-the-dead/plane",
+      "/maps/mob-of-the-dead/retriever-skulls",
+      "/maps/mob-of-the-dead/codes",
+      "/maps/mob-of-the-dead/final-step"
+    ],
+    "reason": "Old tab label. Codes and Final Fight merged into one Ending tab (the final fight alone was a thin page); /final-step and /codes redirect there.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "Original difficulty only. Solo can go as far as the final flight; the finale needs two or more players.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead"
+    ],
+    "reason": "Before-you-start strip: \"Difficulty: Original. Easy turns the egg off.\" and \"Players: Solo works up to the final flight. The ending needs 2+ players, one of them Weasel.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Before you start",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead"
+    ],
+    "reason": "Section label. The strip above the steps keeps every requirement: Players, Difficulty, Version.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "You can complete the quest up to the final step solo, but the full Easter Egg requires at least two players.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead"
+    ],
+    "reason": "Before-you-start strip: \"Players: Solo works up to the final flight. The ending needs 2+ players, one of them Weasel.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "In a two- or three-player game, one player must be Weasel for the final bridge showdown.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead"
+    ],
+    "reason": "Before-you-start strip and the flight panel: the ending needs 2+ players, one of them Weasel (a four-player game always has him). Script: zm_prison_sq_final.gsc (Black Ops II).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Play on Original difficulty; Pop Goes the Weasel does not activate on Easy.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead"
+    ],
+    "reason": "Before-you-start strip: \"Difficulty: Original. Easy turns the egg off.\" (zm_prison_sq_final.gsc stage_one, Black Ops II).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Find the key for your spawn, then shock the nearby generator in Afterlife to drop it.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead"
+    ],
+    "reason": "Corrected: the key hangs at one of two spots picked at random each game, not by spawn (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_alcatraz_sq.gsc setup_master_key), and it drops when its pulley power panel is shocked in Afterlife (zm_alcatraz_sq.gsc key_pulley). Main guide step 1 now: \"In Afterlife, shock the panel beside the hanging key (Cafeteria / Showers entrance or outside the Warden’s Office).\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Cafeteria spawn",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead"
+    ],
+    "reason": "Spawn label corrected: the key hangs at one of two spots picked at random each game, not by spawn (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_alcatraz_sq.gsc setup_master_key). The spot stays on the Plane tab under \"Where it hangs\": \"Above the Cafeteria / Showers entrance\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Warden’s Office spawn",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead"
+    ],
+    "reason": "Spawn label corrected: the key hangs at one of two spots picked at random each game, not by spawn (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_alcatraz_sq.gsc setup_master_key). The spot stays on the Plane tab under \"Where it hangs\": \"Outside the Warden’s Office, near the Citadel entrance\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Outside the office, near the Citadel entrance",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead"
+    ],
+    "reason": "Same spot on the Plane tab under \"Where it hangs\": \"Outside the Warden’s Office, near the Citadel entrance\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Afterlife doorway",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: travel instruction removed. The Plane tab keeps the action: \"In Afterlife, shock the power panel beside the key and it drops to the floor.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Shock the generator",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead"
+    ],
+    "reason": "Corrected: the key is lowered by its pulley power panel, not a generator (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_alcatraz_sq.gsc key_pulley). Plane tab: \"In Afterlife, shock the power panel beside the key and it drops to the floor.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Pick up the key",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead"
+    ],
+    "reason": "Folded into the Plane tab line \"In Afterlife, shock the power panel beside the key and it drops to the floor.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Plane + Bridge Trips",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "Page heading renamed \"Plane and bridge trips\".",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "Build Icarus once, then use the refuel cycle to make the three required trips without digging through the rest of the quest.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "Page intro. Its facts stay on the Plane tab: the five parts table, \"Every trip (the codes need three)\" and the fuel-can lines.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "5 plane parts",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "Summary chip; the panel is titled \"Five plane parts\" and lists all five.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "3 bridge trips",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "Summary chip; the Bridge trips panel says \"Every trip (the codes need three)\".",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "Afterlife setup",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "Summary chip with no instruction of its own; each Afterlife action is in the parts table.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "Run note",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "Label of the co-op note, which stays under the parts table.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "In co-op, each player can carry only one plane part at a time. Place parts on the rooftop plane as you collect them.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "Kept under the parts table: \"In co-op, each player can carry only one plane part at a time — place parts as you collect them.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Get the Warden's Key",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "Section title renamed \"Warden’s Key\" (Plane tab panel and main guide step 1).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "Locate the key above either the Cafeteria entrance or the Warden’s Office, then use Afterlife to lower it.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "Plane tab, Warden’s Key panel: \"Where it hangs\" lists both spots, then \"In Afterlife, shock the power panel beside the key and it drops to the floor.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Cafeteria spawn: the key hangs above the Cafeteria / Showers entrance.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "The spot is kept on the Plane tab (\"Above the Cafeteria / Showers entrance\"); the spawn link is corrected: the key hangs at one of two spots picked at random each game, not by spawn (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_alcatraz_sq.gsc setup_master_key).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Warden's Office spawn: the key hangs outside the office near the Citadel entrance.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "The spot is kept on the Plane tab (\"Outside the Warden’s Office, near the Citadel entrance\"); the spawn link is corrected: the key hangs at one of two spots picked at random each game, not by spawn (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_alcatraz_sq.gsc setup_master_key).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Enter the nearby Afterlife doorway and shock the highlighted generator so the key lowers to the floor.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "Plane tab: \"In Afterlife, shock the power panel beside the key and it drops to the floor.\" Travel removed (Bryen 2026-12-03 Guide Writing Standard); generator corrected to the key's pulley power panel (zm_alcatraz_sq.gsc key_pulley).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Collect the five Icarus parts, place them on the rooftop plane, then fly to the Golden Gate Bridge for the first time.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "Main guide steps 2 and 3: \"Collect the five Icarus parts and place each one on the rooftop plane.\" then \"Board the plane …\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Uniforms — Showers / laundry: unlock the washer area with the Warden’s Key, power the machine in Afterlife, start the wash, survive the lockdown, then collect the part.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "Same actions in the Plane tab parts table (Uniforms — Showers); the lockdown now has its real length, 30 seconds (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_alcatraz_sq.gsc dryer_trigger_thread).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Rigging — Citadel Tunnels: unlock the number panel, read the three glowing numbers while in Afterlife, enter them on the panel, then collect the lowered elevator part.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "Same actions in the Plane tab parts table (Rigging — Citadel Tunnels), plus the 60-second pickup window (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_alcatraz_sq_nixie.gsc n_countdown).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Tanks — Docks: unlock the outer gate with the Warden’s Key and use the Afterlife voltmeter to open the inner gate to the tanks.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "Same actions in the Plane tab parts table (Tanks — Docks).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Engine — Warden's Office: shock all three generators in the Docks generator room to disable the electrified office gate, then collect the engine.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "Same actions in the Plane tab parts table (Engine — Warden’s Office), plus the key door that only opens after the generators (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_alcatraz_sq.gsc generator_challenge_completed).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Control Valve — Infirmary: use the Warden’s Key on the glowing green case near the Cerberus head / roof access.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "Same location and action in the Plane tab parts table (Control Valve — Infirmary): \"Unlock the glowing green case (near the Cerberus head / roof access) with the key.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Roof access: from the Infirmary, enter Afterlife, take the blue doorway to the roof, and shock the roof-door voltmeter.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "Same actions in the Plane tab parts table (Roof door): \"In Afterlife, take the Infirmary doorway up and shock the voltmeter by the roof door.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "First Bridge Trip",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "Section title; the trip is main guide step 3 (\"First bridge trip\") and the Plane tab Bridge trips panel.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "Take the completed plane to the Golden Gate Bridge, use Pack-a-Punch if needed, then return to Alcatraz on the electric chairs.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: repeated the step goal. Plane tab sequence: \"Board the plane\" → \"Bridge (Pack-a-Punch)\" → \"Electric chairs back\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Brutus can spawn on the bridge, so clear enough space to use Pack-a-Punch and the chairs safely.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "The fact stays on the Plane tab (\"Brutus can spawn on the bridge.\"); the advice clause is cut (Bryen 2026-12-03 Guide Writing Standard: concise).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Second Bridge Trip",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "Section title; the trip is main guide step 5 (\"Second bridge trip\") and the Plane tab Bridge trips panel.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "Refuel the plane, make the second bridge round-trip, then return to Alcatraz and prepare fuel for trip three.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "Main guide step 5: \"Fly to the bridge and back, then advance a round so the fuel cans respawn.\"; Plane tab: \"From the second trip on, the plane needs all five fuel cans.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "After returning, advance the round so the five fuel cans repopulate at the plane-part locations.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "Main guide step 5 (\"advance a round so the fuel cans respawn\") + Plane tab (\"the five fuel cans replace the plane parts on the following round\").",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Keep Hell's Retriever equipped because the skull and spoon steps require it.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: redundant. The skull and spoon steps each name Hell’s Retriever as the weapon to throw.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Third Bridge Trip",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "Section title; the trip is main guide step 8 (\"Third bridge trip\") and the Plane tab Bridge trips panel.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "Refuel the plane and complete the third bridge round-trip. The Citadel number panel can now unlock the final story sequence.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "Main guide step 8: \"Fly to the bridge and back. With the spoon and the Blundergat taken, the Citadel number panel starts cycling.\" (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_prison_sq_final.gsc stage_one).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "After returning, the Citadel number panel should be cycling rapidly; if it is not, confirm that all three bridge round-trips are complete.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "reason": "The Ending tab states the full condition instead: \"The panel starts cycling once three bridge trips are done and the spoon and the Blundergat are taken.\" (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_prison_sq_final.gsc stage_one).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Hell's Retriever + Skulls + Spoons",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/retriever-skulls"
+    ],
+    "reason": "Page heading renamed \"Hell’s Retriever, skulls and spoon\".",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "Feed the three Cerberus heads, collect Hell's Retriever, use it to grab the five blue skulls, then complete the two required spoon pickups.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/retriever-skulls"
+    ],
+    "reason": "Page intro. Each part is its own panel on the Retriever tab: Cerberus heads, Five blue skulls, The spoon.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "3 Cerberus heads",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/retriever-skulls"
+    ],
+    "reason": "Summary chip; the Cerberus heads panel lists the three heads.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "5 blue skulls",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/retriever-skulls"
+    ],
+    "reason": "Summary chip; the panel is titled \"Five blue skulls\" and lists all five.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "2 spoons",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/retriever-skulls"
+    ],
+    "reason": "Summary chip; the spoon panel walks both spoons: shock the one on the floor in Afterlife, then take the Cafeteria table spoon.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "Refuel + Unlock Hell's Retriever",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/retriever-skulls"
+    ],
+    "reason": "Section title; main guide step 4 is \"Refuel + Hell’s Retriever\" and the Retriever tab panel is \"Cerberus heads\".",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "Collect the five fuel cans while feeding all three Cerberus heads with six zombie souls each.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/retriever-skulls"
+    ],
+    "reason": "Same facts in main guide step 4: \"Bring five fuel cans to the plane and feed each Cerberus head six souls, then take Hell’s Retriever.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Fuel cans respawn at or near the original plane-part locations; return all five to the rooftop plane before the next trip.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/retriever-skulls"
+    ],
+    "reason": "Plane tab: \"After returning to the prison, the five fuel cans replace the plane parts on the following round.\" and \"From the second trip on, the plane needs all five fuel cans.\" (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_alcatraz_sq.gsc).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Feed the Cerberus heads in the Broadway Cell Block, the Infirmary, and the Docks.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/retriever-skulls"
+    ],
+    "reason": "Retriever tab, Cerberus heads list: Broadway Cell Block / Infirmary / Docks.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "After all three heads disappear, collect Hell's Retriever from the opened alcove in the Citadel Tunnels between the Showers and the spiral staircase.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/retriever-skulls"
+    ],
+    "reason": "Retriever tab, \"Then pick it up\": \"Hell’s Retriever — Citadel Tunnels alcove, between the Showers and the spiral staircase\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Collect the Five Blue Skulls",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/retriever-skulls"
+    ],
+    "reason": "Section title renamed \"Five blue skulls\".",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "Use Hell's Retriever to collect all five hidden skulls and spawn the free Blundergat in the Warden's Office.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/retriever-skulls"
+    ],
+    "reason": "Bryen 2026-12-03 Guide Writing Standard: repeated the step goal; same facts in main guide step 6 and on the Retriever tab.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Cell Block / Library: inside the toilet of the open cell.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/retriever-skulls"
+    ],
+    "reason": "Retriever tab, Five blue skulls table: \"Cell Block / Library — Toilet of the open cell\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Docks: on the third wooden pier pillar.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/retriever-skulls"
+    ],
+    "reason": "Retriever tab, Five blue skulls table: \"Docks — Third wooden pier pillar\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Juggernog: on the lamp post outside the perk area.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/retriever-skulls"
+    ],
+    "reason": "Retriever tab, Five blue skulls table: \"Juggernog — Lamp post outside the perk\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Rooftop: on the far edge behind the plane.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/retriever-skulls"
+    ],
+    "reason": "Retriever tab, Five blue skulls table: \"Rooftop — Far edge behind the plane\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Outside the Warden's Office: on the power-line pole visible from the office window.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/retriever-skulls"
+    ],
+    "reason": "Retriever tab, Five blue skulls table: \"Outside the Warden’s Office — Power-line pole, seen from the office window\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "The skulls are visible in Afterlife, but collect them while alive by throwing Hell’s Retriever through their positions.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/retriever-skulls"
+    ],
+    "reason": "Retriever tab: \"Throw Hell’s Retriever through each skull.\" + \"Skulls show in Afterlife, but collect them while alive.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Collect the Required Spoons",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/retriever-skulls"
+    ],
+    "reason": "Section title renamed \"The spoon\".",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "Use Hell's Retriever on the poster outside the Warden's Office, shock the hidden spoon in Afterlife, then retrieve the cafeteria spoon.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/retriever-skulls"
+    ],
+    "reason": "Main guide step 7 and the Retriever tab spoon sequence (poster with Hell’s Retriever, Hell’s Redeemer or a frag grenade → shock the spoon in Afterlife → Hell’s Retriever at the Cafeteria table spoon).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Throw Hell’s Retriever at the poster in the cell row near the Warden’s Office to reveal the Afterlife symbol and doorway.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/retriever-skulls"
+    ],
+    "reason": "Retriever tab: \"Hit the poster in the cell near the Warden’s Office with Hell’s Retriever, Hell’s Redeemer or a frag grenade.\" then \"go through the doorway it opens\" (weapons: Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead), zm_prison_spoon.gsc).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Enter Afterlife through the revealed blue doorway and shock the spoon on the floor until it disappears and you hear the laugh.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/retriever-skulls"
+    ],
+    "reason": "Retriever tab: \"In Afterlife, go through the doorway it opens and shock the spoon on the floor until it vanishes and you hear a laugh.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "At the Cafeteria window, throw Hell’s Retriever at the spoon on the table to collect it and finish the required spoon step.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/retriever-skulls"
+    ],
+    "reason": "Retriever tab: \"From the Cafeteria window, throw Hell’s Retriever at the spoon on the table (back left).\" (\"back left\": ee/mob-of-the-dead.md, CoD Wiki).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Afterlife Codes + Audio Trail",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/codes"
+    ],
+    "reason": "Page heading; the Codes tab merged into the Ending tab (\"Codes and the ending\"), which keeps both panels.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "After the third bridge trip, enter all four prisoner numbers in Afterlife and follow the black-and-white audio trail back through Alcatraz.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/codes"
+    ],
+    "reason": "Page intro. Ending tab: the panel condition (three bridge trips, spoon, Blundergat), the four numbers, \"the screen turns black and white\", then the Audio trail.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "101 · 386 · 872 · 481",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/codes"
+    ],
+    "reason": "The four numbers are now four large tiles (101 / 386 / 872 / 481) on the Ending tab and in main guide step 9.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Any code order",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/codes"
+    ],
+    "reason": "Ending tab: \"Enter all four numbers, in any order.\" and main guide step 9 \"… in any order.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "5 audio pickups",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/codes"
+    ],
+    "reason": "Summary chip; the Audio trail panel numbers all five headphones.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "Code rule",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/codes"
+    ],
+    "reason": "Label; the rule itself stays in the Afterlife codes panel.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "All four numbers must be accepted, but they do not have to be entered in a specific order or in one Afterlife session.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/codes"
+    ],
+    "reason": "Ending tab: \"Enter all four numbers, in any order.\" and \"You may split the four numbers across more than one Afterlife session if needed.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Enter the Afterlife Codes",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/codes"
+    ],
+    "reason": "Section title renamed \"Afterlife codes\".",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "In Afterlife, enter all four prisoner numbers: 101, 386, 872, and 481. They do not need to be entered in a specific order.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/codes"
+    ],
+    "reason": "Main guide step 9: \"In Afterlife, shock the number tubes to enter 101, 386, 872 and 481, in any order.\" (zm_prison_sq_final.gsc, Black Ops II).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Listen for the narration to finish before following the headphone pickups.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/codes"
+    ],
+    "reason": "Ending tab, Audio trail: \"The first recording plays by itself. Each headphone appears when the last recording ends.\" (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_prison_sq_final.gsc stage_two).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Follow the Audio Trail",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/codes"
+    ],
+    "reason": "Section title renamed \"Audio trail\".",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "Collect all five headphone pickups in order from the Citadel Tunnels toward the rooftop, listening to each recording before the next appears.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/codes"
+    ],
+    "reason": "Main guide step 10 (\"Collect the five headphones in order, listening to each recording before the next appears.\") + the numbered Audio trail table, Citadel Tunnels first, roof last.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Citadel Tunnels: staircase leading up from the spiral staircase.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/codes"
+    ],
+    "reason": "Ending tab, Audio trail table: \"1 Citadel Tunnels — Stairs up from the spiral staircase\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Double Tap: the room around the perk on the route back toward the Cell Blocks.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/codes"
+    ],
+    "reason": "Ending tab, Audio trail table: \"2 Double Tap — The room around the perk\"; the route clause is travel (Bryen 2026-12-03 Guide Writing Standard).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Cell Blocks: the walkway between the Warden's Office and Cafeteria.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/codes"
+    ],
+    "reason": "Ending tab, Audio trail table: \"3 Cell Blocks — Walkway, Warden’s Office ↔ Cafeteria\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Infirmary: near the entrance from the upper Cell Blocks.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/codes"
+    ],
+    "reason": "Ending tab, Audio trail table: \"4 Infirmary — By the upper Cell Blocks entrance\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Roof access: the staircase / doorway leading onto the rooftop.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/codes"
+    ],
+    "reason": "Ending tab, Audio trail table: \"5 Roof access — Stairs / doorway onto the roof\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Final Afterlife Flight",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/final-step"
+    ],
+    "reason": "Section title, now \"Final Afterlife flight\" (main guide step 11 and the Ending tab panel).",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "Once the code and audio sequence is complete, the rooftop plane becomes the final trigger. No fuel is required for this flight.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/final-step"
+    ],
+    "reason": "Main guide step 11: \"In Afterlife, use the rooftop plane. No fuel needed; …\" and the Ending tab flight panel.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Co-op required",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/final-step"
+    ],
+    "reason": "Summary chip; the flight panel says \"Needs 2+ players, one of them Weasel, and nobody downed.\"",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "Weasel showdown",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/final-step"
+    ],
+    "reason": "Summary chip; the Ending tab panel is titled \"Showdown\".",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "Final requirement",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/final-step"
+    ],
+    "reason": "Label; the requirement stays in the flight panel.",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "This is the point where a solo run stops. The final bridge fight requires multiple players, and a two- or three-player game needs Weasel present.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/final-step"
+    ],
+    "reason": "Before-you-start strip and the flight panel: \"Needs 2+ players, one of them Weasel, and nobody downed.\" (zm_prison_sq_final.gsc, Black Ops II).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Enter Afterlife and interact with the rooftop plane. It does not need fuel; the team is transported to the bridge in Afterlife.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/final-step"
+    ],
+    "reason": "Ending tab flight panel: \"Enter Afterlife → Interact with the plane → Revive on the electric chairs\", \"No fuel and no boarding prompt. The plane crashes on the bridge.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "This final flight cannot be completed solo.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/final-step"
+    ],
+    "reason": "Main guide step 11 and the Ending tab: \"Needs 2+ players, one of them Weasel, and nobody downed.\" (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_prison_sq_final.gsc).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "There is no normal boarding prompt; interact with the plane while in Afterlife.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/final-step"
+    ],
+    "reason": "Ending tab: sequence \"Enter Afterlife\" → \"Interact with the plane\", and \"No fuel and no boarding prompt.\"",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Revive yourselves from the electric chairs on the bridge to begin the final showdown.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/final-step"
+    ],
+    "reason": "Ending tab: \"The plane crashes on the bridge.\" and the flight sequence ends \"Revive on the electric chairs\"; the Showdown panel follows.",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Break or Continue the Cycle",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/final-step"
+    ],
+    "reason": "Section title, now main guide step 12 \"Break or continue the cycle\".",
+    "spec": "decision:ee-shapes-guide-all-maps:2026-11-17 (max 5 tabs, quick reference) + Bryen 2026-12-03 Guide Writing Standard"
+  },
+  {
+    "text": "The final fight is Weasel versus the other mobsters. Weasel wins by killing the others; the others win by killing Weasel.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/final-step"
+    ],
+    "reason": "Main guide step 12 (\"Weasel against the other mobsters.\") + Ending tab table (\"Weasel kills the others — The cycle is broken\" / \"The others kill Weasel — The cycle continues\").",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "Weasel is ignored by the zombies during the showdown and has increased durability to offset being outnumbered.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/final-step"
+    ],
+    "reason": "Ending tab, now with the real numbers: \"Weasel gets 2,000 health per opponent; everyone else gets 2,000.\" and \"Zombies ignore Weasel.\" (Black Ops II scripts (plutoniummod/t6-scripts, Mob of the Dead): zm_prison_sq_final.gsc).",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
+  },
+  {
+    "text": "If Weasel wins, the cycle is broken; if the other mobsters kill Weasel, the cycle continues.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/final-step"
+    ],
+    "reason": "Ending tab Showdown table: \"Weasel kills the others — The cycle is broken\" / \"The others kill Weasel — The cycle continues\".",
+    "spec": "Bryen 2026-12-03 Guide Writing Standard (D:/Code/_tools/zh-map-briefs/COMMON.md)"
   }
 ]

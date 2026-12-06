@@ -1,4 +1,31 @@
-/* ==== Mob of the Dead module shell ==== */
+/* ==== Mob of the Dead module shell (2026-12-03) ====
+   One colour code for the whole guide, taken from the map's own mechanics (Marked.jsx, Nav.jsx):
+   Afterlife blue = do it in Afterlife, Hell's Retriever red = throw the Retriever, bridge orange = plane trips,
+   gold = the guide itself (title, step numbers, prisoner numbers). Rajdhani throughout, under its own name so
+   Mob's 500 weight never reaches another map's Rajdhani text. */
+@font-face {
+  font-family: 'Mob Guide';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('@fontsource/rajdhani/files/rajdhani-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Mob Guide';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('@fontsource/rajdhani/files/rajdhani-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Mob Guide';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('@fontsource/rajdhani/files/rajdhani-latin-700-normal.woff2') format('woff2');
+}
 
 .mob-module,
 .mob-module *,
@@ -8,13 +35,32 @@
 }
 
 .mob-module {
+  --mob-font: 'Mob Guide', 'Rajdhani', 'Segoe UI', sans-serif;
+  --mob-ink: #f6f0e4;
+  --mob-text: #dde0dd;
+  --mob-muted: #b9c0bf;
+  --mob-gold: #f0b321;
+  --mob-afterlife: #6ccdff;
+  --mob-retriever: #ff6a5b;
+  --mob-bridge: #ff9b47;
+  --mob-panel: rgba(8, 12, 15, 0.92);
+  --mob-line: rgba(246, 240, 228, 0.13);
+  /* Shared pieces (back-to-step link, "I completed this Easter Egg") read these. */
+  --flat-accent: var(--mob-gold);
+  --flat-ink: var(--mob-ink);
+  --flat-text: var(--mob-text);
+  --flat-line: var(--mob-line);
+  --guide-ink: #fff;
+  --guide-muted: #c9cfcd;
+  --guide-accent: var(--mob-gold);
   position: relative;
   min-height: calc(100vh - var(--hub-nav-height));
   display: flex;
   flex-direction: column;
-  color: #fff;
-  font-family: 'Segoe UI', sans-serif;
-  line-height: 1.6;
+  color: var(--mob-text);
+  font-family: var(--mob-font);
+  font-weight: 500;
+  line-height: 1.45;
   overflow-x: hidden;
   isolation: isolate;
 }
@@ -23,13 +69,14 @@
   flex: 1;
   position: relative;
   z-index: 2;
-  width: min(100% - 2rem, 1180px);
+  width: min(100% - 2rem, 76rem);
   max-width: none;
   margin: 0 auto;
   padding: 0;
   overflow: visible;
 }
 
+/* Night Alcatraz behind everything (Bryen's 1.0 background). */
 .mob-module .bg-blur {
   position: fixed;
   inset: var(--hub-nav-height) 0 0;
@@ -43,38 +90,47 @@
 .mob-module .bg-tint {
   position: fixed;
   inset: var(--hub-nav-height) 0 0;
-  background:
-    radial-gradient(circle at 18% 28%, rgba(137, 58, 25, 0.13), transparent 34%),
-    linear-gradient(to bottom, rgba(83, 43, 25, 0.2), rgba(5, 10, 17, 0.54));
+  background: linear-gradient(to bottom, rgba(20, 12, 8, 0.25), rgba(4, 8, 12, 0.6));
   pointer-events: none;
   z-index: -1;
 }
 
 .mob-module h1,
 .mob-module h2,
-.mob-module h3,
-.mob-module h4 {
-  color: #fff;
+.mob-module h3 {
+  font-family: var(--mob-font);
+  color: var(--mob-ink);
 }
 
 .mob-module a {
-  color: #d6dfeb;
+  color: var(--mob-ink);
   text-decoration: none;
-  transition: color 0.2s ease;
 }
 
-.mob-module a:hover {
-  color: #f0b321;
+.mob-module :focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
 }
 
-.mob-module .text-center { text-align: center; }
-.mob-module .mb-sm { margin-bottom: 0.5rem; }
-.mob-module .mb-md { margin-bottom: 1rem; }
-.mob-module .mb-lg { margin-bottom: 2rem; }
+/* The colour code on the words (Marked.jsx). */
+.mob-module .mob-mark {
+  font-weight: 700;
+}
+
+.mob-module .mob-mark--afterlife { color: var(--mob-afterlife); }
+.mob-module .mob-mark--retriever { color: var(--mob-retriever); }
+.mob-module .mob-mark--bridge { color: var(--mob-bridge); }
+
+.mob-module .mob-mark--code {
+  color: var(--mob-gold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+}
+
 
 @media (max-width: 720px) {
   .mob-module .app-main {
-    width: min(100% - 1rem, 680px);
+    width: min(100% - 1.25rem, 46rem);
   }
 
   .mob-module .bg-blur {

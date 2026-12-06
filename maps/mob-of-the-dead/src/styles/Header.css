@@ -1,248 +1,198 @@
+/* Header: Bryen's 1.0 fire-sky painting with the gold title over it and the tabs on a dark rail below. */
 .mob-module .mob-header {
   position: relative;
-  width: 100%;
-  min-height: 88px;
+  z-index: 3;
   overflow: hidden;
-  background-color: #08090c;
-  border-bottom: 1px solid rgba(240, 179, 33, 0.14);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
   isolation: isolate;
+  background: #160a06;
+  border-bottom: 1px solid rgba(240, 179, 33, 0.3);
 }
 
-.mob-module .mob-header::before {
+.mob-module .mob-header__art {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+/* Fire stays bright behind the title; the lower edge darkens into the tab rail. */
+.mob-module .mob-header::after {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 1;
-  background: linear-gradient(90deg, rgba(2, 3, 5, 0.9), rgba(5, 6, 8, 0.34) 52%, rgba(2, 3, 5, 0.86));
-  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(to bottom, rgba(12, 6, 3, 0.18) 0%, rgba(12, 6, 3, 0.42) 52%, rgba(7, 9, 11, 0.9) 74%, rgba(7, 9, 11, 0.94) 100%);
 }
 
-.mob-module .mob-header .header-bg {
-  position: absolute;
-  inset: -6px;
-  width: calc(100% + 12px);
-  height: calc(100% + 12px);
-  object-fit: cover;
-  object-position: center 47%;
-  filter: blur(1px) saturate(0.82) brightness(0.68);
-  transform: scale(1.02);
-  pointer-events: none;
-  user-select: none;
-  z-index: 0;
-}
-
-.mob-module .mob-header .header-content {
-  position: relative;
-  z-index: 2;
-  width: min(1240px, calc(100% - 32px));
-  min-height: 88px;
+.mob-module .mob-header__inner {
+  width: min(100% - 2rem, 76rem);
   margin: 0 auto;
-  padding: 0.45rem 0;
+  padding: 0.85rem 0 0.1rem;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
 }
 
-.mob-module .mob-header__identity {
-  min-width: 0;
-  display: flex;
-  align-items: baseline;
-  gap: 0.7rem;
-  white-space: nowrap;
+.mob-module .mob-header__id {
+  text-align: center;
 }
 
-.mob-module .mob-header .header-content h1 {
+.mob-module .mob-header__title {
   margin: 0;
-  color: #f4efe4;
-  font-size: clamp(1.8rem, 3vw, 2.35rem);
+  font-size: clamp(2.05rem, 1.35rem + 2.1vw, 2.9rem);
+  font-weight: 700;
   line-height: 1;
   letter-spacing: 0.01em;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 16px rgba(240, 179, 33, 0.16);
+  color: var(--mob-gold);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.55), 0 0 22px rgba(0, 0, 0, 0.55);
 }
 
-.mob-module .mob-header .header-content small {
-  color: #d7c8ad;
-  font-size: 0.82rem;
+.mob-module .mob-header__ee {
+  margin: 0.3rem 0 0;
+  font-size: 1.0625rem;
   font-weight: 600;
-  letter-spacing: 0.03em;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: #f7e9d2;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
 }
 
-.mob-module .mob-header .header-content nav {
-  margin: 0;
+/* Tabs: plain words with a bar in the colour of the mechanic each tab covers. */
+.mob-module .mob-tabs {
+  width: 100%;
+  margin-top: 0.45rem;
 }
 
-.mob-module .mob-header .header-content nav ul {
+.mob-module .mob-tabs__row {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.35rem;
-  list-style: none;
+  gap: 0.15rem;
+  margin: 0;
   padding: 0;
-  margin: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.mob-module .mob-header .header-content nav li {
-  display: flex;
-}
-
-.mob-module .mob-header .header-content nav a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 32px;
-  padding: 0.3rem 0.62rem;
-  border: 1px solid rgba(240, 179, 33, 0.12);
-  border-radius: 999px;
-  background: rgba(2, 4, 6, 0.52);
-  color: #e8e0d3;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-}
-
-.mob-module .mob-header .header-content nav a::after {
+.mob-module .mob-tabs__row::-webkit-scrollbar {
   display: none;
 }
 
-.mob-module .mob-header .header-content nav a:hover,
-.mob-module .mob-header .header-content nav a.active {
-  color: #ffd75a;
-  border-color: rgba(240, 179, 33, 0.38);
-  background: rgba(59, 29, 11, 0.62);
+/* Centred while it fits; auto margins drop to 0 when the row overflows, so the first tab stays reachable. */
+.mob-module .mob-tabs__row > li:first-child { margin-left: auto; }
+.mob-module .mob-tabs__row > li:last-child { margin-right: auto; }
+
+.mob-module .mob-tab {
+  --tone: var(--mob-gold);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1.05rem;
+  color: #ece6db;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 0.15s ease;
 }
 
-@media (max-width: 760px) {
-  .mob-module .mob-header {
-    min-height: 0;
-  }
-
-  .mob-module .mob-header .header-content {
-    width: min(100% - 20px, 680px);
-    min-height: 0;
-    padding: 0.65rem 0;
-    flex-direction: column;
-    text-align: center;
-    gap: 0.45rem;
-  }
-
-  .mob-module .mob-header__identity {
-    white-space: normal;
-    justify-content: center;
-  }
-
-  .mob-module .mob-header .header-content nav ul {
-    justify-content: center;
-  }
+.mob-module .mob-tab::after {
+  content: '';
+  position: absolute;
+  left: 1.05rem;
+  right: 1.05rem;
+  bottom: 7px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--tone);
+  opacity: 0.6;
+  transform: scaleX(0.32);
+  transform-origin: left center;
+  transition: transform 0.18s ease, opacity 0.18s ease;
 }
 
-/* Phones: title on one baseline row and the nav as a single swipeable row of 44px pills,
-   instead of a stacked title plus a two-column pill grid. */
-@media (max-width: 520px) {
-  .mob-module .mob-header .header-content {
-    width: 100%;
-    gap: 0.4rem;
-    padding: 0.55rem 0 0.5rem;
-  }
+.mob-module .mob-tab--bridge { --tone: var(--mob-bridge); }
+.mob-module .mob-tab--retriever { --tone: var(--mob-retriever); }
+.mob-module .mob-tab--afterlife { --tone: var(--mob-afterlife); }
 
-  .mob-module .mob-header__identity {
-    display: flex;
-    gap: 0.5rem;
-    padding-inline: 0.75rem;
-  }
+.mob-module .mob-tab:hover { color: #fff; }
 
-  .mob-module .mob-header .header-content h1 {
-    font-size: 1.55rem;
-  }
-
-  .mob-module .mob-header .header-content nav {
-    width: 100%;
-  }
-
-  .mob-module .mob-header .header-content nav ul {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    padding: 2px 0.75rem;
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    scrollbar-width: none;
-    /* Fade only the edge with more links past it (zh-edge-fade, shared/ui/tokens.css). */
-    --zh-fade: 2rem;
-    --zh-fade-end: var(--zh-fade);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--zh-fade-start), #000 calc(100% - var(--zh-fade-end)), transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 var(--zh-fade-start), #000 calc(100% - var(--zh-fade-end)), transparent);
-  }
-
-  @supports (animation-timeline: scroll()) {
-    .mob-module .mob-header .header-content nav ul {
-      --zh-fade-end: 0px;
-      animation: zh-edge-fade linear both;
-      animation-timeline: scroll(self inline);
-    }
-  }
-
-  .mob-module .mob-header .header-content nav ul::-webkit-scrollbar {
-    display: none;
-  }
-
-  .mob-module .mob-header .header-content nav li {
-    flex: 0 0 auto;
-  }
+.mob-module .mob-tab:hover::after {
+  transform: scaleX(1);
+  opacity: 0.85;
 }
 
-/* Touch layouts get full-size tap targets. */
-@media (max-width: 760px), (pointer: coarse), (max-height: 500px) and (orientation: landscape) {
-  .mob-module .mob-header .header-content nav a {
-    min-height: 44px;
-    padding-inline: 0.85rem;
-    font-size: 0.8rem;
+.mob-module .mob-tab[aria-current='page'] { color: var(--tone); }
+
+.mob-module .mob-tab[aria-current='page']::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.mob-module .mob-tab:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -4px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mob-module .mob-tab,
+  .mob-module .mob-tab::after { transition: none; }
+}
+
+@media (max-width: 600px) {
+  .mob-module .mob-header__inner {
+    width: min(100% - 1.25rem, 46rem);
+    padding-top: 0.8rem;
+  }
+
+  .mob-module .mob-header__ee { font-size: 1rem; }
+  .mob-module .mob-tabs { margin-top: 0.35rem; }
+
+  .mob-module .mob-tab {
+    min-height: 46px;
+    padding: 0 0.8rem;
+    font-size: 1.0625rem;
+  }
+
+  .mob-module .mob-tab::after {
+    left: 0.8rem;
+    right: 0.8rem;
   }
 }
 
-.mob-module .mob-header .header-content nav a:focus-visible {
-  outline: 2px solid #ffd75a;
-  outline-offset: -2px;
-}
-
-/* Landscape phones: identity and nav on one compact row. */
-@media (max-height: 500px) and (orientation: landscape) {
-  .mob-module .mob-header,
-  .mob-module .mob-header .header-content {
-    min-height: 0;
+/* Phone landscape: title and tabs share one row, so the steps start on the first screen. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .mob-module .mob-header::after {
+    background: linear-gradient(to right, rgba(7, 9, 11, 0.55), rgba(7, 9, 11, 0.82));
   }
 
-  .mob-module .mob-header .header-content {
+  .mob-module .mob-header__inner {
     flex-direction: row;
-    padding: 0.35rem 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.3rem 0;
   }
 
-  /* The identity keeps its full width (it used to shrink and slide under the tabs); the tab row takes the rest and scrolls. */
-  .mob-module .mob-header__identity {
+  .mob-module .mob-header__id {
     flex: 0 0 auto;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.1rem;
-    padding-inline: 0;
-    white-space: nowrap;
     text-align: left;
   }
 
-  .mob-module .mob-header .header-content nav {
+  .mob-module .mob-header__title { font-size: 1.6rem; }
+  .mob-module .mob-header__ee { margin-top: 0.1rem; font-size: 0.95rem; }
+
+  .mob-module .mob-tabs {
+    width: auto;
     min-width: 0;
+    margin: 0;
   }
 
-  .mob-module .mob-header .header-content h1 {
-    font-size: 1.4rem;
-  }
-
-  .mob-module .mob-header .header-content nav ul {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    padding-block: 2px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
+  .mob-module .mob-tabs__row > li:first-child { margin-left: 0; }
+  .mob-module .mob-tabs__row > li:last-child { margin-right: 0; }
 }

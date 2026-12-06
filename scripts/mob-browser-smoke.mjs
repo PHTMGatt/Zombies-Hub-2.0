@@ -1,6 +1,6 @@
 import './smoke-ready.mjs'; // first: waits for the app to render after each navigation
 import { chromium } from 'playwright';
-import { stepDetails, visibleTitle } from './smoke-helpers.mjs';
+import { visibleTitle } from './smoke-helpers.mjs';
 import assert from 'node:assert/strict';
 import { mainSteps } from './smoke-contract.mjs';
 import fs from 'node:fs/promises';
@@ -9,6 +9,7 @@ const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
 const reportUrl = new URL('./artifacts/browser-smoke.json', new URL('../', import.meta.url));
 import { VIEWPORTS } from './smoke-viewports.mjs';
 const results = [];
+const GUIDE = '/maps/mob-of-the-dead';
 
 const assertNoHorizontalOverflow = async (page, route) => {
   const { scrollWidth, clientWidth } = await page.evaluate(() => ({
@@ -42,32 +43,37 @@ const assertBackgroundLoaded = async (page, route) => {
   assert(loaded, `${route} failed to load Mob background image`);
 };
 
+// The three specialist tabs (Bryen 2026-11-17: no Step details; the how-to lives here). Counts and timers
+// were checked against the Black Ops II scripts (see maps/mob-of-the-dead/src/data/stepDetails.js).
 const guides = [
   {
-    route: '/maps/mob-of-the-dead/plane',
-    heading: 'Plane + Bridge Trips',
-    required: [/Control Valve/i, /Infirmary/i, /Citadel Tunnels/i],
+    route: `${GUIDE}/plane`,
+    heading: 'Plane and bridge trips',
+    required: [/Control Valve/i, /Infirmary/i, /Citadel Tunnels/i, /survive 30 seconds/i, /within 60 seconds/i, /60 seconds after the crash/i],
   },
   {
-    route: '/maps/mob-of-the-dead/retriever-skulls',
-    heading: "Hell's Retriever + Skulls + Spoons",
-    required: [/Broadway Cell Block/i, /Citadel Tunnels/i, /third wooden pier pillar/i, /Cafeteria/i],
+    route: `${GUIDE}/retriever-skulls`,
+    heading: /Hell.s Retriever, skulls and spoon/,
+    required: [/Kill six zombies next to each head/i, /Broadway Cell Block/i, /Citadel Tunnels/i, /third wooden pier pillar/i, /Free Blundergat/i, /Cafeteria/i],
   },
   {
-    route: '/maps/mob-of-the-dead/codes',
-    heading: 'Afterlife Codes + Audio Trail',
-    required: [/101/, /386/, /872/, /481/, /walkway between the Warden's Office and Cafeteria/i],
+    route: `${GUIDE}/ending`,
+    heading: 'Codes and the ending',
+    required: [/\b101\b/, /\b386\b/, /\b872\b/, /\b481\b/, /any order/i, /Walkway, Warden.s Office ↔ Cafeteria/i, /No fuel/i, /2,000 health per opponent/i],
   },
-  {
-    route: '/maps/mob-of-the-dead/final-step',
-    heading: 'Final Afterlife Flight',
-    required: [/does not need fuel/i, /Weasel/i],
-  },
+];
+
+// Old addresses (1.0 tabs, the removed Step details tab) still land on the fact's new home.
+const redirects = [
+  [`${GUIDE}/spoon`, `${GUIDE}/retriever-skulls`, ''],
+  [`${GUIDE}/codes`, `${GUIDE}/ending`, ''],
+  [`${GUIDE}/final-step`, `${GUIDE}/ending`, ''],
+  [`${GUIDE}/step-details#step-9`, GUIDE, '#codes'],
 ];
 
 const browser = await chromium.launch({ headless: true });
 try {
-  for (const { name: viewportName, width, height } of VIEWPORTS) {
+  for (const { width, height } of VIEWPORTS) {
     const context = await browser.newContext({ viewport: { width, height } });
     const page = await context.newPage();
     const errors = [];
@@ -79,35 +85,40 @@ try {
       assert(response?.ok(), `${guide.route} returned ${response?.status()}`);
       assert.equal(errors.length, 0, `${guide.route} page errors: ${errors.join('; ')}`);
       await page.getByRole('heading', { name: guide.heading, level: 2 }).waitFor();
-      const text = await page.locator('.mob-section-page').innerText();
+      const text = await page.locator('.mob-tab-page').innerText();
       for (const required of guide.required) assert.match(text, required, `${guide.route} is missing ${required}`);
+      assert.doesNotMatch(text, /Step details/i, `${guide.route} still mentions Step details`);
       await assertImagesLoaded(page, guide.route);
       await assertBackgroundLoaded(page, guide.route);
       await assertNoHorizontalOverflow(page, guide.route);
       results.push({ width, route: guide.route, passed: true });
     }
 
-    // The guide is one sequence: 12 steps in order, the codes and audio trail readable without any clicks.
+    // The Ending tab shows the four prisoner numbers as one readable row, no clicks.
+    const numbers = await page.locator('.mob-codes li').allInnerTexts();
+    assert.deepEqual(numbers.map(number => number.trim()), ['101', '386', '872', '481'], 'Ending tab lists the four prisoner numbers');
+
+    // The guide is one sequence: 12 steps in order, the codes readable on the main guide itself.
     errors.length = 0;
-    await page.goto(`${base}/maps/mob-of-the-dead`, { waitUntil: 'networkidle' });
+    await page.goto(`${base}${GUIDE}`, { waitUntil: 'networkidle' });
     await mainSteps(page).first().waitFor();
     assert.equal(await mainSteps(page).count(), 12, 'Mob guide should list 12 steps');
     assert.equal(await visibleTitle(page.locator('#codes :is(h2, h3)')), 'Afterlife codes');
-    // The codes and the audio trail live on the Step details tab (flat main guide).
-    const codesText = await (await stepDetails(page, base, '/maps/mob-of-the-dead', 'codes')).innerText();
-    for (const code of ['101', '386', '872', '481']) assert.match(codesText, new RegExp(`\\b${code}\\b`), `Afterlife codes step shows ${code}`);
-    assert.match(await (await stepDetails(page, base, '/maps/mob-of-the-dead', 'audio')).innerText(), /walkway, Warden.s Office ↔ Cafeteria/i);
-    await page.goto(`${base}/maps/mob-of-the-dead`, { waitUntil: 'networkidle' });
+    const codesLine = await page.locator('#codes').innerText();
+    for (const code of ['101', '386', '872', '481']) assert.match(codesLine, new RegExp(`\\b${code}\\b`), `Afterlife codes step shows ${code}`);
+    assert.equal(await page.locator('main').getByText(/Step details/i).count(), 0, 'Mob main guide has no Step details links');
     assert.equal(errors.length, 0, `Mob guide page errors: ${errors.join('; ')}`);
-    await assertNoHorizontalOverflow(page, '/maps/mob-of-the-dead');
-    results.push({ width, route: '/maps/mob-of-the-dead (step sequence)', passed: true });
+    await assertNoHorizontalOverflow(page, GUIDE);
+    results.push({ width, route: `${GUIDE} (step sequence)`, passed: true });
 
-    errors.length = 0;
-    await page.goto(`${base}/maps/mob-of-the-dead/spoon`, { waitUntil: 'networkidle' });
-    await page.waitForURL('**/maps/mob-of-the-dead/retriever-skulls');
-    assert.equal(errors.length, 0, `legacy Mob spoon route page errors: ${errors.join('; ')}`);
-    assert.equal(new URL(page.url()).pathname, '/maps/mob-of-the-dead/retriever-skulls');
-    results.push({ width, route: '/maps/mob-of-the-dead/spoon → /retriever-skulls', passed: true });
+    for (const [from, to, hash] of redirects) {
+      errors.length = 0;
+      await page.goto(`${base}${from}`, { waitUntil: 'networkidle' });
+      await page.waitForURL((url) => url.pathname === to);
+      assert.equal(errors.length, 0, `${from} page errors: ${errors.join('; ')}`);
+      assert.equal(new URL(page.url()).hash, hash, `${from} should land on ${to}${hash}`);
+      results.push({ width, route: `${from} → ${to}${hash}`, passed: true });
+    }
     await context.close();
   }
 } finally {
