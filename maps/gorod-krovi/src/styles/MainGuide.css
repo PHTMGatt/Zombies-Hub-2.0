@@ -1,214 +1,373 @@
-/* Love and War: a slim intro strip, then the tracked guide directly on the battlefield backdrop
-   (no outer card around it, so the step is never a box inside a box). */
-.gorod-main-guide {
-  width: min(100% - 1.5rem, 1240px);
-  margin: 1rem auto 2rem;
-  color: #fff4ee;
-}
-
-.gorod-run-header {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.85rem 1rem 0.75rem;
-  border-left: 4px solid #ff704d;
-  border-radius: 0 12px 12px 0;
-  background: linear-gradient(90deg, rgba(40, 12, 6, 0.86), rgba(14, 7, 5, 0.6));
-}
-
-.gorod-run-header span {
+/*
+ * Main guide: bold step + one line, then the glance facts. The numbers are the dragon-eye red; the KRONOS
+ * letters sit on little steel wheels; tab links wear their tab's colour. Two balanced columns on desktop.
+ * Overrides the shared plain sequence (shared/guide/guide.css) inside the panel.
+ */
+.gorod-module .gk-guide {
+  --guide-accent: var(--gk-ember);
   display: block;
-  margin-bottom: 0.1rem;
-  color: #ff704d;
-  font-size: 0.7rem;
-  font-weight: 850;
-  letter-spacing: 0.18em;
+  color: var(--gk-bone);
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
-.gorod-run-header h2 {
-  margin: 0;
-  color: #fff1ea;
-  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
-  line-height: 1;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+.gorod-module .flat-guide__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
-.gorod-run-header > p {
-  max-width: 470px;
-  margin: 0;
-  color: #e0c7bd;
-  font-size: 0.92rem;
-  line-height: 1.4;
-  text-align: right;
-}
-
-.gorod-run-alert {
-  margin: 0.6rem 0 0;
-  border-radius: 10px;
-  background: rgba(72, 20, 10, 0.55);
-  color: #e1cbc2;
-  font-size: 0.92rem;
-  line-height: 1.45;
-}
-
-.gorod-run-alert summary {
-  min-height: 44px;
+.gorod-module .gk-before {
+  margin: 0 0 0.4rem;
+  padding: 0 0 0.85rem;
+  list-style: none;
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0 0.85rem;
-  color: #ffb08f;
-  font-weight: 800;
-  cursor: pointer;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.6rem;
+  border-bottom: 1px solid var(--gk-line);
+  color: var(--gk-ash);
+  font-size: 0.95rem;
+}
+
+.gorod-module .gk-before li {
+  position: relative;
+  padding-left: 0.95rem;
+}
+
+.gorod-module .gk-before li::before {
+  content: '';
+  position: absolute;
+  left: 0.1rem;
+  top: 0.6em;
+  width: 5px;
+  height: 5px;
+  background: var(--gk-ember);
+  transform: rotate(45deg);
+}
+
+.gorod-module .gk-steps {
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
-.gorod-run-alert summary::-webkit-details-marker {
-  display: none;
+@media (min-width: 1100px) {
+  .gorod-module .gk-steps {
+    column-count: 2;
+    column-gap: 3.5rem;
+    column-rule: 1px solid var(--gk-line);
+  }
 }
 
-.gorod-run-alert summary::before {
-  content: '▸';
-  transition: transform 0.2s ease;
-}
-
-.gorod-run-alert[open] summary::before {
-  transform: rotate(90deg);
-}
-
-.gorod-run-alert ul {
+.gorod-module .gk-step {
   display: grid;
-  gap: 0.3rem;
-  margin: 0;
-  padding: 0 1rem 0.75rem 2rem;
-}
-
-.gorod-run-alert li {
-  margin: 0;
-}
-
-.gorod-guide {
-  margin-top: 1rem;
-}
-
-/* Gorod theme for the shared step guide: ember on warm charcoal, stencil-cut tags. */
-.gorod-guide .guide {
-  --guide-accent: #ff7a52;
-  --guide-accent-ink: #1b0904;
-  --guide-ink: #fff4ee;
-  --guide-text: #ecdcd5;
-  --guide-muted: #c4aaa0;
-  --guide-surface: rgba(16, 8, 6, 0.8);
-  --guide-surface-2: rgba(255, 112, 77, 0.07);
-  --guide-line: rgba(255, 112, 77, 0.2);
-  --guide-done: #9be27a;
-  --guide-sticky-top: calc(var(--hub-nav-height) + 88px + 0.75rem);
-}
-
-.gorod-guide .guide-step {
-  border-top: 0;
-  background:
-    radial-gradient(ellipse 70% 55% at 100% 0%, rgba(255, 92, 48, 0.14), transparent 70%),
-    var(--guide-surface);
-  box-shadow: inset 0 3px 0 0 #ff704d, 0 18px 40px rgba(0, 0, 0, 0.4);
-}
-
-.gorod-guide .guide-step__meta {
-  letter-spacing: 0.16em;
-}
-
-.gorod-guide .guide-rail__step.is-current {
-  background: linear-gradient(90deg, rgba(255, 92, 48, 0.32), rgba(110, 22, 10, 0.4) 60%, var(--guide-surface));
-  box-shadow: 0 0 18px rgba(255, 92, 48, 0.18);
-}
-
-.gorod-guide .guide-rail__step.is-current .guide-rail__num,
-.gorod-guide .guide-actions__done:not(.is-done) {
-  background: linear-gradient(145deg, #ffb28c, #ff6843);
-}
-
-.gorod-guide .gref-sequence span {
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  gap: 0 0.8rem;
+  padding: 1rem 0 1.05rem;
   border: 0;
-  border-radius: 2px;
-  background: linear-gradient(180deg, rgba(255, 112, 77, 0.26), rgba(120, 30, 14, 0.4));
-  clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
-  padding-inline: 1.15rem;
-  letter-spacing: 0.02em;
+  break-inside: avoid;
+  counter-increment: none;
 }
 
-.gorod-guide .gref-facts > div {
-  border-radius: 0 8px 8px 0;
+.gorod-module .gk-step + .gk-step {
+  border-top: 0;
 }
 
-/* The embedded Valve Solver keeps its own look but sheds the page-level frame. */
-.gorod-guide .gorod-valve-tool.is-compact .gorod-valve-empty,
-.gorod-guide .gorod-valve-tool.is-compact .gorod-valve-solution {
+.gorod-module .gk-step:target {
+  box-shadow: none;
+}
+
+.gorod-module .gk-step__num {
+  padding-top: 0.05rem;
+  color: var(--gk-ember);
+  font-family: var(--gk-display);
+  font-size: 1.95rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.gorod-module .gk-step:target .gk-step__num {
+  text-shadow: 0 0 14px rgba(255, 90, 60, 0.75);
+}
+
+.gorod-module .gk-step__body {
+  min-width: 0;
+}
+
+.gorod-module .gk-step__body > * + * {
   margin-top: 0.6rem;
 }
 
-@media (max-width: 980px) {
-  .gorod-guide .guide {
-    --guide-sticky-top: calc(var(--hub-nav-height) + 100px + 0.75rem);
-  }
+.gorod-module .gk-step__title {
+  margin: 0;
+  color: var(--gk-ink);
+  font-family: var(--gk-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
 }
 
-@media (max-width: 720px) {
-  .gorod-main-guide {
-    width: min(100% - 1rem, 720px);
-    margin-top: 0.6rem;
+.gorod-module .gk-step__body > .gk-step__goal {
+  margin: 0.25rem 0 0;
+  color: var(--gk-bone);
+}
+
+.gorod-module .gk-critical {
+  margin-bottom: 0;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--gk-ember);
+  color: var(--gk-warn);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.gorod-module .gk-ref__label {
+  margin: 0 0 0.3rem;
+  color: var(--gk-ash);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.gorod-module .gk-chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.gorod-module .gk-chips li {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid rgba(239, 231, 220, 0.1);
+  border-radius: 4px;
+  background: rgba(239, 231, 220, 0.06);
+  font-size: 0.93rem;
+}
+
+.gorod-module .gk-facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.2rem 0.9rem;
+  font-size: 0.95rem;
+}
+
+.gorod-module .gk-facts > div {
+  display: contents;
+}
+
+.gorod-module .gk-facts dt {
+  color: var(--gk-ash);
+  font-weight: 700;
+}
+
+.gorod-module .gk-facts dd {
+  margin: 0;
+}
+
+/* Code cylinders: a swatch in the game's terminal colour. */
+.gorod-module .gk-facts .has-tone dt::before {
+  content: '';
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-right: 0.45rem;
+  border-radius: 2px;
+  background: var(--tone);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--tone) 60%, transparent);
+}
+
+.gorod-module .gk-seq {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 0.25rem;
+  font-size: 0.95rem;
+}
+
+/* The chevron ends a line rather than starting the next one when the sequence wraps. */
+.gorod-module .gk-seq li:not(:last-child)::after {
+  content: '›';
+  margin: 0 0.5rem;
+  color: var(--gk-ember);
+  font-weight: 700;
+}
+
+/* An ordered route (the egg): short step in bold, its one detail after it. */
+.gorod-module .gk-route {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.97rem;
+}
+
+.gorod-module .gk-route li::marker {
+  color: var(--gk-ember);
+  font-family: var(--gk-display);
+  font-weight: 700;
+}
+
+.gorod-module .gk-route strong {
+  color: var(--gk-ink);
+  font-weight: 600;
+}
+
+.gorod-module .gk-route__detail {
+  color: var(--gk-ash);
+}
+
+.gorod-module .gk-route__detail::before {
+  content: ' — ';
+}
+
+/* KRONOS on steel letter wheels. */
+.gorod-module .gk-code {
+  margin: 0;
+  display: flex;
+  gap: 0.35rem;
+}
+
+.gorod-module .gk-code span {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.6rem;
+  border: 1px solid rgba(239, 231, 220, 0.16);
+  border-radius: 4px;
+  background: linear-gradient(#2a2623, #161412);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: #fff4ec;
+  font-family: var(--gk-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.gorod-module .gk-how {
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 0;
+  padding-left: 1.1rem;
+  font-size: 0.97rem;
+  list-style-type: disc;
+}
+
+.gorod-module .gk-how li::marker {
+  color: var(--gk-ember);
+}
+
+.gorod-module .gk-note {
+  margin-bottom: 0;
+  color: var(--gk-ash);
+  font-size: 0.9rem;
+}
+
+.gorod-module .gk-tone--valve { --tone: var(--gk-valve); }
+.gorod-module .gk-tone--silver { --tone: var(--gk-silver); }
+.gorod-module .gk-tone--amber { --tone: var(--gk-amber); }
+
+.gorod-module .gk-step__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tone) 8%, transparent);
+  color: var(--gk-ink);
+  font-family: var(--gk-display);
+  font-size: 1.04rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.gorod-module .gk-step__link svg {
+  width: 1.2em;
+  height: 1.2em;
+  color: var(--tone);
+}
+
+.gorod-module .gk-step__link:hover {
+  border-color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 16%, transparent);
+}
+
+.gorod-module .gk-step__link:focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: 2px;
+}
+
+.gorod-module .gk-guide__end {
+  margin-top: 0.6rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--gk-line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.gorod-module .gk-guide__video {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--gk-ember-soft);
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .gorod-module .gk-before {
+    gap: 0.2rem;
+    font-size: 0.9rem;
   }
 
-  .gorod-run-header {
+  .gorod-module .gk-step {
+    grid-template-columns: 1.7rem minmax(0, 1fr);
+    gap: 0 0.55rem;
+    padding: 0.85rem 0 0.9rem;
+  }
+
+  .gorod-module .gk-step__num {
+    font-size: 1.55rem;
+  }
+
+  .gorod-module .gk-step__title {
+    font-size: 1.3rem;
+  }
+
+  /* Long fact names (trophy spots) would squeeze the value column: one line each, name first. */
+  .gorod-module .gk-facts {
     display: block;
-    padding: 0.7rem 0.8rem 0.65rem;
   }
 
-  .gorod-run-header > p {
-    margin-top: 0.3rem;
-    font-size: 0.82rem;
-    text-align: left;
+  .gorod-module .gk-facts > div {
+    display: block;
+    padding: 0.1rem 0;
   }
 
-  .gorod-run-header span {
-    display: none;
+  .gorod-module .gk-facts :is(dt, dd) {
+    display: inline;
   }
 
-  .gorod-run-header h2 {
-    font-size: 1.6rem;
-  }
-
-  .gorod-run-alert {
-    margin-top: 0.4rem;
-  }
-
-  .gorod-guide {
-    margin-top: 0.6rem;
+  .gorod-module .gk-facts dt {
+    margin-right: 0.45rem;
   }
 }
 
-@media (max-height: 500px) and (orientation: landscape) {
-  .gorod-main-guide {
-    margin-top: 0.5rem;
-  }
-
-  .gorod-run-header {
-    padding-block: 0.5rem;
-  }
-
-  .gorod-run-header span {
-    display: none;
-  }
-
-  .gorod-run-header h2 {
-    font-size: 1.4rem;
-  }
-
-  .gorod-run-header > p {
-    font-size: 0.8rem;
-  }
-
-  .gorod-guide .guide {
-    --guide-sticky-top: calc(var(--hub-nav-height) + 58px + 0.5rem);
+@media (prefers-reduced-motion: reduce) {
+  .gorod-module .gk-step__link {
+    transition: none;
   }
 }
