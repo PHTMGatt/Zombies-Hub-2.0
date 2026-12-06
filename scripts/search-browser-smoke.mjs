@@ -112,7 +112,7 @@ try {
       ['waw nacht', '/info/nacht-der-untoten?game=World at War'],
       ['shangri la bo3', '/easter-eggs/shangri-la-chronicles'],
       ['shangri la', '/easter-eggs/shangri-la'],
-      ['gorod step details', '/maps/gorod-krovi/step-details'],
+      ['shadows step details', '/maps/shadows-of-evil/step-details'],
     ]) {
       await page.goto(`${base}/search?q=${encodeURIComponent(query)}`, { waitUntil: 'networkidle' });
       const first = page.locator('.zh-search__results a').first();
