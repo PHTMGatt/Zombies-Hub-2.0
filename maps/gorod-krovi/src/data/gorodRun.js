@@ -121,10 +121,10 @@ export const gorodChallenges = [
 export const gorodBossPhases = [
   {
     title: 'Dragon Phase',
-    summary: 'Activate the arena, survive until Nikolai fires on the dragon, then shoot the exposed weak point with the Ray Gun Mark 3.',
+    summary: 'Activate the arena and survive until Nikolai fires on the dragon. When a wounded weak point opens, focus the Ray Gun Mark 3 on that exposed area.',
     details: [
-      'Keep the shield between you and dragon fire when repositioning.',
-      'Repeat as the dragon lands at each position.',
+      'Keep the shield between you and incoming dragon fire when repositioning.',
+      'Repeat the exposed-weak-point cycle as the dragon lands at its different positions.',
       'After the final weak point is destroyed, the dragon dies and the Nikolai phase begins.',
     ],
     // CoD Wiki (Love and War, read 2026-11-26).
@@ -133,9 +133,9 @@ export const gorodBossPhases = [
   },
   {
     title: 'Nikolai Phase',
-    summary: 'Use In Plain Sight, destroy the mech weak points, then shoot the center when it opens.',
+    summary: 'Use In Plain Sight as the phase begins, destroy the exposed mech weak points, then shoot the center when it opens.',
     details: [
-      'Shoot the lit mech sections and the upper left/right weak points first.',
+      'Focus the lit mech sections and the upper left/right weak points first.',
       'Once those are destroyed, the middle opens for the finishing damage.',
     ],
     // CoD Wiki (Love and War, read 2026-11-26).
