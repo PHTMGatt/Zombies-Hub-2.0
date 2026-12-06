@@ -138,6 +138,7 @@ export const SEARCH_ENTRIES = [
   { map: 'der-eisendrache', kind: 'page', title: 'Side Easter Egg video', to: '/side-easter-eggs/de', keywords: ['side easter egg', 'side ee', 'video'] },
   { map: 'gorod-krovi', kind: 'page', title: 'Side Easter Egg video', to: '/side-easter-eggs/gk', keywords: ['side easter egg', 'side ee', 'video'] },
   { map: 'shadows-of-evil', kind: 'page', title: 'Side Easter Egg video', to: '/side-easter-eggs/soe', keywords: ['side easter egg', 'side ee', 'video'] },
+  { map: 'shadows-of-evil', kind: 'guide', title: 'Apothicon Servant parts + side eggs', to: '/side-easter-eggs/soe', keywords: ['apothicon servant', 'servant', 'xenomatter', 'margwa heart', 'tentacle', 'noir', 'black and white', 'meatballs', 'insanity elementals', 'round skip', 'snakeskin boots', 'song'] },
 
   // Step details tab of each dedicated map that still has one (search-index.test.mjs drops a map's entry once
   // its Step details becomes a redirect: Origins and Revelations went back to their OG pages)

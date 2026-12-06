@@ -7,6 +7,7 @@ import SideEECard from '../components/SideEECard';
 import NotFound from '../../../../shared/ui/NotFound';
 import GuideSteps from '../../../../shared/guide/GuideSteps';
 import { kinoSteps } from '../data/sideEE/Kino';
+import { soeSteps, soeSources } from '../data/sideEE/SOE';
 import '../styles/SideEE/SideEEInfo.css';
 
 const SIDE_EE_META = {
@@ -51,7 +52,23 @@ export default function SideEEInfo() {
               <GuideSteps label="Kino der Toten side Easter Eggs" steps={kinoSteps} />
             </div>
           ) : (
-            entries.map((ee) => (
+            <>
+            {mapKey === 'soe' && (
+              // Side eggs and hidden mechanics as a step list, each checked against two or more guides (SOE.js).
+              <div className="side-ee-info__guide">
+                <GuideSteps label="Shadows of Evil side Easter Eggs" steps={soeSteps} />
+                <p className="side-ee-info__fallback">
+                  Checked against{' '}
+                  {soeSources.map((source, index) => (
+                    <React.Fragment key={source.href}>
+                      {index > 0 && ', '}
+                      <a href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a>
+                    </React.Fragment>
+                  ))}.
+                </p>
+              </div>
+            )}
+            {entries.map((ee) => (
               ee.videoUrl ? (
                 <section key={ee.id} className="side-ee-info__section">
                   <h2 className="side-ee-info__section-title">{ee.title}</h2>
@@ -70,7 +87,8 @@ export default function SideEEInfo() {
               ) : (
                 <SideEECard key={ee.id} title={ee.title} description={ee.description} />
               )
-            ))
+            ))}
+            </>
           )}
 
           <Link to="/side-easter-eggs" className="side-ee-info__back-link">← Back to Side Easter Eggs</Link>
