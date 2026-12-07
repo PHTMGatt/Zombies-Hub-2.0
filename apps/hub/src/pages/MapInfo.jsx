@@ -6,13 +6,13 @@ import mapData from '../data/mapData';
 import { getDedicatedGuideRoute } from '../data/dedicatedGuides';
 import { sameMapSlugs } from '../data/sameMap';
 import { mainEggStatus } from '../data/guideStatus';
+import { canonicalSlug as toCanonicalSlug, mapVariant } from '../data/mapVariant';
 import '../styles/pageStyles/MapInfo.css';
 
 export default function MapInfo() {
   const { slug } = useParams();
   const [searchParams] = useSearchParams();
-  const canonicalSlug = slug.replace(/-chronicles$/, '');
-  const requestedGame = searchParams.get('game') || (slug.endsWith('-chronicles') ? 'Black Ops 3' : null);
+  const canonicalSlug = toCanonicalSlug(slug);
   const info = mapInfo[slug];
 
   if (!info) {
@@ -20,10 +20,7 @@ export default function MapInfo() {
   }
 
   const variants = mapData.filter(m => m.slug === canonicalSlug);
-  const meta = variants.find(m => m.game === requestedGame)
-    || variants[0]
-    || mapData.find(m => m.name === info.name)
-    || {};
+  const meta = mapVariant(mapData, slug, searchParams.get('game'), info.name);
 
   const banner = meta.coverImage || meta.layoutImage;
   const dedicatedRoute = getDedicatedGuideRoute(canonicalSlug);
