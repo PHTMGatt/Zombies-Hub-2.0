@@ -1,7 +1,8 @@
 import React from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, useLocation, useNavigate, Link, Navigate } from 'react-router-dom';
 import sideEEArtwork from '../data/sideEEArtwork';
 import sideEEs from '../data/sideEE';
+import GuideFilm from '../components/GuideFilm';
 import SideEECard from '../components/SideEECard';
 import NotFound from '../../../../shared/ui/NotFound';
 import GuideSteps from '../../../../shared/guide/GuideSteps';
@@ -44,6 +45,17 @@ const SIDE_EE_META = {
 
 export default function SideEEInfo() {
   const { mapKey } = useParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const reference = SIDE_EE_STEPS[mapKey];
+  const requested = location.hash.slice(1) || new URLSearchParams(location.search).get('secret');
+  const selected = reference?.steps.find(step => step.id === requested) ?? reference?.steps[0];
+  const choose = event => {
+    const params = new URLSearchParams(location.search);
+    params.set('secret', event.target.value);
+    navigate({ pathname: location.pathname, search: params.toString(), hash: '' },
+      { replace: true, preventScrollReset: true, state: { inPlaceSelection: true } });
+  };
   const meta = SIDE_EE_META[mapKey];
   const entries = sideEEs[mapKey] || [];
 
@@ -64,12 +76,17 @@ export default function SideEEInfo() {
 
   return (
     <div className="side-ee-info-page">
-      <div className="side-ee-info">
+      <div className={`side-ee-info${reference ? ' side-reference' : ''}`} data-map={mapKey}>
         <div className="side-ee-info__header" style={{ backgroundImage: `url(${meta.artwork.src})`, backgroundPosition: meta.artwork.focus }}>
           <h1 className="side-ee-info__title">{meta.label}</h1>
         </div>
 
         <div className="side-ee-info__body">
+          {reference && <label className="side-reference__picker">Map secret
+            <select value={selected.id} onChange={choose}>
+              {reference.steps.map(step => <option key={step.id} value={step.id}>{step.title}</option>)}
+            </select>
+          </label>}
           {mapKey === 'kino' ? (
             // The reels and radios as a plain step list: every room, reel spot and radio location on the page.
             <div className="side-ee-info__guide">
@@ -77,12 +94,12 @@ export default function SideEEInfo() {
             </div>
           ) : (
             <>
-            {SIDE_EE_STEPS[mapKey] && (
+            {reference && (
               <div className="side-ee-info__guide">
-                <GuideSteps label={`${meta.label} side Easter Eggs`} steps={SIDE_EE_STEPS[mapKey].steps} />
+                <GuideSteps label={`${meta.label} side Easter Eggs`} steps={reference.steps} activeStepId={selected.id} />
                 <p>
                   Checked against{' '}
-                  {SIDE_EE_STEPS[mapKey].sources.map((source, index) => (
+                  {reference.sources.map((source, index) => (
                     <React.Fragment key={source.href}>
                       {index > 0 && ', '}
                       <a href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a>
@@ -96,14 +113,8 @@ export default function SideEEInfo() {
                 <section key={ee.id} className="side-ee-info__section">
                   <h2 className="side-ee-info__section-title">{ee.title}</h2>
                   {ee.description && <p>{ee.description}</p>}
-                  <div className="side-ee-info__video-wrapper">
-                  <iframe
-                    src={ee.videoUrl}
-                    title={ee.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                  </div>
+                  <GuideFilm title={ee.title} artwork={meta.artwork.src}
+                    embedUrl={ee.videoUrl + (ee.videoUrl.includes('?') ? '&' : '?') + 'autoplay=1&playsinline=1'} />
                   <p><a href={youtubeWatchUrl(ee.videoUrl)} target="_blank" rel="noopener noreferrer">Open the walkthrough on YouTube</a> if the embedded video is unavailable.</p>
                 </section>
               ) : (

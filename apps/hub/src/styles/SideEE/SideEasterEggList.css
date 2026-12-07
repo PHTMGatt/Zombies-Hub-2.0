@@ -254,3 +254,14 @@
   .side-runs__link, .side-runs__link img { min-height: 60px; }
   .side-runs__link img { max-height: 72px; }
 }
+.side-runs__picture { position: relative; width: 100%; height: 100%; min-height: 62px; overflow: hidden; background: #0c1115; }
+.side-runs__picture img, .side-ee-card__media img { object-fit: contain; background: #0c1115; }
+.side-runs__link .side-runs__picture img { position: absolute; inset: 0; min-height: 0; max-height: none; width: 100%; height: 100%; }
+.side-ee-card__media .side-art-alternate, .side-runs__picture .side-art-alternate {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  opacity: 0; transition: opacity .22s ease; pointer-events: none;
+}
+.side-ee-card__media .side-art-alternate.is-ready, .side-runs__picture .side-art-alternate.is-ready { opacity: 1; }
+@media(prefers-reduced-motion:reduce) {
+  .side-ee-card__media .side-art-alternate, .side-runs__picture .side-art-alternate { transition: none; }
+}

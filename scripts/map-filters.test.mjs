@@ -26,7 +26,7 @@ test('Easter Egg list filters agree with the badge each card shows', () => {
   for (const [filterId, kind] of Object.entries(byKind)) {
     const shown = applyFilter('easter-eggs', filterId, quests, context).map((map) => map.slug);
     const badged = quests.filter((map) => mainEggStatus(map).kind === kind).map((map) => map.slug);
-    assert.deepEqual(shown, kind === 'tracked' ? [...new Set(badged)] : badged, `${filterId} shows exactly the cards badged ${kind}`);
+    assert.deepEqual(shown, [...new Set(badged)], `${filterId} shows exactly the cards badged ${kind}`);
   }
   const counts = filterCounts('easter-eggs', quests, context);
   assert.equal(counts.all, applyFilter('easter-eggs', 'all', quests, context).length);

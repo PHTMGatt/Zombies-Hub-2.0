@@ -1,3 +1,4 @@
+import { videoGuideRoute } from './guideStatus';
 import { dedicatedGuideSet } from './dedicatedGuides.js';
 
 const fullGuide = map => dedicatedGuideSet.has(map.slug);
@@ -33,10 +34,23 @@ export function groupGuideEditions(maps) {
   return maps.flatMap(map => map.slug !== 'origins' ? [map] : map === editions[0] ? [{ ...chronicles, editions }] : []);
 }
 
+function groupSharedVideos(maps) {
+  const entries = new Map();
+  for (const map of maps) {
+    const video = fullGuide(map) ? null : videoGuideRoute(map);
+    if (!video) { entries.set(map, map); continue; }
+    const first = entries.get(video);
+    if (!first) entries.set(video, map);
+    else entries.set(video, { ...first, videoEditions: [...(first.videoEditions ?? [first]), map] });
+  }
+  return Array.from(entries.values());
+}
+
 export function applyFilter(page, filterId, maps, context) {
   const filter = MAP_FILTERS[page].find(option => option.id === filterId) ?? MAP_FILTERS[page][0];
   const shown = maps.filter(map => filter.matches(map, context));
-  return page === 'easter-eggs' || filter.id === 'full-guides' ? groupGuideEditions(shown) : shown;
+  if (page === 'easter-eggs') return groupSharedVideos(groupGuideEditions(shown));
+  return filter.id === 'full-guides' ? groupGuideEditions(shown) : shown;
 }
 
 export function filterCounts(page, maps, context) {

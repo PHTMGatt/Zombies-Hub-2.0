@@ -157,7 +157,7 @@
 }
 @media(max-width:660px) {
   .zets-module .island-cog-index { gap: .28rem; }
-  .zets-module .island-cog-row { display: grid; align-content: start; padding: 0; }
+  .zets-module .island-cog-row { display: grid; grid-template-columns: minmax(0,1fr); gap: 0; align-content: start; padding: 0; }
   .zets-module .island-cog-row img { position: static; z-index: auto; height: auto; width: 100%; aspect-ratio: 16/9; object-fit: contain; background: #101511; }
   .zets-module .island-cog-row::before { display: none; }
   .zets-module .island-cog-row > span:not(.island-arrow) { padding: .25rem .35rem .35rem; }

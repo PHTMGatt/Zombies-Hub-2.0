@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { IoArrowForward, IoMapOutline, IoSparklesOutline } from 'react-icons/io5';
 import { heroImage, featuredGuides } from '../data/featuredMaps';
-import { groupGuideEditions } from '../data/mapFilters';
+import { applyFilter } from '../data/mapFilters';
 import mapData from '../data/mapData';
 import MapCard from '../components/MapCard';
 import { getDedicatedGuideRoute } from '../data/dedicatedGuides';
@@ -10,7 +10,7 @@ import SearchBox from '../../../../shared/search/SearchBox';
 import '../styles/pageStyles/Home.css';
 
 export default function Home() {
-  const easterEggCount = groupGuideEditions(mapData.filter(map => map.isEasterEgg)).length;
+  const easterEggCount = applyFilter('easter-eggs', 'all', mapData.filter(map => map.isEasterEgg)).length;
   // "Black Ops eras": the World at War originals are indexed too but are not a Black Ops era.
   const gameCount = new Set(mapData.map(map => map.game).filter(game => game.startsWith('Black Ops'))).size;
 

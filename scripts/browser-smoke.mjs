@@ -135,7 +135,9 @@ try {
     const choose = async (name, value) => { await page.getByRole('radio', { name }).click(); await showIs(value); };
     await choose(/Full guides/, 'full-guides');
     await page.waitForURL(/[?&]show=full-guides/);
-    assert.equal(await cards.count(), 8, 'Full guides: the seven full guides (Origins is listed for BO2 and BO3)');
+    assert.equal(await cards.count(), 7, 'Full guides shows one card per quest');
+    assert.equal(await page.locator('.map-editions a[href="/maps/origins/og"]').count(), 1);
+    assert.equal(await page.locator('.map-editions a[href="/maps/origins"]').count(), 1);
     assert((await cards.allTextContents()).every((text) => !/Nacht|Five|TranZit/i.test(text)), 'Full guides hides maps without one');
     await page.reload({ waitUntil: 'networkidle' });
     await showIs('full-guides', 'the link keeps the choice');

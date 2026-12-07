@@ -28,8 +28,11 @@ export default function MapCard({ map, isPreview = true, disableLink = false, to
   const [originalPreview, setOriginalPreview] = useState(false);
   const [decoded, setDecoded] = useState(null);
   const { src, alternate, focus } = mapArtwork(map);
+  const game = map.videoEditions ? map.videoEditions.map(edition => edition.game.replace('Black Ops ', '')).join(' / ') : null;
+  const gameLabel = game ? 'Black Ops ' + game : map.game;
+  const dlcLabel = game ? 'Original & Zombies Chronicles' : map.dlc;
   const original = map.editions?.find(edition => edition.game === 'Black Ops 2');
-  const activeArt = originalPreview && original ? mapArtwork(original).src : hover && alternate;
+  const activeArt = originalPreview && original ? mapArtwork(original).src : hover && (map.videoEditions?.at(-1).layoutImage ?? alternate);
   useEffect(() => {
     if (!activeArt) return;
     let current = true;
@@ -43,7 +46,7 @@ export default function MapCard({ map, isPreview = true, disableLink = false, to
   const detail = badge ?? status?.badge;
   const Wrapper = disableLink ? 'div' : Link;
   const target = to ?? `/info/${map.slug}?game=${encodeURIComponent(map.game)}`;
-  const link = disableLink ? {} : { to: target, 'aria-label': [map.name, map.game, detail].filter(Boolean).join(' — ') };
+  const link = disableLink ? {} : { to: target, 'aria-label': [map.name, gameLabel, detail].filter(Boolean).join(' — ') };
   const card = (
     <Wrapper {...link} ref={cardRef} className={`map-card ${isPreview ? 'preview-card' : 'lore-card'}`}
       data-map={map.slug} data-game={map.game}
@@ -56,11 +59,11 @@ export default function MapCard({ map, isPreview = true, disableLink = false, to
           style={decoded ? { backgroundImage: `url(${decoded})` } : undefined} />
       </div>
       <div className="map-card__meta" aria-hidden="true">
-        <span className="map-game-chip">{map.game}</span>
+        <span className="map-game-chip">{gameLabel}</span>
         {detail && <span className={`map-ee-chip map-ee-chip--${badgeKind ?? status?.kind}`}>{detail}</span>}
       </div>
       <div className="map-info">
-        <div><h2>{map.name}</h2><p className="map-dlc">{map.dlc}</p></div>
+        <div><h2>{map.name}</h2><p className="map-dlc">{dlcLabel}</p></div>
         {!disableLink && !original && <IoArrowForward className="map-card__arrow" aria-hidden="true" />}
       </div>
     </Wrapper>

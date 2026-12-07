@@ -98,6 +98,16 @@ export async function captureSegments(page, route) {
   } else {
     await visitTabs();
   }
+  const secrets = page.getByRole('combobox', { name: 'Map secret', exact: true });
+  if (await secrets.count()) {
+    for (const id of await secrets.locator('option').evaluateAll(options => options.map(option => option.value))) {
+      await secrets.selectOption(id);
+      await page.locator('li.guide-seq__step:visible').filter({ has: page.locator('h3') }).first().waitFor();
+      await page.waitForFunction(value => !document.getElementById(value)?.hidden, id);
+      await collect();
+      await visitTabs();
+    }
+  }
   // Each area exposes its own spot names and timestamps.
   const picks = page.getByRole('group', { name: 'Region', exact: true }).getByRole('button');
   for (let index = 0; index < await picks.count(); index += 1) {
@@ -112,7 +122,7 @@ export async function captureSegments(page, route) {
   }
   // The Origins UI still contains the original staff text; its controls are
   // expandable buttons rather than tab roles, so visit every staff option.
-  const staffOptions = page.locator('main .gref-tabs button[aria-expanded]');
+  const staffOptions = page.locator('main .gref-tabs button[aria-expanded]:visible');
   for (let index = 0; index < await staffOptions.count(); index += 1) {
     await staffOptions.nth(index).evaluate((button) => {
       const disclosure = button.closest('details');

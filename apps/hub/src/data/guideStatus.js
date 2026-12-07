@@ -6,6 +6,11 @@ const hasVideoSlug = (slug) => Boolean(guides.find((guide) => guide.slug === slu
 // A map in two games has one route per game: the BO3 remaster uses `<slug>-chronicles` when it has its own guide entry.
 const routeSlug = (map) => (map.game === 'Black Ops 3' && guides.some((guide) => guide.slug === `${map.slug}-chronicles`) ? `${map.slug}-chronicles` : map.slug);
 
+export function videoGuideRoute(map) {
+  const slug = routeSlug(map);
+  return hasVideoSlug(slug) ? `/easter-eggs/${slug}` : null;
+}
+
 /*
  * What a main Easter Egg card should promise and where it should go, so no card leads to a dead end:
  * full step guide (✓ once its achievement is earned) → video guide → the map's info page.
@@ -17,7 +22,8 @@ export function mainEggStatus(map) {
     const badge = achievement && getUnlocked()[achievement.id] ? '✓ Complete' : 'Full guide';
     return { badge, kind: 'tracked', to: getDedicatedGuideRoute(map.slug, map.game) };
   }
-  if (hasVideoSlug(routeSlug(map))) return { badge: 'Video guide', kind: 'video', to: `/easter-eggs/${routeSlug(map)}` };
+  const video = videoGuideRoute(map);
+  if (video) return { badge: 'Video guide', kind: 'video', to: video };
   const search = map.game ? `?game=${encodeURIComponent(map.game)}` : '';
   return { badge: 'No guide yet', kind: 'none', to: `/info/${map.slug}${search}` };
 }

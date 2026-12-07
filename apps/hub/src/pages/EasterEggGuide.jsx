@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { IoPlay } from 'react-icons/io5';
+import React from 'react';
+import GuideFilm from '../components/GuideFilm';
 import { useParams, useSearchParams, Navigate, Link } from 'react-router-dom';
 import guides from '../data/EasterEggGuides';
 import { getDedicatedGuideRoute } from '../data/dedicatedGuides';
@@ -50,27 +50,6 @@ function VideoPending({ map, slug, guide }) {
   );
 }
 
-function GuideFilm({ guide, artwork, embedUrl }) {
-  const [playing, setPlaying] = useState(false);
-  return (
-    <figure className="egg-film">
-      <div className="egg-guide__video">
-        {playing ? (
-          <iframe src={embedUrl} title={guide.title + ' Easter Egg guide'} allowFullScreen
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen" />
-        ) : (
-          <button className="egg-film__play" type="button" aria-label={'Play ' + guide.title + ' video guide'}
-            onClick={() => setPlaying(true)}>
-            {artwork && <img src={artwork} alt="" />}
-            <span><IoPlay aria-hidden="true" /></span>
-          </button>
-        )}
-      </div>
-      {guide.author && <figcaption>Video by <strong>{guide.author}</strong></figcaption>}
-    </figure>
-  );
-}
-
 export default function EasterEggGuide() {
   const { slug: requestedSlug } = useParams();
   const slug = requestedSlug.replace(/-chronicles$/, '');
@@ -110,7 +89,7 @@ export default function EasterEggGuide() {
       </header>
 
       <div className="egg-guide__layout">
-        <GuideFilm key={requestedSlug} guide={guide} artwork={mapArtwork(variant).src} embedUrl={embedUrl} />
+        <GuideFilm key={requestedSlug} title={guide.title} author={guide.author} artwork={mapArtwork(variant).src} embedUrl={embedUrl} />
         <aside className="egg-guide__sidebar">
           <p className="egg-screening__brief">{guide.description}</p>
           <dl className="egg-screening__credits">
