@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadModules } from './guide-content.mjs';
 
-const [{ default: mapData }] = await loadModules(['apps/hub/src/data/mapData.js']);
+const [{ default: mapData }, { mapArtwork }] = await loadModules(['apps/hub/src/data/mapData.js', 'apps/hub/src/data/mapArtwork.js']);
 
 // Layout art lives in one folder per game. World at War has no folder of its own and borrows the Black Ops 1 art.
 const FOLDER = { 'World at War': 'BO1', 'Black Ops 1': 'BO1', 'Black Ops 2': 'BO2', 'Black Ops 3': 'BO3' };
@@ -24,4 +24,19 @@ test('every map takes its layout art from its own game folder', () => {
     if (!folder) continue; // no layout art, or art that lives outside the per-game folders
     assert.equal(folder, FOLDER[map.game], `${map.name} (${map.game}) uses ${map.layoutImage}`);
   }
+});
+
+test('Origins editions keep distinct covers and hover scenes', () => {
+  const original = mapArtwork(find('origins', 'Black Ops 2'));
+  const chronicles = mapArtwork(find('origins', 'Black Ops 3'));
+  const scenes = [original.src, original.alternate, chronicles.src, chronicles.alternate];
+  assert(scenes.every(Boolean));
+  assert.equal(new Set(scenes).size, scenes.length);
+});
+
+test('Mob of the Dead opens on the prisoners and reveals the sketchbook on hover', () => {
+  const map = find('mob-of-the-dead', 'Black Ops 2');
+  const art = mapArtwork(map);
+  assert.match(art.src, /Mob-prisoners/);
+  assert.equal(art.alternate, map.layoutImage);
 });

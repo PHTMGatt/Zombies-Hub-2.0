@@ -1,5 +1,7 @@
 // Widescreen originals keep each release recognizable across the catalog, guide and player.
 import chronicles from '../assets/images/Featured/Origins.webp';
+import panzer from '../../../../maps/origins/src/assets/images/maxresdefault.jpg';
+import robotFoot from '../../../../maps/origins/src/assets/images/speedrun-storm-mobile.webp';
 import prisoners from '../assets/images/Featured/Mob-prisoners.webp';
 import sketchbook from '../assets/images/BO2/Mob_Of_The_Dead.webp';
 import kino from '../assets/images/BO1/Kino_Der_Toten.webp';
@@ -24,8 +26,8 @@ export function mapArtwork(map) {
   let scene = scenes[map.slug];
   if (map.slug === 'origins') {
     scene = map.game === 'Black Ops 2'
-      ? { src: map.layoutImage, alternate: chronicles }
-      : { src: chronicles, alternate: map.layoutImage };
+      ? { src: map.layoutImage, alternate: panzer }
+      : { src: chronicles, alternate: robotFoot };
   }
   if (map.slug === 'kino-der-toten' && map.game === 'Black Ops 1') scene = { src: kino };
   const remaster = map.dlc === 'Zombies Chronicles';
