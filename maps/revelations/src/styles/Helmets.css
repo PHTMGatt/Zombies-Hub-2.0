@@ -73,8 +73,8 @@
 .rev-exhibit {
   display: grid;
   grid-template-columns: minmax(0, .81fr) minmax(0, 1.19fr);
-  grid-template-rows: auto 1fr;
-  grid-template-areas: 'portrait title' 'portrait route';
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas: 'portrait title' 'portrait effect' 'portrait route';
   column-gap: clamp(1.15rem, 2vw, 1.75rem);
   min-width: 0;
 }
@@ -133,6 +133,7 @@
   text-shadow: 0 0 22px #6a9cdb33;
 }
 .rev-exhibit__effect {
+  grid-area: effect;
   display: flex;
   align-items: baseline;
   gap: .52rem;
@@ -228,10 +229,10 @@
   .rev-portrait { min-height: 44px; font-size: .81rem; }
   .rev-portrait img { aspect-ratio: 1.7; }
   .rev-portrait span { padding-top: .16rem; }
-  .rev-exhibit { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); grid-template-areas: 'portrait title' 'route route'; gap: 0 .85rem; align-items: center; }
+  .rev-exhibit { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); grid-template-areas: 'portrait title' 'effect effect' 'route route'; gap: 0 .85rem; align-items: center; }
   .rev-exhibit__photo { aspect-ratio: 1; align-self: center; }
   .rev-exhibit__header h3 { margin: 0 0 .4rem; font-size: clamp(1.45rem, 5.5vw, 1.85rem); }
-  .rev-exhibit__effect { gap: .3rem; font-size: .95rem; line-height: 1.35; }
+  .rev-exhibit__effect { margin-top: .65rem; padding-top: .6rem; border-top: 1px solid var(--rev-metal); gap: .4rem; font-size: .96rem; line-height: 1.42; }
   .rev-exhibit__effect svg { width: 1em; height: 1em; }
   .rev-exhibit__route h4 { margin-top: .9rem; }
   .rev-helmet-steps > li { padding: .4rem 0; }

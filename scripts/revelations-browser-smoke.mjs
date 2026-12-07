@@ -266,16 +266,25 @@ try {
 
     await openReference('/apothicon-upgrade', 'Apothicon Servant Upgrade');
     assert.equal(upgradeSpots.length, 5);
-    await checkClips(page, 'Apothicon upgrade locations', upgradeSpots, index =>
-      assertCaptures(page.locator('#servant-rocks .rev-shots__fig img'), servantRocks[index].images));
-    const enlarge = page.getByRole('button', { name: /^Enlarge capture/ }).first();
-    await enlarge.click();
-    const dialog = page.getByRole('dialog');
-    await dialog.waitFor();
-    await assertCaptures(dialog.locator('img'), servantRocks.at(-1).images.slice(0, 1));
-    await page.keyboard.press('Escape');
-    await dialog.waitFor({ state: 'hidden' });
-    assert(await enlarge.evaluate(button => button === document.activeElement), 'Closing restores focus to the capture');
+    await checkClips(page, 'Apothicon upgrade locations', upgradeSpots, async index => {
+      const rock = servantRocks[index];
+      const views = page.getByRole('group', { name: rock.label + ' camera views' });
+      const poster = page.locator('.rev-video__poster');
+      const enlarge = page.getByRole('button', { name: /^Enlarge photo:/ });
+      for (const shot of rock.images) {
+        const view = views.getByRole('button', { name: shot.caption });
+        await view.click();
+        assert.equal(await view.getAttribute('aria-pressed'), 'true');
+        assert.equal(await poster.getAttribute('src'), await view.locator('img').getAttribute('src'));
+        await enlarge.click();
+        const dialog = page.getByRole('dialog');
+        await dialog.waitFor();
+        await assertCaptures(dialog.locator('img'), [shot]);
+        await page.keyboard.press('Escape');
+        await dialog.waitFor({ state: 'hidden' });
+        assert(await enlarge.evaluate(button => button === document.activeElement));
+      }
+    });
     results.push({ width, route: mainRoute + '/apothicon-upgrade', passed: true });
 
     await openReference('/egg-locations', 'Egg Locations');
@@ -377,6 +386,33 @@ try {
     results.push({ width: 820, route, check: 'footer boundary + top-aligned content', passed: true });
   }
   await tall.close();
+
+  const manual = await browser.newContext();
+  await manual.addInitScript(installClipPlayer);
+  const manualPage = await manual.newPage();
+  await manualPage.goto(base + mainRoute + '/summoning-key');
+  await manualPage.clock.install();
+  const manualCard = manualPage.locator('.rev-video');
+  await manualCard.getByRole('button', { name: /^Play / }).click();
+  await manualCard.getByText('Playing', { exact: true }).waitFor();
+  await manualPage.evaluate(() => {
+    const player = window.testClipPlayer;
+    player.state = -1;
+    player.events.onAutoplayBlocked({ target: player });
+  });
+  await manualPage.clock.fastForward(20000);
+  await manualCard.getByText('Press play', { exact: true }).waitFor();
+  assert(await manualCard.locator('iframe').isVisible(), 'A browser requiring a second tap retains native controls');
+  await manualPage.evaluate(() => {
+    const player = window.testClipPlayer;
+    player.events.onStateChange({ target: player, data: 3 });
+    player.state = 1;
+    player.events.onStateChange({ target: player, data: 1 });
+    player.time = player.segment.endSeconds;
+  });
+  await manualCard.getByText('Finished', { exact: true }).waitFor();
+  results.push({ route: mainRoute + '/summoning-key', check: 'native Play survives autoplay restrictions and still stops on time', passed: true });
+  await manual.close();
 
   // Network failures must restore the photo, expose an in-place retry, and leave the guide navigable.
   const blocked = await browser.newContext({ viewport: { width: 390, height: 844 } });

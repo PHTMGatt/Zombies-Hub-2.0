@@ -56,9 +56,13 @@
   .revelations-module .rev-header { flex-direction: column; padding: 1rem 1rem 1.15rem; gap: .55rem; text-align: center; }
   .revelations-module .rev-header__title { font-size: 1.8rem; }
   .revelations-module .rev-header__subtitle { margin: .35rem 0; font-size: .95rem; }
-  .revelations-module .rev-header__nav { display: grid; grid-template-columns: repeat(2, auto); gap: .3rem .6rem; }
-  .revelations-module .rev-nav-link { padding: .45rem .9rem; font-size: .95rem; }
-  .revelations-module .rev-nav-link:first-child { grid-column: 1 / -1; justify-self: center; }
+  .revelations-module .rev-header__nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; }
+  .revelations-module .rev-nav-link { padding: .45rem .6rem; font-size: .91rem; }
+}
+@media (max-width: 400px) {
+  .revelations-module .rev-header__nav { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); width: 100%; }
+  .revelations-module .rev-nav-link { grid-column: span 2; padding-inline: .25rem; white-space: normal; }
+  .revelations-module .rev-nav-link:nth-child(-n + 2) { grid-column: span 3; }
 }
 @media (min-width: 620px) and (max-width: 768px) {
   .revelations-module .rev-header__nav { display: flex; flex-wrap: wrap; justify-content: center; }

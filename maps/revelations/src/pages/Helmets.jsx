@@ -93,8 +93,8 @@ export default function Helmets() {
             <header className="rev-exhibit__header">
               {selected.id === 'apothicon' && <span className="rev-mask-alias">God Mask</span>}
               <h3 id="rev-helmet-name">{selected.name}</h3>
-              <p className="rev-exhibit__effect"><IoShieldHalfOutline aria-hidden="true" />{selected.effect}</p>
             </header>
+            <p className="rev-exhibit__effect"><IoShieldHalfOutline aria-hidden="true" />{selected.effect}</p>
             <div className="rev-exhibit__route">
               <h4>Unlock</h4>
               {hasUnorderedSteps && <p className="rev-exhibit__order">{firstStep}</p>}

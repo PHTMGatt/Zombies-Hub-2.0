@@ -15,6 +15,7 @@ function TimedClip({ clip, title, onStatus }) {
     let ready;
     let disposed = false;
     let finished = false;
+    let needsNativePlay = false;
     let previousTime;
     let waitingSince = performance.now();
 
@@ -47,15 +48,26 @@ function TimedClip({ clip, title, onStatus }) {
               finished = true;
               onStatus('Finished');
             } else if (data === 1) {
+              if (needsNativePlay) waitingSince = performance.now();
+              needsNativePlay = false;
               if (finished) {
                 finished = false;
                 waitingSince = performance.now();
                 loadSegment(target);
               }
               onStatus('Playing');
+            } else if (data === 3 && needsNativePlay) {
+              needsNativePlay = false;
+              waitingSince = performance.now();
+              onStatus('Loading');
             } else if (data === 2 && !finished) {
               onStatus('Paused');
             }
+          },
+          onAutoplayBlocked: () => {
+            if (disposed) return;
+            needsNativePlay = true;
+            onStatus('Press play');
           },
           onError: fail,
         },
@@ -73,7 +85,7 @@ function TimedClip({ clip, title, onStatus }) {
 
     function checkClock() {
       if (!player && window.YT?.Player) connect();
-      if (finished) return;
+      if (finished || needsNativePlay) return;
       const time = ready?.getCurrentTime();
       const state = ready?.getPlayerState();
       if ((state === 1 || state === 2) && time >= end) {
@@ -105,7 +117,7 @@ const GuideVideoPlayer = forwardRef(function GuideVideoPlayer({ title, poster, c
   const [attempt, setAttempt] = useState(0);
   const [zoomed, setZoomed] = useState(false);
   const photoLabel = clip.photoLabel ?? 'Location photo';
-  const photoTitle = photoLabel.includes('Area view') ? photoLabel : clip.title;
+  const photoTitle = clip.photoTitle ?? (photoLabel.includes('Area view') ? photoLabel : clip.title);
   const showCover = status === 'Ready' || status === 'Unavailable';
 
   function showPhoto() {
@@ -128,17 +140,17 @@ const GuideVideoPlayer = forwardRef(function GuideVideoPlayer({ title, poster, c
             aria-label={`${status === 'Unavailable' ? 'Retry' : 'Play'} ${clip.title} from ${formatTime(clip.start)} to ${formatTime(clip.end)}`}>
             <img className="rev-video__poster" src={poster} alt="" />
             <span className="rev-film-play" aria-hidden="true"><FiPlay /></span>
-            <span className="rev-video__plate">{photoLabel}</span>
+            {photoLabel !== 'Location photo' && <span className="rev-video__plate">{photoLabel}</span>}
           </button>
         ) : (
           <TimedClip key={attempt} clip={clip} title={`${title} · ${clip.title}`} onStatus={setStatus} />
         )}
       </div>
       <figcaption className="rev-video__caption">
+        <span className="rev-video__time">{formatTime(clip.start)} – {formatTime(clip.end)}</span>
         <div className="rev-video__now" role="status">
           <strong>{clip.headline ?? clip.title}</strong>
           {clip.headline && clip.title !== clip.headline && <span className="rev-sr-only"> {clip.title}</span>}
-          <span className="rev-video__time">{formatTime(clip.start)} – {formatTime(clip.end)}</span>
           {status !== 'Ready' && <span className="rev-video__label">{status === 'Unavailable' ? 'Video unavailable · retry' : status}</span>}
         </div>
         <div className="rev-video__tools">

@@ -3,7 +3,6 @@ import GuideVideoPlayer from '../components/GuideVideoPlayer';
 import RevReferenceDesk from '../components/RevReferenceDesk';
 import RevSectionHeader from '../components/RevSectionHeader';
 import RevOptionList from '../components/RevOptionList';
-import RevShotSection from '../components/RevShotSection';
 import { servantRocks } from '../data/revReferenceShots';
 import upgradeData from '../data/ApothiconUpgradeData';
 import '../styles/Reference.css';
@@ -25,7 +24,11 @@ export default function ApothiconUpgrade() {
   const videoRef = useRef(null);
   const [location, setLocation] = useState(locations[0]);
 
+  const [view, setView] = useState(0);
+  const shot = location.rock.images[view];
+
   function selectLocation(next) {
+    setView(0);
     setLocation(next);
     videoRef.current?.showPhoto();
   }
@@ -42,12 +45,22 @@ export default function ApothiconUpgrade() {
           <GuideVideoPlayer
             ref={videoRef}
             title="Apothicon Servant upgrade locations"
-            poster={location.photo}
-            clip={location}
+            poster={shot.src}
+            clip={{ ...location, photoLabel: shot.caption, photoTitle: shot.alt }}
           />
         }>
           <RevOptionList label="Apothicon upgrade locations" heading="Rock locations" options={locations} activeKey={location.key} onSelect={selectLocation} />
-          <RevShotSection title={`${location.rock.label} · Aim & stance`} images={location.rock.images} />
+          <div className="rev-viewfinder" role="group" aria-label={`${location.rock.label} camera views`}>
+            {location.rock.images.map((image, index) => (
+              <button key={image.src} type="button" aria-pressed={view === index} onClick={() => {
+                setView(index);
+                videoRef.current?.showPhoto();
+              }}>
+                <img src={image.src} alt="" />
+                <span>{image.caption}</span>
+              </button>
+            ))}
+          </div>
         </RevReferenceDesk>
       </section>
     </div>

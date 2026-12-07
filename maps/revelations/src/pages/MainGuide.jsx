@@ -49,8 +49,8 @@ export default function MainGuide() {
     <div className="rev-page rev-main-guide" ref={guideRef}>
       <header className="rev-intro">
         <h2>For The Good Of All</h2>
-        <p>This is the final Easter Egg in Revelations. Complete the steps to summon S.O.P.H.I.A. and defeat the Shadowman.
-          {' '}Unlocks <strong>“For The Good Of All”</strong>. Completing all prior EEs grants <em>“A Better Tomorrow.”</em></p>
+        <p>Summon S.O.P.H.I.A. and defeat the Shadowman.
+          {' '}Complete all prior Easter Eggs to also earn <em>“A Better Tomorrow.”</em></p>
       </header>
       <div className="rev-quest">
         <aside className="rev-quest-rail">
