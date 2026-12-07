@@ -37,3 +37,16 @@
   .soe-main-route .flat-guide__step { grid-template-columns: 2.05rem minmax(0,1fr); column-gap: .75rem; }
   .soe-main-route .flat-guide__num { width: 2.05rem; height: 2.2rem; font-size: 1.18rem; }
 }
+
+.soe-main > .soe-columns { grid-template-areas: "quest district"; align-items: start; }
+.soe-main-route { grid-area: quest; }
+.soe-district { grid-area: district; overflow-anchor: none; }
+.soe-district summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; cursor: pointer; color: var(--soe-gold); }
+.soe-district summary::-webkit-details-marker { display: none; }
+.soe-district summary::after { content: '＋'; font-size: 1.15rem; }
+.soe-district[open] summary::after { content: '−'; }
+.soe-district .zoom-image__open > img { width: 100%; aspect-ratio: 16/9; object-fit: contain; background: #130f16; }
+@media(max-width:740px) {
+  .soe-main > .soe-columns { grid-template-areas: "district" "quest"; }
+  .soe-district { padding-block: .35rem; }
+}

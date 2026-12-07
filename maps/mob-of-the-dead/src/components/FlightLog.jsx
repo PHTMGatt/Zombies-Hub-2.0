@@ -21,7 +21,7 @@ export default function FlightLog() {
   return (
     <aside className="mob-flight-log" aria-label="Icarus quick reference">
       <header className="mob-log__head">
-        <img src={schematic} alt="Weasel’s hand-drawn Icarus escape plan" />
+        <Link to={reference('plane')} aria-label="Open the Icarus plane parts guide"><img src={schematic} alt="Weasel’s hand-drawn Icarus escape plan" /></Link>
         <h2>Icarus flight log</h2>
       </header>
       <ol className="mob-log__flights">

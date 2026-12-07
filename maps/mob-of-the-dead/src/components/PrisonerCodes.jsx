@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { read, remove, write } from '../../../../shared/storage';
+import prisoners from '../../../../apps/hub/src/assets/images/Featured/Mob-prisoners.webp';
 import { prisonerNumbers } from '../data/mobGuide';
 
 // Separate records keep simultaneous checks in different tabs from overwriting each other.
@@ -28,7 +29,9 @@ export default function PrisonerCodes() {
   };
 
   return (
-    <fieldset className="mob-codeboard">
+    <div className="mob-prison-record">
+      <img src={prisoners} width="1280" height="720" alt="The four Mob of the Dead inmates in the Alcatraz cellblock" />
+      <fieldset className="mob-codeboard">
       <legend>Check each accepted number</legend>
       <div>
         {prisonerNumbers.map((number, index) => (
@@ -44,7 +47,9 @@ export default function PrisonerCodes() {
           </label>
         ))}
       </div>
-      {accepted.length > 0 && <button type="button" className="mob-code-clear" onClick={clear}>Clear codes for a new run</button>}
-    </fieldset>
+      <footer><output aria-live="polite">{accepted.length} / {prisonerNumbers.length} accepted</output>
+        <button type="button" className="mob-code-clear" disabled={!accepted.length} onClick={clear}>Clear codes for a new run</button></footer>
+      </fieldset>
+    </div>
   );
 }

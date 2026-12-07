@@ -92,7 +92,7 @@ export default function SpeedRunPage() {
   return (
     <div className="soe-shell soe-speed">
       <div className="soe-intro">
-        <div><h2>Speed Run</h2><p>Plan the district route, choose a GobbleGum category and know exactly when to stop the clock.</p></div>
+        <div><h2>Speed Run</h2><p>Start at fade-in. Solo ends at the Shadowman. Four players continue to the tram.</p></div>
         <Link className="soe-jump" to={{ search: params.toString(), hash: '#timing' }}><FiClock aria-hidden="true" /> Timing &amp; records</Link>
       </div>
       <div className="soe-route-picker" role="group" aria-label="Choose a run route">
@@ -106,7 +106,7 @@ export default function SpeedRunPage() {
             <h3 id="soe-route-title">{crew ? 'Four-player quest route' : 'Solo Megas route'}</h3>
             <p>{crew ? 'Start at fade-in. Keep the clock running through the Shadowman and take the four tram posts for the cutscene.' : 'Round targets follow Freckleston’s Easter Egg tutorial. Start the in-game clock at fade-in.'}</p>
           </div>
-          <ol className="soe-stages">
+          <ol className="soe-stages" aria-label={crew ? 'Four-player splits' : 'Solo splits'}>
             {(crew ? crewStages : soloStages).map(({ marker, title, action, cue }) => (
               <li key={title}><span className="soe-stage-marker">{marker}</span><div><h4>{title}</h4><p>{action}</p><p>{cue}</p></div></li>
             ))}

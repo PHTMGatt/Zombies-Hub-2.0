@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import ZoomImage from '../../../../shared/ui/ZoomImage';
 import SafeCodeNote from '../components/SafeCodeNote';
 import quickRevive from '../assets/armory/quick-revive-phone-wisp.webp';
 import wheel from '../assets/armory/double-tap-car-wisp.webp';
@@ -42,6 +43,8 @@ const locations = [
 ];
 
 export default function Wisp() {
+  const [selected, setSelected] = useState(0);
+  const spot = locations[selected];
   return (
     <div className="de-wisp-page de-reference">
       <header className="de-section-head">
@@ -54,15 +57,21 @@ export default function Wisp() {
       </header>
       <section className="de-wisp-atlas" aria-labelledby="de-wisp-objects">
         <h3 id="de-wisp-objects">8 Possible Wisp Objects</h3>
-        <ul>
-          {locations.map(({ area, object, photo }) => (
-            <li key={area}>
-              <img src={photo} width="540" height="304" alt={photo === wheel ? 'The wreck on the snowy approach to Double Tap' : `Wisp location marked in ${area}`} loading="lazy" />
-              <strong>{area}</strong>
-              <span>{object}</span>
-            </li>
-          ))}
-        </ul>
+        <div className="de-wisp-reference">
+          <div className="de-wisp-choices" role="group" aria-label="Wisp location">
+            {locations.map(({ area }, index) => <button type="button" key={area} aria-pressed={index === selected}
+              onClick={() => setSelected(index)}><span>{String(index + 1).padStart(2, '0')}</span>{area}</button>)}
+          </div>
+          <label className="de-wisp-select">Location
+            <select value={selected} onChange={event => setSelected(Number(event.target.value))}>
+              {locations.map(({ area }, index) => <option key={area} value={index}>{index + 1} · {area}</option>)}
+            </select>
+          </label>
+          <div className="de-wisp-plate" aria-live="polite">
+            <ZoomImage src={spot.photo} alt={spot.photo === wheel ? 'The wreck on the snowy approach to Double Tap' : `Wisp location marked in ${spot.area}`}
+              width={540} height={304} caption={<><strong>{spot.area}</strong>{spot.object}</>} />
+          </div>
+        </div>
       </section>
       <section className="de-cycle-notes">
         <h3>How the Cycle Works</h3>

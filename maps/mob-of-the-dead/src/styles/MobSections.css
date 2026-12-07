@@ -75,3 +75,20 @@
 }
 
 .mob-code-clear { display: inline-flex; align-items: center; min-height: 44px; padding: .35rem .1rem; color: var(--mob-rust); border: none; background: none; font-size: .9rem; text-decoration: underline; cursor: pointer; }
+
+.mob-prison-record {
+  display: grid; grid-template-columns: minmax(8rem, .75fr) minmax(0,1.8fr);
+  align-items: center; margin-block: .85rem; border-block: 1px solid #ad9273;
+  background: #c7b99c20;
+}
+.mob-prison-record > img { display: block; width: 100%; height: 100%; max-height: 11rem; object-fit: cover; object-position: center 42%; }
+.mob-prison-record .mob-codeboard { padding: .65rem .8rem; margin: 0; }
+.mob-prison-record .mob-codeboard legend { float: left; width: 100%; margin-bottom: .4rem; }
+.mob-prison-record .mob-codeboard > div { clear: both; }
+.mob-codeboard footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .1rem .55rem; }
+.mob-codeboard output { font: 600 .8rem/1.3 var(--mob-mono); }
+.mob-codeboard button:disabled { opacity: .55; cursor: default; }
+@media(max-width:700px) {
+  .mob-prison-record { grid-template-columns: 1fr; }
+  .mob-prison-record > img { height: clamp(5rem,23vw,8.2rem); object-position: center 35%; }
+}

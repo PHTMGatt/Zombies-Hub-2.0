@@ -21,6 +21,10 @@ export default function MainGuide() {
           <div><p className="gk-label">Main Easter Egg</p><h2>Quest sequence</h2></div>
           <span>{gorodGuideSteps.length} steps <span className="gk-quest__mode">Solo / co-op</span></span>
         </header>
+        <nav className="gk-field-jumps" aria-label="Dragon Command shortcuts">
+          <Link to={base + '/valves?from=valves'}>Valve solver ↗</Link>
+          <Link to="#command-codes">Terminals &amp; letter wheels ↓</Link>
+        </nav>
         <FlatGuide
           label="Love and War"
           steps={gorodGuideSteps}
@@ -44,7 +48,7 @@ export default function MainGuide() {
             </div>
           </Link>
         </section>
-        <section className="gk-command__codes">
+        <section className="gk-command__codes" id="command-codes" tabIndex={-1}>
           <h2 className="gk-label">Code cylinder terminals</h2>
           <dl className="gk-terminals">{terminals.map(item => (
             <div key={item.k}><dt><i style={{ backgroundColor: item.tone }} />{item.k}</dt><dd>{item.v}</dd></div>

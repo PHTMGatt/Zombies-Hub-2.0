@@ -67,10 +67,9 @@ export default function SpeedRunRoute() {
     if (index === previousIndex.current) return;
     previousIndex.current = index;
     const panel = panelRef.current;
-    if (walk.current) {
-      panel.focus({ preventScroll: true });
-      walk.current = false;
-    }
+    if (!walk.current) return;
+    walk.current = false;
+    panel.focus({ preventScroll: true });
     const clear = parseFloat(getComputedStyle(panel).scrollMarginTop) || 0;
     if (panel.getBoundingClientRect().top < clear) {
       panel.scrollIntoView({ behavior: 'instant', block: 'start' });

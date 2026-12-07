@@ -64,3 +64,9 @@
   .gk-quest__head > span { text-align: right; }
   .gk-quest__mode { display: block; }
 }
+.gk-field-jumps { display: none; }
+#command-codes { scroll-margin-top: 1rem; }
+@media(max-width:760px) {
+  .gk-field-jumps { display: flex; flex-wrap: wrap; gap: 0 .9rem; padding-inline: .8rem; border-bottom: 1px solid #b9a982; }
+  .gk-field-jumps a { display: inline-flex; align-items: center; min-height: 44px; color: #5b3d21; font-size: .87rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2rem; }
+}
