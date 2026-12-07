@@ -1,29 +1,63 @@
-.gorod-valve-page > .gk-sheet-head { margin-bottom: 1.35rem; }
-.gorod-valve-page .gk-sheet-head h2 { color: #f6ead0; }
-.gorod-valve-workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: clamp(1rem, 2.3vw, 2rem); }
-.gorod-valve-tool { min-width: 0; border: 1px solid #847958; background: #303229; box-shadow: inset 0 0 0 4px #24251d; padding: clamp(1rem, 2.2vw, 1.55rem); color: #f3e8ce; }
-.gorod-valve-controls { margin-bottom: 1rem; }
-.gorod-valve-fields { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
-.gorod-valve-fields label { display: grid; gap: .42rem; min-width: 0; }
-.gorod-valve-fields label > span { font: 700 1.04rem/1.2 var(--gk-display); color: #dfc791; letter-spacing: .02em; }
-.gorod-valve-fields select { width: 100%; min-width: 0; min-height: 46px; border: 1px solid #a29471; border-radius: 1px; background: #e2d7ba; color: #29271e; padding-inline: .5rem; font-size: 1rem; }
-.gorod-valve-reset { min-height: 44px; margin-top: .4rem; padding: 0 .3rem; color: #f0d6a2; background: transparent; border: 0; text-decoration: underline; text-underline-offset: .17em; cursor: pointer; }
-.gorod-valve-empty, .gorod-valve-solution { padding: 1.05rem; color: #daceab; background: #20261f; border: 1px solid #67684c; }
-.gorod-valve-empty { min-height: 126px; display: grid; align-content: center; gap: .36rem; }
-.gorod-valve-empty strong, .gorod-valve-solution__header strong { color: #f4e5c2; font: 700 1.22rem/1.25 var(--gk-serif); }
-.gorod-valve-solution__header { display: grid; gap: .25rem; padding-bottom: .8rem; }
-.gorod-valve-solution__header > span { color: #ced59e; font: 700 .85rem var(--gk-display); letter-spacing: .11em; text-transform: uppercase; }
-.gorod-valve-setting { display: grid; grid-template-columns: 1.45rem 1fr 2rem; gap: .65rem; align-items: center; border-top: 1px solid #505a42; padding: .55rem 0; }
-.gorod-valve-setting__number { color: #b5b89a; font: 700 .9rem var(--gk-display); }
-.gorod-valve-setting__location { color: #efe1c1; font-weight: 700; }
-.gorod-valve-setting__location small { display: block; color: #c0c2ac; font-size: .92rem; font-weight: 400; line-height: 1.34; }
-.gorod-valve-setting > strong { display: grid; place-items: center; height: 2.3rem; color: #f1f2c2; background: #39442f; border: 1px solid #889169; font: 700 1.55rem var(--gk-display); }
-.gorod-valve-map-wrap { min-width: 0; background: var(--gk-paper); color: var(--gk-ink); border: 1px solid #b4a57f; }
-.gorod-valve-map-wrap .zoom-image__hint { color: #f1dfb9; background: #24241de8; }
-.gorod-generator { padding: 1rem 1.2rem 1.2rem; }
-.gorod-generator h3 { margin: 0; font: 700 1.45rem var(--gk-serif); letter-spacing: -.025em; }
-.gorod-generator p { margin: .45rem 0 0; line-height: 1.45; }
-@media (max-width: 800px) { .gorod-valve-workspace { grid-template-columns: minmax(0,1fr); } }
-@media (max-width: 560px) { .gorod-valve-fields { grid-template-columns: 1fr; } }
-
-.gorod-valve-whistle { margin: .8rem 0 0; color: #d8ceb1; font-size: .94rem; line-height: 1.44; }
+.gorod-module .gk-valve-inputs { display: flex; align-items: flex-end; gap: 1rem; padding: 1.2rem 0; }
+.gorod-module .gorod-valve-fields { flex: 1; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.gorod-module .gorod-valve-fields label { display: grid; gap: .3rem; }
+.gorod-module .gorod-valve-fields label > span { display: flex; align-items: center; gap: .5rem; font: 700 1.04rem var(--gk-label); color: #efdec7; }
+.gorod-module .gk-lamp { width: .6rem; height: .6rem; background: #b2d177; border-radius: 50%; box-shadow: 0 0 0 2px #414929; }
+.gorod-module .gk-lamp.is-cylinder { background: #e799bf; box-shadow: 0 0 0 2px #553b42; }
+.gorod-module .gorod-valve-tool .gk-action:disabled { opacity: .52; cursor: default; }
+.gorod-module .gk-setting-bank { border: 1px solid #775a43; border-left: 4px solid #bb865a; background: linear-gradient(100deg,#342c22,#24251c); padding: .9rem 1.2rem; }
+.gorod-module .gk-setting-bank header, .gorod-module .gk-station-atlas header { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between; align-items: center; }
+.gorod-module .gk-setting-bank header h3, .gorod-module .gk-station-atlas h3 { margin: 0; font: 700 1.4rem var(--gk-label); }
+.gorod-module .gk-setting-bank header > span, .gorod-module .gk-station-atlas header > span { color: #e7cba5; font: 700 .86rem var(--gk-label); }
+.gorod-module .gk-setting-bank p { margin: .45rem 0; color: #e3d7c6; line-height: 1.45; }
+.gorod-module .gk-setting-bank .gk-cylinder-rule { padding-top: .62rem; border-top: 1px solid #78644b; margin-bottom: 0; font-size: .9rem; color: #f4cea3; }
+.gorod-module .gk-dials { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: .5rem; margin: .85rem 0; }
+.gorod-module .gorod-valve-setting { display: grid; justify-items: center; align-content: start; gap: .5rem; text-align: center; color: #f0e0c9; font: 700 1.05rem/1.15 var(--gk-label); }
+.gorod-module .gk-dial { display: grid; place-items: center; position: relative; width: 3.75rem; height: 3.75rem; border-radius: 50%; border: 4px double #c79e70; box-shadow: inset 1px 4px 7px #0009,0 2px 4px #0009; background: radial-gradient(circle at 46% 38%,#695541,#30261c); }
+.gorod-module .gk-dial::before { content: ''; position: absolute; top: .1rem; left: calc(50% - 2px); width: 4px; height: .38rem; background: #ffbd8a; transform-origin: 50% 1.52rem; transform: rotate(var(--turn)); }
+.gorod-module .gk-dial strong { font: 900 2.1rem var(--gk-display); }
+.gorod-module .gk-station-layout { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.35fr); gap: clamp(1rem,2.5vw,2.2rem); margin-top: 1.55rem; }
+.gorod-module .gk-station-atlas { align-self: start; background: #291f17; border: 1px solid #855c42; }
+.gorod-module .gk-station-atlas header { padding: .5rem .8rem; }
+.gorod-module .gk-city-plan { position: relative; width: 100%; aspect-ratio: 405/378; background: url('../assets/GK_Map.webp') 17.47% 49.3% / 197.53% 137.57%; }
+.gorod-module .gk-plan-pin { display: grid; place-items: center; padding: 0; transform: translate(-50%,-50%); position: absolute; width: clamp(1.55rem,3vw,2.65rem); aspect-ratio: 1; border: 2px solid #f8d0a5; border-radius: 100%; background: #372b21; color: #ffdfb5; box-shadow: 0 1px 4px #1c0f08; font: 700 1.1rem/1 var(--gk-label); }
+.gorod-module .gk-plan-pin[aria-pressed='true'] { background: #923e1f; color: white; outline: 2px solid #3e2519; }
+.gorod-module .gk-full-map .zoom-image__open { height: 44px; background: #38291e; }
+.gorod-module .gk-full-map .zoom-image__open img { display: none; }
+.gorod-module .gk-full-map .zoom-image__hint { display: inline-flex; inset: 0; align-items: center; justify-content: center; background: none; font-size: 0; }
+.gorod-module .gk-full-map .zoom-image__hint::after { content: 'Enlarge full map'; font: 700 1rem var(--gk-label); }
+.gorod-module .gk-station-report h3 { margin: .18rem 0 .6rem; font: 900 clamp(1.75rem,3vw,2.65rem)/1 var(--gk-display); text-transform: uppercase; }
+.gorod-module .gk-station-report p { margin: .65rem 0; color: var(--gk-muted); }
+.gorod-module .gk-station-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.gorod-module .gk-station-actions [aria-pressed='true'] { background: #57432f; border-color: #e6ab79; }
+.gorod-module .gk-generator { margin-top: 1.1rem; border-top: 1px solid var(--gk-rule); }
+.gorod-module .gk-generator summary { cursor: pointer; padding: .9rem 0; color: var(--gk-fire); font: 700 1.08rem var(--gk-label); }
+.gorod-module .gk-generator > div { display: grid; grid-template-columns: minmax(13rem,.7fr) minmax(0,1.4fr); align-items: start; gap: 1.3rem; }
+.gorod-module .gk-generator ol { padding-left: 1.2rem; margin: 0; line-height: 1.5; color: var(--gk-muted); }
+@media(max-width:690px) {
+  .gorod-module .gk-valve-inputs { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .7rem; }
+  .gorod-module .gorod-valve-fields { grid-column: 1 / -1; gap: .65rem; }
+  .gorod-module .gk-valve-inputs > button { justify-self: start; }
+  .gorod-module .gorod-valve-fields .gk-select { width: 100%; font-size: .9rem; }
+  .gorod-module .gorod-valve-fields label > span { font-size: .96rem; }
+  .gorod-module .gk-station-layout, .gorod-module .gk-generator > div { grid-template-columns: 1fr; }
+  .gorod-module .gk-station-atlas { width: min(100%,26rem); justify-self: center; }
+  .gorod-module .gk-station-report { grid-row: 2; }
+  .gorod-module .gk-plan-pin { width: 2rem; }
+  .gorod-module .gk-dials { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
+  .gorod-module .gorod-valve-setting { width: 28%; }
+}
+@media(min-width:900px) {
+  .gorod-module .gorod-valve-tool {
+    display: grid; grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr);
+    grid-template-areas: 'atlas inputs' 'atlas settings' 'atlas report';
+    gap: .9rem clamp(1.2rem,2.7vw,2.4rem); align-items: start; margin-top: 1.3rem;
+  }
+  .gorod-module .gk-station-layout { display: contents; }
+  .gorod-module .gk-station-atlas { grid-area: atlas; }
+  .gorod-module .gk-station-report { grid-area: report; }
+  .gorod-module .gk-valve-inputs { grid-area: inputs; padding: 0; gap: .55rem; }
+  .gorod-module .gorod-valve-fields { gap: .6rem; }
+  .gorod-module .gorod-valve-fields select { width: 100%; }
+  .gorod-module .gk-setting-bank { grid-area: settings; }
+}

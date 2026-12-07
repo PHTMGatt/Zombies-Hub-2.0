@@ -163,3 +163,9 @@
  .de-header .de-nav { gap: 0.15rem; }
  .de-header .de-nav a.de-nav__link { min-width: 0; flex: 1 0 auto; padding: 0 0.4rem; }
 }
+
+.de-header .de-header__title-row h1 { font-family: var(--de-carved); font-weight: 600; letter-spacing: -.04em; }
+.de-header .de-header__art { background-position: center 54%; }
+@media (min-width:721px) and (min-height:501px) {
+ .de-header { height: 69px; }
+}

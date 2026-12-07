@@ -2,6 +2,7 @@ import React from 'react';
 import { useLocation } from 'react-router-dom';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
 import { FieldPhoto, FieldTitle } from '../components/IslandField';
+import PlantCycles from '../components/PlantCycles';
 import { zetsGear } from '../data/zetsGear';
 
 const gearPhotos = {
@@ -47,6 +48,7 @@ export default function Buildables() {
                 return <article key={file}><FieldPhoto file={file} caption={caption} /><h3>{part.slice(0, split)}</h3><p>{part.slice(split + 1).trim()}</p></article>;
               })}
             </div>
+            {item.id === 'masamune' && <PlantCycles initialCrop={1} />}
             <div className="island-build-note"><p><strong>At the bench</strong> {item.build}</p><p>{item.note}</p></div>
           </details>
         ))}

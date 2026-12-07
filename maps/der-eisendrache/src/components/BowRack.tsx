@@ -7,7 +7,7 @@ export default function BowRack({ from, includeBase = false }: { from?: string; 
   const weapons = includeBase ? [armory.base, ...upgrades] : upgrades;
   return (
     <div className="de-rack" aria-label="Bow guides">
-      {weapons.map(({ guide, path, art }) => (
+      {weapons.map(({ guide, path, art, ritual }) => (
         <Link
           key={path}
           className={`bow-choice-card de-rack__bow de-element--${guide.id}`}
@@ -15,7 +15,7 @@ export default function BowRack({ from, includeBase = false }: { from?: string; 
         >
           <img src={art} alt="" width="380" height="280" />
           <strong>{guide.shortName}</strong>
-          {includeBase && <small>{guide.name}</small>}
+          <small>{ritual}</small>
         </Link>
       ))}
     </div>

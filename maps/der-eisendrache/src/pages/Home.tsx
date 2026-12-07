@@ -25,9 +25,9 @@ export default function Home() {
     <div className="de-home-page">
       <section className="de-armory" aria-labelledby="de-armory-title">
         <div className="de-armory__intro">
-          <span className="de-caption">Wrath of the Ancients</span>
-          <h2 id="de-armory-title">Castle armory</h2>
-          <p>Feed the three dragons, claim the base bow, then choose your upgrade.</p>
+          <span className="de-caption">Griffin Castle · Austrian Alps</span>
+          <h2 id="de-armory-title">My Brother’s<br />Keeper</h2>
+          <p>Feed the three dragons beneath the battlements. Claim the Wrath of the Ancients and forge an elemental bow.</p>
           <Link className="de-text-link" to={`${BASE}/bows/base?from=base-bow`}>
             Get the base bow <span aria-hidden="true">→</span>
           </Link>
@@ -35,7 +35,7 @@ export default function Home() {
         <BowRack from="upgrade-bow" />
       </section>
       <section className="de-mission" aria-labelledby="de-quest-title">
-        <div className="de-section-head"><span className="de-caption">Main quest</span><h2 id="de-quest-title">My Brother’s Keeper</h2></div>
+        <div className="de-section-head"><h2 id="de-quest-title">Quest route</h2></div>
         {phases.map(phase => (
           <section className={`de-mission__phase de-mission__phase--${phase.key}`} key={phase.key}>
             <header className="de-mission__heading"><h3>{phase.title}</h3><span>Steps {phase.start + 1}–{phase.end}</span></header>

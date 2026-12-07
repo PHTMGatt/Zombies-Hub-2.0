@@ -1,6 +1,7 @@
 import React from 'react';
+import PlantCycles from '../components/PlantCycles';
 import { Link } from 'react-router-dom';
-import { BASE, FieldPhoto, FieldTitle, PlantCycles } from '../components/IslandField';
+import { BASE, FieldPhoto, FieldTitle } from '../components/IslandField';
 
 const setup = [
   ['Anywhere But Here!', 'Equip the GobbleGum before the match. One player needs it to reach the hidden-room cog.', 'cogs/1'],

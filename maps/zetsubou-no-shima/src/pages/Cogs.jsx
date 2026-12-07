@@ -1,6 +1,8 @@
 import React from 'react';
+import { CollectCog } from '../components/CogRack';
+import PlantCycles from '../components/PlantCycles';
 import { Link } from 'react-router-dom';
-import { BASE, cogRoutes, FieldImage, FieldTitle, PlantCycles } from '../components/IslandField';
+import { BASE, cogRoutes, FieldImage, FieldTitle } from '../components/IslandField';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
 
 const descriptions = [
@@ -16,10 +18,13 @@ export default function Cogs() {
       <FieldTitle label="Elevator generator" title="The Three Cogs">Collect the cogs in any order. Work around your GobbleGum, plant growth and shield charge.</FieldTitle>
       <div className="island-cog-gallery">
         {cogRoutes.map((cog, i) => (
-          <Link className={`island-cog-card tone-${cog.tone}`} id={`cog-${i + 1}`} to={`${BASE}/cogs/${i + 1}`} key={cog.name}>
-            <FieldImage file={cog.file} alt={cog.alt} />
-            <div><small className="island-label">Cog 0{i + 1} · {cog.place}</small><h3>{cog.title}</h3><p>{descriptions[i]}</p><span>Open cog guide →</span></div>
-          </Link>
+          <article className={`cog-route-sheet tone-${cog.tone}`} id={`cog-${i + 1}`} key={cog.name}>
+            <Link className="island-cog-card" to={`${BASE}/cogs/${i + 1}`}>
+              <FieldImage file={cog.file} alt={cog.alt} />
+              <div><small className="island-label">Cog 0{i + 1} · {cog.place}</small><h3>{cog.title}</h3><p>{descriptions[i]}</p><span>Open cog guide →</span></div>
+            </Link>
+            <CollectCog index={i} />
+          </article>
         ))}
       </div>
       <div className="island-split-reference">

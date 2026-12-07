@@ -6,11 +6,11 @@ import voidBow from '../assets/armory/void-bow.webp';
 import { bowGuides } from './bowGuides';
 
 export const armory = {
-  base: { path: 'base', art: base, guide: bowGuides.base },
-  storm: { path: 'electric', art: storm, guide: bowGuides.storm },
-  fire: { path: 'fire', art: fire, guide: bowGuides.fire },
-  wolf: { path: 'wolf', art: wolf, guide: bowGuides.wolf },
-  void: { path: 'void', art: voidBow, guide: bowGuides.void },
+  base: { path: 'base', ritual: 'Three dragons', art: base, guide: bowGuides.base },
+  storm: { path: 'electric', ritual: 'Bonfire sightlines', art: storm, guide: bowGuides.storm },
+  fire: { path: 'fire', ritual: 'Wundersphere circles', art: fire, guide: bowGuides.fire },
+  wolf: { path: 'wolf', ritual: 'The king’s paintings', art: wolf, guide: bowGuides.wolf },
+  void: { path: 'void', ritual: 'Six lost skulls', art: voidBow, guide: bowGuides.void },
 };
 
 export const upgrades = [armory.storm, armory.fire, armory.wolf, armory.void];

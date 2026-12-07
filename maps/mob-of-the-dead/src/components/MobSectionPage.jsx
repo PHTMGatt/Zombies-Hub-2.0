@@ -7,8 +7,19 @@ import detailedSteps from '../data/stepDetails';
 import { icarusParts, mobRun, roofAccess } from '../data/mobGuide';
 import mainSteps from '../data/mobGuideSteps';
 import PrisonerCodes from './PrisonerCodes';
+import ZoomImage from '../../../../shared/ui/ZoomImage';
 import schematic from '../../../../apps/hub/src/assets/images/BO2/Mob_Of_The_Dead.webp';
+import docks from '../../../../apps/hub/src/assets/images/Featured/Alcatraz-docks.webp';
+import chairs from '../assets/images/motd-electric-chairs.webp';
+import panel from '../assets/images/motd-num-pad-locked-behind-cage.webp';
 import '../styles/MobSections.css';
+
+const sectionPhotos = {
+  key: { src: schematic, alt: 'Weasel’s hand-drawn plan for Icarus' },
+  retriever: { src: docks, alt: 'Alcatraz dockside below the prison' },
+  codes: { src: panel, alt: 'The three-digit Citadel number panel behind its cage' },
+  flight: { src: chairs, alt: 'The electric chairs on the Golden Gate Bridge' },
+};
 
 const fieldNotes = {
   key: 'Afterlife basics',
@@ -84,23 +95,24 @@ export default function MobSectionPage({ title, description, chips = [], note, s
   useHashFocus();
   const { search } = useLocation();
   const origin = stepOrigin(search, mainSteps)?.step.id;
+  const photo = sectionPhotos[steps[0].id];
   const back = origin && <BackToStep guidePath="/maps/mob-of-the-dead" steps={mainSteps} />;
   return (
     <>
       {origin && !steps.some((step) => step.id === origin) && back}
       <div className="mob-section-page">
         <header className="mob-sheet-header">
-          {steps[0].id === 'key' && <img className="mob-sheet-sketch" src={schematic} alt="Icarus escape schematic" />}
+          {photo && <ZoomImage className="mob-sheet-photo" {...photo} />}
           <div className="mob-sheet-intro">
             <h2>{title}</h2>
             <ul className="mob-sheet-chips">{chips.map((chip) => <li key={chip}>{chip}</li>)}</ul>
-            {note ? (
+            <p>{description}</p>
+            {note && (
               <details className="mob-intro-note">
                 <summary>{note.label}</summary>
-                <p>{description}</p>
                 <p>{note.body}</p>
               </details>
-            ) : <p>{description}</p>}
+            )}
           </div>
         </header>
         <div className="mob-sheet">

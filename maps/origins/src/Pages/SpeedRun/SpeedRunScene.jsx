@@ -26,6 +26,7 @@ export default function SpeedRunScene() {
       scene.append(canvas);
       let visible = false;
       let down = false;
+      let progress = 0;
       let timer;
       const header = scene.parentElement;
       const rest = () => {
@@ -44,17 +45,20 @@ export default function SpeedRunScene() {
         const width = scene.clientWidth;
         const height = scene.clientHeight;
         if (!width || !height) return;
+        const narrow = width <= 600;
         stage.place({
-          width, height, floor: height * .97, x: width * (width < 601 ? .93 : .72),
-          left: 0, right: width, unit: height / (width < 601 ? 9.1 : 7.65), ratio: Math.min(window.devicePixelRatio || 1, 1.35),
+          width, height, floor: height * .97, x: width * (narrow ? .83 : .72),
+          left: 0, right: width, unit: height / (narrow ? 9.65 : 7.65), ratio: Math.min(window.devicePixelRatio || 1, 1.35),
         });
       };
       const sync = (initial = false) => {
         const scroll = window.scrollY;
-        const landed = down ? scroll > 8 : scroll > 30;
-        if (landed === down && !initial) return;
+        const next = Math.max(0, Math.min(1, scroll / (scene.clientHeight * .22)));
+        const landed = down ? scroll > 8 : next === 1;
+        if (!initial && landed === down && (landed || progress === next)) return;
+        progress = next;
         down = landed;
-        stage.move(0, landed, initial);
+        stage.move(progress, landed, initial);
         wake();
       };
       const onScroll = () => { if (visible) sync(); };

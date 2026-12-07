@@ -1,0 +1,247 @@
+import React, { useState } from 'react';
+import { read, write } from '../../../../shared/storage';
+import { bonfires, dragons, firePaths, paintingRooms, paintings, skulls } from '../data/ritualScenes';
+import { armory } from '../data/armory';
+import '../styles/pages/BowRitual.css';
+
+function useMarks(key: string, size: number) {
+  const storageKey = `zh-de-${key}`;
+  const [marked, setMarked] = useState<boolean[]>(() => {
+    const stored = read(storageKey, []);
+    return Array.from({ length: size }, (_, i) => Array.isArray(stored) && stored[i] === true);
+  });
+  function toggle(index: number) {
+    const next = marked.map((value, i) => (index === i ? !value : value));
+    setMarked(next);
+    write(storageKey, next);
+  }
+  return { marked, toggle, count: marked.filter(Boolean).length };
+}
+
+function Dragons() {
+  const { marked, toggle, count } = useMarks('dragons-fed', dragons.length);
+  return (
+    <>
+      <header>
+        <h3>The three dragons</h3>
+        <p>Feed each head eight zombies, one at a time. Mark it when the stone crumbles.</p>
+      </header>
+      <div className="de-dragons">
+        {dragons.map(({ name, image, clue }, i) => (
+          <label key={name}>
+            <img src={image} alt={`Dragon head in the ${name}`} />
+            <span>
+              <strong>{name}</strong>
+              <small>{clue}</small>
+            </span>
+            <input
+              type="checkbox"
+              checked={marked[i]}
+              onChange={() => toggle(i)}
+              aria-label={`${name} dragon fed`}
+            />
+          </label>
+        ))}
+      </div>
+      <p className="de-count" aria-live="polite">
+        {count === 3 ? 'All three fed. The bow is waiting in the Family Crypt.' : `${count} / 3 dragons fed`}
+      </p>
+    </>
+  );
+}
+
+function Bonfires() {
+  const [index, setIndex] = useState(0);
+  const shot = bonfires[index];
+  return (
+    <>
+      <header>
+        <h3>Bonfire sightlines</h3>
+        <p>Choose where you’re standing. The green ring marks the distant bonfire.</p>
+      </header>
+      <div className="de-shot-positions" aria-label="Shooting position" role="group">
+        {bonfires.map(({ post }, i) => (
+          <button key={post} type="button" aria-pressed={index === i} onClick={() => setIndex(i)}>
+            {post}
+          </button>
+        ))}
+      </div>
+      <figure className="de-sightline">
+        <img src={shot.image} alt={`Sightline from ${shot.post} to the ${shot.target.toLowerCase()}`} />
+        <figcaption>
+          <strong>{shot.target}</strong>
+          <span>{shot.line}</span>
+        </figcaption>
+      </figure>
+      <p className="de-urn-location">
+        <strong>Nearest urn</strong>
+        {shot.urn}
+      </p>
+    </>
+  );
+}
+
+function FirePaths() {
+  const [index, setIndex] = useState(0);
+  const path = firePaths[index];
+  return (
+    <>
+      <header>
+        <h3>Circle to fireplace</h3>
+        <p>
+          Pick a circle for its launch point. After charging all three, use the one still burning to find your
+          fireplace.
+        </p>
+      </header>
+      <div className="de-fire-choices" aria-label="Ritual circle" role="group">
+        {firePaths.map(({ circle }, i) => (
+          <button type="button" key={circle} aria-pressed={i === index} onClick={() => setIndex(i)}>
+            {circle.replace(' circle', '')}
+          </button>
+        ))}
+      </div>
+      <div className="de-hearth-match">
+        <figure>
+          <img src={path.ring} alt={`Aerial view of the ${path.circle}`} />
+          <figcaption>
+            <span className="de-label">{path.circle}</span>
+            <strong>Launch from the {path.sphere}</strong>
+          </figcaption>
+        </figure>
+        <span className="de-hearth-arrow" aria-hidden="true">
+          →
+        </span>
+        <figure>
+          <img src={path.hearth} alt={`Fireplace for the ${path.circle}`} />
+          <figcaption>
+            <span className="de-label">Fireplace</span>
+            <strong>{path.fireplace}</strong>
+          </figcaption>
+        </figure>
+      </div>
+    </>
+  );
+}
+
+const roomsKey = 'zh-de-wolf-painting-rooms';
+
+function Paintings() {
+  const [index, setIndex] = useState(0);
+  const [rooms, setRooms] = useState<string[]>(() => {
+    const stored = read(roomsKey, []);
+    return paintings.map((_, i) =>
+      Array.isArray(stored) && paintingRooms.includes(stored[i]) ? stored[i] : ''
+    );
+  });
+  const selected = paintings[index];
+  function setRoom(room: string) {
+    const next = rooms.map((place, i) => (i === index ? room : place === room ? '' : place));
+    setRooms(next);
+    write(roomsKey, next);
+  }
+  return (
+    <>
+      <header>
+        <h3>The Wolf King’s paintings</h3>
+        <p>
+          Activate the paintings in numbered order. The rooms shuffle each game. Select a painting to record
+          where you found it.
+        </p>
+      </header>
+      <div className="de-gallery" role="group" aria-label="Paintings in story order">
+        {paintings.map(({ title, image, clue }, i) => (
+          <button
+            key={title}
+            type="button"
+            aria-pressed={index === i}
+            onClick={() => setIndex(i)}
+            aria-label={`Painting ${i + 1}. ${clue}${rooms[i] ? `. ${rooms[i]}` : ''}`}
+          >
+            <span className="de-canvas">
+              <img src={image} alt="" />
+            </span>
+            <span className="de-plate">
+              <span>{['I', 'II', 'III', 'IV'][i]}</span>
+              {title}
+              {rooms[i] && <small>{rooms[i]}</small>}
+            </span>
+          </button>
+        ))}
+      </div>
+      <div className="de-painting-note">
+        <p>
+          <span className="de-label">Painting {index + 1} of 4</span>
+          <strong>{selected.clue}</strong>
+        </p>
+        <label>
+          Room found
+          <select
+            aria-label={`Room for ${selected.title}`}
+            value={rooms[index]}
+            onChange={(event) => setRoom(event.target.value)}
+          >
+            <option value="">Select room</option>
+            {paintingRooms.map((room) => (
+              <option key={room}>{room}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+    </>
+  );
+}
+
+function Skulls() {
+  const [index, setIndex] = useState(0);
+  const { marked, toggle, count } = useMarks('void-skulls', skulls.length);
+  const selected = skulls[index];
+  return (
+    <>
+      <header>
+        <h3>The six skulls</h3>
+        <p>Choose a hiding place to inspect the pickup. Collect them in any order.</p>
+      </header>
+      <div className="de-skull-board">
+        <div className="de-skull-locations" role="group" aria-label="Skull locations">
+          {skulls.map(({ name }, i) => (
+            <button key={name} type="button" aria-pressed={index === i} onClick={() => setIndex(i)}>
+              <span aria-hidden="true">{marked[i] ? '✓' : String(i + 1).padStart(2, '0')}</span>
+              {name}
+              {marked[i] && <span className="de-sr"> collected</span>}
+            </button>
+          ))}
+        </div>
+        <figure className="de-skull-clue">
+          <img src={selected.image} alt={`Circled skull pickup at ${selected.name}`} />
+          <figcaption>
+            <strong>{selected.name}</strong>
+            {selected.clue}
+          </figcaption>
+        </figure>
+      </div>
+      <div className="de-skull-status">
+        <label>
+          <input
+            type="checkbox"
+            checked={marked[index]}
+            onChange={() => toggle(index)}
+            aria-label={`${selected.name} skull collected`}
+          />
+          Collected here
+        </label>
+        <span aria-live="polite">{count} / 6 collected</span>
+      </div>
+    </>
+  );
+}
+
+const puzzles = { base: Dragons, storm: Bonfires, fire: FirePaths, wolf: Paintings, void: Skulls };
+
+export default function BowRitual({ bow }: { bow: keyof typeof armory }) {
+  const Puzzle = puzzles[bow];
+  return (
+    <section className={`de-ritual de-ritual--${bow}`} aria-label="Bow puzzle reference">
+      <Puzzle />
+    </section>
+  );
+}

@@ -1,0 +1,79 @@
+import courtyardDragon from '../assets/armory/courtyard-dragon.webp';
+import churchDragon from '../assets/armory/church-dragon.webp';
+import pyramidDragon from '../assets/armory/undercroft-dragon.webp';
+import tower from '../assets/armory/storm-bow-clock-tower-bonfire.webp';
+import krm from '../assets/armory/storm-bow-krm-wall-buy-bonfire.webp';
+import rocket from '../assets/armory/storm-bow-rocket-pad-bonfire.webp';
+import bastionRing from '../assets/armory/fire-bow-glowing-circle-near-death-ray.webp';
+import towerRing from '../assets/armory/fire-bow-glowing-circle-near-clock-tower.webp';
+import bridgeRing from '../assets/armory/fire-bow-glowing-circle-near-double-tap.webp';
+import churchHearth from '../assets/armory/church-fireplace.webp';
+import supplyHearth from '../assets/armory/supply-room-fireplace.webp';
+import samanthaHearth from '../assets/armory/samantha-room-fireplace.webp';
+import throne from '../assets/armory/wolf-king-1.webp';
+import horse from '../assets/armory/wolf-king-2.webp';
+import castle from '../assets/armory/wolf-king-3.webp';
+import king from '../assets/armory/wolf-king-4.webp';
+import mule from '../assets/armory/void-bow-broken-wall-skull.webp';
+import tap from '../assets/armory/void-bow-double-tap-skull.webp';
+import chest from '../assets/armory/void-bow-samantha-toy-chest-skull.webp';
+import sill from '../assets/armory/void-bow-church-windowsill-skull.webp';
+import sink from '../assets/armory/void-bow-teleporter-room-skull.webp';
+import truck from '../assets/armory/void-bow-rocket-test-site-skull.webp';
+import { fireCircles, wolfPaintings } from './bowReferences';
+
+export const dragons = [
+  { image: courtyardDragon, name: 'Courtyard', clue: 'Above the tunnel past Double Tap.' },
+  { image: churchDragon, name: 'Mission Control', clue: 'Over the church fireplace near Speed Cola.' },
+  { image: pyramidDragon, name: 'Undercroft', clue: 'Across from the workbench in the pyramid room.' },
+];
+
+export const bonfires = [
+  {
+    image: tower,
+    post: 'Clock Tower',
+    target: 'Castle rampart',
+    line: 'Look left from outside the Clock Tower toward the turret.',
+    urn: 'Under the Clock Tower stairs.',
+  },
+  {
+    image: krm,
+    post: 'Double Tap',
+    target: 'Mountain ridge',
+    line: 'Stand at the KRM wall buy. Aim over the parapet at the distant ridge.',
+    urn: 'At the workbench above Double Tap.',
+  },
+  {
+    image: rocket,
+    post: 'Rocket Test',
+    target: 'Rock face',
+    line: 'From the rocket platform, look to the right of the rocket at the snowy cliff.',
+    urn: 'In the tunnel leading to the rocket.',
+  },
+];
+
+const ringImages = [bastionRing, towerRing, bridgeRing];
+const hearthImages = [churchHearth, supplyHearth, samanthaHearth];
+export const firePaths = fireCircles.map((path, i) => ({
+  ...path,
+  ring: ringImages[i],
+  hearth: hearthImages[i],
+}));
+
+const chapters = ['The throne', 'The rider', 'The siege', 'The fallen king'];
+const canvases = [throne, horse, castle, king];
+export const paintings = wolfPaintings.map((clue, i) => ({ clue, title: chapters[i], image: canvases[i] }));
+export const paintingRooms = ['Trophy Room', 'Clock Tower', 'Church balcony', 'Hall by Samantha’s room'];
+
+export const skulls = [
+  { image: mule, name: 'Mule Kick', clue: 'Look on the broken wall beside the perk machine.' },
+  { image: tap, name: 'Double Tap', clue: 'Check the wall immediately right of Double Tap.' },
+  { image: chest, name: 'Samantha’s room', clue: 'Look inside the open toy chest.' },
+  {
+    image: sill,
+    name: 'Church windowsill',
+    clue: 'Check the Upper Courtyard windowsill before the church, past the Vesper wall buy.',
+  },
+  { image: sink, name: 'Teleporter', clue: 'Look in the sink to the right of the teleporter.' },
+  { image: truck, name: 'Rocket Test', clue: 'Check the truck bed left of the Trip Mines wall buy.' },
+];

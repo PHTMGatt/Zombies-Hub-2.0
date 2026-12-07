@@ -1,3 +1,10 @@
+@font-face {
+  font-family: 'Castle Cinzel';
+  src: url('../assets/fonts/cinzel-latin.woff') format('woff');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
 .de-module,
 .de-module *,
 .de-module *::before,
@@ -20,9 +27,10 @@
   --guide-muted: var(--de-text);
   --guide-text: var(--de-paper);
   --guide-border: var(--de-line);
+  --de-carved: 'Castle Cinzel', Georgia, serif;
   --de-display: Georgia, 'Times New Roman', serif;
-  --de-width: 1150px;
-  --de-header-clearance: calc(var(--hub-nav-height) + 100px);
+  --de-width: 1240px;
+  --de-header-clearance: calc(var(--hub-nav-height) + 82px);
   min-height: calc(100vh - var(--hub-nav-height));
   display: flex;
   flex-direction: column;
@@ -31,11 +39,11 @@
   font-family: 'Segoe UI', system-ui, sans-serif;
   background:
     linear-gradient(180deg, #06101885, #071017e6 min(90vw, 900px), #091219),
-    url('../assets/images/Der_Eisendrache.webp') center top / 100% auto no-repeat,
+    url('../assets/images/castle-ravine.webp') center top / max(100%, 900px) auto no-repeat,
     #091219;
 }
 .de-module .header-spacer {
-  flex: 0 0 88px;
+  flex: 0 0 69px;
 }
 .de-page-shell {
   flex: 1;
@@ -89,7 +97,7 @@
   font-size: 1rem;
   line-height: 1.5;
 }
-.de-module :is(.de-reference, .de-step-details, .bow-landing, .de-bow-guide) {
+.de-module :is(.de-reference, .de-step-details) {
   width: min(100%, 1010px);
   margin: 0 auto;
   padding: clamp(16px, 2.6vw, 34px);

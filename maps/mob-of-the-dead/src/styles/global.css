@@ -1,24 +1,27 @@
 .mob-module {
-  --mob-paper: #e5dfce;
-  --mob-sheet: #f2ecdc;
-  --mob-ink: #252825;
-  --mob-muted: #4e504b;
-  --mob-rust: #853f2c;
-  --mob-line: #beb7a5;
-  --mob-night: #142326;
-  --mob-mono: 'Courier Prime', 'Courier New', monospace;
-  --mob-serif: 'STIX Two Text', Georgia, 'Times New Roman', serif;
+  --mob-sheet: #ece6d7;
+  --mob-ink: #252b2b;
+  --mob-muted: #4c5352;
+  --mob-rust: #84412c;
+  --mob-line: #b8b1a2;
+  --mob-night: #11232c;
   --flat-ink: var(--mob-ink);
   --flat-text: var(--mob-muted);
   --flat-accent: var(--mob-rust);
   --flat-line: var(--mob-line);
+  --mob-gold: #e7be78;
+  --mob-cyan: #add9dd;
+  --mob-mono: 'Courier Prime', 'Courier New', monospace;
+  --mob-serif: 'STIX Two Text', Georgia, 'Times New Roman', serif;
+  --mob-width: 65rem;
+  --mob-gutter: clamp(1rem, 4vw, 2.25rem);
   isolation: isolate;
   position: relative;
   display: flex;
   flex-direction: column;
   min-height: calc(100vh - var(--hub-nav-height));
   color: var(--mob-ink);
-  background: #122025;
+  background: #091923;
   font-family: Inter, 'Segoe UI', sans-serif;
   line-height: 1.48;
 }
@@ -27,22 +30,30 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url('../assets/images/mob-bg.webp') center 22% / cover no-repeat;
-  opacity: .23;
+  background-color: #091923;
+  background-image:
+    linear-gradient(180deg, transparent 18rem, #091923 35rem, transparent 86vh),
+    linear-gradient(90deg, #0e2633 24%, #0e2633bb 35%, transparent 63%),
+    url('../assets/images/mob-bg.webp'),
+    url('../assets/images/mob-bg.webp');
+  background-position: top, top, right -9.5rem, center bottom;
+  background-size: 100% 100%, 100% 33rem, max(76vw, 60rem) auto, cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 .mob-module .app-main {
   flex: 1;
-  width: min(100% - 2.5rem, 71rem);
+  width: min(calc(100% - 2 * var(--mob-gutter)), var(--mob-width));
   margin: 0 auto;
   padding: 0;
 }
-.mob-module :is(a, summary, button):focus-visible { outline: 3px solid #d68945; outline-offset: 2px; }
+.mob-module :is(a, summary, button, select):focus-visible { outline: 3px solid #e9b568; outline-offset: 2px; }
 .mob-module a.guide-back-to-step {
   margin: .7rem 0 0;
-  border-color: #829393;
+  border: 1px solid #618084;
   border-radius: 0;
-  color: #fcf2d9;
-  background: #16292b;
+  color: #edf6ed;
+  background: #152b34;
 }
 .mob-module .guide-back-to-step + :is(.mob-section-page, .mob-step-details) { margin-top: .65rem; }
 .mob-module .mob-step-details {
@@ -53,6 +64,61 @@
 }
 .mob-module .mob-step-details .step-details__warn strong { color: var(--mob-rust); }
 .mob-module .mob-step-details h2, .mob-module .mob-step-details h3 { font-family: var(--mob-serif); }
-@media (max-width: 640px) {
-  .mob-module .app-main { width: calc(100% - 1.1rem); }
+@media (max-width: 1050px) {
+  .mob-module .bg-blur {
+    background-image:
+      linear-gradient(180deg, transparent 14rem, #091923 24rem 29rem, transparent 83vh),
+      linear-gradient(90deg, #071a26a6, transparent 65%),
+      url('../assets/images/mob-bg.webp'),
+      url('../assets/images/mob-bg.webp');
+    background-position: top, top, center -7.7rem, center bottom;
+    background-size: 100% 100%, 100% 26rem, max(100%, 54rem) auto, cover;
+  }
+}
+@media (max-width: 600px) {
+  .mob-module .bg-blur {
+    background-position: top, top, 38% -1.8rem, center bottom;
+    background-size: 100% 100svh, 100% 25rem, 35rem auto, auto 100svh;
+    background-image:
+      linear-gradient(180deg, transparent 10rem, #091923 19rem 23rem, transparent 90svh),
+      linear-gradient(90deg, #071a26c9, transparent 80%),
+      url('../assets/images/mob-bg.webp'),
+      url('../assets/images/mob-bg.webp');
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .mob-module .bg-blur { background-position: top, top, center -12rem, center bottom; }
+}
+
+@media (max-width: 700px) {
+  .mob-module .zoom-image__open .zoom-image__hint {
+    right: .2rem;
+    bottom: .2rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: 1px solid #e2d9c477;
+    border-radius: 50%;
+    font-size: 0;
+  }
+  .mob-module .zoom-image__hint::before {
+    content: '';
+    position: absolute;
+    top: .3rem;
+    left: .32rem;
+    width: .53rem;
+    height: .53rem;
+    border: 1.5px solid white;
+    border-radius: 50%;
+  }
+  .mob-module .zoom-image__hint::after {
+    content: '';
+    position: absolute;
+    bottom: .34rem;
+    right: .24rem;
+    width: .4rem;
+    height: 1.5px;
+    background: white;
+    transform: rotate(45deg);
+  }
 }

@@ -1,5 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import PlantCycles from './PlantCycles';
+import { CollectCog } from './CogRack';
 import { BASE, cogRoutes, FieldPhoto, FieldTitle } from './IslandField';
 
 const photos = {
@@ -23,11 +25,13 @@ export default function CogGuidePage({ number, title, description, note, steps }
           <ol className="island-procedure">
             {steps.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.summary}</p>{step.details && <ul>{step.details.map(detail => <li key={detail}>{detail}</li>)}</ul>}</li>)}
           </ol>
+          <div className="cog-detail-recovery"><CollectCog index={Number(number) - 1} /></div>
         </div>
         <aside className="island-captures" aria-label="Cog locations">
           {photos[number].map(([file, caption]) => <FieldPhoto key={file} file={file} caption={caption} />)}
         </aside>
       </div>
+      {number === '2' && <PlantCycles />}
       {number === '2' && <section className="island-landings"><h3>Three smoke trails</h3><div className="island-photo-row">{smokeSites.map(([file, caption]) => <FieldPhoto key={file} file={file} caption={caption} />)}</div></section>}
       <Link className="island-text-link" to={`${BASE}/cogs`}>← Back to all three cogs</Link>
     </div>

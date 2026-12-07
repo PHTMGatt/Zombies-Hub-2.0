@@ -1,6 +1,6 @@
 import React from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
-import { IoArrowBackOutline, IoFlagOutline, IoFlashOutline, IoOptionsOutline, IoPlay } from 'react-icons/io5';
+import { Link, NavLink, Outlet, useSearchParams } from 'react-router-dom';
+import { IoFlagOutline, IoFlashOutline, IoOptionsOutline, IoPlay } from 'react-icons/io5';
 import originsSpeedRun, { originsSpeedRunVideo } from '../../../../../shared/data/originsSpeedRun';
 import { SWITCHES_PATH, useSpeedrunUnlock } from '../../components/speedrunUnlock';
 import SpeedRunScene from './SpeedRunScene';
@@ -15,12 +15,21 @@ const sections = [
 
 export default function SpeedRunLayout() {
   const { unlocked } = useSpeedrunUnlock();
+  const [params, setParams] = useSearchParams();
+  const checkpoint = Math.max(0, originsSpeedRun.route.findIndex(phase => phase.id === params.get('checkpoint')));
+  const checkpointSearch = checkpoint ? '?checkpoint=' + originsSpeedRun.route[checkpoint].id : '';
+
+  function setCheckpoint(index) {
+    const next = new URLSearchParams(params);
+    if (index) next.set('checkpoint', originsSpeedRun.route[index].id);
+    else next.delete('checkpoint');
+    setParams(next, { replace: true, preventScrollReset: true });
+  }
   return (
     <div className="speedrun-page">
       <header className="speedrun-head">
         <SpeedRunScene />
         <div className="speedrun-head__inner speedrun-shell">
-          <Link to="/maps/origins" className="speedrun-back"><IoArrowBackOutline aria-hidden="true" /> Main Guide</Link>
           <div className="speedrun-head__title">
             <p className="speedrun-kicker">Black Ops III <b aria-hidden="true">/</b> Advanced route</p>
             <h1><span>Origins</span> Speed Run</h1>
@@ -35,14 +44,14 @@ export default function SpeedRunLayout() {
         <nav className="speedrun-tabs" aria-label="Speed run sections">
           <div className="speedrun-shell">
             {sections.map(({ to, label, shortLabel, icon: Icon, end }) => (
-              <NavLink key={to} to={to} end={end} aria-label={label} className="speedrun-tab">
+              <NavLink key={to} to={{ pathname: to, search: checkpointSearch }} end={end} aria-label={label} className="speedrun-tab">
                 <Icon aria-hidden="true" /><span className={shortLabel ? 'speedrun-tab__wide' : undefined}>{label}</span>
                 {shortLabel && <span className="speedrun-tab__short">{shortLabel}</span>}
               </NavLink>
             ))}
           </div>
         </nav>
-        <div className="speedrun-shell speedrun-content"><Outlet /></div>
+        <div className="speedrun-shell speedrun-content"><Outlet context={{ checkpoint, setCheckpoint, checkpointSearch }} /></div>
       </> : <section className="speedrun-shell speedrun-content">
         <div className="speedrun-card speedrun-locked">
           <h2>Electrical panel locked</h2>
@@ -55,7 +64,7 @@ export default function SpeedRunLayout() {
           {unlocked && <p>{originsSpeedRun.intro}</p>}
           <div className="speedrun-foot">
             <Link to="/side-easter-eggs">← Side Easter Eggs</Link>
-            {unlocked && <a href={originsSpeedRunVideo.url} target="_blank" rel="noreferrer">Freckleston’s full route ↗</a>}
+            <Link to="/maps/origins">Origins Main Guide →</Link>
           </div>
         </div>
       </footer>

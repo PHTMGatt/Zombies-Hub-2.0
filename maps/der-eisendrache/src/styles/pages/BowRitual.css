@@ -1,0 +1,407 @@
+.de-ritual {
+  min-width: 0;
+  padding: clamp(1rem, 1.8vw, 1.55rem);
+  border: 1px solid color-mix(in srgb, var(--bow-metal) 65%, #ad9e77);
+  border-top: 3px solid var(--bow-ink);
+  background: linear-gradient(130deg, color-mix(in srgb, var(--bow-metal) 45%, #101719), #0e1820 75%);
+  box-shadow: 0 12px 30px #02090d40;
+}
+.de-ritual header {
+  margin-bottom: 1rem;
+}
+.de-ritual header h3 {
+  margin-bottom: 0.38rem;
+  color: #fff5dc;
+  font: 600 clamp(1.3rem, 2.1vw, 2rem) / 1.16 var(--de-carved);
+}
+.de-ritual header p,
+.de-ritual figcaption,
+.de-ritual .de-painting-note p {
+  color: #dce2e3;
+  font-size: 1rem;
+  line-height: 1.48;
+}
+.de-ritual :is(button, input, select) {
+  font: inherit;
+}
+.de-ritual button {
+  cursor: pointer;
+}
+.de-ritual :is(input, select, button, label):focus-visible {
+  outline: 2px solid #fff0b8;
+  outline-offset: 2px;
+}
+.de-ritual input[type='checkbox'] {
+  accent-color: var(--bow-ink);
+  width: 1.12rem;
+  height: 1.12rem;
+  flex: none;
+  cursor: pointer;
+}
+.de-ritual :is(.de-skull-status, .de-count, .de-urn-location, .de-painting-note) {
+  margin: 0.85rem 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--bow-ink) 38%, transparent);
+  padding-top: 0.65rem;
+}
+.de-label {
+  display: block;
+  color: var(--bow-ink);
+  font-family: system-ui, sans-serif;
+  font-weight: 650;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+}
+.de-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.de-dragons {
+  display: grid;
+  gap: 0.55rem;
+}
+.de-dragons label {
+  display: grid;
+  grid-template-columns: minmax(6rem, 33%) 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0 0.65rem 0 0;
+  background: #181a19;
+  border: 1px solid #685e4b;
+  cursor: pointer;
+}
+.de-dragons label:has(:checked) {
+  background: #2c3026;
+  border-color: var(--bow-ink);
+}
+.de-dragons img {
+  width: 100%;
+  aspect-ratio: 1.75;
+  object-fit: cover;
+}
+.de-dragons strong,
+.de-hearth-match strong,
+.de-sightline figcaption strong,
+.de-skull-clue strong,
+.de-painting-note p strong {
+  display: block;
+  color: #fff1d8;
+  font: 500 1.28rem/1.22 var(--de-display);
+}
+.de-dragons small {
+  display: block;
+  color: var(--de-text);
+  line-height: 1.4;
+  margin-top: 0.2rem;
+  font-size: 0.93rem;
+}
+.de-ritual .de-count {
+  color: var(--bow-ink);
+  font-weight: 600;
+}
+.de-shot-positions {
+  display: flex;
+  margin: 0 0 0.75rem;
+  border-bottom: 1px solid #466077;
+}
+.de-shot-positions button {
+  position: relative;
+  flex: 1;
+  min-height: 44px;
+  min-width: 0;
+  background: transparent;
+  font-weight: 600;
+  font-size: 0.94rem;
+  padding: 0.5rem 0.35rem;
+  color: var(--de-text);
+  border: 0;
+  border-bottom: 3px solid transparent;
+}
+.de-shot-positions button[aria-pressed='true'] {
+  border-bottom-color: var(--bow-ink);
+  color: #e1f2ff;
+  background: #223443;
+}
+.de-sightline img,
+.de-skull-clue img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.de-sightline figcaption {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.65rem 0 0;
+}
+.de-urn-location {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.6rem;
+  font-size: 0.96rem;
+  color: var(--de-text);
+}
+.de-urn-location strong {
+  color: var(--bow-ink);
+}
+.de-fire-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-bottom: 0.85rem;
+}
+.de-fire-choices button {
+  position: relative;
+  min-height: 44px;
+  padding: 0.4rem 0.3rem;
+  background: #211c19;
+  color: #eee3d9;
+  border: 1px solid #6b5949;
+  font-size: 0.93rem;
+  font-weight: 650;
+}
+.de-fire-choices button[aria-pressed='true'] {
+  border-color: var(--bow-ink);
+  background: #492f20;
+  color: #ffe7c8;
+}
+.de-hearth-match {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.de-hearth-match figure {
+  border-bottom: 1px solid #675744;
+  padding-bottom: 0.6rem;
+}
+.de-hearth-match img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.de-hearth-match figcaption {
+  margin-top: 0.55rem;
+}
+.de-hearth-match strong {
+  font-size: 1.18rem;
+  margin-top: 0.2rem;
+}
+.de-hearth-arrow {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: min(4.2vw, 72px);
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border: 1px solid #c18256;
+  border-radius: 50%;
+  background: #352419;
+  color: var(--bow-ink);
+}
+.de-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.52rem;
+}
+.de-gallery button {
+  width: 100%;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 0.27rem;
+  background: linear-gradient(115deg, #705d41, #282923 20%, #191c18 70%, #51452f);
+  border: 1px solid #9a8661;
+  box-shadow: 0 5px 13px #05060473;
+  color: #ded6bd;
+}
+.de-gallery button[aria-pressed='true'] {
+  border-color: #e5deb2;
+  box-shadow: 0 0 0 2px #a7b99b;
+}
+.de-canvas {
+  display: grid;
+  place-items: center;
+  height: clamp(140px, 15vw, 202px);
+  background: #171710;
+  border: 2px ridge #89754f;
+}
+.de-canvas img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.de-plate {
+  min-height: 3.1rem;
+  padding: 0.3rem 0.1rem;
+  color: #fff0cc;
+  font: 500 1rem/1.18 var(--de-display);
+}
+.de-plate small {
+  display: block;
+  color: var(--bow-ink);
+  margin-top: 0.2rem;
+  font:
+    500 0.77rem/1.3 system-ui,
+    sans-serif;
+}
+.de-plate > span {
+  display: block;
+  color: #d3c89d;
+  font: 600 0.78rem/1.45 var(--de-carved);
+}
+.de-painting-note {
+  display: grid;
+  grid-template-columns: 1fr minmax(8rem, 0.8fr);
+  gap: 1rem;
+  align-items: center;
+}
+.de-painting-note .de-label {
+  margin-bottom: 0.2rem;
+}
+.de-painting-note label {
+  display: grid;
+  gap: 0.2rem;
+  color: var(--de-text);
+  font-size: 0.87rem;
+}
+.de-painting-note select {
+  background: #132324;
+  color: #f5f3df;
+  border: 1px solid #7a9b8c;
+  padding: 0.4rem;
+  min-height: 44px;
+  max-width: 100%;
+}
+.de-skull-board {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.48fr) minmax(0, 1fr);
+  gap: 0.8rem;
+}
+.de-skull-locations {
+  display: flex;
+  flex-direction: column;
+}
+.de-skull-locations button {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.36rem 0.5rem;
+  text-align: left;
+  background: #1d1c24;
+  color: #e9e2ef;
+  border: 0;
+  border-bottom: 1px solid #55465e;
+  border-left: 2px solid transparent;
+  font-size: 0.92rem;
+}
+.de-skull-locations button[aria-pressed='true'] {
+  border-left-color: var(--bow-ink);
+  background: #403348;
+}
+.de-skull-locations button > span:first-child {
+  min-width: 1.2rem;
+  color: var(--bow-ink);
+  font: 600 0.85rem var(--de-carved);
+}
+.de-skull-clue figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.97rem;
+}
+.de-skull-clue strong {
+  margin-bottom: 0.2rem;
+}
+.de-skull-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  color: var(--bow-ink);
+}
+.de-skull-status label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #f0e7f4;
+  min-height: 44px;
+  cursor: pointer;
+}
+.de-ritual button:hover {
+  filter: brightness(1.16);
+}
+@media (max-width: 560px) {
+  .de-ritual {
+    padding: 0.9rem;
+  }
+  .de-ritual header {
+    margin-bottom: 0.75rem;
+  }
+  .de-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+  .de-canvas {
+    height: clamp(150px, 44vw, 207px);
+  }
+  .de-plate {
+    min-height: 0;
+    padding: 0.35rem 0;
+  }
+  .de-plate > span {
+    display: inline;
+    margin-right: 0.33rem;
+  }
+  .de-painting-note {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .de-painting-note label {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .de-painting-note select {
+    flex: 1;
+  }
+  .de-hearth-match {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+  .de-hearth-arrow {
+    display: none;
+  }
+  .de-hearth-match figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.6rem;
+    align-items: baseline;
+  }
+  .de-skull-board {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+  .de-skull-locations {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+  }
+  .de-dragons label {
+    column-gap: 0.55rem;
+  }
+  .de-dragons strong {
+    font-size: 1.13rem;
+  }
+  .de-dragons small {
+    font-size: 0.88rem;
+  }
+}

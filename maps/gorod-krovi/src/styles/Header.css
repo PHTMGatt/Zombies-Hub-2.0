@@ -1,106 +1,57 @@
 .gorod-module .gorod-header {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background-color: #28241a;
-  background-repeat: no-repeat;
-  background-position: right 40%;
-  background-size: max(64%, 680px) auto;
+  isolation: isolate; position: relative; background-color: #2d221b;
+  background-image: url('../assets/GK_BG.webp'); background-size: cover; background-position: 50% 35%;
 }
 .gorod-module .gorod-header::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: linear-gradient(95deg, #201e17 15%, #28241c 31%, rgba(40,34,25,.9) 39%, rgba(37,31,22,.13) 64%, transparent 76%, rgba(27,24,18,.14)),
-    linear-gradient(0deg, rgba(19,17,13,.77), transparent 35%);
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, #17120fed 0%, #211611ab 22%, #21160f28 45%, transparent 70%), linear-gradient(0deg,#21170ed9 3%,transparent 35%);
 }
-.gorod-module .gorod-mast {
-  width: var(--gk-width);
-  min-height: 135px;
-  margin-inline: auto;
-  display: flex;
-  align-items: center;
-  padding-block: 16px;
-}
-.gorod-module .is-cover .gorod-mast { min-height: clamp(210px, 17.8vw, 280px); }
-.gorod-mast__identity { color: #f5ead1; }
-.gorod-module .gorod-mast__stamp, .gorod-module .gk-label {
-  margin: 0;
-  color: #d5b77e;
-  font: 700 .78rem/1.2 'Rajdhani', sans-serif;
-  text-transform: uppercase;
-  letter-spacing: .17em;
-}
-.gorod-mast__stamp { display: flex; align-items: center; gap: .8rem; }
-.gorod-mast__stamp::before { content: ''; width: 1.8rem; height: 3px; border-block: 1px solid currentColor; }
+.gorod-module .gorod-mast { width: var(--gk-width); margin-inline: auto; display: flex; align-items: center; min-height: clamp(16rem, 31vw, 29rem); padding: clamp(1.6rem, 3.5vw, 3.3rem) 0; }
+.gorod-module .gorod-mast__identity { text-shadow: 0 2px 16px #1d100ad1; }
+.gorod-module .gorod-mast__stamp, .gorod-module .gorod-mast__meta { display: flex; gap: .7rem; align-items: center; margin: 0; font: 700 .86rem/1.2 var(--gk-label); text-transform: uppercase; letter-spacing: .15em; color: #ffe0b9; }
+.gorod-module .gorod-mast__stamp > span { color: #f67e53; font-size: 1rem; }
+.gorod-module .gorod-mast__stamp i { font-style: normal; color: #d68a64; }
 .gorod-module .gorod-mast h1 {
-  margin: .25rem 0;
-  color: #fbedd2;
-  font: 700 clamp(2.5rem, 4.7vw, 4.2rem)/.94 Georgia, 'Times New Roman', serif;
-  letter-spacing: -.062em;
+  margin: .72rem 0 .45rem; font: 900 clamp(5.35rem,9.2vw,8.55rem)/.77 var(--gk-display); text-transform: uppercase;
+  color: #fff0d9; letter-spacing: -.025em; text-shadow: 0 3px 1px #35251d;
 }
-.gorod-module .is-cover h1 { font-size: clamp(3.8rem, 6.9vw, 6.7rem); }
-.gorod-module .gorod-mast__quest {
-  margin: .48rem 0 0;
-  color: #e5c69b;
-  font: italic 1.13rem/1.2 Georgia, serif;
-}
-.gorod-module .is-cover .gorod-mast__quest { font-size: clamp(1.25rem, 1.8vw, 1.65rem); }
-.gorod-binding { background: rgba(26,25,20,.95); border-block: 1px solid #786648; }
-.map-module.gorod-module .gorod-binding .gorod-header__nav {
-  width: var(--gk-width);
-  margin-inline: auto;
-  padding: 0;
-  gap: 0;
-  scroll-padding-inline: 4px;
-}
+.gorod-module .gorod-mast h1 span { display: block; color: #fe8e63; }
+.gorod-module .gorod-mast__quest { margin: .9rem 0 0; color: #ffe8c8; font: italic clamp(1.3rem,2.45vw,2.2rem)/1.12 var(--gk-serif); }
+.gorod-module .gorod-mast__meta { font-size: .77rem; letter-spacing: .095em; margin-top: 1.25rem; }
+.gorod-module .gorod-mast__meta i { background: #e99a70; width: 3px; height: 3px; }
+.gorod-module .is-interior { background-position: center 32%; }
+.gorod-module .is-interior .gorod-mast { min-height: clamp(10rem,15vw,13.3rem); padding-block: 1.5rem; }
+.gorod-module .is-interior .gorod-mast h1 { font-size: clamp(3.1rem,5.3vw,5.3rem); line-height: .89; }
+.gorod-module .is-interior .gorod-mast h1 span { display: inline; }
+.gorod-module .is-interior .gorod-mast__quest { font-size: 1.25rem; margin-top: .58rem; }
+.gorod-module .gorod-binding { border-block: 1px solid #885b42; background: #211914ec; }
+.map-module.gorod-module .gorod-binding .gorod-header__nav { width: var(--gk-width); margin: auto; padding: 0; gap: 0; }
 .map-module.gorod-module .gorod-binding .gorod-nav-link {
-  box-sizing: border-box;
-  padding-inline: 1.12rem;
-  border: 0;
-  border-inline-end: 1px solid #514939;
-  border-radius: 0;
-  background: transparent;
-  color: #dfd3b7 !important;
-  font: 700 1rem/1 'Rajdhani', sans-serif !important;
-  letter-spacing: .045em;
+  min-height: 49px; display: flex; gap: .55rem; border: 0; border-right: 1px solid #77534269; border-radius: 0;
+  background: transparent; padding: 0 clamp(.85rem,2vw,1.7rem); color: #e5d4c3 !important;
+  font: 700 1.04rem/1 var(--gk-label) !important; letter-spacing: .01em;
 }
-.map-module.gorod-module .gorod-binding .gorod-nav-link:first-child { border-inline-start: 1px solid #514939; }
-.map-module.gorod-module .gorod-binding .gorod-nav-link[aria-current] {
-  background: #cfb078 !important;
-  color: #262015 !important;
-}
-.map-module.gorod-module .gorod-binding .gorod-nav-link:hover { color: #fff3d8 !important; background: #484334; }
-.map-module.gorod-module .gorod-binding .gorod-nav-link[aria-current]:hover { color: #211c13 !important; }
-.map-module.gorod-module .gorod-binding .gorod-nav-link:focus-visible { outline-offset: -4px; }
-
-@media (max-width: 700px) {
-  .gorod-module .gorod-header { background-size: max(95%, 430px) auto; background-position: center 40%; }
-  .gorod-module .gorod-header::before {
-    background: linear-gradient(90deg, rgba(24,22,16,.83), rgba(24,22,16,.37) 44%, transparent 77%),
-      linear-gradient(0deg, #1d1b15 7%, rgba(25,23,17,.45) 30%, transparent 72%);
-  }
-  .gorod-module .gorod-mast { min-height: 114px; }
-  .gorod-module .is-cover .gorod-mast { min-height: 175px; align-items: end; padding-bottom: 18px; }
-  .gorod-module .is-cover h1 { font-size: clamp(3.2rem, 10.6vw, 4rem); }
-  .gorod-module .gorod-mast__stamp { font-size: .7rem; }
-  .gorod-module .gorod-mast__quest { margin-top: .35rem; }
+.map-module.gorod-module .gorod-binding .gorod-nav-link:first-child { border-left: 1px solid #77534269; }
+.map-module.gorod-module .gorod-binding .gorod-nav-link svg { width: 1.03rem; height: 1.03rem; }
+.map-module.gorod-module .gorod-binding .gorod-nav-link[aria-current] { background: #823c26 !important; box-shadow: inset 0 -3px #ffa36d; color: #fff4dc !important; }
+.map-module.gorod-module .gorod-binding .gorod-nav-link:hover { background: #4d3022; color: #fff0d7 !important; }
+.map-module.gorod-module .gorod-nav-link:focus-visible { outline-offset: -4px; }
+@media(max-width:740px) {
+  .gorod-module .gorod-header { background-position: 57% 32%; }
+  .gorod-module .gorod-mast { width: calc(100% - 2.4rem); }
+  .gorod-module .is-cover .gorod-mast { min-height: 17.7rem; padding-top: 2rem; }
+  .gorod-module .gorod-header::before { background: linear-gradient(90deg,#1b140fa8,#1b140f4a 47%,transparent 80%),linear-gradient(0deg,#26190ee3,transparent 55%); }
+  .gorod-module .gorod-mast__meta { margin-top: 1rem; letter-spacing: .04em; }
+  .gorod-module .gorod-mast__stamp { font-size: .76rem; }
   .map-module.gorod-module .gorod-binding .gorod-header__nav { width: 100%; }
-  .map-module.gorod-module .gorod-binding .gorod-nav-link { padding-inline: .85rem; }
+  .map-module.gorod-module .gorod-binding .gorod-nav-link { gap: .38rem; padding-inline: .85rem; }
 }
-@media (max-height: 500px) and (orientation: landscape) {
-  .gorod-module .gorod-mast, .gorod-module .is-cover .gorod-mast { min-height: 105px; }
-  .gorod-module .is-cover h1 { font-size: 3rem; }
-  .gorod-module .is-cover .gorod-mast__quest { font-size: 1.1rem; }
+@media(max-width:550px) {
+  .gorod-module .gorod-header.is-cover { background-position: 16% 32%; }
 }
-
-.gorod-module .gorod-header { background-color: #16191c; background-size: max(76%, 660px) auto; background-position: right 45%; }
-.gorod-module .gorod-header::before { background: linear-gradient(90deg, #12171b 4%, #17191bef 27%, #21181891 49%, transparent 72%), linear-gradient(0deg, #13161ad9, transparent 45%); }
-.gorod-module .gorod-mast h1 { font-family: var(--gk-display); font-weight: 700; text-transform: uppercase; letter-spacing: -.045em; color: #fff0dc; }
-.gorod-module .is-cover .gorod-mast { min-height: clamp(165px, 14vw, 215px); }
-.gorod-module .gorod-mast__stamp, .gorod-module .gorod-mast__quest { color: #ffb088; }
-.gorod-module .gorod-binding { background: #161a1e; border-color: #71473b; }
-.map-module.gorod-module .gorod-binding .gorod-nav-link[aria-current] { background: #ef9165 !important; color: #1d1717 !important; }
-.map-module.gorod-module { background: radial-gradient(ellipse at 92% 0, #382426, transparent 48rem), #12161a; }
-@media (max-height:500px) and (orientation:landscape) { .gorod-module .is-cover .gorod-mast { min-height: 85px; } }
+@media(max-height:500px) and (orientation:landscape) {
+  .gorod-module .is-cover .gorod-mast, .gorod-module .is-interior .gorod-mast { min-height: 8.3rem; padding-block: .8rem; }
+  .gorod-module .is-cover .gorod-mast h1 { font-size: 3.55rem; }
+  .gorod-module .is-cover .gorod-mast h1 span { display: inline; }
+  .gorod-module .gorod-mast__meta { margin-top: .55rem; }
+}

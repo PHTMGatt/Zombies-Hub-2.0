@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { IoPlay, IoClose, IoChevronForward, IoChevronBack, IoLocationOutline } from 'react-icons/io5';
+import { Link, useOutletContext } from 'react-router-dom';
+import { IoPlay, IoClose, IoChevronForward, IoChevronBack, IoFlashOutline } from 'react-icons/io5';
 import originsSpeedRun, { originsSpeedRunVideo } from '../../../../../shared/data/originsSpeedRun';
 import { originsLightningSwitchRoute } from '../../../../../shared/data/originsLightning';
 
@@ -19,8 +19,14 @@ const checkpoints = {
   'afd-skip': { label: 'Ascend from Darkness skip' },
 };
 
-function CheckpointBriefing({ phase, index }) {
-  const [watching, setWatching] = useState(false);
+// Keep the route text intact while bringing round numbers, time windows and soul counts forward.
+const timingCue = /(\bround[ -]\d+(?:, \d+ or \d+)?|\b\d+:\d{2}|:45 mark|\b\d+(?:\.\d+|–\d+)? (?:s\b|(?:regular |additional )?zombies|souls|kills)|\b\d+-(?:cycle|soul need))/gi;
+
+function TimingCues({ text }) {
+  return text.split(timingCue).map((piece, i) => i % 2 ? <strong key={i}>{piece}</strong> : piece);
+}
+
+function CheckpointBriefing({ phase, index, selectCheckpoint, watching, setWatching }) {
   const start = phase.timestamp;
   const end = route.slice(index + 1).find(item => Number.isFinite(item.timestamp))?.timestamp;
   const clipId = `speedrun-clip-${phase.id}`;
@@ -31,7 +37,13 @@ function CheckpointBriefing({ phase, index }) {
   return (
     <div className="speedrun-panel__head">
       <div className="speedrun-panel__meta">
-        <span>Checkpoint {String(index + 1).padStart(2, '0')} / {String(route.length).padStart(2, '0')}</span>
+        <label className="speedrun-mobile-index">
+          <span>Checkpoint</span>
+          <select value={index} onChange={e => selectCheckpoint(Number(e.target.value))}>
+            {route.map((item, n) => <option key={item.id} value={n}>{String(n + 1).padStart(2, '0')} · {checkpoints[item.id]?.label ?? item.title}</option>)}
+          </select>
+        </label>
+        <span className="speedrun-panel__position">Checkpoint {String(index + 1).padStart(2, '0')} / {String(route.length).padStart(2, '0')}</span>
         {Number.isFinite(start) && <button type="button" aria-expanded={watching} aria-controls={watching ? clipId : undefined}
           onClick={() => setWatching(value => !value)}>
           {watching ? <><IoClose aria-hidden="true" /> Close clip</> : <><IoPlay aria-hidden="true" /> Watch at {formatTimestamp(start)}</>}
@@ -54,7 +66,8 @@ function CheckpointBriefing({ phase, index }) {
 }
 
 export default function SpeedRunRoute() {
-  const [index, setIndex] = useState(0);
+  const { checkpoint: index, setCheckpoint, checkpointSearch } = useOutletContext();
+  const [watching, setWatching] = useState(false);
   const panelRef = useRef(null);
   const previousIndex = useRef(index);
   const walk = useRef(false);
@@ -76,22 +89,28 @@ export default function SpeedRunRoute() {
     }
   }, [index]);
 
+  function selectCheckpoint(to) {
+    if (to === index) return;
+    setWatching(false);
+    setCheckpoint(to);
+  }
+
   function step(to) {
     walk.current = true;
-    setIndex(to);
+    selectCheckpoint(to);
   }
 
   return (
     <div className="speedrun-route">
       <div className="speedrun-route__grid">
         <nav className="speedrun-rail" aria-label="Origins speed run checkpoints">
-          <div className="speedrun-rail__head"><h2>Checkpoints</h2><span>{route.length}</span></div>
+          <div className="speedrun-rail__head"><h2>Checkpoints</h2><span>Video time</span></div>
           <ol>
             {route.map((item, n) => (
               <li key={item.id}>
                 <button type="button" className={`speedrun-checkpoint${n === index ? ' active' : ''}`}
                   aria-label={`Checkpoint ${n + 1}: ${item.title}`} aria-current={n === index ? 'step' : undefined}
-                  onClick={() => setIndex(n)}>
+                  onClick={() => selectCheckpoint(n)}>
                   <span className="speedrun-checkpoint__num">{String(n + 1).padStart(2, '0')}</span>
                   <strong>{checkpoints[item.id]?.label ?? item.title}</strong>
                   {Number.isFinite(item.timestamp) && <small>{formatTimestamp(item.timestamp)}</small>}
@@ -99,24 +118,19 @@ export default function SpeedRunRoute() {
               </li>
             ))}
           </ol>
-          <p>First run? Read <Link to="prep">Prep &amp; Rules</Link> before you load in.</p>
+          <p>First run? Read <Link to={{ pathname: 'prep', search: checkpointSearch }}>Prep &amp; Rules</Link> before you load in.</p>
         </nav>
-        <label className="speedrun-mobile-index">
-          <span>Checkpoint</span>
-          <select value={index} onChange={e => setIndex(Number(e.target.value))}>
-            {route.map((item, n) => <option key={item.id} value={n}>{String(n + 1).padStart(2, '0')} · {checkpoints[item.id]?.label ?? item.title}</option>)}
-          </select>
-        </label>
         <article className="speedrun-panel" ref={panelRef} id={`speedrun-${phase.id}`} tabIndex={-1} aria-labelledby="speedrun-panel-title">
-          <CheckpointBriefing key={phase.id} phase={phase} index={index} />
+          <CheckpointBriefing phase={phase} index={index} selectCheckpoint={selectCheckpoint}
+            watching={watching} setWatching={setWatching} />
           {switches.length > 0 && <div className="speedrun-pass">
-            <span><IoLocationOutline aria-hidden="true" /> Switches on this pass</span>
-            {switches.map(item => <b key={item.id}>{item.shortLabel} {item.arrow} ×{item.turnsFromUntouched}</b>)}
+            <span><IoFlashOutline aria-hidden="true" /> Switches on this pass</span>
+            {switches.map(item => <b key={item.id}>{item.shortLabel} <span role="img" aria-label={item.direction}>{item.arrow}</span> ×{item.turnsFromUntouched}</b>)}
           </div>}
           <ol className="speedrun-panel__steps">
-            {phase.details.map(detail => <li key={detail}>{detail}</li>)}
+            {phase.details.map(detail => <li key={detail}><span><TimingCues text={detail} /></span></li>)}
           </ol>
-          {phase.id === 'lightning' && <Link className="speedrun-callout" to="lightning">
+          {phase.id === 'lightning' && <Link className="speedrun-callout" to={{ pathname: 'lightning', search: checkpointSearch }}>
             Lightning switches &amp; hildaless first piece →
           </Link>}
           <div className="speedrun-panel__nav">

@@ -1,80 +1,80 @@
 import React from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { FiArrowUpRight } from 'react-icons/fi';
-import { Link } from 'react-router-dom';
 import FlatGuide from '../../../../shared/guide/FlatGuide';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
 import gorodGuideSteps from '../data/gorodGuideSteps';
 import steps from '../data/stepDetails';
-import ZoomImage from '../../../../shared/ui/ZoomImage';
 import controller from '../assets/gk-dragon-network-controller.webp';
-import terminal from '../assets/gk-dragon-command-terminal.webp';
+import valve from '../assets/gk-dragon-command-valve.webp';
 import mech from '../assets/gk-nikolai-weak-points.webp';
+import monitor from '../assets/gk-main-monitor.webp';
+import shield from '../assets/gk-shield-maw-first-spawn.webp';
+import egg from '../assets/gk-dragon-egg.webp';
+import dragon from '../assets/gk-dragon-weak-point.webp';
 import valveMap from '../assets/GK_Map.webp';
 import '../styles/MainGuideFlat.css';
 
 const base = '/maps/gorod-krovi';
-const network = steps.find(step => step.id === 'dragon-network');
-const terminals = network.refs.find(ref => ref.label === 'Code cylinder → terminal').items;
+const terminals = steps.find(step => step.id === 'dragon-network').refs.find(ref => ref.label === 'Code cylinder → terminal').items;
 const wheels = steps.find(step => step.id === 'kronos').refs.find(ref => ref.label === 'Letter wheels').items;
-
-const operations = [
-  { title: 'Dragon network', start: 0, end: 4, art: 'hatchery', image: controller, alt: 'The dragon network controller' },
-  { title: 'Dragon Command', start: 4, end: 8, art: 'command', image: terminal, alt: 'Code cylinder terminal at Dragon Command' },
-  { title: 'Nikolai’s last stand', start: 8, end: 11, art: 'nikolai', image: mech, alt: 'Nikolai’s mech showing its exposed weak points' },
+const chapters = [
+  { title: 'Open the dragon network', start: 0, end: 4 },
+  { title: 'Activate S.O.P.H.I.A.', start: 4, end: 6 },
+  { title: 'Work the challenge board', start: 6, end: 8 },
+  { title: 'Nikolai’s last stand', start: 8, end: 11 },
 ];
+const photos = {
+  shield: { src: shield, alt: 'A Guard of Fafnir part marked at one of its possible spawns' },
+  'dragon-network': { src: controller, alt: 'The Dragon Network Controller in the Operations Bunker' },
+  egg: { src: egg, alt: 'Dragon Egg caught overhead in the Hatchery' },
+  valves: { src: valveMap, alt: 'The six Stalingrad valve locations' },
+  challenges: { src: monitor, alt: 'The challenge monitor in Dragon Command' },
+  'dragon-boss': { src: dragon, alt: 'The dragon’s exposed wound in the boss arena' },
+  nikolai: { src: mech, alt: 'The four glowing targets on Nikolai’s mech' },
+};
 
 function CommandReferences() {
-  return (
-      <aside className="gk-command" aria-label="Dragon Command references">
-        <section className="gk-atlas">
-          <Link to={base + '/valves?from=valves'} className="gk-atlas__link" aria-label="Open the valve map and solver">
-            <div className="gk-atlas__picture"><img src={valveMap} alt="" width="1600" height="1040" /></div>
-            <div className="gk-atlas__caption">
-              <div><p className="gk-label">Stalingrad valve map</p><h2>Valve solver</h2></div>
-              <span className="gk-atlas__arrow" aria-hidden="true"><FiArrowUpRight /></span>
-            </div>
-          </Link>
-        </section>
-        <section className="gk-command__codes" id="command-codes" tabIndex={-1}>
-          <h2 className="gk-label">Code cylinder terminals</h2>
-          <dl className="gk-terminals">{terminals.map(item => (
-            <div key={item.k}><dt><i style={{ backgroundColor: item.tone }} />{item.k}</dt><dd>{item.v}</dd></div>
-          ))}</dl>
-          <h2 className="gk-label">S.O.P.H.I.A. letter wheels</h2>
-          <p className="gk-wheels" aria-label={wheels.join('')}>{wheels.map((letter, i) => <span key={i} aria-hidden="true">{letter}</span>)}</p>
-          <p className="gk-wheels__hint">Shoot the sides from top to bottom, then interact.</p>
-        </section>
-      </aside>
-  );
+  return <aside className="gk-command" aria-label="Dragon Command references">
+    <h2>Dragon Command</h2>
+    <Link className="gk-desk-link" to={base + '/valves?from=valves'}>
+      <img src={valve} alt="" width="850" height="500" />
+      <div><span className="gk-label">Valve network</span><strong>Valve solver</strong></div><FiArrowUpRight aria-hidden="true" />
+    </Link>
+    <Link className="gk-desk-link" to={base + '/trophies?from=trophies#trophy-list'}>
+      <img src={monitor} alt="" width="850" height="500" loading="lazy" />
+      <div><span className="gk-label">S.O.P.H.I.A.</span><strong>Trophy board</strong></div><FiArrowUpRight aria-hidden="true" />
+    </Link>
+    <section className="gk-quick-codes" id="command-codes" tabIndex={-1}>
+      <h3>Code cylinder terminals</h3>
+      <dl>{terminals.map(item => <div key={item.k}><dt><i style={{ backgroundColor: item.tone }} />{item.k}</dt><dd>{item.v}</dd></div>)}</dl>
+      <h3>S.O.P.H.I.A. letter wheels</h3>
+      <p className="gk-wheels" aria-label={wheels.join('')}>{wheels.map((letter, i) => <span key={i} aria-hidden="true">{letter}</span>)}</p>
+      <p className="gk-wheels-hint">Shoot the sides from top to bottom, then interact.</p>
+    </section>
+  </aside>;
 }
 
 export default function MainGuide() {
-  return (
-    <div className="gorod-main-guide gorod-main-flat">
-      <header className="gk-order-head">
-        <h2>Quest sequence</h2><span>{gorodGuideSteps.length} steps · Solo / co-op</span>
-      </header>
-      {operations.map(({ title, start, end, art, image, alt }, index) => (
-        <section className="gk-operation" key={art}>
-          <header className={`gk-operation__plate gk-operation__plate--${art}`}>
-            <ZoomImage className="gk-operation__photo" src={image} alt={alt} width={960} height={540} />
-            <div className="gk-operation__legend"><p className="gk-label">Steps {start + 1}–{end}</p><h3>{title}</h3></div>
-          </header>
-          <div className="gk-quest">
-            <FlatGuide label={title} start={start + 1} steps={gorodGuideSteps.slice(start, end)}
-              references={steps} map="gorod-krovi" detailRoute={base + '/step-details'}
-              photos={{ valves: { src: valveMap, alt: 'The six Stalingrad valve locations' } }}
-              footer={index === operations.length - 1 && (
-                <div className="gk-quest__end">
-                  <CompleteEasterEgg mapId="gorod-krovi" />
-                  <Link className="gorod-main-flat__related" to="/side-easter-eggs/gk">Side Easter Egg video <FiArrowUpRight aria-hidden="true" /></Link>
-                </div>
-              )}
-            />
-          </div>
-          {art === 'command' && <CommandReferences />}
-        </section>
-      ))}
+  const navigate = useNavigate();
+  return <div className="gorod-main-guide">
+    <div className="gk-mission-layout">
+      <section className="gk-mission" aria-label="Quest sequence">
+        <header className="gk-order-head">
+          <h2>Quest sequence</h2>
+          <select className="gk-select" aria-label="Jump to quest step" value="" onChange={event => { if (event.target.value) navigate('#' + event.target.value); }}>
+            <option value="">Jump to step</option>
+            {gorodGuideSteps.map((step, i) => <option key={step.id} value={step.id}>{i + 1}. {step.title}</option>)}
+          </select>
+        </header>
+        {chapters.map(({ title, start, end }) => <section className="gk-chapter" key={title}>
+          <header><span className="gk-label">Steps {String(start + 1).padStart(2,'0')}–{String(end).padStart(2,'0')}</span><h3>{title}</h3></header>
+          <FlatGuide label={title} start={start + 1} steps={gorodGuideSteps.slice(start, end)}
+            references={steps} map="gorod-krovi" detailRoute={base + '/step-details'} photos={photos} />
+        </section>)}
+        <div className="gk-quest-end"><CompleteEasterEgg mapId="gorod-krovi" /><Link to="/side-easter-eggs/gk">Side Easter Egg video <FiArrowUpRight aria-hidden="true" /></Link></div>
+      </section>
+      <CommandReferences />
     </div>
-  );
+  </div>;
 }

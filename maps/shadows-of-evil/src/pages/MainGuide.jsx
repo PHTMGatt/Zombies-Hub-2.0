@@ -1,13 +1,41 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { FiArrowRight } from 'react-icons/fi';
 import ZoomImage from '../../../../shared/ui/ZoomImage';
-import FlatGuide from '../../../../shared/guide/FlatGuide';
+import QuestReferenceLink from '../../../../shared/guide/QuestReferenceLink';
+import { stepLinkHref } from '../../../../shared/guide/stepLinks';
+import useHashFocus from '../../../../shared/guide/useHashFocus';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
 import soeGuideSteps from '../data/soeGuideSteps';
 import references from '../data/stepDetails';
 import station from '../assets/station-box.webp';
+import cast from '../../../../apps/hub/src/assets/images/BO3/Shadows_Of_Evil.webp';
 import { districts } from '../data/districts';
 import '../styles/MainGuideFlat.css';
+
+const acts = [
+  ['I', 'District rituals', 'Rituals', 'rituals'],
+  ['II', 'Sword & Rift', 'Sword & Rift', 'sword'],
+  ['III', 'Flag & Shadowman', 'Flag & boss', 'flag'],
+  ['IV', 'Tram finale', 'Tram finale', 'finale'],
+];
+const stationPhoto = { src: station, alt: 'The station electrical box for the final tram sequence' };
+
+function Playbill() {
+  return (
+    <aside className="soe-playbill">
+      <img className="soe-playbill-cast" src={cast} alt="" width="760" height="428" />
+      <p className="soe-eyebrow">Main Easter Egg</p>
+      <h2>Apocalypse Averted</h2>
+      <p>One to three players can capture the Shadowman. Bring four for the tram finale and the Summoning Key icon.</p>
+      <nav aria-label="Jump to a quest phase">
+        {acts.map(([number, title, shortTitle, id]) => (
+          <Link to={'#' + id} key={id}><i aria-hidden="true">{number}</i><span className="soe-phase-title">{title}</span><span className="soe-phase-short">{shortTitle}</span><FiArrowRight aria-hidden="true" /></Link>
+        ))}
+      </nav>
+    </aside>
+  );
+}
 
 function DistrictReference() {
   const [selected, setSelected] = useState(0);
@@ -15,18 +43,19 @@ function DistrictReference() {
   const district = districts[selected];
   const itemView = view === 'item';
   return (
-    <section className="soe-sidepanel soe-district" id="districts" aria-labelledby="soe-districts-title">
-      <div className="soe-district-toolbar">
-        <h3 id="soe-districts-title">District reference</h3>
-        <div className="soe-district-picker" aria-label="Choose a district" role="group">
-          {districts.map(({ name }, index) => (
-            <button key={name} onClick={() => setSelected(index)} type="button" aria-pressed={selected === index}>{name}</button>
-          ))}
-        </div>
+    <section className="soe-district" id="districts" aria-labelledby="soe-districts-title">
+      <h3 id="soe-districts-title">District reference</h3>
+      <div className="soe-district-picker" aria-label="Choose a district" role="group">
+        {districts.map(({ name, character, photo }, index) => (
+          <button key={name} style={{ '--district-preview': `url("${photo}")` }} onClick={() => setSelected(index)} type="button" aria-label={name} aria-pressed={selected === index}>
+            {name}<small>{character}</small>
+          </button>
+        ))}
       </div>
       <div className="soe-district-scene" aria-live="polite">
         <div className="soe-district-evidence">
-          <ZoomImage className="soe-landmark" src={itemView ? district.itemPhoto : district.photo} width={960} height={itemView ? 478 : district.photoHeight}
+          <ZoomImage className="soe-landmark" src={itemView ? district.itemPhoto : district.photo}
+            width={itemView ? 850 : 960} height={itemView ? 491 : district.photoHeight}
             alt={itemView ? district.item + ' pickup in ' + district.name : district.name + ' Arch-Ovum circle.'} />
           <div className="soe-photo-picker" role="group" aria-label="Reference photograph">
             <button type="button" aria-pressed={itemView} onClick={() => setView('item')}>Ritual item</button>
@@ -34,7 +63,8 @@ function DistrictReference() {
           </div>
         </div>
         <div className="soe-district-note">
-          <p className="soe-district-room">{district.room}<small>{district.character}’s Keeper</small></p>
+          <p className="soe-keeper">{district.character}’s Keeper</p>
+          <h4>{district.room}</h4>
           <dl className="soe-fields">
             <div><dt>{district.item}</dt><dd>{district.pickup}</dd></div>
             <div><dt>Arch-Ovum circle</dt><dd>{district.circle}</dd></div>
@@ -46,23 +76,73 @@ function DistrictReference() {
   );
 }
 
+function Step({ index, children }) {
+  const step = soeGuideSteps[index];
+  return (
+    <li id={step.id} className={'flat-guide__step soe-step soe-' + step.id}>
+      <div className="soe-step-head">
+        <span className="flat-guide__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <h2 className="flat-guide__title"><span className="flat-guide__sr soe-sr">Step {index + 1}: </span>{step.title}</h2>
+      </div>
+      <p className="soe-step-goal">{step.goal}</p>
+      {children}
+      <div className="soe-step-links">
+        {step.links.map(link => (
+          <QuestReferenceLink key={link.section} reference={references[index]} map="shadows-of-evil"
+            photo={step.id === 'finale' ? stationPhoto : undefined}
+            to={stepLinkHref(link, step.id)} data-step-link={link.section}
+            aria-label={link.label + ', step ' + (index + 1) + ': ' + step.title}>
+            {link.label} <FiArrowRight aria-hidden="true" />
+          </QuestReferenceLink>
+        ))}
+      </div>
+    </li>
+  );
+}
+
+function TramPosts() {
+  return (
+    <div className="soe-tram">
+      <div className="soe-tram-stations">
+        <div><span>Canals</span><strong>Call the tram</strong><p>Step off, turn Beast and shock the station box.</p></div>
+        <div><span>Waterfront</span><strong>Hold the rail blue</strong><p>Shock the station box as the tram moves.</p></div>
+        <div><span>Footlight</span><strong>Hold the rail blue</strong><p>Shock the station box as the tram moves.</p></div>
+      </div>
+      <div className="soe-tram-signal">
+        <ZoomImage className="soe-landmark" src={station} alt={stationPhoto.alt} width={960} height={475} />
+        <div className="soe-junction-cue"><span>Junction</span><p><strong>Wait for the Gateworm to disappear.</strong> Shock all three Keepers.</p></div>
+      </div>
+    </div>
+  );
+}
+
 export default function MainGuide() {
+  useHashFocus();
   return (
     <div className="soe-shell soe-main">
-      <div className="soe-intro">
-        <div><h2>Apocalypse Averted</h2><p>One to three players can capture the Shadowman. Bring four for the tram finale and the Summoning Key icon.</p></div>
-      </div>
-      <div className="soe-columns">
-        <DistrictReference />
-        <div className="soe-main-route">
-          <h3 className="soe-route-heading">Main Easter Egg</h3>
-          <FlatGuide label="Shadows of Evil" steps={soeGuideSteps} references={references} map="shadows-of-evil"
-            photos={{ finale: { src: station, alt: 'The station electrical box for the final tram sequence' } }} footer={(
-            <div className="soe-guide-end">
-              <CompleteEasterEgg mapId="shadows-of-evil" />
-              <Link to="/side-easter-eggs/soe">Side Easter Egg video <span aria-hidden="true">→</span></Link>
+      <Playbill />
+      <div className="soe-main-route flat-guide">
+        <ol className="soe-route" aria-label="Shadows of Evil">
+          <Step index={0}><DistrictReference /></Step>
+          <Step index={1}>
+            <div className="soe-symbol-strip">
+              <div><span>Tram symbols 1–2</span><strong>Waterfront → Footlight</strong></div>
+              <div><span>Tram symbol 3</span><strong>Footlight → Canals</strong></div>
             </div>
-          )}/>
+            {references[1].refs.find(ref => ref.key === 'train-note').render()}
+            <div className="soe-charge"><strong>12 souls per statue</strong><p>Rift · Footlight alley · Ruby Rabbit stairs · Waterfront ruined building</p></div>
+          </Step>
+          <Step index={2}>
+            <div className="soe-gate-count"><strong>4</strong><span>Gateworms</span><strong>~30 s</strong><span>Ritual</span></div>
+          </Step>
+          <Step index={3}>{references[3].refs.find(ref => ref.key === 'keeper').render()}</Step>
+          <Step index={4}><Link className="soe-inline-jump" to="#districts">Look up district flag placements ↑</Link></Step>
+          <Step index={5}><div className="soe-boss-players"><span>Solo <b>1 Keeper</b></span><span>Co-op <b>4 Keepers</b></span></div></Step>
+          <Step index={6}><TramPosts /></Step>
+        </ol>
+        <div className="soe-guide-end">
+          <CompleteEasterEgg mapId="shadows-of-evil" />
+          <Link to="/side-easter-eggs/soe">Side Easter Egg video <FiArrowRight aria-hidden="true" /></Link>
         </div>
       </div>
     </div>

@@ -1,15 +1,14 @@
-.gorod-buildables-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-top: 3px double #8d7c60; margin-top: 1rem; }
-.gorod-buildable-card { padding: 1.2rem clamp(.8rem, 1.65vw, 1.55rem); }
-.gorod-buildable-card:first-child { padding-left: 0; }
-.gorod-buildable-card:last-child { padding-right: 0; }
-.gorod-buildable-card + .gorod-buildable-card { border-left: 1px solid var(--gk-rule); }
-.gorod-buildable-card h3 { margin: .32rem 0 .6rem; font: 700 1.48rem/1.16 var(--gk-serif); letter-spacing: -.034em; }
-.gorod-buildable-card ol { padding-inline-start: 1.35rem; margin: .6rem 0; }
-.gorod-buildable-card li { margin: .5rem 0; padding-inline-start: .12rem; font-size: 1rem; line-height: 1.45; }
-.gorod-buildable-card li::marker { font: 700 1rem var(--gk-display); color: #76502c; }
-.gorod-buildable-card__note { border-top: 1px solid var(--gk-rule); padding-top: .65rem; color: #614e36; line-height: 1.45; font-size: .95rem; }
-@media (max-width: 850px) {
-  .gorod-buildables-grid { grid-template-columns: 1fr; }
-  .gorod-buildable-card { padding: 1rem 0; }
-  .gorod-buildable-card + .gorod-buildable-card { border-left: 0; border-top: 1px solid var(--gk-rule); }
-}
+.gorod-module .gorod-buildables-grid { display: grid; margin-top: 1.15rem; }
+.gorod-module .gk-workbench { display: grid; grid-template-columns: minmax(0,.93fr) minmax(0,1.07fr); gap: clamp(1.2rem,3.4vw,3.3rem); align-items: start; padding: 1.4rem 0; border-top: 1px solid var(--gk-rule); }
+.gorod-module .gk-workbench:last-child { padding-bottom: 0; }
+.gorod-module .gk-assembly h3 { margin: .23rem 0 .55rem; font: 900 clamp(1.65rem,2.7vw,2.6rem)/1.05 var(--gk-display); text-transform: uppercase; }
+.gorod-module .gk-assembly-count { display: flex; align-items: center; gap: .6rem; }
+.gorod-module .gk-assembly-count > span { color: #f5c7a0; font: 700 .9rem var(--gk-label); }
+.gorod-module .gk-assembly-count .gk-meter { width: 5rem; }
+.gorod-module .gk-assembly ul { padding: 0; margin: .6rem 0; list-style: none; }
+.gorod-module .gk-assembly li { border-bottom: 1px solid var(--gk-rule); }
+.gorod-module .gk-assembly label { cursor: pointer; display: flex; align-items: baseline; gap: .58rem; padding: .64rem .1rem; min-height: 44px; color: var(--gk-muted); line-height: 1.43; }
+.gorod-module .gk-assembly input { width: 1.1rem; height: 1.1rem; margin: 0; flex: none; accent-color: #fc9a68; align-self: flex-start; margin-top: .15rem; }
+.gorod-module .gk-assembly label:has(input:checked) span { color: #c3b39d; }
+.gorod-module .gk-assembly > p { margin: .75rem 0 0; color: #ebc4a1; font-size: .92rem; line-height: 1.44; }
+@media(max-width:710px) { .gorod-module .gk-workbench { grid-template-columns: 1fr; gap: 1rem; } }

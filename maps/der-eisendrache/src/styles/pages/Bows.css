@@ -1,151 +1,133 @@
 .de-element--base {
-  --bow-ink: #eed5a8;
-  --bow-metal: #41403b;
+  --bow-ink: #f2d19a;
+  --bow-metal: #514635;
+  --shrine-scene: url('../../assets/armory/undercroft-dragon.webp');
 }
 .de-element--storm {
-  --bow-ink: #9acaff;
-  --bow-metal: #304962;
+  --bow-ink: #a6d9ff;
+  --bow-metal: #354e68;
+  --shrine-scene: url('../../assets/armory/storm-bow-weathercock.webp');
+  --scene-pos: 42%;
 }
 .de-element--fire {
-  --bow-ink: #ffac74;
-  --bow-metal: #604236;
+  --bow-ink: #ffad76;
+  --bow-metal: #653a2a;
+  --shrine-scene: url('../../assets/armory/fire-bow-sun.webp');
+  --scene-pos: 53%;
 }
 .de-element--wolf {
-  --bow-ink: #91dec9;
-  --bow-metal: #355653;
+  --bow-ink: #c5e5aa;
+  --bow-metal: #3d5046;
+  --shrine-scene: url('../../assets/armory/wolf-bow-skeleton.webp');
+  --scene-pos: 25%;
 }
 .de-element--void {
-  --bow-ink: #d5adff;
-  --bow-metal: #4c3c5a;
+  --bow-ink: #e1b3fa;
+  --bow-metal: #53415e;
+  --shrine-scene: url('../../assets/armory/void-bow-urn.webp');
+  --scene-pos: 48%;
 }
 .de-rack {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  min-width: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  background: #0c141a;
 }
 .de-rack .de-rack__bow {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
   position: relative;
   isolation: isolate;
+  overflow: hidden;
   min-width: 0;
-  padding: 1rem 0.7rem 1.1rem;
-  text-align: center;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  height: 100%;
+  justify-items: center;
+  padding: 0.55rem 0.45rem 0.85rem;
   text-decoration: none;
+  text-align: center;
   color: var(--bow-ink);
-  border-left: 1px solid #86929a3b;
-  border-bottom: 3px solid var(--bow-ink);
-  background: radial-gradient(
-    ellipse at 50% 32%,
-    color-mix(in srgb, var(--bow-metal), #cbd1c3 16%),
-    var(--bow-metal) 37%,
-    #172127 86%
-  );
+  border-bottom: 2px solid var(--bow-ink);
+  background: #13212b;
+}
+.de-rack__bow::before,
+.de-rack__bow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
 }
 .de-rack__bow::before {
+  background: var(--shrine-scene) center var(--scene-pos, 50%) / cover;
+}
+.de-rack__bow::after {
+  background:
+    linear-gradient(0deg, #0a1117 0%, #11171bc4 31%, #192b3733),
+    radial-gradient(ellipse at 52% 35%, color-mix(in srgb, var(--bow-metal) 50%, transparent), #0c161c99);
+}
+.de-rack__bow img {
+  align-self: center;
+  width: 94%;
+  height: clamp(85px, 8.6vw, 122px);
+  object-fit: contain;
+  filter: drop-shadow(0 4px 4px #000b);
+  transition: transform 0.2s ease;
+}
+.de-rack__bow strong {
+  font: 600 clamp(1rem, 1.6vw, 1.45rem) / 1.16 var(--de-carved);
+}
+.de-rack__bow small {
+  margin-top: 0.25rem;
+  color: #e2e3d8;
+  font:
+    400 0.85rem/1.3 system-ui,
+    sans-serif;
+}
+.de-rack__bow:hover img {
+  transform: translateY(-2px) scale(1.04);
+}
+.de-rack__bow:focus-visible {
+  outline-offset: -4px !important;
+}
+.de-module .bow-landing {
+  width: 100%;
+  background: none;
+  padding: 0;
+  border: 0;
+}
+.bow-landing > header {
+  padding: clamp(1.25rem, 3.15vw, 3rem);
+  position: relative;
+  isolation: isolate;
+  background: #132837 url('../../../../../apps/hub/src/assets/images/Featured/Griffin-Castle.webp') center
+    55% / cover;
+}
+.bow-landing > header::before {
   content: '';
   position: absolute;
   z-index: -1;
-  top: 0.65rem;
-  bottom: 0.65rem;
-  left: 0.65rem;
-  right: 0.65rem;
-  border: 1px solid #c6c2a431;
-  border-radius: 50% 50% 0 0 / 25% 25% 0 0;
-  pointer-events: none;
+  inset: 0;
+  background: linear-gradient(90deg, #0a1826f0, #0c1e2caa 45%, #11233336);
 }
-.de-rack__bow img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1.36;
-  height: auto;
-  max-height: 180px;
-  object-fit: contain;
-  filter: drop-shadow(0 8px 5px #0009);
-}
-.de-rack__bow strong {
-  margin: 0.45rem 0 0;
-  color: var(--bow-ink);
-  font: 500 clamp(1.15rem, 2.1vw, 1.65rem) / 1.15 var(--de-display);
-}
-.de-rack__bow small {
-  color: #e1e3df;
-  margin: 0.35rem 0 0;
-  font-size: 0.87rem;
-  line-height: 1.4;
-}
-.de-rack .de-rack__bow:hover {
-  background: radial-gradient(
-    ellipse at 50% 35%,
-    color-mix(in srgb, var(--bow-metal), white 35%),
-    var(--bow-metal) 68%,
-    #182127
-  );
-}
-.de-rack .de-rack__bow:focus-visible {
-  z-index: 1;
-  outline-offset: -4px;
-}
-.bow-landing .de-rack {
-  margin-top: 1.25rem;
+.bow-landing .de-section-head h2 {
+  font: 600 clamp(2.3rem, 4.2vw, 4rem) / 1.1 var(--de-carved);
+  color: #fff1d5;
 }
 .bow-landing .de-lobby-rule {
-  max-width: 65ch;
-  color: var(--de-text);
-  margin: 0.75rem 0 0;
-  line-height: 1.5;
-}
-.de-bow-banner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(140px, 0.8fr);
-  gap: 1rem;
-  align-items: center;
-  border-bottom: 1px solid var(--bow-metal);
-  padding-bottom: 1rem;
-}
-.de-bow-banner .de-caption {
-  color: var(--bow-ink);
-}
-.de-bow-banner p {
-  max-width: 60ch;
-  line-height: 1.52;
-  color: var(--de-text);
-  margin-top: 0.5rem;
+  color: #f3f2e8;
+  max-width: 57ch;
+  margin-top: 0.65rem;
   font-size: 1rem;
+  line-height: 1.48;
 }
-.de-bow-banner .de-bow-start {
-  font-size: 0.93rem;
+.bow-landing .de-rack {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
-.de-bow-start strong {
-  color: var(--bow-ink);
-  margin-right: 0.3rem;
+.bow-landing .de-rack__bow {
+  padding-top: 1.2rem;
+  padding-bottom: 1.3rem;
 }
-.de-bow-banner > img {
-  display: block;
-  width: 100%;
-  object-fit: contain;
-  height: 165px;
-  padding: 0.6rem;
-  border-bottom: 2px solid var(--bow-ink);
-  background: radial-gradient(ellipse, var(--bow-metal), #16212a);
-}
-.de-module .de-bow-guide {
-  --guide-accent: var(--de-ice);
-}
-.de-bow-guide--fire {
-  --guide-accent: #ffac74 !important;
-}
-.de-bow-guide--wolf {
-  --guide-accent: #91dec9 !important;
-}
-.de-bow-guide--void {
-  --guide-accent: #d5adff !important;
-}
-.de-bow-warning {
-  margin-top: 0.8rem;
+.bow-landing .de-rack__bow img {
+  height: clamp(125px, 12vw, 168px);
 }
 .de-bow-video,
 .de-wisp-video {
@@ -161,26 +143,22 @@
   height: 100%;
   border: 0;
 }
-.de-bow-credit {
-  color: var(--de-text);
-}
 @media (max-width: 720px) {
   .bow-landing .de-rack {
-    grid-template-columns: 1fr 1fr;
-    grid-auto-flow: row;
-    gap: 0.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .bow-landing .de-rack__bow:first-child {
     grid-column: 1/-1;
-    display: grid;
-    grid-template-columns: minmax(100px, 1fr) 2fr;
-    text-align: left;
+    grid-template-columns: minmax(80px, 38%) 1fr;
+    grid-template-rows: 1fr 1fr;
     align-items: center;
-    column-gap: 0.8rem;
+    justify-items: start;
+    gap: 0.2rem 1rem;
+    padding: 0.45rem;
   }
   .bow-landing .de-rack__bow:first-child img {
     grid-row: span 2;
-    height: 75px;
+    height: 74px;
   }
   .bow-landing .de-rack__bow:first-child strong {
     align-self: end;
@@ -188,56 +166,36 @@
   .bow-landing .de-rack__bow:first-child small {
     align-self: start;
   }
+  .bow-landing .de-rack__bow img {
+    height: clamp(96px, 19vw, 126px);
+  }
 }
-@media (max-width: 550px) {
-  .de-armory .de-rack__bow {
-    padding: 0.65rem 0.3rem 0.7rem;
+@media (max-width: 540px) {
+  .de-rack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .de-armory .de-rack__bow::before {
-    inset: 0.3rem;
+  .de-home-page .de-rack__bow {
+    grid-template-columns: 38% 1fr;
+    grid-template-rows: auto auto;
+    align-items: center;
+    align-content: center;
+    gap: 0.05rem 0.35rem;
+    padding: 0.4rem;
+    justify-items: start;
+    text-align: left;
   }
-  .de-armory .de-rack__bow strong {
-    font-size: clamp(0.9rem, 4.05vw, 1.12rem);
+  .de-home-page .de-rack__bow img {
+    grid-row: 1 / span 2;
+    width: 100%;
+    height: 52px;
   }
-  .de-bow-banner {
-    grid-template-columns: minmax(0, 1fr) 78px;
-    gap: 0.4rem;
-  }
-  .de-bow-banner > img {
-    grid-column: 2;
-    grid-row: 1;
-    width: 78px;
-    height: 95px;
-    align-self: start;
-  }
-  .de-bow-banner > div {
-    display: contents;
-  }
-  .de-bow-banner .de-caption {
-    grid-column: 1;
-    grid-row: 1;
-    align-self: start;
-    line-height: 1.5;
-    width: min(100%, 22ch);
-  }
-  .de-bow-banner h2 {
+  .de-home-page .de-rack__bow strong {
     align-self: end;
-    grid-column: 1;
-    grid-row: 1;
   }
-  .de-bow-banner p {
-    grid-column: 1/-1;
+  .de-home-page .de-rack__bow small {
+    align-self: start;
+    font-size: 0.76rem;
+    line-height: 1.3;
     margin: 0;
-  }
-}
-.de-armory .de-rack__bow {
-  justify-content: center;
-}
-.bow-landing .de-rack__bow small {
-  min-height: 2.8em;
-}
-@media (max-width: 720px) {
-  .bow-landing .de-rack__bow:first-child small {
-    min-height: 0;
   }
 }

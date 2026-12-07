@@ -14,6 +14,8 @@ const SPOTS = {
 };
 const KEY = 'zh-origins-speedrun-practice-angles';
 const DIRECTIONS = ['right', 'down', 'left', 'up'];
+const quarterTurns = degrees => ((degrees / 90) % 4 + 4) % 4;
+const currentDirection = angle => DIRECTIONS[quarterTurns(angle)];
 const matchStart = () => Object.fromEntries(switches.map(item => [item.id, gameStartAngle(item)]));
 const shuffle = () => Object.fromEntries(switches.map(item => [
   item.id, DIRECTION_ANGLE[item.direction] - 90 * (1 + Math.floor(Math.random() * 3)),
@@ -27,9 +29,16 @@ function initialAngles() {
 export default function SpeedRunSwitchMap() {
   const [angles, setAngles] = useState(initialAngles);
   const [sound, setSound] = useState(true);
+  const [inspected, setInspected] = useState(null);
+  const turnsLeft = inspected ? quarterTurns(DIRECTION_ANGLE[inspected.direction] - angles[inspected.id]) : 0;
   const setCount = switches.filter(item => isSet(item, angles[item.id])).length;
   useEffect(() => { write(KEY, angles); }, [angles]);
+  function reset(start) {
+    setInspected(null);
+    setAngles(start());
+  }
   function turn(item) {
+    setInspected(item);
     const angle = angles[item.id] + 90;
     setAngles({ ...angles, [item.id]: angle });
     if (sound) (isSet(item, angle) ? playSet : playTurn)();
@@ -42,24 +51,30 @@ export default function SpeedRunSwitchMap() {
       </div>
       <figure className="switch-board__map">
         <div className="switch-map">
-          <img src={switchMap} width="1536" height="1152" decoding="async" alt="Seven Lightning switches around the Excavation Site. Each marked dial turns clockwise when pressed." />
+          <img src={switchMap} width="1536" height="1152" decoding="sync" alt="Seven Lightning switches around the Excavation Site. Each marked dial turns clockwise when pressed." />
           {switches.map(item => {
             const done = isSet(item, angles[item.id]);
             const [x, y] = SPOTS[item.id];
-            const current = DIRECTIONS[((angles[item.id] / 90) % 4 + 4) % 4];
+            const current = currentDirection(angles[item.id]);
             return <button key={item.id} type="button" className={`switch-map__dial${done ? ' is-set' : ''}`}
               style={{ left: `${(x / 1536) * 100}%`, top: `${(y / 1152) * 100}%` }}
               aria-label={`${item.shortLabel}: pointing ${current}, target ${item.direction.toLowerCase()}. ${done ? 'Set' : 'Not set'}. Turn clockwise.`}
-              onClick={() => turn(item)}>
+              onFocus={() => setInspected(item)} onClick={() => turn(item)}>
               <SwitchDial angle={angles[item.id]} size="100%" className={done ? 'is-set' : ''} />
             </button>;
           })}
         </div>
-        <figcaption>Tap a dial to turn it clockwise. Point the rounded inner end toward the mound.</figcaption>
+        <figcaption className="speedrun-dial-reading">
+          {inspected ? <>
+            <strong>{inspected.shortLabel}</strong>
+            <span>Facing {currentDirection(angles[inspected.id])} · Target {inspected.direction.toLowerCase()}</span>
+            <b data-set={turnsLeft === 0}>{turnsLeft ? `${turnsLeft} ${turnsLeft === 1 ? 'turn' : 'turns'} left` : '✓ Set'}</b>
+          </> : 'Tap a dial to turn it clockwise. Point the rounded inner end toward the mound.'}
+        </figcaption>
       </figure>
       <div className="switch-board__controls">
-        <button type="button" onClick={() => setAngles(shuffle())}><IoShuffleOutline aria-hidden="true" /> Shuffle dials</button>
-        <button type="button" onClick={() => setAngles(matchStart())}>Match start</button>
+        <button type="button" onClick={() => reset(shuffle)}><IoShuffleOutline aria-hidden="true" /> Shuffle dials</button>
+        <button type="button" onClick={() => reset(matchStart)}>Match start</button>
         <button type="button" aria-pressed={sound} onClick={() => setSound(!sound)}>{sound ? <IoVolumeMediumOutline aria-hidden="true" /> : <IoVolumeMuteOutline aria-hidden="true" />} Sound {sound ? 'on' : 'off'}</button>
       </div>
     </section>

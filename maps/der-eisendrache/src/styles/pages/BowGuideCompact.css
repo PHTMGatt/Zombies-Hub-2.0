@@ -1,121 +1,267 @@
-.de-bow-guide .de-bow-sheet,
-.de-bow-guide .de-bow-notes,
-.de-bow-guide .de-bow-video-reference {
-  margin-top: 1rem;
+.de-module .de-bow-guide {
+  --guide-accent: var(--bow-ink);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
 }
-.de-bow-sheet__heading h2,
-.de-bow-notes h2 {
-  color: var(--de-paper);
-  font: 500 1.6rem/1.2 var(--de-display);
+.de-bow-banner {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  min-height: 225px;
+  overflow: hidden;
+  border-block: 1px solid color-mix(in srgb, var(--bow-ink) 68%, #57514a);
+  background: #14222d;
+}
+.de-bow-banner::before,
+.de-bow-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.de-bow-banner::before {
+  background: var(--shrine-scene) center var(--scene-pos, 48%) / cover;
+}
+.de-bow-banner::after {
+  background:
+    linear-gradient(90deg, #061117ee 2%, #071318d9 31%, #0b172045 64%, #12191e85),
+    linear-gradient(0deg, #050b11ab, transparent 62%);
+}
+.de-bow-banner__copy {
+  align-self: center;
+  padding: clamp(1rem, 2.35vw, 2rem);
+  z-index: 1;
+}
+.de-bow-banner .de-caption {
+  color: var(--bow-ink);
+}
+.de-bow-banner .zh-guide-title {
+  margin: 0.3rem 0 0.5rem;
+  font: 600 clamp(2.55rem, 4.4vw, 4.25rem) / 1.08 var(--de-carved);
+  letter-spacing: -0.025em;
+}
+.de-bow-banner__copy p {
+  max-width: 53ch;
+  color: #e2eaf0;
+  font-size: 1.02rem;
+  line-height: 1.48;
+}
+.de-bow-banner__copy p.de-bow-start {
+  margin-top: 0.72rem;
+  font-size: 0.91rem;
+  color: #d6dfe3;
+}
+.de-bow-start strong {
+  color: var(--bow-ink);
+  margin-right: 0.35rem;
+}
+.de-bow-relic {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+}
+.de-bow-relic::before {
+  content: '';
+  position: absolute;
+  inset: -25% -10%;
+  background: radial-gradient(
+    ellipse closest-side,
+    color-mix(in srgb, var(--bow-ink) 46%, #162324) 0%,
+    transparent 86%
+  );
+  z-index: -1;
+}
+.de-bow-relic > span {
+  position: absolute;
+  width: 56%;
+  max-width: 250px;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--bow-ink) 58%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--bow-ink) 33%, transparent);
+  outline-offset: 9px;
+  border-radius: 50%;
+}
+.de-bow-relic > span::after {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border: 1px solid color-mix(in srgb, var(--bow-ink) 38%, transparent);
+  transform: rotate(45deg);
+}
+.de-bow-relic img {
+  position: relative;
+  width: 94%;
+  max-height: 230px;
+  height: 100%;
+  object-fit: contain;
+  padding: 0.7rem;
+  filter: drop-shadow(0 7px 6px #000b);
+}
+.de-bow-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 1.2rem clamp(1.2rem, 2.1vw, 2rem);
+  margin-top: 1.35rem;
+}
+.de-bow-sheet {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  background: #0c1720eb;
+  border-block: 1px solid #58717b;
+  padding: 0.95rem clamp(0.9rem, 1.7vw, 1.4rem);
+  scroll-margin-top: var(--de-header-clearance);
+}
+.de-bow-sheet__heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 0.4rem;
+  padding: 0.1rem 0 0.55rem;
+  border-bottom: 1px solid var(--de-line);
+}
+.de-bow-sheet__heading h3,
+.de-bow-notes h3 {
+  font: 500 1.4rem/1.25 var(--de-display);
+}
+.de-bow-sheet__heading span {
+  color: var(--bow-ink);
+  font-size: 0.84rem;
 }
 .de-bow-steps {
-  margin: 0.35rem 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-.de-bow-steps li {
+.de-bow-steps > li {
   display: grid;
-  grid-template-columns: 1.8rem minmax(0, 1fr);
-  gap: 0.55rem;
-  padding: 0.7rem 0;
-  border-bottom: 1px solid var(--de-line);
+  grid-template-columns: 1.55rem minmax(0, 1fr);
+  gap: 0.48rem;
+  padding: 0.75rem 0;
+}
+.de-bow-steps > li + li {
+  border-top: 1px solid var(--de-line);
 }
 .de-bow-step-number {
-  color: var(--guide-accent);
-  font: 500 1.4rem/1.2 var(--de-display);
+  color: var(--bow-ink);
+  font: 600 0.98rem/1.4 var(--de-carved);
 }
-.de-bow-steps h3 {
-  color: var(--de-paper);
-  font-size: 1.1rem;
+.de-bow-steps h4 {
+  font-size: 1.04rem;
   line-height: 1.35;
+  color: #f7f1e7;
 }
 .de-bow-steps p,
-.de-bow-notes ul {
+.de-bow-notes li {
   color: var(--de-text);
-  font-size: 1rem;
-  line-height: 1.5;
-  margin: 0.25rem 0 0;
+  font-size: 0.97rem;
+  line-height: 1.53;
+}
+.de-bow-steps p {
+  margin: 0.26rem 0 0;
+}
+.de-bow-steps .de-bow-shot {
+  margin: 0.65rem 0 0;
+}
+.de-bow-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.de-bow-notes {
+  padding: 1rem 1.25rem;
+  background: #101a21e8;
+  border-top: 1px solid #697578;
 }
 .de-bow-notes ul {
-  padding-left: 1.25rem;
+  margin: 0.5rem 0;
+  padding-left: 1.2rem;
+}
+.de-bow-notes li::marker {
+  color: var(--bow-ink);
+}
+.de-bow-notes summary,
+.de-wisp-video-reference summary {
+  color: var(--de-ice);
+  min-height: 44px;
+  padding: 0.75rem 0;
+  cursor: pointer;
+}
+.de-bow-notes .de-crypt-note {
+  margin: 0.6rem 0;
+  color: var(--de-text);
+  font-size: 0.9rem;
+  line-height: 1.45;
 }
 .de-bow-video-reference {
   border-top: 1px solid var(--de-line);
 }
-.de-bow-video-reference summary,
-.de-wisp-video-reference summary {
-  padding: 0.75rem 0;
-  color: var(--de-ice);
-  min-height: 44px;
-  cursor: pointer;
+.de-bow-credit {
+  padding-top: 0.65rem;
 }
-.de-circle-table {
-  width: 100%;
-  margin-top: 0.75rem;
-  border-collapse: collapse;
-  line-height: 1.4;
-  font-size: 0.92rem;
-  color: var(--de-text);
-}
-.de-circle-table caption {
-  padding-bottom: 0.45rem;
-  text-align: left;
-  color: var(--de-paper);
-  font-weight: 650;
-}
-.de-circle-table :is(th, td) {
-  padding: 0.43rem;
-  text-align: left;
-  vertical-align: top;
-  border: 1px solid var(--de-line);
-}
-.de-circle-table thead {
-  color: #f8b18b;
-  background: #2b2522;
-}
-.de-bow-photos {
-  display: grid;
-  gap: 0.7rem;
-  margin: 0.85rem 0 0;
-}
-.de-bow-photos--paintings {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.de-bow-photos--skulls {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.de-bow-photos img,
-.de-bow-shot img {
-  width: 100%;
-  display: block;
-  aspect-ratio: 16/9;
-  border: 1px solid var(--de-line);
-}
-.de-bow-photos--paintings img {
-  aspect-ratio: 1;
-  object-fit: contain;
-  border-color: #665a43;
-  background: #282723;
-}
-.de-bow-photos figcaption,
-.de-bow-shot figcaption {
-  color: var(--de-text);
-  margin-top: 0.3rem;
-  font-size: 0.88rem;
-  line-height: 1.35;
-}
-.de-bow-steps .de-bow-shot {
-  max-width: 26rem;
-  margin: 0.75rem 0 0;
-}
-@media (max-width: 560px) {
-  .de-bow-photos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 900px) {
+  .de-bow-layout {
+    grid-template-columns: 1fr;
+    gap: 1rem;
   }
-  .de-circle-table {
-    font-size: 0.86rem;
+  .de-bow-sheet {
+    grid-column: auto;
+    grid-row: auto;
   }
-  .de-circle-table :is(th, td) {
-    padding: 0.35rem;
+  .de-bow-steps .de-bow-shot {
+    max-width: 25rem;
+  }
+}
+@media (max-width: 590px) {
+  .de-bow-banner {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    padding: 0.8rem 0.8rem 0.9rem;
+  }
+  .de-bow-banner__copy {
+    display: contents;
+  }
+  .de-bow-banner .de-caption {
+    align-self: end;
+    font-size: 0.66rem;
+    grid-column: 1;
+  }
+  .de-bow-banner .zh-guide-title {
+    align-self: start;
+    grid-column: 1;
+    margin: 0.3rem 0;
+    font-size: clamp(1.9rem, 8.8vw, 2.6rem);
+  }
+  .de-bow-banner .de-bow-relic {
+    grid-column: 2;
+    grid-row: 1/3;
+    height: 85px;
+  }
+  .de-bow-relic img {
+    width: 100%;
+    padding: 0;
+  }
+  .de-bow-banner__copy p {
+    grid-column: 1/-1;
+    margin-top: 0.45rem;
+    font-size: 0.97rem;
+  }
+  .de-bow-banner__copy p.de-bow-start {
+    margin-top: 0.35rem;
+    font-size: 0.87rem;
+  }
+  .de-bow-banner::after {
+    background:
+      linear-gradient(90deg, #09151be8, #0c161b5e), linear-gradient(0deg, #071319f8 4%, #07101675 75%);
+  }
+  .de-bow-layout {
+    margin-top: 0.7rem;
   }
 }

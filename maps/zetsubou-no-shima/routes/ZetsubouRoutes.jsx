@@ -2,6 +2,7 @@ import React from 'react';
 import '@fontsource/rajdhani/latin-700.css';
 import NotFound from '../../../shared/ui/NotFound';
 import { Route, Routes } from 'react-router-dom';
+import { IslandRun } from '../src/components/IslandRun';
 import Header from '../src/components/Header';
 import Footer from '../src/components/Footer';
 import MainGuide from '../src/pages/MainGuide';
@@ -24,24 +25,26 @@ import zetsGuideSteps from '../src/data/zetsGuideSteps';
 export default function ZetsubouRoutes() {
   return (
     <section className="map-module zets-module">
-      <Header />
-      <BackToStep guidePath="/maps/zetsubou-no-shima" steps={zetsGuideSteps} />
-      <Routes>
-        <Route index element={<MainGuide />} />
-        <Route path="prerequisites" element={<Prerequisites />} />
-        <Route path="reveal-blueprint" element={<RevealBlueprint />} />
-        <Route path="skull" element={<Skull />} />
-        <Route path="cogs" element={<Cogs />} />
-        <Route path="cogs/1" element={<CogOne />} />
-        <Route path="cogs/2" element={<CogTwo />} />
-        <Route path="cogs/3" element={<CogThree />} />
-        <Route path="buildables" element={<Buildables />} />
-        <Route path="elevator-battle" element={<ElevatorBattle />} />
-        <Route path="extras" element={<Extras />} />
-        <Route path="step-details" element={<StepDetailsPage />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-      <Footer />
+      <IslandRun>
+        <Header />
+        <BackToStep guidePath="/maps/zetsubou-no-shima" steps={zetsGuideSteps} />
+        <Routes>
+          <Route index element={<MainGuide />} />
+          <Route path="prerequisites" element={<Prerequisites />} />
+          <Route path="reveal-blueprint" element={<RevealBlueprint />} />
+          <Route path="skull" element={<Skull />} />
+          <Route path="cogs" element={<Cogs />} />
+          <Route path="cogs/1" element={<CogOne />} />
+          <Route path="cogs/2" element={<CogTwo />} />
+          <Route path="cogs/3" element={<CogThree />} />
+          <Route path="buildables" element={<Buildables />} />
+          <Route path="elevator-battle" element={<ElevatorBattle />} />
+          <Route path="extras" element={<Extras />} />
+          <Route path="step-details" element={<StepDetailsPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+        <Footer />
+      </IslandRun>
     </section>
   );
 }

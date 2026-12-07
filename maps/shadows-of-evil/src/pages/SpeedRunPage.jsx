@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { FiClock, FiUser, FiUsers } from 'react-icons/fi';
+import { FiArrowLeft, FiArrowRight, FiClock, FiUser, FiUsers } from 'react-icons/fi';
 import Landmark from '../components/Landmark';
 import junctionPowerbox from '../assets/junction-powerbox.webp';
 import stationBox from '../assets/station-box.webp';
@@ -52,7 +52,7 @@ function TimingBoard() {
   );
 }
 
-function RunKit({ crew }) {
+function RunKit({ crew, search }) {
   const [open, setOpen] = useState(() => window.matchMedia('(min-width: 741px)').matches);
   return (
     <aside className="soe-sidepanel soe-kit" aria-label={crew ? 'Team positions' : 'Solo setup'}>
@@ -73,9 +73,37 @@ function RunKit({ crew }) {
             <div><dt>Weapon</dt><dd>Bring the KRM without its laser sight. Wall Power gives you an upgraded wall buy for the flag defenses.</dd></div>
           </dl>
         )}
-        <Link className="soe-text-link" to={crew ? BASE + '/step-details#step-7' : RUN + '#shortcuts'}>{crew ? 'Full finale instructions' : 'Symbol reads & shortcuts'} <span aria-hidden="true">→</span></Link>
+        <Link className="soe-text-link" to={crew ? BASE + '/step-details#step-7' : { pathname: RUN, search, hash: '#shortcuts' }}>{crew ? 'Full finale instructions' : 'Symbol reads & shortcuts'} <span aria-hidden="true">→</span></Link>
       </details>
     </aside>
+  );
+}
+
+function SplitBoard({ crew, stages, current, select }) {
+  const stage = stages[current];
+  return (
+    <section className="soe-runbook" aria-labelledby="soe-route-title">
+      <div className="soe-section-head">
+        <h3 id="soe-route-title">{crew ? 'Four-player quest route' : 'Solo Megas route'}</h3>
+        <p>{crew ? 'Start at fade-in. Keep the clock running through the Shadowman and take the four tram posts for the cutscene.' : 'Round targets follow Freckleston’s Easter Egg tutorial. Start the in-game clock at fade-in.'}</p>
+      </div>
+      <div className="soe-split-selector" role="group" aria-label="Choose a run split">
+        {stages.map((split, index) => (
+          <button key={split.title} type="button" aria-pressed={current === index}
+            aria-label={split.marker + ', ' + split.title} onClick={() => select(index)}>{split.marker}</button>
+        ))}
+      </div>
+      <div className="soe-split-controls">
+        <span>Split {current + 1} of {stages.length}</span>
+        <button type="button" disabled={current === 0} onClick={() => select(current - 1)} aria-label="Previous split"><FiArrowLeft aria-hidden="true" /></button>
+        <button type="button" disabled={current === stages.length - 1} onClick={() => select(current + 1)}>Next split <FiArrowRight aria-hidden="true" /></button>
+      </div>
+      <article className="soe-live-split" aria-live="polite" aria-atomic="true">
+        <div className="soe-split-title"><span>{stage.marker}</span><h4>{stage.title}</h4></div>
+        <p>{stage.action}</p>
+        <div className="soe-exit-cue"><strong>{current === stages.length - 1 ? 'Timer stop' : 'Exit cue'}</strong><p>{stage.cue}</p></div>
+      </article>
+    </section>
   );
 }
 
@@ -83,11 +111,22 @@ export default function SpeedRunPage() {
   useHashFocus();
   const [params, setParams] = useSearchParams();
   const crew = params.get('crew') === '4';
-  const chooseCrew = (four) => {
+  const stages = crew ? crewStages : soloStages;
+  const splitNumber = Number(params.get('split'));
+  const current = Number.isInteger(splitNumber) && splitNumber >= 1 && splitNumber <= stages.length ? splitNumber - 1 : 0;
+  const selectSplit = (index) => {
     const next = new URLSearchParams(params);
+    if (index === 0) next.delete('split');
+    else next.set('split', String(index + 1));
+    setParams(next, { preventScrollReset: true, replace: true, state: { inPlaceSelection: true } });
+  };
+  const chooseCrew = (four) => {
+    if (four === crew) return;
+    const next = new URLSearchParams(params);
+    next.delete('split');
     if (four) next.set('crew', '4');
     else next.delete('crew');
-    setParams(next, { preventScrollReset: true });
+    setParams(next, { preventScrollReset: true, state: { inPlaceSelection: true } });
   };
   return (
     <div className="soe-shell soe-speed">
@@ -100,18 +139,8 @@ export default function SpeedRunPage() {
         <button type="button" aria-pressed={crew} onClick={() => chooseCrew(true)}><FiUsers aria-hidden="true" /><span>Four players</span><small>Tram finale</small></button>
       </div>
       <div className="soe-columns">
-        <RunKit crew={crew} />
-        <section className="soe-runbook" aria-labelledby="soe-route-title">
-          <div className="soe-section-head">
-            <h3 id="soe-route-title">{crew ? 'Four-player quest route' : 'Solo Megas route'}</h3>
-            <p>{crew ? 'Start at fade-in. Keep the clock running through the Shadowman and take the four tram posts for the cutscene.' : 'Round targets follow Freckleston’s Easter Egg tutorial. Start the in-game clock at fade-in.'}</p>
-          </div>
-          <ol className="soe-stages" aria-label={crew ? 'Four-player splits' : 'Solo splits'}>
-            {(crew ? crewStages : soloStages).map(({ marker, title, action, cue }) => (
-              <li key={title}><span className="soe-stage-marker">{marker}</span><div><h4>{title}</h4><p>{action}</p><p>{cue}</p></div></li>
-            ))}
-          </ol>
-        </section>
+        <SplitBoard crew={crew} stages={stages} current={current} select={selectSplit} />
+        <RunKit crew={crew} search={params.toString()} />
       </div>
       <section className="soe-shortcuts" id="shortcuts" aria-labelledby="soe-shortcuts-title">
         <h2 id="soe-shortcuts-title">Symbol reads &amp; shortcuts</h2>
