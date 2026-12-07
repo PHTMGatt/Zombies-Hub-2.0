@@ -159,24 +159,26 @@ only the radio intro). DizzyOP's Nacht radio video (tglL1R_6v6o) has no caption 
 - Fourth Mob/Origins egg: robot footprint past the Vesper [S1 §Step 5: Acquiring the Apothicon Eggs] [S4 07:45] vs rocks away from the fogger trap [S7 16:23] vs by a fire on a stone wall near old Speed Cola [S6 15:50]. May be the same spot.
 
 ## Missing from the guide
-- og/data/eggData.js:9, 22, 31, 44, 45 still carry "(unconfirmed: check the clip)"; main's eggData.js already dropped the flag. Pizza's captions say each label word for word. [S4 06:44] [S4 07:11] [S4 07:21] [S4 07:41] [S4 07:45]
-- eggData.js:22 "Against Wall Inside Shangri-La": wiki and SBZ say on the floor by the window/barrier left of Stamin-Up. [S1 §Step 5: Acquiring the Apothicon Eggs] [S7 15:59]
-- huntData.js:27 DE bone on the "fourth" wall: wiki and Rofl say the third. [S1 §Step 2: The Audio Reels] [S6 09:33]
-- huntData.js:25 Origins bone flagged check: wiki ties the footprint and VMP anchors into one spot. [S1 §Step 2: The Audio Reels]
-- ApothiconSteps.js:104 "inventory/menu" symbol line (audit #10) is backed by Pizza and Rofl. [S4 09:07] [S6 19:12]
-- ApothiconSteps.js:85-86: co-op eggs only take the placer's kills; one egg / Gateworm held at a time. [S1 §Step 5: Acquiring the Apothicon Eggs]
-- ApothiconSteps.js:100-106: wrong symbol or delay resets to next round with a new order; Idle Eyes blocks it; two Max Ammos stay. [S1 §Step 7: Recovering the Summoning Key] [S7 18:39]
-- ApothiconSteps.js:120: other key glitches (no bounce-back, key downing you). [S1 §Step 8: Gathering the Objects]
-- ApothiconSteps.js:128: Thundergun, Servant and Ragnarok do little to the Shadowman; failed pedestals turn red. [S1 §Step 9: Defeating the Shadowman]
-- ApothiconSteps.js:54: killing the last Parasite kills the hole Margwas. [S1 §Step 2: The Audio Reels]
-- REV.js:30 Buzz Cut time: SBZ gives under 19 minutes (still single-source). [S7 00:26]
-- REV.js:38 katana: no-damage rule while carrying the wisp and the auto-Pack-a-Punch reward are missing. [S2 §Other Easter Eggs] [S7 15:04]
-- REV.js:48 Wolf: 15 kills during anti-gravity not stated. [S3 §Dire Wolf Head]
-- REV.js:49 Keeper hat: second step (7 Enslaved Keepers by turret, or Wolf head) missing. [S3 §Keeper Skull Head]
-- REV.js:50 Viking: headshot count per urn missing (and disputed). [S3 §Helmet of Siegfried]
-- REV.js has no chalk / M1927 table (REV.js:3-4 left it out); wiki and SBZ now give the same six-move order. [S2 §Other Easter Eggs] [S7 03:43]
-- REV.js has no Helmet of the King, Margwa, Fury or Apothicon masks, no Li'l Arnie upgrade, no shield parts. [S7 05:38] [S7 07:51] [S7 01:09]
-- REV.js:62-65 radio buttons: only one caption source (Elite) describes the spots, and they do not map cleanly. [S8 00:24]
+- og/data/eggData.js:9, 22, 31, 44, 45 still carry "(unconfirmed: check the clip)"; main's eggData.js already dropped the flag. Pizza's captions say each label word for word. [S4 06:44] [S4 07:11] [S4 07:21] [S4 07:41] [S4 07:45] Nothing to apply: main has no og/ and its eggData.js carries no unconfirmed flags.
+- eggData.js:22 "Against Wall Inside Shangri-La": wiki and SBZ say on the floor by the window/barrier left of Stamin-Up. [S1 §Step 5: Acquiring the Apothicon Eggs] [S7 15:59] Not applied: the label is the clip's own wording (S4) and eggData entries have no field for a second description; Bryen's call.
+- huntData.js:27 DE bone on the "fourth" wall: wiki and Rofl say the third. [S1 §Step 2: The Audio Reels] [S6 09:33] **Applied 2026-12-07.**
+- huntData.js:25 Origins bone flagged check: wiki ties the footprint and VMP anchors into one spot. [S1 §Step 2: The Audio Reels] Not applied: one source only (the wiki).
+- ApothiconSteps.js:104 "inventory/menu" symbol line (audit #10) is backed by Pizza and Rofl. [S4 09:07] [S6 19:12] Already on main (ApothiconSteps.js); now backed by two sources, no change needed.
+- ApothiconSteps.js:85-86: co-op eggs only take the placer's kills; one egg / Gateworm held at a time. [S1 §Step 5: Acquiring the Apothicon Eggs] Not applied: one source only (the wiki).
+- ApothiconSteps.js:100-106: wrong symbol or delay resets to next round with a new order; Idle Eyes blocks it; two Max Ammos stay. [S1 §Step 7: Recovering the Summoning Key] [S7 18:39] **Applied 2026-12-07.**
+- ApothiconSteps.js:120: other key glitches (no bounce-back, key downing you). [S1 §Step 8: Gathering the Objects] Not applied: one source only (the wiki).
+- ApothiconSteps.js:128: Thundergun, Servant and Ragnarok do little to the Shadowman; failed pedestals turn red. [S1 §Step 9: Defeating the Shadowman] Not applied: one source only (the wiki).
+- ApothiconSteps.js:54: killing the last Parasite kills the hole Margwas. [S1 §Step 2: The Audio Reels] Not applied: one source only (the wiki).
+- REV.js:30 Buzz Cut time: SBZ gives under 19 minutes (still single-source). [S7 00:26] Not applied: REV.js's earlier sources disagree on the time, so it stays contested.
+- REV.js:38 katana: no-damage rule while carrying the wisp and the auto-Pack-a-Punch reward are missing. [S2 §Other Easter Eggs] [S7 15:04] **Applied 2026-12-07** (no-damage rule, one-hit kills, Pack-a-Punched guns; the cost stays out as before).
+- REV.js:48 Wolf: 15 kills during anti-gravity not stated. [S3 §Dire Wolf Head] **Applied 2026-12-07** (also [S7 06:09] under Hats above).
+- REV.js:49 Keeper hat: second step (7 Enslaved Keepers by turret, or Wolf head) missing. [S3 §Keeper Skull Head] **Applied 2026-12-07** (also [S7 07:34] under Hats above).
+- REV.js:50 Viking: headshot count per urn missing (and disputed). [S3 §Helmet of Siegfried] Not applied: the count is under Conflicts.
+- REV.js has no chalk / M1927 table (REV.js:3-4 left it out); wiki and SBZ now give the same six-move order. [S2 §Other Easter Eggs] [S7 03:43] Not applied: this sheet does not record the six moves; write the order in first.
+- REV.js has no Helmet of the King, Margwa, Fury or Apothicon masks, no Li'l Arnie upgrade, no shield parts. [S7 05:38] [S7 07:51] [S7 01:09] **Applied 2026-12-07** (King, Margwa, Fury and Apothicon headgear, Li'l Arnie upgrade); the sheet gives no shield-part spots.
+- REV.js:62-65 radio buttons: only one caption source (Elite) describes the spots, and they do not map cleanly. [S8 00:24] Not applied: one caption source and the spots do not map.
 
 ## Guide changes
-- Not yet applied (this sheet is research only; guide files were not edited).
+- 2026-12-07: `maps/revelations/src/data/huntData.js`: Der Eisendrache bone on the third floating wall, not the fourth (#3).
+- 2026-12-07: `maps/revelations/src/data/ApothiconSteps.js`: wrong symbol or delay resets to next round with a new order, Idle Eyes block, two Max Ammos that stay (#7).
+- 2026-12-07: `apps/hub/src/data/sideEE/REV.js`: katana no-damage rule and reward (#12); hat details, Wolf kills, Keeper step 2, Margwa, Fury, King and Apothicon headgear (#13, #14, #17); new Upgraded Li’l Arnies entry (#17).

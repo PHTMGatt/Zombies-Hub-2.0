@@ -103,6 +103,10 @@ const apothiconSteps = [
       'The symbol order changes every game; read the Kronorium after entering the arena.',
       'Use the four symbols shown in your inventory/menu as the reference set.',
       'After entering the correct sequence, drop to the center arena.',
+      // 2026-12-07, docs/sources/revelations.md (Missing from the guide)
+      'A wrong symbol or waiting too long sends you back out until the next round, with a new order.',
+      'Idle Eyes blocks the symbol inputs and the final Kronorium press.',
+      'Two Max Ammos drop before the Margwa waves and stay until picked up.',
       'Clear four Margwa waves with two Margwas per wave (one more per wave in co-op) to spawn the Summoning Key.',
     ],
   },
