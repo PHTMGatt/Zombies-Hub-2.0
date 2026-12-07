@@ -1,67 +1,149 @@
-import React, { forwardRef, useImperativeHandle, useState } from 'react';
+import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { FiMaximize2, FiPlay, FiRotateCcw } from 'react-icons/fi';
 import { HUNT_VIDEO } from '../data/huntData';
 import RevPhotoDialog from './RevPhotoDialog';
 import { formatTime } from './RevOptionList';
 
+function TimedClip({ clip, title, onStatus }) {
+  const container = useRef(null);
+  const { start, end } = clip;
+
+  useEffect(() => {
+    const host = document.createElement('div');
+    container.current.appendChild(host);
+    let player;
+    let ready;
+    let disposed = false;
+    let finished = false;
+    let previousTime;
+    let waitingSince = performance.now();
+
+    function loadSegment(target) {
+      target.loadVideoById({ videoId: HUNT_VIDEO.id, startSeconds: start, endSeconds: end });
+    }
+
+    function fail() {
+      if (!disposed) onStatus('Unavailable');
+    }
+
+    function connect() {
+      player = new window.YT.Player(host, {
+        width: '100%', height: '100%', videoId: HUNT_VIDEO.id,
+        playerVars: {
+          controls: 1, playsinline: 1, rel: 0, start, end,
+          ...(window.location.protocol.startsWith('http') ? { origin: window.location.origin } : {}),
+        },
+        events: {
+          onReady: ({ target }) => {
+            if (disposed) return;
+            ready = target;
+            target.getIframe().title = title;
+            waitingSince = performance.now();
+            loadSegment(target);
+          },
+          onStateChange: ({ data, target }) => {
+            if (disposed) return;
+            if (data === 0) {
+              finished = true;
+              onStatus('Finished');
+            } else if (data === 1) {
+              if (finished) {
+                finished = false;
+                waitingSince = performance.now();
+                loadSegment(target);
+              }
+              onStatus('Playing');
+            } else if (data === 2 && !finished) {
+              onStatus('Paused');
+            }
+          },
+          onError: fail,
+        },
+      });
+    }
+
+    // Load only after Play. An unavailable script can be requested afresh on Retry.
+    let script;
+    if (!window.YT?.Player) {
+      script = document.createElement('script');
+      script.src = 'https://www.youtube.com/iframe_api';
+      script.onerror = fail;
+      document.head.appendChild(script);
+    }
+
+    function checkClock() {
+      if (!player && window.YT?.Player) connect();
+      if (finished) return;
+      const time = ready?.getCurrentTime();
+      const state = ready?.getPlayerState();
+      if ((state === 1 || state === 2) && time >= end) {
+        finished = true;
+        if (state === 1) ready.pauseVideo();
+        onStatus('Finished');
+        return;
+      }
+      if (state === 2 || (time > start && time !== previousTime)) waitingSince = performance.now();
+      if (performance.now() - waitingSince >= 15000) fail();
+      previousTime = time;
+    }
+    checkClock();
+    const clock = window.setInterval(checkClock, 100);
+    return () => {
+      disposed = true;
+      window.clearInterval(clock);
+      if (script) { script.onerror = null; script.remove(); }
+      player?.destroy();
+      host.remove();
+    };
+  }, [start, end, title, onStatus]);
+
+  return <div className="rev-video__embed" ref={container} />;
+}
+
 const GuideVideoPlayer = forwardRef(function GuideVideoPlayer({ title, poster, clip }, ref) {
+  const [status, setStatus] = useState('Ready');
   const [attempt, setAttempt] = useState(0);
   const [zoomed, setZoomed] = useState(false);
   const photoLabel = clip.photoLabel ?? 'Location photo';
   const photoTitle = photoLabel.includes('Area view') ? photoLabel : clip.title;
-  const duration = clip.end - clip.start;
+  const showCover = status === 'Ready' || status === 'Unavailable';
 
-  useImperativeHandle(ref, () => ({
-    showPhoto() {
-      setAttempt(0);
-      setZoomed(false);
-    },
-  }), []);
-
-  const params = new URLSearchParams({
-    start: String(clip.start), end: String(clip.end), autoplay: '1', playsinline: '1', controls: '1', rel: '0',
-  });
-  const embedUrl = `https://www.youtube-nocookie.com/embed/${HUNT_VIDEO.id}?${params}`;
-
-  function inspectPhoto() {
+  function showPhoto() {
     setAttempt(0);
-    setZoomed(true);
+    setStatus('Ready');
+    setZoomed(false);
+  }
+  useImperativeHandle(ref, () => ({ showPhoto }), []);
+
+  function play() {
+    setStatus('Loading');
+    setAttempt(value => value + 1);
   }
 
   return (
     <figure className="rev-video">
       <div className="rev-video__frame">
-        {attempt ? (
-          <iframe key={attempt} className="rev-video__embed"
-            src={embedUrl} title={`${title} · ${clip.title}`}
-            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-            referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
-        ) : (
-          <button className="rev-video__cover" type="button" onClick={() => setAttempt(1)}
-            aria-label={`Play ${clip.title} from ${formatTime(clip.start)} to ${formatTime(clip.end)}`}>
+        {showCover ? (
+          <button className="rev-video__cover" type="button" onClick={play}
+            aria-label={`${status === 'Unavailable' ? 'Retry' : 'Play'} ${clip.title} from ${formatTime(clip.start)} to ${formatTime(clip.end)}`}>
             <img className="rev-video__poster" src={poster} alt="" />
-            <span className="rev-video__film-edge" aria-hidden="true">
-              <span className="rev-video__plate">{photoLabel}</span>
-              <span className="rev-film-play"><FiPlay /> Play</span>
-            </span>
+            <span className="rev-film-play" aria-hidden="true"><FiPlay /></span>
+            <span className="rev-video__plate">{photoLabel}</span>
           </button>
+        ) : (
+          <TimedClip key={attempt} clip={clip} title={`${title} · ${clip.title}`} onStatus={setStatus} />
         )}
       </div>
       <figcaption className="rev-video__caption">
         <div className="rev-video__now" role="status">
-          <span className="rev-video__slate">
-            <span className="rev-video__label">{attempt ? 'Clip' : 'Selected'}</span>
-            <span>{formatTime(clip.start)} – {formatTime(clip.end)}</span>
-            {duration > 0 && <span>{duration}s</span>}
-          </span>
-          <strong className="rev-video__title">{clip.headline ?? clip.title}</strong>
+          <strong>{clip.headline ?? clip.title}</strong>
           {clip.headline && clip.title !== clip.headline && <span className="rev-sr-only"> {clip.title}</span>}
-          {clip.cue && <span className="rev-video__cue">{clip.cue}</span>}
+          <span className="rev-video__time">{formatTime(clip.start)} – {formatTime(clip.end)}</span>
+          {status !== 'Ready' && <span className="rev-video__label">{status === 'Unavailable' ? 'Video unavailable · retry' : status}</span>}
         </div>
         <div className="rev-video__tools">
-          {attempt > 0 && <button type="button" onClick={() => setAttempt(value => value + 1)}
-            aria-label={`Replay ${clip.title}`}><FiRotateCcw aria-hidden="true" /> Replay</button>}
-          <button type="button" className="rev-photo-open" onClick={inspectPhoto} aria-label={`Enlarge photo: ${photoTitle}`}>
+          {!showCover && <button type="button" onClick={play} aria-label={`Replay ${clip.title}`}><FiRotateCcw aria-hidden="true" /></button>}
+          <button type="button" className="rev-photo-open" onClick={() => { showPhoto(); setZoomed(true); }} aria-label={`Enlarge photo: ${photoTitle}`}>
             <FiMaximize2 aria-hidden="true" /><span>Photo</span>
           </button>
         </div>

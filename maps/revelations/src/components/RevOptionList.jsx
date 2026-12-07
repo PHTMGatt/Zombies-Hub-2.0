@@ -26,6 +26,7 @@ export function RevRegionPicker({ regions, current, onSelect }) {
 }
 
 export default function RevOptionList({ label, heading, options, activeKey, onSelect }) {
+  const selected = options.find(option => option.key === activeKey);
   return (
     <div>
       <h3 className="rev-panel-heading">{heading}</h3>
@@ -50,6 +51,7 @@ export default function RevOptionList({ label, heading, options, activeKey, onSe
           );
         })}
       </div>
+      {selected?.cue && <p className="rev-aim-note">{selected.cue}</p>}
     </div>
   );
 }
