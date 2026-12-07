@@ -1,66 +1,43 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import SpeedRunSwitchMap from '../../components/SpeedRunSwitchMap';
-import SwitchDial, { DIRECTION_ANGLE } from '../../components/SwitchDial';
 import originsSpeedRun from '../../../../../shared/data/originsSpeedRun';
-import {
-  originsLightningSwitchRoute,
-  originsLightningSwitchVerification,
-} from '../../../../../shared/data/originsLightning';
+import { originsLightningSwitchRoute as switches, originsLightningSwitchVerification as verification } from '../../../../../shared/data/originsLightning';
 
 const hildaless = originsSpeedRun.hildalessLightning;
 
 export default function SpeedRunLightning() {
   return (
     <div className="speedrun-lightning">
-      {/* A group, so its name is read: ARIA does not allow naming a plain paragraph. */}
-      <p className="speedrun-glance" role="group" aria-label="All seven switches at a glance">
-        {originsLightningSwitchRoute.map((item) => (
-          <span key={item.id}>
-            {item.shortLabel} <strong>×{item.turnsFromUntouched} {item.arrow}</strong>
-          </span>
-        ))}
-      </p>
-
       <div className="speedrun-lightning__grid">
-        <SpeedRunSwitchMap
-          extraSlot={(
-            <Link to="/maps/origins/lightning-staff">
-              <strong>Lightning Staff guide →</strong>
-              <small>Parts, piano code, Excavation rings</small>
-            </Link>
-          )}
-        />
-
+        <SpeedRunSwitchMap />
         <section className="speedrun-card">
-          <h3>Route order</h3>
+          <div className="speedrun-card__heading"><h2>Route order</h2><span>Match-start turns</span></div>
           <ol className="speedrun-switch-order">
-            {originsLightningSwitchRoute.map((item) => (
-              <li key={item.id}>
-                <SwitchDial angle={DIRECTION_ANGLE[item.direction]} size={30} />
-                <div>
-                  <strong>{item.shortLabel} {item.arrow}</strong>
-                  <span>{item.speedrunNote}</span>
-                </div>
-              </li>
-            ))}
+            {switches.map((item, i) => <li key={item.id}>
+              <details>
+                <summary>
+                  <span className="speedrun-order-index">{String(i + 1).padStart(2, '0')}</span>
+                  <strong>{item.shortLabel}</strong>
+                  <span className="speedrun-order-target">{item.arrow} {item.direction} <b>×{item.turnsFromUntouched}</b></span>
+                </summary>
+                <p>{item.location}. {item.speedrunNote}</p>
+              </details>
+            </li>)}
           </ol>
-          <p className="speedrun-fineprint">{originsLightningSwitchVerification.clickRule}</p>
+          <p className="speedrun-fineprint">{verification.clickRule}</p>
+          <Link className="speedrun-callout" to="/maps/origins/lightning-staff">Lightning Staff guide →</Link>
         </section>
       </div>
-
       <section className="speedrun-card speedrun-card--alt">
-        <span className="speedrun-kicker">Advanced alternate</span>
-        <h3>{hildaless.title}</h3>
-        <p className="speedrun-panel__summary">{hildaless.summary}</p>
-        <ol className="speedrun-panel__steps">
-          {hildaless.steps.map((step) => <li key={step}>{step}</li>)}
-        </ol>
-        <div className="speedrun-alt-foot">
-          <a href={hildaless.videoUrl} target="_blank" rel="noreferrer">Watch the hildaless demo ↗</a>
+        <div className="speedrun-card__heading"><h2>{hildaless.title}</h2><a href={hildaless.videoUrl} target="_blank" rel="noreferrer">Watch demo ↗</a></div>
+        <p>{hildaless.summary}</p>
+        <details className="speedrun-alt-details"><summary>Movement &amp; timing</summary>
+          <ol className="speedrun-panel__steps">{hildaless.steps.map(step => <li key={step}>{step}</li>)}</ol>
           <p>{hildaless.warning}</p>
-        </div>
+        </details>
       </section>
+      <p className="speedrun-fineprint">{verification.note}</p>
     </div>
   );
 }

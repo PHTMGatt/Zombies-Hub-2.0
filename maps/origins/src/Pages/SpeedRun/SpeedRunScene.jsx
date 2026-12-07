@@ -1,0 +1,118 @@
+import React, { useEffect, useRef } from 'react';
+import poster from '../../assets/images/speedrun-storm.webp';
+import phonePoster from '../../assets/images/speedrun-storm-mobile.webp';
+
+// Both posters are frames from this stage. The scene never extends past the header.
+export default function SpeedRunScene() {
+  const sceneRef = useRef(null);
+
+  useEffect(() => {
+    const scene = sceneRef.current;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let stop;
+    let generation = 0;
+
+    async function start() {
+      const id = ++generation;
+      stop?.();
+      stop = undefined;
+      if (motion.matches) return;
+      const { createFootStage } = await import('./footStage');
+      if (id !== generation) return;
+
+      const canvas = document.createElement('canvas');
+      const stage = createFootStage(canvas);
+      if (!stage) return;
+      scene.append(canvas);
+      let visible = false;
+      let down = false;
+      let timer;
+      const header = scene.parentElement;
+      const rest = () => {
+        clearTimeout(timer);
+        delete scene.dataset.awake;
+        stage.wake(false);
+      };
+      const wake = () => {
+        if (!visible || document.hidden) return;
+        clearTimeout(timer);
+        scene.dataset.awake = 'true';
+        stage.wake(true);
+        timer = setTimeout(rest, 4800);
+      };
+      const resize = () => {
+        const width = scene.clientWidth;
+        const height = scene.clientHeight;
+        if (!width || !height) return;
+        stage.place({
+          width, height, floor: height * .97, x: width * (width < 601 ? .93 : .72),
+          left: 0, right: width, unit: height / (width < 601 ? 9.1 : 7.65), ratio: Math.min(window.devicePixelRatio || 1, 1.35),
+        });
+      };
+      const sync = (initial = false) => {
+        const scroll = window.scrollY;
+        const landed = down ? scroll > 8 : scroll > 30;
+        if (landed === down && !initial) return;
+        down = landed;
+        stage.move(0, landed, initial);
+        wake();
+      };
+      const onScroll = () => { if (visible) sync(); };
+      const onPointer = event => {
+        if (!visible || event.pointerType !== 'mouse') return;
+        const rect = scene.getBoundingClientRect();
+        stage.lean((event.clientX - rect.left) * 2 / rect.width - 1);
+        wake();
+      };
+      const visibility = () => { if (document.hidden) rest(); else wake(); };
+      const lost = () => {
+        // Leave the matching still as the header if the browser gives the GPU to another app.
+        delete canvas.dataset.ready;
+        rest();
+      };
+      const sizes = new ResizeObserver(resize);
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) { sync(); wake(); } else rest();
+      });
+      resize();
+      sync(true);
+      sizes.observe(scene);
+      observer.observe(scene);
+      canvas.addEventListener('webglcontextlost', lost);
+      header.addEventListener('pointermove', onPointer, { passive: true });
+      window.addEventListener('scroll', onScroll, { passive: true });
+      document.addEventListener('visibilitychange', visibility);
+      stop = () => {
+        clearTimeout(timer);
+        sizes.disconnect();
+        observer.disconnect();
+        delete scene.dataset.awake;
+        header.removeEventListener('pointermove', onPointer);
+        window.removeEventListener('scroll', onScroll);
+        document.removeEventListener('visibilitychange', visibility);
+        canvas.removeEventListener('webglcontextlost', lost);
+        stage.dispose();
+        canvas.remove();
+      };
+    }
+    // A failed optional graphics chunk leaves the poster and all guide controls intact.
+    const update = () => { start().catch(() => {}); };
+    update();
+    motion.addEventListener('change', update);
+    return () => {
+      generation++;
+      stop?.();
+      motion.removeEventListener('change', update);
+    };
+  }, []);
+
+  return (
+    <div className="speedrun-scene" ref={sceneRef} aria-hidden="true">
+      <picture>
+        <source media="(max-width: 600px)" srcSet={phonePoster} />
+        <img src={poster} width="1536" height="360" alt="" />
+      </picture>
+    </div>
+  );
+}

@@ -1,768 +1,251 @@
-/* Origins Speed Run: Origins glass sections with the revive-gold accent. */
+/* The bonus guide has its own header. Its route never changes the five main guide tabs. */
+.origins-module:has(.speedrun-page) {
+  --o-pin: 0px;
+  background: #11181d;
+}
+.origins-module:has(.speedrun-page) > :is(.origins-masthead, .origins-staff-rail, .origins-footer) { display: none; }
 .origins-module .speedrun-page {
-  --sr-gold: #f0c56b;
-  --sr-gold-soft: rgba(240, 197, 107, 0.14);
-  --sr-line: rgba(240, 197, 107, 0.22);
-  --sr-text: #e6eef8;
-  --sr-muted: #a9bccd;
-
-  padding: 2rem 1rem 3rem;
-}
-
-.origins-module .speedrun-shell {
-  width: min(100%, 1200px);
-  margin: 0 auto;
-  display: grid;
-  /* minmax(0, …): the swipeable rows inside must scroll, not widen the page. */
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem;
-}
-
-.origins-module .speedrun-head,
-.origins-module .speedrun-card,
-.origins-module .speedrun-panel {
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-top: 3px solid var(--sr-gold);
-  border-radius: 12px;
-  background: rgba(0, 0, 0, 0.66);
-  box-shadow: 0 0 15px rgba(240, 197, 107, 0.12);
-}
-
-.origins-module .speedrun-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: 1.5rem 1.75rem;
-}
-
-.origins-module .speedrun-kicker {
-  display: block;
-  color: var(--sr-gold);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.origins-module .speedrun-head h2 {
-  margin: 0.2rem 0 0.4rem;
-  color: #fff;
-  font-size: clamp(2rem, 4vw, 2.8rem);
-  line-height: 1;
-  text-shadow: 0 0 14px rgba(240, 197, 107, 0.3);
-}
-
-.origins-module .speedrun-head p {
-  max-width: 62ch;
-  margin: 0;
+  --sr-amber: #ffca7c;
+  --sr-ink: #f4efe6;
+  --sr-text: #dde0e1;
+  --sr-muted: #b3bfc5;
+  --sr-rule: #3c484f;
+  --sr-surface: #192228;
+  --sr-metal: linear-gradient(112deg, #263138, #1b252b 65%, #182026);
+  --sr-face: 'Rajdhani', 'Arial Narrow', sans-serif;
+  --sr-body: system-ui, sans-serif;
   color: var(--sr-text);
-  font-size: 1.02rem;
-  line-height: 1.5;
-}
-
-.origins-module .speedrun-watch {
-  flex: 0 0 auto;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.5rem 1.1rem;
-  border-radius: 10px;
-  background: linear-gradient(180deg, #ffd98a, #e2aa45);
-  color: #1c1203;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.origins-module .speedrun-watch:hover {
-  filter: brightness(1.08);
-}
-
-/* Section tabs */
-.origins-module .speedrun-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-}
-
-.origins-module .speedrun-tab {
-  min-height: 58px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.1rem;
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--sr-line);
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.55);
-  color: #fff;
-  text-decoration: none;
-  transition: border-color 0.18s ease, background 0.18s ease;
-}
-
-.origins-module .speedrun-tab strong {
-  font-size: 1.08rem;
-}
-
-.origins-module .speedrun-tab small {
-  color: var(--sr-muted);
-  font-size: 0.82rem;
-}
-
-.origins-module .speedrun-tab:hover {
-  border-color: rgba(240, 197, 107, 0.55);
-}
-
-.origins-module .speedrun-tab.active {
-  border-color: var(--sr-gold);
-  background: linear-gradient(180deg, rgba(240, 197, 107, 0.22), rgba(240, 197, 107, 0.08));
-  box-shadow: 0 0 16px rgba(240, 197, 107, 0.18);
-}
-
-.origins-module .speedrun-tab.active small {
-  color: #f6dfa8;
-}
-
-/* Route: checkpoint rail + reading panel */
-.origins-module .speedrun-hint {
-  margin: 0 0 0.75rem;
-  color: var(--sr-muted);
-  font-size: 0.95rem;
-}
-
-.origins-module .speedrun-hint a,
-.origins-module .speedrun-foot a {
-  color: var(--sr-gold);
-  font-weight: 700;
-}
-
-.origins-module .speedrun-route__grid {
-  display: grid;
-  grid-template-columns: minmax(250px, 300px) minmax(0, 1fr);
-  gap: 1.25rem;
-  align-items: start;
-}
-
-/* --o-pin is the Origins tab row when it is pinned (origins-tokens.css), 0 where it scrolls away. */
-.origins-module .speedrun-rail {
-  position: sticky;
-  top: calc(var(--hub-pin-height, var(--hub-nav-height)) + var(--o-pin) + 0.75rem);
-}
-
-.origins-module .speedrun-rail ol {
-  display: grid;
-  gap: 0.35rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.origins-module .speedrun-rail li {
-  margin: 0;
-  line-height: 1.2;
-}
-
-.origins-module .speedrun-checkpoint {
-  width: 100%;
-  min-height: 52px;
-  display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr);
-  gap: 0.65rem;
-  align-items: center;
-  padding: 0.45rem 0.7rem 0.45rem 0.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.6);
-  color: var(--sr-muted);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
-}
-
-.origins-module .speedrun-checkpoint:hover {
-  border-color: rgba(240, 197, 107, 0.4);
-  color: #fff;
-}
-
-.origins-module .speedrun-checkpoint__num {
-  width: 2rem;
-  height: 2rem;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(240, 197, 107, 0.4);
-  border-radius: 50%;
-  color: var(--sr-gold);
-  font-weight: 700;
-}
-
-.origins-module .speedrun-checkpoint__copy {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-}
-
-.origins-module .speedrun-checkpoint__copy strong {
-  font-size: 0.98rem;
-  font-weight: 700;
-}
-
-.origins-module .speedrun-checkpoint__copy small {
-  color: #8ea3b5;
-  font-size: 0.8rem;
-}
-
-.origins-module .speedrun-checkpoint.past .speedrun-checkpoint__num {
-  background: rgba(240, 197, 107, 0.16);
-}
-
-.origins-module .speedrun-checkpoint.active {
-  border-color: rgba(240, 197, 107, 0.7);
-  background: linear-gradient(90deg, rgba(240, 197, 107, 0.2), rgba(0, 0, 0, 0.6));
-  color: #fff;
-}
-
-.origins-module .speedrun-checkpoint.active .speedrun-checkpoint__num {
-  border-color: transparent;
-  background: var(--sr-gold);
-  color: #1c1203;
-  box-shadow: 0 0 14px rgba(240, 197, 107, 0.55);
-}
-
-.origins-module .speedrun-panel {
-  min-width: 0;
-  padding: 1.5rem 1.75rem 1.4rem;
-  scroll-margin-top: calc(var(--hub-pin-height, var(--hub-nav-height)) + var(--o-pin) + 0.75rem);
-}
-
-/* Previous / Next move focus here: a keyboard user sees where it went, a mouse user sees nothing. */
-.origins-module .speedrun-panel:focus { outline: none; }
-.origins-module .speedrun-panel:focus-visible { outline: 2px solid rgba(240, 197, 107, 0.6); outline-offset: 3px; }
-
-.origins-module .speedrun-panel__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-  color: var(--sr-gold);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.origins-module .speedrun-panel__meta a {
-  min-height: 34px;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.2rem 0.75rem;
-  border: 1px solid rgba(240, 197, 107, 0.45);
-  border-radius: 999px;
-  color: #ffe4a8;
-  letter-spacing: 0.02em;
-  text-decoration: none;
-  text-transform: none;
-}
-
-.origins-module .speedrun-panel__meta a:hover {
-  background: var(--sr-gold-soft);
-}
-
-.origins-module .speedrun-panel h3,
-.origins-module .speedrun-card h3 {
-  margin: 0.6rem 0 0.4rem;
-  color: #fff;
-  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
-  line-height: 1.1;
-}
-
-.origins-module .speedrun-panel__summary {
-  max-width: 70ch;
-  margin: 0;
-  color: #fff;
-  font-size: 1.08rem;
-  font-weight: 600;
-  line-height: 1.5;
-}
-
-.origins-module .speedrun-panel__steps {
-  display: grid;
-  gap: 0.55rem;
-  max-width: 72ch;
-  margin: 1.1rem 0 0;
-  padding: 1rem 0 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  list-style: none;
-  counter-reset: sr-step;
-}
-
-.origins-module .speedrun-panel__steps li {
-  position: relative;
-  margin: 0;
-  padding-left: 2.1rem;
-  color: var(--sr-text);
-  font-size: 1rem;
-  line-height: 1.5;
-  counter-increment: sr-step;
-}
-
-.origins-module .speedrun-panel__steps li::before {
-  content: counter(sr-step);
-  position: absolute;
-  left: 0;
-  top: 0.05rem;
-  width: 1.45rem;
-  height: 1.45rem;
-  display: grid;
-  place-items: center;
-  border-radius: 6px;
-  background: var(--sr-gold-soft);
-  color: var(--sr-gold);
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-
-.origins-module .speedrun-callout {
-  display: grid;
-  gap: 0.15rem;
-  max-width: 72ch;
-  margin-top: 1.1rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid rgba(187, 134, 252, 0.5);
-  border-radius: 10px;
-  background: rgba(187, 134, 252, 0.1);
-  color: #e9dcff;
-  text-decoration: none;
-}
-
-.origins-module .speedrun-callout strong {
-  color: #fff;
-  font-size: 1.05rem;
-}
-
-.origins-module .speedrun-callout:hover {
-  background: rgba(187, 134, 252, 0.18);
-}
-
-.origins-module .speedrun-panel__nav {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.6rem;
-  margin-top: 1.4rem;
-}
-
-.origins-module .speedrun-panel__nav button {
-  min-width: 0;
-  min-height: 56px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.1rem;
-  padding: 0.5rem 0.9rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.03);
-  color: #fff;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.origins-module .speedrun-panel__nav button:last-child {
-  align-items: flex-end;
-  text-align: right;
-  border-color: rgba(240, 197, 107, 0.45);
-  background: var(--sr-gold-soft);
-}
-
-.origins-module .speedrun-panel__nav button:hover:not(:disabled) {
-  border-color: var(--sr-gold);
-}
-
-.origins-module .speedrun-panel__nav button:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
-.origins-module .speedrun-panel__nav small {
-  color: var(--sr-gold);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.origins-module .speedrun-panel__nav span {
-  max-width: 100%;
-  overflow: hidden;
-  font-size: 1rem;
-  font-weight: 700;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* Prep */
-.origins-module .speedrun-prep {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-  align-items: start;
-}
-
-.origins-module .speedrun-card {
-  min-width: 0;
-  padding: 1.25rem 1.5rem 1.4rem;
-}
-
-.origins-module .speedrun-card h3 {
-  margin-top: 0;
-  font-size: 1.4rem;
-}
-
-.origins-module .speedrun-checklist {
-  display: grid;
-  gap: 0.55rem;
-  margin: 0.8rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.origins-module .speedrun-checklist li {
-  position: relative;
-  margin: 0;
-  padding: 0.6rem 0.8rem 0.6rem 2.3rem;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--sr-text);
-  font-size: 1rem;
-  line-height: 1.45;
-}
-
-.origins-module .speedrun-checklist li::before {
-  content: '✓';
-  position: absolute;
-  left: 0.8rem;
-  top: 0.6rem;
-  color: var(--sr-gold);
-  font-weight: 700;
-}
-
-.origins-module .speedrun-rules {
-  display: grid;
-  gap: 0.55rem;
-  margin: 0.8rem 0 0;
-}
-
-.origins-module .speedrun-rules > div {
-  padding: 0.65rem 0.85rem;
-  border-left: 3px solid var(--sr-gold);
-  border-radius: 0 10px 10px 0;
-  background: rgba(255, 255, 255, 0.03);
-}
-
-.origins-module .speedrun-rules dt {
-  color: var(--sr-gold);
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.origins-module .speedrun-rules dd {
-  margin: 0.15rem 0 0;
-  color: var(--sr-text);
-  font-size: 1rem;
-  line-height: 1.45;
-}
-
-/* Lightning */
-.origins-module .speedrun-lightning {
-  display: grid;
-  gap: 1.25rem;
-}
-
-.origins-module .speedrun-glance {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0;
-}
-
-.origins-module .speedrun-glance span {
-  padding: 0.35rem 0.7rem;
-  border: 1px solid rgba(187, 134, 252, 0.35);
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.6);
-  color: #e9dcff;
-  font-size: 0.95rem;
-}
-
-.origins-module .speedrun-glance strong {
-  color: #fff;
-}
-
-.origins-module .speedrun-lightning__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 1.25rem;
-  align-items: start;
-}
-
-.origins-module .speedrun-switch-order {
-  display: grid;
-  gap: 0.6rem;
-  margin: 0.8rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.origins-module .speedrun-switch-order li {
-  display: grid;
-  grid-template-columns: 30px minmax(0, 1fr);
-  gap: 0.65rem;
-  align-items: start;
-  margin: 0;
-  line-height: 1.35;
-}
-
-.origins-module .speedrun-switch-order strong {
-  display: block;
-  color: #fff;
-  font-size: 1rem;
-}
-
-.origins-module .speedrun-switch-order span {
-  color: var(--sr-text);
-  font-size: 0.95rem;
-}
-
-.origins-module .speedrun-fineprint {
-  margin: 1rem 0 0;
-  padding-top: 0.75rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--sr-muted);
-  font-size: 0.88rem;
-  line-height: 1.4;
-}
-
-.origins-module .speedrun-card--alt {
-  border-top-color: #bb86fc;
-}
-
-.origins-module .speedrun-card--alt .speedrun-kicker {
-  color: #d3b0ff;
-}
-
-.origins-module .speedrun-alt-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1rem;
-  margin-top: 1rem;
-}
-
-.origins-module .speedrun-alt-foot a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: #d3b0ff;
-  font-weight: 700;
-}
-
-.origins-module .speedrun-alt-foot p {
-  margin: 0;
-  color: var(--sr-muted);
-  font-size: 0.9rem;
-}
-
-.origins-module .speedrun-foot {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-top: 0.25rem;
-}
-
-/* Full-height tap targets with the same text: the links were 23px tall. */
-.origins-module .speedrun-foot a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-
-@media (max-width: 900px) {
-  .origins-module .speedrun-lightning__grid,
-  .origins-module .speedrun-prep {
-    grid-template-columns: 1fr;
+  font: 400 1rem/1.48 var(--sr-body);
+  background: linear-gradient(125deg, #182229, #10171b 72%);
+}
+.origins-module .speedrun-page :is(button, select, summary, a) { touch-action: manipulation; }
+.origins-module .speedrun-page :is(button, select, summary) { cursor: pointer; }
+.origins-module .speedrun-page :is(a, button, select, summary, input):focus-visible { outline: 3px solid #a6dafa; outline-offset: 2px; }
+.origins-module .speedrun-shell { width: min(1172px, calc(100% - clamp(2rem, 8vw, 6rem))); margin-inline: auto; }
+.origins-module .speedrun-head { isolation: isolate; position: relative; overflow: hidden; background: #18232b; }
+.origins-module .speedrun-scene,
+.origins-module .speedrun-scene picture,
+.origins-module .speedrun-scene img,
+.origins-module .speedrun-scene canvas,
+.origins-module .speedrun-head::after { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.origins-module .speedrun-scene { z-index: -2; overflow: hidden; }
+.origins-module .speedrun-scene img { display: block; object-fit: cover; object-position: 72% 50%; }
+.origins-module .speedrun-scene canvas { opacity: 0; }
+.origins-module .speedrun-scene canvas[data-ready] { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .origins-module .speedrun-scene::after {
+    content: ''; position: absolute; inset: -120px 0 0; pointer-events: none;
+    background: radial-gradient(1px 1px at 13% 28%, #ecf5ff9c 60%, transparent),
+      radial-gradient(1.5px 1.5px at 64% 71%, #ecf5ff94 60%, transparent),
+      radial-gradient(1px 1px at 35% 86%, #ecf5ffc2 60%, transparent);
+    background-size: 120px 120px; opacity: .72;
+    animation: speedrun-snow 8s linear infinite paused;
   }
-
-  .origins-module .speedrun-route__grid {
-    grid-template-columns: minmax(210px, 240px) minmax(0, 1fr);
-    gap: 0.9rem;
-  }
+  .origins-module .speedrun-scene[data-awake]::after { animation-play-state: running; }
 }
-
-/* Phones: tabs and checkpoints become swipeable rows; the reading panel takes the screen. */
-@media (max-width: 680px) {
-  .origins-module .speedrun-page {
-    padding: 1rem 0.6rem 2rem;
-  }
-
-  .origins-module .speedrun-shell {
-    gap: 0.9rem;
-  }
-
-  .origins-module .speedrun-head {
-    display: block;
-    padding: 1.1rem 1rem;
-  }
-
-  .origins-module .speedrun-head h2 {
-    font-size: 2rem;
-  }
-
-  .origins-module .speedrun-head p {
-    font-size: 0.98rem;
-  }
-
-  .origins-module .speedrun-watch {
-    margin-top: 0.85rem;
-  }
-
-  .origins-module .speedrun-tabs {
-    gap: 0.35rem;
-  }
-
-  .origins-module .speedrun-tab {
-    min-height: 50px;
-    padding: 0.4rem 0.6rem;
-  }
-
-  .origins-module .speedrun-tab strong {
-    font-size: 0.95rem;
-  }
-
-  .origins-module .speedrun-tab small {
-    display: none;
-  }
-
-  .origins-module .speedrun-route__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
-  }
-
-  .origins-module .speedrun-rail {
-    min-width: 0;
-  }
-
-  .origins-module .speedrun-rail {
-    position: static;
-    margin: 0 -0.6rem;
-  }
-
-  .origins-module .speedrun-rail ol {
-    display: flex;
-    gap: 0.4rem;
-    padding: 0.1rem 0.6rem 0.3rem;
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: 0.6rem;
-    scrollbar-width: none;
-    /* Fade only the edge with more checkpoints past it (zh-edge-fade, shared/ui/tokens.css). */
-    --zh-fade: 2rem;
-    --zh-fade-end: var(--zh-fade);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--zh-fade-start), #000 calc(100% - var(--zh-fade-end)), transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 var(--zh-fade-start), #000 calc(100% - var(--zh-fade-end)), transparent);
-  }
-
-  @supports (animation-timeline: scroll()) {
-    .origins-module .speedrun-rail ol {
-      --zh-fade-end: 0px;
-      animation: zh-edge-fade linear both;
-      animation-timeline: scroll(self inline);
-    }
-  }
-
-  .origins-module .speedrun-rail ol::-webkit-scrollbar {
-    display: none;
-  }
-
-  .origins-module .speedrun-rail li {
-    flex: 0 0 auto;
-    scroll-snap-align: start;
-  }
-
-  .origins-module .speedrun-checkpoint {
-    width: 10.5rem;
-    min-height: 58px;
-  }
-
-  .origins-module .speedrun-checkpoint__copy strong {
-    display: -webkit-box;
-    overflow: hidden;
-    font-size: 0.9rem;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-  }
-
-  .origins-module .speedrun-checkpoint__copy small {
-    display: none;
-  }
-
-  .origins-module .speedrun-panel,
-  .origins-module .speedrun-card {
-    padding: 1.1rem 1rem 1.15rem;
-  }
-
-  .origins-module .speedrun-panel__nav span {
-    display: -webkit-box;
-    font-size: 0.92rem;
-    line-height: 1.25;
-    white-space: normal;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-  }
-
-  /* Stacked 44px targets touch, so the gap goes: about the same rhythm as the old 23px links + gap. */
-  .origins-module .speedrun-foot {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-  }
+@keyframes speedrun-snow { to { transform: translateY(120px); } }
+.origins-module .speedrun-head::after {
+  content: ''; z-index: -1;
+  background: linear-gradient(90deg, #0a131ce8, #0c151c98 30%, transparent 64%),
+    linear-gradient(0deg, rgb(7 13 17 / 59%), transparent 21%);
 }
-
-@media (max-height: 500px) and (orientation: landscape) {
-  .origins-module .speedrun-rail {
-    position: static;
-  }
+.origins-module .speedrun-head__inner {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  min-height: clamp(264px, 21vw, 330px); padding-block: 1rem 1.35rem;
 }
-
-/* The way back to the guide this page belongs to: first thing on the page. */
 .origins-module .speedrun-back {
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 0.9rem;
-  border: 1px solid var(--sr-line);
-  border-radius: 999px;
-  background: rgba(4, 15, 27, 0.72);
-  color: var(--sr-gold);
-  font-weight: 700;
-  text-decoration: none;
+  display: inline-flex; align-items: center; gap: .36rem; min-height: 44px;
+  color: #e0e6e7; font: 600 1rem/1 var(--sr-face);
 }
-
-.origins-module .speedrun-back:hover {
-  border-color: var(--sr-gold);
+.origins-module .speedrun-head__title { margin-block: .65rem .8rem; }
+.origins-module .speedrun-kicker {
+  margin: 0 0 .38rem; color: #f6d49e; font: 700 .79rem/1.2 var(--sr-face);
+  letter-spacing: .18em; text-transform: uppercase;
 }
-
-.origins-module .speedrun-foot {
-  flex-wrap: wrap;
+.origins-module .speedrun-kicker b { margin-inline: .35em; color: #b18d65; }
+.origins-module .speedrun-head h1 {
+  margin: 0; font: 700 clamp(4.7rem, 6.4vw, 6.5rem)/.78 var(--sr-face);
+  letter-spacing: -.045em; color: #fff8ec; text-transform: uppercase;
+  text-shadow: 0 2px 14px rgb(1 5 8 / 46%);
 }
+.origins-module .speedrun-head h1 span {
+  display: block; margin-bottom: .38rem; font-size: .42em; line-height: .92;
+  letter-spacing: .065em; color: #f1e7d8;
+}
+.origins-module .speedrun-watch {
+  min-height: 44px; display: inline-flex; align-items: center; gap: .48rem; padding: .35rem .9rem;
+  border: 1px solid #d0ad77; border-radius: 3px; background: #172128d9; color: #ffdfaa;
+  font: 700 1.06rem/1 var(--sr-face);
+}
+.origins-module .speedrun-watch svg { width: .78em; }
+.origins-module .speedrun-watch:hover { background: #314048; }
+.origins-module .speedrun-tabs {
+  border-block: 1px solid #59636a; background: linear-gradient(#2c373e, #20282e);
+  box-shadow: 0 2px 6px #05090c66;
+}
+.origins-module .speedrun-tabs .speedrun-shell { display: flex; }
+.origins-module .speedrun-tab {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem; position: relative;
+  min-height: 52px; padding-inline: clamp(1rem, 2.6vw, 2.55rem); border-inline-start: 1px solid #475159;
+  color: #d3dadc; font: 700 1.15rem/1.05 var(--sr-face);
+}
+.origins-module .speedrun-tab__short { display: none; }
+.origins-module .speedrun-tab:last-child { border-inline-end: 1px solid #475159; }
+.origins-module .speedrun-tab svg { width: 1.03em; height: 1.03em; opacity: .84; }
+.origins-module .speedrun-tab.active { background: linear-gradient(#353d3f, #353634); color: #ffe0a9; }
+.origins-module .speedrun-tab.active::after { content: ''; position: absolute; inset: auto 0 0; height: 3px; background: var(--sr-amber); }
+.origins-module .speedrun-tab:hover { background-color: #354049; }
+.origins-module .speedrun-content { padding-block: clamp(1rem, 2vw, 1.75rem) 2.25rem; }
+.origins-module .speedrun-route__grid,
+.origins-module .speedrun-lightning__grid,
+.origins-module .speedrun-prep { display: grid; gap: 1.1rem; align-items: start; }
+.origins-module .speedrun-route__grid { grid-template-columns: minmax(240px, .38fr) minmax(0, 1fr); }
+.origins-module .speedrun-rail,
+.origins-module .speedrun-panel,
+.origins-module .speedrun-card {
+  min-width: 0; border: 1px solid var(--sr-rule); border-top-color: #657279; border-radius: 4px;
+  background: var(--sr-surface); box-shadow: inset 0 1px 0 rgb(255 255 255 / 4%), 0 4px 12px rgb(0 0 0 / 16%);
+}
+.origins-module .speedrun-card { padding: 0 clamp(.9rem, 2vw, 1.4rem) 1rem; }
+.origins-module .speedrun-rail { position: sticky; top: calc(var(--hub-pin-height, 0px) + 12px); overflow: hidden; }
+.origins-module .speedrun-rail__head,
+.origins-module .speedrun-card__heading {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .25rem .7rem;
+  min-height: 59px; padding-block: .6rem; border-bottom: 1px solid var(--sr-rule);
+}
+.origins-module .speedrun-rail__head { padding-inline: 1rem; background: var(--sr-metal); }
+.origins-module .speedrun-page h2 { font: 700 clamp(1.5rem, 1.8vw, 1.8rem)/1.12 var(--sr-face); color: var(--sr-ink); margin: 0; }
+.origins-module .speedrun-rail__head > span,
+.origins-module .speedrun-card__heading > span { color: var(--sr-muted); font: 600 .98rem/1.1 var(--sr-face); }
+.origins-module .speedrun-rail__head > span { border: 1px solid #57636a; padding: .15rem .42rem; border-radius: 2px; }
+.origins-module .speedrun-rail ol,
+.origins-module .speedrun-checklist,
+.origins-module .speedrun-switch-order { margin: 0; padding: 0; list-style: none; }
+.origins-module .speedrun-checkpoint {
+  display: grid; grid-template-columns: 1.4rem minmax(0, 1fr) auto; align-items: center; gap: .5rem; width: 100%;
+  min-height: 47px; padding: .4rem .9rem; border: 0; border-bottom: 1px solid #344047;
+  border-left: 3px solid transparent; background: transparent; color: var(--sr-text); text-align: left;
+  font: 600 1.04rem/1.16 var(--sr-face);
+}
+.origins-module .speedrun-checkpoint strong { font-weight: 600; }
+.origins-module .speedrun-checkpoint__num,
+.origins-module .speedrun-order-index { color: #a4b2ba; font: 600 .91rem/1 var(--sr-face); letter-spacing: .065em; }
+.origins-module .speedrun-checkpoint small { color: #acb9c0; font-variant-numeric: tabular-nums; }
+.origins-module .speedrun-checkpoint.active { border-left-color: var(--sr-amber); color: #ffe7bd; background: #343837; }
+.origins-module .speedrun-checkpoint.active .speedrun-checkpoint__num { color: var(--sr-amber); }
+.origins-module .speedrun-checkpoint:hover { background-color: #2d363c; }
+.origins-module .speedrun-rail p { padding: .75rem 1rem; margin: 0; color: var(--sr-muted); font-size: .88rem; line-height: 1.45; }
+.origins-module .speedrun-page :is(.speedrun-rail p, .speedrun-card__heading, .speedrun-foot) a,
+.origins-module .speedrun-text-button { color: #ffda9f; text-decoration: underline; text-underline-offset: .16em; }
+.origins-module .speedrun-mobile-index { display: none; }
+.origins-module .speedrun-panel { scroll-margin-top: calc(var(--hub-pin-height, 0px) + 12px); }
+.origins-module .speedrun-panel:focus { outline: none; }
+.origins-module .speedrun-panel:focus-visible { outline: 2px solid var(--sr-amber); }
+.origins-module .speedrun-panel__head { border-bottom: 1px solid var(--sr-rule); background: var(--sr-metal); padding: .7rem clamp(1rem, 2.2vw, 1.65rem) 1.05rem; }
+.origins-module .speedrun-panel__meta { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.origins-module .speedrun-panel__meta > span { font: 700 .84rem/1 var(--sr-face); letter-spacing: .13em; text-transform: uppercase; color: var(--sr-amber); }
+.origins-module .speedrun-panel__meta button {
+  border: 0; background: transparent; padding-inline: .35rem;
+  display: inline-flex; gap: .35rem; align-items: center; min-height: 44px;
+  color: #e4d5bb; font: 600 .98rem/1.15 var(--sr-face);
+}
+.origins-module .speedrun-clip { margin: .85rem 0 0; }
+.origins-module .speedrun-clip iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--sr-rule); background: #071016; }
+.origins-module .speedrun-clip figcaption { display: flex; align-items: center; justify-content: space-between; gap: .5rem; color: var(--sr-muted); font: 600 1rem/1.2 var(--sr-face); }
+.origins-module .speedrun-clip figcaption a { display: inline-flex; align-items: center; min-height: 44px; color: #ffda9e; }
+.origins-module .speedrun-panel__meta svg { width: .75rem; }
+.origins-module .speedrun-panel h2 { font-size: clamp(1.85rem, 2.6vw, 2.65rem); letter-spacing: -.025em; }
+.origins-module .speedrun-panel__summary { margin: .36rem 0 0; max-width: 72ch; font-size: 1rem; line-height: 1.5; color: #d3dadd; }
+.origins-module .speedrun-pass { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.1rem; padding: .55rem clamp(1rem, 2.2vw, 1.65rem); border-bottom: 1px solid var(--sr-rule); background: #25282f; color: #dfcbee; font: 600 1rem/1.25 var(--sr-face); }
+.origins-module .speedrun-pass span { display: inline-flex; align-items: center; gap: .36rem; color: #d0cbd4; }
+.origins-module .speedrun-panel__steps { margin: 0; padding: .25rem clamp(1rem, 2.2vw, 1.65rem); list-style: none; counter-reset: sr-step; }
+.origins-module .speedrun-panel__steps li {
+  counter-increment: sr-step; display: grid; grid-template-columns: 1.5rem minmax(0,1fr); gap: .62rem;
+  align-items: baseline; padding: .71rem 0; border-bottom: 1px solid #344048; font-size: 1rem; line-height: 1.49;
+}
+.origins-module .speedrun-panel__steps li:last-child { border-bottom: none; }
+.origins-module .speedrun-panel__steps li::before { content: counter(sr-step, decimal-leading-zero); color: #d3b282; font: 600 .93rem/1.4 var(--sr-face); letter-spacing: .04em; }
+.origins-module .speedrun-panel__nav { display: flex; align-items: center; justify-content: space-between; gap: .7rem; border-top: 1px solid var(--sr-rule); padding: .55rem clamp(.8rem, 2vw, 1.45rem); background: #1a2329; }
+.origins-module .speedrun-panel__nav button,
+.origins-module .speedrun-page .switch-board__controls button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 44px;
+  padding: .4rem .75rem; border: 1px solid #556169; border-radius: 3px; font: 600 1rem/1.1 var(--sr-face); background: #212d34; color: var(--sr-text);
+}
+.origins-module .speedrun-panel__nav button:last-child { color: #ffda9e; border-color: #826d4e; }
+.origins-module .speedrun-panel__nav button:disabled { opacity: .42; cursor: default; }
+.origins-module .speedrun-callout { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 0; color: #ddc2ef; font-weight: 600; }
+.origins-module .speedrun-panel > .speedrun-callout { margin: 0 1.6rem .6rem; }
+.origins-module .speedrun-prep { grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); }
+.origins-module .speedrun-checklist li, .origins-module .speedrun-rules > div { border-bottom: 1px solid var(--sr-rule); }
+.origins-module .speedrun-checklist li:last-child, .origins-module .speedrun-rules > div:last-child { border-bottom: 0; }
+.origins-module .speedrun-checklist label { display: grid; grid-template-columns: 1.1rem minmax(0,1fr); gap: .75rem; align-items: start; padding-block: .88rem; min-height: 44px; cursor: pointer; }
+.origins-module .speedrun-checklist input { margin: .2rem 0; width: 1.05rem; height: 1.05rem; accent-color: #e8bd7e; }
+.origins-module .speedrun-text-button { display: inline-flex; align-items: center; min-height: 44px; font: 600 1rem/1 var(--sr-face); background: none; border: 0; padding: 0; }
+.origins-module .speedrun-rules { margin: 0; }
+.origins-module .speedrun-rules > div { display: grid; grid-template-columns: 5.3rem minmax(0,1fr); gap: .7rem; padding-block: .75rem; }
+.origins-module .speedrun-rules :is(dt, dd) { margin: 0; }
+.origins-module .speedrun-rules dt { font: 700 1.05rem/1.4 var(--sr-face); color: #ebc996; }
+.origins-module .speedrun-lightning { display: grid; gap: 1.1rem; }
+.origins-module .speedrun-lightning__grid { grid-template-columns: minmax(0, 1.5fr) minmax(290px, 1fr); }
+.origins-module .speedrun-page .switch-board { background: var(--sr-surface); padding: 0 clamp(.85rem, 1.7vw, 1.25rem) 1rem; color: var(--sr-text); font: inherit; }
+.origins-module .speedrun-page .switch-board__count { margin: 0 0 0 auto; font: 600 1.05rem/1 var(--sr-face); color: #c0e1c9; }
+.origins-module .speedrun-page .switch-board__map { margin-top: .85rem; }
+.origins-module .speedrun-page .switch-board__map img { border: 1px solid #626d70; border-radius: 2px; }
+.origins-module .speedrun-page .switch-board__map figcaption { color: var(--sr-muted); font: 400 .92rem/1.45 var(--sr-body); }
+.origins-module .speedrun-page .switch-board__controls { margin-top: .65rem; }
+.origins-module .speedrun-switch-order summary { display: grid; grid-template-columns: 1.3rem 1fr auto .6rem; align-items: center; gap: .45rem; min-height: 44px; border-bottom: 1px solid var(--sr-rule); list-style: none; }
+.origins-module .speedrun-switch-order summary::after { content: ''; width: .36rem; height: .36rem; border: solid #aebbc2; border-width: 0 1px 1px 0; rotate: 45deg; }
+.origins-module .speedrun-switch-order details[open] summary::after { rotate: 225deg; }
+.origins-module .speedrun-switch-order summary::-webkit-details-marker { display: none; }
+.origins-module .speedrun-switch-order summary strong { font: 700 1.08rem/1.2 var(--sr-face); color: var(--sr-ink); }
+.origins-module .speedrun-order-target { color: #dec2ed; font: 600 1.05rem/1.1 var(--sr-face); }
+.origins-module .speedrun-order-target b { display: inline-block; min-width: 1.5rem; text-align: right; color: var(--sr-ink); }
+.origins-module .speedrun-switch-order details p { margin: .55rem 0 .8rem 1.8rem; color: var(--sr-muted); font-size: .92rem; }
+.origins-module .speedrun-fineprint { color: var(--sr-muted); margin: .8rem 0 0; font-size: .91rem; line-height: 1.45; }
+.origins-module .speedrun-lightning > .speedrun-fineprint { margin: 0; }
+.origins-module .speedrun-card--alt { border-left: 3px solid #aa8bbb; }
+.origins-module .speedrun-card__heading a { display: inline-flex; align-items: center; min-height: 44px; font: 600 1rem/1.2 var(--sr-face); }
+.origins-module .speedrun-card--alt p { margin: .7rem 0; max-width: 78ch; }
+.origins-module .speedrun-alt-details summary { padding-block: .6rem; min-height: 44px; color: #dbc5e9; font: 700 1.1rem/1.3 var(--sr-face); }
+.origins-module .speedrun-alt-details .speedrun-panel__steps { padding-inline: 0; }
+.origins-module .speedrun-locked { padding: 1.4rem; border-left: 3px solid var(--sr-amber); }
+.origins-module .speedrun-locked p { margin: .5rem 0 .85rem; }
+.origins-module .speedrun-end { padding-block: .9rem 1rem; background: #11191e; border-top: 1px solid #344048; }
+.origins-module .speedrun-end p { max-width: 86ch; color: var(--sr-muted); margin: 0; font-size: .91rem; line-height: 1.45; }
+.origins-module .speedrun-foot { display:flex; flex-wrap:wrap; gap: 0 1.2rem; }
+.origins-module .speedrun-foot a { display:inline-flex; align-items:center; min-height:44px; font: 600 1rem/1.2 var(--sr-face); }
 
-/* Calm pass: 16px body, no micro-text. */
-.origins-module .speedrun-page :is(p, li, small, summary, dd) { font-size: max(1.0625rem, 1em); line-height: 1.5; }
-.origins-module .speedrun-page span:not([class*="number"]):not([class*="index"]):not([class*="badge"]) { font-size: max(0.95rem, 1em); letter-spacing: 0; text-transform: none; }
+@media(max-width: 800px) {
+  .origins-module .speedrun-route__grid { grid-template-columns: minmax(205px,.45fr) minmax(0,1fr); }
+  .origins-module .speedrun-prep, .origins-module .speedrun-lightning__grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media(max-width: 650px) {
+  .origins-module .speedrun-shell { width: calc(100% - 1.4rem); }
+  .origins-module .speedrun-head__inner { min-height: 219px; padding: .35rem .4rem .7rem; }
+  .origins-module .speedrun-back { font-size: .98rem; }
+  .origins-module .speedrun-head__title { margin-block: .28rem .58rem; }
+  .origins-module .speedrun-kicker { max-width: none; font-size: .7rem; letter-spacing:.085em; }
+  .origins-module .speedrun-head h1 { font-size: clamp(3.1rem, 11.4vw, 4.55rem); }
+  .origins-module .speedrun-head h1 span { font-size: .56em; margin-bottom: .27rem; }
+  .origins-module .speedrun-head::after { background: linear-gradient(90deg, #0b131be8, #12191e78 37%, transparent 67%), linear-gradient(0deg,#0c1218aa, transparent 30%); }
+  .origins-module .speedrun-watch { min-height: 44px; padding-inline: .7rem; }
+  .origins-module .speedrun-tabs .speedrun-shell { width: 100%; }
+  .origins-module .speedrun-tab__short { display: inline; }
+  .origins-module .speedrun-tab__wide { display: none; }
+  .origins-module .speedrun-tab { flex: 1 1 auto; font-size: 1.02rem; white-space: nowrap; min-height: 47px; gap: .3rem; padding-inline: .35rem; }
+  .origins-module .speedrun-tab svg { width: .9rem; height: .9rem; }
+  .origins-module .speedrun-tab:first-child { border-inline-start: 0; }
+  .origins-module .speedrun-tab:last-child { border-inline-end: 0; }
+  .origins-module .speedrun-content { padding-top: .8rem; }
+  .origins-module .speedrun-route__grid { grid-template-columns: minmax(0,1fr); gap: .7rem; }
+  .origins-module .speedrun-rail { display: none; }
+  .origins-module .speedrun-mobile-index { display: flex; align-items: center; justify-content: space-between; gap: .45rem; border: 1px solid #4d5a63; padding: 0 .6rem; border-radius: 3px; background: #202b31; }
+  .origins-module .speedrun-mobile-index > span { font: 700 .81rem/1.1 var(--sr-face); text-transform: uppercase; color: #c1cbd0; letter-spacing: .06em; }
+  .origins-module .speedrun-mobile-index select { text-overflow: ellipsis; min-width: 0; min-height: 44px; border: 0; color: var(--sr-ink); background: #202b31; font: 700 1.05rem/1.2 var(--sr-face); }
+  .origins-module .speedrun-panel__head { padding-top: .32rem; }
+  .origins-module .speedrun-panel__steps li { padding: .63rem 0; gap: .42rem; grid-template-columns: 1.3rem minmax(0,1fr); }
+  .origins-module .speedrun-pass { gap: .25rem .8rem; }
+  .origins-module .speedrun-pass span { flex-basis: 100%; }
+  .origins-module .speedrun-rules > div { grid-template-columns: 4.4rem minmax(0,1fr); gap: .45rem; }
+}
+@media(min-width:651px) and (max-height:580px) { .origins-module .speedrun-rail { position: static; } }
