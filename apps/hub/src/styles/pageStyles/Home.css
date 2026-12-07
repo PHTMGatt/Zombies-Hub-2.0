@@ -259,3 +259,5 @@
   .home-guide-links { column-gap: .65rem; }
   .home-guide-links a { font-size: .8rem; }
 }
+
+.home-index-links { justify-content: flex-start; margin-top: 1rem; border-top: 1px solid #354047; }

@@ -13,7 +13,7 @@ export default function ValveSolver() {
       <header className="gk-sheet-head">
         <p className="gk-label">Dragon Command · Step 05</p>
         <h2>Valve Solver</h2>
-        <p>Match the green light and the Master Code Cylinder to see your five settings.</p>
+        <p>Choose where the green light starts and where the Master Code Cylinder is located. The solver returns the five valve settings for that game.</p>
       </header>
       <div className="gorod-valve-workspace">
         <ValveSolverTool />

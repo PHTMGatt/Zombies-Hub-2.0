@@ -77,6 +77,10 @@ export default function Home() {
             ))}
           </div>
         </section>
+        <nav className="home-guide-links home-index-links" aria-label="Browse the catalogue">
+          <Link to="/allmaps">All maps <IoArrowForward aria-hidden="true" /></Link>
+          <Link to="/side-easter-eggs">Side Easter Eggs <IoArrowForward aria-hidden="true" /></Link>
+        </nav>
       </div>
     </section>
   );
