@@ -8,7 +8,8 @@ import { mobRun } from './mobGuide';
 /*
  * Pop Goes the Weasel as guide steps. Facts come only from mobRun in mobGuide.js (the repaired,
  * test-guarded walkthrough) plus the co-op part rule from the Plane page; this file reorganises them into
- * what / quick reference / how / problems. Nothing here is new information.
+ * what / quick reference / how / problems. Nothing here is new information, except the lines marked 2026-12-07, which come
+ * from docs/sources/mob-of-the-dead.md (two sources each, or one timestamped gameplay video with nothing against it).
  */
 // Look phases up by title and lines by content, so edits to mobGuide.js can't silently shift text
 // into the wrong step; a missing match fails loudly at load (and in the browser smoke test).
@@ -49,6 +50,12 @@ const mobGuideSteps = [
         { k: 'Warden’s Office spawn', v: 'Outside the office, near the Citadel entrance' },
       ] },
       { type: 'sequence', items: ['Afterlife doorway', 'Shock the generator', 'Pick up the key'] },
+      // 2026-12-07, docs/sources/mob-of-the-dead.md (Missing from the guide)
+      { type: 'facts', label: 'Afterlife basics', items: [
+        { k: 'Charges', v: 'Co-op: one each, refilled every round, lost when you go down. Solo menu: up to three (custom games: one)' },
+        { k: 'Timer', v: '60 s; running, jumping and zapping drain it faster' },
+        { k: 'Solo', v: 'Run out of Afterlife and the game ends' },
+      ] },
     ],
     how: step(KEY).details,
   },
@@ -56,6 +63,15 @@ const mobGuideSteps = [
     id: 'plane',
     title: 'Build the Plane',
     goal: 'Collect the five Icarus parts and place each one on the rooftop plane.',
+    refs: [
+      // 2026-12-07, docs/sources/mob-of-the-dead.md (Missing from the guide)
+      { type: 'facts', label: 'Part tips', items: [
+        { k: 'Rigging', v: 'Open the cage before the 60 s run out and the part waits at the bottom; otherwise enter the numbers again' },
+        { k: 'Tanks, co-op', v: 'Needs two: the Afterlife player shocks the voltmeter to swap the gates, the other grabs the part' },
+        { k: 'Tanks, solo (video)', v: 'A mid-air Afterlife shock on the voltmeter before you unlock the gate leaves the inner door open' },
+        { k: 'Engine', v: 'Two generators are in the main room; the third is behind an Afterlife portal' },
+      ] },
+    ],
     checklist: [{ k: 'Uniforms — Showers', v: 'Key the washer, power it in Afterlife, survive the lockdown' }, { k: 'Rigging — Citadel Tunnels', v: 'Read the three glowing numbers in Afterlife, enter them' }, { k: 'Tanks — Docks', v: 'Key the outer gate, Afterlife voltmeter for the inner' }, { k: 'Engine — Warden’s Office', v: 'Shock the three Docks generators to kill the electric gate' }, { k: 'Control Valve — Infirmary', v: 'Warden’s Key on the glowing green case' }, { k: 'Roof door open', v: 'Infirmary Afterlife doorway → shock the roof voltmeter' }],
     how: step(PLANE).details,
     problems: ['In co-op, each player can carry only one plane part at a time — place parts as you collect them.'],
@@ -65,7 +81,11 @@ const mobGuideSteps = [
     title: 'First bridge trip',
     goal: 'Fly to the Golden Gate Bridge, Pack-a-Punch if needed, then ride the electric chairs back.',
     critical: [line(TRIP1, /Brutus/)],
-    refs: [{ type: 'sequence', items: ['Board the plane', 'Bridge (Pack-a-Punch)', 'Electric chairs back'] }],
+    refs: [
+      { type: 'sequence', items: ['Board the plane', 'Bridge (Pack-a-Punch)', 'Electric chairs back'] },
+      // 2026-12-07, docs/sources/mob-of-the-dead.md (Missing from the guide)
+      { type: 'facts', items: [{ k: 'Fuel cans faster', v: 'Leave a zombie or two alive on the bridge, then end the round as soon as you are back' }] },
+    ],
     how: [step(TRIP1).summary, ...except(TRIP1, /Brutus/)],
   },
   {
@@ -95,6 +115,14 @@ const mobGuideSteps = [
     critical: ['Skulls show in Afterlife, but collect them while alive.'],
     checklist: [{ k: 'Cell Block / Library', v: 'Toilet of the open cell' }, { k: 'Docks', v: 'Third wooden pier pillar' }, { k: 'Juggernog', v: 'Lamp post outside the perk' }, { k: 'Rooftop', v: 'Far edge behind the plane' }, { k: 'Outside the Warden’s Office', v: 'Power-line pole, seen from the office window' }],
     how: how(SKULLS),
+    // 2026-12-07, docs/sources/mob-of-the-dead.md (Missing from the guide)
+    refs: [
+      { type: 'facts', label: 'Throw tips', items: [
+        { k: 'Juggernog lamp', v: 'Also reachable from the moving gondola' },
+        { k: 'Roof skull', v: 'Also reachable from the catwalk outside the Cafeteria' },
+        { k: 'No gun on the desk?', v: 'Usually the Juggernog lamp skull was missed' },
+      ] },
+    ],
     problems: ['Mystery Box Blundergats do not count: the free one appears on the table by Speed Cola.', 'Do not board the Warden’s Office window by Speed Cola.'],
   },
   {
@@ -106,7 +134,9 @@ const mobGuideSteps = [
     ],
     checklist: ['Spoon shocked', 'Cafeteria spoon collected'],
     how: except(SPOONS, /Golden Spork/),
-    problems: [line(SPOONS, /Golden Spork/), 'A frag grenade on the poster works too.'],
+    problems: [line(SPOONS, /Golden Spork/), 'A frag grenade on the poster works too.',
+      // 2026-12-07, docs/sources/mob-of-the-dead.md (Missing from the guide)
+      'Poster does nothing? It needs a full bridge trip done with the Retriever; MrRoflWaffles also flips to a new round first.'],
   },
   {
     id: 'trip-3',
