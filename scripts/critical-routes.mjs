@@ -17,6 +17,11 @@ export const criticalRoutes = [
   ['origins-ice', '/maps/origins/ice-staff'],
   ['origins-wind', '/maps/origins/wind-staff'],
   ['origins-lightning', '/maps/origins/lightning-staff'],
+  ['origins-og', '/maps/origins/og'],
+  ['origins-og-fire', '/maps/origins/og/fire-staff'],
+  ['origins-og-ice', '/maps/origins/og/ice-staff'],
+  ['origins-og-wind', '/maps/origins/og/wind-staff'],
+  ['origins-og-lightning', '/maps/origins/og/lightning-staff'],
   ['origins-step-details', '/maps/origins/step-details'],
 
   ['mob-main', '/maps/mob-of-the-dead'],
@@ -26,6 +31,7 @@ export const criticalRoutes = [
   ['mob-codes', '/maps/mob-of-the-dead/codes'],
   ['mob-final-step', '/maps/mob-of-the-dead/final-step'],
 
+  ['shadows-speedrun', '/maps/shadows-of-evil/speed-run'],
   ['shadows-main', '/maps/shadows-of-evil'],
   ['soe-step-details', '/maps/shadows-of-evil/step-details'],
 
@@ -41,6 +47,7 @@ export const criticalRoutes = [
   ['de-bow-wolf', '/maps/der-eisendrache/bows/wolf'],
   ['de-bow-void', '/maps/der-eisendrache/bows/void'],
 
+  ['zets-skull', '/maps/zetsubou-no-shima/skull'],
   ['zets-main', '/maps/zetsubou-no-shima'],
   ['zets-step-details', '/maps/zetsubou-no-shima/step-details'],
   ['zets-prerequisites', '/maps/zetsubou-no-shima/prerequisites'],

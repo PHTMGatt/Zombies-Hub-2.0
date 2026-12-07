@@ -55,7 +55,7 @@ export function tabPaths(source) {
     const own = (tag.match(/\bpath="([^"]+)"/)?.[1] ?? '').replace(/^\/+|\/+$/g, '');
     const full = [...stack, own].filter(Boolean).join('/');
     if (!tag.endsWith('/>')) stack.push(own);
-    if (own && !full.includes('*') && !full.includes(':') && !/<Navigate\b/.test(tag)) paths.push(full);
+    if (own && !full.includes('*') && !full.includes(':') && !/<(?:Navigate|LegacyRedirect)\b/.test(tag)) paths.push(full);
   }
   return [...new Set(paths)];
 }

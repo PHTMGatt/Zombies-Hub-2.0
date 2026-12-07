@@ -67,6 +67,23 @@ try {
     await page.reload();
     await board.getByRole('link',{name:/Side Easter Eggs/}).click();
     await page.getByRole('link',{name:/Origins Speed Run/}).click();
+    // Source chapter starts in Freckleston’s verified walkthrough. The final clip runs to the end.
+    await page.locator('.speedrun-panel').waitFor();
+    const starts = [59, 383, 873, 1104, 1235, 1423, 1585, 1657];
+    const rail = page.getByRole('navigation', { name: 'Origins speed run checkpoints' });
+    for (const [index, start] of starts.entries()) {
+      if (await rail.isVisible()) await rail.getByRole('button').nth(index).click();
+      else await page.locator('.speedrun-mobile-index select').selectOption(String(index));
+      assert.equal(await page.locator('.speedrun-clip iframe').count(), 0);
+      await page.getByRole('button', { name: /^Watch at/ }).click();
+      const clip = page.locator('.speedrun-clip iframe');
+      const url = new URL(await clip.getAttribute('src'));
+      assert.equal(url.pathname, '/embed/-li89mVRqSY');
+      assert.equal(url.searchParams.get('start'), String(start));
+      assert.equal(url.searchParams.get('end'), index + 1 < starts.length ? String(starts[index + 1]) : null);
+    }
+    await page.getByRole('button', { name: 'Close clip' }).click();
+    assert.equal(await page.locator('.speedrun-clip iframe').count(), 0);
     await page.getByRole('link',{name:/Lightning Switches/}).click();
     await page.locator('.switch-map__dial').first().waitFor();
     assert.equal(await page.locator('.switch-map__dial').count(),7);

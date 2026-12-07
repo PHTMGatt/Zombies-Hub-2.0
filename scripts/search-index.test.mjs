@@ -44,6 +44,8 @@ test('player-language queries land on the right reference first', () => {
     ['mob plane parts', 'mob-of-the-dead', 'Plane parts'],
     ['DE wisps', 'der-eisendrache', 'Wisps'],
     ['soe train symbols', 'shadows-of-evil', 'Train symbols notepad + rituals'],
+    ['soe speedrun', 'shadows-of-evil', 'Shadows of Evil Speed Run'],
+    ['origins speedrun', 'origins', 'Speedrun route'],
     ['gk trophies', 'gorod-krovi', 'Six trophies'],
     ['zetsubou gas mask', 'zetsubou-no-shima', 'Shield + Gas Mask parts'],
     ['revelations bones', 'revelations', 'Six bones'],

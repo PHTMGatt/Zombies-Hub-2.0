@@ -15,8 +15,11 @@ import { captureSegments, newContentContext, renderedPath } from './content-snap
 
 const approved = JSON.parse(readFileSync(REMOVALS_PATH, 'utf8')).filter((entry) => entry.layer === 'rendered');
 const transient = new Set(['Player unavailable here — use YouTube.']);
-const isApproved = (text, route) => approved.some((entry) => {
+const isApproved = (text, route, currentText) => approved.some((entry) => {
   if (entry.routes && !entry.routes.includes(route)) return false;
+  // Retired wording can require its replacement instructions to remain on the same page.
+  if (entry.replacedBy && !entry.replacedBy.every(fragment => currentText.includes(fragment))) return false;
+  if (entry.texts) return entry.texts.includes(text);
   return entry.pattern ? new RegExp(entry.pattern).test(text) : entry.text === text;
 });
 
@@ -33,7 +36,7 @@ try {
   for (const [name, route] of pages) {
     const { segments } = JSON.parse(readFileSync(renderedPath(name), 'utf8'));
     const sameMap = [...shown].filter(([other]) => other !== route && mapOf(route) && mapOf(other) === mapOf(route));
-    const missing = segments.filter((text) => !transient.has(text) && !shown.get(route).includes(text) && !isApproved(text, route));
+    const missing = segments.filter((text) => !transient.has(text) && !shown.get(route).includes(text) && !isApproved(text, route, shown.get(route)));
     const moved = missing.filter((text) => sameMap.some(([, otherText]) => otherText.includes(text)));
     const lost = missing.filter((text) => !moved.includes(text));
     assert.deepEqual(lost, [], `${route} lost text that it showed before the redesign`);

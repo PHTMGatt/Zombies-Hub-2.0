@@ -24,6 +24,8 @@ test('every hub page, every map and every static map tab gets its own share-prev
   assert(!routes.includes('/maps/origins/step-details'));
   assert(!routes.includes('/maps/revelations/step-details'));
   assert(routes.includes('/maps/origins/speed-run/prep'), 'nested tabs keep their parent path');
+  assert(routes.includes('/maps/shadows-of-evil/speed-run'));
+  assert(routes.includes('/maps/zetsubou-no-shima/skull'));
   assert(!routes.some((route) => /[*:]/.test(route)), 'no catch-all or param routes');
   assert(!routes.includes('/maps/mob-of-the-dead/logs'), 'redirect routes are left to their destination');
   assert.equal(new Set(routes).size, routes.length, 'no route is written twice');
@@ -35,6 +37,7 @@ test('route parsing joins nested paths and skips redirects, params and catch-all
     <Route path="speed-run" element={<Run />}>
       <Route path="prep" element={<Prep />} />
     </Route>
+    <Route path="legacy" element={<LegacyRedirect page="codes" />} />
     <Route path="old" element={<Navigate to="../new" replace />} />
     <Route path="cogs/:id" element={<Cog />} />
     <Route path="*" element={<NotFound />} />

@@ -328,8 +328,10 @@ try {
 
     await page.goto(`${base}/maps/revelations/apothicon-upgrade`);
     await clipOptions(page).nth(1).click();
-    const fallback = page.getByRole('link', { name: /Watch .* on YouTube/ });
-    assert.match(await fallback.getAttribute('href'), /&t=[1-9]\d*s$/);
+    const clipCard = page.locator('.rev-video');
+    await clipCard.getByRole('button', { name: /Play .* from 2:14 to 2:21/ }).waitFor();
+    assert.equal(await clipCard.getByRole('link').count(), 0, 'selected clip plays inside its card');
+    assert.equal(await page.context().pages().length, 1, 'choosing a segment keeps this guide open');
 
     // Gorod's valve solver is a gameplay-critical interactive tool. Keep its
     // randomized-puzzle flow covered at both mobile and desktop widths.
@@ -348,7 +350,7 @@ try {
     assert.equal(await selects.nth(0).inputValue(), '');
     assert.equal(await selects.nth(1).inputValue(), '');
 
-    results.push({ width, interactions: 'map search, empty state, Side Easter Egg layout/navigation, Origins staff guide content/images/overflow and navigation, Mob guide navigation, video timestamp fallback, Gorod valve solver solution/reset', passed: true });
+    results.push({ width, interactions: 'map search, empty state, Side Easter Egg layout/navigation, Origins staff guide content/images/overflow and navigation, Mob guide navigation, in-card clip boundaries, Gorod valve solver solution/reset', passed: true });
     await context.close();
   }
 

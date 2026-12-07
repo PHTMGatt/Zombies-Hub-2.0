@@ -17,12 +17,12 @@ export const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
 export const RENDERED_DIR = resolve(import.meta.dirname, 'fixtures/rendered');
 export const renderedPath = (name) => resolve(RENDERED_DIR, `${name}.json`);
 
-// Speed Run used to be locked behind this flag; set it so the baseline records the real Speed Run pages.
-const LEGACY_UNLOCK = () => window.localStorage.setItem('zh-origins-speedrun-unlocked', 'true');
+// Capture the earned Speed Run view. The Origins interaction smoke exercises the seven-switch unlock.
+const solvedPanel = () => window.localStorage.setItem('zh-origins-panel-solved', 'true');
 
 export async function newContentContext(browser) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  await context.addInitScript(LEGACY_UNLOCK);
+  await context.addInitScript(solvedPanel);
   return context;
 }
 
@@ -102,6 +102,12 @@ export async function captureSegments(page, route) {
   const picks = page.getByRole('group', { name: 'Region', exact: true }).getByRole('button');
   for (let index = 0; index < await picks.count(); index += 1) {
     await picks.nth(index).click();
+    await collect();
+  }
+  const checkpoints = page.getByRole('navigation', { name: 'Origins speed run checkpoints' }).getByRole('button');
+  for (let index = 0; index < await checkpoints.count(); index += 1) {
+    await checkpoints.nth(index).click();
+    await checkpoints.nth(index).and(page.locator('[aria-current="step"]')).waitFor();
     await collect();
   }
   // The Origins UI still contains the original staff text; its controls are

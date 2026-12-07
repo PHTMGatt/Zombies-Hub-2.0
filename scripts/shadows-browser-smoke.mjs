@@ -109,6 +109,22 @@ try {
     await assertNoHorizontalOverflow(page, badRoute);
     results.push({ width, route: badRoute, passed: true });
 
+    await page.goto(base + route + '/speed-run');
+    await page.getByRole('heading', { name: 'Solo Megas route' }).waitFor();
+    await page.getByRole('button', { name: /Four players/ }).click();
+    await page.getByRole('heading', { name: 'Four-player quest route' }).waitFor();
+    await page.reload();
+    assert.equal(await page.getByRole('button', {name: /Four players/}).getAttribute('aria-pressed'), 'true');
+    const boards = page.locator('#timing select');
+    const count = await boards.locator('option').count();
+    assert.equal(count, 4);
+    for (let index = 0; index < count; index++) {
+      await boards.selectOption(String(index));
+      const runs = page.locator('#timing .soe-times a');
+      assert.equal(await runs.count(), 4);
+      assert((await runs.evaluateAll(items => items.map(item => item.href))).every(href => /^https:\/\/www\.speedrun\.com\/bo3zombies\/runs\/\w+$/.test(href)));
+    }
+    results.push({ width, route: route + '/speed-run', interaction: 'crew persistence and four leaderboard categories', passed: true });
     await context.close();
   }
 } finally {
