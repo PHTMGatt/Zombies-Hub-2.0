@@ -349,3 +349,10 @@
 .archive-eras button::before {
   background: linear-gradient(0deg, #061015e8, transparent 62%), linear-gradient(90deg, #0b101533, transparent 70%);
 }
+.archive-eras button { align-content: end; }
+.archive-eras button small { display: block; margin-top: .12rem; color: #e2dcce; font-size: .78rem; font-weight: 500; }
+.archive-eras button::before { background: linear-gradient(0deg,#070d12f5,transparent 76%),linear-gradient(90deg,#0c131951,transparent 72%); }
+@media(max-width:560px) {
+  .archive-eras button small { font-size: .7rem; }
+  .archive-header .map-search span { font-size: .7rem; }
+}

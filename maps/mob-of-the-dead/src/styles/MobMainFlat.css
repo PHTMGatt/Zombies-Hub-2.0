@@ -154,3 +154,20 @@
   .mob-main-flat .mob-log__head img { object-position: center 44%; }
   .mob-main-flat .mob-log__flights a { padding: .45rem .25rem; }
 }
+
+.mob-crossings { gap: clamp(.7rem, 1.6vw, 1.4rem); }
+.mob-crossings > section { border-top: 0; }
+.mob-crossing-head { position: relative; isolation: isolate; overflow: hidden; background: #152022; }
+.mob-crossing-head img { display: block; width: 100%; height: clamp(6.5rem, 8.7vw, 8.5rem); object-fit: cover; }
+.mob-crossing-head::after { content: ''; position: absolute; z-index: 0; inset: 0; background: linear-gradient(0deg,#091113ee,transparent 78%); pointer-events: none; }
+.mob-crossing-head h3 { position: absolute; z-index: 1; inset: auto 0 0; margin: 0; padding: 1rem .8rem .6rem; color: #f8ead1; background: transparent; font: 700 1.1rem/1.2 var(--mob-mono); }
+.mob-crossings > section { --mob-line: #3c4847; }
+.mob-crossings .flat-guide__num { color: #aabfbb; }
+.mob-crossings .flat-guide__title a { text-decoration: underline; text-decoration-color: #849d9d77; text-underline-offset: .18em; }
+.mob-crossings .flat-guide__step:hover .flat-guide__title a { color: #b4e4df; }
+.mob-main-flat .mob-log__codes { background: linear-gradient(105deg,#162326,#111b1e); border-color: #4f6668; }
+.mob-main-flat .mob-log__codes strong { color: #b7e8e5; }
+@media (max-width: 800px) {
+  .mob-crossing-head img { height: 4.3rem; object-position: center 43%; }
+  .mob-crossing-head::after { background: linear-gradient(90deg,#0c1315f5,transparent 88%); }
+}

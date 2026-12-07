@@ -7,7 +7,7 @@ import { MAP_ALIASES, normalize } from '../../../../shared/search/searchIndex';
 import MapCard from '../components/MapCard';
 import { getDedicatedGuideRoute } from '../data/dedicatedGuides';
 import MapFilter, { useMapFilter } from '../components/MapFilter';
-import { applyFilter, filterCounts, guideInventoryLabel, MAP_FILTERS } from '../data/mapFilters';
+import { applyFilter, displayEditions, filterCounts, guideInventoryLabel, MAP_FILTERS } from '../data/mapFilters';
 import '../styles/pageStyles/AllMaps.css';
 
 const editions = [
@@ -15,10 +15,10 @@ const editions = [
   { game: 'Black Ops 1', code: 'bo1', cover: 'kino-der-toten' },
   { game: 'Black Ops 2', code: 'bo2', cover: 'origins' },
   { game: 'Black Ops 3', code: 'bo3', cover: 'shadows-of-evil' },
-].map(edition => ({
-  ...edition,
-  art: mapArtwork(mapData.find(map => map.game === edition.game && map.slug === edition.cover)),
-}));
+].map(edition => {
+  const map = mapData.find(map => map.game === edition.game && map.slug === edition.cover);
+  return { ...edition, name: map.name, art: mapArtwork(map) };
+});
 const games = editions.map(edition => edition.game);
 const gameTerms = Object.fromEntries(editions.map(edition => [edition.game, edition.code]));
 const shortNames = new Set(Object.values(MAP_ALIASES).flat().filter(alias => alias.length <= 2));
@@ -76,7 +76,7 @@ export default function AllMaps() {
               placeholder="Search maps, games or DLC"
               autoComplete="off"
             />
-            <span>{filteredMaps.length} {show === 'full-guides' ? 'guides' : 'releases'}</span>
+            <span>{show === 'full-guides' ? guideInventoryLabel(filteredMaps) : filteredMaps.length + ' releases'}</span>
             {query && (
               <button
                 type="button"
@@ -92,11 +92,11 @@ export default function AllMaps() {
           <MapFilter page="allmaps" value={show} onChange={setShow} counts={counts} />
         </div>
         <div className="archive-eras" role="group" aria-label="Browse by game">
-          {editions.map(({ game, art }) => (
-            <button type="button" key={game} aria-pressed={query === game}
+          {editions.map(({ game, art, name }) => (
+            <button type="button" key={game} aria-label={game} aria-pressed={query === game}
               onClick={() => setQuery(query === game ? '' : game)}>
               <img src={art.src} alt="" style={{ objectPosition: art.focus }} />
-              <span>{game}</span>
+              <span>{game}<small>{name}</small></span>
             </button>
           ))}
         </div>
@@ -117,7 +117,7 @@ export default function AllMaps() {
               </div>
 
               <div className="maps-grid">
-                {section.map(map => (
+                {displayEditions(section).map(map => (
                   <MapCard key={`${map.game}-${map.slug}`} map={map} to={getDedicatedGuideRoute(map.slug, map.game) ?? undefined} />
                 ))}
               </div>

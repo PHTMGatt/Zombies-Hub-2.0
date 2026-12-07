@@ -1,5 +1,5 @@
 import React from 'react';
-import city from '../../../../apps/hub/src/assets/images/Featured/Morg-City.webp';
+import city from '../../../../apps/hub/src/assets/images/Featured/Ruby-Rabbit.webp';
 import '../styles/Shadows.css';
 
 export default function Header() {

@@ -177,6 +177,7 @@
 .zets-module .island-cog-gallery .island-cog-row::before { background: linear-gradient(0deg,#09130ef9 4%,#101b139a 34%,transparent 67%); }
 .zets-module .island-cog-gallery .island-cog-row small { color: #e8ecd7; font-size: .72rem; }
 .zets-module .island-cog-gallery .island-cog-row strong { color: #fff8de; }
+.zets-main-guide .island-sequence .flat-guide { width: 100%; }
 .zets-main-guide .island-sequence ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 clamp(1rem,2.3vw,2rem); }
 .zets-main-guide .island-sequence .island-phase { background: transparent; padding-inline: 0; border: 0; border-bottom: 1px solid #718575; }
 .zets-main-guide .island-sequence section { margin-bottom: 1.1rem; }
@@ -194,3 +195,15 @@
 }
 .zets-module .island-cog-gallery .island-cog-row img { position: absolute; inset: 0; z-index: -2; object-fit: cover; }
 .zets-module .island-cog-gallery .island-cog-row::before { display: block; }
+
+.zets-module .island-sequence .island-cycles { border: 1px solid #475e4d; margin: .85rem 0 1rem; background: linear-gradient(120deg,#1b3028,#101c18); }
+.zets-module .island-cycles .island-rule-title { padding: .55rem .85rem; }
+.zets-module .island-cycles dl { padding: 0 .85rem .7rem; gap: 1.1rem; }
+.zets-module .island-cycles dl > div { position: relative; display: grid; grid-template-columns: clamp(4.5rem,8vw,7rem) 1fr; gap: .15rem .8rem; align-content: center; padding: .3rem 0; border: 0; }
+.zets-module .island-cycles dt, .zets-module .island-cycles dd { grid-column: 2; }
+.zets-module .island-cycles .island-water-photo { position: absolute; top: .3rem; left: 0; height: calc(100% - .6rem); width: clamp(4.5rem,8vw,7rem); max-height: 7rem; object-fit: cover; }
+.zets-module .island-cycles dt { font-size: 1.06rem; }
+.zets-module .island-cycles dd { margin: 0; line-height: 1.4; }
+@media(max-width:600px) {
+  .zets-module .island-cycles dl > div + div { border-top: 1px solid #4a5c46; margin-top: .4rem; padding-top: .65rem; }
+}

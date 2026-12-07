@@ -1,9 +1,9 @@
 import chronicles from '../assets/images/Featured/Origins.webp';
 import trenches from '../assets/images/Featured/Origins-trenches.webp';
-import alcatraz from '../assets/images/Featured/MOTD-side.webp';
+import alcatraz from '../assets/images/Featured/Alcatraz-docks.webp';
 import castle from '../assets/images/Featured/Griffin-Castle.webp';
 import dragon from '../assets/images/Featured/GK.webp';
-import city from '../assets/images/Featured/Morg-City.webp';
+import city from '../assets/images/Featured/Ruby-Rabbit.webp';
 import island from '../../../../maps/zetsubou-no-shima/src/assets/images/Zetsubou.webp';
 import fractures from '../assets/images/Featured/Rev.webp';
 
@@ -12,7 +12,7 @@ const scenes = {
   'mob-of-the-dead': { src: alcatraz },
   'der-eisendrache': { src: castle },
   'gorod-krovi': { src: dragon, focus: '50% 40%' },
-  'shadows-of-evil': { src: city, focus: '47% 42%' },
+  'shadows-of-evil': { src: city, focus: '57% 44%' },
   'zetsubou-no-shima': { src: island },
   revelations: { src: fractures, focus: '55% 45%' },
 };

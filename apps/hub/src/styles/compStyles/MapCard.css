@@ -121,13 +121,6 @@
 }
 .map-card__picture { border-bottom: 1px solid #ffffff16; }
 .map-card:hover .map-card__picture, .map-card:focus-visible .map-card__picture { filter: brightness(1.05); }
-.map-editions { position: relative; min-width: 0; display: flex; }
-.map-editions .map-info { padding-right: 6.7rem; }
-.map-editions__original {
-  position: absolute; right: .5rem; bottom: .3rem; display: inline-flex;
-  gap: .3rem; align-items: center; min-height: 44px; padding-inline: .35rem;
-  color: #c4dce6; text-decoration: none; line-height: 1.2; font-size: .78rem; font-weight: 700;
-}
 .map-info h2:has(.map-original-stamp) { display: flex; align-items: center; gap: .45rem; }
 .map-original-stamp {
   display: inline-grid;
@@ -140,7 +133,6 @@
   font: 700 .68rem/1 Georgia, serif;
   letter-spacing: .08em;
 }
-.map-editions__original:hover, .map-editions__original:focus-visible { color: #fff; text-decoration: underline; }
 .map-dlc { text-wrap: pretty; }
 @media (max-width: 560px) {
   .map-card.preview-card {
@@ -154,7 +146,4 @@
   .preview-card .map-info h2 { font-size: 1.04rem; }
   .preview-card .map-dlc { font-size: .75rem; }
   .preview-card .map-card__arrow { display: none; }
-  .map-editions .preview-card .map-info { padding-bottom: 2.35rem; }
-  .map-editions .preview-card .map-dlc { display: none; }
-  .map-editions__original { bottom: 0; right: auto; left: calc(40% + .4rem); }
 }

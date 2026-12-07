@@ -23,3 +23,4 @@
 .quest-reference :focus-visible { outline:2px solid var(--ref-light); outline-offset:2px; }
 .quest-reference__extra summary { cursor:pointer; color:var(--ref-light); padding:.8rem 0; }
 @media(max-height:510px) and (orientation:landscape) { .quest-reference { max-height:calc(100dvh - 1rem); } }
+.quest-reference[data-map="mob-of-the-dead"] { --ref-light: #a9dbd8; }

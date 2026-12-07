@@ -1,5 +1,5 @@
 import React from 'react';
-import soeCover from '../../../../apps/hub/src/assets/images/Featured/Morg-City.webp';
+import soeCover from '../../../../apps/hub/src/assets/images/Featured/Ruby-Rabbit.webp';
 import '../styles/Shadows.css';
 
 export default function Footer() {

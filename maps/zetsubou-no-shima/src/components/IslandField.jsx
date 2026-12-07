@@ -41,8 +41,8 @@ export function PlantCycles() {
     <section className="island-cycles" aria-labelledby="plant-cycles">
       <div className="island-rule-title"><h3 id="plant-cycles">Plant cycles</h3><span>3 rounds</span></div>
       <dl>
-        <div><dt><i className="island-water island-water--blue" />Blue water</dt><dd>Water the seed and shoot it once with the KT-4 or Masamune each round for a chance at a flak shell. <Link to={`${BASE}/cogs/2`}>Shell plant →</Link></dd></div>
-        <div><dt><i className="island-water island-water--rainbow" />Rainbow water</dt><dd>Water the hidden underwater planter once per round to grow the Masamune ingredient. <Link to={`${BASE}/buildables#masamune`}>Upgrade parts →</Link></dd></div>
+        <div><dt><i className="island-water island-water--blue" />Blue water</dt><dd>Water the seed and shoot it once with the KT-4 or Masamune each round for a chance at a flak shell. <Link to={`${BASE}/cogs/2`}>Shell plant →</Link><FieldImage className="island-water-photo" file="blue-water" alt="The blue-water pool" /></dd></div>
+        <div><dt><i className="island-water island-water--rainbow" />Rainbow water</dt><dd>Water the hidden underwater planter once per round to grow the Masamune ingredient. <Link to={`${BASE}/buildables#masamune`}>Upgrade parts →</Link><FieldImage className="island-water-photo" file="sewer-pipe-fast-travel" alt="Sewer pipe entrance for the rainbow-water route" /></dd></div>
       </dl>
     </section>
   );

@@ -26,7 +26,11 @@ export function resolveFilter(page, ...candidates) {
   return candidates.find(candidate => ids.has(candidate)) ?? DEFAULT_FILTER;
 }
 
-// Keep both destinations on the Origins guide card. Release searches still show each edition separately.
+// Count Origins once in the filters, while each edition retains its own cover and destination.
+export function displayEditions(groups) {
+  return groups.flatMap(map => map.editions ?? [map]);
+}
+
 export function groupGuideEditions(maps) {
   const editions = maps.filter(map => map.slug === 'origins');
   if (editions.length < 2) return maps;

@@ -56,20 +56,22 @@ export default function MainGuide() {
             <span className="island-arrow" aria-hidden="true">→</span>
           </Link>)}
         </div>
-        <div className="flat-guide island-sequence">
+        <div className="island-sequence">
           {phases.map(({ title, start, end }) => (
             <section key={title}>
               <div className="island-phase"><h2>{title}</h2><span>Steps {String(start + 1).padStart(2, '0')}–{String(end).padStart(2, '0')}</span></div>
-              <ol start={start + 1} aria-label={title}>
-                {zetsGuideSteps.slice(start, end).map((step, i) => <QuestStep key={step.id} step={step} number={start + i + 1} />)}
-              </ol>
+              <div className="flat-guide">
+                <ol start={start + 1} aria-label={title}>
+                  {zetsGuideSteps.slice(start, end).map((step, i) => <QuestStep key={step.id} step={step} number={start + i + 1} />)}
+                </ol>
+                {end === zetsGuideSteps.length && <CompleteEasterEgg mapId="zetsubou-no-shima" />}
+              </div>
+              {start === 0 && <PlantCycles />}
             </section>
           ))}
-          <CompleteEasterEgg mapId="zetsubou-no-shima" />
         </div>
       </div>
       <aside className="island-reference" aria-label="Quick references">
-        <PlantCycles />
         <Link className="island-side-link" to="/side-easter-eggs/zns">Island side Easter Eggs <span aria-hidden="true">→</span></Link>
       </aside>
     </div>

@@ -45,7 +45,7 @@ function RouteLoading({ onShow }) {
 }
 
 const catalogues = new Set(['/', '/allmaps', '/easter-eggs', '/side-easter-eggs']);
-const cardSelector = 'a.map-card, a.map-editions__original, a.side-ee-card, a.side-runs__link';
+const cardSelector = 'a.map-card, a.side-ee-card, a.side-runs__link';
 
 function RootLayout() {
   const { pathname, hash, search, state, key } = useLocation();

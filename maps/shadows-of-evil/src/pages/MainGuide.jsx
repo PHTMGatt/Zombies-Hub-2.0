@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import Landmark from '../components/Landmark';
+import ZoomImage from '../../../../shared/ui/ZoomImage';
 import FlatGuide from '../../../../shared/guide/FlatGuide';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
 import soeGuideSteps from '../data/soeGuideSteps';
@@ -11,7 +11,9 @@ import '../styles/MainGuideFlat.css';
 
 function DistrictReference() {
   const [selected, setSelected] = useState(0);
+  const [view, setView] = useState('item');
   const district = districts[selected];
+  const itemView = view === 'item';
   return (
     <section className="soe-sidepanel soe-district" id="districts" aria-labelledby="soe-districts-title">
       <div className="soe-district-toolbar">
@@ -23,7 +25,14 @@ function DistrictReference() {
         </div>
       </div>
       <div className="soe-district-scene" aria-live="polite">
-        <Landmark src={district.photo} height={district.photoHeight} alt={district.name + ' Arch-Ovum circle.'} />
+        <div className="soe-district-evidence">
+          <ZoomImage className="soe-landmark" src={itemView ? district.itemPhoto : district.photo} width={960} height={itemView ? 478 : district.photoHeight}
+            alt={itemView ? district.item + ' pickup in ' + district.name : district.name + ' Arch-Ovum circle.'} />
+          <div className="soe-photo-picker" role="group" aria-label="Reference photograph">
+            <button type="button" aria-pressed={itemView} onClick={() => setView('item')}>Ritual item</button>
+            <button type="button" aria-pressed={!itemView} onClick={() => setView('circle')}>Arch-Ovum circle</button>
+          </div>
+        </div>
         <div className="soe-district-note">
           <p className="soe-district-room">{district.room}<small>{district.character}’s Keeper</small></p>
           <dl className="soe-fields">

@@ -239,3 +239,20 @@
   .de-home-page .de-rack__bow img { height: 4.5rem; }
   .de-home-page .de-rack__bow { padding-inline: .15rem; }
 }
+
+.de-home-page .de-armory__intro {
+  isolation: isolate; position: relative; overflow: hidden; min-height: 7.4rem;
+  color: #f1f7fb; background: #172934 url('../../../../../apps/hub/src/assets/images/Featured/Griffin-Castle.webp') 63% 49% / cover no-repeat;
+}
+.de-home-page .de-armory__intro::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg,#0c1d2af2 8%,#112231c2 43%,#1d33452b 74%),linear-gradient(0deg,#102031a1,transparent 70%); }
+.de-home-page .de-armory__intro h2 { text-shadow: 0 2px 7px #102031; }
+.de-home-page .de-armory__intro p { color: #e5eff6; }
+.de-home-page .de-armory__intro a { background: #101e2bde; padding: 0 .7rem; color: #e3f4ff; }
+@media(max-width:500px) {
+  .de-home-page .de-armory__intro { padding: .7rem .8rem .5rem; }
+  .de-armory .de-rack { grid-auto-flow: row; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .de-home-page .de-rack__bow { display: grid; grid-template-columns: 48% 1fr; align-items: center; padding: .15rem .4rem; text-align: left; gap: .25rem; }
+  .de-home-page .de-rack__bow img { height: 3.6rem; }
+  .de-home-page .de-rack__bow strong { font-size: 1.02rem; margin: 0; }
+  .de-home-page .de-rack__bow::before { display: none; }
+}

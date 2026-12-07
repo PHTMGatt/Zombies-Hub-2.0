@@ -1,7 +1,7 @@
 import imageData from '../data/imageData';
 import bunker from '../assets/images/WaW/Nacht-bunker.webp';
 import nachtIntro from '../assets/images/Maps/Nacht_Der_Untoten.webp';
-import motdCover from '../assets/images/Featured/MOTD-side.webp';
+import motdCover from '../assets/images/Featured/Alcatraz-docks.webp';
 
 const layoutModules = import.meta.glob(
   '../assets/images/{BO*,WaW}/*.{webp,jpg,png,avif}',

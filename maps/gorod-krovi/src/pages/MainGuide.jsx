@@ -5,6 +5,10 @@ import FlatGuide from '../../../../shared/guide/FlatGuide';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
 import gorodGuideSteps from '../data/gorodGuideSteps';
 import steps from '../data/stepDetails';
+import ZoomImage from '../../../../shared/ui/ZoomImage';
+import controller from '../assets/gk-dragon-network-controller.webp';
+import terminal from '../assets/gk-dragon-command-terminal.webp';
+import mech from '../assets/gk-nikolai-weak-points.webp';
 import valveMap from '../assets/GK_Map.webp';
 import '../styles/MainGuideFlat.css';
 
@@ -14,9 +18,9 @@ const terminals = network.refs.find(ref => ref.label === 'Code cylinder → term
 const wheels = steps.find(step => step.id === 'kronos').refs.find(ref => ref.label === 'Letter wheels').items;
 
 const operations = [
-  { title: 'Dragon network', start: 0, end: 4, art: 'hatchery' },
-  { title: 'Dragon Command', start: 4, end: 8, art: 'command' },
-  { title: 'Nikolai’s last stand', start: 8, end: 11, art: 'nikolai' },
+  { title: 'Dragon network', start: 0, end: 4, art: 'hatchery', image: controller, alt: 'The dragon network controller' },
+  { title: 'Dragon Command', start: 4, end: 8, art: 'command', image: terminal, alt: 'Code cylinder terminal at Dragon Command' },
+  { title: 'Nikolai’s last stand', start: 8, end: 11, art: 'nikolai', image: mech, alt: 'Nikolai’s mech showing its exposed weak points' },
 ];
 
 function CommandReferences() {
@@ -50,10 +54,11 @@ export default function MainGuide() {
       <header className="gk-order-head">
         <h2>Quest sequence</h2><span>{gorodGuideSteps.length} steps · Solo / co-op</span>
       </header>
-      {operations.map(({ title, start, end, art }, index) => (
+      {operations.map(({ title, start, end, art, image, alt }, index) => (
         <section className="gk-operation" key={art}>
           <header className={`gk-operation__plate gk-operation__plate--${art}`}>
-            <div><p className="gk-label">Steps {start + 1}–{end}</p><h3>{title}</h3></div>
+            <ZoomImage className="gk-operation__photo" src={image} alt={alt} width={960} height={540} />
+            <div className="gk-operation__legend"><p className="gk-label">Steps {start + 1}–{end}</p><h3>{title}</h3></div>
           </header>
           <div className="gk-quest">
             <FlatGuide label={title} start={start + 1} steps={gorodGuideSteps.slice(start, end)}

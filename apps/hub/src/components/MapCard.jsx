@@ -29,15 +29,13 @@ function useNearViewport() {
 export default function MapCard({ map, isPreview = true, disableLink = false, to, badge, badgeKind }) {
   const [cardRef, near] = useNearViewport();
   const [hover, setHover] = useState(false);
-  const [originalPreview, setOriginalPreview] = useState(false);
   const [decoded, setDecoded] = useState(null);
   const { src, alternate, focus } = mapArtwork(map);
   const game = map.videoEditions ? map.videoEditions.map(edition => edition.game.replace('Black Ops ', '')).join(' / ') : null;
   const gameLabel = game ? 'Black Ops ' + game : map.game;
   const dlcLabel = game ? map.dlc + ' · Chronicles' : map.dlc;
-  const original = map.editions?.find(edition => edition.game === 'Black Ops 2');
   const isOriginal = map.slug === 'origins' && map.game === 'Black Ops 2';
-  const activeArt = originalPreview && original ? mapArtwork(original).alternate : hover && alternate;
+  const activeArt = hover && alternate;
   useEffect(() => {
     if (!activeArt) return;
     let current = true;
@@ -52,7 +50,7 @@ export default function MapCard({ map, isPreview = true, disableLink = false, to
   const Wrapper = disableLink ? 'div' : Link;
   const target = to ?? `/info/${map.slug}?game=${encodeURIComponent(map.game)}`;
   const link = disableLink ? {} : { to: target, 'aria-label': [map.name, gameLabel, isOriginal && 'Original guide', detail].filter(Boolean).join(' — ') };
-  const card = (
+  return (
     <Wrapper {...link} ref={cardRef} className={`map-card ${isPreview ? 'preview-card' : 'lore-card'}`}
       data-map={map.slug} data-game={map.game}
       onPointerEnter={event => setHover(event.pointerType !== 'touch')}
@@ -69,15 +67,8 @@ export default function MapCard({ map, isPreview = true, disableLink = false, to
       </div>
       <div className="map-info">
         <div><h2>{map.name}{isOriginal && <OriginalStamp />}</h2><p className="map-dlc">{dlcLabel}</p></div>
-        {!disableLink && !original && <IoArrowForward className="map-card__arrow" aria-hidden="true" />}
+        {!disableLink && <IoArrowForward className="map-card__arrow" aria-hidden="true" />}
       </div>
     </Wrapper>
   );
-  if (!original || disableLink) return card;
-  return <div className="map-editions">
-    {card}
-    <Link className="map-editions__original" to={mainEggStatus(original).to} aria-label="Origins — Black Ops 2 original guide"
-      onPointerEnter={event => setOriginalPreview(event.pointerType !== 'touch')} onPointerLeave={() => setOriginalPreview(false)}
-      onFocus={() => setOriginalPreview(true)} onBlur={() => setOriginalPreview(false)}>BO2 <OriginalStamp /> <IoArrowForward aria-hidden="true" /></Link>
-  </div>;
 }

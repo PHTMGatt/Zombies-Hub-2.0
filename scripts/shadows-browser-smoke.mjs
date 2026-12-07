@@ -51,6 +51,17 @@ try {
     assert.equal(await mainSteps(page).count(), 7, 'Shadows guide should list 7 steps');
 
     // Flat main guide: the detail and the per-game tools live on the Step details tab.
+    const photoControls = page.getByRole('group', { name: 'Reference photograph' });
+    for (const label of ['Arch-Ovum circle', 'Ritual item']) {
+      const button = photoControls.getByRole('button', { name: label });
+      await button.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const before = await button.boundingBox();
+      await button.click();
+      await page.locator('.soe-district-evidence .zoom-image__open img').evaluate(image => image.decode());
+      const after = await button.boundingBox();
+      assert.equal(await button.getAttribute('aria-pressed'), 'true');
+      assert(Math.abs(after.y - before.y) < 1, label + ' stays under the cursor');
+    }
     const ritualsDetails = await stepDetails(page, base, route, 'rituals');
     assert.match(await page.locator('body').innerText(), /full ending require four players/i);
     // Step 1: the train rides that give the sword symbols, and a notepad for them that persists.
