@@ -1,5 +1,6 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
-import { FiExternalLink } from 'react-icons/fi';
+import RevPhotoDialog from './RevPhotoDialog';
+import { FiExternalLink, FiMaximize2, FiPlay } from 'react-icons/fi';
 import { HUNT_VIDEO } from '../data/huntData';
 import { formatTime } from './RevOptionList';
 
@@ -38,6 +39,7 @@ const GuideVideoPlayer = forwardRef(function GuideVideoPlayer({ title, poster, c
   const embedRef = useRef(null);
   const playerRef = useRef(null);
   const pending = useRef(null);
+  const [zoomed, setZoomed] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [state, setState] = useState('Ready');
@@ -106,6 +108,15 @@ const GuideVideoPlayer = forwardRef(function GuideVideoPlayer({ title, poster, c
   const showPoster = !ready || failed || state === 'Ready' || state === 'Ended';
   const youtubeHref = `https://www.youtube.com/watch?v=${videoId}&t=${clip.start}s`;
 
+  const photoLabel = clip.photoLabel ?? 'Location photo';
+  const photoTitle = photoLabel.includes('Area view') ? photoLabel : clip.title;
+  const duration = clip.end - clip.start;
+
+  function inspectPhoto() {
+    if (state === 'Playing') playerRef.current?.pauseVideo?.();
+    setZoomed(true);
+  }
+
   return (
     <figure className="rev-video">
       <div className="rev-video__frame">
@@ -113,41 +124,43 @@ const GuideVideoPlayer = forwardRef(function GuideVideoPlayer({ title, poster, c
         {showPoster && (
           <>
             <img className="rev-video__poster" src={poster} alt="" />
-            {failed ? (
-              <a className="rev-video__start" href={youtubeHref} target="_blank" rel="noopener noreferrer"
-                tabIndex={-1} aria-hidden="true" title={`Open ${clip.title} on YouTube`}>
-                <span className="rev-video__play-icon"><FiExternalLink /></span>
-              </a>
-            ) : (
-              <button
-                type="button"
-                className="rev-video__start"
-                aria-label={`Play ${clip.title}`}
-                onClick={() => playSegment(clip.start, clip.end)}
-              >
-                <span className="rev-video__play-icon" aria-hidden="true" />
-              </button>
-            )}
+            <div className="rev-video__film-edge">
+              <span className="rev-video__plate">{photoLabel}</span>
+              {failed ? (
+                <a className="rev-film-play" href={youtubeHref} target="_blank" rel="noopener noreferrer"
+                  aria-label={`Play ${clip.title} on YouTube`}><FiExternalLink aria-hidden="true" /> Open clip</a>
+              ) : (
+                <button className="rev-film-play" type="button" aria-label={`Play ${clip.title}`}
+                  onClick={() => playSegment(clip.start, clip.end)}>
+                  <FiPlay aria-hidden="true" /> {state === 'Loading' ? 'Loading…' : 'Play clip'}
+                </button>
+              )}
+            </div>
           </>
         )}
       </div>
-      <figcaption className="rev-video__bar">
-        <span className="rev-video__now" role="status">
-          <span className="rev-video__label">{failed ? 'Selected' : state}</span>{' '}
-          <span className="rev-video__title">{clip.title}</span>
-          {failed && <span className="rev-video__warning">Player unavailable here. Open the clip on YouTube.</span>}
-        </span>
-        <a
-          className="rev-video__external"
-          href={youtubeHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Watch ${clip.title} at ${formatTime(clip.start)} on YouTube`}
-          title={`Video by ${HUNT_VIDEO.author}`}
-        >
-          YouTube {formatTime(clip.start)} <FiExternalLink aria-hidden="true" />
-        </a>
+      <figcaption className="rev-video__caption">
+        <div className="rev-video__now" role="status">
+          <span className="rev-video__slate">
+            <span className="rev-video__label">{failed ? 'Selected' : state}</span>
+            <span>{formatTime(clip.start)} – {formatTime(clip.end)}</span>
+            {duration > 0 && <span>{duration}s</span>}
+          </span>
+          <strong className="rev-video__title">{clip.headline ?? clip.title}</strong>
+          {clip.headline && clip.title !== clip.headline && <span className="rev-sr-only"> {clip.title}</span>}
+          {clip.cue && <span className="rev-video__cue">{clip.cue}</span>}
+          {failed && <span className="rev-sr-only">Player unavailable here. Open the clip on YouTube.</span>}
+        </div>
+        <div className="rev-video__tools">
+          <button type="button" className="rev-photo-open" onClick={inspectPhoto} aria-label={`Enlarge photo: ${photoTitle}`}>
+            <FiMaximize2 aria-hidden="true" /><span>Photo</span>
+          </button>
+          <a className="rev-video__external" href={youtubeHref} target="_blank" rel="noopener noreferrer"
+            aria-label={`Watch ${clip.title} at ${formatTime(clip.start)} on YouTube`}
+            title={`Video by ${HUNT_VIDEO.author}`}>YouTube <FiExternalLink aria-hidden="true" /></a>
+        </div>
       </figcaption>
+      {zoomed && <RevPhotoDialog image={{ src: poster, alt: photoTitle }} onClose={() => setZoomed(false)} />}
     </figure>
   );
 });

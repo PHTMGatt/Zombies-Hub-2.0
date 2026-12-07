@@ -50,6 +50,16 @@ async function checkClips(page, groupName, items, checkSelection) {
     assert.equal(await option.getAttribute('aria-pressed'), 'true');
     assert.equal(await options.and(page.locator('[aria-pressed="true"]')).count(), 1, groupName + ': one selected clip');
     await assertClip(page, item.start, label);
+    const reference = await option.locator('img').getAttribute('src');
+    assert(reference, label + ' has a location thumbnail');
+    const enlarge = page.getByRole('button', { name: /^Enlarge photo:/ });
+    await enlarge.click();
+    const dialog = page.getByRole('dialog');
+    await dialog.waitFor();
+    assert.equal(await dialog.locator('img').getAttribute('src'), reference, label + ' opens the selected photo');
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({ state: 'hidden' });
+    assert(await enlarge.evaluate(button => button === document.activeElement));
     if (checkSelection) await checkSelection(index);
   }
 }
@@ -107,6 +117,7 @@ try {
       .map(link => link.pathname));
     assert.deepEqual(extraSectionLinks, [mainRoute + '/helmets'], 'Main Guide adds one headgear link outside its banner');
     assert.equal(await page.getByRole('link', { name: /hats & helmets/i }).getAttribute('href'), mainRoute + '/helmets');
+    const headgearCover = await page.locator('.rev-headgear-link img').getAttribute('src');
     await assertCssImageLoaded(page, mainRoute, '.rev-header');
     await assertCssImageLoaded(page, mainRoute, '.rev-backdrop');
     await assertNoHorizontalOverflow(page, mainRoute);
@@ -267,6 +278,9 @@ try {
     await page.goto(base + helmetsRoute);
     const items = page.getByRole('navigation', { name: 'Choose headgear' });
     assert.equal(await items.getByRole('link').count(), helmets.length);
+    assert.equal(await page.locator('.rev-exhibit').getAttribute('data-item'), 'apothicon');
+    assert.equal(await page.locator('.rev-exhibit__photo img').getAttribute('src'), headgearCover);
+    assert.equal(await page.locator('.rev-mask-kills li').count(), 6);
     for (const helmet of helmets) {
       const choice = items.getByRole('link', { name: helmet.name, exact: true });
       await choice.click();

@@ -94,14 +94,21 @@
   overflow-anchor: none;
   scroll-margin-top: calc(var(--hub-pin-height, 72px) + .75rem);
 }
+.revelations-module #engines { --scene: url('../assets/field/tombstones.webp'); --scene-position: 50% 40%; }
+.revelations-module #keeper { --scene: url('../assets/field/summoning-altar.webp'); }
 .revelations-module #servant { --scene: url('../assets/rev-ref/servant-shang.webp'); --scene-position: 50% 41%; }
 .revelations-module :is(#reel-1, #reel-2, #reel-3) { --light: #ffccaa; }
-.revelations-module #reel-1 { --scene: url('../assets/rev-guide/Main/Revelations.webp'); --scene-position: 50% 40%; }
-.revelations-module #reel-2 { --scene: url('../assets/images/RevRed.jpg'); --scene-position: 50% 52%; }
+.revelations-module #reel-1 { --scene: url('../assets/field/pointy-rock.webp'); }
+.revelations-module #reel-2 { --scene: url('../assets/field/apothicon-hole.webp'); }
 .revelations-module #reel-3 { --scene: url('../assets/rev-ref/bone-origins.webp'); --scene-position: 50% 42%; }
 .revelations-module #sophia { --scene: url('../assets/rev-ref/turret-beam.webp'); --light: #ffbead; }
-.revelations-module :is(#eggs, #runes, #symbols) { --scene: url('../assets/rev-guide/Main/Revelations.webp'); --light: #d8bdff; }
-.revelations-module :is(#throws, #boss) { --scene: url('../assets/images/RevRed.jpg'); --light: #ffc0a4; --scene-position: 50% 42%; }
+.revelations-module :is(#eggs, #runes, #symbols) { --light: #d8bdff; }
+.revelations-module #eggs { --scene: url('../assets/field/kronorium.webp'); }
+.revelations-module #runes { --scene: url('../assets/field/glowing-circle.webp'); }
+.revelations-module #symbols { --scene: url('../assets/field/kronorium-symbol.webp'); }
+.revelations-module :is(#throws, #boss) { --light: #ffc0a4; }
+.revelations-module #throws { --scene: url('../assets/field/throw-kino-chandelier.webp'); }
+.revelations-module #boss { --scene: url('../assets/field/shadow-man-defeated.webp'); }
 .revelations-module .rev-step-art {
   position: relative;
   isolation: isolate;
@@ -196,7 +203,7 @@
   border: 1px solid #a3a9df38; padding: .35rem 1rem .35rem .4rem;
   border-radius: 9px; background: linear-gradient(100deg, #272537f0, #141c2aec 60%, #182234ed);
 }
-.revelations-module .rev-headgear-link img { display: block; border-radius: 6px; object-fit: cover; }
+.revelations-module .rev-headgear-link img { display: block; border-radius: 6px; object-fit: cover; object-position: center 33%; filter: brightness(1.18); }
 .revelations-module .rev-headgear-link b { color: #eee9fa; }
 .revelations-module .rev-headgear-link small { margin-left: .8rem; color: #c6c5da; font-size: .9rem; }
 .revelations-module .rev-headgear-arrow { margin-left: auto; color: #c8badf; }

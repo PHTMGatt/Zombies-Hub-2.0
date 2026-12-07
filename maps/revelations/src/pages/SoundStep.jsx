@@ -1,16 +1,17 @@
 import React, { useRef, useState } from 'react';
-import poster from '../assets/images/Rev2.jpg';
+import { runes } from '../data/huntData';
+import { huntFrame } from '../data/fieldPhotos';
 import GuideVideoPlayer from '../components/GuideVideoPlayer';
 import RevReferenceDesk from '../components/RevReferenceDesk';
 import RevSectionHeader from '../components/RevSectionHeader';
 import RevOptionList, { RevRegionPicker } from '../components/RevOptionList';
-import soundStepData from '../data/SoundStepData';
 import '../styles/Reference.css';
 
-const regions = [...new Set(soundStepData.map((spot) => spot.area))];
-const spots = soundStepData.map(({ area, label, start, time }) => {
-  const [minutes, seconds] = time.split('-')[1].trim().split(':').map(Number);
-  return { key: label, title: label, area, start, end: minutes * 60 + seconds };
+const regions = [...new Set(runes.map(record => record.set))];
+const spots = runes.map(record => {
+  const [minutes, seconds] = record.time.split('-')[1].trim().split(':').map(Number);
+  return { key: record.id, title: record.landmark, area: record.set, start: record.video.start,
+    end: minutes * 60 + seconds, ...huntFrame(record) };
 });
 
 export default function SoundStep() {
@@ -34,8 +35,8 @@ export default function SoundStep() {
           <GuideVideoPlayer
             ref={videoRef}
             title="Revelations Rune of Creation sound-step locations"
-            poster={poster}
-            clip={{ ...spot, title: `${spot.area} · ${spot.title}` }}
+            poster={spot.photo}
+            clip={{ ...spot, headline: spot.title, title: `${spot.area} · ${spot.title}` }}
           />
         }>
           <RevRegionPicker regions={regions} current={spot.area} onSelect={(area) => playSpot(spots.find((item) => item.area === area))} />

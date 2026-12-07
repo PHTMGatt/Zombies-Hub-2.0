@@ -16,10 +16,10 @@ const shotIds = {
   'Nacht der Untoten': 'nacht',
 };
 
-const locations = upgradeData.map(({ name, start, end }) => ({
-  key: name, title: name, start, end,
-  rock: servantRocks.find((rock) => rock.id === shotIds[name]),
-}));
+const locations = upgradeData.map(({ name, start, end }) => {
+  const rock = servantRocks.find(item => item.id === shotIds[name]);
+  return { key: name, title: name, start, end, rock, photo: rock.images[0].src };
+});
 
 export default function ApothiconUpgrade() {
   const videoRef = useRef(null);
@@ -42,7 +42,7 @@ export default function ApothiconUpgrade() {
           <GuideVideoPlayer
             ref={videoRef}
             title="Apothicon Servant upgrade locations"
-            poster={location.rock.images[1].src}
+            poster={location.photo}
             clip={location}
           />
         }>

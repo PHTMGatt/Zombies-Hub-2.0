@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import poster from '../assets/images/RevRed.jpg';
+import { huntFrame } from '../data/fieldPhotos';
 import GuideVideoPlayer from '../components/GuideVideoPlayer';
 import RevReferenceDesk from '../components/RevReferenceDesk';
 import RevSectionHeader from '../components/RevSectionHeader';
@@ -7,8 +7,9 @@ import RevOptionList from '../components/RevOptionList';
 import { throwsTargets } from '../data/huntData';
 import '../styles/Reference.css';
 
-const targets = throwsTargets.map(({ id, landmark, sourceLandmark, video }) => ({
-  key: id, title: landmark, instruction: sourceLandmark, start: video.start, end: video.end,
+const targets = throwsTargets.map(record => ({
+  key: record.id, title: record.landmark, start: record.video.start, end: record.video.end,
+  ...huntFrame(record),
 }));
 
 export default function SummoningKey() {
@@ -29,10 +30,7 @@ export default function SummoningKey() {
           intro="Throw the key at the first six targets in any order. Save the red barrel at Nacht for the seventh throw."
         />
         <RevReferenceDesk media={
-          <>
-            <GuideVideoPlayer ref={videoRef} title="Revelations Summoning Key throws" poster={poster} clip={target} />
-            <p className="rev-aim-note"><strong>Aim for</strong> {target.instruction}</p>
-          </>
+          <GuideVideoPlayer ref={videoRef} title="Revelations Summoning Key throws" poster={target.photo} clip={target} />
         }>
           <RevOptionList label="Summoning Key throws" heading="Throw targets" options={targets} activeKey={target.key} onSelect={playTarget} />
         </RevReferenceDesk>

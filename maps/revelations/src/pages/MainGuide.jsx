@@ -4,7 +4,7 @@ import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg
 import stepReferences from '../data/stepDetails';
 import { stepLinkHref } from '../../../../shared/guide/stepLinks';
 import steps from '../data/revGuideSteps';
-import helmet from '../assets/helmets/siegfried.webp';
+import godMask from '../assets/helmets/apothicon.webp';
 import '../styles/MainGuide.css';
 
 const base = '/maps/revelations';
@@ -95,8 +95,8 @@ export default function MainGuide() {
             </div>
           </article>
           <Link className="rev-headgear-link" to={base + '/helmets'}>
-            <img src={helmet} width="52" height="48" alt="" />
-            <span><b>Hats &amp; helmets</b><small>Eight unlocks and their effects</small></span>
+            <img src={godMask} width="92" height="58" alt="" />
+            <span><b>Hats &amp; helmets</b><small>God Mask &amp; seven more</small></span>
             <span className="rev-headgear-arrow" aria-hidden="true">→</span>
           </Link>
         </div>

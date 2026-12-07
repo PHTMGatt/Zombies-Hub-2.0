@@ -21,13 +21,25 @@ const portraits = {
   fury: [fury, 'Fury'],
   'keeper-skull': [keeper, 'Keeper'],
   king: [king, 'King'],
-  apothicon: [apothicon, 'Apothicon'],
+  apothicon: [apothicon, 'God Mask'],
 };
 const imageCredit = 'https://zfrr.me/hub/revelations-hats-and-trials/';
 const kingCredit = 'https://www.youtube.com/watch?v=SzuDfrqBiLk';
 const research = 'https://github.com/PHTMGatt/Zombies-Hub-2.0/blob/d26a72606d21dc88a040a85d34b07335870cfbaa/docs/sources/revelations.md#hats-and-helmets';
 
-function HelmetSteps({ steps }) {
+function MaskKills({ text }) {
+  const [condition, counts] = text.split(': ');
+  return <>{condition}
+    <ul className="rev-mask-kills" aria-label="Kills during the mist">
+      {counts.replace(/\.$/, '').split(', ').map(entry => {
+        const space = entry.indexOf(' ');
+        return <li key={entry}><strong>{entry.slice(0, space)}</strong> {entry.slice(space + 1)}</li>;
+      })}
+    </ul>
+  </>;
+}
+
+function HelmetSteps({ steps, id }) {
   const route = [];
   for (const text of steps) {
     if (text.startsWith('Urn: ') && route.length) {
@@ -39,7 +51,8 @@ function HelmetSteps({ steps }) {
   return (
     <ol className="rev-helmet-steps">
       {route.map(({ text, rooms }) => (
-        <li key={text}><div>{text}
+        <li key={text}><div>{id === 'apothicon' && text.startsWith('Standing in the acid during the mist, kill: ')
+          ? <MaskKills text={text} /> : text}
           {rooms.length > 0 && <ul className="rev-urns">{rooms.map(room => <li key={room}>{room}</li>)}</ul>}
         </div></li>
       ))}
@@ -49,7 +62,7 @@ function HelmetSteps({ steps }) {
 
 export default function Helmets() {
   const [params] = useSearchParams();
-  const selected = helmets.find(helmet => helmet.id === params.get('item')) ?? helmets.find(helmet => helmet.id === 'siegfried');
+  const selected = helmets.find(helmet => helmet.id === params.get('item')) ?? helmets.find(helmet => helmet.id === 'apothicon');
   const [src] = portraits[selected.id];
   const [firstStep, ...remainingSteps] = selected.steps;
   const hasUnorderedSteps = firstStep === 'Any order:';
@@ -78,13 +91,14 @@ export default function Helmets() {
               <img src={src} alt={selected.name} decoding="async" />
             </figure>
             <header className="rev-exhibit__header">
+              {selected.id === 'apothicon' && <span className="rev-mask-alias">God Mask</span>}
               <h3 id="rev-helmet-name">{selected.name}</h3>
               <p className="rev-exhibit__effect"><IoShieldHalfOutline aria-hidden="true" />{selected.effect}</p>
             </header>
             <div className="rev-exhibit__route">
               <h4>Unlock</h4>
               {hasUnorderedSteps && <p className="rev-exhibit__order">{firstStep}</p>}
-              <HelmetSteps steps={hasUnorderedSteps ? remainingSteps : selected.steps} />
+              <HelmetSteps id={selected.id} steps={hasUnorderedSteps ? remainingSteps : selected.steps} />
               <details className="rev-helmet-notes">
                 <summary>Field notes <IoChevronDown aria-hidden="true" /></summary>
                 <ul>{selected.notes.map(note => <li key={note}>{note}</li>)}</ul>

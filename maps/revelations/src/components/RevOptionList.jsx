@@ -40,7 +40,10 @@ export default function RevOptionList({ label, heading, options, activeKey, onSe
               aria-pressed={active}
               onClick={() => onSelect(option)}
             >
-              <span className="rev-option__index" aria-hidden="true">{index + 1}</span>
+              <span className="rev-option__shot" aria-hidden="true">
+                {option.photo && <img src={option.photo} alt="" loading="lazy" decoding="async" />}
+                <span className="rev-option__index">{String(index + 1).padStart(2, '0')}</span>
+              </span>
               <span className="rev-option__title">{option.title}</span>
               <span className="rev-option__meta">{formatRange(option.start, option.end)}</span>
             </button>

@@ -1,20 +1,23 @@
 import React, { useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import poster from '../assets/rev-guide/Main/Revelations.webp';
+import { huntFrame } from '../data/fieldPhotos';
 import GuideVideoPlayer from '../components/GuideVideoPlayer';
 import RevReferenceDesk from '../components/RevReferenceDesk';
 import RevSectionHeader from '../components/RevSectionHeader';
 import RevOptionList, { RevRegionPicker } from '../components/RevOptionList';
 import RevShotSection from '../components/RevShotSection';
 import { boneSpots, turretShot } from '../data/revReferenceShots';
-import { bones } from '../data/huntData';
-import eggData from '../data/eggData';
+import { bones, eggs, eggSets } from '../data/huntData';
 import '../styles/Reference.css';
 
-const regions = eggData.map(({ section, sectionStart, sectionEnd, locations }) => ({
-  title: section, start: sectionStart, end: sectionEnd,
-  spots: locations.map(({ name, start, end }) => ({ key: name, title: name, start, end })),
-}));
+const regions = eggSets.map(set => {
+  const spots = eggs.filter(record => record.set === set.name).map(record => ({
+    key: record.id, title: record.landmark, start: record.video.start, end: record.video.end,
+    ...huntFrame(record),
+  }));
+  return { title: set.name, start: set.video.start, end: set.video.end, spots,
+    photo: (spots.find(spot => spot.photoLabel === 'Location photo') ?? spots[0]).photo, photoLabel: 'Region overview' };
+});
 
 const refs = [
   {
@@ -53,8 +56,8 @@ function EggClips() {
       <GuideVideoPlayer
         ref={videoRef}
         title="Revelations egg locations"
-        poster={poster}
-        clip={spot ? { ...spot, title: `${region.title} · ${spot.title}` } : region}
+        poster={spot?.photo ?? region.photo}
+        clip={spot ? { ...spot, headline: spot.title, title: `${region.title} · ${spot.title}` } : region}
       />
     }>
       <RevRegionPicker regions={regions.map((item) => item.title)} current={region.title} onSelect={playRegion} />

@@ -64,3 +64,6 @@
     font-size: 0.75rem;
   }
 }
+
+.revelations-module .rev-footer p { text-align: center; }
+.revelations-module .rev-footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .19em; }

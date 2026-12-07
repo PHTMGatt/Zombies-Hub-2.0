@@ -244,3 +244,10 @@
   .rev-exhibit__photo img { animation: rev-develop .18s ease-out; }
   .rev-portrait img { transition: filter .17s, border-color .17s, box-shadow .17s; }
 }
+
+.rev-mask-alias { display: block; margin-bottom: .3rem; color: #ead6ad; font: 700 .74rem/1.25 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .12em; }
+.rev-mask-kills { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .25rem .65rem; padding: 0; margin: .44rem 0 .05rem; list-style: none; }
+.rev-mask-kills li { display: flex; gap: .4rem; align-items: baseline; padding: .18rem 0; border-top: 1px solid #cfa5654a; color: #ded8cf; font-size: .85rem; line-height: 1.3; }
+.rev-mask-kills strong { color: #f5d8a0; font-size: 1.14rem; font-variant-numeric: tabular-nums; }
+.rev-exhibit[data-item=apothicon] .rev-exhibit__photo img { object-position: center 34%; }
+@media (max-width: 420px) { .rev-mask-kills { grid-template-columns: repeat(2,minmax(0,1fr)); } }
