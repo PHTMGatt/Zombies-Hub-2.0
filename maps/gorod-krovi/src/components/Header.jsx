@@ -1,44 +1,49 @@
 import React, { useEffect, useRef } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
-import '../styles/Header.css';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import banner from '../assets/GK_Banner.webp';
+import '../styles/Header.css';
 
 const BASE = '/maps/gorod-krovi';
+const tabs = [
+  ['/valves', 'Valve Solver'],
+  ['/trophies', 'Trophies'],
+  ['/buildables', 'Buildables'],
+  ['/boss', 'Boss Fight'],
+];
 
-const Header = () => {
+export default function Header() {
   const { pathname } = useLocation();
   const navRef = useRef(null);
+  const path = pathname.replace(/\/$/, '');
+  const isCover = path === BASE;
+  const guideCurrent = isCover ? 'page' : path === BASE + '/step-details' ? 'location' : undefined;
 
-  // On phones the pills are a swipeable row; keep the current page's pill in view (row only, never the page).
   useEffect(() => {
     const row = navRef.current;
-    const active = row?.querySelector('.gorod-nav-link.active');
-    if (!row || !active || row.scrollWidth <= row.clientWidth) return;
+    const active = row?.querySelector('[aria-current]');
+    if (!active || row.scrollWidth <= row.clientWidth) return;
     const rowBox = row.getBoundingClientRect();
     const activeBox = active.getBoundingClientRect();
     row.scrollLeft += activeBox.left - rowBox.left - (rowBox.width - activeBox.width) / 2;
   }, [pathname]);
 
   return (
-    <header className="gorod-header" style={{ backgroundImage: `url(${banner})` }}>
-      <div className="gorod-header__overlay" />
-      <div className="gorod-header__content">
-        <div className="gorod-header__identity">
-          <h1 className="gorod-header__title">Gorod Krovi</h1>
-          <p className="gorod-header__subtitle">Love and War</p>
+    <header className={`gorod-header${isCover ? ' is-cover' : ''}`} style={{ backgroundImage: `url(${banner})` }}>
+      <div className="gorod-mast">
+        <div className="gorod-mast__identity">
+          <p className="gorod-mast__stamp">Stalingrad field manual</p>
+          <h1>Gorod Krovi</h1>
+          <p className="gorod-mast__quest">Love and War</p>
         </div>
-
+      </div>
+      <div className="gorod-binding">
         <nav className="gorod-header__nav" ref={navRef} aria-label="Gorod Krovi guide navigation">
-          <NavLink end to={BASE} className="gorod-nav-link">Guide</NavLink>
-          <NavLink to={`${BASE}/valves`} className="gorod-nav-link">Valve Solver</NavLink>
-          <NavLink to={`${BASE}/trophies`} className="gorod-nav-link">Trophies</NavLink>
-          <NavLink to={`${BASE}/buildables`} className="gorod-nav-link">Buildables</NavLink>
-          <NavLink to={`${BASE}/boss`} className="gorod-nav-link">Boss Fight</NavLink>
-          <NavLink to={`${BASE}/step-details`} className="gorod-nav-link">Step details</NavLink>
+          <Link to={BASE} aria-current={guideCurrent} className="gorod-nav-link">Main Guide</Link>
+          {tabs.map(([path, label]) => (
+            <NavLink key={label} to={BASE + path} className="gorod-nav-link">{label}</NavLink>
+          ))}
         </nav>
       </div>
     </header>
   );
-};
-
-export default Header;
+}

@@ -1,66 +1,31 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import {
-  GuideHero,
-  GuideSection,
-  GuideCallout,
-  GuideChip,
-} from '../../../../shared/ui/GuideLayout';
+import { BASE, cogRoutes, FieldImage, FieldTitle, PlantCycles } from '../components/IslandField';
+import useHashFocus from '../../../../shared/guide/useHashFocus';
 
-const BASE = '/maps/zetsubou-no-shima';
-
-const cogs = [
-  {
-    number: '01',
-    title: 'Anywhere But Here! Room',
-    summary: 'Use the required GobbleGum after the elevator quest is active to reach the hidden room and grab the first cog.',
-    to: `${BASE}/cogs/1`,
-  },
-  {
-    number: '02',
-    title: 'AA Cannon Plane',
-    summary: 'Grow the three-round Blue Water + KT-4/Masamune artillery-shell plant, fire the AA cannon at the cargo plane, then recover the cog where it lands.',
-    to: `${BASE}/cogs/2`,
-  },
-  {
-    number: '03',
-    title: 'Electrified Zipline Drop',
-    summary: 'After every player completes all three Trials, charge the shield with the challenge lightning and use the electrified zipline setup to drop onto the hidden dock.',
-    to: `${BASE}/cogs/3`,
-  },
+const descriptions = [
+  'Use Anywhere But Here! after the elevator machinery is visible. Take the cog from the floor above Lab A.',
+  'Use Blue Water and the KT-4 or Masamune for three growth rounds. Take the shell to the bunker’s AA cannon.',
+  'Every player must finish all three Trials. Charge the shield at the altar and drop onto the dock beneath the zipline.',
 ];
 
-const Cogs = () => (
-  <div className="zets-detail-page">
-    <GuideHero
-      kicker="Zetsubou No Shima"
-      title="The Three Cogs"
-      description="Three completely different mini-objectives power the elevator. Pick the cog you are currently working on and ignore the other two."
-    >
-      <GuideChip>Anywhere But Here!</GuideChip>
-      <GuideChip>AA Cannon</GuideChip>
-      <GuideChip>Electrified Shield</GuideChip>
-    </GuideHero>
-
-    <GuideCallout label="Order" tone="info" className="zets-detail-note">
-      The cogs do not need to be collected in the order shown here. Route them around your GobbleGum, plant growth, shield charge, and current round.
-    </GuideCallout>
-
-    <GuideSection kicker="Cog Routes" title="Choose the objective you need">
-      <div className="zets-cog-grid">
-        {cogs.map((cog) => (
-          <Link className="zets-cog-card" to={cog.to} key={cog.title}>
-            <span className="zets-detail-number">{cog.number}</span>
-            <div>
-              <h3>{cog.title}</h3>
-              <p>{cog.summary}</p>
-              <span className="zets-cog-open">Open cog guide →</span>
-            </div>
+export default function Cogs() {
+  useHashFocus();
+  return (
+    <div className="zets-detail-page island-frame island-support">
+      <FieldTitle label="Elevator generator" title="The Three Cogs">Collect the cogs in any order. Work around your GobbleGum, plant growth and shield charge.</FieldTitle>
+      <div className="island-cog-gallery">
+        {cogRoutes.map((cog, i) => (
+          <Link className={`island-cog-card tone-${cog.tone}`} id={`cog-${i + 1}`} to={`${BASE}/cogs/${i + 1}`} key={cog.name}>
+            <FieldImage file={cog.file} alt={cog.alt} />
+            <div><small className="island-label">Cog 0{i + 1} · {cog.place}</small><h3>{cog.title}</h3><p>{descriptions[i]}</p><span>Open cog guide →</span></div>
           </Link>
         ))}
       </div>
-    </GuideSection>
-  </div>
-);
-
-export default Cogs;
+      <div className="island-split-reference">
+        <section className="island-fact-panel" id="reveal"><h3>Reveal the generator first</h3><p>Mesmerize the torn paper across from the purple water, then the concealed wall to the left of the elevator. The cargo plane begins flying after the machinery is exposed.</p><Link className="island-text-link" to={`${BASE}/reveal-blueprint`}>Blueprint and wall locations →</Link></section>
+        <PlantCycles />
+      </div>
+    </div>
+  );
+}

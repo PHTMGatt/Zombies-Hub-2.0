@@ -1,15 +1,13 @@
 import React from 'react';
-import '../styles/Footer.css';
+import { Link } from 'react-router-dom';
 
-const Footer = () => (
-  <footer className="zets-footer">
-    <div className="zets-footer__backdrop" aria-hidden="true" />
-    <div className="zets-footer__content">
-      <strong>Zetsubou No Shima</strong>
-      <span aria-hidden="true">•</span>
-      <span>Seeds of Doubt</span>
-    </div>
-  </footer>
-);
-
-export default Footer;
+export default function Footer() {
+  return (
+    <footer className="zets-footer">
+      <div className="island-frame">
+        <Link to="/maps/zetsubou-no-shima">Zetsubou No Shima <span> / </span> Seeds of Doubt</Link>
+        <a href="https://www.codzombiesguides.com/main-quests/black-ops-3/zetsubou-no-shima/" target="_blank" rel="noreferrer">Gameplay captures · COD Zombies Guides →</a>
+      </div>
+    </footer>
+  );
+}

@@ -2,34 +2,22 @@ import React from 'react';
 import buildables from '../data/buildables';
 import '../styles/Buildables.css';
 
-const Buildables = () => (
-  <div className="gorod-buildables-page">
-    <header className="gorod-sheet-header">
-      <span>Quest Gear</span>
-      <h2>Buildables + Gear</h2>
-      <p>Only the equipment that matters to Love and War. Find the piece you need, build it, and get back to the run.</p>
-    </header>
-
-    <div className="gorod-buildables-grid">
-      {buildables.map((item, index) => (
-        <section className="gorod-buildable-card" key={item.name}>
-          <div className="gorod-buildable-card__header">
-            <span className="gorod-buildable-card__number">{index + 1}</span>
-            <div>
-              <span className="gorod-buildable-card__type">{item.type}</span>
-              <h3>{item.name}</h3>
-            </div>
-          </div>
-
-          <ol>
-            {item.steps.map((step) => <li key={step}>{step}</li>)}
-          </ol>
-
-          {item.note && <p className="gorod-buildable-card__note">{item.note}</p>}
-        </section>
-      ))}
+export default function Buildables() {
+  return (
+    <div className="gorod-buildables-page gk-paper">
+      <header className="gk-sheet-head">
+        <p className="gk-label">Operations Bunker · Quest Gear</p>
+        <h2>Buildables + Gear</h2>
+      </header>
+      <div className="gorod-buildables-grid">
+        {buildables.map(item => (
+          <section className="gorod-buildable-card" key={item.name}>
+            <header><p className="gk-label">{item.type}</p><h3>{item.name}</h3></header>
+            <ol>{item.steps.map(step => <li key={step}>{step}</li>)}</ol>
+            {item.note && <p className="gorod-buildable-card__note">{item.note}</p>}
+          </section>
+        ))}
+      </div>
     </div>
-  </div>
-);
-
-export default Buildables;
+  );
+}

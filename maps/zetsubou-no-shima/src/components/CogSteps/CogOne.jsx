@@ -5,8 +5,7 @@ const CogOne = () => (
   <CogGuidePage
     number="1"
     title="Anywhere But Here! Room"
-    description="The cleanest cog: once the elevator quest is active, use the required GobbleGum to reach the hidden room and take the cog."
-    chips={['Anywhere But Here!', 'Hidden room', 'Fast pickup']}
+    description="Use Anywhere But Here! once the elevator quest is active to reach the hidden room above Lab A."
     note={{
       label: 'Requirement',
       body: 'Bring Anywhere But Here! into the game before you reach this point. Without it, you cannot complete the full Easter Egg run.',
@@ -22,7 +21,7 @@ const CogOne = () => (
       },
       {
         title: 'Grab the cog',
-        summary: 'Pick up the cog from inside the hidden room, then exit and continue routing the other two cog objectives.',
+        summary: 'Pick up the cog from the floor. Leave the room through the hole in the wall.',
       },
     ]}
   />

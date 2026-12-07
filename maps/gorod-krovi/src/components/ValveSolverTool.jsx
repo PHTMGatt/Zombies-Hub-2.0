@@ -67,6 +67,8 @@ export default function ValveSolverTool({ compact = false }) {
           </label>
         </div>
 
+        <p className="gorod-valve-whistle">Leave the whistling valve untouched. It holds the Master Code Cylinder.</p>
+
         {(greenValve || cylinderLocation) && (
           <button type="button" className="gorod-valve-reset" onClick={reset}>Reset</button>
         )}

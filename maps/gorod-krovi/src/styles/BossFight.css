@@ -1,127 +1,15 @@
-.gorod-boss-page {
-  width: min(100% - 1.5rem, 1020px);
-  margin: 0 auto;
-  padding: 1rem 0 2rem;
-  color: #f3e6e0;
+.gorod-boss-loadout { margin: .7rem 0 1rem; max-width: 70ch; line-height: 1.48; }
+.gorod-boss-phases { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 3vw, 2.8rem); border-top: 3px double #8d7c60; }
+.gorod-boss-phase { padding-top: 1.2rem; scroll-margin-top: calc(var(--hub-pin-height) + .75rem); }
+.gorod-boss-phase h3 { margin: .3rem 0 .65rem; font: 700 1.65rem/1.15 var(--gk-serif); letter-spacing: -.035em; }
+.gorod-boss-phase > p, .gorod-boss-phase li { margin: .5rem 0; line-height: 1.45; }
+.gorod-boss-phase .gorod-boss-targets { padding: .55rem .8rem; border-block: 1px solid #948067; color: #624322; background: #d9c9a7; font: 700 1.12rem var(--gk-display); }
+.gorod-boss-phase ul { padding-inline-start: 1.15rem; margin: .6rem 0 0; }
+@media (max-width: 650px) {
+  .gorod-boss-phases { grid-template-columns: 1fr; }
+  .gorod-boss-phase + .gorod-boss-phase { border-top: 1px solid var(--gk-rule); }
 }
 
-.gorod-boss-header {
-  margin-bottom: 0.65rem;
-  padding-bottom: 0.6rem;
-  border-bottom: 1px solid rgba(255, 112, 77, 0.18);
-}
-
-.gorod-boss-header > span {
-  display: block;
-  color: #ff8a68;
-  font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.gorod-boss-header h2 {
-  margin: 0.08rem 0 0;
-  color: #fff4ee;
-  font-size: clamp(1.7rem, 3vw, 2.2rem);
-  line-height: 1.05;
-}
-
-.gorod-boss-header p {
-  max-width: 780px;
-  margin: 0.3rem 0 0;
-  color: #d0b8ae;
-  font-size: 0.84rem;
-  line-height: 1.4;
-}
-
-.gorod-boss-loadout {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  align-items: center;
-  margin-bottom: 0.7rem;
-  padding: 0.5rem 0.65rem;
-  border-left: 3px solid #ff704d;
-  background: rgba(10, 7, 6, 0.68);
-  color: #cab2a8;
-  font-size: 0.76rem;
-}
-
-.gorod-boss-loadout strong {
-  color: #ffb091;
-}
-
-.gorod-boss-loadout span {
-  padding: 0.14rem 0.42rem;
-  border: 1px solid rgba(255, 112, 77, 0.14);
-  border-radius: 999px;
-}
-
-.gorod-boss-phases {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.8rem;
-}
-
-.gorod-boss-phase {
-  padding: 0.82rem;
-  border: 1px solid rgba(255, 112, 77, 0.15);
-  border-radius: 9px;
-  background: linear-gradient(135deg, rgba(152, 37, 16, 0.12), transparent 60%), rgba(10, 7, 6, 0.72);
-}
-
-.gorod-boss-phase__title {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-.gorod-boss-phase__title > span {
-  width: 26px;
-  height: 26px;
-  flex: 0 0 26px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  color: #1b0904;
-  background: #ff704d;
-  font-size: 0.68rem;
-  font-weight: 900;
-}
-
-.gorod-boss-phase h3 {
-  margin: 0;
-  color: #ffb394;
-  font-size: 1rem;
-}
-
-.gorod-boss-phase > p {
-  margin: 0.4rem 0 0;
-  color: #dec9c0;
-  font-size: 0.82rem;
-  line-height: 1.42;
-}
-
-.gorod-boss-phase ul {
-  margin: 0.45rem 0 0;
-  padding-left: 1rem;
-  color: #bca298;
-  font-size: 0.76rem;
-}
-
-.gorod-boss-phase li {
-  margin: 0.24rem 0;
-  line-height: 1.38;
-}
-
-@media (max-width: 720px) {
-  .gorod-boss-page {
-    width: min(100% - 1rem, 680px);
-    padding-top: 0.8rem;
-  }
-
-  .gorod-boss-phases {
-    grid-template-columns: 1fr;
-  }
-}
+.gorod-boss-entry { border-top: 1px solid var(--gk-rule); padding: .7rem 0 1.15rem; scroll-margin-top: calc(var(--hub-pin-height) + .75rem); }
+.gorod-boss-entry h3 { margin: 0; font: 700 1.35rem var(--gk-serif); color: #3c3429; }
+.gorod-boss-entry p, .gorod-boss-phase .gorod-boss-fact { margin: .4rem 0 0; line-height: 1.45; font-size: .97rem; }

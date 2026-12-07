@@ -1,54 +1,56 @@
 import React from 'react';
-import {
-  GuideHero,
-  GuideSection,
-  GuideChip,
-} from '../../../../shared/ui/GuideLayout';
+import { useLocation } from 'react-router-dom';
+import useHashFocus from '../../../../shared/guide/useHashFocus';
+import { FieldPhoto, FieldTitle } from '../components/IslandField';
 import { zetsGear } from '../data/zetsGear';
-import '../styles/Buildables.css';
 
-const Buildables = () => (
-  <div className="zets-buildables-page">
-    <GuideHero
-      kicker="Zetsubou No Shima"
-      title="Buildables + Wonder Weapon"
-      description="Open only the piece you need: Zombie Shield, Gas Mask, KT-4, or the Masamune upgrade."
-    >
-      <GuideChip>Shield</GuideChip>
-      <GuideChip>Gas Mask</GuideChip>
-      <GuideChip>KT-4 → Masamune</GuideChip>
-    </GuideHero>
+const gearPhotos = {
+  shield: [
+    ['zombie-shield-handles-first-spawn', 'Lab A · pillar by the Kuda wall-buy'],
+    ['zombie-shield-frame-first-spawn', 'Lab B · tree near the Trip Mines'],
+    ['zombie-shield-screen-first-spawn', 'AA platform · window by the planter'],
+  ],
+  'gas-mask': [
+    ['gas-mask-strap-first-spawn', 'Crashed plane · rear entrance'],
+    ['gas-mask-cover-first-spawn', 'Lab B · crate beside green water'],
+    ['gas-mask-tube-first-spawn', 'Docks · crate near the pedestal'],
+  ],
+  kt4: [
+    ['kt4-vial', 'Vial from the glowing scientist'],
+    ['kt4-venom', 'Lab A · spider extraction cage'],
+    ['kt4-plant', 'Bunker · submerged plant'],
+  ],
+  masamune: [
+    ['sewer-pipe-fast-travel', 'Sewer pipe entrance for rainbow water'],
+    ['masamune-spider-tooth', 'Fang in the Giant Spider’s mouth'],
+    ['masamune-vial', 'Lab B · vial on the submerged skeleton'],
+  ],
+};
 
-    <GuideSection
-      kicker="Gear Reference"
-      title="Find the missing piece and get back to the run"
-      description="Each section keeps spawn regions, the build action, and the important run note together."
-    >
-      <div className="zets-gear-grid">
+export default function Buildables() {
+  const { hash } = useLocation();
+  useHashFocus();
+  return (
+    <div className="zets-buildables-page island-support island-frame">
+      <FieldTitle label="Equipment reference" title="Buildables + Wonder Weapon">Each build takes three parts. The shield and gas mask photographs show one possible spawn for each piece.</FieldTitle>
+      <div className="island-builds">
         {zetsGear.map((item, index) => (
-          <details className="zets-gear-card" key={item.name} open={index === 0}>
-            <summary className="zets-gear-card__header">
-              <span className="zets-detail-number">{String(index + 1).padStart(2, '0')}</span>
-              <div className="zets-gear-card__identity">
-                <span className="zets-gear-card__type">{item.type}</span>
-                <h3>{item.name}</h3>
-              </div>
-              <span className="zets-gear-card__toggle" aria-hidden="true">+</span>
+          <details className="island-build" key={item.id} id={item.id} open={hash ? hash === `#${item.id}` : index === 0}>
+            <summary>
+              <span><small>{item.type}</small><strong>{item.name}</strong></span>
+              <span className="island-build-toggle" aria-hidden="true">+</span>
             </summary>
-
-            <div className="zets-gear-card__body">
-              <ol className="zets-gear-parts">
-                {item.parts.map((part) => <li key={part}>{part}</li>)}
-              </ol>
-
-              <p className="zets-gear-build"><strong>Build / Upgrade:</strong> {item.build}</p>
-              <p className="zets-gear-note">{item.note}</p>
+            <div className="island-part-grid">
+              {item.parts.map((part, n) => {
+                const [file, caption] = gearPhotos[item.id][n];
+                const split = part.indexOf(':');
+                return <article key={file}><FieldPhoto file={file} caption={caption} /><h3>{part.slice(0, split)}</h3><p>{part.slice(split + 1).trim()}</p></article>;
+              })}
             </div>
+            <div className="island-build-note"><p><strong>At the bench</strong> {item.build}</p><p>{item.note}</p></div>
           </details>
         ))}
       </div>
-    </GuideSection>
-  </div>
-);
-
-export default Buildables;
+    </div>
+  );
+}

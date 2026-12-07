@@ -1,55 +1,25 @@
-.zets-module .zets-nav {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 0.45rem;
-  width: min(100%, 920px);
+.zets-module .zets-nav-wrap { background: #151e17; border-bottom: 1px solid var(--is-line); }
+.map-module.zets-module .zets-nav-wrap > nav.zets-nav {
+  width: var(--is-width);
   margin: 0 auto;
   padding: 0;
+  gap: clamp(.6rem,2.4vw,2rem);
+  justify-content: flex-start;
 }
-
-/* Centred with auto margins, not justify-content: center. The tab row scrolls sideways when it is wider than
-   the screen (shared/ui/map-tabs.css), and a centred row that overflows pushes its first tabs off the left
-   edge where they cannot be scrolled to (Overview and Prerequisites at 390px). Auto margins centre a row
-   that fits and start at the left edge when it does not. */
-.zets-module .zets-nav > :first-child { margin-inline-start: auto; }
-.zets-module .zets-nav > :last-child { margin-inline-end: auto; }
-
-.zets-module .zets-nav a {
-  min-height: 38px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.38rem 0.78rem;
-  color: #deefe6;
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 999px;
-  background: rgba(3, 15, 10, 0.5);
-  backdrop-filter: blur(8px);
-  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+.map-module.zets-module .zets-nav-wrap > nav.zets-nav a,
+.map-module.zets-module .zets-nav-wrap > nav.zets-nav a[aria-current="page"] {
+  padding: .22rem 0;
+  min-height: 3.1rem;
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent !important;
+  color: #c3cbbd !important;
+  font: 700 1.06rem/1 var(--is-display) !important;
 }
-
-.zets-module .zets-nav a:hover,
-.zets-module .zets-nav a.active {
-  color: #99f0c3;
-  border-color: rgba(105, 230, 173, 0.42);
-  background: rgba(13, 63, 42, 0.66);
-  transform: translateY(-1px);
+.map-module.zets-module .zets-nav-wrap > nav.zets-nav a[aria-current="page"] { color: var(--is-accent) !important; box-shadow: inset 0 -3px var(--is-accent); }
+.map-module.zets-module .zets-nav-wrap > nav.zets-nav a:hover { color: #fff7ce !important; }
+.zets-module .zets-nav a:focus-visible { outline-offset: -3px; }
+@media(max-width:700px) {
+  .map-module.zets-module .zets-nav-wrap > nav.zets-nav { width: 100%; padding-inline: 1rem; gap: 1.2rem; }
 }
-
-/* Phone behaviour comes from shared/ui/map-tabs.css: one scrolling row of pills, no menu. */
-
-@media (pointer: coarse), (max-height: 500px) and (orientation: landscape) {
-  .zets-module .zets-nav a {
-    min-height: 44px;
-  }
-}
-
-/* Calm pass: readable tabs, 44px taps. */
-.zets-module .zets-nav a, .zets-module .zets-nav__link { min-height: 44px; font-size: 1rem; }

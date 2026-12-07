@@ -1,64 +1,24 @@
 import React from 'react';
-import {
-  GuideHero,
-  GuideSection,
-  GuideStepList,
-  GuideStepCard,
-  GuideCallout,
-  GuideChip,
-} from '../../../../shared/ui/GuideLayout';
+import { Link } from 'react-router-dom';
+import { BASE, FieldPhoto, FieldTitle } from '../components/IslandField';
+import useHashFocus from '../../../../shared/guide/useHashFocus';
 
-const ElevatorBattle = () => (
-  <div className="zets-detail-page zets-boss-page">
-    <GuideHero
-      kicker="Zetsubou No Shima"
-      title="Elevator + Giant Thrasher"
-      description="Install the three cogs, descend with a fresh Gas Mask, open the arena with the Masamune, and repeat the boss damage cycle four times."
-    >
-      <GuideChip>3 cogs</GuideChip>
-      <GuideChip>Fresh Gas Mask</GuideChip>
-      <GuideChip>Masamune</GuideChip>
-    </GuideHero>
-
-    <GuideCallout label="Before entering" tone="info" className="zets-detail-note">
-      Replace a damaged Gas Mask before the descent, bring the Masamune, and take a strong shotgun or another reliable Thrasher-killing weapon. Once you go down, play for movement and survival rather than standing still for damage.
-    </GuideCallout>
-
-    <GuideSection kicker="Final Sequence" title="Elevator to ending">
-      <GuideStepList>
-        <GuideStepCard
-          step={1}
-          label="Elevator"
-          title="Install all three cogs"
-          summary="Return to the elevator machinery, place the three recovered cogs, and activate the descent into the lower chamber."
-        />
-        <GuideStepCard
-          step={2}
-          label="Masamune"
-          title="Clear the vines"
-          summary="After the elevator drops, use the Masamune on the glowing vine/spore growths blocking the path into the boss arena."
-        />
-        <GuideStepCard
-          step={3}
-          label="Boss Fight"
-          title="Start the Giant Thrasher encounter"
-          summary="Shoot the first active spore to start the fight, then keep rotating around the arena instead of holding one position."
-        >
-          <ul className="zets-run-details">
-            <li>Use charged Masamune shots to control the ground and keep the arena manageable.</li>
-            <li>Use a shotgun or the Skull of Nan Sapwe to delete normal Thrashers when they pressure the route.</li>
-            <li>Avoid spiders and keep moving while the next boss spore becomes available.</li>
-          </ul>
-        </GuideStepCard>
-        <GuideStepCard
-          step={4}
-          label="Damage Cycle"
-          title="Destroy all four boss spores"
-          summary="The boss weak-point spores become available one at a time. Repeat the same survival-and-damage cycle four times to finish Seeds of Doubt."
-        />
-      </GuideStepList>
-    </GuideSection>
-  </div>
-);
-
-export default ElevatorBattle;
+export default function ElevatorBattle() {
+  useHashFocus();
+  return (
+    <div className="zets-detail-page zets-boss-page island-frame island-support">
+      <FieldTitle label="Seeds of Doubt · Final encounter" title="Elevator + Giant Thrasher">Install all three cogs and give every player a fresh Gas Mask before boarding. Bring the Masamune and a strong close-range weapon.</FieldTitle>
+      <div className="island-detail-columns">
+        <ol className="island-procedure">
+          <li id="elevator"><h3>Repair the elevator</h3><p>Place the three cogs in the generator and ride down. A player without a mask goes down during the descent.</p></li>
+          <li><h3>Clear the corridor</h3><p>Use the Masamune on the three glowing vine spores blocking the path into the arena.</p></li>
+          <li id="fight"><h3>Start the fight</h3><p>Shoot the first exposed spore on the caged Giant Thrasher’s arm. Keep moving between attacks. Charged Masamune shots help control the ground.</p></li>
+          <li><h3>Destroy the four spores</h3><p>Keep rotating around spiders and clear ordinary Thrashers with a shotgun or the Skull. When the next weak point opens, hit it with the Masamune. Complete the damage cycle four times.</p></li>
+        </ol>
+        <aside className="island-captures"><FieldPhoto file="boss-fight" caption="The Giant Thrasher chamber beneath the elevator." />
+          <section className="island-fact-panel" id="rewards"><h3>Seeds of Doubt rewards</h3><p>Completing Takeo’s quest grants every perk, 5,000 XP, the achievement and a Gateworm marker.</p><Link className="island-text-link" to={`${BASE}/extras`}>Completion and perks →</Link></section>
+        </aside>
+      </div>
+    </div>
+  );
+}

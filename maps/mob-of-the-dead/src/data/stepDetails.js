@@ -3,7 +3,7 @@
  * (mobGuideSteps.jsx) no longer shows: the fuller goal, warnings, how-to lines, task lines (now a plain checklist), tips and
  * reference lists. Same step ids and order. Moved here 2026-11-16 (Bryen flat main-guide spec); no fact was dropped.
  */
-import { mobRun } from './mobGuide';
+import { mobRun, prisonerNumbers } from './mobGuide';
 
 /*
  * Pop Goes the Weasel as guide steps. Facts come only from mobRun in mobGuide.js (the repaired,
@@ -149,7 +149,7 @@ const mobGuideSteps = [
     id: 'codes',
     title: 'Afterlife codes',
     goal: 'In Afterlife, enter all four prisoner numbers. Any order; you can split them across Afterlife visits.',
-    checklist: ['101', '386', '872', '481'],
+    checklist: prisonerNumbers,
     how: except(CODES, /split the four numbers/),
     problems: ['Co-op: a teammate half-reviving your body pauses the Afterlife meter.'],
   },

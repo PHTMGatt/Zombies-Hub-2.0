@@ -146,14 +146,7 @@ const gorodGuideSteps = [
     problems: [
       ...gorodChallenges.filter((challenge) => !/always comes last/i.test(challenge.tip)).map((challenge) => `${challenge.title}: ${challenge.tip}`),
       'Start each task with the button under the monitor. Not on a Valkyrie round.',
-      'Bombs: the SLOW flash order is the real one. 3 minutes solo, 2 in co-op; failing downs everyone outside the safe zones.',
-      'Bombs in co-op: wait 2-3 seconds between defuses.',
-      'Gersh: the orb hums and takes Pack-a-Punched damage, 3 times. About 2 minutes with no damage fails it.',
-      'Mangler escort: no Monkey Bombs or Turned.',
-      'Valkyrie escort: one shotgun hit kills it. Open a 3rd-floor debris path first.',
-      // 2026-12-07, docs/sources/gorod-krovi.md (Missing from the guide)
-      'Group 935: every player must press the Hatchery terminal. Kill all but one Mangler and train it until the download ends.',
-      'Groph drop: the Gauntlet must be charged. Solo: no zombies spawn inside the map during the defence.',
+      ...gorodChallenges.flatMap(challenge => challenge.rules),
     ],
   },
   {

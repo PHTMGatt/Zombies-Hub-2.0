@@ -1,103 +1,94 @@
-.zets-module .zets-detail-page {
-  width: min(100% - 1.5rem, 1060px);
-  padding: 1rem 0 2rem;
+.zets-module .island-support {
+  margin-block: clamp(1.65rem,3.4vw,3rem) 3rem;
+  --flat-accent: var(--is-accent); --flat-text: var(--is-text); --flat-ink: var(--is-ink); --flat-line: var(--is-line);
 }
-
-.zets-module .zets-detail-page .zh-guide-hero {
-  margin-bottom: 0.8rem;
-  box-shadow: none;
-  background: linear-gradient(90deg, rgba(28, 128, 82, 0.16), transparent 48%);
+.zets-module .island-support :is(p, dd, li) { line-height: 1.55; }
+.zets-module .island-support h3 { color: var(--is-ink); font: 700 1.65rem/1.12 var(--is-display); margin: 0 0 .4rem; }
+.zets-module .island-support [id], .zets-module .island-reference [id] { scroll-margin-top: calc(var(--hub-nav-height) + 1rem); }
+.zets-module .island-detail-columns { display: grid; grid-template-columns: minmax(0,1.65fr) minmax(16rem,1fr); align-items: start; gap: clamp(1.5rem,4vw,3.7rem); }
+.zets-module .island-support .island-page-title { padding-bottom: 1.25rem; border-bottom: 1px solid var(--is-line); }
+.zets-module .island-support .island-page-title .island-lead { max-width: 76ch; }
+.zets-module .island-facts section, .zets-module .island-fact-panel { padding: 1rem 0; border-bottom: 1px solid var(--is-line); }
+.zets-module .island-facts section:first-child { padding-top: 0; }
+.zets-module .island-facts p, .zets-module .island-fact-panel p, .zets-module .island-blueprint p { margin: .4rem 0; max-width: 72ch; }
+.zets-module .island-captures { display: grid; gap: 1rem; }
+.zets-module .island-photo { margin: 0; min-width: 0; }
+.zets-module .island-photo > button { display: block; position: relative; overflow: hidden; width: 100%; background: #131a13; border: 1px solid #4b5748; padding: 0; cursor: zoom-in; }
+.zets-module .island-photo img, .zets-module .island-cog-card > img { width: 100%; height: auto; display: block; aspect-ratio: 16/9; object-fit: cover; }
+.zets-module .island-photo > button span { position: absolute; right: .35rem; bottom: .35rem; width: 1.7rem; height: 1.7rem; color: #fff7d9; background: #111910d9; font: 1.2rem/1.6rem system-ui,sans-serif; border: 1px solid #c8d4a388; }
+.zets-module .island-photo figcaption { padding: .45rem 0 .12rem; font-size: .88rem; color: var(--is-muted); line-height: 1.4; }
+.zets-module .island-lightbox { width: min(58rem,calc(100vw - 1.4rem)); max-height: calc(100dvh - 2rem); padding: .65rem; border: 1px solid #83917a; background: #172017; color: var(--is-ink); }
+.zets-module .island-lightbox::backdrop { background: #070b08dc; }
+.zets-module .island-lightbox .island-lightbox-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .5rem; }
+.zets-module .island-lightbox .island-lightbox-foot button { cursor: pointer; min-height: 44px; padding: .45rem 1rem; color: var(--is-ink); border: 1px solid #77876d; background: #2c3828; }
+.zets-module .island-build { margin-bottom: .7rem; border: 1px solid var(--is-line); background: #19221a; }
+.zets-module .island-build[open] { border-top: 2px solid #aab774; }
+.zets-module .island-build summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding: .65rem 1.1rem; cursor: pointer; }
+.zets-module .island-build summary::-webkit-details-marker { display: none; }
+.zets-module .island-build summary small { display: block; font: 600 .68rem/1.45 var(--is-mono); color: var(--is-muted); text-transform: uppercase; letter-spacing: .09em; }
+.zets-module .island-build summary strong { display: block; font: 700 1.7rem/1.1 var(--is-display); color: var(--is-ink); }
+.zets-module .island-build-toggle { font-size: 1.5rem; color: var(--is-accent); }
+.zets-module .island-build[open] .island-build-toggle { transform: rotate(45deg); }
+.zets-module .island-part-grid, .zets-module .island-photo-row, .zets-module .island-cog-gallery { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.zets-module .island-part-grid { padding: .55rem 1.1rem 1.05rem; }
+.zets-module .island-part-grid h3 { font-size: 1.32rem; margin: .65rem 0 .2rem; }
+.zets-module .island-part-grid p, .zets-module .island-build-note p { font-size: 1rem; margin: 0; }
+.zets-module .island-build-note { padding: .75rem 1.1rem 1rem; border-top: 1px solid var(--is-line); }
+.zets-module .island-build-note strong { color: var(--is-ink); margin-right: .4rem; }
+.zets-module .island-build-note p + p { color: var(--is-muted); margin-top: .35rem; }
+.zets-module .island-cog-card { display: flex; flex-direction: column; text-decoration: none; color: var(--is-text); border: 1px solid var(--is-line); border-top: 2px solid var(--cog-tone); background: #1a231b; }
+.zets-module .island-cog-card:hover { border-color: var(--cog-tone); }
+.zets-module .island-cog-card > div { padding: .8rem 1rem; display: flex; flex: 1; flex-direction: column; align-items: start; }
+.zets-module .island-cog-card small { color: var(--cog-tone); }
+.zets-module .island-cog-card h3 { margin: .35rem 0; }
+.zets-module .island-cog-card p { margin: 0 0 .65rem; font-size: 1rem; }
+.zets-module .island-cog-card div > span { color: var(--cog-tone); margin-top: auto; font: 700 1rem/1.3 var(--is-display); }
+.zets-module .island-split-reference, .zets-module .island-blueprint { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(1rem,4vw,3.3rem); }
+.zets-module .island-split-reference { margin-top: 1.5rem; }
+.zets-module .island-split-reference > * { margin: 0; }
+.zets-module .island-split-reference .island-fact-panel { border-top: 1px solid #73836c; align-self: start; }
+.zets-module .island-blueprint figure { margin-top: .8rem; }
+.zets-module .island-callout { background: #242c20; border-left: 3px solid #c7be7b; padding: .75rem .9rem; }
+.zets-module .island-callout strong { font: 700 1.12rem/1.2 var(--is-display); color: var(--is-accent); }
+.zets-module .island-callout p { margin: .2rem 0 0; }
+.zets-module .island-procedure { padding: 0; margin: 0; counter-reset: instruction; list-style: none; }
+.zets-module .island-procedure > li { counter-increment: instruction; position: relative; padding: 1rem 0 1rem 2.55rem; border-bottom: 1px solid var(--is-line); }
+.zets-module .island-procedure > li::before { content: counter(instruction,decimal-leading-zero); color: var(--is-accent); position: absolute; left: 0; top: 1rem; font: 600 1.3rem/1.3 var(--is-display); }
+.zets-module .island-procedure p { margin: 0; }
+.zets-module .island-procedure ul { margin: .65rem 0 0; padding-left: 1.1rem; color: var(--is-muted); }
+.zets-module .island-landings { margin: 1.6rem 0 .8rem; }
+.zets-module .island-landings h3 { margin-bottom: .65rem; }
+.zets-module .island-checklist { margin: 0; }
+.zets-module .island-checklist > div { padding: .7rem 0 .9rem; border-bottom: 1px solid var(--is-line); }
+.zets-module .island-checklist dt { font: 700 1.35rem/1.22 var(--is-display); color: var(--is-ink); }
+.zets-module .island-checklist dt a { color: var(--is-accent); display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.zets-module .island-checklist dt a:hover { text-decoration: underline; }
+.zets-module .island-checklist dd { margin: .15rem 0 0; max-width: 80ch; }
+.zets-module .island-checklist.compact > div { display: grid; grid-template-columns: 8rem 1fr; padding-block: .55rem; }
+.zets-module .island-checklist.compact dt { font-size: 1.12rem; }
+.zets-module .island-checklist.compact dd { margin: 0; }
+.zets-module .zets-step-details { display: grid; align-items: start; grid-template-columns: minmax(12rem,1fr) minmax(0,3fr); gap: clamp(1.75rem,5vw,4rem); }
+.zets-module .island-step-index { border-top: 2px solid #a2ad76; padding: .85rem .9rem; background: var(--is-panel); }
+.zets-module .island-step-index ol { list-style: decimal-leading-zero; padding-left: 1.6rem; margin: .35rem 0 0; }
+.zets-module .island-step-index li::marker { color: var(--is-muted); font: .8rem var(--is-mono); }
+.zets-module .island-step-index a { display: inline-flex; align-items: center; min-height: 44px; color: var(--is-text); text-decoration: none; }
+.zets-module .island-step-index a:hover { color: var(--is-accent); text-decoration: underline; }
+.zets-module .zets-step-details .step-details { width: 100%; max-width: 50rem; margin: 0; padding: 0; }
+.zets-module .island-mobile-jumps { display: none; }
+@media(max-width:760px) {
+  .zets-module .island-detail-columns { grid-template-columns: minmax(0,1.45fr) minmax(12rem,1fr); gap: 1.2rem; }
 }
-
-.zets-module .zets-detail-note {
-  width: min(100%, 980px);
-  margin: 0 auto 0.8rem;
+@media(max-width:660px) {
+  .zets-module .island-detail-columns, .zets-module .island-cog-gallery, .zets-module .island-blueprint, .zets-module .island-split-reference, .zets-module .island-photo-row, .zets-module .zets-step-details, .zets-module .island-part-grid { grid-template-columns: 1fr; }
+  .zets-module .island-detail-columns > aside { margin-top: .25rem; }
+  .zets-module .island-support .island-page-title { margin-bottom: .85rem; }
+  .zets-module .island-mobile-jumps { display: flex; gap: 1.2rem; flex-wrap: wrap; margin: -.95rem 0 .6rem; }
+  .zets-module .island-mobile-jumps a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; font: 700 1rem var(--is-display); }
+  .zets-module .zets-step-details { gap: .9rem; }
+  .zets-module .island-step-index ol { columns: 2; column-gap: 1.8rem; }
+  .zets-module .island-step-index li { break-inside: avoid; font-size: .92rem; }
+  .zets-module .island-part-grid { gap: 1.15rem; }
+  .zets-module .island-part-grid article { border-top: 1px solid var(--is-line); padding-top: .75rem; }
+  .zets-module .island-part-grid h3 { margin-top: .4rem; }
 }
-
-.zets-module .zets-detail-page .zh-guide-section {
-  margin-bottom: 1rem;
-}
-
-.zets-module .zets-checklist-grid,
-.zets-module .zets-cog-grid,
-.zets-module .zets-reward-grid {
-  gap: 0.55rem 0.7rem;
-}
-
-.zets-module .zets-detail-card,
-.zets-module .zets-cog-card {
-  min-height: 0;
-  gap: 0.6rem;
-  padding: 0.7rem;
-  border-radius: 9px;
-  box-shadow: none;
-  background: linear-gradient(135deg, rgba(31, 128, 85, 0.1), transparent 60%), rgba(4, 15, 10, 0.7);
-}
-
-.zets-module .zets-detail-number {
-  width: 28px;
-  height: 28px;
-  font-size: 0.66rem;
-  box-shadow: none;
-}
-
-.zets-module .zets-detail-card h3,
-.zets-module .zets-cog-card h3 {
-  margin-bottom: 0.2rem;
-  font-size: 0.92rem;
-}
-
-.zets-module .zets-detail-card p,
-.zets-module .zets-cog-card p {
-  font-size: 0.78rem;
-  line-height: 1.4;
-}
-
-.zets-module .zets-cog-open {
-  margin-top: 0.35rem;
-  font-size: 0.7rem;
-}
-
-.zets-module .zets-reference-grid {
-  gap: 0.5rem;
-}
-
-.zets-module .zets-reference-grid a {
-  min-height: 46px;
-  padding: 0.5rem;
-  border-radius: 8px;
-  box-shadow: none;
-  font-size: 0.78rem;
-}
-
-.zets-module .zets-post-complete {
-  padding: 0.7rem 0.8rem;
-  border-radius: 9px;
-  box-shadow: none;
-  font-size: 0.8rem;
-}
-
-.zets-module .zets-back-row {
-  margin-top: 0.8rem;
-}
-
-@media (max-width: 760px) {
-  .zets-module .zets-detail-page {
-    width: min(100% - 1rem, 700px);
-    padding: 0.8rem 0 1.6rem;
-  }
-}
-
-/* Calm pass: the tab content sits on one dark panel so text never rides on the artwork. */
-.zets-module .zets-detail-page {
-  width: min(100% - 1.5rem, 56rem);
-  margin: 1rem auto 2rem;
-  padding: 0.75rem clamp(1rem, 3vw, 2rem) 1.5rem;
-  border-radius: 12px;
-  background: rgba(3, 14, 14, 0.93);
-}
-.zets-module .zets-detail-page .zh-guide-hero { background: none; border: 0; }
-.zets-module .zets-detail-page :is(p, li, small, summary, dd) { font-size: 1.0625rem; line-height: 1.5; }
-.zets-module .zets-detail-page :is(strong, h4) { font-size: max(1.0625rem, 1em); }
-.zets-module .zets-detail-page span:not([class*="number"]):not([class*="marker"]) { font-size: max(0.95rem, 1em); letter-spacing: 0; text-transform: none; }
-.zets-module .zets-header-subtitle { font-size: 1rem; }
+.zets-module .island-lightbox img { max-height: calc(100dvh - 8rem); object-fit: contain; }

@@ -1,95 +1,76 @@
-import React, { useState } from 'react';
-import {
-  GuideHero,
-  GuideSection,
-  GuideCallout,
-  GuideChip,
-} from '../../../../shared/ui/GuideLayout';
+import React, { useLayoutEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { gorodChallenges, gorodTrophies } from '../data/gorodRun';
 import '../styles/TrophyChallenges.css';
 
-const TrophyChallenges = () => {
-  const [view, setView] = useState('trophies');
+const views = [
+  { id: 'trophy-list', label: 'Six Trophies' },
+  { id: 'challenge-list', label: 'S.O.P.H.I.A. Challenges' },
+];
+
+export default function TrophyChallenges() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const buttonRefs = useRef([]);
+  const origin = new URLSearchParams(location.search).get('from');
+  const routeView = location.hash === '#challenge-list' || (!location.hash && origin === 'challenges') ? 1 : 0;
+
+  const [active, setActive] = useState(routeView);
+  useLayoutEffect(() => setActive(routeView), [routeView]);
+
+  const select = (index) => {
+    if (active === index) return;
+    setActive(index);
+    navigate(
+      { pathname: location.pathname, search: location.search, hash: views[index].id },
+      { state: { inPlaceSelection: true }, preventScrollReset: true },
+    );
+  };
+  const move = (event) => {
+    const keys = { ArrowLeft: 1 - active, ArrowRight: 1 - active, Home: 0, End: 1 };
+    if (!(event.key in keys)) return;
+    event.preventDefault();
+    const index = keys[event.key];
+    select(index);
+    buttonRefs.current[index]?.focus();
+  };
 
   return (
-    <div className="gorod-trophies-page">
-      <GuideHero
-        kicker="Gorod Krovi"
-        title="Trophies + S.O.P.H.I.A. Challenges"
-        description="Keep the two most location-heavy parts of Love and War in one focused reference instead of burying them inside the main run."
-      >
-        <GuideChip>6 trophies</GuideChip>
-        <GuideChip>6 challenges</GuideChip>
-        <GuideChip>Randomized challenge order</GuideChip>
-      </GuideHero>
-
-      <div className="gorod-reference-toggle" role="tablist" aria-label="Gorod Krovi reference type">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={view === 'trophies'}
-          className={view === 'trophies' ? 'is-active' : ''}
-          onClick={() => setView('trophies')}
-        >
-          Six Trophies
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={view === 'challenges'}
-          className={view === 'challenges' ? 'is-active' : ''}
-          onClick={() => setView('challenges')}
-        >
-          S.O.P.H.I.A. Challenges
-        </button>
+    <div className="gorod-trophies-page gk-paper">
+      <header className="gk-sheet-head">
+        <p className="gk-label">Dragon Command · Challenge Board</p>
+        <h2 className="zh-guide-title">Trophies + S.O.P.H.I.A. Challenges</h2>
+      </header>
+      <div className="gorod-reference-toggle" role="tablist" aria-label="Gorod Krovi reference type" onKeyDown={move}>
+        {views.map((view, index) => (
+          <button type="button" key={view.id} ref={element => { buttonRefs.current[index] = element; }}
+            role="tab" id={'tab-' + view.id} aria-selected={active === index} aria-controls={view.id}
+            tabIndex={active === index ? 0 : -1} onClick={() => select(index)}>{view.label}</button>
+        ))}
       </div>
-
-      {view === 'trophies' ? (
-        <GuideSection
-          kicker="Silver Trophies"
-          title="Collect all six"
-          description="After KRONOS, gather the full set and place the trophies into the Dragon Command challenge board."
-        >
-          <div className="gorod-trophy-grid">
-            {gorodTrophies.map((trophy, index) => (
-              <article className="gorod-reference-card" key={trophy.location}>
-                <span className="gorod-reference-number">{String(index + 1).padStart(2, '0')}</span>
-                <div>
-                  <h3>{trophy.location}</h3>
-                  <p>{trophy.method}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </GuideSection>
-      ) : (
-        <>
-          <GuideCallout label="Important" tone="info" className="gorod-challenge-note">
-            The first five challenge types can appear in a different order. The Group 935 keycard lockdown always comes last after those five are complete.
-          </GuideCallout>
-
-          <GuideSection
-            kicker="Challenge Board"
-            title="Recognize the task, then execute"
-            description="Each card gives you the objective and the one thing most likely to make the challenge fail."
-          >
-            <div className="gorod-challenge-grid">
-              {gorodChallenges.map((challenge, index) => (
-                <article className="gorod-reference-card gorod-challenge-card" key={challenge.title}>
-                  <span className="gorod-reference-number">{String(index + 1).padStart(2, '0')}</span>
-                  <div>
-                    <h3>{challenge.title}</h3>
-                    <p>{challenge.objective}</p>
-                    <span className="gorod-reference-tip">Tip: {challenge.tip}</span>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </GuideSection>
-        </>
-      )}
+      <section role="tabpanel" id="trophy-list" aria-labelledby="tab-trophy-list" hidden={active !== 0}>
+        <p className="gk-board-rule">After KRONOS, gather the full set and place the trophies into the Dragon Command challenge board.</p>
+        <ol className="gk-board-list">
+          {gorodTrophies.map((trophy, i) => (
+            <li key={trophy.location}><span aria-hidden="true" className="gk-socket">{String(i+1).padStart(2, '0')}</span><div>
+              <h3>{trophy.location}</h3><p>{trophy.method}</p>
+            </div></li>
+          ))}
+        </ol>
+      </section>
+      <section role="tabpanel" id="challenge-list" aria-labelledby="tab-challenge-list" hidden={active !== 1}>
+        <p className="gk-board-rule">The first five challenge types can appear in a different order. The Group 935 keycard lockdown always comes last after those five are complete.</p>
+        <ul className="gk-board-list is-challenges">
+          {gorodChallenges.map(challenge => (
+            <li key={challenge.title}><div>
+              <h3>{challenge.title}</h3>
+              <p>{challenge.objective}</p>
+              {challenge.rules.map(rule => <p className="gk-board-rule-line" key={rule}>{rule}</p>)}
+              {!challenge.tip.includes('always comes last') && <p className="gk-board-tip">{challenge.tip}</p>}
+            </div></li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
-};
-
-export default TrophyChallenges;
+}

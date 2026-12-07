@@ -47,31 +47,31 @@ const gorodGuideSteps = [
     id: 'trophies',
     title: 'Six silver trophies',
     goal: 'Collect all six, then place the set at Dragon Command.',
-    links: [{ to: `${BASE}/trophies`, label: 'Trophies + Challenges' }, { to: DETAILS, section: 'step-7', label: 'Step details' }],
+    links: [{ to: `${BASE}/trophies`, section: 'trophy-list', label: 'Trophies + Challenges' }, { to: DETAILS, section: 'step-7', label: 'Step details' }],
   },
   {
     id: 'challenges',
     title: 'S.O.P.H.I.A. challenges',
     goal: 'Complete each challenge the lit trophies show.',
-    links: [{ to: `${BASE}/trophies`, label: 'Trophies + Challenges' }, { to: DETAILS, section: 'step-8', label: 'Step details' }],
+    links: [{ to: `${BASE}/trophies`, section: 'challenge-list', label: 'Trophies + Challenges' }, { to: DETAILS, section: 'step-8', label: 'Step details' }],
   },
   {
     id: 'power-core',
     title: 'Power Core + boss route',
     goal: 'Take the Power Core, send it to Nikolai with the Gauntlet Whelp at spawn, then enter the boss route.',
-    links: [{ to: DETAILS, section: 'step-9', label: 'Step details' }],
+    links: [{ to: `${BASE}/boss`, section: 'boss-entry', label: 'Boss Fight' }, { to: DETAILS, section: 'step-9', label: 'Step details' }],
   },
   {
     id: 'dragon-boss',
     title: 'Kill the dragon',
     goal: 'Hit each weak point Nikolai exposes as the dragon lands, with the Ray Gun Mark 3.',
-    links: [{ to: `${BASE}/boss`, label: 'Boss Fight' }, { to: DETAILS, section: 'step-10', label: 'Step details' }],
+    links: [{ to: `${BASE}/boss`, section: 'dragon-phase', label: 'Boss Fight' }, { to: DETAILS, section: 'step-10', label: 'Step details' }],
   },
   {
     id: 'nikolai',
     title: 'Defeat Nikolai',
     goal: 'In Plain Sight, break the mech weak points, then finish the center.',
-    links: [{ to: `${BASE}/boss`, label: 'Boss Fight' }, { to: DETAILS, section: 'step-11', label: 'Step details' }],
+    links: [{ to: `${BASE}/boss`, section: 'nikolai-phase', label: 'Boss Fight' }, { to: DETAILS, section: 'step-11', label: 'Step details' }],
   },
 ];
 

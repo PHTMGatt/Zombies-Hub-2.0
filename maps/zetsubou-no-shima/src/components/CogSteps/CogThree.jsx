@@ -6,7 +6,6 @@ const CogThree = () => (
     number="3"
     title="Electrified Zipline Drop"
     description="After every player completes all three Trials, charge the Zombie Shield with the challenge lightning, electrify the zipline setup, and drop onto the hidden dock for the third cog."
-    chips={['3 Trials / player', 'Zombie Shield', 'Zipline drop']}
     note={{
       label: 'Failure point',
       body: 'The dangerous part is the drop timing. Missing the hidden dock can down or kill you, so clear the area and set the attempt up before riding.',
@@ -25,7 +24,7 @@ const CogThree = () => (
         summary: 'Ride from the Docks side toward Lab A and trigger the drop when you are over the hidden pier.',
         details: [
           'Solo: use the electrified setup, ride the zipline, then melee at the correct point to release onto the dock.',
-          'Co-op: one player rides while another activates/electrifies the panel at the correct moment to drop the rider.',
+          'Co-op: wait until the rider is directly over the dock, then shock the panel. A shock too early drops the rider into the water and kills them.',
         ],
       },
       {

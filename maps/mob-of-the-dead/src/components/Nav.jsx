@@ -1,19 +1,33 @@
-import React from 'react';
-import { NavLink } from 'react-router-dom';
+import React, { useEffect, useRef } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
 
-const BASE = '/maps/mob-of-the-dead';
+const base = '/maps/mob-of-the-dead';
+const tabs = [
+  ['', 'Guide'],
+  ['/plane', 'Plane'],
+  ['/retriever-skulls', 'Retriever + Skulls'],
+  ['/codes', 'Codes'],
+  ['/final-step', 'Final Fight'],
+];
 
-const Nav = () => (
-  <nav className="nav" aria-label="Mob of the Dead guide navigation">
-    <ul>
-      <li><NavLink to={BASE} end>Guide</NavLink></li>
-      <li><NavLink to={`${BASE}/plane`}>Plane</NavLink></li>
-      <li><NavLink to={`${BASE}/retriever-skulls`}>Retriever + Skulls</NavLink></li>
-      <li><NavLink to={`${BASE}/codes`}>Codes</NavLink></li>
-      <li><NavLink to={`${BASE}/final-step`}>Final Fight</NavLink></li>
-      <li><NavLink to={`${BASE}/step-details`}>Step details</NavLink></li>
-    </ul>
-  </nav>
-);
+export default function Nav() {
+  const { pathname } = useLocation();
+  const row = useRef(null);
+  useEffect(() => {
+    const nav = row.current;
+    const active = nav.querySelector('[aria-current="page"]');
+    if (!active || nav.scrollWidth <= nav.clientWidth) return;
+    nav.scrollLeft += active.getBoundingClientRect().left - nav.getBoundingClientRect().left
+      - (nav.clientWidth - active.offsetWidth) / 2;
+  }, [pathname]);
 
-export default Nav;
+  return (
+    <nav className="mob-nav" aria-label="Mob of the Dead guide navigation">
+      <div className="mob-nav__rail" ref={row}>
+        {tabs.map(([path, label]) => (
+          <NavLink key={label} to={base + path} end>{label}</NavLink>
+        ))}
+      </div>
+    </nav>
+  );
+}

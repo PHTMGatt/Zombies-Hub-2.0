@@ -6,10 +6,9 @@ const CogTwo = () => (
     number="2"
     title="AA Cannon Plane"
     description="Grow the artillery-shell plant with the full three-round Blue Water + KT-4/Masamune cycle, load the AA cannon, shoot down the cargo plane, and watch where the cog lands."
-    chips={['Blue Water x3 rounds', 'KT-4 / Masamune', 'AA cannon']}
     note={{
-      label: 'Important',
-      body: 'The artillery-shell plant is not just a Blue Water plant: water it and shoot it once with the KT-4 or Masamune each round for three rounds. If the finished pod does not contain the shell, repeat the plant cycle.',
+      label: 'Shell plant',
+      body: 'The shell is a chance drop. Grow three plants at once to give yourself more chances. A missed cannon shot uses the shell.',
     }}
     steps={[
       {
@@ -18,15 +17,15 @@ const CogTwo = () => (
       },
       {
         title: 'Load the AA cannon',
-        summary: 'Take the shell to the large Anti-Aircraft gun and load it before the cargo plane makes its pass.',
+        summary: 'Load the shell into the rear of the bunker’s AA cannon. Listen for the click. The plane starts flying once the elevator wall has been Mesmerized.',
       },
       {
         title: 'Shoot down the cargo plane',
-        summary: 'Fire the AA cannon when the plane is in position, then immediately watch the falling cog.',
+        summary: 'The barrel stays fixed. Fire when the cargo plane crosses its line, then follow the smoke.',
         details: [
-          'Possible landing area: outside the bunker.',
-          'Possible landing area: Green Water side.',
-          'Possible landing area: Blue Water side near the spider cage.',
+          'Big tree outside the bunker.',
+          'Meteor behind Lab B on the Green Water side.',
+          'Back stairs to the Lab A zipline on the Blue Water side.',
         ],
       },
       {

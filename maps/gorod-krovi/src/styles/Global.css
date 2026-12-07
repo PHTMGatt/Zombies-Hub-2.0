@@ -1,61 +1,52 @@
-.gorod-module {
-  --gorod-accent: #ff704d;
-  --gorod-text: #efe5e1;
-  --gorod-muted: #c4aaa0;
+@import '@fontsource/rajdhani/latin-700.css';
 
-  position: relative;
+.map-module.gorod-module {
+  --gk-width: min(100% - 3.5rem, 72rem);
+  --gk-serif: Georgia, 'Times New Roman', serif;
+  --gk-display: 'Rajdhani', sans-serif;
+  --map-tab-accent: #cfb078;
+  --gk-brass: #e1bf83;
+  --gk-ink: #342e24;
+  --gk-muted: #5d5141;
+  --gk-paper: #e4d7b9;
+  --gk-rule: #b6a383;
+  --flat-accent: #79451c;
+  --flat-ink: #2a271f;
+  --flat-text: #4b4336;
+  --flat-line: #bbab8e;
   min-height: calc(100vh - var(--hub-nav-height));
   display: flex;
   flex-direction: column;
-  color: var(--gorod-text);
-  font-family: 'Segoe UI', sans-serif;
-  background:
-    linear-gradient(rgba(4, 4, 5, 0.38), rgba(7, 4, 4, 0.56)),
-    url('../assets/GK_BG.webp') center / cover fixed no-repeat;
-  isolation: isolate;
-}
-
-.gorod-module::before {
-  content: '';
-  position: fixed;
-  inset: var(--hub-nav-height) 0 0;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 18% 28%, rgba(140, 31, 13, 0.12), transparent 34%),
-    radial-gradient(circle at 82% 62%, rgba(219, 83, 32, 0.08), transparent 36%);
-  z-index: 0;
-}
-
-.gorod-module > * {
   position: relative;
-  z-index: 1;
+  color: #ede4ce;
+  background: radial-gradient(ellipse at 78% 12%, #3b382a, transparent 42rem), #20211c;
+  font-family: 'Segoe UI', system-ui, sans-serif;
 }
-
-/* Route content fills the column so the footer stays pinned to the bottom of short pages. */
-.gorod-module > .gorod-content {
-  flex: 1 0 auto;
-  width: 100%;
+.gorod-module .gorod-content { flex: 1 0 auto; width: var(--gk-width); margin: 0 auto; }
+.gorod-module .gorod-content > :not(.guide-back-to-step) { margin: clamp(1.15rem, 2.5vw, 2.1rem) 0 2.5rem; }
+.gorod-module .gorod-content > .guide-back-to-step { margin: .8rem 0 -.5rem; color: var(--gk-brass); border-radius: 2px; }
+.gorod-module :is(button, select) { font-family: inherit; }
+.gorod-module :is(a, button, select):focus-visible { outline: 3px solid #cb591c; outline-offset: 2px; }
+.gk-paper, .gorod-module .gorod-step-details {
+  background: linear-gradient(110deg, #ede3c9, #dfd2b2);
+  color: var(--gk-ink);
+  border: 1px solid #c0ad86;
+  box-shadow: 0 4px 0 -2px #8b7a5c, 0 10px 24px #12120d40;
 }
-
-.gorod-module .glass-card {
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  border-radius: 1rem;
-  background: rgba(8, 7, 7, 0.62);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
-}
-
-.gorod-module a {
+.gk-paper { padding: clamp(1.05rem, 2.5vw, 2rem); }
+.gorod-module .gk-paper .gk-label, .gorod-module .gorod-step-details .gk-label { color: #76502c; }
+.gorod-module .gk-sheet-head h2, .gorod-module .gorod-step-details .step-details__title {
+  margin: .22rem 0 .5rem;
   color: inherit;
+  font: 700 clamp(1.85rem, 3.45vw, 3.25rem)/1.08 var(--gk-serif);
+  letter-spacing: -.052em;
 }
-
-.gorod-module button,
-.gorod-module select {
-  font-family: inherit;
-}
-
-@media (max-width: 720px) {
-  .gorod-module {
-    background-attachment: scroll;
-  }
-}
+.gk-sheet-head > p:not(.gk-label) { max-width: 65ch; margin: .55rem 0 0; line-height: 1.5; }
+.gorod-module .gorod-step-details { padding: clamp(1rem, 2.5vw, 2rem); }
+.gorod-module .step-details { margin: 0; padding: 0; width: min(100%, 52rem); line-height: 1.5; }
+.gorod-module .gorod-step-details > div + div { margin-top: 2rem; }
+.gorod-module .step-details__warn { background: #ead8af; padding: .4rem .8rem; border-left: 3px solid #94582a; }
+.gorod-module .step-details__warn strong { color: #70431e; }
+.gorod-module .step-details__step h3 { font-family: var(--gk-serif); }
+.gorod-module .step-details__step { scroll-margin-top: calc(var(--hub-pin-height) + .8rem); }
+@media (max-width: 720px) { .map-module.gorod-module { --gk-width: calc(100% - 1.5rem); } }

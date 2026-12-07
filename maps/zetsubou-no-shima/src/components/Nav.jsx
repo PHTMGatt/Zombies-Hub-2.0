@@ -2,20 +2,15 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import '../styles/Nav.css';
 
-const BASE = '/maps/zetsubou-no-shima';
+const base = '/maps/zetsubou-no-shima';
+const tabs = [['', 'Overview'], ['prerequisites', 'Prerequisites'], ['skull', 'Skull of Nan Sapwe'], ['reveal-blueprint', 'Reveal Blueprint'], ['cogs', 'Cogs'], ['buildables', 'Buildables'], ['elevator-battle', 'Boss Fight']];
 
-const Nav = ({ isOpen }) => {
+export default function Nav() {
   return (
-    <nav className={`zets-nav ${isOpen ? 'open' : ''}`} aria-label="Zetsubou No Shima guide navigation">
-      <NavLink to={BASE} end>Overview</NavLink>
-      <NavLink to={`${BASE}/prerequisites`}>Prerequisites</NavLink>
-      <NavLink to={`${BASE}/reveal-blueprint`}>Reveal Blueprint</NavLink>
-      <NavLink to={`${BASE}/cogs`}>Cogs</NavLink>
-      <NavLink to={`${BASE}/elevator-battle`}>Boss Fight</NavLink>
-      <NavLink to={`${BASE}/buildables`}>Buildables</NavLink>
-      <NavLink to={`${BASE}/step-details`}>Step details</NavLink>
-    </nav>
+    <div className="zets-nav-wrap">
+      <nav className="zets-nav" aria-label="Zetsubou No Shima guide navigation">
+        {tabs.map(([path, name]) => <NavLink key={name} to={path ? `${base}/${path}` : base} end={!path}>{name}</NavLink>)}
+      </nav>
+    </div>
   );
-};
-
-export default Nav;
+}

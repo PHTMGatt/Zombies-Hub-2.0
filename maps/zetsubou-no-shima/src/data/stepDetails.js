@@ -99,7 +99,7 @@ const zetsGuideSteps = [
   {
     id: 'masamune',
     title: 'Upgrade to the Masamune',
-    goal: 'Gather the upgrade ingredients, then build the Masamune at the KT-4 workbench.',
+    goal: 'Gather the upgrade ingredients, then upgrade at the second bench beside the KT-4 bench.',
     checklist: [{ k: 'Rainbow-water plant', v: 'Hidden underwater wall: seed + rainbow water' }, { k: 'Giant Spider fang', v: 'From its mouth, before you leave' }, { k: 'Divinium vial', v: 'Electrified shield at the Lab B cage (after all Trials)' }, 'Masamune built'],
     refs: [{ type: 'facts', items: [
       { k: 'Divinium vial', v: 'Melee the Lab B cage panel with the electrified shield · ride the cage down into the swamp · vial is on a skeleton' },

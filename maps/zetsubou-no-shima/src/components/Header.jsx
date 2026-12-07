@@ -1,38 +1,21 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useLocation } from 'react-router-dom';
 import Nav from './Nav';
 import '../styles/Header.css';
 
-const Header = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
+export default function Header() {
   const { pathname } = useLocation();
-
-  // Picking a page closes the menu.
-  useEffect(() => setMenuOpen(false), [pathname]);
-
+  const overview = pathname.replace(/\/$/, '') === '/maps/zetsubou-no-shima';
   return (
-    <header className="zets-header">
-      <div className="zets-header-content">
-        <div className="zets-header-identity">
-          <h1 className="zets-header-title">Zetsubou No Shima</h1>
-          <p className="zets-header-subtitle">Seeds of Doubt</p>
+    <>
+      <header className={`zets-header ${overview ? 'zets-header--overview' : ''}`}>
+        <div className="island-frame zets-header-content">
+          <p className="island-label">Black Ops III <span>/</span> Eclipse</p>
+          <h1 className="zets-header-title">Zetsubou <span>No Shima</span></h1>
+          <p className="zets-header-subtitle">Division 9 research facility</p>
         </div>
-
-        <button
-          type="button"
-          className="zets-nav-toggle"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-expanded={menuOpen}
-          aria-label="Toggle Zetsubou guide navigation"
-        >
-          <span aria-hidden="true">☰</span>
-          <span className="toggle-label">{menuOpen ? 'Close' : 'Guide Menu'}</span>
-        </button>
-      </div>
-
-      <Nav isOpen={menuOpen} />
-    </header>
+      </header>
+      <Nav />
+    </>
   );
-};
-
-export default Header;
+}

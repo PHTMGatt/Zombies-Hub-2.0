@@ -1,3 +1,5 @@
+export const prisonerNumbers = ['101', '386', '872', '481'];
+
 export const mobPrerequisites = [
   'You can complete the quest up to the final step solo, but the full Easter Egg requires at least two players.',
   'In a two- or three-player game, one player must be Weasel for the final bridge showdown.',
@@ -6,6 +8,7 @@ export const mobPrerequisites = [
 
 export const mobRun = [
   {
+    id: 'key',
     title: "Get the Warden's Key",
     summary: 'Locate the key above either the Cafeteria entrance or the Warden’s Office, then use Afterlife to lower it.',
     details: [
@@ -15,6 +18,7 @@ export const mobRun = [
     ],
   },
   {
+    id: 'plane',
     title: 'Build the Plane',
     summary: 'Collect the five Icarus parts, place them on the rooftop plane, then fly to the Golden Gate Bridge for the first time.',
     details: [
@@ -27,6 +31,7 @@ export const mobRun = [
     ],
   },
   {
+    id: 'trip-1',
     title: 'First Bridge Trip',
     summary: 'Take the completed plane to the Golden Gate Bridge, use Pack-a-Punch if needed, then return to Alcatraz on the electric chairs.',
     details: [
@@ -35,6 +40,7 @@ export const mobRun = [
     ],
   },
   {
+    id: 'retriever',
     title: "Refuel + Unlock Hell's Retriever",
     summary: 'Collect the five fuel cans while feeding all three Cerberus heads with six zombie souls each.',
     details: [
@@ -44,6 +50,7 @@ export const mobRun = [
     ],
   },
   {
+    id: 'trip-2',
     title: 'Second Bridge Trip',
     summary: 'Refuel the plane, make the second bridge round-trip, then return to Alcatraz and prepare fuel for trip three.',
     details: [
@@ -52,6 +59,7 @@ export const mobRun = [
     ],
   },
   {
+    id: 'skulls',
     title: 'Collect the Five Blue Skulls',
     summary: "Use Hell's Retriever to collect all five hidden skulls and spawn the free Blundergat in the Warden's Office.",
     details: [
@@ -64,6 +72,7 @@ export const mobRun = [
     ],
   },
   {
+    id: 'spoon',
     title: 'Collect the Required Spoons',
     summary: "Use Hell's Retriever on the poster outside the Warden's Office, shock the hidden spoon in Afterlife, then retrieve the cafeteria spoon.",
     details: [
@@ -74,6 +83,7 @@ export const mobRun = [
     ],
   },
   {
+    id: 'trip-3',
     title: 'Third Bridge Trip',
     summary: 'Refuel the plane and complete the third bridge round-trip. The Citadel number panel can now unlock the final story sequence.',
     details: [
@@ -81,6 +91,7 @@ export const mobRun = [
     ],
   },
   {
+    id: 'codes',
     title: 'Enter the Afterlife Codes',
     summary: 'In Afterlife, enter all four prisoner numbers: 101, 386, 872, and 481. They do not need to be entered in a specific order.',
     details: [
@@ -90,6 +101,7 @@ export const mobRun = [
     ],
   },
   {
+    id: 'audio',
     title: 'Follow the Audio Trail',
     summary: 'Collect all five headphone pickups in order from the Citadel Tunnels toward the rooftop, listening to each recording before the next appears.',
     details: [
@@ -101,6 +113,7 @@ export const mobRun = [
     ],
   },
   {
+    id: 'flight',
     title: 'Final Afterlife Flight',
     summary: 'Enter Afterlife and interact with the rooftop plane. It does not need fuel; the team is transported to the bridge in Afterlife.',
     details: [
@@ -110,6 +123,7 @@ export const mobRun = [
     ],
   },
   {
+    id: 'showdown',
     title: 'Break or Continue the Cycle',
     summary: 'The final fight is Weasel versus the other mobsters. Weasel wins by killing the others; the others win by killing Weasel.',
     details: [

@@ -1,20 +1,20 @@
 import React from 'react';
 import Nav from './Nav';
-import bannerSrc from '../assets/images/mob-banner.webp';
+import island from '../../../../apps/hub/src/assets/images/Featured/MOTD.webp';
 import '../styles/Header.css';
 
-const Header = () => (
-  <header className="mob-header">
-    <img src={bannerSrc} alt="" aria-hidden="true" className="header-bg" />
-
-    <div className="header-content">
-      <div className="mob-header__identity">
-        <h1>Mob of the Dead</h1>
-        <small>Pop Goes the Weasel</small>
+export default function Header() {
+  return (
+    <header className="mob-header">
+      <div className="mob-mast">
+        <img className="mob-mast__island" src={island} alt="" />
+        <div className="mob-mast__inner">
+          <p className="mob-mast__location">Black Ops II <span>/</span> Alcatraz Island</p>
+          <h1>Mob of the Dead</h1>
+          <p className="mob-mast__quest">Pop Goes the Weasel</p>
+        </div>
       </div>
       <Nav />
-    </div>
-  </header>
-);
-
-export default Header;
+    </header>
+  );
+}

@@ -1,46 +1,16 @@
 import React from 'react';
-import {
-  GuideHero,
-  GuideSection,
-  GuideStepList,
-  GuideStepCard,
-  GuideCallout,
-  GuideChip,
-} from '../../../../shared/ui/GuideLayout';
+import { Link } from 'react-router-dom';
+import { BASE, FieldPhoto, FieldTitle } from '../components/IslandField';
 
-const RevealBlueprint = () => (
-  <div className="zets-detail-page">
-    <GuideHero
-      kicker="Zetsubou No Shima"
-      title="Reveal the Elevator Quest"
-      description="Use the Skull of Nan Sapwe to expose the hidden blueprint and elevator machinery before you start hunting the three cogs."
-    >
-      <GuideChip>Skull of Nan Sapwe</GuideChip>
-      <GuideChip>Mesmerize</GuideChip>
-      <GuideChip>3-cog objective</GuideChip>
-    </GuideHero>
-
-    <GuideCallout label="You are ready when" tone="info" className="zets-detail-note">
-      The concealed elevator machinery is visible and the panel shows three missing cog positions. At that point the three cog routes are your next objective.
-    </GuideCallout>
-
-    <GuideSection kicker="Quest Trigger" title="Reveal it in two moves">
-      <GuideStepList>
-        <GuideStepCard
-          step={1}
-          label="Mesmerize"
-          title="Reveal the blueprint"
-          summary="Use the Skull of Nan Sapwe on the hidden/torn blueprint in the bunker area to expose the quest information."
-        />
-        <GuideStepCard
-          step={2}
-          label="Mesmerize"
-          title="Reveal the elevator machinery"
-          summary="Use Mesmerize again on the concealed wall/panel by the elevator so the broken machinery and three missing cog slots are exposed."
-        />
-      </GuideStepList>
-    </GuideSection>
-  </div>
-);
-
-export default RevealBlueprint;
+export default function RevealBlueprint() {
+  return (
+    <div className="zets-detail-page island-frame island-support">
+      <FieldTitle label="Skull of Nan Sapwe · Mesmerize" title="Reveal the Elevator Quest">Use the Skull on these two targets in order. The cargo plane begins flying once the elevator wall opens.</FieldTitle>
+      <div className="island-blueprint">
+        <section><h3>1. Reveal the torn blueprint</h3><p>In the bunker’s Living Quarters, face the torn paper across from the purple water. Hold Mesmerize until the missing half appears.</p><FieldPhoto file="elevator-poster" caption="Torn paper on the Living Quarters wall." /></section>
+        <section><h3>2. Open the machinery room</h3><p>Mesmerize the wall left of the dead elevator, across from the AA platform door. The generator inside has three empty cog positions.</p><FieldPhoto file="elevator-wall" caption="Concealed wall beside the bunker elevator." /></section>
+      </div>
+      <Link className="island-text-link" to={`${BASE}/cogs`}>Find the three cogs →</Link>
+    </div>
+  );
+}

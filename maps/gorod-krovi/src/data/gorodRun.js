@@ -130,31 +130,50 @@ export const gorodChallenges = [
     title: 'Gersh Orb',
     objective: 'Find the floating orb, damage it, follow its teleports, and repeat until it returns to Dragon Command.',
     tip: 'The Pack-a-Punched Ray Gun Mark 3 makes the repeated damage windows much easier.',
+    rules: [
+      'Gersh: the orb hums and takes Pack-a-Punched damage, 3 times. About 2 minutes with no damage fails it.',
+    ],
   },
   {
     title: 'Bomb Sequence',
     objective: 'Watch the Dragon Command screen, memorize the flashed location order, then disable every terminal in that same order.',
     tip: 'Write or screenshot the sequence before leaving Dragon Command if needed.',
+    rules: [
+      'Bombs: the SLOW flash order is the real one. 3 minutes solo, 2 in co-op; failing downs everyone outside the safe zones.',
+      'Bombs in co-op: wait 2-3 seconds between defuses.',
+    ],
   },
   {
     title: 'Mangler Escort',
     objective: 'Find the green-eyed Mangler, break the correct shoulder armor, then walk him onto the Dragon Command circle without killing him.',
     tip: 'Use a normal un-Pack-a-Punched bullet weapon for the shoulder shot and keep stray bullets away from the Mangler afterward.',
+    rules: [
+      'Mangler escort: no Monkey Bombs or Turned.',
+    ],
   },
   {
     title: 'Valkyrie Escort',
     objective: 'Find the injured Valkyrie at the back of spawn and stay with it while it travels toward Dragon Command.',
     tip: 'Avoid Widow’s Wine and Electric Cherry effects near the drone because accidental damage can fail the challenge.',
+    rules: [
+      'Valkyrie escort: one shotgun hit kills it. Open a 3rd-floor debris path first.',
+    ],
   },
   {
     title: 'Groph Module Drop',
     objective: 'Go to the location called out on screen, defend the Groph Module, then use the Gauntlet Whelp to collect its drop and return it to S.O.P.H.I.A.',
     tip: 'The called-out module can be at Dragon Command, Tank Factory, or Supply Depot.',
+    rules: [
+      'Groph drop: the Gauntlet must be charged. Solo: no zombies spawn inside the map during the defence.',
+    ],
   },
   {
     title: 'Group 935 Challenge',
     objective: 'Take the keycard to the Hatchery computer, survive the Mangler lockdown while the download completes, retrieve the keycard, and return it to S.O.P.H.I.A.',
     tip: 'This challenge always comes last after the other five are complete.',
+    rules: [
+      'Group 935: every player must press the Hatchery terminal. Kill all but one Mangler and train it until the download ends.',
+    ],
   },
 ];
 

@@ -1,246 +1,31 @@
-.gorod-valve-page {
-  --guide-accent: #ff704d;
-  --guide-accent-soft: rgba(183, 47, 21, 0.18);
-  --guide-panel: rgba(13, 8, 7, 0.8);
-  --guide-panel-strong: rgba(10, 6, 5, 0.95);
-  --guide-border: rgba(255, 112, 77, 0.2);
-  --guide-text: #fff4ee;
-  --guide-muted: #d5bbb1;
+.gorod-valve-page > .gk-sheet-head { margin-bottom: 1.35rem; }
+.gorod-valve-page .gk-sheet-head h2 { color: #f6ead0; }
+.gorod-valve-workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: clamp(1rem, 2.3vw, 2rem); }
+.gorod-valve-tool { min-width: 0; border: 1px solid #847958; background: #303229; box-shadow: inset 0 0 0 4px #24251d; padding: clamp(1rem, 2.2vw, 1.55rem); color: #f3e8ce; }
+.gorod-valve-controls { margin-bottom: 1rem; }
+.gorod-valve-fields { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.gorod-valve-fields label { display: grid; gap: .42rem; min-width: 0; }
+.gorod-valve-fields label > span { font: 700 1.04rem/1.2 var(--gk-display); color: #dfc791; letter-spacing: .02em; }
+.gorod-valve-fields select { width: 100%; min-width: 0; min-height: 46px; border: 1px solid #a29471; border-radius: 1px; background: #e2d7ba; color: #29271e; padding-inline: .5rem; font-size: 1rem; }
+.gorod-valve-reset { min-height: 44px; margin-top: .4rem; padding: 0 .3rem; color: #f0d6a2; background: transparent; border: 0; text-decoration: underline; text-underline-offset: .17em; cursor: pointer; }
+.gorod-valve-empty, .gorod-valve-solution { padding: 1.05rem; color: #daceab; background: #20261f; border: 1px solid #67684c; }
+.gorod-valve-empty { min-height: 126px; display: grid; align-content: center; gap: .36rem; }
+.gorod-valve-empty strong, .gorod-valve-solution__header strong { color: #f4e5c2; font: 700 1.22rem/1.25 var(--gk-serif); }
+.gorod-valve-solution__header { display: grid; gap: .25rem; padding-bottom: .8rem; }
+.gorod-valve-solution__header > span { color: #ced59e; font: 700 .85rem var(--gk-display); letter-spacing: .11em; text-transform: uppercase; }
+.gorod-valve-setting { display: grid; grid-template-columns: 1.45rem 1fr 2rem; gap: .65rem; align-items: center; border-top: 1px solid #505a42; padding: .55rem 0; }
+.gorod-valve-setting__number { color: #b5b89a; font: 700 .9rem var(--gk-display); }
+.gorod-valve-setting__location { color: #efe1c1; font-weight: 700; }
+.gorod-valve-setting__location small { display: block; color: #c0c2ac; font-size: .92rem; font-weight: 400; line-height: 1.34; }
+.gorod-valve-setting > strong { display: grid; place-items: center; height: 2.3rem; color: #f1f2c2; background: #39442f; border: 1px solid #889169; font: 700 1.55rem var(--gk-display); }
+.gorod-valve-map-wrap { min-width: 0; background: var(--gk-paper); color: var(--gk-ink); border: 1px solid #b4a57f; }
+.gorod-module .gorod-plan-link { display: block; position: relative; color: #efdcb1; }
+.gorod-valve-map { width: 100%; height: auto; display: block; }
+.gorod-plan-link span { position: absolute; right: .45rem; bottom: .4rem; padding: .25rem .48rem; font: 700 .85rem var(--gk-display); background: #24241d; border: 1px solid #af9869; }
+.gorod-generator { padding: 1rem 1.2rem 1.2rem; }
+.gorod-generator h3 { margin: 0; font: 700 1.45rem var(--gk-serif); letter-spacing: -.025em; }
+.gorod-generator p { margin: .45rem 0 0; line-height: 1.45; }
+@media (max-width: 800px) { .gorod-valve-workspace { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 560px) { .gorod-valve-fields { grid-template-columns: 1fr; } }
 
-  width: min(100% - 2rem, 1120px);
-  margin: 0 auto;
-  padding: 3rem 0 5rem;
-}
-
-.gorod-valve-page .zh-guide-hero {
-  background:
-    linear-gradient(135deg, rgba(161, 40, 18, 0.25), transparent 44%),
-    rgba(11, 7, 6, 0.84);
-}
-
-.gorod-valve-note {
-  width: min(100%, 940px);
-  margin: -0.6rem auto 2rem;
-  box-sizing: border-box;
-}
-
-.gorod-valve-workspace {
-  padding: 1rem;
-  border: 1px solid rgba(255, 112, 77, 0.17);
-  border-radius: 18px;
-  background:
-    linear-gradient(135deg, rgba(148, 37, 16, 0.12), transparent 45%),
-    rgba(8, 6, 5, 0.84);
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.34);
-}
-
-.gorod-valve-map-wrap {
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 14px;
-  background: rgba(0, 0, 0, 0.3);
-}
-
-.gorod-valve-map {
-  display: block;
-  width: 100%;
-  max-height: 520px;
-  object-fit: contain;
-}
-
-.gorod-valve-controls {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 0.8rem;
-  margin-top: 1rem;
-}
-
-.gorod-valve-fields {
-  flex: 1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.8rem;
-}
-
-.gorod-valve-fields label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  color: #dfc5bb;
-  font-size: 0.8rem;
-  font-weight: 750;
-}
-
-.gorod-valve-fields select {
-  min-height: 46px;
-  width: 100%;
-  padding: 0.55rem 0.7rem;
-  color: #fff5f0;
-  font: inherit;
-  font-size: 0.9rem;
-  border: 1px solid rgba(255, 112, 77, 0.24);
-  border-radius: 10px;
-  outline: none;
-  background: rgba(8, 7, 7, 0.94);
-}
-
-.gorod-valve-fields select:focus {
-  border-color: rgba(255, 133, 98, 0.65);
-  box-shadow: 0 0 0 3px rgba(255, 112, 77, 0.4);
-}
-
-.gorod-valve-reset {
-  min-height: 46px;
-  padding: 0.55rem 0.95rem;
-  color: #e4c6bb;
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 750;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 10px;
-  background: rgba(25, 14, 11, 0.72);
-  cursor: pointer;
-}
-
-.gorod-valve-reset:hover {
-  color: #fff;
-  border-color: rgba(255, 112, 77, 0.3);
-}
-
-.gorod-valve-empty,
-.gorod-valve-solution {
-  margin-top: 1rem;
-  padding: 1rem;
-  border: 1px solid rgba(255, 112, 77, 0.14);
-  border-radius: 14px;
-  background: rgba(5, 5, 5, 0.54);
-}
-
-.gorod-valve-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.2rem;
-  color: #bea79e;
-  text-align: center;
-}
-
-.gorod-valve-empty strong {
-  color: #f4ded5;
-}
-
-.gorod-valve-empty.is-error {
-  border-color: rgba(255, 173, 75, 0.23);
-}
-
-.gorod-valve-solution__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.8rem;
-  color: #be9c90;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.gorod-valve-solution__header strong {
-  color: #ffae8b;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.gorod-valve-setting-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.55rem;
-}
-
-.gorod-valve-setting {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 0.55rem;
-  min-height: 54px;
-  padding: 0.55rem 0.65rem;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 10px;
-  background: rgba(13, 8, 7, 0.8);
-}
-
-.gorod-valve-setting__number {
-  width: 26px;
-  height: 26px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #1c0904;
-  font-size: 0.72rem;
-  font-weight: 900;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #ffb28d, #ff6742);
-}
-
-.gorod-valve-setting__location {
-  color: #f1e2db;
-  font-size: 0.86rem;
-  font-weight: 700;
-}
-
-.gorod-valve-setting__location small {
-  display: block;
-  margin-top: 0.1rem;
-  color: #c4aaa0;
-  font-size: 0.74rem;
-  font-weight: 500;
-  line-height: 1.3;
-}
-
-.gorod-valve-setting strong {
-  min-width: 28px;
-  color: #ffb28d;
-  font-size: 1.05rem;
-  text-align: center;
-}
-
-.gorod-valve-message {
-  margin: 0;
-  color: #ead9d2;
-  text-align: center;
-}
-
-@media (max-width: 760px) {
-  .gorod-valve-page {
-    width: min(100% - 1rem, 720px);
-    padding: 1.75rem 0 3rem;
-  }
-
-  .gorod-valve-controls {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .gorod-valve-setting-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 520px) {
-  .gorod-valve-fields,
-  .gorod-valve-setting-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .gorod-valve-solution__header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-/* Inside the guide step the tool sits in a narrower column: let the settings reflow by width, not viewport. */
-.gorod-valve-tool.is-compact .gorod-valve-setting-grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
-}
+.gorod-valve-whistle { margin: .8rem 0 0; color: #d8ceb1; font-size: .94rem; line-height: 1.44; }

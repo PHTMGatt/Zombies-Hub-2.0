@@ -1,8 +1,3 @@
-/*
- * Seeds of Doubt, main guide: a FLAT list (Bryen, 2026-11-16). Each step is { id, title, goal, links }: number, title, one
- * short line, small links. Warnings, how-to lines, task lines and reference lists moved to the Step details tab
- * (stepDetails.js, section #step-N). Facts come only from zetsRun.js and zetsGear.js (test-guarded).
- */
 const BASE = '/maps/zetsubou-no-shima';
 const DETAILS = `${BASE}/step-details`;
 
@@ -11,67 +6,67 @@ const zetsGuideSteps = [
     id: 'trials',
     title: 'Three Trials each',
     goal: 'Every player completes all three of their own Trials from the challenge tablets near spawn.',
-    links: [{ to: DETAILS, section: 'step-1', label: 'Step details' }],
+    links: [{ to: DETAILS, section: 'step-1', label: 'Trial requirements' }],
   },
   {
     id: 'skulls',
     title: 'Clean the four skulls',
     goal: 'Match each skull to its symbol pedestal, defend it until clean, return it. Repeat four times.',
-    links: [{ to: DETAILS, section: 'step-2', label: 'Step details' }],
+    links: [{ to: `${BASE}/skull`, section: 'skulls', label: 'Skull guide' }, { to: DETAILS, section: 'step-2', label: 'Ritual sequence' }],
   },
   {
     id: 'bunker',
     title: 'Bunker + Pack-a-Punch',
     goal: 'Power both labs with green and blue water, open the bunker, survive the lockdown, take the three parts.',
-    links: [{ to: `${BASE}/buildables`, label: 'Buildables' }, { to: DETAILS, section: 'step-3', label: 'Step details' }],
+    links: [{ to: `${BASE}/buildables`, section: 'shield', label: 'Buildables' }, { to: DETAILS, section: 'step-3', label: 'Power and valves' }],
   },
   {
     id: 'kt4',
     title: 'Build the KT-4',
     goal: 'Collect the three parts, then build the KT-4 at its workbench.',
-    links: [{ to: `${BASE}/buildables`, label: 'Buildables' }, { to: DETAILS, section: 'step-4', label: 'Step details' }],
+    links: [{ to: `${BASE}/buildables`, section: 'kt4', label: 'Buildables' }, { to: DETAILS, section: 'step-4', label: 'KT-4 ingredients' }],
   },
   {
     id: 'reveal',
     title: 'Reveal the elevator',
     goal: 'Mesmerize the hidden blueprint and the concealed elevator panel with the Skull of Nan Sapwe.',
-    links: [{ to: `${BASE}/reveal-blueprint`, label: 'Reveal Blueprint' }, { to: DETAILS, section: 'step-5', label: 'Step details' }],
+    links: [{ to: `${BASE}/reveal-blueprint`, label: 'Reveal Blueprint' }, { to: DETAILS, section: 'step-5', label: 'Mesmerize targets' }],
   },
   {
     id: 'masamune',
     title: 'Upgrade to the Masamune',
-    goal: 'Gather the upgrade ingredients, then build the Masamune at the KT-4 workbench.',
-    links: [{ to: `${BASE}/buildables`, label: 'Buildables' }, { to: DETAILS, section: 'step-6', label: 'Step details' }],
+    goal: 'Gather the upgrade ingredients, then upgrade at the second bench beside the KT-4 bench.',
+    links: [{ to: `${BASE}/buildables`, section: 'masamune', label: 'Buildables' }, { to: DETAILS, section: 'step-6', label: 'Rainbow water and cage' }],
   },
   {
     id: 'cog-1',
     title: 'Cog 1 — Anywhere But Here!',
     goal: 'With the elevator quest active, use Anywhere But Here! to reach the hidden room and take the cog.',
-    links: [{ to: `${BASE}/cogs/1`, label: 'Cog 1 details' }, { to: DETAILS, section: 'step-7', label: 'Step details' }],
+    links: [{ to: `${BASE}/cogs/1`, label: 'Cog 1 details' }, { to: DETAILS, section: 'step-7', label: 'Room and exit' }],
   },
   {
     id: 'cog-2',
     title: 'Cog 2 — AA Cannon',
     goal: 'Grow an artillery shell, fire the AA cannon at the cargo plane, find the cog where it lands.',
-    links: [{ to: `${BASE}/cogs/2`, label: 'Cog 2 details' }, { to: DETAILS, section: 'step-8', label: 'Step details' }],
+    links: [{ to: `${BASE}/cogs/2`, label: 'Cog 2 details' }, { to: DETAILS, section: 'step-8', label: 'Shell and smoke trails' }],
   },
   {
     id: 'cog-3',
     title: 'Cog 3 — Zipline',
     goal: 'Charge the shield with the challenge lightning, electrify the zipline panel, drop onto the hidden dock.',
-    links: [{ to: `${BASE}/cogs/3`, label: 'Cog 3 details' }, { to: DETAILS, section: 'step-9', label: 'Step details' }],
+    links: [{ to: `${BASE}/cogs/3`, label: 'Cog 3 details' }, { to: DETAILS, section: 'step-9', label: 'Solo and co-op timing' }],
   },
   {
     id: 'elevator',
     title: 'Open the elevator',
     goal: 'Install all three cogs, put on a fresh gas mask, then descend to the boss arena.',
-    links: [{ to: DETAILS, section: 'step-10', label: 'Step details' }],
+    links: [{ to: DETAILS, section: 'step-10', label: 'Descent loadout' }],
   },
   {
     id: 'thrasher',
     title: 'Defeat the Giant Thrasher',
     goal: 'Masamune the vine spores, keep moving, and damage the boss whenever its weak point opens.',
-    links: [{ to: `${BASE}/elevator-battle`, label: 'Boss Fight' }, { to: DETAILS, section: 'step-11', label: 'Step details' }],
+    links: [{ to: `${BASE}/elevator-battle`, label: 'Boss Fight' }, { to: DETAILS, section: 'step-11', label: 'Damage cycle' }],
   },
 ];
 

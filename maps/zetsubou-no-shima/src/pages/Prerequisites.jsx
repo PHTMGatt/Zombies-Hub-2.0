@@ -1,51 +1,25 @@
 import React from 'react';
-import {
-  GuideHero,
-  GuideSection,
-  GuideCallout,
-  GuideChip,
-} from '../../../../shared/ui/GuideLayout';
+import { Link } from 'react-router-dom';
+import { BASE, FieldPhoto, FieldTitle, PlantCycles } from '../components/IslandField';
 
 const setup = [
-  ['Anywhere But Here!', 'Bring this GobbleGum into the game. It is required for the hidden-room cog.'],
-  ['All three Trials — every player', 'Each player must complete their own three challenge tablets during setup; everyone finishing their Trials also unlocks the lightning used for the electrified-shield cog step.'],
-  ['Skull of Nan Sapwe', 'Clean all four skulls and finish the Keeper encounter so Mesmerize is available for hidden quest objects.'],
-  ['KT-4 → Masamune', 'Build the KT-4, then complete the upgrade ingredients before the elevator/boss stretch.'],
-  ['Zombie Shield', 'Build it during setup and keep a usable shield for the electrified zipline cog.'],
-  ['Gas Mask', 'Build one during setup and replace it with a fresh mask before the elevator descent.'],
-  ['Bucket + Seeds', 'Keep the bucket and seeds moving through the colored-water plant steps instead of leaving them until the end.'],
+  ['Anywhere But Here!', 'Equip the GobbleGum before the match. One player needs it to reach the hidden-room cog.', 'cogs/1'],
+  ['All three Trials — every player', 'Each player must complete their own three challenge tablets to unlock lightning at the altar.', 'skull#trials'],
+  ['Skull of Nan Sapwe', 'Clean all four skulls and finish the Keeper encounter to unlock Mesmerize.', 'skull#skulls'],
+  ['KT-4 → Masamune', 'Build the KT-4 for plant growth. Finish its upgrade before the elevator descent.', 'buildables#kt4'],
+  ['Zombie Shield', 'Build the shield during setup and keep it intact for the electrified zipline.', 'buildables#shield'],
+  ['Gas Mask', 'Build a mask and replace it before the descent. Each rider needs a fresh one.', 'buildables#gas-mask'],
+  ['Bucket + seeds', 'Grab a bucket and at least two seeds for the blue-water shell plant and the rainbow-water upgrade.', 'buildables#masamune'],
 ];
 
-const Prerequisites = () => (
-  <div className="zets-detail-page">
-    <GuideHero
-      kicker="Zetsubou No Shima"
-      title="Setup Checklist"
-      description="The things that can stall Seeds of Doubt later if you ignore them during the early rounds."
-    >
-      <GuideChip>Anywhere But Here!</GuideChip>
-      <GuideChip>3 Trials / player</GuideChip>
-      <GuideChip>KT-4 / Masamune</GuideChip>
-    </GuideHero>
-
-    <GuideCallout label="Run philosophy" tone="info" className="zets-detail-note">
-      Do these alongside power, Pack-a-Punch, and skull setup. The goal is to arrive at the three-cog stage with every player’s Trials complete and the specialist, shield, gas mask, and Masamune progression already handled.
-    </GuideCallout>
-
-    <GuideSection kicker="Checklist" title="Have these covered before the endgame">
-      <div className="zets-checklist-grid">
-        {setup.map(([title, body], index) => (
-          <article className="zets-detail-card" key={title}>
-            <span className="zets-detail-number">{String(index + 1).padStart(2, '0')}</span>
-            <div>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </div>
-          </article>
-        ))}
+export default function Prerequisites() {
+  return (
+    <div className="zets-detail-page island-frame island-support">
+      <FieldTitle label="Before the descent" title="Setup Checklist">Work on the challenge tablets and gear as you restore power and open Pack-a-Punch.</FieldTitle>
+      <div className="island-detail-columns">
+        <dl className="island-checklist">{setup.map(([title, body, path]) => <div key={title}><dt><Link to={`${BASE}/${path}`}>{title} →</Link></dt><dd>{body}</dd></div>)}</dl>
+        <aside><FieldPhoto file="trial-of-the-ancients" caption="Read your challenge tablets at the Trials altar near spawn." /><PlantCycles /></aside>
       </div>
-    </GuideSection>
-  </div>
-);
-
-export default Prerequisites;
+    </div>
+  );
+}

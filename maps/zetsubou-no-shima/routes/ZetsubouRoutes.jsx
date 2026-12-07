@@ -1,4 +1,5 @@
 import React from 'react';
+import '@fontsource/rajdhani/latin-700.css';
 import NotFound from '../../../shared/ui/NotFound';
 import { Route, Routes } from 'react-router-dom';
 import Header from '../src/components/Header';
@@ -6,6 +7,7 @@ import Footer from '../src/components/Footer';
 import MainGuide from '../src/pages/MainGuide';
 import Prerequisites from '../src/pages/Prerequisites';
 import RevealBlueprint from '../src/pages/RevealBlueprint';
+import Skull from '../src/pages/Skull';
 import Cogs from '../src/pages/Cogs';
 import Buildables from '../src/pages/Buildables';
 import ElevatorBattle from '../src/pages/ElevatorBattle';
@@ -28,6 +30,7 @@ export default function ZetsubouRoutes() {
         <Route index element={<MainGuide />} />
         <Route path="prerequisites" element={<Prerequisites />} />
         <Route path="reveal-blueprint" element={<RevealBlueprint />} />
+        <Route path="skull" element={<Skull />} />
         <Route path="cogs" element={<Cogs />} />
         <Route path="cogs/1" element={<CogOne />} />
         <Route path="cogs/2" element={<CogTwo />} />

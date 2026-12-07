@@ -5,7 +5,6 @@ import { mobRun } from '../data/mobGuide';
 export default function Plane() {
   return (
     <MobSectionPage
-      kicker="Mob of the Dead"
       title="Plane + Bridge Trips"
       description="Build Icarus once, then use the refuel cycle to make the three required trips without digging through the rest of the quest."
       chips={["5 plane parts", '3 bridge trips', 'Afterlife setup']}
