@@ -25,10 +25,23 @@ and shorter. Facts were checked against captions and wiki text only: no video fr
 | S9 | side-ee | MaiizEdits, secret radio of all zombie songs guide (1:45) | https://www.youtube.com/watch?v=YSV-e32LmhU | 2026-12-07 |
 | S10 | side-ee | GregFPS, "The Gift" song tutorial, 3 teddy bear locations (5:45) | https://www.youtube.com/watch?v=qljon85gwaQ | 2026-12-07 |
 | S11 | side-ee | MrRoflWaffles, Revelations free perk guide (2:47) | https://www.youtube.com/watch?v=WTGTp5VJNts | 2026-12-07 |
+| S12 | side-ee | SBZ vSylent, "REVELATIONS - ALL MASKS FAST GUIDE" (5:00, 2024; same narration as S7's hat part) | https://www.youtube.com/watch?v=BA87HyIVmvw | 2026-12-07 |
+| S13 | side-ee | ANDYANATOR, "REVELATIONS - ALL MASK / HATS AND HELMETS GUIDE" (5:58, 2024) | https://www.youtube.com/watch?v=eAktv9Sp94s | 2026-12-07 |
+| S14 | side-ee | ToProForuGames - Atom, "How To Get ALL 7 Helmets/Masks/Hats EASY" (13:17, 2016) | https://www.youtube.com/watch?v=OylwFpRDyGQ | 2026-12-07 |
+| S15 | side-ee | MrRoflWaffles, Viking hat guide (2:56, 2016) | https://www.youtube.com/watch?v=3bfIgi2k4W4 | 2026-12-07 |
+| S16 | side-ee | MrRoflWaffles, Keeper hat guide (2:10, 2016) | https://www.youtube.com/watch?v=pD-poJwO9rU | 2026-12-07 |
+| S17 | side-ee | MrRoflWaffles, Knight hat guide (4:40, 2016) | https://www.youtube.com/watch?v=p3bbJDeVi64 | 2026-12-07 |
+| S18 | side-ee | MrRoflWaffles, God mask guide (5:08, 2016) | https://www.youtube.com/watch?v=94GOkgFLK7M | 2026-12-07 |
+| S19 | side-ee | Ray Pooperton III, "The ULTIMATE God Mask Guide! The TRUE STEPS! 100% Tested!" (7:14, 2017) | https://www.youtube.com/watch?v=Usig6O8itOU | 2026-12-07 |
 
 Also fetched but not used for facts: wiki "Summoning Key" and "Revelations (map)/Radios, Wisps and Audio Reels" (read
 only the radio intro). DizzyOP's Nacht radio video (tglL1R_6v6o) has no caption track. A second Lexify video
 (Tk-zzEq4lBA, "100 EE") and a NoodlesRuns solo guide (o8QKzNtblJM) were found but not pulled.
+
+Hats and helmets (added 2026-12-07, second pass): S3 was refetched from the wiki API on request (Bryen pasted the same
+page) and saved as `wiki-hats-and-helmets.txt`. S12 is word for word the hat part of S7, so S7 and S12 count as one
+source. S12 and S13 read their effect lists almost exactly as the wiki words them; effects therefore rest mostly on S3.
+S14-S18 are from 2016, before every hat was solved, and some of their counts are guesses. Captions only, no frames.
 
 ## Main Easter Egg
 
@@ -125,14 +138,57 @@ only the radio intro). DizzyOP's Nacht radio video (tglL1R_6v6o) has no caption 
 ### Chalk Easter egg (M1927 and weapon table)
 - Pink chalk on a pillar in the DE Undercroft (anti-gravity); move six chalk writings in order; unlocks the M1927 wall-buy in DE and the Nacht trade table. [S2 §Other Easter Eggs] [S7 03:21]
 
-### Hats on the Kino stage
-- Dire Wolf: anti-gravity, grenade the high hole in the Undercroft, 15 kills near the floating skull. [S3 §Dire Wolf Head] [S7 06:09]
-- Helmet of Siegfried: shoot IX-III-V on the DE clock, then headshots at four urns (DE statue hall, Origins by the Pharo, Verrückt kitchen, Kino projector room). [S3 §Helmet of Siegfried] [S7 06:39]
-- Keeper Skull: Keeper Protector gets about 30 kills, then about 7 Enslaved Keepers with a Corruption Turret (skipped if the Wolf head is unlocked). [S3 §Keeper Skull Head] [S7 07:34]
-- Margwa Head: one-shot every head of a regular, fire and void Margwa; wonder weapons void it. [S3 §Margwa Head] [S7 09:07]
-- Fury Head: about 15 Fury headshots; engine Furies do not count. [S3 §Fury Head] [S7 08:37]
-- Helmet of the King: about 50 trap kills plus shooting off the Panzer's face plate and power core. [S7 08:13]
-- Apothicon mask: during the green mist, kill set enemy counts in the acid pool (50 zombies, 10 Furies, 5 Keepers, 5 Parasites, 5 spiders, 3 Margwas). [S7 10:13]
+### Hats and helmets
+- Eight wearables: Al's Hat plus seven unlockable heads; every unlocked one sits on a mannequin on the Kino stage, Al's Hat excepted. [S3 §Intro] [S13 00:01]
+- Health and sprint bonuses show as a purple Juggernog or purple Stamin-Up on a second perk row; they stack with the real perks and take no slot. [S3 §Intro]
+- Co-op: progress is shared and every player can wear the same item. [S3 §Intro] (wiki only)
+- Al's Hat: free from the start, cosmetic only, in an upstairs cell of the Mob of the Dead cell block. [S3 §Al's Hat] [S12 04:42] [S13 00:07]
+- Al's Hat cell faces the way into Origins. [S12 04:47]
+- Dire Wolf Head: turn on low gravity in the DE Undercroft with the four plates round the pyramid. [S3 §Dire Wolf Head] [S12 00:25] [S13 00:35]
+- Dire Wolf Head: a grenade (Widow's Wine works) into the high wall hole by the Kuda wall-buy drops a wolf skull; it is the hole of the old reforged-arrow step. [S3 §Dire Wolf Head] [S12 00:14] [S13 00:23] [S14 00:50]
+- Dire Wolf Head: with low gravity on the skull floats; kill 15 zombies near it; it takes no souls while it lies on the floor. [S3 §Dire Wolf Head] [S12 00:20] [S12 00:28] [S13 00:38]
+- Dire Wolf Head: a howl confirms and the skull vanishes; mannequin at the back centre of the stage. [S3 §Dire Wolf Head] [S12 00:33] [S14 01:29]
+- Dire Wolf Head effect: longer sprint (purple Stamin-Up); hidden effect skips the Keeper Skull turret step. [S3 §Dire Wolf Head] [S12 00:06] [S13 00:14]
+- Helmet of Siegfried: shoot IX, III, V on the clock floating over the DE Corruption Engine; a bell tolls. [S3 §Helmet of Siegfried] [S12 00:43] [S13 01:02] [S15 00:08]
+- Helmet of Siegfried tip: a single-shot gun on the clock, since an automatic can register a numeral twice. [S12 00:51]
+- Helmet of Siegfried: four urns spark and become soul boxes; fill each with headshot kills, any order; each full urn gives a cue. [S3 §Helmet of Siegfried] [S12 01:02] [S13 01:15] [S15 00:31]
+- Helmet of Siegfried urns: DE stairs or hall down to the statue room; Kino projector room; Verrückt upstairs kitchen; Origins small room up the trench. [S3 §Helmet of Siegfried] [S12 01:09] [S13 01:25] [S15 01:15]
+- Helmet of Siegfried: kill close to the urn, or souls miss it. [S15 01:03]
+- Helmet of Siegfried: a horn after the fourth urn; mannequin on the right of the stage. [S3 §Helmet of Siegfried] [S12 01:25]
+- Helmet of Siegfried effect: one extra zombie hit (purple Juggernog). [S3 §Helmet of Siegfried] [S12 00:37] [S15 02:09]
+- Margwa Head: kill a regular, a fire and a void Margwa, each with one hit per head. [S3 §Margwa Head] [S12 03:10] [S13 02:13]
+- Margwa Head: any Wonder Weapon damage on a Margwa removes it from the count. [S3 §Margwa Head] [S12 03:13] [S13 02:25]
+- Margwa Head: Pack-a-Punched sniper or shotgun; Double Tap is fine; avoid shooting while every mouth is shut. [S3 §Margwa Head] [S12 03:15] [S13 02:20]
+- Margwa Head: Reel 2 of the main quest calls nine Margwas, three of each type. [S3 §Margwa Head] [S12 03:23] [S13 02:06]
+- Margwa Head: a chime; mannequin on the left of the stage, next to the Fury Head (wiki: left of the Keeper altar). [S3 §Margwa Head] [S12 03:41]
+- Margwa Head effect: half damage from Margwas, a third more damage to them, longer sprint; hidden: no damage or stun from void skulls or purple marks. [S3 §Margwa Head] [S12 02:57] [S13 01:54]
+- Fury Head: about 15 Fury headshot kills; a sniper or shotgun helps. [S3 §Fury Head] [S12 02:41] [S13 03:03]
+- Fury Head: Furies spawned by a Corruption Engine do not count. [S3 §Fury Head] (wiki only)
+- Fury Head: Wonder Weapons cannot score headshots; S14 found Wonder Weapon Fury kills never counted. [S3 §Fury Head] [S14 06:56]
+- Fury Head: the scoreboard shows whether a headshot counted. [S12 02:47] (SBZ only)
+- Fury Head: a chime; mannequin on the left of the stage. [S3 §Fury Head] [S12 02:54]
+- Fury Head effect: one extra zombie hit (purple Juggernog), a third less Fury melee damage, half again more damage to Furies. [S3 §Fury Head] [S12 02:34] [S13 02:49]
+- Keeper Skull Head: build the Summoning Altar, summon the Keeper Protector and let it get about 30 kills; a chime. [S3 §Keeper Skull Head] [S12 01:37] [S13 03:40]
+- Keeper Skull Head: then kill about seven Enslaved Keepers with a Corruption Turret, a step skipped if the Dire Wolf Head is unlocked. [S3 §Keeper Skull Head] [S12 01:46] [S13 03:56]
+- Keeper Skull Head: 2016 guides tied it to the Wolf Head and found the order free (Protector kills first, Wolf later). [S14 08:54] [S15 02:27] [S18 04:24]
+- Keeper Skull Head: mannequin at the back centre, right of the Dire Wolf Head. [S3 §Keeper Skull Head] [S12 01:51] [S16 01:19]
+- Keeper Skull Head effect: one extra zombie hit (purple Juggernog), half damage from Enslaved Keepers, a third more to them, Protector lasts 30 s more. [S3 §Keeper Skull Head] [S12 01:28] [S13 03:27]
+- Helmet of the King: about 50 trap kills (Verrückt electric trap or Origins flogger). [S3 §Helmet of the King] [S12 02:19] [S13 04:44]
+- Helmet of the King: destroy a Panzer's chest power core and shoot off a Panzer's face plate; steps go in any order. [S3 §Helmet of the King] [S12 02:17] [S13 04:26] [S17 00:11]
+- Helmet of the King: keep firing at the broken core until the cue plays. [S3 §Helmet of the King] [S13 04:38]
+- Helmet of the King: one Panzer can give both; bursts keep it alive long enough. [S3 §Helmet of the King] [S14 10:32]
+- Helmet of the King: first Panzer around round 18-20, the next about ten rounds later. [S3 §Helmet of the King] (wiki only)
+- Helmet of the King: the Panzer step can glitch; try another Panzer. [S17 02:10] [S18 02:47]
+- Helmet of the King: final cue; mannequin on the right of the stage, at the back. [S3 §Helmet of the King] [S12 02:32]
+- Helmet of the King effect: half boss damage, a third more to bosses, no elemental-zombie death damage, longer sprint; hidden: no damage or stun from shock mines, Panzer death blasts, void skulls or purple marks. [S3 §Helmet of the King] [S12 01:57] [S13 04:15]
+- Apothicon Mask: kills count only standing in the stomach acid of the Giant Apothicon while the thick green mist is up. [S3 §Apothicon Mask] [S12 04:16] [S13 05:34] [S19 01:18]
+- Apothicon Mask: the mist comes with a rumble about every 3 minutes. [S18 00:15] [S19 01:18]
+- Apothicon Mask: 50 zombies, 10 Furies, 5 Enslaved Keepers, 3 Margwas; Parasites and spiders under Conflicts. [S3 §Apothicon Mask] [S12 04:22] [S13 05:18] [S19 02:17]
+- Apothicon Mask: the three Margwas need at least two types. [S3 §Apothicon Mask] [S19 02:19]
+- Apothicon Mask: any weapon works, Wonder Weapons and the Servant included; any order; each type chimes when done. [S3 §Apothicon Mask] [S13 05:44] [S19 01:38]
+- Apothicon Mask: no Panzer needed. [S14 06:03] [S19 03:14]
+- Apothicon Mask: mannequin in the middle of the stage. [S3 §Apothicon Mask] [S12 04:39] [S19 04:36]
+- Apothicon Mask effect: one extra hit from everything, longer sprint, half again more damage, a third less taken (ten zombie hits with Jugg); hidden: no stun from shock mines or void skulls, damage still lands. [S3 §Apothicon Mask] [S12 03:44] [S13 05:05] [S19 00:41]
 
 ### Li'l Arnie upgrade
 - 150 Arnie kills, then throw one into the Spawn church window and wait for Samantha's laugh. [S7 05:41]
@@ -157,6 +213,20 @@ only the radio intro). DizzyOP's Nacht radio video (tglL1R_6v6o) has no caption 
 - Keeper altar count: three (Verrückt, Kino, DE) [S4 03:13] vs four with Origins [S7 02:37] [S5 04:46]. ApothiconSteps.js:21 lists four.
 - Mob/Origins rune labels: huntData.js:78 pins "Back Wall by Corruption Engine" to the KN-44 lantern and huntData.js:80 pins the tunnel to a Generator 3 door; wiki and SBZ put the tunnel rune under the KN-44 lantern [S1 §Step 6: Retrieving the Runes of Creation] [S7 17:50]. Looks swapped; needs the S4 clip at 8:30-8:38.
 - Fourth Mob/Origins egg: robot footprint past the Vesper [S1 §Step 5: Acquiring the Apothicon Eggs] [S4 07:45] vs rocks away from the fogger trap [S7 16:23] vs by a fire on a stone wall near old Speed Cola [S6 15:50]. May be the same spot.
+- Siegfried urns: six headshots each [S3 §Helmet of Siegfried] vs about five [S12 01:05] [S13 01:20] [S15 00:35]. Data says about 5 and notes the wiki.
+- Siegfried Verrückt urn: by the bloody table [S3 §Helmet of Siegfried] [S15 01:32] vs on the stove [S12 01:15] [S14 02:56]. Same kitchen.
+- Siegfried Origins urn: small room by the Pharo wall-buy [S3 §Helmet of Siegfried] vs up the trench under a table [S12 01:17] [S13 01:34] vs up the slope past the truck [S15 01:18]. Likely one room.
+- Siegfried mannequin: right side [S3 §Helmet of Siegfried] vs back right, first mannequin [S12 01:25]. Not a real clash.
+- Dire Wolf kills: 15 [S3 §Dire Wolf Head] [S12 00:28] [S13 00:38] vs about 20 [S14 01:22]. Data says 15.
+- Dire Wolf mannequin: back centre [S3 §Dire Wolf Head] vs behind the stage, centre, left mannequin [S12 00:33]. Data says back centre.
+- Keeper Protector kills: about 30 [S3 §Keeper Skull Head] [S12 01:37] [S13 03:49] vs 10-20 [S16 01:06] vs 20-30 [S14 08:48]. Data says about 30.
+- King trap kills: about 50 [S3 §Helmet of the King] [S12 02:19] [S13 04:44] vs about 30 [S14 09:45] vs 30-50 [S17 02:48]. Data says about 50.
+- Fury Head: about 15 headshots [S3 §Fury Head] [S12 02:41] [S13 03:03] vs about 50 non-Wonder-Weapon kills [S14 07:38]. Data says 15 headshots.
+- Margwa Head: one of each type [S3 §Margwa Head] [S12 03:10] [S13 02:13] vs two elemental Margwas, a regular counting only if killed first [S14 11:03] [S14 11:29]. Data follows the three.
+- Apothicon Mask Parasites and spiders: 15 each [S3 §Apothicon Mask] vs 5 each [S12 04:24] [S13 05:18] [S19 03:33] [S19 03:46] vs 8-15 [S14 04:42] vs 3 Parasites and 10-20 spiders [S18 00:49] [S18 01:07]. Data says 5 and notes the wiki's 15.
+- Apothicon Mask Margwas: any three with at least two types [S3 §Apothicon Mask] [S19 02:19] vs one of each type [S13 05:30].
+- Apothicon Mask Keepers and Furies: 5 and 10 [S3 §Apothicon Mask] [S12 04:24] [S19 03:56] vs 10-20 each [S18 00:56] vs 10-15 Keepers and 8-15 Furies [S14 04:45]. Data follows the first.
+- Apothicon Mask Panzer: not needed [S14 06:03] [S19 03:14] vs one Panzer killed by helmet or core [S18 02:00]. Data says not needed.
 
 ## Missing from the guide
 - og/data/eggData.js:9, 22, 31, 44, 45 still carry "(unconfirmed: check the clip)"; main's eggData.js already dropped the flag. Pizza's captions say each label word for word. [S4 06:44] [S4 07:11] [S4 07:21] [S4 07:41] [S4 07:45] Nothing to apply: main has no og/ and its eggData.js carries no unconfirmed flags.
@@ -177,8 +247,16 @@ only the radio intro). DizzyOP's Nacht radio video (tglL1R_6v6o) has no caption 
 - REV.js has no chalk / M1927 table (REV.js:3-4 left it out); wiki and SBZ now give the same six-move order. [S2 §Other Easter Eggs] [S7 03:43] Not applied: this sheet does not record the six moves; write the order in first.
 - REV.js has no Helmet of the King, Margwa, Fury or Apothicon masks, no Li'l Arnie upgrade, no shield parts. [S7 05:38] [S7 07:51] [S7 01:09] **Applied 2026-12-07** (King, Margwa, Fury and Apothicon headgear, Li'l Arnie upgrade); the sheet gives no shield-part spots.
 - REV.js:62-65 radio buttons: only one caption source (Elite) describes the spots, and they do not map cleanly. [S8 00:24] Not applied: one caption source and the spots do not map.
+- REV.js hats, Wolf: "cracked wall above the skulls" is in none of the sources; they put the hole high on the Undercroft wall by the Kuda wall-buy. [S3 §Dire Wolf Head] [S13 00:23] **Applied 2026-12-07.**
+- REV.js hats, Fury: the engine-Fury rule was cited to S7, but S7 does not say it; it rests on the wiki alone. [S3 §Fury Head] Marked "(wiki)" in REV.js, not removed.
+- REV.js hats: Al's Hat missing. [S3 §Al's Hat] [S12 04:42] [S13 00:07] **Applied 2026-12-07.**
+- REV.js hats: King and Apothicon mask lines no longer single-source; traps named; wiki's 15 Parasites and spiders noted. [S3 §Helmet of the King] [S13 04:44] [S19 03:33] **Applied 2026-12-07.**
+- Fury scoreboard check: one creator only. [S12 02:47] Not applied.
+- Hats per-item data with steps, effects and mannequin spots now in maps/revelations/src/data/helmets.js (not rendered yet). [S3 §Intro]
 
 ## Guide changes
 - 2026-12-07: `maps/revelations/src/data/huntData.js`: Der Eisendrache bone on the third floating wall, not the fourth (#3).
 - 2026-12-07: `maps/revelations/src/data/ApothiconSteps.js`: wrong symbol or delay resets to next round with a new order, Idle Eyes block, two Max Ammos that stay (#7).
 - 2026-12-07: `apps/hub/src/data/sideEE/REV.js`: katana no-damage rule and reward (#12); hat details, Wolf kills, Keeper step 2, Margwa, Fury, King and Apothicon headgear (#13, #14, #17); new Upgraded Li’l Arnies entry (#17).
+- 2026-12-07: `maps/revelations/src/data/helmets.js` (new data module, not imported): eight hats and helmets.
+- 2026-12-07: `apps/hub/src/data/sideEE/REV.js`: Wolf hole spot, Al's Hat, King traps, Apothicon counts note, Fury engine rule marked wiki-only.
