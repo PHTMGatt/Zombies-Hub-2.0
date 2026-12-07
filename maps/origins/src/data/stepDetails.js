@@ -138,7 +138,7 @@ const originsStepDetails = [
     refs: [
       { type: 'sequence', items: ['Seal opens', 'Maxis Drone into the hole', 'Kill the Panzers'] },
       // 2026-12-07, docs/sources/origins.md (Missing from the guide)
-      { type: 'facts', items: [{ k: 'Panzers', v: 'Ten fly out of the pit' }] },
+      { type: 'facts', items: [{ k: 'Panzers', v: '8 fly out of the pit, up to 4 at once' }] },
     ],
     how: ['As soon as the seal opens, send the Maxis Drone into the hole and defeat the Panzer Soldiers that spawn.'],
   },
