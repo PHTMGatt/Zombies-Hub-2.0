@@ -34,6 +34,12 @@ export function groupGuideEditions(maps) {
   return maps.flatMap(map => map.slug !== 'origins' ? [map] : map === editions[0] ? [{ ...chronicles, editions }] : []);
 }
 
+export function guideInventoryLabel(maps) {
+  const versions = maps.reduce((count, map) => count + (map.editions?.length ?? 1), 0);
+  const label = maps.length + (maps.length === 1 ? ' map' : ' maps');
+  return versions > maps.length ? label + ' · ' + versions + ' versions' : label;
+}
+
 function groupSharedVideos(maps) {
   const entries = new Map();
   for (const map of maps) {

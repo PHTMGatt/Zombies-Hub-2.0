@@ -5,6 +5,10 @@ import { mainEggStatus } from '../data/guideStatus';
 import { mapArtwork } from '../data/mapArtwork';
 import '../styles/compStyles/MapCard.css';
 
+function OriginalStamp() {
+  return <span className="map-original-stamp" aria-hidden="true">OG</span>;
+}
+
 function useNearViewport() {
   const ref = useRef(null);
   const [near, setNear] = useState(() => typeof IntersectionObserver === 'undefined');
@@ -32,6 +36,7 @@ export default function MapCard({ map, isPreview = true, disableLink = false, to
   const gameLabel = game ? 'Black Ops ' + game : map.game;
   const dlcLabel = game ? map.dlc + ' · Chronicles' : map.dlc;
   const original = map.editions?.find(edition => edition.game === 'Black Ops 2');
+  const isOriginal = map.slug === 'origins' && map.game === 'Black Ops 2';
   const activeArt = originalPreview && original ? mapArtwork(original).src : hover && (map.videoEditions?.at(-1).layoutImage ?? alternate);
   useEffect(() => {
     if (!activeArt) return;
@@ -46,7 +51,7 @@ export default function MapCard({ map, isPreview = true, disableLink = false, to
   const detail = badge ?? status?.badge;
   const Wrapper = disableLink ? 'div' : Link;
   const target = to ?? `/info/${map.slug}?game=${encodeURIComponent(map.game)}`;
-  const link = disableLink ? {} : { to: target, 'aria-label': [map.name, gameLabel, detail].filter(Boolean).join(' — ') };
+  const link = disableLink ? {} : { to: target, 'aria-label': [map.name, gameLabel, isOriginal && 'Original guide', detail].filter(Boolean).join(' — ') };
   const card = (
     <Wrapper {...link} ref={cardRef} className={`map-card ${isPreview ? 'preview-card' : 'lore-card'}`}
       data-map={map.slug} data-game={map.game}
@@ -60,10 +65,10 @@ export default function MapCard({ map, isPreview = true, disableLink = false, to
       </div>
       <div className="map-card__meta" aria-hidden="true">
         <span className="map-game-chip">{gameLabel}</span>
-        {detail && <span className={`map-ee-chip map-ee-chip--${badgeKind ?? status?.kind}`}>{detail}</span>}
+        {detail && <span className={`map-ee-chip map-ee-chip--${badgeKind ?? status?.kind}`}>{isOriginal && detail === '✓ Complete' ? 'Full guide ✓' : detail}</span>}
       </div>
       <div className="map-info">
-        <div><h2>{map.name}</h2><p className="map-dlc">{dlcLabel}</p></div>
+        <div><h2>{map.name}{isOriginal && <OriginalStamp />}</h2><p className="map-dlc">{dlcLabel}</p></div>
         {!disableLink && !original && <IoArrowForward className="map-card__arrow" aria-hidden="true" />}
       </div>
     </Wrapper>
@@ -73,6 +78,6 @@ export default function MapCard({ map, isPreview = true, disableLink = false, to
     {card}
     <Link className="map-editions__original" to={mainEggStatus(original).to} aria-label="Origins — Black Ops 2 original guide"
       onPointerEnter={event => setOriginalPreview(event.pointerType !== 'touch')} onPointerLeave={() => setOriginalPreview(false)}
-      onFocus={() => setOriginalPreview(true)} onBlur={() => setOriginalPreview(false)}>BO2 original <IoArrowForward aria-hidden="true" /></Link>
+      onFocus={() => setOriginalPreview(true)} onBlur={() => setOriginalPreview(false)}>BO2 <OriginalStamp /> <IoArrowForward aria-hidden="true" /></Link>
   </div>;
 }

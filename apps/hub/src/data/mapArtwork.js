@@ -2,7 +2,7 @@
 import chronicles from '../assets/images/Featured/Origins.webp';
 import panzer from '../../../../maps/origins/src/assets/images/maxresdefault.jpg';
 import robotFoot from '../../../../maps/origins/src/assets/images/speedrun-storm-mobile.webp';
-import prisoners from '../assets/images/Featured/Mob-prisoners.webp';
+import alcatraz from '../assets/images/Featured/MOTD-side.webp';
 import sketchbook from '../assets/images/BO2/Mob_Of_The_Dead.webp';
 import kino from '../assets/images/BO1/Kino_Der_Toten.webp';
 import castle from '../assets/images/Featured/DE.webp';
@@ -12,8 +12,7 @@ import island from '../../../../maps/zetsubou-no-shima/src/assets/images/Zetsubo
 import fractures from '../assets/images/Featured/Rev.webp';
 
 const scenes = {
-  // Call of Duty, official Mob of the Dead Character Bios: youtube.com/watch?v=GQEH4hCFSi0
-  'mob-of-the-dead': { src: prisoners, alternate: sketchbook, focus: '50% 45%' },
+  'mob-of-the-dead': { src: alcatraz, alternate: sketchbook, focus: '50% 50%' },
   'der-eisendrache': { src: castle, focus: '48% 45%' },
   'gorod-krovi': { src: dragon, focus: '50% 40%' },
   'shadows-of-evil': { src: city, focus: '52% 45%' },

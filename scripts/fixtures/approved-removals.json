@@ -3478,10 +3478,62 @@
       "Full guides",
       "Video guides",
       "Map info",
-      "BO2 original",
+      "BO2",
+      "OG",
       "Origins"
     ],
     "reason": "Entries are grouped by destination. The original Origins edition links separately. DLC release details remain in the map catalog.",
     "spec": "Bryen’s December 7 Hub card and count directive"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/side-easter-eggs/soe"
+    ],
+    "texts": [
+      "Shadows of Evil Side-EE Video",
+      "Open the walkthrough on YouTube",
+      "if the embedded video is unavailable."
+    ],
+    "replacedBy": [
+      "Full map walkthrough",
+      "Map secret"
+    ],
+    "reason": "The selected secret now has its sourced video cue. The full walkthrough still plays in the same card, and its source link appears on Play.",
+    "spec": "December 7 owner direction on compact side guides and in-card playback"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/side-easter-eggs/de"
+    ],
+    "texts": [
+      "Der Eisendrache Side-EE Video",
+      "Open the walkthrough on YouTube",
+      "if the embedded video is unavailable."
+    ],
+    "replacedBy": [
+      "Full map walkthrough",
+      "Map secret"
+    ],
+    "reason": "The selected secret now has its sourced video cue. The full walkthrough still plays in the same card, and its source link appears on Play.",
+    "spec": "December 7 owner direction on compact side guides and in-card playback"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/side-easter-eggs/gk"
+    ],
+    "texts": [
+      "Gorod Krovi Side-EE Video",
+      "Open the walkthrough on YouTube",
+      "if the embedded video is unavailable."
+    ],
+    "replacedBy": [
+      "Full map walkthrough",
+      "Map secret"
+    ],
+    "reason": "The selected secret now has its sourced video cue. The full walkthrough still plays in the same card, and its source link appears on Play.",
+    "spec": "December 7 owner direction on compact side guides and in-card playback"
   }
 ]

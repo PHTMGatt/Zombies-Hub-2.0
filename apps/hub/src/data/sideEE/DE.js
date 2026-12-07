@@ -1,3 +1,4 @@
+import ragnarok from '../../../../../maps/der-eisendrache/src/assets/armory/panzer-ragnarok-part.webp';
 // src/data/sideEE/de.js
 // Der Eisendrache side Easter eggs. Checked 2026-12-06 (Zombies dept): every line has two or more independent
 // guides behind it. Details the guides disagree on (left vs right gondola, the Plunger pickup spot, how much the
@@ -16,6 +17,7 @@
 export const deSteps = [
   {
     id: 'ragnarok',
+    film: { artwork: ragnarok, videoId: 'FxpIlV5dN1g', start: '00:40', end: '01:08' },
     title: 'Ragnarok DG-4',
     goal: 'Three parts, built at any workbench.',
     refs: [{
@@ -31,6 +33,7 @@ export const deSteps = [
   },
   {
     id: 'panzer-helmet',
+    film: { videoId: 'FxpIlV5dN1g', start: '03:28', end: '04:23' },
     title: 'Panzer Claw helmet',
     goal: 'Shoot down the three ceiling claws, each as a Panzersoldat walks under it, so the claw kills him. After three claw kills the helmet equips itself: less damage from Panzers.',
     refs: [{
@@ -46,6 +49,7 @@ export const deSteps = [
   },
   {
     id: 'undercroft',
+    film: { videoId: 'FxpIlV5dN1g', start: '03:13', end: '03:28', label: 'Free Death Machine' },
     title: 'Free Death Machine + hidden BRM',
     goal: 'In the Undercroft, stand on each of the four pads around the pyramid to start low gravity.',
     refs: [{
@@ -64,6 +68,7 @@ export const deSteps = [
   },
   {
     id: 'plunger',
+    film: { videoId: 'FxpIlV5dN1g', start: '12:57' },
     title: 'Plunger (Clock Tower)',
     goal: 'Needs the Wrath of the Ancients bow and a Ragnarok. A Panzer killed with the Plunger burns for 60 seconds and kills in one hit.',
     refs: [{
@@ -78,21 +83,25 @@ export const deSteps = [
   },
   {
     id: 'mega-gum',
+    film: { videoId: 'FxpIlV5dN1g', start: '12:40', end: '12:57' },
     title: 'Free Mega GobbleGum',
     goal: 'Take the plant from the cabinet right of the Teleporter Room door. During the main quest’s time travel, put it back on the same cabinet. Claim the grown plant when you return.',
   },
   {
     id: 'shield',
+    film: { videoId: 'FxpIlV5dN1g', start: '01:08' },
     title: 'Shield parts',
     goal: 'Three parts, each in one of three spots: near the first dragon, around the Clock Tower / courtyard, and in the Undercroft (reached during low gravity). Small tanks on the floor refill one shield shot.',
   },
   {
     id: 'skeletons',
+    film: { videoId: 'FxpIlV5dN1g', start: '04:23' },
     title: 'Skeleton zombies',
     goal: 'With the In Plain Sight GobbleGum active, shoot three invisible skulls with the bow: Double Tap ledge, Mule Kick ledge, Upper Courtyard above the church door. The stacked skulls on the church chair turn it off.',
   },
   {
     id: 'disco',
+    film: { videoId: 'FxpIlV5dN1g', start: '02:59', end: '03:13' },
     title: 'Disco',
     goal: 'In the church, shoot the Moon globe, then the small rocket when it sits next to it.',
   },

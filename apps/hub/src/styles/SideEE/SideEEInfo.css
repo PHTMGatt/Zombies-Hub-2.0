@@ -196,7 +196,9 @@
 .side-reference .guide-seq__step[hidden] { display: none; }
 .side-reference .side-ee-info__guide { min-width: 0; margin: 0; }
 .side-reference .side-ee-info__guide > p { font-size: .81rem; color: #c2c7c8; }
-.side-reference .side-ee-info__section { min-width: 0; align-self: start; }
+.side-reference__film { min-width: 0; align-self: start; --film-ink: #efd5a0; margin-bottom: .75rem; }
+.side-reference__film-choice { display: inline-flex; align-items: center; min-height: 44px; border: 0; padding: 0 .2rem; background: none; color: #c9d6dc; font-size: .86rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.side-reference__film-choice:hover { color: #fff; }
 .side-reference .side-ee-info__section-title { margin: 0; font-size: 1.15rem; }
 @media(min-width:780px) {
   .side-reference .side-ee-info__body:has(.egg-film) { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: 0 clamp(1rem,2vw,1.7rem); align-items: start; }

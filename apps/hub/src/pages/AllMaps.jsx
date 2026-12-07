@@ -4,7 +4,7 @@ import mapData from '../data/mapData';
 import MapCard from '../components/MapCard';
 import { getDedicatedGuideRoute } from '../data/dedicatedGuides';
 import MapFilter, { useMapFilter } from '../components/MapFilter';
-import { applyFilter, filterCounts, MAP_FILTERS } from '../data/mapFilters';
+import { applyFilter, filterCounts, guideInventoryLabel, MAP_FILTERS } from '../data/mapFilters';
 import '../styles/pageStyles/AllMaps.css';
 
 const games = ['World at War', 'Black Ops 1', 'Black Ops 2', 'Black Ops 3'];
@@ -76,7 +76,7 @@ export default function AllMaps() {
               <div className="game-header">
                 <div>
                   <span className="game-title">{game}</span>
-                  <span className="game-count">{section.length} {show === 'full-guides' ? 'guides' : 'releases'}</span>
+                  <span className="game-count">{show === 'full-guides' ? guideInventoryLabel(section) : section.length + ' releases'}</span>
                 </div>
               </div>
 

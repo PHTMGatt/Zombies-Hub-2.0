@@ -1,3 +1,4 @@
+import apothicon from '../../../../../maps/revelations/src/assets/helmets/apothicon.webp';
 // src/data/sideEE/rev.js
 // Revelations side Easter eggs. Checked 2026-12-06 (Zombies dept): every line has two or more independent guides
 // behind it. The Keeper Protector is a main-quest step (Revelations guide). Left out as single-source or disputed:
@@ -19,11 +20,13 @@
 export const revSteps = [
   {
     id: 'free-perk',
+    film: { videoId: 'WTGTp5VJNts', start: '00:29' },
     title: 'Free perk (wall-run)',
     goal: 'In the Der Eisendrache section, turn on low gravity, then wall-run and jump up and around the outside of the room to a perk bottle: a random perk, for everyone in co-op.',
   },
   {
     id: 'melee-trials',
+    film: { videoId: '5ubYEOggujY', start: '00:11' },
     title: 'Time-trial melee weapons',
     goal: 'Reach each round inside its time limit, then buy the weapon from the board at the top of the Shangri-La temple stairs, on the right.',
     refs: [{
@@ -39,6 +42,7 @@ export const revSteps = [
   },
   {
     id: 'katana',
+    film: { videoId: '5ubYEOggujY', start: '10:58', label: 'Spawn truck wisp' },
     title: 'Takeo’s Katana',
     goal: 'Only if you have finished all five earlier BO3 main Easter eggs. Grab the wisp on the Spawn truck’s headlights; when the main quest opens Samantha’s room, use the “?” box there. The Katana then appears on the Shangri-La melee board.',
     critical: ['Take no damage while carrying the wisp.'],
@@ -46,6 +50,7 @@ export const revSteps = [
   },
   {
     id: 'hats',
+    film: { artwork: apothicon, videoId: 'BA87HyIVmvw', start: '00:06' },
     title: 'Hats on the Kino stage',
     goal: 'Finish a hat’s challenge, then take it off a mannequin on the Kino der Toten stage.',
     refs: [{
@@ -72,11 +77,13 @@ export const revSteps = [
   },
   {
     id: 'arnies',
+    film: { videoId: '5ubYEOggujY', start: '05:41' },
     title: 'Upgraded Li’l Arnies (SBZ)',
     goal: 'Get 150 Li’l Arnie kills, then throw one into the Spawn church window and wait for Samantha’s laugh.',
   },
   {
     id: 'radio',
+    film: { videoId: 'cRQaGmif6rU', start: '00:20' },
     title: 'Old-songs radio',
     goal: 'Open Nacht (override any Corruption Engine), then press four hidden buttons fast until a chime. Shoot the WW2 radio that appears in Nacht: shoot again to skip a song, knife it to stop.',
     refs: [{
@@ -92,6 +99,7 @@ export const revSteps = [
   },
   {
     id: 'song',
+    film: { videoId: 'qljon85gwaQ', start: '00:18' },
     title: 'Song: “The Gift”',
     goal: 'Hold Use on three teddy bears: Verrückt, on a wheelchair in the green-container room (KN-44 wall-buy) · Kino, front-row seat facing the stage · the Mob of the Dead section, on a stool.',
   },

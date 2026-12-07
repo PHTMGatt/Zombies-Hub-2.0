@@ -299,3 +299,9 @@
 .egg-screening .egg-film__play img { object-fit: contain; }
 .egg-film figcaption { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .2rem .65rem; }
 .egg-film figcaption a { display: inline-flex; align-items: center; min-height: 44px; color: #daebef; text-underline-offset: .2em; }
+
+.egg-film__time {
+  position: absolute; right: .55rem; bottom: .5rem; padding: .23rem .42rem;
+  border: 1px solid #acb4b54a; border-radius: 3px; color: #f3f1eb; background: #090e12ed;
+  font-size: .76rem; font-weight: 650; font-variant-numeric: tabular-nums;
+}

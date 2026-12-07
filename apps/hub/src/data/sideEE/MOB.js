@@ -16,6 +16,7 @@
 export const mobSteps = [
   {
     id: 'rusty-cage',
+    film: { videoId: '6cmhXCNU0Lo', start: '20:30', end: '20:48' },
     title: 'Song: “Rusty Cage”',
     goal: 'Hold Use on three whisky bottles. Plays once per game.',
     refs: [{
@@ -30,11 +31,13 @@ export const mobSteps = [
   },
   {
     id: 'where-are-we-going',
+    film: { videoId: '6cmhXCNU0Lo', start: '20:48', end: '21:10' },
     title: 'Song: “Where Are We Going”',
     goal: 'Open the number pad at the bottom of the Citadel spiral stairs with the Warden’s Key, then in Afterlife shock 9-3-5 into it.',
   },
   {
     id: 'acid-gat',
+    film: { videoId: '6cmhXCNU0Lo', start: '17:39', end: '18:50' },
     title: 'Acid Gat Kit',
     goal: 'Find three parts, build them at a workbench and put your Blundergat in: the Acid Gat comes out.',
     refs: [{
@@ -58,12 +61,14 @@ export const mobSteps = [
   },
   {
     id: 'golden-spork',
+    film: { videoId: '6cmhXCNU0Lo', start: '19:37', end: '20:30' },
     title: 'Golden Spork',
     goal: 'Needs the Spoon (Mob guide) and the Acid Gat. Drop the Spoon in the Infirmary blood tub, get Acid Gat kills in the Showers until a sound cue plays, then check the tub again. It replaces your knife.',
     refs: [{ type: 'facts', label: 'Co-op', items: [{ k: 'Kills', v: 'Everyone’s Acid Gat kills count; each player still needs their own spoon in the tub' }] }],
   },
   {
     id: 'hells-redeemer',
+    film: { videoId: '6cmhXCNU0Lo', start: '13:16' },
     title: 'Hell’s Redeemer',
     goal: 'Upgrade Hell’s Retriever. The Retriever stops one-shotting around round 20; a charged Redeemer kills any zombie.',
     refs: [{
@@ -79,6 +84,7 @@ export const mobSteps = [
   },
   {
     id: 'shield',
+    film: { videoId: '6cmhXCNU0Lo', start: '15:00' },
     title: 'Zombie Shield',
     goal: 'Three parts, each in one of three spots. Build at any workbench.',
     refs: [{
@@ -94,11 +100,13 @@ export const mobSteps = [
   },
   {
     id: 'tower-trap',
+    film: { videoId: '6cmhXCNU0Lo', start: '07:29' },
     title: 'Rocket tower trap',
     goal: 'Start the Docks tower trap, then zap it in Afterlife during the first half of its run: the sniper switches to rockets.',
   },
   {
     id: 'map-basics',
+    film: { videoId: '6cmhXCNU0Lo', start: '03:42', end: '04:34', label: 'Power-up cells' },
     title: 'Map basics',
     goal: 'Small things the main guide doesn’t cover.',
     refs: [{
@@ -112,11 +120,13 @@ export const mobSteps = [
   },
   {
     id: 'jump-scare',
+    film: { videoId: '6cmhXCNU0Lo', start: '21:50' },
     title: 'Sniper jump scare',
     goal: 'On the Roof, aim a scoped sniper at the fireworks off the back left: a face and a scream pop up.',
   },
   {
     id: 'instant-ending',
+    film: { videoId: '6cmhXCNU0Lo', start: '21:10', end: '21:50' },
     title: 'Secret instant ending',
     goal: 'At the start of the match, stay in the first Afterlife and let its meter run out: the game ends at once with a special game-over song.',
     critical: ['This ends your run.'],

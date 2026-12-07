@@ -34,9 +34,9 @@ test('Origins editions keep distinct covers and hover scenes', () => {
   assert.equal(new Set(scenes).size, scenes.length);
 });
 
-test('Mob of the Dead opens on the prisoners and reveals the sketchbook on hover', () => {
+test('Mob of the Dead opens on the Alcatraz island panorama and reveals the sketchbook on hover', () => {
   const map = find('mob-of-the-dead', 'Black Ops 2');
   const art = mapArtwork(map);
-  assert.match(art.src, /Mob-prisoners/);
+  assert.match(art.src, /\/Featured\/MOTD-side\.webp$/);
   assert.equal(art.alternate, map.layoutImage);
 });

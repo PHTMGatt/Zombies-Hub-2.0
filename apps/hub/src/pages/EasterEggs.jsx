@@ -3,7 +3,7 @@ import mapData from '../data/mapData';
 import MapCard from '../components/MapCard';
 import MapFilter, { useMapFilter } from '../components/MapFilter';
 import { mainEggStatus, hasVideo } from '../data/guideStatus';
-import { applyFilter, filterCounts } from '../data/mapFilters';
+import { applyFilter, filterCounts, guideInventoryLabel } from '../data/mapFilters';
 import '../styles/pageStyles/AllMaps.css';
 
 const quests = mapData.filter(map => map.isEasterEgg);
@@ -30,7 +30,7 @@ export default function EasterEggs() {
           if (!group.length) return null;
           return <section className="game-section" key={kind} aria-label={title}>
             <div className="game-header"><h2 className="game-title">{title}</h2>
-              <span className="game-count">{group.length}</span></div>
+              <span className="game-count">{kind === 'tracked' ? guideInventoryLabel(group.map(card => card.map)) : group.length}</span></div>
             <div className="maps-grid">
               {group.map(({ map, status }) => <MapCard key={map.game + map.slug}
                 map={map} to={status.to} badge={status.badge} badgeKind={status.kind} />)}

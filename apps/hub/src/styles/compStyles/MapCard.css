@@ -125,6 +125,18 @@
   gap: .3rem; align-items: center; min-height: 44px; padding-inline: .35rem;
   color: #c4dce6; text-decoration: none; line-height: 1.2; font-size: .78rem; font-weight: 700;
 }
+.map-info h2:has(.map-original-stamp) { display: flex; align-items: center; gap: .45rem; }
+.map-original-stamp {
+  display: inline-grid;
+  place-items: center;
+  padding: .13em .32em .08em .4em;
+  border: 1px solid #ae8f5e;
+  border-radius: 2px;
+  background: #28221b;
+  color: #f2cf91;
+  font: 700 .68rem/1 Georgia, serif;
+  letter-spacing: .08em;
+}
 .map-editions__original:hover, .map-editions__original:focus-visible { color: #fff; text-decoration: underline; }
 .map-dlc { text-wrap: pretty; }
 @media (max-width: 560px) {
