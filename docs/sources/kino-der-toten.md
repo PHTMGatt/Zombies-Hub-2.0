@@ -24,7 +24,8 @@ that S4 and S6 advise a teammate holding the last zombie during the door step. N
 | S6 | side-ee | TheGamingRevolution, "KINO DER TOTEN ALL EASTER EGGS GUIDE" (21:40, BO3) | https://www.youtube.com/watch?v=K_7Wwrdj8hg | 2026-12-07 |
 
 Not accessed: Brick Chef, "Every Side Easter Egg in Kino der Toten (BO1 & BO3)" (dArPvBOrap4, 4:44): YouTube returned
-HTTP 429 on the first try and again on the retry. Also found, not pulled: Fyntra (Cjgv22NYXTI, 39:40) and MrDalekJD
+HTTP 429 on the first try and again on the retry. A third try on 2026-12-07 (second pass) hit HTTP 429 again, so it
+stays blocked and nothing from it is used. Also found, not pulled: Fyntra (Cjgv22NYXTI, 39:40) and MrDalekJD
 BO3 additions (YfvHQiONFcU, 10:02). Wiki "Kino der Toten/Trivia" was fetched; only its Wii notes were read.
 
 ## Main Easter Egg

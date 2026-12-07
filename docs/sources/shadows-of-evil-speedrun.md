@@ -12,17 +12,35 @@ GobbleGum loadout. Three more videos were found but not used: Freckleston "The F
 (5oez9T3-wXA) and HowlKing "How to speedrun Shadows of Evil (console version)" (74ZndUnGwjQ) have no subtitles, and the
 Lex Lounge "15:52" video (1bv3IzgkTL4) hit a YouTube rate limit twice. The S7 subtitles read like a machine translation.
 
+Second pass (2026-12-07): each source now carries a type label: tutorial/guide (explains the route), commentated run,
+uncommentated run, or leaderboard. Only Freckleston has SoE speedrun tutorials (S4, S5, S18). Aiden Ross (ross_aiden)
+has no Shadows of Evil tutorial, route video or record run: his YouTube uploads and streams list none, and speedrun.com
+shows no SoE run for him; his BO3 work is Origins (see `origins-speedrun.md`). IlSteveIl has SoE record runs only, no
+tutorial; facts from his uploads come from his own video descriptions, never from footage. ASSEM158's record video and
+NoahJ456's commentary on it (S10, S11) were blocked by YouTube HTTP 429 on both tries, so nothing from their content is
+used; S16 has no captions.
+
 ## Sources
 | id | kind | source | where | added |
 | --- | --- | --- | --- | --- |
-| S1 | speedrun | speedrun.com, Black Ops III Zombies, Shadows of Evil leaderboards (Easter Egg and Any% EE, 1–4 players, Megas/Classics/No Gums) via API | https://www.speedrun.com/api/v1/leaderboards/m1m2oxd2/category/9kvpggjk | 2026-12-07 |
-| S2 | speedrun | speedrun.com, Black Ops III Zombies variables: category, player-count and GobbleGum rules | https://www.speedrun.com/api/v1/games/m1m2oxd2/variables | 2026-12-07 |
-| S3 | speedrun | speedrun.com, Black Ops III Zombies general rules, mods and banned glitches | https://www.speedrun.com/api/v2/GetGameData?gameUrl=bo3zombies | 2026-12-07 |
-| S4 | speedrun | Freckleston, "How to Speedrun: Shadows of Evil Easter Egg" (2022-04-01, made while he held the 21:06 solo record) | https://www.youtube.com/watch?v=_KblXMlhddU | 2026-12-07 |
-| S5 | speedrun | Freckleston, "Shadows Of Evil NEW Beast Mode Glitch Tutorial" (2023-10-10) | https://www.youtube.com/watch?v=zvFchLlilS4 | 2026-12-07 |
-| S6 | speedrun | Lex Lounge, "This Shadows of Evil WR Speedrun is Perfection." (2024-10-25; reaction to IlSteveIl's 18:44 solo Any% EE) | https://www.youtube.com/watch?v=EB9AxN6F4Xk | 2026-12-07 |
-| S7 | speedrun | NoahJ456, "NEW WORLD RECORD SHADOWS OF EVIL SPEEDRUN IS ABSOLUTELY INSANE." (2026-09-02; reaction to a solo record) | https://www.youtube.com/watch?v=uvN4phMOrDs | 2026-12-07 |
-| S8 | other | Zac Cas, "How To Pack a Punch on Round 1 Solo on Shadows of Evil" (2023-07-19; a challenge, not a timed run) | https://www.youtube.com/watch?v=OwG4UJ64i0g | 2026-12-07 |
+| S1 | speedrun | [leaderboard] speedrun.com, Black Ops III Zombies, Shadows of Evil leaderboards (Easter Egg and Any% EE, 1–4 players, Megas/Classics/No Gums) via API | https://www.speedrun.com/api/v1/leaderboards/m1m2oxd2/category/9kvpggjk | 2026-12-07 |
+| S2 | speedrun | [leaderboard] speedrun.com, Black Ops III Zombies variables: category, player-count and GobbleGum rules | https://www.speedrun.com/api/v1/games/m1m2oxd2/variables | 2026-12-07 |
+| S3 | speedrun | [leaderboard] speedrun.com, Black Ops III Zombies general rules, mods and banned glitches | https://www.speedrun.com/api/v2/GetGameData?gameUrl=bo3zombies | 2026-12-07 |
+| S4 | speedrun | [tutorial/guide] Freckleston, "How to Speedrun: Shadows of Evil Easter Egg" (2022-04-01, made while he held the 21:06 solo record) | https://www.youtube.com/watch?v=_KblXMlhddU | 2026-12-07 |
+| S5 | speedrun | [tutorial/guide] Freckleston, "Shadows Of Evil NEW Beast Mode Glitch Tutorial" (2023-10-10) | https://www.youtube.com/watch?v=zvFchLlilS4 | 2026-12-07 |
+| S6 | speedrun | [commentated run] Lex Lounge, "This Shadows of Evil WR Speedrun is Perfection." (2024-10-25; reaction to IlSteveIl's 18:44 solo Any% EE) | https://www.youtube.com/watch?v=EB9AxN6F4Xk | 2026-12-07 |
+| S7 | speedrun | [commentated run] NoahJ456, "NEW WORLD RECORD SHADOWS OF EVIL SPEEDRUN IS ABSOLUTELY INSANE." (2026-09-02; reaction to a solo record) | https://www.youtube.com/watch?v=uvN4phMOrDs | 2026-12-07 |
+| S8 | other | [tutorial/guide] Zac Cas, "How To Pack a Punch on Round 1 Solo on Shadows of Evil" (2023-07-19; a challenge, not a timed run) | https://www.youtube.com/watch?v=OwG4UJ64i0g | 2026-12-07 |
+| S9 | speedrun | [leaderboard] speedrun.com run y44l00ky: ASSEM158, Easter Egg solo Megas 19:26.35, with run comment and video links | https://www.speedrun.com/api/v1/runs/y44l00ky | 2026-12-07 |
+| S10 | speedrun | [uncommentated run] ASSEM158 (channel "ASSEM -158"), "Shadow of evil SpeedRun WR[19:26]" (uploaded 2026-09-25, 22:15; captions blocked by HTTP 429, description only) | https://www.youtube.com/watch?v=J5fohbRmJqI | 2026-12-07 |
+| S11 | speedrun | [commentated run] NoahJ456, "How a Speedrunner Broke the UNBEATABLE World Record Speedrun" (uploaded 2026-10-07; description credits ASSEM158; captions blocked by HTTP 429, nothing cited from its content) | https://www.youtube.com/watch?v=pv1D2CLsa6c | 2026-12-07 |
+| S12 | speedrun | [leaderboard] speedrun.com personal bests of IlSteveIl (runs zpx5r78m and m3lkk16m) | https://www.speedrun.com/api/v1/users/j96d4z7j/personal-bests?game=m1m2oxd2 | 2026-12-07 |
+| S13 | speedrun | [uncommentated run] IlSteveIl (channel "llStevell"), "Shadows Of Evil Solo Easter Egg Speed Run World Record 24:32 new strat" (uploaded 2020-11-08; description only) | https://www.youtube.com/watch?v=iYnTl1ML37U | 2026-12-07 |
+| S14 | speedrun | [uncommentated run] IlSteveIl, "Shadows Of Evil Easter Egg Speedrun World Record Solo 20:21 new strats 4k" (uploaded 2023-01-30; the description lists his strategy notes with video times) | https://www.youtube.com/watch?v=wNWV61eRd6w | 2026-12-07 |
+| S15 | speedrun | [uncommentated run] IlSteveIl, "Shadows Of Evil Easter Egg SpeedRun World Record Solo 20:14 4k" (uploaded 2023-02-17; description only) | https://www.youtube.com/watch?v=kT09yWfZg5Y | 2026-12-07 |
+| S16 | speedrun | [uncommentated run] IlSteveIl, "Shadows Of Evil Easter Egg SpeedRun World Record Solo any % 18:44" (uploaded 2024-10-24; no captions; description only) | https://www.youtube.com/watch?v=EhtiCegB3lg | 2026-12-07 |
+| S17 | speedrun | [uncommentated run] scottiei3's Any% 18:56, posted on IlSteveIl's channel (uploaded 2024-09-30; description only) | https://www.youtube.com/watch?v=EYi-5lEggiQ | 2026-12-07 |
+| S18 | speedrun | [tutorial/guide] Freckleston, Google Doc on reading the Canals sword code without jumping (linked from S14's description; mostly pictures, short notes per digit) | https://docs.google.com/document/d/1ApN4ZICatufv0JJ8SWZp564-Sb14J1-cDsFwINJZsZs/edit | 2026-12-07 |
 
 ## Main Easter Egg
 (Not covered here; see `shadows-of-evil.md`.)
@@ -43,6 +61,10 @@ Lex Lounge "15:52" video (1bv3IzgkTL4) hit a YouTube rate limit twice. The S7 su
 - Any% EE (Megas only; no Classics or No Gums runs exist): solo ScottyDogs007 18:29.85 (2026-04-16, run ydp1vp0y); duo Penguine and salad 16:01.70 (2026-05-01, run y6w8k7pz); trio Penguine, AxY-, salad 15:15.25 (2026-04-27, run z107wd9m); four players ScottyDogs007, sablefarts, cbrnn, kaedons 16:27.32 (2025-06-05, run m7vlgdem). [S1 §Any% EE]
 - Every current record except the four-player Classics one was set on PC; the board mixes platforms instead of splitting PC and console. [S1 §Easter Egg] [S2 §Number of Players]
 - An "Apocalypse Averted" category value is still defined (start at fade-in, stop when the final cutscene starts, Round Robbin' and Power Vacuum banned), but the leaderboard API refuses it as a filter and no recent runs use it, so it looks retired. [S2 §Category Apocalypse Averted]
+
+- ASSEM158's 19:26.35 solo Megas record is PC; his run comment says he streamed it on Twitch, lost connection mid-game, and uploaded the full run to YouTube, with proof of resets shown after the run. [S9 §Run y44l00ky]
+- The YouTube video of that run was uploaded 2026-09-25 (the board dates the run 2026-09-26), titled as a 19:26 record; it is a run video with no route explanation in its description. [S10 §Description] [S9 §Run y44l00ky]
+- IlSteveIl's board entries: solo Any% EE 18:44.70 on PC (2024-10-25, run zpx5r78m), now second behind ScottyDogs007's 18:29.85; solo Easter Egg Megas 20:14.66 on PC (2023-02-24, run m3lkk16m), now tenth. [S12 §Personal bests] [S1 §Any% EE]
 
 ### Category and timing rules
 - Easter Egg runs start when the screen fades in. Solo, duo and trio runs stop when the Shadowman fight ends; four-player runs stop when the ending cutscene begins. [S2 §Category Easter Egg]
@@ -95,8 +117,19 @@ Lex Lounge "15:52" video (1bv3IzgkTL4) hit a YouTube rate limit twice. The S7 su
 - Speedrunners play without music so they can hear the last zombie of a round. [S7 17:29]
 - Infinite Beast Mode practice mod (PC) for learning the jumps; console players must practise normally. [S4 04:41]
 
+### Runner notes from descriptions and docs (IlSteveIl, Freckleston)
+- IlSteveIl's 2020 run introduced reading all three sword symbols without riding the tram, which he put at about 20 to 25 seconds saved. [S13 §Description]
+- His practice tip for the symbol jumps: shoot the Shadowman at spawn once grenades are available, which hands you two Beast Modes to try the jumps straight away. [S13 §Description]
+- Nukes-first opening (single source): taking Nukes as the first gum instead of waiting on Raindrops cuts restarts, since a Raindrops start can take over 20 minutes of resets, and he calls it slightly faster; in 2023 he still used it, but only when Nukes came first. [S14 §Description] [S15 §Description]
+- He uses a meatball (parasite) round to shake a Margwa off and calls those rounds more consistent. [S14 §Description]
+- The "Scrappy bump", credited to TheScrappyCrappy, lands the player inside the first ritual area or at the top of the stairs. [S14 §Description]
+- Single source: buying two doors at a set point mid-run (his 6:16 mark) is a little faster, and the top door never needs opening. [S14 §Description]
+- He judged a perfect Anywhere But Here game to be worth sub-20 solo in early 2023. [S15 §Description]
+- Freckleston's Canals code doc: read the symbol from a fixed spot without jumping or riding the tram; at that angle 2 shows no dot, 3 shows a dot, 4 is long and thin, 5 shows only the top of a triangle, 6 shows both triangles, 7 looks like 2 but a triangle is visible, and 8 versus 9 is hard (9 has the pointier back), so he often guesses at speed. [S18 §Digits]
+
 ### Strategy notes and history
-- In 2022 the solo record was 21:06 (Freckleston). The Megas solo record is now 19:26.35, about 1:40 faster. [S4 00:02] [S1 §Easter Egg 1P Megas]
+- Solo EE record history in the descriptions: 20:29 (Freckleston and TheScrappyCrappy), then IlSteveIl 20:21 (January 2023); Freckleston then beat that by one second before IlSteveIl's 20:14 (February 2023). [S14 §Description] [S15 §Description]
+- Solo Any% history in the descriptions: Freckleston 19:05, scottiei3 18:56 (the first under 19, September 2024), then IlSteveIl 18:44 (October 2024). [S17 §Description] [S16 §Description]- In 2022 the solo record was 21:06 (Freckleston). The Megas solo record is now 19:26.35, about 1:40 faster. [S4 00:02] [S1 §Easter Egg 1P Megas]
 - Single source: the 18:44 Any% gained time by using an early Wall Power to buy the KRM wall weapon near spawn right after the first ritual. [S6 01:39] [S6 14:07]
 - Single source: in Any%, Round Robbin' replaces Nukes for round skips during the flag step. [S6 14:41]
 - The 2024 commentary saw Pack-a-Punch under 8 minutes and the flag step starting around 11 minutes; the 2026 commentary also had the flag step at about 11 minutes. [S6 07:19] [S6 10:44] [S7 11:54]
@@ -110,6 +143,8 @@ Lex Lounge "15:52" video (1bv3IzgkTL4) hit a YouTube rate limit twice. The S7 su
 - Ritual order: our guide lists Junction, Canals, Waterfront, Footlight; the speedrun route is Junction, Footlight, Canals, Waterfront. [S4 03:46] [S4 10:42] [S4 13:03]
 - Flag order: our guide's walkthrough starts in Canals and ends in Junction; speedrunners start at Junction and end at Waterfront for the fixed Anywhere But Here. [S4 17:13] [S6 11:16]
 - Sword symbols: our guide says to read them from the train; the speed route reads all three on foot or in Beast Mode. [S4 04:41] [S5 01:26]
+- Canals symbol: the 2022 tutorial says a jump gives a clearer view [S4 02:21]; Freckleston's code doc reads it without jumping [S18 §Digits]. Likely an older and a newer method.
+- First gum: Raindrops leads the 2022 pack [S4 00:29]; IlSteveIl opens with Nukes when they come first [S14 §Description] [S15 §Description].
 - Sword location: `soeGuide.js` says "In the Footlight rift"; the speed route enters the Rift from Waterfront and does the symbol wall there, so it is the shared Rift, not a Footlight-only area. [S4 07:56]
 
 ## Missing from the guide
@@ -123,6 +158,9 @@ Lex Lounge "15:52" video (1bv3IzgkTL4) hit a YouTube rate limit twice. The S7 su
 - No Anywhere But Here notes, including the guaranteed jump to the boss after the last flag. [S4 18:08] Not applied: needs a new page (Astra).
 - No co-op speedrun role split. None of these sources explains one; the co-op records only show that each runner records a POV. [S2 §Number of Players] Not applied: no source explains a split.
 - No version note: runs must be on the latest patch, and the board does not split PC and console. [S3 §GENERAL RULES] [S1 §Easter Egg] Not applied: needs a new page (Astra).
+- No way to read the Canals code at speed: the digit-shape cheat sheet for the no-jump angle. [S18 §Digits]
+- No mention of the no-tram symbol method or its practice setup (shoot the Shadowman at spawn for two Beast Modes). [S13 §Description]
+- No opening-gum choice (Nukes first versus Raindrops) or the Margwa-shaking meatball round. [S14 §Description]
 
 ## Guide changes
 - 2026-12-07: none applied. Every bullet needs a Shadows of Evil speed-run page that does not exist yet (route + components), so it is listed for Astra. The Rift wording in Conflicts was fixed through shadows-of-evil.md (Missing #2).

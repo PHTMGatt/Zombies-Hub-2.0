@@ -12,18 +12,30 @@ Dank Slushie's record videos (NDNFSL7kIds, XWpYpoMg50c) could not be fetched (Yo
 record video (S9) has no captions, so nothing below is taken from them. A claim made by only one runner is marked
 "(single source)".
 
+Second pass (2026-12-07): every source now carries a type label: tutorial/guide, commentated run, uncommentated run or
+leaderboard. Blaidan's video captions were still blocked (HTTP 429, three tries), but its description links his written
+route doc (S10), which is used instead; it is a BO2 route (MP40, no gums, a Redacted client chapter). Aiden Ross has one
+Origins tutorial (S2, hildaless); his YouTube channel otherwise holds record and PB runs (solo, co-op, Classics, No Gums,
+Any%) with no tutorial or commentary, so his 30:49 record is used only through its description (S9) and NoahJ456's
+commentary over it (S12). Lex Lounge's commentary on the same run (S13) and Dank Slushie's videos stay unread.
+
 ## Sources
 | id | kind | source | where | added |
 | --- | --- | --- | --- | --- |
-| S1 | speedrun | Freckleston, "How To Speedrun: Origins Easter Egg" (BO3, uploaded 2024-08-16; the guide's own route video) | https://www.youtube.com/watch?v=-li89mVRqSY | 2026-12-07 |
-| S2 | speedrun | Aiden Ross, hildaless first Lightning piece tutorial (BO3, uploaded 2024-01-09) | https://www.youtube.com/watch?v=zUwv9CWpNck | 2026-12-07 |
-| S3 | speedrun | Lex Lounge, commentary on Dank Slushie's patched BO2 34:49 demonstration (uploaded 2025-08-19) | https://www.youtube.com/watch?v=eHwXCsvX2ec | 2026-12-07 |
-| S4 | speedrun | yOJURT, "How To: Black Ops 2 Origins Speedrun Tricks Tutorial" (uploaded 2022-01-14) | https://www.youtube.com/watch?v=_scEDQXp9VM | 2026-12-07 |
-| S5 | speedrun | speedrun.com, Black Ops III Zombies, Origins leaderboard and category rules | https://www.speedrun.com/bo3zombies?h=origins&x=jdzpl9xk | 2026-12-07 |
-| S6 | speedrun | speedrun.com, Black Ops II Zombies, Origins leaderboard and category rules | https://www.speedrun.com/bo2zombies?h=origins&x=9d8pwewk | 2026-12-07 |
-| S7 | speedrun | ZWR (zwr.gg), Black Ops 3 Origins EE Speedrun leaderboard | https://www.zwr.gg/leaderboards/bo3/ee-speedrun/origins/ | 2026-12-07 |
-| S8 | speedrun | ZWR (zwr.gg), Black Ops 2 Origins EE Speedrun leaderboard | https://www.zwr.gg/leaderboards/bo2/ee-speedrun/origins/ | 2026-12-07 |
-| S9 | speedrun | Aiden Ross, "[WR] Origins Easter Egg Speedrun World Record (30:49)" (BO3, uploaded 2026-08-26; no captions) | https://www.youtube.com/watch?v=0RgUoPJJrnU | 2026-12-07 |
+| S1 | speedrun | [tutorial/guide] Freckleston, "How To Speedrun: Origins Easter Egg" (BO3, uploaded 2024-08-16; the guide's own route video) | https://www.youtube.com/watch?v=-li89mVRqSY | 2026-12-07 |
+| S2 | speedrun | [tutorial/guide] Aiden Ross, hildaless first Lightning piece tutorial (BO3, uploaded 2024-01-09) | https://www.youtube.com/watch?v=zUwv9CWpNck | 2026-12-07 |
+| S3 | speedrun | [commentated run] Lex Lounge, commentary on Dank Slushie's patched BO2 34:49 demonstration (uploaded 2025-08-19) | https://www.youtube.com/watch?v=eHwXCsvX2ec | 2026-12-07 |
+| S4 | speedrun | [tutorial/guide] yOJURT, "How To: Black Ops 2 Origins Speedrun Tricks Tutorial" (uploaded 2022-01-14) | https://www.youtube.com/watch?v=_scEDQXp9VM | 2026-12-07 |
+| S5 | speedrun | [leaderboard] speedrun.com, Black Ops III Zombies, Origins leaderboard and category rules | https://www.speedrun.com/bo3zombies?h=origins&x=jdzpl9xk | 2026-12-07 |
+| S6 | speedrun | [leaderboard] speedrun.com, Black Ops II Zombies, Origins leaderboard and category rules | https://www.speedrun.com/bo2zombies?h=origins&x=9d8pwewk | 2026-12-07 |
+| S7 | speedrun | [leaderboard] ZWR (zwr.gg), Black Ops 3 Origins EE Speedrun leaderboard | https://www.zwr.gg/leaderboards/bo3/ee-speedrun/origins/ | 2026-12-07 |
+| S8 | speedrun | [leaderboard] ZWR (zwr.gg), Black Ops 2 Origins EE Speedrun leaderboard | https://www.zwr.gg/leaderboards/bo2/ee-speedrun/origins/ | 2026-12-07 |
+| S9 | speedrun | [uncommentated run] Aiden Ross, "[WR] Origins Easter Egg Speedrun World Record (30:49)" (BO3, uploaded 2026-08-26; no captions) | https://www.youtube.com/watch?v=0RgUoPJJrnU | 2026-12-07 |
+| S10 | speedrun | [tutorial/guide] Blaidan, "Origins Route" Google Doc (BO2 solo; written route plus robot-cycle notes credited to Mikey; linked from S11) | https://docs.google.com/document/d/1ZL-zMeLRRDEQkQMuXZAsTmZu8Sf11DpsN-VFPUTgS5I/edit | 2026-12-07 |
+| S11 | speedrun | [tutorial/guide] Blaidan, "Origins Speedrun World Record Explained" (BO2, uploaded 2020-11-12, 42:54; captions blocked by HTTP 429 on three tries, so only the description and chapter list are used) | https://www.youtube.com/watch?v=-oosDbsDHpI | 2026-12-07 |
+| S12 | speedrun | [commentated run] NoahJ456, "NEW WORLD RECORD "ORIGINS" SPEEDRUN IS ABSOLUTELY UNREAL." (uploaded 2026-09-07; commentary over Aiden Ross's BO3 solo Megas 30:49) | https://www.youtube.com/watch?v=joOSa0KFhQ4 | 2026-12-07 |
+| S13 | speedrun | [commentated run] Lex Lounge, "World's First 30 Minute Origins Solo Run just Happened (30:49)" (uploaded 2026-08-31; captions blocked by HTTP 429 twice, nothing cited from it) | https://www.youtube.com/watch?v=A1OARH4lGhw | 2026-12-07 |
+| S14 | speedrun | [leaderboard] speedrun.com personal bests of ross_aiden (BO3 Zombies) | https://www.speedrun.com/api/v1/users/xk43ovkj/personal-bests?game=m1m2oxd2 | 2026-12-07 |
 
 ## Main Easter Egg
 
@@ -100,6 +112,52 @@ record video (S9) has no captions, so nothing below is taken from them. A claim 
 - The death barrier checks on a three-second rhythm; opening the doors on a multiple of three keeps it predictable, so start the final run just before a check. [S2 01:13] [S2 01:42]
 - The barrier drops sooner on the left side of the stairs. [S2 02:10] (single source)
 
+### Aiden Ross 30:49 (BO3 solo Megas): what the description and commentary show
+- The run replaced CloudyMJ's 31:26; Aiden says it saved little on the robot cycle apart from skipping trios and Zombie Blood, and the next goal is filling one more soul box before Rain Fire. [S9 §Description] [S12 00:30]
+- Speedrun.com lists his co-op and loadout records too: duo Megas 27:08.55 with CloudyMJ, trio Classics 31:59, four-player No Gums 29:02.65, solo Any% Megas 32:02.07 and solo Any% No Gums 32:05.75. [S14 §Personal bests]
+- The early first Lightning piece is taken with precise jumps before leaving the second area, then he runs to the tank drop-off platform to switch the death barrier off. [S12 00:30] [S1 15:16]
+- Self-Medication is in the pack from the start (the commentator first mistook it for a second Perkaholic). [S12 01:01] [S1 01:03]
+- He has three staff parts about two minutes in, which needs the first robot (a one-in-three) to go his way. [S12 01:31] [S12 02:01]
+- A plain Extra Credit is used and popped at once even though any gum is allowed. [S12 04:34]
+- Round 4 zombies die to one knife hit with Widow's Wine. [S12 06:05]
+- He sends the tank on its own because the tank-path part is already his, then waits at the excavation site for it to open and drops straight through. [S12 07:39]
+- Gum cycling: BO3 hands out every gum in the pack once before reshuffling, so he keeps buying gums he does not want to bring the next Self-Medication around, and can tell them apart by colour. [S12 11:11] [S12 13:44] [S12 17:49]
+- Stepping in mud while carrying the tablet would have forced a restart. [S12 11:42]
+- One jump on the tank path still needs the tank; no way around it is known. [S12 14:14] [S12 14:44]
+- Which generator the Templars hit matters; Gen 4, on his path, was the lucky one. [S12 17:49]
+- The soul-box order has changed over the years; an older record route did the boxes first. [S12 18:20]
+- Souls do double duty: the same kills fill the staff upgrades and the Fire Staff challenge, which is why that challenge waits. [S12 19:54]
+- He reads the scoreboard to count exactly how many kills each upgrade still needs. [S12 22:59] [S12 23:29]
+- All four staffs are upgraded roughly 20 minutes in. [S12 23:29]
+- During the Fire Staff skip he throws a G-Strike as a lure so he can leave without killing the round's zombies. [S12 24:31]
+- Rain Fire: the middle robot needs one of two feet open (one in three); the G-Strike is thrown before pressing the button, which opens the hole at once. [S12 25:32] [S12 26:07] [S1 30:22]
+- Nukes clear the Templars so no generator goes off, because the next step needs all six on. [S12 26:07] [S12 27:10] [S1 31:36]
+- Shooting the burning chariots gives a guaranteed Zombie Blood; a G-Strike pulls zombies to him while he is invisible. [S12 27:10] [S12 27:40]
+- Round 17 is the breakpoint where a knife still one-shots for the final kill steps. [S12 28:43] [S12 29:13]
+- Ending: he spawns the gum's Nuke into a wall so only the Death Machine is picked up, then uses it for the last kills; a stray Nuke there would end the record attempt. [S12 30:49] [S12 31:49]
+- The commentator read about 58,000 resets on the run's split counter. [S12 08:39] (single source)
+
+### BO2 route (Blaidan's written guide)
+- Round 1: Maxis Drone part, shovel, Lightning dial, Gen 1; knife the rest, take the double points as the round ends and open the first Gen 2 door. [S10 §Round 1]
+- Points early: knife ten Templars at Gen 1 and go prone at Quick Revive; on round 2, eight body shots then a knife. [S10 §Round 1] [S10 §Round 2]
+- The first dig spot in the trenches and No Man's Land can be dug off-snow because it can never hold the Ice part (church is the exception). [S10 §Round 2] [S1 02:03]
+- Round 3: take the Wind part if Thor is coming, then Ice disc, tablet, dial and the MP40; knife carefully, since a Nuke here kills the run. [S10 §Round 3]
+- Fill soul chests with a normal gun: un-upgraded staff kills count as half a soul. [S10 §Phase 2: Soul Chests]
+- Chest order: Gen 5, excavation site, Gen 4, then church, ending round 9 at the church and turning Gen 6 on right away to delay Templars. [S10 §1st Soul Chest] [S10 §4th Soul Chest]
+- Claymores kill the Panzer at Gen 4; space them out, and loop him round the generator if they fail. [S10 §3rd Soul Chest] [S3 17:52]
+- With only three generators on, the round's Templars do not attack, which leaves time for the tablet and One Inch Punch. [S10 §Cleaning the Stone Tablet]
+- Templar G-Strike plans per generator (Gen 1 from the Gen 2 path, Gens 2 and 3 from the tank path, Gen 5 off the tank). [S10 §Obtaining G-Strikes]
+- Boomhilda: shoot behind you mid-jump to boost; buy an STG with spare points. [S10 §Obtaining G-Strikes]
+- Missile skip (credited to Invisible Hole): throw the G-Strike before entering the robot, press the button and get out; about 40 seconds saved, and the close lineups bounce less. [S10 §Missile Skip (optional, credit to Invisible Hole)] [S12 26:07]
+- If the Panzers drop a Zombie Blood, take it as late as possible; if not, shoot the burning carts with the Ice Staff. [S10 §Unleash the Horde] [S1 31:09]
+- Fist of Iron: punch 20 white-fist zombies, but not ones still in a wall or on the scaffolding, or the reward spawns out of reach. [S10 §Wield a Fist of Iron]
+- Final step: Boomhilda by default, the STG when out of ammo or on Insta-Kill; starting on round 17 finishes by the end of round 18, so throw the drone early on 18. [S10 §Raise Hell/Freedom]
+- Robot timing (BO2): cycles are decided at :40 of every even minute and robots show 20 seconds later; a trio lasts 2:15 and pushes every later cycle back 15 seconds. [S10 §Robot Cycles (thanks Mikey)]
+- Trios only come on the first cycle decided on a round that is a multiple of 4, and come every cycle after Ascend From Darkness until Rain Fire. [S10 §Trio Robot Cycles] [S1 02:53]
+- Once No Man's Land is open the same robot cannot come twice in a row unless a trio comes between. [S10 §Early Game Robots] [S1 02:24]
+- Round 16 forces a trio before Ascend From Darkness. [S10 §Rain Fire]
+- Blaidan's video has chapters for a Redacted client, Zoomhilda and robot cycles, which places it on BO2 PC. [S11 02:24] [S11 07:05] [S11 19:07]
+
 ### BO2 notes
 - The BO2 Fire Staff glitch is just placing the Fire Staff four times; BO3 needs the Self-Medication revives instead. [S3 27:24] [S3 28:01]
 - Boomhilda movement is stronger on BO2 than on BO3, and BO2 uses more bunny-hopping where BO3 leans on slide-jumps. [S3 04:01] [S3 15:17]
@@ -120,6 +178,8 @@ record video (S9) has no captions, so nothing below is taken from them. A claim 
 - Our intro calls this a world-record-style route; S1 is from August 2024 and Freckleston's best is 36:08 on ZWR, while the current solo Mega record is 30:49 (2026). The record run has no captions, so we cannot say what changed. [S7 §Mega GobbleGum Solo] [S5 §Megas 1P EE] [S9 00:00]
 - speedrun.com and ZWR disagree on BO3 co-op records: ZWR lists Mega duo 26:53 (Sackittome and Jeoy), trio 21:46 and four players 19:52, far faster than speedrun.com's 27:08, 25:53 and 26:45. The boards keep separate submissions. [S7 §Mega GobbleGum] [S5 §Megas EE]
 - BO2 co-op also differs: ZWR trio 28:31 (Dank Slushie, Huth, SnowyStricken) against speedrun.com's 35:01. [S8 §3 Player] [S6 §3P Non-Patched EE]
+- Trio delay: about 10 seconds per trio in BO3 [S1 03:05] vs 15 seconds in Blaidan's BO2 doc [S10 §Trio Robot Cycles]. Probably a version difference; neither source compares the two games. The guide's "about 10 seconds" is the BO3 figure.
+- Robot reveal: S1 says the robot is locked 20 seconds before it walks [S1 03:23]; S10 says cycles are decided at :40 and robots show 20 seconds later [S10 §Single Robots]. Same idea, different wording; S10 is BO2.
 - S3 (August 2025) said BO2 would never go under 34 minutes; the BO2 Patched solo board now shows 33:32.55. [S3 33:44] [S6 §Solo Patched EE]
 
 ## Missing from the guide
@@ -137,6 +197,13 @@ record video (S9) has no captions, so nothing below is taken from them. A claim 
 - Second wall-gun buy (Vesper/STG) before the final staff upgrade, and leaving with the upgraded Fire Staff. [S1 25:59] **Applied 2026-12-07.**
 - Wall-gun options for dupe #2 (HVK, M8A7, Thompson). [S1 22:26] **Applied 2026-12-07.**
 - Second Templar round range (13 to 15). [S1 23:29] **Applied 2026-12-07.**
+- Gum cycling is not explained: BO3 deals every gum in the pack once before reshuffling, which is how runners line up the next Self-Medication. [S12 11:11] [S12 17:49]
+- The current 30:49 record and what it changed (trio skipping, Zombie Blood; next target one more box before Rain Fire) are not mentioned. [S9 §Description]
+- No Death Machine ending: spawn the gum's Nuke into a wall, take only the Death Machine, and avoid any Nuke in the last kills. [S12 30:49] [S12 31:49]
+- Round 17 as the one-shot knife breakpoint for the late kill steps. [S12 29:13]
+- Un-upgraded staff kills count half a soul, so soul boxes are filled with guns (BO2 doc). [S10 §Phase 2: Soul Chests]
+- Fist of Iron warning: do not punch zombies still in walls or on scaffolding. [S10 §Wield a Fist of Iron]
+- No BO2 route at all; Blaidan's doc is a full written BO2 route that could back a BO2 section if Bryen wants one. [S10 §Phase 1: Trenches]
 
 ## Guide changes
 - 2026-12-07: `shared/data/originsSpeedRun.js` (one timestamped source, the route video itself, nothing against it): finish lines (video 29:59 on) added to the AFD-skip phase, so the route keeps its 8 checkpoints (#4, #5); First dig quick rule (#6); round 1 and round 3 nuke timing with the 4:40 trio skip (#7, #9); Trio rounds quick rule (#7); Mauser and Ice-in-Mule-Kick loadout line (#8); G-Strike tablet math (#10); Gen 4 gravestones, Boomhilda timing, round-8 Panzer and tank-path drone part (#11); Vesper/STG buy and leaving with the upgraded Fire Staff (#12); dupe #2 wall-gun options (#13); second Templar round 13–15 (#14).
