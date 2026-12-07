@@ -1,92 +1,66 @@
 import React from 'react';
-import { useParams, useSearchParams, Link } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { IoArrowBack, IoArrowForward, IoPlay } from 'react-icons/io5';
 import NotFound from '../../../../shared/ui/NotFound';
 import mapInfo from '../data/mapInfo';
 import mapData from '../data/mapData';
 import { mapArtwork } from '../data/mapArtwork';
-import { getDedicatedGuideRoute } from '../data/dedicatedGuides';
-import { sameMapSlugs } from '../data/sameMap';
 import { mainEggStatus } from '../data/guideStatus';
-import { canonicalSlug as toCanonicalSlug, mapVariant } from '../data/mapVariant';
+import { sameMapSlugs } from '../data/sameMap';
+import { canonicalSlug, mapVariant } from '../data/mapVariant';
 import '../styles/pageStyles/MapInfo.css';
+
+const sideGuides = {
+  'kino-der-toten': 'kino', 'mob-of-the-dead': 'mob', 'shadows-of-evil': 'soe',
+  'der-eisendrache': 'de', 'zetsubou-no-shima': 'zns', 'gorod-krovi': 'gk', revelations: 'rev',
+};
 
 export default function MapInfo() {
   const { slug } = useParams();
-  const [searchParams] = useSearchParams();
-  const canonicalSlug = toCanonicalSlug(slug);
-  const info = mapInfo[slug];
+  const [params] = useSearchParams();
+  const map = mapVariant(mapData, slug, params.get('game'));
+  if (!map.slug) return <NotFound />;
 
-  if (!info) {
-    return <NotFound />;
-  }
-
-  const variants = mapData.filter(m => m.slug === canonicalSlug);
-  const meta = mapVariant(mapData, slug, searchParams.get('game'), info.name);
-
-  const banner = mapArtwork(meta).src;
-  const dedicatedRoute = getDedicatedGuideRoute(canonicalSlug, meta.game);
-  const guideRoute = dedicatedRoute || `/easter-eggs/${slug}`;
-  const hasMainQuest = Boolean(meta.isEasterEgg);
-  const releasedLabel = meta.dlc === 'Zombies Chronicles'
-    ? 'Black Ops III: Zombies Chronicles (2017)'
-    : meta.dlc === 'DLC 4 – Rezurrection'
-      ? 'Black Ops: Rezurrection DLC (2011)'
-      : info.releasedIn;
-
-  // The same map in another game: other game versions of this slug, plus renamed remakes (Der Riese / The Giant).
-  const otherGames = [
-    ...variants.filter(m => m.game !== meta.game).map(m => ({ key: `${m.slug}-${m.game}`, label: `${m.name} · ${m.game}`, to: `/info/${m.slug}?game=${encodeURIComponent(m.game)}` })),
-    ...sameMapSlugs(canonicalSlug).flatMap(other => mapData.filter(m => m.slug === other)).map(m => ({ key: `${m.slug}-${m.game}`, label: `${m.name} · ${m.game}`, to: `/info/${m.slug}?game=${encodeURIComponent(m.game)}` })),
-  ];
+  const chronicles = map.dlc === 'Zombies Chronicles';
+  const info = (chronicles && mapInfo[map.slug + '-chronicles']) || mapInfo[map.slug];
+  const art = mapArtwork(map);
+  const status = map.isEasterEgg ? mainEggStatus(map) : null;
+  const otherSlugs = sameMapSlugs(canonicalSlug(slug));
+  const editions = mapData.filter(other => other !== map && (other.slug === map.slug || otherSlugs.includes(other.slug)));
+  const release = chronicles ? 'Black Ops III: Zombies Chronicles (2017)'
+    : map.dlc === 'DLC 4 – Rezurrection' ? 'Black Ops: Rezurrection DLC (2011)' : info?.releasedIn;
+  const year = release?.match(/\b(?:19|20)\d{2}\b/)?.[0];
+  const sharedVideo = status?.kind === 'video' && chronicles && status.to === '/easter-eggs/' + map.slug;
+  const guideRoute = sharedVideo ? status.to + '?game=' + encodeURIComponent(map.game) : status?.to;
+  const side = sideGuides[map.slug];
+  const original = map.slug === 'origins' && map.game === 'Black Ops 2';
 
   return (
-    <div className="map-info-container">
-      <div className={`map-info-card${!info.description ? ' no-info' : ''}`}>
-        {banner && (
-          <div className="map-info-banner-container">
-            <img
-              src={banner}
-              alt={`${info.name} map banner`}
-              className="map-info-banner"
-            />
-            <div className="map-info-banner-overlay">{info.name}</div>
-          </div>
-        )}
-
-        <div className="map-info-details">
-          <h1>{info.name}</h1>
-          <div className="info-row">
-            {meta.game && <span><strong>Game:</strong> {meta.game}</span>}
-            {meta.dlc && <span><strong>DLC:</strong> {meta.dlc}</span>}
-          </div>
-
-          <div className="info-row">
-            {releasedLabel && <span><strong>Released:</strong> {releasedLabel}</span>}
-            {hasMainQuest ? (
-              <Link to={guideRoute} className="badge">
-                {dedicatedRoute ? '📖 Open Easter Egg Guide' : { video: '🎬 Video guide', none: '🕒 Main guide coming soon' }[mainEggStatus(meta).kind] ?? '🎁 Main Easter Egg'}
-              </Link>
-            ) : (
-              <span className="badge no-egg">No Main Easter Egg</span>
-            )}
-          </div>
-
-          {info.description && <p className="description">{info.description}</p>}
-
-          {otherGames.length > 0 && (
-            <p className="same-map">
-              <strong>Same map in other games:</strong>{' '}
-              {otherGames.map((item, index) => (
-                <React.Fragment key={item.key}>{index > 0 && ' · '}<Link to={item.to}>{item.label}</Link></React.Fragment>
-              ))}
-            </p>
+    <article className="release-page">
+      <Link className="release-back" to="/allmaps"><IoArrowBack aria-hidden="true" /> All maps</Link>
+      <div className="release-sheet">
+        <figure className="release-art" style={{ '--release-art': 'url(' + art.src + ')' }}>
+          <img src={art.src} alt={map.name + ' cover art'} />
+        </figure>
+        <section className="release-copy">
+          <p className="release-edition">{map.game}{year && <span>{year}</span>}</p>
+          <h1>{map.name}{original && <small className="map-original-stamp">OG</small>}</h1>
+          <p className="release-dlc">{map.dlc}</p>
+          {info?.description && <p className="release-description">{info.description}</p>}
+          {(status?.kind === 'tracked' || status?.kind === 'video' || side) && (
+            <nav className="release-actions" aria-label={map.name + ' guides'}>
+              {status && status.kind !== 'none' && <Link to={guideRoute}>{status.kind === 'video' ? <IoPlay aria-hidden="true" /> : null}
+                {status.kind === 'video' ? 'Video guide' : 'Main guide'} <IoArrowForward aria-hidden="true" /></Link>}
+              {side && <Link to={'/side-easter-eggs/' + side}>Side Easter Eggs <IoArrowForward aria-hidden="true" /></Link>}
+            </nav>
           )}
-
-          <Link to="/allmaps" className="back-link">
-            ← Back to Map list
-          </Link>
-        </div>
+        </section>
+        {editions.length > 0 && <nav className="same-map release-editions" aria-label="Other releases">
+          <span>Other releases</span>
+          {editions.map(other => <Link key={other.slug + other.game} to={'/info/' + other.slug + '?game=' + encodeURIComponent(other.game)}>
+            {other.name} · {other.game} <IoArrowForward aria-hidden="true" /></Link>)}
+        </nav>}
       </div>
-    </div>
+    </article>
   );
 }

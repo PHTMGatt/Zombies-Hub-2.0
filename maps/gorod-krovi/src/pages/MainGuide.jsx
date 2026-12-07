@@ -27,7 +27,8 @@ export default function MainGuide() {
         </nav>
         <FlatGuide
           label="Love and War"
-          steps={gorodGuideSteps}
+          steps={gorodGuideSteps} references={steps} map="gorod-krovi"
+          photos={{ valves: { src: valveMap, alt: 'The six Stalingrad valve locations' } }}
           detailRoute={base + '/step-details'}
           footer={(
             <div className="gk-quest__end">

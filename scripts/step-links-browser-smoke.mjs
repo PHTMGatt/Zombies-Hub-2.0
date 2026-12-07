@@ -35,6 +35,18 @@ try {
       }
     } else {
       links.push(...await readLinks());
+      const trigger = page.locator('main a[data-step-link][aria-haspopup="dialog"]').first();
+      await trigger.scrollIntoViewIfNeeded();
+      const position = await trigger.boundingBox();
+      await trigger.click();
+      const reference = page.getByRole('dialog');
+      await reference.waitFor();
+      assert.equal(new URL(page.url()).pathname, guide);
+      assert.equal(await reference.locator('a.quest-reference__source').getAttribute('href'), await trigger.getAttribute('href'));
+      await page.keyboard.press('Escape');
+      await reference.waitFor({ state: 'detached' });
+      assert(await trigger.evaluate(link => link === document.activeElement));
+      assert(Math.abs((await trigger.boundingBox()).y - position.y) < 2, 'the same step stays under the cursor');
     }
     assert(links.length > 0, `${guide}: the main guide links its steps to tabs`);
     for (const link of links) {

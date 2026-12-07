@@ -15,7 +15,7 @@ const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
 const pages = [...new Set([...criticalRoutePaths, ...prerenderRoutes()])];
 const MIN_TARGET = 44;
 
-const audit = () => {
+const audit = (minimumHeight) => {
   const problems = [];
   const visible = (el) => {
     const box = el.getBoundingClientRect();
@@ -45,9 +45,22 @@ const audit = () => {
     const inSentence = el.tagName === 'A' && el.closest('p, li, dd, td, figcaption') && !el.closest('nav, [role="tablist"], [role="navigation"]');
     const isNavLink = el.tagName === 'A' && el.closest('nav, [role="tablist"], [role="navigation"]');
     const mustBeTall = ['BUTTON', 'SELECT'].includes(el.tagName) || el.getAttribute('role') === 'tab' || isNavLink;
-    if (mustBeTall && !inSentence && el.getBoundingClientRect().height < 44 - 0.5) {
-      problems.push(`tap target ${Math.round(el.getBoundingClientRect().height)}px tall: ${describe(el)}`);
+    if (!mustBeTall || inSentence || el.getBoundingClientRect().height >= minimumHeight - 0.5) continue;
+    // Transparent CSS hit areas can extend beyond an anchor's painted border box.
+    // Check each pixel through the center and both sides, including competing targets.
+    el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+    const rect = el.getBoundingClientRect();
+    const hitAcross = (y) => [0.1, 0.5, 0.9].every((fraction) => {
+      const hit = document.elementFromPoint(rect.left + rect.width * fraction, y);
+      return hit && el.contains(hit);
+    });
+    const center = Math.floor(rect.top + rect.height / 2) + 0.5;
+    let height = 0;
+    for (let y = center; height < minimumHeight && hitAcross(y); y--) height++;
+    if (height) {
+      for (let y = center + 1; height < minimumHeight && hitAcross(y); y++) height++;
     }
+    if (height < minimumHeight) problems.push(`tap target ${height}px tall: ${describe(el)}`);
   }
   return problems;
 };
@@ -60,7 +73,7 @@ try {
   for (const route of pages) {
     await page.goto(`${base}${route}`, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => !document.querySelector('.zh-status-page[role="status"]'), null, { timeout: 10000 }).catch(() => {});
-    for (const problem of await page.evaluate(audit)) problems.push(`${route}: ${problem}`);
+    for (const problem of await page.evaluate(audit, MIN_TARGET)) problems.push(`${route}: ${problem}`);
   }
   await context.close();
 } finally {

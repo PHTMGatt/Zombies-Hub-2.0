@@ -4,6 +4,8 @@ import Landmark from '../components/Landmark';
 import FlatGuide from '../../../../shared/guide/FlatGuide';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
 import soeGuideSteps from '../data/soeGuideSteps';
+import references from '../data/stepDetails';
+import station from '../assets/station-box.webp';
 import { districts } from '../data/districts';
 import '../styles/MainGuideFlat.css';
 
@@ -49,7 +51,8 @@ export default function MainGuide() {
       <div className="soe-columns">
         <DistrictReference />
         <div className="soe-main-route">
-          <FlatGuide label="Shadows of Evil" steps={soeGuideSteps} footer={(
+          <FlatGuide label="Shadows of Evil" steps={soeGuideSteps} references={references} map="shadows-of-evil"
+            photos={{ finale: { src: station, alt: 'The station electrical box for the final tram sequence' } }} footer={(
             <div className="soe-guide-end">
               <CompleteEasterEgg mapId="shadows-of-evil" />
               <Link to="/side-easter-eggs/soe">Side Easter Egg video <span aria-hidden="true">→</span></Link>

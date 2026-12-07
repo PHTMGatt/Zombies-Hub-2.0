@@ -116,6 +116,9 @@
   .map-card, .map-card__alternate, .map-card__arrow { transition: none; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .map-card__picture { transition: filter .22s ease; }
+}
 .map-card__picture { border-bottom: 1px solid #ffffff16; }
 .map-card:hover .map-card__picture, .map-card:focus-visible .map-card__picture { filter: brightness(1.05); }
 .map-editions { position: relative; min-width: 0; display: flex; }

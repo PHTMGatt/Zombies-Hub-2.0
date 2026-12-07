@@ -5,6 +5,9 @@ import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg
 import BowRack from '../components/BowRack';
 import SafeCodeNote from '../components/SafeCodeNote';
 import deGuideSteps from '../data/deGuideSteps';
+import references from '../data/stepDetails';
+import baseBow from '../assets/armory/wrath-of-the-ancients.webp';
+import gear from '../assets/armory/panzer-ragnarok-part.webp';
 import wisp from '../assets/armory/church-clock-wisp.webp';
 import keeper from '../assets/armory/boss-fight-damage-phase.webp';
 import '../styles/pages/HomeFlat.css';
@@ -33,7 +36,13 @@ export default function Home() {
           </div>
           <FlatGuide
             label="My Brother’s Keeper"
-            steps={deGuideSteps}
+            steps={deGuideSteps} references={references} map="der-eisendrache"
+            photos={{
+              'base-bow': { src: baseBow, alt: 'Wrath of the Ancients in the castle' },
+              gear: { src: gear, alt: 'The Ragnarok part dropped by a Panzer' },
+              'first-wisps': { src: wisp, alt: 'The clock above the Mission Control fireplace' },
+              'keeper-boss': { src: keeper, alt: 'The Keeper’s exposed chest' },
+            }}
             detailRoute={`${BASE}/step-details`}
             footer={
               <div className="de-quest-footer">

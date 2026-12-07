@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import QuestReferenceLink from './QuestReferenceLink';
 import './flat-guide.css';
 import { stepLinkHref } from './stepLinks';
 import useHashFocus from './useHashFocus';
@@ -15,27 +15,30 @@ import useHashFocus from './useHashFocus';
 const grouped = (links) => links.length > 1 && links.every((l) => l.label.includes(': '));
 const linkText = (link, group) => (group ? link.label.split(': ')[0] : link.label);
 
-export default function FlatGuide({ steps, label, footer, detailRoute, className = '' }) {
+export default function FlatGuide({ steps, label, footer, detailRoute, references, photos, map, className = '' }) {
   useHashFocus();
   return (
     <div className={`flat-guide ${className}`.trim()}>
       <ol className="flat-guide__list" aria-label={label}>
         {steps.map((step, i) => {
           const detail = detailRoute && step.links?.find(link => link.to === detailRoute);
+          const reference = references?.find(item => item.id === step.id);
           const links = detail ? step.links.filter(link => link !== detail) : step.links;
           return (
             <li className="flat-guide__step" id={step.id} key={step.id}>
               <span className="flat-guide__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <div className="flat-guide__body">
                 <h2 className="flat-guide__title"><span className="flat-guide__sr">Step {i + 1}: </span>{detail ? (
-                  <Link to={stepLinkHref(detail, step.id)} data-step-link={detail.section}>{step.title}</Link>
+                  <QuestReferenceLink reference={reference} map={map} photo={photos?.[step.id]} to={stepLinkHref(detail, step.id)} data-step-link={detail.section}>{step.title}</QuestReferenceLink>
                 ) : step.title}</h2>
                 {step.goal && <p className="flat-guide__line">{step.goal}</p>}
                 {links?.length > 0 && (
                   <p className="flat-guide__links">
                     {grouped(links) && <span className="flat-guide__links-label">Details:</span>}
                     {links.map((link) => (
-                      <Link
+                      <QuestReferenceLink
+                        reference={link.to.endsWith('/step-details') ? reference : undefined}
+                        map={map} photo={photos?.[step.id]}
                         key={`${link.to}#${link.section ?? ''}`}
                         to={stepLinkHref(link, step.id)}
                         data-step-link={link.section ?? ''}
@@ -43,7 +46,7 @@ export default function FlatGuide({ steps, label, footer, detailRoute, className
                         style={link.tone ? { '--flat-tone': link.tone } : undefined}
                       >
                         {linkText(link, grouped(links))} <span aria-hidden="true">→</span>
-                      </Link>
+                      </QuestReferenceLink>
                     ))}
                   </p>
                 )}

@@ -305,3 +305,7 @@
   border: 1px solid #acb4b54a; border-radius: 3px; color: #f3f1eb; background: #090e12ed;
   font-size: .76rem; font-weight: 650; font-variant-numeric: tabular-nums;
 }
+
+.egg-film__actions { display:inline-flex; gap:.45rem; align-items:center; }
+.egg-film__actions button { display:grid; place-items:center; width:44px; height:44px; border:0; background:transparent; color:#daebef; font-size:1.1rem; cursor:pointer; }
+.egg-film__actions button:focus-visible { outline:2px solid currentColor; outline-offset:-3px; }

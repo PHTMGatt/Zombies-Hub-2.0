@@ -35,6 +35,14 @@ try {
     await page.getByRole('button', { name: /^Play .* video guide$/ }).click();
     assert.match(await page.locator('.egg-guide__video iframe').getAttribute('src'), /tctR5oCbxWk/, `${name}: BO3 Shangri-La embeds its verified video`);
 
+    await page.goto(base + '/info/shangri-la?game=Black%20Ops%203');
+    await page.getByRole('link', { name: 'Video guide', exact: true }).click();
+    await page.waitForURL('**/easter-eggs/shangri-la-chronicles');
+    await page.goto(base + '/info/kino-der-toten?game=Black%20Ops%203');
+    const release = page.locator('.release-sheet');
+    assert.equal(await release.getByRole('link', { name: 'Side Easter Eggs' }).getAttribute('href'), '/side-easter-eggs/kino');
+    assert.equal(await release.getByText('Coming soon').count(), 0);
+
     await page.goto(`${base}/easter-eggs/tranzit`, { waitUntil: 'networkidle' });
     assert.equal(await page.locator('h1').first().textContent(), 'TranZit', `${name}: TranZit has its video page`);
     await page.getByRole('button', { name: /^Play .* video guide$/ }).click();

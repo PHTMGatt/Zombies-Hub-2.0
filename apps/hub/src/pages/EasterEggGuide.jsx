@@ -5,6 +5,8 @@ import guides from '../data/EasterEggGuides';
 import { getDedicatedGuideRoute } from '../data/dedicatedGuides';
 import NotFound from '../../../../shared/ui/NotFound';
 import mapData from '../data/mapData';
+import { videoGuideRoute } from '../data/guideStatus';
+import { mapVariant } from '../data/mapVariant';
 import { mapArtwork } from '../data/mapArtwork';
 import mapInfo from '../data/mapInfo';
 import ComingSoon from './ComingSoon';
@@ -62,8 +64,11 @@ export default function EasterEggGuide() {
   }
 
   // One route per game for a map in two games: `<slug>` is the original, `<slug>-chronicles` the BO3 remaster.
-  const isRemaster = requestedSlug !== slug;
-  const variant = mapData.find(item => item.slug === slug && (isRemaster ? item.game === 'Black Ops 3' : true));
+  const variant = mapVariant(mapData, requestedSlug, game);
+  const editionRoute = variant.slug && videoGuideRoute(variant);
+  if (game && editionRoute && editionRoute !== '/easter-eggs/' + requestedSlug) {
+    return <Navigate replace to={editionRoute} />;
+  }
   if (comingSoonSlugs.includes(requestedSlug)) return <ComingSoon map={variant} />;
   if (videoTodoSlugs.includes(requestedSlug) && variant?.isEasterEgg) return <VideoPending map={variant} slug={slug} />;
 
@@ -84,17 +89,18 @@ export default function EasterEggGuide() {
   return (
     <article className="egg-card guide-page egg-screening" data-map={requestedSlug}>
       <header className="egg-guide__header">
-        <span>VIDEO GUIDE · {guide.game}</span>
+        <span>VIDEO GUIDE · {variant.game ?? guide.game}</span>
         <h1>{guide.title}</h1>
       </header>
 
       <div className="egg-guide__layout">
         <GuideFilm key={requestedSlug} title={guide.title} author={guide.author} watchUrl={guide.videoUrl} artwork={mapArtwork(variant).src} embedUrl={embedUrl} />
         <aside className="egg-guide__sidebar">
-          <p className="egg-screening__brief">{guide.description}</p>
+          <p className="egg-screening__brief">{variant.game && variant.game !== guide.game
+            ? (mapInfo[slug + '-chronicles'] ?? mapInfo[slug])?.description : guide.description}</p>
           <dl className="egg-screening__credits">
-            <div><dt>DLC</dt><dd>{guide.dlc}</dd></div>
-            {guide.released && <div><dt>Released</dt><dd>{guide.released}</dd></div>}
+            <div><dt>DLC</dt><dd>{variant.game && variant.game !== guide.game ? variant.dlc : guide.dlc}</dd></div>
+            {guide.released && variant.game === guide.game && <div><dt>Released</dt><dd>{guide.released}</dd></div>}
           </dl>
           <Link to="/easter-eggs" className="egg-card__link">← Easter Egg Maps</Link>
         </aside>

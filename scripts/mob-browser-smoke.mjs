@@ -79,7 +79,17 @@ try {
       assert(response?.ok(), `${guide.route} returned ${response?.status()}`);
       assert.equal(errors.length, 0, `${guide.route} page errors: ${errors.join('; ')}`);
       await page.getByRole('heading', { name: guide.heading, level: 2 }).waitFor();
-      const text = await page.locator('.mob-section-page').innerText();
+      let text = await page.locator('.mob-section-page').innerText();
+      if (guide.route.endsWith('/plane')) {
+        const picker = page.getByRole('combobox', { name: 'Plane part' });
+        const places = ['Showers / laundry', 'Citadel Tunnels', 'Docks', "Warden's Office", 'Infirmary'];
+        assert.equal(await picker.locator('option').count(), places.length);
+        for (const [index, location] of places.entries()) {
+          await picker.selectOption(String(index));
+          assert.equal(await page.locator('.mob-manifest h4').innerText(), location);
+          text += ' ' + await page.locator('.mob-manifest').innerText();
+        }
+      }
       for (const required of guide.required) assert.match(text, required, `${guide.route} is missing ${required}`);
       await assertImagesLoaded(page, guide.route);
       await assertBackgroundLoaded(page, guide.route);

@@ -92,3 +92,10 @@
   .mob-prison-record { grid-template-columns: 1fr; }
   .mob-prison-record > img { height: clamp(5rem,23vw,8.2rem); object-position: center 35%; }
 }
+
+.mob-manifest { margin-block:.85rem; border-block:1px solid #988975; }
+.mob-manifest label { display:flex; align-items:center; gap:.9rem; padding-block:.5rem; font:700 .9rem/1.2 var(--mob-mono); }
+.mob-manifest select { min-width:0; min-height:44px; flex:1; padding:.35rem .6rem; border:1px solid #87765f; border-radius:3px; background:#e8dfcc; color:#2d2b25; font:inherit; }
+.mob-manifest__location { border-block:1px dashed #9b8b74; padding:.65rem 0; }
+.mob-manifest__location h4 { margin:0; font-family:var(--mob-serif); font-size:1.2rem; }
+.mob-manifest p { margin:.45rem 0; }

@@ -1,0 +1,25 @@
+.quest-reference {
+  --ref-light: #d9b986; --guide-accent: var(--ref-light); --guide-accent-ink: #131111;
+  --guide-ink: #f2eee4; --guide-text: #eeeee8; --guide-muted: #c1ccd0; --guide-surface: #1c242a; --guide-line: #6b777e60;
+  width: min(40rem, calc(100% - 1.5rem)); max-height: min(81dvh,44rem);
+  margin: auto; padding: 0; border: 1px solid #79848a; border-radius: .65rem;
+  overflow: hidden; color: #e8ebea; background: linear-gradient(130deg,#202a30,#10161b);
+
+}
+.quest-reference[data-map="der-eisendrache"] { --ref-light:#b3ddf4; }
+.quest-reference[data-map="zetsubou-no-shima"] { --ref-light:#bbd49a; }
+.quest-reference[data-map="gorod-krovi"] { --ref-light:#f2bd85; }
+.quest-reference[data-map="shadows-of-evil"] { --ref-light:#f2cfa3; }
+.quest-reference::backdrop { background: #03080cc9; }
+.quest-reference article { display: flex; flex-direction: column; max-height: inherit; }
+.quest-reference header { display:flex; flex:none; gap:.8rem; align-items:center; justify-content:space-between; padding:.6rem .75rem .6rem 1.2rem; border-bottom:1px solid #aeb6b433; }
+.quest-reference header h2 { margin:0; color:var(--ref-light); font:650 clamp(1.25rem,3vw,1.7rem)/1.15 Georgia,serif; }
+.quest-reference header button { display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px; padding:0; border:1px solid #85939c55; border-radius:50%; background:#161f25; color:#f1f3ef; font-size:1.35rem; cursor:pointer; }
+.quest-reference__scroll { padding:1rem 1.2rem; overflow-y:auto; overscroll-behavior:contain; }
+.quest-reference__photo { display:block; object-fit:contain; width:100%; max-height: min(35dvh,18rem); background:#0c1217; border-radius:.25rem; margin-bottom:.8rem; }
+.quest-reference__goal { margin:0 0 .8rem; line-height:1.5; }
+.quest-reference__caution { padding-left:.65rem; border-left:2px solid var(--ref-light); color:#f3d6aa; line-height:1.45; }
+.quest-reference__source { display:inline-flex; align-items:center; gap:.45rem; min-height:44px; margin-top:.55rem; color:var(--ref-light); font-weight:650; }
+.quest-reference :focus-visible { outline:2px solid var(--ref-light); outline-offset:2px; }
+.quest-reference__extra summary { cursor:pointer; color:var(--ref-light); padding:.8rem 0; }
+@media(max-height:510px) and (orientation:landscape) { .quest-reference { max-height:calc(100dvh - 1rem); } }

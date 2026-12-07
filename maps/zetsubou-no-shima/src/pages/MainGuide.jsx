@@ -4,6 +4,12 @@ import { stepLinkHref } from '../../../../shared/guide/stepLinks';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
 import { BASE, cogRoutes, FieldImage, FieldTitle, PlantCycles } from '../components/IslandField';
+import QuestReferenceLink from '../../../../shared/guide/QuestReferenceLink';
+import references from '../data/stepDetails';
+import cogOne from '../assets/field/cog-1.webp';
+import shell from '../assets/field/flak-shell.webp';
+import cogThree from '../assets/field/cog-3.webp';
+import trial from '../assets/field/trial-of-the-ancients.webp';
 import zetsGuideSteps from '../data/zetsGuideSteps';
 
 const phases = [
@@ -11,6 +17,13 @@ const phases = [
   { title: 'Recover the three cogs', start: 6, end: 9 },
   { title: 'Elevator descent', start: 9, end: 11 },
 ];
+
+const photos = {
+  trials: { src: trial, alt: 'The Trials of the Ancients tablets' },
+  'cog-1': { src: cogOne, alt: 'The cog on the hidden room floor' },
+  'cog-2': { src: shell, alt: 'The shell used in the anti-aircraft cannon' },
+  'cog-3': { src: cogThree, alt: 'The cog on the lower dock' },
+};
 
 function QuestStep({ step, number }) {
   return (
@@ -20,7 +33,8 @@ function QuestStep({ step, number }) {
         <h3><span className="flat-guide__sr">Step {number}: </span>{step.title}</h3>
         <p className="flat-guide__line">{step.goal}</p>
         <div className="island-step-links">{step.links.map(link => (
-          <Link key={link.label} to={stepLinkHref(link, step.id)} data-step-link={link.section ?? ''} aria-label={`${link.label}, step ${number}: ${step.title}`}>{link.label} <span aria-hidden="true">→</span></Link>
+          <QuestReferenceLink reference={link.to.endsWith('/step-details') ? references.find(item => item.id === step.id) : undefined}
+            map="zetsubou-no-shima" photo={photos[step.id]} key={link.label} to={stepLinkHref(link, step.id)} data-step-link={link.section ?? ''} aria-label={`${link.label}, step ${number}: ${step.title}`}>{link.label} <span aria-hidden="true">→</span></QuestReferenceLink>
         ))}</div>
       </div>
     </li>
