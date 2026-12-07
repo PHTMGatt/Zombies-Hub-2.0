@@ -25,9 +25,13 @@ names. All videos are the Black Ops III original; none says solo vs co-op unless
 | S10 | side-ee | CodeNamePizza, "Spider Boss Fight Tutorial" (3:46) | https://www.youtube.com/watch?v=slHoLwVvXtU | 2026-12-07 |
 | S11 | side-ee | CodeNamePizza, "Drop Easter Egg & 50% Off Easter Egg Tutorial" (3:33) | https://www.youtube.com/watch?v=WSHuCarwbWQ | 2026-12-07 |
 | S12 | side-ee | GregFPS, "All Zetsubou No Shima Side Easter Eggs" (5:55; mostly live gameplay, few facts) | https://www.youtube.com/watch?v=_Q2qIWeOYVo | 2026-12-07 |
+| S13 | main-ee | CodeNamePizza, "ZETSUBOU NO SHIMA FULL EASTER EGG! SUPER EASTER EGG/CROSS MAP EASTER EGG HUNT!" (livestream, uploaded 2016-10-04, 1:50:38; solo; a casual playthrough, only its step explanations are used) | https://www.youtube.com/watch?v=pZn4zDGAcQ4 | 2026-12-07 |
 
-No CodeNamePizza main Easter Egg tutorial for this map was found by search; only a 1:50:38 livestream
-(pZn4zDGAcQ4) and a 2:09:24 co-op playthrough with MrTLexify (ANVBjpB0tug) exist. Neither was pulled or read.
+No CodeNamePizza main Easter Egg tutorial for this map exists: a second check of his uploads and streams (2026-12-07)
+found only side-egg tutorials (spider boss, drops and discounts, jump scare, song, spider weapon, friendly spider), myth
+videos, the end cutscene, a two-box challenge, and the 1:50:38 livestream (S13). The livestream's auto-captions were
+pulled; it is mostly chat and riddles, so only the few lines where he explains a step are cited. The 2:09:24 co-op
+playthrough with MrTLexify (ANVBjpB0tug) was not pulled. S13 dates from 2016, before later patches.
 YouTube returned HTTP 429 on the first pass for S11 and S12; the retry fetched their auto-caption track (`en-orig`).
 
 ## Main Easter Egg
@@ -114,6 +118,16 @@ YouTube returned HTTP 429 on the first pass for S11 and S12; the retry fetched t
 - Rofl: a spore appears every couple of minutes. [S6 12:01]
 - Reward: every perk on the map (lost when downed, slots unchanged), 5000 XP, the achievement, a Gateworm icon; you respawn in the boss room and take the elevator back. [S1 §Rewards]
 
+### Step notes from CodeNamePizza's livestream (2016, solo)
+- He holds the Anywhere But Here! gum until the skull work is done, since the first cog needs it afterwards. [S13 23:43] [S13 39:02]
+- He plants and blue-waters seeds early, while the skull is still in progress, so the AA shell is ready by the time the cog step starts. [S13 39:08] [S13 39:44]
+- Shell rhythm: water the plant, shoot it, and water again the next round. [S13 55:48]
+- His plane cog came down near Lab B. [S13 57:43] [S1 §Cog 2]
+- He keeps one zombie alive so the last rainbow watering lands at the end of a round and the plant finishes at once. [S13 57:31] [S13 57:49]
+- He collects all three cogs before crafting the Masamune, then crafts it and heads for the boss. [S13 52:03] [S13 1:01:50]
+- The third cog comes from the zipline ridden with the electrified shield. [S13 52:14] [S1 §Cog 3]
+- He takes Jugger-Nog and Quick Revive before the boss, and calls the fight easy if you keep running in a circle. [S13 1:16:33] [S13 1:21:07]
+
 ## Side Easter Eggs
 
 ### Plants and water
@@ -186,6 +200,7 @@ YouTube returned HTTP 429 on the first pass for S11 and S12; the retry fetched t
 - ZNS.js:2-5 drops Golden Bucket, Spider Bait and the shield discount as single-source; each has two or more sources here. [S2 §Golden Bucket] [S9 01:37] [S2 §Spider Bait] [S9 09:50] [S11 00:30] [S12 05:19] **Applied 2026-12-07.**
 - ZNS.js:37-38 Friendly Thrasher names a "test-subjects room"; SBZ and Greg do not name the room. [S9 10:50] [S12 01:02] Not applied: unnamed is not the same as wrong; left for Bryen.
 - Not in ZNS.js: Trials reward tiers, free Widow's Wine, Samantha's Lullaby, jump scare, sea monster. [S9 11:11] [S5 §Rewards] [S2 §Musical Easter Eggs] [S2 §Miscellaneous Easter Eggs] **Applied 2026-12-07** (Trials reward tiers, free Widow's Wine); Samantha's Lullaby, jump scare and sea monster are wiki-only and stay out.
+- Timing tip not in zetsRun.js:61-66: plant shell seeds early (during the skull work) and time the last watering for a round end. [S13 39:44] [S13 57:49]
 
 ## Guide changes
 - 2026-12-07: `maps/zetsubou-no-shima/src/data/stepDetails.js`: Bunker facts, orange zombie, the three Pack-a-Punch part doors and valves (#8); rainbow-water 115 rock cue (#7); plane needs the Mesmerized elevator wall (#1); co-op zipline shock timing (#9).

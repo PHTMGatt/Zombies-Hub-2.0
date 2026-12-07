@@ -14,6 +14,8 @@
 // 2026-12-07: katana rules and reward, the Wolf kill count, the Keeper hat's second step, the Margwa, Fury, King and
 // Apothicon headgear and the Li'l Arnie upgrade come from docs/sources/revelations.md (two sources, or one timestamped
 // video with nothing against it).
+// 2026-12-07 (helmets pass): Wolf hole spot, Al’s Hat, King traps and the Apothicon count note come from the sheet's
+// "Hats and helmets" block (wiki plus SBZ, ANDYANATOR, Ray Pooperton). Full per-hat data: maps/revelations/src/data/helmets.js.
 export const revSteps = [
   {
     id: 'free-perk',
@@ -50,7 +52,7 @@ export const revSteps = [
       type: 'facts',
       label: 'Challenges',
       items: [
-        { k: 'Wolf', v: 'Der Eisendrache low gravity on: grenade the cracked wall above the skulls, then kill zombies near the skull that drops' },
+        { k: 'Wolf', v: 'Der Eisendrache low gravity on: grenade the high wall hole by the Kuda wall-buy, then kill zombies near the skull that drops' },
         { k: 'Keeper', v: 'Let your summoned Keeper Protector kill zombies' },
         { k: 'Viking', v: 'Shoot the Der Eisendrache clock 9-3-5, then get headshot kills next to the 4 urns: Der Eisendrache, Kino projector room, Verrückt kitchen, Origins' },
       ],
@@ -61,9 +63,10 @@ export const revSteps = [
         { k: 'Wolf kills', v: '15 near the floating skull' },
         { k: 'Keeper, step 2', v: 'About 7 Enslaved Keepers with a Corruption Turret (skipped if you already have the Wolf head)' },
         { k: 'Margwa head', v: 'One-shot every head of a regular, fire and void Margwa; wonder weapons don’t count' },
-        { k: 'Fury head', v: 'About 15 Fury headshots; Furies from the engines don’t count' },
-        { k: 'Helmet of the King (SBZ)', v: 'About 50 trap kills, plus shoot off a Panzer’s face plate and power core' },
-        { k: 'Apothicon mask (SBZ)', v: 'During the green mist, kills in the acid pool: 50 zombies, 10 Furies, 5 Keepers, 5 Parasites, 5 spiders, 3 Margwas' },
+        { k: 'Fury head', v: 'About 15 Fury headshots; Furies from the engines don’t count (wiki)' },
+        { k: 'Helmet of the King', v: 'About 50 trap kills (Verrückt electric trap or Origins flogger), plus shoot off a Panzer’s face plate and power core, any order' },
+        { k: 'Apothicon mask', v: 'During the green mist, kills in the acid pool: 50 zombies, 10 Furies, 5 Keepers, 5 Parasites, 5 spiders, 3 Margwas (wiki says 15 Parasites and 15 spiders)' },
+        { k: 'Al’s Hat', v: 'No challenge: in an upstairs Mob of the Dead cell; cosmetic only, not on the stage' },
       ],
     }],
   },
