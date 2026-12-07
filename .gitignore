@@ -9,3 +9,6 @@ artifacts/
 .vscode/
 screenshots/
 .playwright-mcp/
+
+# Raw guide sources Bryen supplies (wiki text, transcripts): local only, never committed. See docs/sources/README.md.
+/sources/
