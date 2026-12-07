@@ -1,11 +1,11 @@
 import './smoke-ready.mjs'; // first: waits for the app to render after each navigation
 /*
- * Every Easter Egg guide is one plain sequence: every step on the page, in order, with its anchor, every
- * task fact as text, and none of the old run machinery (modes, progress, Mark done, swipe rail, Quick refs).
+ * Every guide exposes its complete sequence in order, with a distinct anchor for every step.
+ * Revelations shows the selected step. The guides retain their facts without the old progress tracker.
  */
 import assert from 'node:assert/strict';
 import { mainSteps } from './smoke-contract.mjs';
-import { settled } from './smoke-helpers.mjs';
+import { settled, selectQuestStep } from './smoke-helpers.mjs';
 import { chromium } from 'playwright';
 import { loadGuides } from './guide-content.mjs';
 import { VIEWPORTS } from './smoke-viewports.mjs';
@@ -39,7 +39,20 @@ try {
       const picks = page.locator('[data-step-tabs] [role="tab"]');
       const rendered = [];
       let guideText = '';
-      if (await picks.count()) {
+      if (guide === 'revelations') {
+        for (const [index, step] of steps.entries()) {
+          await selectQuestStep(page, step.id);
+          const current = page.locator('.rev-current-step');
+          const heading = current.getByRole('heading', { name: `Step ${index + 1}: ${step.title}`, exact: true });
+          assert(await heading.isVisible(), `step ${index + 1} names its place in the quest`);
+          rendered.push({ id: await current.getAttribute('id'), title: step.title });
+          const text = (await current.innerText()).replace(/\s+/g, ' ');
+          const expected = [step.goal, ...step.actions, step.cue].filter(Boolean);
+          assert.deepEqual(expected.filter(fact => !text.includes(fact)), [],
+            `#${step.id}: goal, actions and warnings are readable in the Main Guide`);
+          guideText += ' ' + text;
+        }
+      } else if (await picks.count()) {
         for (let index = 0; index < await picks.count(); index += 1) {
           await picks.nth(index).click();
           await page.locator(`[role="tabpanel"][aria-labelledby="${await picks.nth(index).getAttribute('id')}"]`).waitFor();

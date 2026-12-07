@@ -59,6 +59,17 @@ export async function startPreview(port, outDir = process.env.SMOKE_DIST || 'dis
   return { base, stop };
 }
 
+// Use the active Revelations control and wait for both route and content to agree.
+export async function selectQuestStep(page, id) {
+  const select = page.getByRole('combobox', { name: 'Quest step' });
+  if (await select.isVisible()) {
+    await select.selectOption(id);
+  } else {
+    await page.locator(`.rev-quest-index a[href$="#${id}"]`).click();
+  }
+  await page.locator(`.rev-current-step[id="${id}"]`).waitFor();
+}
+
 // Flat main guides: a step's detail lives on the map's Step details tab, one section per step
 // (section[data-step=<step id>]). Opens that tab (if needed) and returns the step's section.
 export async function stepDetails(page, base, mapRoute, stepId) {

@@ -125,7 +125,7 @@ export const SEARCH_ENTRIES = [
 
   // Revelations
   { map: 'revelations', kind: 'page', title: 'Hats and helmets', to: '/maps/revelations/helmets', keywords: ['mask', 'masks', 'helmets', 'hats', 'siegfried', 'dire wolf', 'margwa', 'fury', 'keeper skull', 'king', 'apothicon mask', 'al’s hat'] },
-  { map: 'revelations', kind: 'guide', title: 'For The Good Of All — tracked guide', to: '/maps/revelations', keywords: ['main easter egg', 'main quest', 'ee', 'walkthrough', 'steps'] },
+  { map: 'revelations', kind: 'guide', title: 'For The Good Of All — Main Guide', to: '/maps/revelations', keywords: ['main easter egg', 'main quest', 'ee', 'walkthrough', 'steps', 'step details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
   { map: 'revelations', kind: 'ref', title: 'Apothicon Servant blue rocks', stepId: 'servant', to: ref('revelations', 'servant'), keywords: ['servant', 'apothicon servant', 'rocks', 'blue rocks', 'upgrade servant', 'wonder weapon'] },
   { map: 'revelations', kind: 'ref', title: 'Six bones', stepId: 'reel-3', to: ref('revelations', 'reel-3'), keywords: ['bones', 'bone', 'reel 3'] },
   { map: 'revelations', kind: 'tool', title: 'Kronorium symbol order notepad', stepId: 'symbols', to: ref('revelations', 'symbols'), keywords: ['symbols', 'kronorium', 'symbol room', 'arena'] },
@@ -153,7 +153,6 @@ export const SEARCH_ENTRIES = [
   { map: 'der-eisendrache', kind: 'page', title: 'Step details — My Brother’s Keeper', to: '/maps/der-eisendrache/step-details', keywords: ['step details', 'details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
   { map: 'zetsubou-no-shima', kind: 'page', title: 'Step details — Seeds of Doubt', to: '/maps/zetsubou-no-shima/step-details', keywords: ['step details', 'details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
   { map: 'gorod-krovi', kind: 'page', title: 'Step details — Love and War', to: '/maps/gorod-krovi/step-details', keywords: ['step details', 'details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
-  { map: 'revelations', kind: 'page', title: 'Step details — For The Good Of All', to: '/maps/revelations/step-details', keywords: ['step details', 'details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
 
   // Maps without a dedicated step guide: video guide, small card, Coming Soon page or info page (one entry per game)
   { map: 'ascension', kind: 'page', title: 'Ascension · Black Ops 1 — video guide', to: '/easter-eggs/ascension', keywords: ['video guide', 'bo1', 'first strike', 'casimir', 'space monkey', 'lunar lander'] },

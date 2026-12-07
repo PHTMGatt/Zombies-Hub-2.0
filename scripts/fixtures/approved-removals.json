@@ -1,5 +1,50 @@
 [
   {
+    "pattern": "^(?:Tombstone order|Engine — Spawn|Engine — Der Eisendrache|Engine — Verrückt|Engine — Mob of the Dead|Pack-a-Punch dropped)$",
+    "layer": "rendered",
+    "routes": [
+      "/maps/revelations"
+    ],
+    "reason": "The old tracker labels are now instructions. The Main Guide displays the four tombstones in order, names each engine and tells the player how to drop Pack-a-Punch. The quest fact and browser tests verify these on step 1.",
+    "spec": "Revelations Main Guide and compact reference restoration"
+  },
+  {
+    "pattern": "^(?:Quick Reference · Step 03|Shoot all five blue sky rocks with the Apothicon Servant\\. Choose a location to play only that short segment\\.|Choose a location to play only that segment\\.|Open on YouTube|▶)$",
+    "layer": "rendered",
+    "routes": [
+      "/maps/revelations/apothicon-upgrade"
+    ],
+    "reason": "Replaced the old picker introduction, labels and play glyph with the compact clip controls. The reference smoke checks the named locations, selected timestamps and YouTube fallback; the quest facts retain the directions.",
+    "spec": "Revelations Main Guide and compact reference restoration"
+  },
+  {
+    "pattern": "^(?:Location Reference · Step 08|Choose the map area, then the spawn spot you are checking\\.|Choose an area or spot to play only that clip\\.|Open on YouTube|Map area|Spawn spots|▶)$",
+    "layer": "rendered",
+    "routes": [
+      "/maps/revelations/egg-locations"
+    ],
+    "reason": "Replaced the old picker introduction, labels and play glyph with the compact clip controls. The reference smoke checks the named locations, selected timestamps and YouTube fallback; the quest facts retain the directions.",
+    "spec": "Revelations Main Guide and compact reference restoration"
+  },
+  {
+    "pattern": "^(?:Quick Reference · Step 11|Seven throws, any order\\. Leave Nacht for last\\. Tap the target you need and jump straight to that throw\\.|Choose a throw to play only that clip\\.|Open on YouTube|Suggested order|▶)$",
+    "layer": "rendered",
+    "routes": [
+      "/maps/revelations/summoning-key"
+    ],
+    "reason": "Replaced the old picker introduction, labels and play glyph with the compact clip controls. The reference smoke checks the named locations, selected timestamps and YouTube fallback; the quest facts retain the directions.",
+    "spec": "Revelations Main Guide and compact reference restoration"
+  },
+  {
+    "pattern": "^(?:Rune Placement Reference · Step 09|Pick the region you are checking, then the exact spot to hear that reference segment\\.|The video only jumps when you choose a spot\\.|Open on YouTube|▶)$",
+    "layer": "rendered",
+    "routes": [
+      "/maps/revelations/sound-step"
+    ],
+    "reason": "Replaced the old picker introduction, labels and play glyph with the compact clip controls. The reference smoke checks the named locations, selected timestamps and YouTube fallback; the quest facts retain the directions.",
+    "spec": "Revelations Main Guide and compact reference restoration"
+  },
+  {
     "text": "Speedrun mode unlocks once every step is marked done.",
     "layer": "data",
     "reason": "Speed Run is no longer gated; the line describes removed behaviour.",

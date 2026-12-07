@@ -328,7 +328,7 @@ try {
 
     await page.goto(`${base}/maps/revelations/apothicon-upgrade`);
     await clipOptions(page).nth(1).click();
-    const fallback = page.getByRole('link', { name: 'Watch the selected timestamp on YouTube' });
+    const fallback = page.getByRole('link', { name: /Watch .* on YouTube/ });
     assert.match(await fallback.getAttribute('href'), /&t=[1-9]\d*s$/);
 
     // Gorod's valve solver is a gameplay-critical interactive tool. Keep its
@@ -384,7 +384,7 @@ try {
     // Measured, not asserted until each map's own redesign: where the first step title starts.
     for (const route of routes.filter((item) => item.startsWith('/maps/'))) {
       await page.goto(`${base}${route}`, { waitUntil: 'networkidle' });
-      const first = await page.locator('li.guide-seq__step h3, li.flat-guide__step h2, li.run-step h3').first().boundingBox({ timeout: 15000 }).catch(() => null);
+      const first = await page.locator('li.guide-seq__step h3, li.flat-guide__step h2, li.run-step h3, .rev-current-step h3').first().boundingBox({ timeout: 15000 }).catch(() => null);
       results.push({ width: 844, height: 390, route, metric: 'first step title top (px)', value: first ? Math.round(first.y) : null, passed: true });
     }
     await context.close();

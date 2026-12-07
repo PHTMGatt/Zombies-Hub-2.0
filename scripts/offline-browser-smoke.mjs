@@ -52,7 +52,7 @@ try {
     window.history.pushState({}, '', '/maps/revelations');
     window.dispatchEvent(new PopStateEvent('popstate'));
   });
-  await page.locator('.rev-step-list, .flat-guide__list').first().waitFor({ timeout: 15000 });
+  await page.locator('.rev-current-step').first().waitFor({ timeout: 15000 });
   results.push('in-app move between opened guides works offline');
 
   // A guide never opened can't come from the cache: the app still starts and says so.

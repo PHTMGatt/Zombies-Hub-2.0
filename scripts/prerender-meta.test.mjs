@@ -18,10 +18,11 @@ test('every hub page, every map and every static map tab gets its own share-prev
   for (const route of HUB_ROUTES) assert(routes.includes(route), `${route} is prerendered`);
   for (const slug of dedicatedGuideSlugs) {
     assert(routes.includes(`/maps/${slug}`), `/maps/${slug} is prerendered`);
-    if (slug !== 'origins') assert(routes.includes(`/maps/${slug}/step-details`), `/maps/${slug}/step-details is prerendered`);
+    if (!['origins', 'revelations'].includes(slug)) assert(routes.includes(`/maps/${slug}/step-details`), `/maps/${slug}/step-details is prerendered`);
   }
   assert(routes.includes('/maps/origins/og/lightning-staff'));
   assert(!routes.includes('/maps/origins/step-details'));
+  assert(!routes.includes('/maps/revelations/step-details'));
   assert(routes.includes('/maps/origins/speed-run/prep'), 'nested tabs keep their parent path');
   assert(!routes.some((route) => /[*:]/.test(route)), 'no catch-all or param routes');
   assert(!routes.includes('/maps/mob-of-the-dead/logs'), 'redirect routes are left to their destination');
@@ -42,7 +43,7 @@ test('route parsing joins nested paths and skips redirects, params and catch-all
 });
 
 test('a prerendered head matches what the app sets at runtime for that route', () => {
-  for (const route of ['/maps/revelations/step-details', '/maps/origins', '/allmaps']) {
+  for (const route of ['/maps/revelations/apothicon-upgrade', '/maps/origins', '/allmaps']) {
     const html = headFor(shell, route, { origin });
     assert.equal(unescape(html.match(/<title>([^<]*)<\/title>/)[1]), routeTitle(route));
     assert.equal(unescape(meta(html, 'name', 'description')), routeDescription(route));
@@ -93,7 +94,7 @@ test('prerender writes <route>.html and <route>/index.html, sitemap.xml, robots.
     assert.equal(meta(rev, 'name', 'twitter:image'), `${origin}/og/revelations.jpg`);
     assert.equal(meta(rev, 'property', 'og:image:type'), 'image/jpeg');
     assert.equal(unescape(meta(rev, 'property', 'og:image:alt')), routeTitle('/maps/revelations'), 'the card is described as that map');
-    const revTab = await readFile(path.join(dist, 'maps', 'revelations', 'step-details', 'index.html'), 'utf8');
+    const revTab = await readFile(path.join(dist, 'maps', 'revelations', 'apothicon-upgrade', 'index.html'), 'utf8');
     assert.equal(meta(revTab, 'property', 'og:image'), `${origin}/og/revelations.jpg`, "a map's tabs share its card");
     const origins = await readFile(path.join(dist, 'maps', 'origins', 'index.html'), 'utf8');
     assert.equal(meta(origins, 'property', 'og:image'), `${origin}/og-image.png`, 'others keep the shared card');

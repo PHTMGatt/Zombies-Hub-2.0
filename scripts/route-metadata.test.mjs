@@ -41,6 +41,10 @@ test('route descriptions are per page and only promise a guide where one exists'
     assert(routeTitle(route).length <= 60, `${route} title <= 60: ${routeTitle(route)}`);
     assert(routeDescription(route).length <= 155, `${route} description <= 155`);
   }
-  const titles = ['/', '/allmaps', '/easter-eggs', ...maps.flatMap((map) => ['', '/step-details'].map((tab) => `/maps/${map}${tab}`))].map(routeTitle);
-  assert.equal(new Set(titles).size, titles.length, 'main and Step details titles are unique');
+  const titles = [
+    '/', '/allmaps', '/easter-eggs', ...maps.map(map => `/maps/${map}`),
+    ...maps.filter(map => map !== 'revelations').map(map => `/maps/${map}/step-details`),
+    '/maps/revelations/helmets',
+  ].map(routeTitle);
+  assert.equal(new Set(titles).size, titles.length, 'each guide destination has a unique title');
 });

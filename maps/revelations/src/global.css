@@ -311,44 +311,24 @@
   }
 }
 
-/* Shared margins follow the panorama and the in-game reference plates. */
+/* Shared palette for the guide and its specialist reference pages. */
 .revelations-module {
-  --rev-width: 1180px;
-  --rev-gutter: clamp(1.25rem, 5vw, 4.5rem);
-  --rev-metal: #4e586c;
-  --rev-glass: linear-gradient(115deg, rgb(23 28 40 / 97%), rgb(11 16 26 / 97%) 80%);
+  --rev-width: 1200px;
+  --rev-gutter: clamp(1.25rem, 5vw, 4rem);
+  --rev-metal: rgb(136 207 240 / 27%);
+  --rev-glass: linear-gradient(120deg, rgb(8 16 27 / 92%), rgb(5 8 20 / 89%));
 }
 .revelations-module .rev-backdrop {
-  filter: blur(4px) brightness(.42) saturate(.91);
-  background-position: center 27%;
+  background-position: center;
+  filter: blur(12px) brightness(.5);
 }
-.revelations-module .rev-page {
-  padding: clamp(.7rem, 1.5vw, 1.35rem) calc(var(--rev-gutter) / 2) 1.8rem;
+.revelations-module .rev-stage::before {
+  background: linear-gradient(180deg, #06081214, #06081255);
 }
 .revelations-module .rev-shell {
-  width: min(100%, var(--rev-width));
-  padding: clamp(.85rem, 1.7vw, 1.5rem);
-  border: 1px solid var(--rev-metal);
-  border-radius: 7px;
+  border-color: var(--rev-metal);
   background: var(--rev-glass);
-  box-shadow: inset 0 1px #9aa7c31c, 0 6px 18px #04081155;
 }
-.revelations-module .rev-shell::before {display:none;}
-.revelations-module .rev-section-head {
-  align-items:center; gap:1rem; margin-bottom:1rem;
-  border-bottom:1px solid #59657b70; padding-bottom:.82rem;
-}
-.revelations-module .rev-section-title {
-  margin:.15rem 0 0;
-  font:600 clamp(1.55rem,2.5vw,2.1rem)/1.08 Georgia, 'Times New Roman', serif;
-  letter-spacing:-.028em;color:#f4efe7;
-}
-.revelations-module .rev-section-intro {font-size: .98rem; line-height:1.4; color:#d0d9e5;}
-.revelations-module .rev-section-head .rev-kicker {color:#acbdcf;}
-@media(max-width:670px) {
-  .revelations-module .rev-section-head {margin-bottom:.7rem;padding-bottom:.65rem;}
-}
-
 .revelations-module .rev-video__frame {position:relative;aspect-ratio:16/9;background:#080e19;}
 .revelations-module .rev-video__poster {
   position:absolute;inset:0;pointer-events:none;width:100%;height:100%;object-fit:cover;

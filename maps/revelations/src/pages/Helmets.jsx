@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { IoOpenOutline } from 'react-icons/io5';
+import { IoChevronDown, IoOpenOutline, IoShieldHalfOutline } from 'react-icons/io5';
 import helmets, { helmetRules } from '../data/helmets';
 import al from '../assets/helmets/als-hat.webp';
 import wolf from '../assets/helmets/dire-wolf.webp';
@@ -12,7 +12,7 @@ import king from '../assets/helmets/king.jpg';
 import apothicon from '../assets/helmets/apothicon.webp';
 import '../styles/Helmets.css';
 
-// Gameplay stays in Opus’s helmets module. These are display names and actual in-game photographs.
+// Short shelf labels accompany the original in-game photographs.
 const portraits = {
   'als-hat': [al, 'Al’s Hat'],
   'dire-wolf': [wolf, 'Dire Wolf'],
@@ -28,62 +28,77 @@ const kingCredit = 'https://www.youtube.com/watch?v=SzuDfrqBiLk';
 const research = 'https://github.com/PHTMGatt/Zombies-Hub-2.0/blob/d26a72606d21dc88a040a85d34b07335870cfbaa/docs/sources/revelations.md#hats-and-helmets';
 
 function HelmetSteps({ steps }) {
-  // The four urns are locations for one action. Keep them together inside that step.
   const route = [];
   for (const text of steps) {
     if (text.startsWith('Urn: ') && route.length) {
-      route[route.length - 1].rooms.push(text.slice(5));
+      route[route.length - 1].rooms.push(text);
     } else {
       route.push({ text, rooms: [] });
     }
   }
-  return <ol className="rev-helmet-steps">
-    {route.map(({ text, rooms }) => <li key={text}><div>{text}
-      {rooms.length > 0 && <ul className="rev-urns">{rooms.map(room => <li key={room}>{room}</li>)}</ul>}
-    </div></li>)}
-  </ol>;
+  return (
+    <ol className="rev-helmet-steps">
+      {route.map(({ text, rooms }) => (
+        <li key={text}><div>{text}
+          {rooms.length > 0 && <ul className="rev-urns">{rooms.map(room => <li key={room}>{room}</li>)}</ul>}
+        </div></li>
+      ))}
+    </ol>
+  );
 }
 
 export default function Helmets() {
   const [params] = useSearchParams();
   const selected = helmets.find(helmet => helmet.id === params.get('item')) ?? helmets.find(helmet => helmet.id === 'siegfried');
   const [src] = portraits[selected.id];
-  return <section className="rev-page rev-helmets-page" aria-label="Hats and helmets">
-    <div className="rev-collection">
-      <h2 className="rev-collection__heading">Hats &amp; helmets</h2>
-      <nav className="rev-portraits" aria-label="Choose headgear">
-        {helmets.map(item => {
-          const [thumbnail, label] = portraits[item.id];
-          return <Link key={item.id} to={{ search: '?item=' + item.id }} preventScrollReset
-            className="rev-portrait" data-item={item.id} aria-label={item.name}
-            aria-current={item.id === selected.id ? 'true' : undefined}>
-            <img src={thumbnail} alt="" width="52" height="52" /><span>{label}</span>
-          </Link>;
-        })}
-      </nav>
+  const [firstStep, ...remainingSteps] = selected.steps;
+  const hasUnorderedSteps = firstStep === 'Any order:';
 
-      <article className="rev-exhibit" key={selected.id} data-item={selected.id} aria-labelledby="rev-helmet-name">
-        <figure className="rev-exhibit__photo" style={{ '--portrait': `url("${src}")` }}>
-          <img src={src} alt={selected.name} decoding="async" />
+  return (
+    <section className="rev-page rev-helmets-page" aria-labelledby="rev-collection-heading">
+      <div className="rev-collection">
+        <h2 id="rev-collection-heading" className="rev-collection__heading">Hats &amp; helmets</h2>
+        <div className="rev-collection__display">
+          <nav className="rev-portraits" aria-label="Choose headgear">
+            {helmets.map(item => {
+              const [thumbnail, label] = portraits[item.id];
+              return (
+                <Link key={item.id} to={{ search: '?item=' + item.id }} preventScrollReset
+                  className="rev-portrait" data-item={item.id} aria-label={item.name}
+                  aria-current={item.id === selected.id ? 'true' : undefined}>
+                  <img src={thumbnail} alt="" width="84" height="64" />
+                  <span>{label}</span>
+                </Link>
+              );
+            })}
+          </nav>
 
-        </figure>
-        <div className="rev-exhibit__body">
-          <h3 id="rev-helmet-name">{selected.name}</h3>
-          <p className="rev-exhibit__effect">{selected.effect}</p>
-          <h4>Unlock</h4>
-          <HelmetSteps steps={selected.steps} />
-          <details className="rev-helmet-notes">
-            <summary>Field notes</summary>
-            <ul>{selected.notes.map(note => <li key={note}>{note}</li>)}</ul>
-            <a href={selected.id === 'king' ? kingCredit : imageCredit} target="_blank" rel="noreferrer">Image source <IoOpenOutline aria-hidden="true" /></a>
-            <a href={research} target="_blank" rel="noreferrer">Sources {selected.sources.join(' · ')} <IoOpenOutline aria-hidden="true" /></a>
-          </details>
+          <article className="rev-exhibit" key={selected.id} data-item={selected.id} aria-labelledby="rev-helmet-name">
+            <figure className="rev-exhibit__photo">
+              <img src={src} alt={selected.name} decoding="async" />
+            </figure>
+            <header className="rev-exhibit__header">
+              <h3 id="rev-helmet-name">{selected.name}</h3>
+              <p className="rev-exhibit__effect"><IoShieldHalfOutline aria-hidden="true" />{selected.effect}</p>
+            </header>
+            <div className="rev-exhibit__route">
+              <h4>Unlock</h4>
+              {hasUnorderedSteps && <p className="rev-exhibit__order">{firstStep}</p>}
+              <HelmetSteps steps={hasUnorderedSteps ? remainingSteps : selected.steps} />
+              <details className="rev-helmet-notes">
+                <summary>Field notes <IoChevronDown aria-hidden="true" /></summary>
+                <ul>{selected.notes.map(note => <li key={note}>{note}</li>)}</ul>
+                <a href={selected.id === 'king' ? kingCredit : imageCredit} target="_blank" rel="noreferrer">Image source <IoOpenOutline aria-hidden="true" /></a>
+                <a href={research} target="_blank" rel="noreferrer">Sources {selected.sources.join(' · ')} <IoOpenOutline aria-hidden="true" /></a>
+              </details>
+            </div>
+          </article>
         </div>
-      </article>
-      <details className="rev-collection__rules">
-        <summary>Pickup, perks &amp; co-op</summary>
-        <ul>{helmetRules.map(rule => <li key={rule}>{rule}</li>)}</ul>
-      </details>
-    </div>
-  </section>;
+        <details className="rev-collection__rules">
+          <summary>Pickup, perks &amp; co-op <IoChevronDown aria-hidden="true" /></summary>
+          <ul>{helmetRules.map(rule => <li key={rule}>{rule}</li>)}</ul>
+        </details>
+      </div>
+    </section>
+  );
 }

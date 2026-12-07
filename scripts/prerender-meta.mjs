@@ -64,9 +64,11 @@ export function mapRoutes(readSource = (file) => readFileSync(path.join(root, fi
   return dedicatedGuideSlugs.flatMap((slug) => {
     const file = ROUTE_FILES[slug];
     if (!file) throw new Error(`prerender-meta: no routes file listed for /maps/${slug}`);
-    const tabs = tabPaths(readSource(file));
+    // Both restored main guides accept /step-details as a compatibility redirect.
+    const tabs = tabPaths(readSource(file)).filter(tab =>
+      tab !== 'step-details' || (slug !== 'origins' && slug !== 'revelations'));
     if (slug === 'origins') {
-      const current = tabs.filter(tab => tab !== 'step-details' && !tab.endsWith('Staff'));
+      const current = tabs.filter(tab => !tab.endsWith('Staff'));
       const classic = tabPaths(readSource('maps/origins/og/ClassicOrigins.jsx'));
       return ['/maps/origins', ...current.map(tab => '/maps/origins/' + tab),
         '/maps/origins/og', ...classic.map(tab => '/maps/origins/og/' + tab)];

@@ -10,6 +10,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
+import { selectQuestStep } from './smoke-helpers.mjs';
 import { criticalRoutes } from './critical-routes.mjs';
 
 export const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
@@ -73,7 +74,14 @@ export async function captureSegments(page, route) {
   const steps = page.locator('main [data-step-tabs] [role="tab"]');
   const railCount = await railSteps.count();
   const stepCount = await steps.count();
-  if (railCount) {
+  if (route === '/maps/revelations') {
+    const ids = await page.locator('.rev-quest-index a[href]').evaluateAll(links => links.map(link => link.hash.slice(1)));
+    for (const id of ids) {
+      await selectQuestStep(page, id);
+      await collect();
+      await visitTabs();
+    }
+  } else if (railCount) {
     for (let index = 0; index < railCount; index += 1) {
       await railSteps.nth(index).click();
       await page.locator(`#${await railSteps.nth(index).getAttribute('aria-controls')}`).waitFor({ state: 'visible' });
@@ -90,8 +98,8 @@ export async function captureSegments(page, route) {
   } else {
     await visitTabs();
   }
-  // An area picker (the Revelations island ring) shows one area's spots at a time: visit every area.
-  const picks = page.locator('main [data-area-picker] button');
+  // Each area exposes its own spot names and timestamps.
+  const picks = page.getByRole('group', { name: 'Region', exact: true }).getByRole('button');
   for (let index = 0; index < await picks.count(); index += 1) {
     await picks.nth(index).click();
     await collect();

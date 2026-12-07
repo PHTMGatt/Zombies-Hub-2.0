@@ -5,7 +5,7 @@ import './smoke-ready.mjs'; // first: waits for the app to render after each nav
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { VIEWPORTS } from './smoke-viewports.mjs';
-import { settled } from './smoke-helpers.mjs';
+import { settled, selectQuestStep } from './smoke-helpers.mjs';
 import { isFlat, readFlatDebt } from './main-guide-shape.mjs';
 
 const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
@@ -20,11 +20,22 @@ try {
 
   for (const guide of guides) {
     await page.goto(`${base}${guide}`, { waitUntil: 'networkidle' });
-    const links = await page.locator('main a[data-step-link]').evaluateAll((anchors) => anchors.map((anchor) => ({
+    const readLinks = () => page.locator('main a[data-step-link]').evaluateAll((anchors) => anchors.map((anchor) => ({
       href: anchor.getAttribute('href'),
       section: anchor.dataset.stepLink,
       step: anchor.closest('[id]:is(li, section, article)')?.id,
     })));
+    const links = [];
+    if (guide === '/maps/revelations') {
+      const ids = await page.locator('.rev-quest-index a[href]').evaluateAll(anchors => anchors.map(anchor => anchor.hash.slice(1)));
+      assert.equal(ids.length, 12, 'all twelve Revelations steps have a link');
+      for (const id of ids) {
+        await selectQuestStep(page, id);
+        links.push(...await readLinks());
+      }
+    } else {
+      links.push(...await readLinks());
+    }
     assert(links.length > 0, `${guide}: the main guide links its steps to tabs`);
     for (const link of links) {
       const url = new URL(link.href, base);
@@ -66,7 +77,7 @@ try {
   // no expanding cards, no images, video or maps, every step about two lines.
   const debt = readFlatDebt();
   const allGuides = Object.keys(debt).filter((key) => key !== '_note');
-  const flatGuides = allGuides.filter((guide) => guide !== 'origins' && isFlat(guide, debt)); // Origins has its own compact quest and in-place timing reference.
+  const flatGuides = allGuides.filter((guide) => !['origins', 'revelations'].includes(guide) && isFlat(guide, debt)); // Origins has its own compact quest and in-place timing reference.
   for (const guide of flatGuides) {
     await page.goto(`${base}/maps/${guide}`, { waitUntil: 'networkidle' });
     await settled(page);

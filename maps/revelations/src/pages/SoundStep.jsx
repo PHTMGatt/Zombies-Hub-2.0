@@ -1,99 +1,53 @@
 import React, { useRef, useState } from 'react';
 import poster from '../assets/images/Rev2.jpg';
 import GuideVideoPlayer from '../components/GuideVideoPlayer';
+import RevReferenceDesk from '../components/RevReferenceDesk';
 import RevSectionHeader from '../components/RevSectionHeader';
-import RevOptionList from '../components/RevOptionList';
-import { RevAreaPicker } from '../components/RevIslandMap';
+import RevOptionList, { RevRegionPicker } from '../components/RevOptionList';
 import soundStepData from '../data/SoundStepData';
-import { SOUND_ISLANDS } from '../data/revIslands';
 import '../styles/Reference.css';
 
-const groupedData = soundStepData.reduce((acc, entry) => {
-  if (!acc[entry.area]) acc[entry.area] = [];
-  acc[entry.area].push(entry);
-  return acc;
-}, {});
+const regions = [...new Set(soundStepData.map((spot) => spot.area))];
+const spots = soundStepData.map(({ area, label, start, time }) => {
+  const [minutes, seconds] = time.split('-')[1].trim().split(':').map(Number);
+  return { key: label, title: label, area, start, end: minutes * 60 + seconds };
+});
 
-const areaList = Object.keys(groupedData);
-const areas = areaList.map((area) => ({ key: area, label: area, islands: SOUND_ISLANDS[area] }));
-
-function timeToSeconds(value) {
-  const [minutes, seconds] = value.trim().split(':').map(Number);
-  return (minutes * 60) + seconds;
-}
-
-function getEndTime(entry) {
-  const [, end] = entry.time.split('-');
-  return end ? timeToSeconds(end) : undefined;
-}
-
-function SoundStep() {
-  const [currentArea, setCurrentArea] = useState(areaList[0]);
-  const [selectedSpot, setSelectedSpot] = useState(null);
+export default function SoundStep() {
   const videoRef = useRef(null);
+  const [spot, setSpot] = useState(spots[0]);
 
-  const handleArea = (area) => {
-    setSelectedSpot(null);
-    setCurrentArea(area);
-  };
-
-  const handleClick = (spot) => {
-    setSelectedSpot(spot);
-    videoRef.current?.playSegment(spot.start, getEndTime(spot));
-  };
-
-  const options = groupedData[currentArea].map((spot) => ({
-    ...spot,
-    key: `${spot.area}-${spot.label}`,
-    title: spot.label,
-    meta: spot.time.replace(/\s*-\s*/, ' – '),
-  }));
+  function playSpot(next) {
+    setSpot(next);
+    videoRef.current?.playSegment(next.start, next.end);
+  }
 
   return (
     <div className="rev-page rev-reference-page sound-step-page">
       <section className="rev-shell">
         <RevSectionHeader
-          kicker="Rune Placement Reference · Step 09"
+          kicker="Step 09 · Runes of Creation"
           title="Sound Step"
-          intro="Pick the region you are checking, then the exact spot to hear that reference segment."
+          intro="Carry a Gateworm to the three possible spots in each region. Listen for the beep to find its rune."
         />
-
-        <div className="rev-workspace">
-          <div className="rev-workspace__media">
-            <GuideVideoPlayer
-              poster={poster}
-              ref={videoRef}
-              title="Revelations Rune of Creation sound-step locations"
-              caption="The video only jumps when you choose a spot."
-              nowPlaying={selectedSpot ? `${currentArea} · ${selectedSpot.label}` : null}
-            />
-          </div>
-
-          <div className="rev-workspace__panel">
-            <RevAreaPicker
-              kicker="Region"
-              noun="sound spots"
-              areas={areas}
-              current={currentArea}
-              onPick={handleArea}
-            />
-
-            <div className="rev-panel-head">
-              <span className="rev-kicker">Spots</span>
-              <span className="rev-panel-count">{options.length}</span>
-            </div>
-
-            <RevOptionList
-              label={`${currentArea} sound step locations`}
-              options={options}
-              activeKey={selectedSpot ? `${selectedSpot.area}-${selectedSpot.label}` : null}
-              onSelect={handleClick}
-            />
-          </div>
-        </div>
+        <RevReferenceDesk media={
+          <GuideVideoPlayer
+            ref={videoRef}
+            title="Revelations Rune of Creation sound-step locations"
+            poster={poster}
+            clip={{ ...spot, title: `${spot.area} · ${spot.title}` }}
+          />
+        }>
+          <RevRegionPicker regions={regions} current={spot.area} onSelect={(area) => playSpot(spots.find((item) => item.area === area))} />
+          <RevOptionList
+            label={`${spot.area} sound step locations`}
+            heading="Rune spots"
+            options={spots.filter((item) => item.area === spot.area)}
+            activeKey={spot.key}
+            onSelect={playSpot}
+          />
+        </RevReferenceDesk>
       </section>
     </div>
   );
 }
-
-export default SoundStep;

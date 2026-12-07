@@ -107,6 +107,8 @@ function refStrings(refs = [], out) {
 
 export function stepStrings(step) {
   const out = [clean(step.title), clean(step.goal)];
+  step.actions?.forEach(line => out.push(clean(line)));
+  out.push(clean(step.cue));
   step.critical?.forEach((line) => out.push(clean(line)));
   refStrings(step.refs, out);
   step.tasks?.forEach((task) => out.push(clean(task.label), clean(task.hint)));

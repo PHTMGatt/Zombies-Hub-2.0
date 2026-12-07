@@ -38,7 +38,8 @@ try {
       if (!href || /^(mailto:|tel:|javascript:)/i.test(href)) continue;
       const url = new URL(href, `${origin}${route}`);
       if (url.origin !== origin) continue;
-      if (url.pathname === route && !url.search && url.hash) {
+      // Revelations mounts a single step when its hash is opened. Check those links as navigation targets.
+      if (url.pathname === route && route !== '/maps/revelations' && !url.search && url.hash) {
         const id = decodeURIComponent(url.hash.slice(1));
         if (id && !(await hasId(id))) problems.push(`${route}: same-page link ${href} names no element`);
         continue;
