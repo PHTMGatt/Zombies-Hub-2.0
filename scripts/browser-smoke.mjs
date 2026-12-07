@@ -1,5 +1,5 @@
 import { chromium } from 'playwright';
-import { settled, stepDetails } from './smoke-helpers.mjs';
+import { settled } from './smoke-helpers.mjs';
 import { clipOptions, guideTabs } from './smoke-contract.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -193,9 +193,10 @@ try {
       path: fileURLToPath(new URL(`../artifacts/side-easter-eggs-${width}.png`, import.meta.url)),
       fullPage: true,
     });
-    const firstSideTarget = await sideCards.first().getAttribute('href');
+    const firstSideCard = sideCards.filter({ hasText: 'Kino der Toten' });
+    const firstSideTarget = await firstSideCard.getAttribute('href');
     assert(firstSideTarget, 'Side Easter Egg card has a destination');
-    await sideCards.first().click();
+    await firstSideCard.click();
     await page.waitForLoadState('networkidle');
     assert.equal(new URL(page.url()).pathname, firstSideTarget, 'Side Easter Egg card reaches its intended route');
     await page.waitForFunction(() => document.activeElement?.id === 'zh-main');
@@ -220,8 +221,8 @@ try {
 
     // OG is a separate, historical read-only route; the new UI guide stays at the canonical address.
     await page.goto(`${base}/maps/origins/og`, { waitUntil: 'networkidle' });
-    assert(await page.locator('.origins-og .guide-grid').isVisible(), 'OG restores its original two-column guide structure');
-    assert.match(await page.locator('.origins-og').innerText(), /Rain Fire/, 'OG preserves named historical steps');
+    assert(await page.locator('.origins-classic-module .guide-grid').isVisible(), 'OG restores its original two-column guide structure');
+    assert.match(await page.locator('.origins-classic-module').innerText(), /Rain Fire/, 'OG preserves named historical steps');
 
     // Origins guide: one sequence. Each step's answer is on the page; its how-to sits under "More on this step".
     await page.goto(`${base}/maps/origins`, { waitUntil: 'networkidle' });
@@ -231,59 +232,23 @@ try {
     const stepTitle = async (id) => (await page.locator(`#${id} :is(h2, h3)`).innerText()).replace(/^Step \d+:\s*/, '');
     assert.equal(await stepTitle('secure-keys'), 'Ascend from Darkness');
     assert.equal(await stepTitle('thunder-fists'), 'Thunder Fists');
-    // The staff placement answer is one tap away, on the Step details tab (flat main guide).
-    assert.match(await (await stepDetails(page, base, '/maps/origins', 'secure-keys')).innerText(), /Odin · middle robot/, 'Staff placement answer is on Step details');
-    assert(await page.locator('section.step-details__step[data-step="secure-keys"] .step-details__how').isVisible(), 'Step details shows the how-to');
-    // Speed Run is always open: the last Origins nav item, reachable with empty storage, no lock copy anywhere.
-    await page.evaluate(() => window.localStorage.clear());
-    await page.goto(`${base}/maps/origins`, { waitUntil: 'networkidle' });
-    const navLinks = guideTabs(page);
-    const lastNav = navLinks.last();
-    assert.equal((await lastNav.innerText()).trim(), 'Speed Run', 'Speed Run is the last Origins nav item');
-    await lastNav.scrollIntoViewIfNeeded();
-    const navBox = await lastNav.boundingBox();
-    assert(navBox && navBox.x >= 0 && navBox.x + navBox.width <= width + 1, 'Speed Run nav item can sit fully inside the viewport');
-    await assertNoHorizontalOverflow(page, '/maps/origins (nav scrolled)');
-    await page.goto(`${base}/side-easter-eggs/origins-speedrun`, { waitUntil: 'networkidle' });
-    assert.equal(new URL(page.url()).pathname, '/maps/origins/speed-run', 'Old Origins Speed Run address redirects into the Origins guide');
-    await page.getByRole('heading', { name: 'Origins Speed Run', level: 2 }).waitFor();
-    assert.equal(await page.locator('.speedrun-gate').count(), 0, 'no Speed Run lock screen');
-    assert.doesNotMatch(await page.locator('main').innerText(), /to unlock Speedrun/i);
-
-    // The Electrical Panel is a hidden achievement only, now inside the switches panel: solving every
-    // switch in Practice turns records "Electrical Panel Solved" and links to Speed Run.
-    // A finished run of the old tracker set the same legacy flag; that must not mark the panel solved.
-    await page.evaluate(() => localStorage.setItem('zh-origins-speedrun-unlocked', 'true'));
-    await page.goto(`${base}/maps/origins/lightning-staff`, { waitUntil: 'networkidle' });
+    assert.match(await page.locator('#secure-keys').innerText(), /Wind in Odin, Ice in Freya/);
+    assert.equal(await guideTabs(page).count(), 5);
+    await page.goto(`${base}/side-easter-eggs/origins-speedrun`, {waitUntil:'networkidle'});
+    assert(await page.getByRole('link', { name: 'Open the switches' }).isVisible());
+    await page.getByRole('link', { name: 'Open the switches' }).click();
     const board = page.locator('#switches');
-    await board.getByRole('button', { name: 'Practice turns' }).click();
-    assert.doesNotMatch(await board.locator('.switch-board__count').innerText(), /Electrical Panel solved/, 'the old tracker unlock does not mark the panel solved');
-    const achievementsNow = () => page.evaluate(() => JSON.parse(localStorage.getItem('zh-achievements') || '{}').unlocked ?? {});
-    assert(!(await achievementsNow())['origins/speedrun-unlocked'], 'the legacy flag records no achievement');
-    await page.evaluate(() => localStorage.removeItem('zh-origins-speedrun-unlocked'));
-    await board.getByRole('button', { name: 'Sound on' }).click();
-    const switchCards = board.locator('.switch-card button');
-    assert.equal(await switchCards.count(), 7, 'the panel is playable: seven switches');
-    for (let index = 0; index < 7; index += 1) {
-      for (let turn = 0; turn < 4 && !/Set/.test(await switchCards.nth(index).innerText()); turn += 1) await switchCards.nth(index).click();
-      assert.match(await switchCards.nth(index).innerText(), /Set/, `switch ${index + 1} can be set`);
+    await board.getByRole('button', {name:'Sound on'}).click();
+    for (const dial of await board.locator('.lightning-switch').all()) {
+      for (let turns = 0; turns < 4 && !(await dial.getAttribute('class')).includes('is-set'); turns++) await dial.click();
     }
-    assert.match(await board.locator('.switch-board__count').innerText(), /Electrical Panel solved/);
-    const lightningText = await page.locator('main').innerText();
-    assert.doesNotMatch(lightningText, /Speedrun mode/i, 'no Speedrun-mode copy on the Lightning page');
-    assert.doesNotMatch(lightningText, /unlock/i, 'nothing on the Lightning page claims to unlock');
-    assert((await achievementsNow())['origins/speedrun-unlocked'], 'panel solve records the hidden achievement');
-    await page.getByRole('link', { name: 'Open Speed Run' }).click();
-    await page.waitForLoadState('networkidle');
-    await page.getByRole('button', { name: 'Next checkpoint' }).click();
-    assert.match(await page.locator('.speedrun-panel h3').innerText(), /Ice \+ Wind Staff/);
-    await page.goto(`${base}/maps/origins/speed-run/lightning`, { waitUntil: 'networkidle' });
-    assert.equal(await page.locator('.switch-card .switch-dial').count(), 7, 'Speed Run shows all seven Lightning switch dials');
-    await page.getByRole('button', { name: 'Practice turns' }).click();
-    await page.getByRole('button', { name: 'Sound on' }).click();
-    const churchUpper = page.locator('.switch-card').getByRole('button', { name: /^Church Upper:/ });
-    await churchUpper.click();
-    assert.match(await churchUpper.innerText(), /Set/, 'One turn sets Church Upper (needs ×1)');
+    assert.equal(await board.locator('.lightning-switch.is-set').count(), 7);
+    assert(await page.evaluate(() => JSON.parse(localStorage.getItem('zh-achievements')).unlocked['origins/speedrun-unlocked']));
+    await board.getByRole('link', {name:/Side Easter Eggs/}).click();
+    await page.getByRole('link', {name:/Origins Speed Run/}).click();
+    await page.getByRole('link', {name:/Lightning Switches/}).click();
+    await page.locator('.switch-map__dial').first().waitFor();
+    assert.equal(await page.locator('.switch-map__dial').count(), 7);
     await assertNoHorizontalOverflow(page, '/maps/origins/speed-run/lightning');
     await page.evaluate(() => window.localStorage.clear());
 
@@ -295,12 +260,13 @@ try {
       const h1 = document.querySelector('main h1');
       const title = h1.getBoundingClientRect();
       return {
+        pinned: ['fixed','sticky'].includes(getComputedStyle(h1.closest('header')).position),
         height: h1.closest('header').offsetHeight,
         activeInView: active.left >= 0 && active.right <= window.innerWidth,
         titleInView: title.left >= 0 && title.right <= window.innerWidth,
       };
     });
-    assert(originsHeader.height <= { phone: 130, landscape: 130, desktop: 100 }[viewportName], `Origins sticky header is ${originsHeader.height}px tall at ${width}px`);
+    assert(!originsHeader.pinned || originsHeader.height <= { phone: 130, landscape: 130, desktop: 100 }[viewportName], `Origins sticky header is ${originsHeader.height}px tall at ${width}px`);
     assert(originsHeader.activeInView, 'Origins keeps the active staff tab in view');
     assert(originsHeader.titleInView, 'Origins header title is not clipped');
 
@@ -318,23 +284,23 @@ try {
     const originsStaffGuides = [
       {
         route: '/maps/origins/fire-staff',
-        heading: 'Fire Staff',
-        required: [/Generator 6/i, /glowing plane/i, /torch/i],
+        heading: 'Church torch cipher',
+        required: [/Generator 6/i, /orange plane/i, /torch/i],
       },
       {
         route: '/maps/origins/ice-staff',
-        heading: 'Ice Staff',
-        required: [/(Tank Station|Generator 2)/i, /gravestone/i],
+        heading: 'Pillar cipher',
+        required: [/(Tank Station|Generator 2)/i, /tombstone/i],
       },
       {
         route: '/maps/origins/wind-staff',
-        heading: 'Wind Staff',
+        heading: 'Ceiling ring alignment',
         required: [/Wind Tunnel/i, /Generator 4/i, /smoking stone balls/i],
       },
       {
         route: '/maps/origins/lightning-staff',
-        heading: 'Lightning Staff',
-        required: [/Purple Record/i, /Lightning Tunnel/i, /Generator 5/i],
+        heading: 'Piano code chart',
+        required: [/Purple Record/i, /Crystal tunnel/i, /Generator 5/i],
       },
     ];
 

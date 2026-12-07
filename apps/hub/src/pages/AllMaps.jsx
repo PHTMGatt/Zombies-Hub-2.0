@@ -86,7 +86,7 @@ export default function AllMaps() {
 
               <div className="maps-grid">
                 {section.map(map => (
-                  <MapCard key={`${map.game}-${map.slug}`} map={map} to={getDedicatedGuideRoute(map.slug) ?? undefined} />
+                  <MapCard key={`${map.game}-${map.slug}`} map={map} to={getDedicatedGuideRoute(map.slug, map.game) ?? undefined} />
                 ))}
               </div>
             </section>

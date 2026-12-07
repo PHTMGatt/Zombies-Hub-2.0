@@ -3,11 +3,10 @@ import '@fontsource/rajdhani/latin-500.css';
 import '@fontsource/rajdhani/latin-600.css';
 import '@fontsource/rajdhani/latin-700.css';
 import NotFound from '../../../shared/ui/NotFound';
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Header from '../src/components/Header';
 import Footer from '../src/components/Footer';
 import MainGuide from '../src/Pages/MainGuide';
-import OGGuide from '../src/Pages/OGGuide';
 import FireStaff from '../src/Pages/FireStaff';
 import IceStaff from '../src/Pages/IceStaff';
 import WindStaff from '../src/Pages/WindStaff';
@@ -21,9 +20,23 @@ import '../src/Styles/origins-tokens.css';
 import '../styles/origins-shell.css';
 import BackToStep from '../../../shared/guide/BackToStep';
 import originsGuide from '../src/data/originsGuide';
-import StepDetails from '../src/Pages/StepDetails';
+function LegacyStep() {
+  const { hash, search } = useLocation();
+  const fragment = hash.slice(1) || new URLSearchParams(search).get('ref') || '';
+  const match = /^step-(\d+)$/.exec(fragment);
+  const id = match ? originsGuide[Number(match[1]) - 1]?.id : fragment;
+  return <Navigate replace to={`/maps/origins${id ? '#' + id : ''}`} />;
+}
+function StaffAlias({ staff }) {
+  const { hash, search } = useLocation();
+  return <Navigate replace to={`/maps/origins/${staff}-staff${search}${hash}`} />;
+}
 
 export default function OriginsRoutes() {
+  const { pathname, search, hash } = useLocation();
+  if (pathname.replace(/\/$/, '') === '/maps/origins' && new URLSearchParams(search).get('game') === 'Black Ops 2') {
+    return <Navigate replace to={'/maps/origins/og' + hash} />;
+  }
   return (
     // Main's Main Guide and OG pages paint the robot backdrop from --origins-bg (merge with main, 2026-11-15).
     <section className="map-module origins-module" style={{ '--origins-bg': `url(${RobotBg})` }}>
@@ -32,8 +45,7 @@ export default function OriginsRoutes() {
         <BackToStep guidePath="/maps/origins" steps={originsGuide} />
         <Routes>
           <Route index element={<MainGuide />} />
-          <Route path="og" element={<OGGuide />} />
-          <Route path="step-details" element={<StepDetails />} />
+          <Route path="step-details" element={<LegacyStep />} />
           <Route path="fire-staff" element={<FireStaff />} />
           <Route path="ice-staff" element={<IceStaff />} />
           <Route path="wind-staff" element={<WindStaff />} />
@@ -46,10 +58,10 @@ export default function OriginsRoutes() {
           </Route>
 
           {/* Compatibility with the original standalone route names. */}
-          <Route path="FireStaff" element={<FireStaff />} />
-          <Route path="IceStaff" element={<IceStaff />} />
-          <Route path="WindStaff" element={<WindStaff />} />
-          <Route path="LightningStaff" element={<LightningStaff />} />
+          <Route path="FireStaff" element={<StaffAlias staff="fire" />} />
+          <Route path="IceStaff" element={<StaffAlias staff="ice" />} />
+          <Route path="WindStaff" element={<StaffAlias staff="wind" />} />
+          <Route path="LightningStaff" element={<StaffAlias staff="lightning" />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </div>

@@ -3,6 +3,8 @@ import { Link, NavLink, Outlet } from 'react-router-dom';
 import originsSpeedRun, { originsSpeedRunVideo } from '../../../../../shared/data/originsSpeedRun';
 import '../../Styles/PageStyles/SpeedRun.css';
 
+import { SWITCHES_PATH, useSpeedrunUnlock } from '../../components/speedrunUnlock';
+
 const BASE = '/maps/origins/speed-run';
 
 const SECTIONS = [
@@ -12,7 +14,15 @@ const SECTIONS = [
 ];
 
 export default function SpeedRunLayout() {
-  // Always open: Speed Run never depends on guide progress or achievements.
+  const { unlocked } = useSpeedrunUnlock();
+  if (!unlocked) return (
+    <div className="speedrun-page"><section className="speedrun-shell speedrun-card">
+      <Link to="/side-easter-eggs" className="speedrun-back">← Side Easter Eggs</Link>
+      <h2>Origins Speed Run</h2>
+      <p>Set all seven switches on the Lightning Staff guide to unlock the route.</p>
+      <Link className="speedrun-watch" to={SWITCHES_PATH}>Open the switches →</Link>
+    </section></div>
+  );
   return (
     <div className="speedrun-page">
       <div className="speedrun-shell">

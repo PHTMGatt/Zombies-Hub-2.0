@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { SWITCHES_PATH, useSpeedrunUnlock } from '../../../../maps/origins/src/components/speedrunUnlock';
 import sideEEArtwork from '../data/sideEEArtwork';
 import '../styles/SideEE/SideEasterEggList.css';
 
@@ -17,6 +18,7 @@ const MAPS = [
 ].map((entry) => ({ ...entry, cover: sideEEArtwork[entry.key].src, focus: sideEEArtwork[entry.key].focus }));
 
 export default function SideEasterEggList() {
+  const { unlocked } = useSpeedrunUnlock();
   return (
     <div className="ee-page-wrapper side-ee-list-page">
       <header className="side-ee-list-heading">
@@ -29,7 +31,7 @@ export default function SideEasterEggList() {
         {MAPS.map(({ key, label, detail, focus, cover, to }) => (
           <Link
             key={key}
-            to={to ?? `/side-easter-eggs/${key}`}
+            to={key === 'origins-speedrun' && !unlocked ? SWITCHES_PATH : to ?? `/side-easter-eggs/${key}`}
             className="side-ee-card"
           >
             <div className="side-ee-card__media">
@@ -45,7 +47,7 @@ export default function SideEasterEggList() {
             </div>
             <div className="side-ee-card__body">
               <span className="side-ee-card__title">{label}</span>
-              <span className="side-ee-card__detail">{detail}</span>
+              <span className="side-ee-card__detail">{key === 'origins-speedrun' && !unlocked ? 'Locked · Set the seven Lightning switches' : detail}</span>
             </div>
             <span className="side-ee-card__cue" aria-hidden="true">→</span>
           </Link>

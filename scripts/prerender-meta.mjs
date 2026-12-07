@@ -64,7 +64,14 @@ export function mapRoutes(readSource = (file) => readFileSync(path.join(root, fi
   return dedicatedGuideSlugs.flatMap((slug) => {
     const file = ROUTE_FILES[slug];
     if (!file) throw new Error(`prerender-meta: no routes file listed for /maps/${slug}`);
-    return [`/maps/${slug}`, ...tabPaths(readSource(file)).map((tab) => `/maps/${slug}/${tab}`)];
+    const tabs = tabPaths(readSource(file));
+    if (slug === 'origins') {
+      const current = tabs.filter(tab => tab !== 'step-details' && !tab.endsWith('Staff'));
+      const classic = tabPaths(readSource('maps/origins/og/ClassicOrigins.jsx'));
+      return ['/maps/origins', ...current.map(tab => '/maps/origins/' + tab),
+        '/maps/origins/og', ...classic.map(tab => '/maps/origins/og/' + tab)];
+    }
+    return [`/maps/${slug}`, ...tabs.map(tab => `/maps/${slug}/${tab}`)];
   });
 }
 

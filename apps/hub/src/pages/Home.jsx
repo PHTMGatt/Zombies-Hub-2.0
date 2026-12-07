@@ -3,11 +3,19 @@ import { Link } from 'react-router-dom';
 import { IoArrowForward, IoMapOutline, IoSparklesOutline } from 'react-icons/io5';
 import featuredMaps from '../data/featuredMaps';
 import mapData from '../data/mapData';
+import MapCard from '../components/MapCard';
+import { dedicatedGuideSlugs, getDedicatedGuideRoute } from '../data/dedicatedGuides';
 import SearchBox from '../../../../shared/search/SearchBox';
 import '../styles/pageStyles/Home.css';
 
 export default function Home() {
   const [allMapsEntry, ...featuredRoutes] = featuredMaps;
+  // Feature every standalone quest. Origins features the redesigned Chronicles guide.
+  const orderedSlugs = [...new Set([
+    ...featuredRoutes.map(entry => entry.route.split('/').pop()).filter(slug => dedicatedGuideSlugs.includes(slug)),
+    ...dedicatedGuideSlugs,
+  ])];
+  const featuredGuides = orderedSlugs.map(slug => mapData.find(map => map.slug === slug && (slug !== 'origins' || map.game === 'Black Ops 3'))).filter(Boolean);
   const easterEggCount = mapData.filter(map => map.isEasterEgg).length;
   // "Black Ops eras": the World at War originals are indexed too but are not a Black Ops era.
   const gameCount = new Set(mapData.map(map => map.game).filter(game => game.startsWith('Black Ops'))).size;
@@ -72,18 +80,17 @@ export default function Home() {
           </div>
 
           <div className="home-grid">
-            {featuredRoutes.map(({ name, route, image }) => (
-              <Link
-                key={name}
-                to={route}
-                className="home-card"
-                style={{ backgroundImage: `url(${image})` }}
-              >
-                <div className="home-card-overlay" />
-                <div className="home-card-content">
-                  <span>Open guide</span>
-                  <h3>{name}</h3>
-                  <IoArrowForward aria-hidden="true" />
+            {featuredGuides.map(map => (
+              <MapCard key={map.slug} map={map} to={getDedicatedGuideRoute(map.slug, map.game)} />
+            ))}
+            {featuredRoutes.filter(entry => entry.route === '/side-easter-eggs').map(entry => (
+              <Link key={entry.route} className="map-card" to={entry.route}>
+                <div className="map-card__picture" aria-hidden="true">
+                  <div className="bg-main" style={{ backgroundImage: `url(${entry.image})` }} />
+                </div>
+                <div className="map-info">
+                  <div><h2>{entry.name}</h2><p className="map-dlc">Open guide</p></div>
+                  <IoArrowForward className="map-card__arrow" aria-hidden="true" />
                 </div>
               </Link>
             ))}

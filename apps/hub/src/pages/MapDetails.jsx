@@ -15,7 +15,7 @@ export default function MapDetails() {
   const slug = requestedSlug.replace(/-chronicles$/, '');
   const [searchParams] = useSearchParams();
   const requestedGame = searchParams.get('game') || (requestedSlug.endsWith('-chronicles') ? 'Black Ops 3' : null);
-  const dedicatedRoute = getDedicatedGuideRoute(slug);
+  const dedicatedRoute = getDedicatedGuideRoute(slug, requestedGame);
 
   if (dedicatedRoute) {
     return <Navigate to={dedicatedRoute} replace />;

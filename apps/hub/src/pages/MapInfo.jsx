@@ -23,7 +23,7 @@ export default function MapInfo() {
   const meta = mapVariant(mapData, slug, searchParams.get('game'), info.name);
 
   const banner = meta.coverImage || meta.layoutImage;
-  const dedicatedRoute = getDedicatedGuideRoute(canonicalSlug);
+  const dedicatedRoute = getDedicatedGuideRoute(canonicalSlug, meta.game);
   const guideRoute = dedicatedRoute || `/easter-eggs/${slug}`;
   const hasMainQuest = Boolean(meta.isEasterEgg);
   const releasedLabel = meta.dlc === 'Zombies Chronicles'

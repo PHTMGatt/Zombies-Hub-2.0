@@ -4,11 +4,12 @@ import { unlockAchievement } from '../../../../shared/achievements/achievements'
 
 /*
  * Remembers that the Electrical Panel was solved (so it stays solved) and records the
- * "Electrical Panel Solved" achievement. It unlocks nothing: Speed Run is always open.
+ * "Electrical Panel Solved" achievement. Solving it opens the Speed Run section.
  * Its own key, on purpose: the old `zh-origins-speedrun-unlocked` flag was also set by finishing the retired
  * step tracker, so it cannot say whether the panel itself was solved. The achievement id keeps its old name
  * so earned records survive.
  */
+export const SWITCHES_PATH = '/maps/origins/lightning-staff#switches';
 const KEY = 'zh-origins-panel-solved';
 const EVENT = 'zh-origins-panel-solved';
 

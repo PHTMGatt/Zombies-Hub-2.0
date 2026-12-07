@@ -1,27 +1,45 @@
-import React from "react";
-import FlatGuide from "../../../../shared/guide/FlatGuide";
-import CompleteEasterEgg from "../../../../shared/achievements/CompleteEasterEgg";
-import originsGuide from "../data/originsGuide";
-import Audio1 from "../assets/audio/origins_robot.mp3";
-import Audio2 from "../assets/audio/zombie_intro.mp3";
-import "../Styles/PageStyles/MainGuide.css";
+import React from 'react';
+import PlateHeading from '../components/PlateHeading';
+import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
+import useHashFocus from '../../../../shared/guide/useHashFocus';
+import originsGuide, { originsTips } from '../data/originsGuide';
+import originsStepDetails from '../data/stepDetails';
+import Audio1 from '../assets/audio/origins_robot.mp3';
+import Audio2 from '../assets/audio/zombie_intro.mp3';
+import '../Styles/PageStyles/MainGuide.css';
 
-const KRONORIUM_URL = "https://kronorium.com/";
-
-// Origins main guide: the Easter Egg steps in order, one line each. Staff detail lives on the staff pages.
-const MainGuide = () => (
-  <div className="main-guide origins-guide">
-    <div className="origins-guide__inner">
-      <FlatGuide label="Little Lost Girl" steps={originsGuide} footer={<CompleteEasterEgg mapId="origins" />} />
-      <p className="origins-guide__credits credits">
-        <em>MrRoflWaffles – Staff Images</em> · <a href={KRONORIUM_URL} target="_blank" rel="noreferrer">Kronorium.com</a>
-      </p>
-      <div className="audio-players">
-        <audio controls aria-label="Origins robot radio message" src={Audio1} preload="none"></audio>
-        <audio controls aria-label="Origins zombie intro" src={Audio2} preload="none"></audio>
-      </div>
+export default function MainGuide() {
+  useHashFocus();
+  return <div className="main-guide origins-guide">
+    <div className="origins-guide__inner origins-width">
+      <section className="origins-quest origins-surface" aria-labelledby="quest-heading">
+        <PlateHeading id="quest-heading">Main quest</PlateHeading>
+        <ol className="quest-sequence" aria-label="Little Lost Girl">
+          {originsGuide.map((step, i) => {
+            const timing = originsStepDetails[i].refs?.find(ref => ref.label === 'Timing');
+            return <li id={step.id} key={step.id}>
+              <span className="quest-index" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
+              <h3 aria-label={`Step ${i + 1}: ${step.title}`}>{step.title}</h3>
+              <div><p>{step.goal}</p>
+                {timing && <details><summary>Solo timing &amp; retries</summary>
+                  <dl>{timing.items.map(item => <div key={item.k}><dt>{item.k}</dt><dd>{item.v}</dd></div>)}</dl>
+                </details>}
+              </div>
+            </li>;
+          })}
+        </ol>
+        <CompleteEasterEgg mapId="origins" />
+      </section>
+      <aside className="origins-field-notes origins-surface" aria-labelledby="tips-heading">
+        <div className="origins-field-notes__photo"><h2 id="tips-heading">Run tips</h2></div>
+        <ul>{originsTips.map(tip => <li key={tip}>{tip}</li>)}</ul>
+        <h3>Radio recordings</h3>
+        <div className="audio-players">
+          <label>Robot radio<audio controls aria-label="Origins robot radio message" src={Audio1} preload="none" /></label>
+          <label>Zombie intro<audio controls aria-label="Origins zombie intro" src={Audio2} preload="none" /></label>
+        </div>
+        <p className="origins-guide__credits credits">Staff charts by MrRoflWaffles · <a href="https://kronorium.com/" target="_blank" rel="noreferrer">Kronorium ↗</a></p>
+      </aside>
     </div>
-  </div>
-);
-
-export default MainGuide;
+  </div>;
+}

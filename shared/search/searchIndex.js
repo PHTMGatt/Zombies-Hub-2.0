@@ -65,7 +65,7 @@ export const MAP_NAMES = {
 // kind: guide (whole tracked run) · ref (in-guide reference) · tool (interactive) · page (reference page)
 export const SEARCH_ENTRIES = [
   // Origins
-  { map: 'origins', kind: 'guide', title: 'Little Lost Girl — tracked guide', to: '/maps/origins', keywords: ['main easter egg', 'main quest', 'ee', 'walkthrough', 'steps'] },
+  { map: 'origins', kind: 'guide', title: 'Little Lost Girl — BO3 Main Guide', to: '/maps/origins', keywords: ['main easter egg', 'main quest', 'ee', 'walkthrough', 'steps', 'origins step details'] },
   // Staff codes, parts and upgrades live on the staff pages; the Main Guide steps only say "build" / "upgrade all four".
   { map: 'origins', kind: 'ref', title: 'Build the Staffs', stepId: 'build-staffs', to: ref('origins', 'build-staffs'), keywords: ['build staffs', 'build the staffs', 'elemental staffs'] },
   { map: 'origins', kind: 'ref', title: 'Secure the Keys (upgrade the staffs)', stepId: 'upgrade-staffs', to: ref('origins', 'upgrade-staffs'), keywords: ['secure the keys', 'upgrade staffs', 'staff upgrades'] },
@@ -146,7 +146,7 @@ export const SEARCH_ENTRIES = [
   { map: 'der-eisendrache', kind: 'guide', title: 'Ragnarok, Panzer helmet, Plunger + side eggs', to: '/side-easter-eggs/de', keywords: ['ragnarok', 'ragnarok dg-4', 'panzer helmet', 'claw helmet', 'death machine', 'brm', 'second gondola', 'gondola', 'plunger', 'mega gobblegum', 'plant', 'dead again', 'teddy bears', 'song'] },
 
   // Step details tab of every dedicated map: warnings, how-to lines and tips, one section per step
-  { map: 'origins', kind: 'page', title: 'Step details — Little Lost Girl', to: '/maps/origins/step-details', keywords: ['step details', 'details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
+  { map: 'origins', kind: 'page', title: 'Origins — original BO2 guide', to: '/maps/origins/og', keywords: ['original', 'classic', 'bo2', 'master'] },
   { map: 'mob-of-the-dead', kind: 'page', title: 'Step details — Pop Goes the Weasel', to: '/maps/mob-of-the-dead/step-details', keywords: ['step details', 'details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
   { map: 'shadows-of-evil', kind: 'page', title: 'Step details — Shadows of Evil', to: '/maps/shadows-of-evil/step-details', keywords: ['step details', 'details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
   { map: 'der-eisendrache', kind: 'page', title: 'Step details — My Brother’s Keeper', to: '/maps/der-eisendrache/step-details', keywords: ['step details', 'details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },

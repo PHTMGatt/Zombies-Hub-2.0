@@ -1,25 +1,66 @@
-/* Origins main guide: a flat step list on one calm panel over the map art (list styles: shared/guide/flat-guide.css). */
-.origins-module .main-guide {
-  background: var(--origins-bg) center / cover fixed no-repeat;
-  font-family: 'Rajdhani', sans-serif;
-  padding: clamp(0.75rem, 2vw, 1.5rem) 0.75rem 2.5rem;
+.origins-guide {color:#e4e8e6;font:500 var(--guide-copy)/1.34 var(--o-font);}
+.origins-guide__inner {
+  margin-block:var(--plate-gap) 1.35rem;
+  display:grid;
+  grid-template-columns:minmax(0,2.15fr) minmax(15rem,1fr);
+  gap:var(--plate-gap);
+  align-items:start;
 }
-.origins-module .origins-guide__inner {
-  --flat-accent: #9fdcff;
-  width: min(100%, 50rem);
-  margin: 0 auto;
-  padding: 1rem clamp(1rem, 3vw, 2rem) 1.5rem;
-  border-radius: var(--zh-radius-panel);
-  background: rgba(2, 12, 22, 0.93);
-  color: #dbe8f2;
+.origins-quest {padding-bottom:.65rem;overflow:hidden;}
+.quest-sequence {list-style:none;margin:0 var(--plate-pad) .3rem;padding:0;}
+.quest-sequence > li {
+  display:grid;
+  grid-template-columns:1.65rem minmax(7rem,.61fr) minmax(0,1.7fr);
+  gap:.55rem;
+  align-items:baseline;
+  border-bottom:1px solid var(--plate-rule);
+  padding:.56rem 0;
 }
-.origins-module .origins-guide__title {
-  margin: 0 0 0.5rem;
-  font-size: 1.75rem;
-  color: #f4faff;
+.quest-sequence > li:last-child {border-bottom:0;}
+.quest-index {
+  color:#a8c8cc;font:700 .93rem/1.2 var(--o-font);
+  font-variant-numeric:tabular-nums;letter-spacing:.045em;
 }
-.origins-module .origins-guide__inner .flat-guide { width: 100%; font-family: inherit; font-size: 1.125rem; }
-.origins-module .origins-guide__credits { margin: 1rem 0 0.5rem; font-size: 1rem; color: #b5cedf; }
-.origins-module .origins-guide__credits a { color: #9fdcff; }
-.origins-module .audio-players { display: grid; gap: 0.5rem; }
-.origins-module .audio-players audio { width: 100%; }
+.quest-sequence h3 {margin:0;color:#eacb9e;font:700 1.12rem/1.15 var(--o-font);}
+.quest-sequence p,.quest-sequence dl {margin:0;font-size:var(--guide-copy);line-height:1.29;}
+.quest-sequence summary {min-height:44px;width:fit-content;align-content:center;cursor:pointer;color:#b1d8dd;}
+.quest-sequence dl {border-left:2px solid #57717c;padding-left:.7rem;}
+.quest-sequence dl div {margin-block:.3rem;}
+.quest-sequence dt {font-weight:700;color:#e1cdaa;}
+.quest-sequence dd {margin:0;}
+.origins-quest > :last-child:not(.quest-sequence) {margin-inline:var(--plate-pad);}
+
+.origins-field-notes {overflow:hidden;}
+.origins-field-notes__photo {
+  display:flex;align-items:flex-end;
+  min-height:clamp(8.7rem,11.75vw,10.75rem);
+  padding:.6rem var(--plate-pad);
+  background:
+    linear-gradient(0deg,#11181b 2%,rgb(17 24 27 / 64%) 31%,transparent 72%),
+    var(--origins-bg) center 36% / cover no-repeat;
+}
+.origins-field-notes__photo h2 {
+  margin:0;color:#f4efe4;
+  font:700 var(--plate-title)/1.05 var(--o-font);text-shadow:0 1px 4px #000;
+}
+.origins-field-notes ul {list-style:square;margin:.4rem var(--plate-pad) .8rem;padding-left:1rem;}
+.origins-field-notes li {padding:.17rem 0 .17rem .1rem;}
+.origins-field-notes li::marker {color:#c3a477;}
+.origins-field-notes > h3 {
+  margin:0 var(--plate-pad) .5rem;border-top:1px solid var(--plate-rule);padding-top:.72rem;
+  color:#e6d2b4;font:700 var(--section-title)/1.1 var(--o-font);
+}
+.origins-field-notes .audio-players {display:grid;gap:.48rem;margin-inline:var(--plate-pad);}
+.origins-field-notes label {display:grid;gap:.15rem;color:#c7d3d3;}
+.origins-field-notes audio {width:100%;min-width:0;height:44px;display:block;color-scheme:dark;}
+.origins-guide__credits {margin:.55rem var(--plate-pad) .45rem;font-size:.9rem;color:#bbc8c9;}
+.origins-guide__credits a {display:inline-flex;align-items:center;min-height:44px;color:#b7dce4;}
+
+@media(max-width:1120px){
+  .quest-sequence > li {grid-template-columns:1.55rem minmax(0,1fr);gap:.12rem .44rem;}
+  .quest-sequence li > div {grid-column:2;}
+}
+@media(max-width:760px){
+  .origins-guide__inner {grid-template-columns:minmax(0,1fr);}
+  .origins-field-notes__photo {min-height:9rem;}
+}
