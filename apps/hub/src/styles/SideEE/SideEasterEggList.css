@@ -71,7 +71,7 @@
 
 .side-ee-card:hover,
 .side-ee-card:focus-visible {
-  transform: translateY(-4px);
+
   border-color: rgba(109, 194, 255, 0.55);
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(109, 194, 255, 0.14);
 }
@@ -108,7 +108,7 @@
 
 .side-ee-card:hover .side-ee-card__art,
 .side-ee-card:focus-visible .side-ee-card__art {
-  transform: scale(1.045);
+
   filter: saturate(1.08);
 }
 
@@ -217,7 +217,7 @@
   }
 
   .side-ee-card__media {
-    aspect-ratio: 16 / 8;
+    aspect-ratio: 16 / 9;
   }
 }
 

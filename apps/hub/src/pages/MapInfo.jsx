@@ -3,6 +3,7 @@ import { useParams, useSearchParams, Link } from 'react-router-dom';
 import NotFound from '../../../../shared/ui/NotFound';
 import mapInfo from '../data/mapInfo';
 import mapData from '../data/mapData';
+import { mapArtwork } from '../data/mapArtwork';
 import { getDedicatedGuideRoute } from '../data/dedicatedGuides';
 import { sameMapSlugs } from '../data/sameMap';
 import { mainEggStatus } from '../data/guideStatus';
@@ -22,7 +23,7 @@ export default function MapInfo() {
   const variants = mapData.filter(m => m.slug === canonicalSlug);
   const meta = mapVariant(mapData, slug, searchParams.get('game'), info.name);
 
-  const banner = meta.coverImage || meta.layoutImage;
+  const banner = mapArtwork(meta).src;
   const dedicatedRoute = getDedicatedGuideRoute(canonicalSlug, meta.game);
   const guideRoute = dedicatedRoute || `/easter-eggs/${slug}`;
   const hasMainQuest = Boolean(meta.isEasterEgg);

@@ -5,6 +5,7 @@ import guides from '../data/EasterEggGuides';
 import { getDedicatedGuideRoute } from '../data/dedicatedGuides';
 import NotFound from '../../../../shared/ui/NotFound';
 import mapData from '../data/mapData';
+import { mapArtwork } from '../data/mapArtwork';
 import mapInfo from '../data/mapInfo';
 import ComingSoon from './ComingSoon';
 import { comingSoonSlugs, videoTodoSlugs } from '../data/videoTodo';
@@ -109,7 +110,7 @@ export default function EasterEggGuide() {
       </header>
 
       <div className="egg-guide__layout">
-        <GuideFilm key={requestedSlug} guide={guide} artwork={variant?.layoutImage ?? variant?.coverImage} embedUrl={embedUrl} />
+        <GuideFilm key={requestedSlug} guide={guide} artwork={mapArtwork(variant).src} embedUrl={embedUrl} />
         <aside className="egg-guide__sidebar">
           <p className="egg-screening__brief">{guide.description}</p>
           <dl className="egg-screening__credits">

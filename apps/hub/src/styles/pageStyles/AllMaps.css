@@ -254,3 +254,38 @@
 }
 .map-search__clear:hover { color: #fff; }
 .map-search:has(.map-search__clear) { grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 0.5rem; }
+
+.quest-index { padding-top: clamp(.8rem, 2vw, 1.5rem); }
+.quest-hero {
+  position: relative; overflow: hidden; isolation: isolate; text-align: left;
+  width: min(1240px, calc(100% - 2rem)); padding: clamp(1.15rem,3.6vw,3rem);
+  border: 1px solid #4e5453; border-radius: 9px;
+  background: #111617 url('../../assets/images/Featured/AllMaps.webp') 82% 40% / cover;
+}
+.quest-hero::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg,#0c1012 4%,#0e1519ec 37%,#111b2185 65%,transparent),
+              linear-gradient(0deg,#060a0e9c,transparent 60%);
+}
+.quest-hero .page-title { color: #f3efe4; font-size: clamp(2.45rem,5.2vw,4.2rem); margin: 0; }
+.quest-hero .map-filter { margin: 1rem 0 0; }
+.quest-hero .map-filter__legend { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.quest-hero .map-filter__options { justify-content: flex-start; }
+.quest-hero .map-filter__option { border-radius: 5px; color: #d2dadd; background: #10171bed; border-color: #435057; font-size: .85rem; }
+.quest-hero .map-filter__option:has(input:checked) { color: #fff5df; background: #483827; border-color: #af8a57; }
+.quest-hero .map-filter__count { padding: 0; min-width: auto; color: inherit; background: none; font-variant-numeric: tabular-nums; }
+.quest-index .game-section { margin-top: clamp(1.1rem,2.5vw,2rem); }
+.quest-index .game-header { justify-content: flex-start; gap: .6rem; padding-bottom: .6rem; margin-bottom: .8rem; border-color: #64757855; }
+.quest-index .game-title { margin: 0; color: #eee9df; }
+.quest-index .game-count { color: #bcc5c5; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) {
+  .quest-hero { width: calc(100% - 1rem); padding: 1rem .78rem; background-position: 72% 35%; }
+  .quest-hero .map-filter__options { gap: .3rem; }
+  .quest-hero .map-filter__option { padding: 0 .5rem; gap: .28rem; font-size: .79rem; }
+  .quest-index .maps-grid { gap: .5rem; }
+}
+.maps-wrapper:not(.quest-index) .maps-hero { padding-block: clamp(1.4rem,3.5vw,2.5rem) .25rem; }
+@media (max-width: 560px) {
+  .quest-hero .map-filter__options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .quest-hero .map-filter__option { justify-content: space-between; padding-inline: .7rem; }
+}

@@ -252,3 +252,5 @@
     padding-top: .7rem;
   }
 }
+.home-followups { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; margin-top: 1rem; border-top: 1px solid #354047; }
+.home-followups a { min-height: 44px; display: inline-flex; align-items: center; gap: .5rem; font-weight: 650; color: #bcd9e6; }

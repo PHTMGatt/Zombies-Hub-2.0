@@ -38,11 +38,7 @@ export default function AllMaps() {
   return (
     <div className="maps-wrapper">
       <header className="maps-hero">
-        <span className="maps-kicker">Map archive</span>
         <h1 className="page-title">All Zombies Maps</h1>
-        <p className="page-subtitle">
-          Browse the map catalog from World at War to Black Ops 3, DLC releases, and Easter Egg coverage.
-        </p>
 
         <label className="map-search" htmlFor="map-search-input">
           <IoSearchOutline aria-hidden="true" />
@@ -54,7 +50,7 @@ export default function AllMaps() {
             placeholder="Search maps, games, or DLC..."
             autoComplete="off"
           />
-          <span>{filteredMaps.length} maps</span>
+          <span>{filteredMaps.length} {show === 'full-guides' ? 'guides' : 'releases'}</span>
           {query && (
             <button
               type="button"
@@ -71,8 +67,8 @@ export default function AllMaps() {
       </header>
 
       <div className="maps-content" aria-live="polite">
-        {games.map(game => {
-          const section = filteredMaps.filter(map => map.game === game);
+        {(show === 'full-guides' ? ['Full guides'] : games).map(game => {
+          const section = show === 'full-guides' ? filteredMaps : filteredMaps.filter(map => map.game === game);
           if (!section.length) return null;
 
           return (
@@ -80,7 +76,7 @@ export default function AllMaps() {
               <div className="game-header">
                 <div>
                   <span className="game-title">{game}</span>
-                  <span className="game-count">{section.length} maps</span>
+                  <span className="game-count">{section.length} {show === 'full-guides' ? 'guides' : 'releases'}</span>
                 </div>
               </div>
 

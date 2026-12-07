@@ -1,19 +1,17 @@
-import { mainEggStatus } from '../data/guideStatus';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { IoArrowForward } from 'react-icons/io5';
-import mobCover from '../assets/images/Featured/MOTD.webp';
+import { mainEggStatus } from '../data/guideStatus';
+import { mapArtwork } from '../data/mapArtwork';
 import '../styles/compStyles/MapCard.css';
 
-// Card art is a CSS background, which the browser never lazy-loads: a catalog of 30 cards fetched every
-// cover up front. A card attaches its art only once it is within a screen or so of the viewport.
 function useNearViewport() {
   const ref = useRef(null);
   const [near, setNear] = useState(() => typeof IntersectionObserver === 'undefined');
   useEffect(() => {
-    if (near || !ref.current) return undefined;
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
+    if (near || !ref.current) return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
         setNear(true);
         observer.disconnect();
       }
@@ -24,115 +22,54 @@ function useNearViewport() {
   return [ref, near];
 }
 
-export default function MapCard({
-  map,
-  isPreview = true,
-  disableLink = false,
-  to,
-  badge,
-  badgeKind,
-}) {
-  const {
-    name,
-    game,
-    dlc,
-    coverImage,
-    layoutImage,
-    hoverImage,
-    slug,
-    hasEasterEgg,
-    isEasterEgg,
-  } = map;
-
-  const [cardHover, setCardHover] = useState(false);
-  const [dlcHover, setDlcHover] = useState(false);
-  const [cardRef, nearViewport] = useNearViewport();
-
-  // BO2 uses its illustrated loading screen. The BO3 catalog image is the Primis portrait.
-  const illustratedOrigins = slug === 'origins' && game === 'Black Ops 2';
-  const versionCover = illustratedOrigins ? layoutImage : coverImage;
-  const cover = slug === 'mob-of-the-dead' ? mobCover : versionCover;
-  const alternate = illustratedOrigins ? coverImage : layoutImage;
-  const activeArt = dlcHover && hoverImage ? hoverImage : alternate;
-  const showAlternate = (cardHover || dlcHover) && activeArt && activeArt !== cover;
-  const [decodedArt, setDecodedArt] = useState(null);
+export default function MapCard({ map, isPreview = true, disableLink = false, to, badge, badgeKind }) {
+  const [cardRef, near] = useNearViewport();
+  const [hover, setHover] = useState(false);
+  const [originalPreview, setOriginalPreview] = useState(false);
+  const [decoded, setDecoded] = useState(null);
+  const { src, alternate, focus } = mapArtwork(map);
+  const original = map.editions?.find(edition => edition.game === 'Black Ops 2');
+  const activeArt = originalPreview && original ? mapArtwork(original).src : hover && alternate;
   useEffect(() => {
-    if (!showAlternate) return;
+    if (!activeArt) return;
     let current = true;
     const image = new Image();
     image.src = activeArt;
-    image.decode().then(() => {
-      if (current) setDecodedArt(activeArt);
-    }).catch(() => {});
+    image.decode().then(() => { if (current) setDecoded(activeArt); }).catch(() => {});
     return () => { current = false; };
-  }, [showAlternate, activeArt]);
-  const artStyle = nearViewport && cover ? { backgroundImage: `url(${cover})` } : undefined;
+  }, [activeArt]);
 
+  const status = (map.hasEasterEgg ?? map.isEasterEgg) ? mainEggStatus(map) : null;
+  const detail = badge ?? status?.badge;
   const Wrapper = disableLink ? 'div' : Link;
-  const search = game ? `?game=${encodeURIComponent(game)}` : '';
-  const destination = to || `/info/${slug}${search}`;
-  const wrapperProps = disableLink
-    ? {}
-    : {
-        to: destination,
-        'aria-label': badge ? `${name} — ${badge}` : `Open ${name} map guide`,
-      };
-  const eeAvailable = Boolean(hasEasterEgg ?? isEasterEgg);
-  // Honest chip: only a map with a full guide says "Main EE"; video-only says "Video guide"; no guide is muted "Coming soon".
-  const eeStatus = eeAvailable ? mainEggStatus(map) : null;
-  const eeChip = eeStatus && { text: { tracked: 'Main EE', video: 'Video guide', none: 'Coming soon' }[eeStatus.kind], kind: eeStatus.kind };
-
-  return (
-    <Wrapper
-      {...wrapperProps}
-      ref={cardRef}
-      data-map={slug}
-      className={`map-card ${isPreview ? 'preview-card' : 'lore-card'}`}
-      onMouseEnter={() => setCardHover(true)}
-      onMouseLeave={() => {
-        setCardHover(false);
-        setDlcHover(false);
-      }}
-      onFocus={() => setCardHover(true)}
-      onBlur={() => {
-        setCardHover(false);
-        setDlcHover(false);
-      }}
-    >
-      <div className="map-card__picture" aria-hidden="true">
-        <div className="bg-main" style={artStyle} />
-        {nearViewport && (
-          <div className={`map-card__alternate${showAlternate && decodedArt === activeArt ? ' is-visible' : ''}`}
-            style={decodedArt ? { backgroundImage: `url(${decodedArt})` } : undefined} />
-        )}
+  const target = to ?? `/info/${map.slug}?game=${encodeURIComponent(map.game)}`;
+  const link = disableLink ? {} : { to: target, 'aria-label': [map.name, map.game, detail].filter(Boolean).join(' — ') };
+  const card = (
+    <Wrapper {...link} ref={cardRef} className={`map-card ${isPreview ? 'preview-card' : 'lore-card'}`}
+      data-map={map.slug} data-game={map.game}
+      onPointerEnter={event => setHover(event.pointerType !== 'touch')}
+      onPointerLeave={() => setHover(false)}
+      onFocus={event => setHover(event.target.matches(':focus-visible'))} onBlur={() => setHover(false)}>
+      <div className="map-card__picture" aria-hidden="true" style={near && src ? { '--cover': `url(${src})` } : undefined}>
+        <div className="bg-main" style={near && src ? { backgroundImage: `url(${src})`, backgroundPosition: focus } : undefined} />
+        <div className={`map-card__alternate${activeArt && decoded === activeArt ? ' is-visible' : ''}`}
+          style={decoded ? { backgroundImage: `url(${decoded})` } : undefined} />
       </div>
-
       <div className="map-card__meta" aria-hidden="true">
-        {game && <span className="map-game-chip">{game.replace('Black Ops ', 'BO')}</span>}
-        {badge
-          ? <span className={`map-ee-chip map-ee-chip--${badgeKind}`}>{badge}</span>
-          : eeChip && <span className={`map-ee-chip map-ee-chip--${eeChip.kind}`}>{eeChip.text}</span>}
+        <span className="map-game-chip">{map.game}</span>
+        {detail && <span className={`map-ee-chip map-ee-chip--${badgeKind ?? status?.kind}`}>{detail}</span>}
       </div>
-
       <div className="map-info">
-        <div>
-          <h2>{name}</h2>
-          <p
-            className="map-dlc"
-            onMouseEnter={event => {
-              event.stopPropagation();
-              setDlcHover(true);
-            }}
-            onMouseLeave={event => {
-              event.stopPropagation();
-              setDlcHover(false);
-            }}
-          >
-            {dlc}
-          </p>
-        </div>
-        {!disableLink && <IoArrowForward className="map-card__arrow" aria-hidden="true" />}
+        <div><h2>{map.name}</h2><p className="map-dlc">{map.dlc}</p></div>
+        {!disableLink && !original && <IoArrowForward className="map-card__arrow" aria-hidden="true" />}
       </div>
     </Wrapper>
   );
+  if (!original || disableLink) return card;
+  return <div className="map-editions">
+    {card}
+    <Link className="map-editions__original" to={mainEggStatus(original).to} aria-label="Origins — Black Ops 2 original guide"
+      onPointerEnter={event => setOriginalPreview(event.pointerType !== 'touch')} onPointerLeave={() => setOriginalPreview(false)}
+      onFocus={() => setOriginalPreview(true)} onBlur={() => setOriginalPreview(false)}>BO2 original <IoArrowForward aria-hidden="true" /></Link>
+  </div>;
 }
