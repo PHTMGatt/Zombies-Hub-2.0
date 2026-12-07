@@ -6,6 +6,7 @@ const names = {
   'zetsubou-no-shima': 'Zetsubou No Shima', 'gorod-krovi': 'Gorod Krovi',
   revelations: 'Revelations', 'origins-speedrun': 'Origins Speed Run',
   kino: 'Kino der Toten', gk: 'Gorod Krovi', de: 'Der Eisendrache', soe: 'Shadows of Evil',
+  zns: 'Zetsubou No Shima', rev: 'Revelations', mob: 'Mob of the Dead',
   'fire-staff': 'Fire Staff', 'ice-staff': 'Ice Staff', 'wind-staff': 'Wind Staff',
   'lightning-staff': 'Lightning Staff', '1': 'Cog One', '2': 'Cog Two', '3': 'Cog Three',
   // Hub maps without a dedicated guide, spelled as the hub spells them (a slug title-cased gives "Call Of The Dead", "Tranzit").

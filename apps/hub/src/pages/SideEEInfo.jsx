@@ -6,7 +6,23 @@ import SideEECard from '../components/SideEECard';
 import NotFound from '../../../../shared/ui/NotFound';
 import GuideSteps from '../../../../shared/guide/GuideSteps';
 import { kinoSteps } from '../data/sideEE/Kino';
+import { soeSteps, soeSources } from '../data/sideEE/SOE';
+import { gkSteps, gkSources } from '../data/sideEE/GK';
+import { deSteps, deSources } from '../data/sideEE/DE';
+import { mobSteps, mobSources } from '../data/sideEE/MOB';
+import { znsSteps, znsSources } from '../data/sideEE/ZNS';
+import { revSteps, revSources } from '../data/sideEE/REV';
 import '../styles/SideEE/SideEEInfo.css';
+
+// Maps whose side eggs are also a checked step list above the video (each item confirmed by two or more guides).
+const SIDE_EE_STEPS = {
+  gk: { steps: gkSteps, sources: gkSources },
+  de: { steps: deSteps, sources: deSources },
+  soe: { steps: soeSteps, sources: soeSources },
+  mob: { steps: mobSteps, sources: mobSources },
+  zns: { steps: znsSteps, sources: znsSources },
+  rev: { steps: revSteps, sources: revSources },
+};
 
 // Embed URLs (youtube.com or youtube-nocookie.com /embed/<id>) -> a normal YouTube watch page.
 // youtube-nocookie.com has no /watch page, so a plain '/embed/' swap gave a 404 for Shadows of Evil.
@@ -21,6 +37,9 @@ const SIDE_EE_META = {
   gk: { label: 'Gorod Krovi', artwork: sideEEArtwork.gk },
   de: { label: 'Der Eisendrache', artwork: sideEEArtwork.de },
   soe: { label: 'Shadows of Evil', artwork: sideEEArtwork.soe },
+  mob: { label: 'Mob of the Dead', artwork: sideEEArtwork.mob },
+  zns: { label: 'Zetsubou No Shima', artwork: sideEEArtwork.zns },
+  rev: { label: 'Revelations', artwork: sideEEArtwork.rev },
 };
 
 export default function SideEEInfo() {
@@ -39,7 +58,7 @@ export default function SideEEInfo() {
     return <Navigate to="/maps/origins/speed-run" replace />;
   }
 
-  if (entries.length === 0) {
+  if (entries.length === 0 && !SIDE_EE_STEPS[mapKey]) {
     return <Navigate to="/coming-soon" replace />;
   }
 
@@ -57,7 +76,22 @@ export default function SideEEInfo() {
               <GuideSteps label="Kino der Toten side Easter Eggs" steps={kinoSteps} />
             </div>
           ) : (
-            entries.map((ee) => (
+            <>
+            {SIDE_EE_STEPS[mapKey] && (
+              <div className="side-ee-info__guide">
+                <GuideSteps label={`${meta.label} side Easter Eggs`} steps={SIDE_EE_STEPS[mapKey].steps} />
+                <p>
+                  Checked against{' '}
+                  {SIDE_EE_STEPS[mapKey].sources.map((source, index) => (
+                    <React.Fragment key={source.href}>
+                      {index > 0 && ', '}
+                      <a href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a>
+                    </React.Fragment>
+                  ))}.
+                </p>
+              </div>
+            )}
+            {entries.map((ee) => (
               ee.videoUrl ? (
                 <section key={ee.id} className="side-ee-info__section">
                   <h2 className="side-ee-info__section-title">{ee.title}</h2>
@@ -75,7 +109,8 @@ export default function SideEEInfo() {
               ) : (
                 <SideEECard key={ee.id} title={ee.title} description={ee.description} />
               )
-            ))
+            ))}
+            </>
           )}
 
           <Link to="/side-easter-eggs" className="side-ee-info__back-link">← Back to Side Easter Eggs</Link>

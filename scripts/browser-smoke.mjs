@@ -170,7 +170,7 @@ try {
     await page.goto(`${base}/side-easter-eggs`, { waitUntil: 'networkidle' });
     await page.getByRole('heading', { name: 'Side Easter Eggs' }).waitFor();
     const sideCards = page.locator('.side-ee-card');
-    assert.equal(await sideCards.count(), 5, 'Side Easter Eggs keeps all five guide cards');
+    assert.equal(await sideCards.count(), 7, 'Side Easter Eggs keeps all seven guide cards');
     const sideArtworkRatios = await sideCards.evaluateAll(cards => Promise.all(cards.map(async card => {
       const image = card.querySelector('.side-ee-card__art');
       if (!image?.currentSrc) throw new Error('Side Easter Egg card has no rendered artwork source');

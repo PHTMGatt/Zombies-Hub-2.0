@@ -8,9 +8,12 @@ import '../styles/SideEE/SideEasterEggList.css';
 const MAPS = [
   { key: 'origins-speedrun', label: 'Origins Speed Run', detail: 'BO3 speedrun route', to: '/maps/origins/speed-run' },
   { key: 'kino', label: 'Kino der Toten', detail: 'Film reels + hidden radios' },
-  { key: 'gk', label: 'Gorod Krovi', detail: 'Side Easter Egg video guide' },
-  { key: 'de', label: 'Der Eisendrache', detail: 'Side Easter Egg video guide' },
-  { key: 'soe', label: 'Shadows of Evil', detail: 'Side Easter Egg video guide' },
+  { key: 'gk', label: 'Gorod Krovi', detail: 'Gauntlet, Wings, helmets + Side Easter Egg video guide' },
+  { key: 'de', label: 'Der Eisendrache', detail: 'Panzer helmet, Plunger, gondola + Side Easter Egg video guide' },
+  { key: 'soe', label: 'Shadows of Evil', detail: 'Servant parts, Noir filter + Side Easter Egg video guide' },
+  // Mob of the Dead's page is live (search + /side-easter-eggs/mob); its card waits for a 16:9 cover crop (design).
+  { key: 'zns', label: 'Zetsubou No Shima', detail: 'Perk fruit, Imprint plant, Dead Flowers' },
+  { key: 'rev', label: 'Revelations', detail: 'Free perk, melee time trials, The Gift' },
 ].map((entry) => ({ ...entry, cover: sideEEArtwork[entry.key].src, focus: sideEEArtwork[entry.key].focus }));
 
 export default function SideEasterEggList() {
