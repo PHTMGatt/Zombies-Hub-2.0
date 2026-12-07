@@ -2496,5 +2496,11 @@
     ],
     "reason": "source correction 2026-12-07: der-eisendrache.md#Missing-12. Replaced by the same line with \"the Upper Courtyard windowsill before the church\" in place of \"upper Trophy/field window area\".",
     "spec": "docs/sources/der-eisendrache.md (Missing from the guide, bullet 12)"
+  },
+  {
+    "text": "Top of the tower seen from the alley by Double Tap Root Beer (interact)",
+    "layer": "data",
+    "reason": "source correction 2026-12-07: kino-der-toten.md#Missing-1 (wiki and Moonblast: the tower radio is shot or blown up; only the BO3 Monty radio uses Use). Replaced by \"Top of the tower seen from the alley by Double Tap Root Beer (shoot it)\".",
+    "spec": "docs/sources/kino-der-toten.md (Missing from the guide, bullet 1; Radios section [S1 §Radios] [S5 05:49] [S5 06:19])"
   }
 ]

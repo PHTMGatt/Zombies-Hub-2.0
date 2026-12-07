@@ -82,15 +82,15 @@ BO3 additions (YfvHQiONFcU, 10:02). Wiki "Kino der Toten/Trivia" was fetched; on
 - Knock replies: Rofl says the second and third patterns come instantly [S4 03:11]; TGR describes listen-then-knife three times [S6 17:09]. Same steps, different timing detail.
 
 ## Missing from the guide
-- Kino.js:30 tower radio "(interact)": the tower radio is shot; the Use radio is the BO3-only Pharo one. [S1 §Radios]
-- Kino.js:25 "Two hidden radios": BO3 adds a third (Monty, left of the Pharo wall-buy). [S1 §Radios] [S5 18:32]
-- Kino.js:21 rocket hint ("shoot it") contradicts every source that names the action. [S5 04:58] [S6 15:43]
-- Kino.js:14 does not say the teleporter needs re-linking and a cooldown between trips. [S5 02:31]
-- Kino.js has no "115" meteor song. [S2 §Musical Easter Egg] [S6 02:29]
-- Kino.js has no BO3 knocking door / Samantha's Sorrow doll hunt (the map's biggest BO3 side egg). [S2 §Musical Easter Egg] [S4 00:57] [S6 16:29]
-- Kino.js has no portraits. [S5 07:40] [S6 06:51]
-- Kino.js:1 calls the page "(BO1)" but the hub lists a BO3 Chronicles Kino too (mapData.js:318); no step is marked by version. [S1 §Radios] [S2 §Musical Easter Egg]
-- EasterEggGuides.js has no Kino entry; correct, since there is no main quest (mapData.js:66 isEasterEgg false, mapInfo.js:14 hasEasterEgg true refers to side eggs). [S2 §Easter Eggs]
+- Kino.js:30 tower radio "(interact)": the tower radio is shot; the Use radio is the BO3-only Pharo one. [S1 §Radios] **Applied 2026-12-07** (with [S5 05:49] [S5 06:19] from Radios above).
+- Kino.js:25 "Two hidden radios": BO3 adds a third (Monty, left of the Pharo wall-buy). [S1 §Radios] [S5 18:32] **Applied 2026-12-07.**
+- Kino.js:21 rocket hint ("shoot it") contradicts every source that names the action. [S5 04:58] [S6 15:43] Not applied: the rocket action is under Conflicts.
+- Kino.js:14 does not say the teleporter needs re-linking and a cooldown between trips. [S5 02:31] **Applied 2026-12-07.**
+- Kino.js has no "115" meteor song. [S2 §Musical Easter Egg] [S6 02:29] Not applied: a new Kino step changes the test-locked kino-side step list (guide-content baseline); needs Bryen to approve a baseline update.
+- Kino.js has no BO3 knocking door / Samantha's Sorrow doll hunt (the map's biggest BO3 side egg). [S2 §Musical Easter Egg] [S4 00:57] [S6 16:29] Not applied: a new Kino step changes the test-locked kino-side step list (guide-content baseline); needs Bryen to approve a baseline update.
+- Kino.js has no portraits. [S5 07:40] [S6 06:51] Not applied: a new Kino step changes the test-locked kino-side step list (guide-content baseline); needs Bryen to approve a baseline update.
+- Kino.js:1 calls the page "(BO1)" but the hub lists a BO3 Chronicles Kino too (mapData.js:318); no step is marked by version. [S1 §Radios] [S2 §Musical Easter Egg] Not applied: version labels on the page are a layout call (Astra); the new Monty task is marked BO3 only.
+- EasterEggGuides.js has no Kino entry; correct, since there is no main quest (mapData.js:66 isEasterEgg false, mapInfo.js:14 hasEasterEgg true refers to side eggs). [S2 §Easter Eggs] Nothing to do.
 
 ## Guide changes
-- Not yet applied (this sheet is research only; guide files were not edited).
+- 2026-12-07: `apps/hub/src/data/sideEE/Kino.js`: tower radio is shot, not used (#1, old line in `scripts/fixtures/approved-removals.json`); new BO3-only Monty radio task (#2); teleporter re-link and 90 s cooldown note on the reels step (#4).
