@@ -1,317 +1,134 @@
-/*
- * Origins staff page, the OG left/right layout cleaned up: Build and Puzzle in the wide column, Upgrade
- * beside them. The staff's colour marks the upper edge, rules, numbers and labels; the page stays blue.
- */
-.origins-module .staff-page {
-  display: grid;
-  grid-template-columns: minmax(0, 1.9fr) minmax(300px, 1fr);
-  align-items: start;
-  gap: 1.75rem;
+.staff-sheet {
+  --staff-columns: minmax(0,1.32fr) minmax(0,1fr);
+  display:grid;
+  grid-template-columns:var(--staff-columns);
+  gap:var(--plate-gap);
+  align-items:start;
+  margin-block:var(--plate-gap) 1.35rem;
+  color:#e4e8e6;
+  font:500 var(--guide-copy)/1.34 var(--o-font);
 }
 
-.origins-module .staff-page__main,
-.origins-module .staff-page__side {
-  display: grid;
-  gap: 1.75rem;
-  min-width: 0;
-}
+.staff-sheet[data-staff=ice] { --element:var(--origins-ice); }
+.staff-sheet[data-staff=fire] { --element:var(--origins-fire); }
+.staff-sheet[data-staff=wind] { --element:var(--origins-wind); }
+.staff-sheet[data-staff=lightning] { --element:var(--origins-lightning); }
+.staff-plate { overflow:hidden; }
+.staff-sheet h3 {margin:0 0 .48rem;color:var(--element);font:700 var(--section-title)/1.08 var(--o-font);}
+.staff-sheet p {margin:0 0 .45rem;}
+.staff-sheet p:last-child {margin-bottom:0;}
 
-/* Held in view beside a long Build + Puzzle column on screens tall enough for it. */
-@media (min-width: 1100px) and (min-height: 760px) {
-  .origins-module .staff-page:not(.staff-page--tools) .staff-page__side {
-    position: sticky;
-    top: calc(var(--hub-pin-height, var(--hub-nav-height)) + var(--o-pin) + 20px);
+.staff-page__chart {
+  margin: var(--plate-pad) var(--plate-pad) 0;
+  padding: 3px;
+  border: 1px solid #535a5c;
+  border-radius: 3px;
+  background: linear-gradient(145deg,#080e11,#293034);
+  box-shadow: inset 0 1px 4px #000a;
+}
+.staff-page__chart .zoom-image__open {border-radius:1px;overflow:hidden;}
+.staff-page__chart .zoom-image__hint {
+  right:.35rem;bottom:.35rem;display:grid;place-items:center;
+  width:24px;height:24px;padding:0;border:1px solid #a9b0ae88;
+  background:#0b1014de;font-size:0;
+}
+.staff-page__chart .zoom-image__hint::before {
+  content:'';width:11px;height:11px;
+  background:
+    linear-gradient(#eee9dc,#eee9dc) left top / 5px 1.5px,
+    linear-gradient(#eee9dc,#eee9dc) left top / 1.5px 5px,
+    linear-gradient(#eee9dc,#eee9dc) right bottom / 5px 1.5px,
+    linear-gradient(#eee9dc,#eee9dc) right bottom / 1.5px 5px;
+  background-repeat:no-repeat;
+}
+.staff-reading { padding:.65rem var(--plate-pad) .8rem; }
+.staff-caution { color:#c3cbcc; font-size:1rem; }
+.staff-pickups,.staff-upgrade {min-width:0;padding:var(--plate-pad);}
+.staff-upgrade {border-top:1px solid var(--plate-rule);}
+.staff-notes {overflow:hidden;}
+.staff-notes h3 {display:flex;align-items:center;gap:.48rem;}
+.staff-notes h3::before {
+  content:'';width:3px;height:.8em;flex:none;
+  background:linear-gradient(var(--element),color-mix(in srgb,var(--element) 40%,transparent));
+}
+.staff-parts { padding:0;list-style:none;counter-reset:part;margin:.55rem 0 .6rem; }
+.staff-parts li { counter-increment:part;display:flex;gap:.7rem;margin:.22rem 0; }
+.staff-parts li::before {
+  content:counter(part,decimal-leading-zero);
+  font:700 .88em/1.6 var(--o-font);font-variant-numeric:tabular-nums;letter-spacing:.03em;color:var(--element);
+}
+.staff-record {margin:.55rem 0 0;padding:.5rem 0;border-block:1px solid var(--plate-rule);display:grid;gap:.23rem;}
+.staff-record div {display:grid;grid-template-columns:minmax(7.6rem,max-content) 1fr;gap:.5rem;}
+.staff-record dt {color:#e5d4ba;text-transform:capitalize;font-weight:700;}
+.staff-record dd,.wind-pilots dd {margin:0;}
+.staff-kit summary {width:fit-content;min-height:44px;align-content:center;color:#c9dbe0;cursor:pointer;}
+.staff-kit[open] {padding-bottom:.3rem;}
+.staff-kit p {font-size:1rem;}
+.staff-upgrade p strong,.staff-reading strong {color:#e9d8bc;margin-right:.22rem;}
+.wind-targets {margin:.4rem 0 .55rem;padding-left:1.2rem;}
+.wind-targets li::marker {color:var(--element);}
+.wind-pilots {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:.6rem 0 .75rem;}
+.wind-pilots div {border-left:1px solid #7b7154;padding:0 .45rem 0 .65rem;}
+.wind-pilots dt {font-weight:700;font-size:1.22rem;line-height:1.1;color:var(--element);}
+.wind-pilots dd {line-height:1.2;margin-top:.18rem;}
+.piano-chords {
+  list-style:none; display:flex; align-items:center; gap:.4rem;
+  margin: .2rem var(--plate-pad) 0; padding:0;
+}
+.piano-chords button {
+  position:relative; display:flex; gap:.35rem; align-items:center; justify-content:center;
+  min-height:44px; min-width:4.9rem; padding:.25rem .5rem;
+  font:700 1.12rem/1 var(--o-font); font-variant-numeric:tabular-nums;
+  border:0; border-radius:2px; background:transparent; color:var(--element); cursor:pointer;
+}
+.piano-chords button::after {
+  content:''; position:absolute; inset:auto .3rem .28rem; height:2px;
+  background:var(--element); opacity:.35;
+}
+.piano-chords button[aria-pressed=true] {background:#39313f;color:#f6e8ff;}
+.piano-chords button[aria-pressed=true]::after {opacity:1;}
+@media(hover:hover){.piano-chords button:hover {background:#2c2930;}}
+.piano-chords span + span::before {content:'·';color:#9f90a4;margin-right:.35rem;}
+.piano-reference + .staff-reading {padding-top:.12rem;}
+/* The three printed rows run from 6.8% through 93.2% of the original chart. */
+.has-piano-row .zoom-image__open::after {
+  content:''; pointer-events:none; position:absolute; left:4.8%;right:2.6%;
+  top:calc(6.8% + var(--piano-row) * 28.8%); height:28.8%;
+  border:2px solid #f2dafa; border-radius:2px;
+  box-shadow:0 0 0 1px #33213d,0 0 0 100vmax rgb(12 6 19 / 34%);
+}
+@media(min-width:761px){
+  .staff-sheet[data-staff=lightning] .staff-plate {align-self:stretch;}
+  .staff-sheet[data-staff=lightning] .staff-notes {
+    grid-column:1/-1;
+    display:grid;
+    grid-template-columns:subgrid;
+    column-gap:var(--plate-gap);
   }
+  .staff-sheet[data-staff=lightning] .staff-upgrade {border-top:0;border-left:1px solid var(--plate-rule);}
 }
-
-/* Section jumps: phones only, where Upgrade is a long scroll away. */
-.origins-module .staff-page__jump {
-  display: none;
-}
-
-/* ---- Build ---- */
-.origins-module .staff-page__facts {
-  display: grid;
-  margin: 0;
-}
-
-.origins-module .staff-page__facts > div {
-  display: grid;
-  grid-template-columns: 7.4rem minmax(0, 1fr);
-  gap: 0 1rem;
-  padding: 0.6rem 0;
-  border-bottom: 1px solid var(--o-hair);
-}
-
-.origins-module .staff-page__facts > div:last-child { border-bottom: 0; }
-
-.origins-module .staff-page__facts dt,
-.origins-module .staff-page__label {
-  color: var(--staff);
-  font-weight: 700;
-  font-size: 1.05rem;
-  line-height: 1.45;
-}
-
-.origins-module .staff-page__facts dd {
-  margin: 0;
-  color: #e6f6ff;
-  font-size: 1.08rem;
-  line-height: 1.45;
-}
-
-/* ---- Numbered steps (Puzzle, Upgrade) ---- */
-.origins-module .staff-page__steps {
-  margin: 0.2rem 0 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: staff-step;
-}
-
-.origins-module .staff-page__steps li {
-  position: relative;
-  padding: 0.7rem 0 0.7rem 3rem;
-  border-bottom: 1px solid var(--o-hair);
-  color: #e6f6ff;
-  font-size: 1.08rem;
-  line-height: 1.45;
-  counter-increment: staff-step;
-}
-
-.origins-module .staff-page__steps li:last-child { border-bottom: 0; }
-
-.origins-module .staff-page__steps li::before {
-  content: counter(staff-step);
-  position: absolute;
-  left: 0;
-  top: 0.6rem;
-  width: 2.05rem;
-  height: 2.05rem;
-  display: grid;
-  place-items: center;
-  border: 2px solid var(--staff);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--staff) 14%, transparent);
-  color: var(--o-ink);
-  font: 700 1.02rem/1 var(--o-font);
-}
-
-.origins-module .staff-page__steps strong { color: var(--staff); }
-
-.origins-module .staff-page__step {
-  margin: 0.4rem 0 0;
-  color: #e6f6ff;
-  font-size: 1.08rem;
-  line-height: 1.45;
-}
-
-/* ---- Puzzle ---- */
-.origins-module .staff-page__note {
-  margin: 0.9rem 0 0;
-  padding: 0.45rem 0.6rem 0.45rem 0.8rem;
-  border-left: 3px solid var(--staff);
-  background: linear-gradient(90deg, color-mix(in srgb, var(--staff) 12%, transparent), transparent 85%);
-  color: #e3f6f8;
-  font-size: 1.02rem;
-  font-weight: 600;
-  line-height: 1.45;
-}
-
-.origins-module .staff-page__chart {
-  margin-top: 1.1rem;
-}
-
-.origins-module .staff-page__chart .zoom-image__open {
-  color: var(--staff);
-}
-
-.origins-module .staff-page__chart img {
-  border-radius: 6px;
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--staff) 70%, transparent), 0 8px 22px rgba(0, 0, 0, 0.45);
-}
-
-.origins-module .staff-page__chords {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 18px;
-  margin: 0.4rem 0 0.4rem;
-}
-
-.origins-module .staff-page__chords ol {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 22px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--o-ink);
-  font: 700 1.9rem/1 var(--o-font);
-  letter-spacing: 0.04em;
-}
-
-.origins-module .staff-page--tools #puzzle > :not(h3) + :not(h3) { margin-top: 1rem; }
-
-/* ---- Upgrade ---- */
-.origins-module .staff-any-order {
-  margin: 0.6rem 0 0.4rem;
-  padding: 0.5rem 0 0.5rem 0.8rem;
-  border-left: 3px solid var(--staff);
-  color: #e6f6ff;
-  font-size: 1.06rem;
-  line-height: 1.45;
-}
-
-.origins-module .staff-any-order strong { color: var(--staff); }
-
-.origins-module .excavation-rings {
-  display: grid;
-  grid-template-columns: 116px minmax(0, 1fr);
-  align-items: center;
-  gap: 16px;
-  margin: 1rem 0 0;
-  padding-top: 1rem;
-  border-top: 1px solid var(--o-line);
-}
-
-.origins-module .excavation-rings svg {
-  width: 116px;
-  height: auto;
-}
-
-.origins-module .excavation-rings__ring { stroke: var(--staff); }
-.origins-module .excavation-rings__orb { fill: var(--staff); }
-
-.origins-module .excavation-rings__levers rect { fill: #3a5a74; }
-.origins-module .excavation-rings__levers line { stroke: #b9d6ee; stroke-width: 3; stroke-linecap: round; }
-.origins-module .excavation-rings__levers circle { fill: #b9d6ee; }
-
-.origins-module .excavation-rings figcaption {
-  display: grid;
-  gap: 4px;
-  color: var(--o-text);
-  font-size: 1rem;
-  line-height: 1.4;
-}
-
-.origins-module .excavation-rings figcaption strong { color: #fff; font-size: 1.05rem; }
-.origins-module .excavation-rings figcaption b { color: var(--staff); letter-spacing: 0.04em; }
-
-/* ---- Phones: one column, Build → Map → Puzzle → Upgrade, with the four section jumps on one row ---- */
-@media (max-width: 900px) {
-  .origins-module .staff-page {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
+@media(min-width:930px){
+  .staff-sheet[data-staff=fire] {--staff-columns:minmax(0,1.7fr) minmax(0,1fr);}
+  .staff-sheet[data-staff=fire] :is(.staff-plate,.staff-notes) {
+    display:grid;
+    grid-column:1/-1;
+    grid-template-columns:subgrid;
+    column-gap:var(--plate-gap);
   }
-
-  .origins-module .staff-page__main,
-  .origins-module .staff-page__side { gap: 1rem; }
-
-  .origins-module .staff-page__jump {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .origins-module .staff-page__jump a {
-    display: grid;
-    place-items: center;
-    min-height: 44px;
-    border: 1px solid var(--o-line);
-    border-bottom: 2px solid var(--staff);
-    border-radius: 10px;
-    background: rgba(4, 15, 27, 0.72);
-    color: var(--o-ink);
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .origins-module .staff-page__facts > div { grid-template-columns: minmax(0, 1fr); }
-  .origins-module .staff-page__steps li { padding-left: 2.75rem; }
+  .staff-sheet[data-staff=fire] .origins-plate-heading {grid-column:1/-1;}
+  .staff-sheet[data-staff=fire] .staff-page__chart {margin:var(--plate-pad);}
+  .staff-sheet[data-staff=fire] .staff-reading {align-self:center;padding:var(--plate-pad) var(--plate-pad) var(--plate-pad) 0;}
+  .staff-sheet[data-staff=fire] .staff-reading strong {display:block;margin-bottom:.12rem;font-size:1.1em;}
+  .staff-sheet[data-staff=fire] .staff-reading p + p {margin-top:.55rem;}
+  .staff-sheet[data-staff=fire] .staff-upgrade {border-top:0;border-left:1px solid var(--plate-rule);}
 }
-
-/* ---- Short landscape phones: two columns again, chart capped to the screen ---- */
-@media (max-height: 500px) and (orientation: landscape) {
-  .origins-module .staff-page {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-
-  .origins-module .staff-page__jump { display: none; }
-  .origins-module .staff-page__facts > div { grid-template-columns: 5.8rem minmax(0, 1fr); }
-
-  .origins-module .staff-page__chart img {
-    max-height: 280px;
-    object-fit: contain;
-    background: #000;
-  }
+@media(min-width:761px) and (max-width:929px){
+  .staff-sheet {--staff-columns:minmax(0,1.12fr) minmax(0,1fr);}
+  .staff-record div {display:block;}
+  .staff-record dt,.staff-record dd {display:inline;}
+  .staff-record dt::after {content:' · ';}
 }
-
-/* ---- Map: the staff's spots in its own colour; sketch beside its key once there is room ---- */
-.origins-module .staff-page .omap { --pin: var(--staff); }
-
-@media (min-width: 700px) {
-  .origins-module .staff-map .omap {
-    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
-    align-items: start;
-    gap: 1.1rem;
-  }
+@media(max-width:760px){
+  .staff-sheet {grid-template-columns:minmax(0,1fr);}
+  .staff-reading {padding-bottom:.7rem;}
 }
-
-/*
- * Calm pass (2026-11-16): one readable column on one panel, plain section headings divided by a rule,
- * no box-in-box, no icons, plain step numbers. Build, Map, Puzzle, Upgrade read top to bottom.
- */
-.origins-module .origins-page.staff-page {
-  display: block;
-  width: min(100% - 1.5rem, 54rem);
-  margin: 1rem auto 2.5rem;
-  padding: 0.5rem clamp(1rem, 3vw, 2rem) 1.5rem;
-  border-radius: 12px;
-  background: rgba(2, 12, 22, 0.93);
-}
-.origins-module .staff-page .staff-page__main,
-.origins-module .staff-page .staff-page__side { display: block; position: static; }
-.origins-module .staff-page .origins-panel {
-  padding: 1.25rem 0 0.75rem;
-  border: 0;
-  border-top: 1px solid var(--o-hair);
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-  backdrop-filter: none;
-}
-.origins-module .staff-page .staff-page__main > .origins-panel:first-child { border-top: 0; }
-.origins-module .staff-page .origins-panel > :is(h2, h3) {
-  margin: 0 0 0.6rem;
-  padding: 0;
-  border: 0;
-  color: var(--staff);
-  font-size: 1.6rem;
-}
-.origins-module .staff-page .origins-panel__icon { display: none; }
-.origins-module .staff-page .staff-page__steps li { padding-left: 2.4rem; }
-.origins-module .staff-page .staff-page__steps li::before {
-  width: auto;
-  height: auto;
-  border: 0;
-  background: none;
-  border-radius: 0;
-  place-items: start;
-  color: var(--staff);
-  font-size: 1.25rem;
-}
-.origins-module .staff-page .staff-page__facts > div { grid-template-columns: 8rem minmax(0, 1fr); }
-@media (max-width: 480px) {
-  .origins-module .staff-page .staff-page__facts > div { grid-template-columns: minmax(0, 1fr); }
-}
-
-/* Staff sub-nav variants for side-by-side testing: ?nav=3 today, ?nav=2 none, ?nav=1 plain text links. */
-.origins-module .staff-page--nav-2 .staff-page__jump { display: none !important; }
-.origins-module .staff-page--nav-1 .staff-page__jump { display: flex !important; flex-wrap: wrap; gap: 0 1.25rem; margin: 0.5rem 0 0; }
-.origins-module .staff-page--nav-1 .staff-page__jump a {
-  display: inline-flex; min-height: 44px; align-items: center; padding: 0; border: 0; border-radius: 0; background: none;
-  color: var(--staff); font-weight: 700; text-decoration: underline;
-}
-.origins-module .excavation-rings { margin: 1rem 0 0; }
-.origins-module .excavation-rings p { margin: 0; font-size: 1.0625rem; }
-.origins-module .staff-page .staff-page__spots li { font-size: 1.0625rem; }

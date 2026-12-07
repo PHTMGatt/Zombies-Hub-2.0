@@ -1,150 +1,95 @@
 import React, { useState } from 'react';
+import { IoRefreshOutline, IoVolumeMediumOutline, IoVolumeMuteOutline } from 'react-icons/io5';
 import { Link } from 'react-router-dom';
-import SwitchDial, { DIRECTION_ANGLE } from './SwitchDial';
-import OriginsMap from './OriginsMap';
+import SwitchDial, { gameStartAngle, isSet } from './SwitchDial';
 import { playSet, playTurn } from './switchSounds';
 import { useSpeedrunUnlock } from './speedrunUnlock';
-import {
-  originsLightningSwitchRoute,
-  originsLightningSwitchVerification,
-} from '../../../../shared/data/originsLightning';
-import '../Styles/ComponentStyles/SwitchBoard.css';
+import { originsLightningSwitches } from '../../../../shared/data/originsLightning';
+import '../Styles/ComponentStyles/LightningSwitches.css';
 
-const ARROW = { Right: '→', Down: '↓', Left: '←', Up: '↑' };
-const DIRECTIONS = ['Right', 'Down', 'Left', 'Up'];
-const directionAt = (angle) => DIRECTIONS[(((angle / 90) % 4) + 4) % 4];
-const remainingTurns = (item, count) => (((item.turnsFromUntouched - count) % 4) + 4) % 4;
+// The page's order and names. Directions are where the rounded end points, as in the red arrows on the reference picture.
+const SWITCHES = [
+  ['spawn', 'Spawn'],
+  ['gen-2', 'Gen 2'],
+  ['gen-4', 'Gen 4'],
+  ['gen-5', 'Gen 5'],
+  ['excavation', 'Excavation'],
+  ['church-basement', 'Lower Church'],
+  ['church-upstairs', 'Upper Church'],
+].map(([id, label]) => ({ ...originsLightningSwitches.find((item) => item.id === id), label }));
 
-/*
- * The seven Lightning Staff switches: ONE compact panel (replaces the old Switch Positions cards and the
- * Electrical Panel).
- * - Final positions: the solved state at a glance, with each switch's location.
- * - Practice turns: each dial starts at its untouched position (from the stored turn count and the chosen
- *   in-game turn direction); every tap turns it a quarter. All seven set earns the hidden
- *   "Electrical Panel Solved" achievement. Nothing is locked behind it.
- */
-export default function LightningSwitchBoard({ extraSlot = null, showLocations = false, id }) {
+// Every switch starts where the game starts it, so each needs exactly the game's presses; Reset goes back there.
+const startAngles = () => SWITCHES.map(gameStartAngle);
+
+export default function LightningSwitchBoard({ id }) {
   const { unlocked, unlock } = useSpeedrunUnlock();
-  const [mode, setMode] = useState('final');
-  const [spin, setSpin] = useState('cw');
-  const [clicks, setClicks] = useState({});
+  const [angles, setAngles] = useState(startAngles);
   const [sound, setSound] = useState(true);
+  const setCount = SWITCHES.filter((item, index) => isSet(item, angles[index])).length;
 
-  const step = spin === 'cw' ? 90 : -90;
-  const practising = mode === 'practice';
-  const resetClicks = () => setClicks({});
-
-  const switchStates = originsLightningSwitchRoute.map((item) => {
-    const target = DIRECTION_ANGLE[item.direction];
-    const start = target - item.turnsFromUntouched * step;
-    const count = clicks[item.id] ?? 0;
-    const angle = practising ? start + count * step : target;
-    return { item, angle, count, remaining: remainingTurns(item, count), startDirection: directionAt(start) };
-  });
-  const setCount = switchStates.filter((state) => state.remaining === 0).length;
-  const allSet = practising && setCount === switchStates.length;
-
-  const turn = (item, remaining) => {
-    const next = { ...clicks, [item.id]: (clicks[item.id] ?? 0) + 1 };
-    setClicks(next);
-    const solved = originsLightningSwitchRoute.every((route) => remainingTurns(route, next[route.id] ?? 0) === 0);
-    if (solved) {
-      if (!unlocked) unlock();
-      if (sound) playSet();
-    } else if (sound) {
-      if (remaining === 1) playSet();
-      else playTurn();
-    }
+  const turn = (index) => {
+    const next = angles.map((angle, i) => (i === index ? angle + 90 : angle));
+    setAngles(next);
+    if (!unlocked && SWITCHES.every((item, i) => isSet(item, next[i]))) unlock();
+    if (!sound) return;
+    if (isSet(SWITCHES[index], next[index])) playSet();
+    else playTurn();
   };
 
   return (
-    <section id={id} className={`switch-board${practising ? ' is-practice' : ''}`} aria-label="Lightning Staff switches">
-      <div className="switch-board__head">
-        <h3>Switch Positions</h3>
-        <div className="switch-board__modes" role="group" aria-label="Switch view">
-          <button type="button" aria-pressed={!practising} onClick={() => setMode('final')}>Final positions</button>
-          <button type="button" aria-pressed={practising} onClick={() => { resetClicks(); setMode('practice'); }}>Practice turns</button>
+    <section id={id} className="lightning-switches origins-surface" aria-labelledby="lightning-switches-title">
+      <div className="lightning-switches__head">
+        <h3 id="lightning-switches-title">Electrical switches</h3>
+        <div className="lightning-meter">
+          <div className="lightning-meter__lamps" aria-hidden="true">
+            {SWITCHES.map((item, index) => <i key={item.id} className={isSet(item, angles[index]) ? 'lit' : ''} />)}
+          </div>
+          <span role="status">{setCount} / {SWITCHES.length} set</span>
         </div>
       </div>
 
-      {practising ? (
-        <div className="switch-board__practice">
-          <p className="switch-board__help">Dials start untouched. Tap one to turn it a quarter. If these starting dials don&apos;t match the untouched dials in-game, switch the turn direction.</p>
-          <div className="switch-board__controls">
-            <span>Each tap turns</span>
-            <button type="button" aria-pressed={spin === 'cw'} onClick={() => { setSpin('cw'); resetClicks(); }}>Clockwise</button>
-            <button type="button" aria-pressed={spin === 'ccw'} onClick={() => { setSpin('ccw'); resetClicks(); }}>Counter</button>
-            <button type="button" aria-pressed={sound} onClick={() => setSound(!sound)}>{sound ? 'Sound on' : 'Sound off'}</button>
-            <button type="button" onClick={resetClicks}>Reset</button>
-          </div>
-          <p className="switch-board__count" role="status">
-            <strong>{setCount} / {switchStates.length}</strong> set
-            {allSet && <> · Electrical Panel solved. <Link to="/maps/origins/speed-run">Open Speed Run →</Link></>}
-          </p>
-        </div>
-      ) : (
-        <p className="switch-board__help"><strong>Arrow = where the rounded inner end points.</strong> The flat handle sticks out of the ring on the opposite side.</p>
-      )}
-
-      <OriginsMap
-        className="switch-board__map"
-        title="Lightning Staff switches"
-        switches={switchStates.map(({ item, angle, count, remaining }) => ({
-          id: item.id,
-          label: item.shortLabel,
-          angle,
-          done: practising && remaining === 0,
-          onTurn: practising ? () => turn(item, remaining) : undefined,
-          ariaLabel: `${item.shortLabel}: turned ${count} time${count === 1 ? '' : 's'}, ${remaining === 0 ? 'set' : `${remaining} more to go`}`,
-        }))}
-      />
-      <p className="switch-board__note">Switch spots on the sketch are estimated from where each one is in-game.</p>
-
-      <ul className="switch-board__grid">
-        {switchStates.map(({ item, angle, count, remaining, startDirection }) => {
-          const done = remaining === 0;
-          const body = (
-            <>
-              <SwitchDial angle={angle} size={44} className={practising && done ? 'is-set' : ''} />
-              <span className="switch-card__copy">
-                <strong>{item.shortLabel}</strong>
-                {practising ? (
-                  <>
-                    <span className={`switch-card__status${done ? ' is-set' : ''}`}>
-                      {done ? `Set ${ARROW[item.direction]}` : `${remaining} more turn${remaining === 1 ? '' : 's'}`}
-                    </span>
-                    <small>Starts {ARROW[startDirection]} · needs ×{item.turnsFromUntouched}</small>
-                  </>
-                ) : (
-                  <>
-                    <span className="switch-card__dir">{item.arrow} {item.direction}</span>
-                    {showLocations && <small>{item.location}</small>}
-                  </>
-                )}
-              </span>
-            </>
-          );
+      <ul className="lightning-switches__grid">
+        {SWITCHES.map((item, index) => {
+          const set = isSet(item, angles[index]);
+          const current = ['Right', 'Down', 'Left', 'Up'][((angles[index] / 90) % 4 + 4) % 4];
           return (
-            <li key={item.id} className={`switch-card${practising && done ? ' is-set' : ''}`}>
-              {practising ? (
-                <button
-                  type="button"
-                  className="switch-card__button"
-                  aria-label={`${item.shortLabel}: turned ${count} time${count === 1 ? '' : 's'}, ${done ? 'set' : `${remaining} more to go`}`}
-                  onClick={() => turn(item, remaining)}
-                >
-                  {body}
-                </button>
-              ) : (
-                <div className="switch-card__static">{body}</div>
-              )}
+            <li key={item.id} className={item.id === 'excavation' ? 'lightning-switches__mound' : undefined}>
+              <button
+                type="button"
+                data-switch={item.id} className={`lightning-switch${set ? ' is-set' : ''}`}
+                aria-label={`${item.label}: pointing ${current.toLowerCase()}, target ${item.direction.toLowerCase()}. ${set ? 'Set' : 'Not set'}. Turn clockwise.`}
+                onClick={() => turn(index)}
+              >
+                <span className="lightning-switch__dial">
+                  <SwitchDial angle={angles[index]} size={46} />
+                </span>
+                <span className="lightning-switch__label"><strong>{item.label}</strong>
+                  <span className="lightning-switch__target">{set ? '✓ Set' : `${item.arrow} ${item.direction}`}</span>
+                </span>
+              </button>
             </li>
           );
         })}
       </ul>
 
-      {extraSlot && <div className="switch-board__extra">{extraSlot}</div>}
-      <p className="switch-board__note">{originsLightningSwitchVerification.note}</p>
+      <div className="lightning-switches__foot">
+        <p className="lightning-switches__note">Turn the red pointer clockwise to each target. Any order, from round 1. Skip the Workshop panel.</p>
+        <div className="lightning-switches__controls">
+          <button type="button" onClick={() => setAngles(startAngles())}><IoRefreshOutline aria-hidden="true" />Reset</button>
+          <button type="button" aria-pressed={sound} onClick={() => setSound(!sound)}>
+            {sound ? <IoVolumeMediumOutline aria-hidden="true" /> : <IoVolumeMuteOutline aria-hidden="true" />}
+            {sound ? 'Sound on' : 'Sound off'}
+          </button>
+        </div>
+      </div>
+      <div role="status">
+        {unlocked && (
+          <Link to="/side-easter-eggs" className="lightning-switches__unlocked">
+            Speed Run unlocked · Side Easter Eggs →
+          </Link>
+        )}
+      </div>
+
     </section>
   );
 }

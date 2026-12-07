@@ -2,6 +2,7 @@ import { mainEggStatus } from '../data/guideStatus';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { IoArrowForward } from 'react-icons/io5';
+import mobCover from '../assets/images/Featured/MOTD.webp';
 import '../styles/compStyles/MapCard.css';
 
 // Card art is a CSS background, which the browser never lazy-loads: a catalog of 30 cards fetched every
@@ -47,10 +48,25 @@ export default function MapCard({
   const [dlcHover, setDlcHover] = useState(false);
   const [cardRef, nearViewport] = useNearViewport();
 
-  let bg = coverImage;
-  if (cardHover && layoutImage) bg = layoutImage;
-  if (dlcHover && hoverImage) bg = hoverImage;
-  const artStyle = nearViewport && bg ? { backgroundImage: `url(${bg})` } : undefined;
+  // BO2 uses its illustrated loading screen. The BO3 catalog image is the Primis portrait.
+  const illustratedOrigins = slug === 'origins' && game === 'Black Ops 2';
+  const versionCover = illustratedOrigins ? layoutImage : coverImage;
+  const cover = slug === 'mob-of-the-dead' ? mobCover : versionCover;
+  const alternate = illustratedOrigins ? coverImage : layoutImage;
+  const activeArt = dlcHover && hoverImage ? hoverImage : alternate;
+  const showAlternate = (cardHover || dlcHover) && activeArt && activeArt !== cover;
+  const [decodedArt, setDecodedArt] = useState(null);
+  useEffect(() => {
+    if (!showAlternate) return;
+    let current = true;
+    const image = new Image();
+    image.src = activeArt;
+    image.decode().then(() => {
+      if (current) setDecodedArt(activeArt);
+    }).catch(() => {});
+    return () => { current = false; };
+  }, [showAlternate, activeArt]);
+  const artStyle = nearViewport && cover ? { backgroundImage: `url(${cover})` } : undefined;
 
   const Wrapper = disableLink ? 'div' : Link;
   const search = game ? `?game=${encodeURIComponent(game)}` : '';
@@ -70,6 +86,7 @@ export default function MapCard({
     <Wrapper
       {...wrapperProps}
       ref={cardRef}
+      data-map={slug}
       className={`map-card ${isPreview ? 'preview-card' : 'lore-card'}`}
       onMouseEnter={() => setCardHover(true)}
       onMouseLeave={() => {
@@ -82,8 +99,13 @@ export default function MapCard({
         setDlcHover(false);
       }}
     >
-      <div className="bg-blur" style={artStyle} aria-hidden="true" />
-      <div className="bg-main" style={artStyle} aria-hidden="true" />
+      <div className="map-card__picture" aria-hidden="true">
+        <div className="bg-main" style={artStyle} />
+        {nearViewport && (
+          <div className={`map-card__alternate${showAlternate && decodedArt === activeArt ? ' is-visible' : ''}`}
+            style={decodedArt ? { backgroundImage: `url(${decodedArt})` } : undefined} />
+        )}
+      </div>
 
       <div className="map-card__meta" aria-hidden="true">
         {game && <span className="map-game-chip">{game.replace('Black Ops ', 'BO')}</span>}

@@ -5,7 +5,7 @@
  * order as originsGuide.jsx. Plain text only; rendered by shared/guide/StepDetails.jsx.
  * Moved here from the main guide on 2026-11-16 (Bryen flat main-guide spec). No fact was dropped.
  */
-import { originsTips } from './originsGuide';
+
 
 // Staff colours for the placement facts in Ascend from Darkness.
 const TONE = {
@@ -14,7 +14,8 @@ const TONE = {
   wind: '#ffe657',
   lightning: '#d8a8ff',
 };
-const [TIP_EARLY, , TIP_ZOMBIE] = originsTips;
+const TIP_EARLY = 'Build and upgrade the staffs as early as the run allows.';
+const TIP_ZOMBIE = 'Save a zombie when you need uninterrupted time for staff puzzles or map setup.';
 
 const originsStepDetails = [
   {

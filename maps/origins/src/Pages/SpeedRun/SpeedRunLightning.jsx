@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import LightningSwitchBoard from '../../components/LightningSwitchBoard';
+import SpeedRunSwitchMap from '../../components/SpeedRunSwitchMap';
 import SwitchDial, { DIRECTION_ANGLE } from '../../components/SwitchDial';
 import originsSpeedRun from '../../../../../shared/data/originsSpeedRun';
 import {
@@ -23,7 +23,7 @@ export default function SpeedRunLightning() {
       </p>
 
       <div className="speedrun-lightning__grid">
-        <LightningSwitchBoard
+        <SpeedRunSwitchMap
           extraSlot={(
             <Link to="/maps/origins/lightning-staff">
               <strong>Lightning Staff guide →</strong>

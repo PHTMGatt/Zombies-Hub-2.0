@@ -1,0 +1,124 @@
+.lightning-switches {
+  container-type: inline-size;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
+
+.lightning-switches__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  padding: .7rem var(--plate-pad);
+  min-height: calc(1.15 * var(--plate-title) + 1.4rem + 1px);
+  border-bottom: 1px solid var(--plate-rule);
+  background: linear-gradient(100deg, rgb(193 153 213 / 9%), transparent 72%);
+}
+.staff-sheet .lightning-switches__head h3 { margin:0; color:var(--element); font-size:var(--section-title); line-height:1.1; }
+.lightning-meter { display:flex; align-items:center; gap:.6rem; }
+.lightning-meter [role=status] { white-space:nowrap; font-size:1rem; font-weight:700; font-variant-numeric:tabular-nums; color:#e8d6f0; }
+.lightning-meter__lamps { display:flex; gap:2px; }
+.lightning-meter__lamps i {
+  display:block; width:4px; height:10px; border-radius:1px;
+  background:#45464b; box-shadow:inset 0 1px 2px #090b0d;
+}
+.lightning-meter__lamps .lit { background:#a7dec4; box-shadow:0 0 5px #a7dec444; }
+
+.lightning-switches__grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-template-rows: repeat(4,minmax(48px,1fr));
+  gap: 5px;
+  margin: var(--plate-pad) var(--plate-pad) 0;
+  padding: 5px;
+  list-style: none;
+  background: #0d1214;
+  border: 1px solid #42494c;
+  border-radius: 5px;
+  box-shadow: inset 0 1px 4px #000;
+}
+
+.lightning-switch {
+  --knob: clamp(39px,10cqw,53px);
+  appearance: none;
+  display: grid;
+  align-items: center;
+  grid-template-columns: var(--knob) minmax(0,1fr) 6px;
+  gap: clamp(.35rem,1.6cqw,.75rem);
+  height: 100%;
+  min-height: 49px;
+  width: 100%;
+  padding: .23rem clamp(.38rem,1.6cqw,.78rem);
+  border: 1px solid #4d5457;
+  border-bottom-color: #373c40;
+  border-radius: 3px;
+  background: linear-gradient(155deg,#32383b,#22282b 58%,#202527);
+  box-shadow: inset 0 1px rgb(255 255 255 / 6%);
+  text-align:left; font:inherit; color:#eeeae1; cursor:pointer;
+  transition: border-color .16s, background-color .16s;
+}
+.lightning-switch::after {
+  content:''; width:6px; height:6px; border-radius:50%;
+  background:#3b3c3e; box-shadow:0 0 0 1px #090c0e,inset 0 1px #7f8181;
+}
+.lightning-switch__label { min-width:0; display:grid; gap:.08rem; }
+.lightning-switch strong { font-weight:700; font-size:1.055rem; line-height:1.06; }
+.lightning-switch__target { white-space:nowrap; font-size:.94rem; color:#c8c7cb; line-height:1.12; }
+.lightning-switch__dial {
+  display:grid; place-items:center; position:relative; isolation:isolate;
+  width:var(--knob); height:var(--knob); border-radius:50%;
+  background:linear-gradient(145deg,#5a6162,#151c20 64%,#3d454b);
+  box-shadow:0 0 0 1px #14191b,inset 0 1px rgb(255 255 255 / 10%);
+}
+.lightning-switch__dial::before {
+  content:''; position:absolute; inset:2px; border-radius:50%;
+  background:repeating-conic-gradient(from -1deg,#a7adb1 0deg 2deg,transparent 2deg 30deg);
+  mask-image: radial-gradient(closest-side,transparent 81%,black 84%); opacity:.7;
+}
+.lightning-switch__dial svg { display:block; width:90%; height:90%; }
+.lightning-switch__dial linearGradient:first-of-type stop:first-child {stop-color:#e1eff0;}
+.lightning-switch__dial linearGradient:first-of-type stop:nth-child(2) {stop-color:#91b5bf;}
+.lightning-switch__dial linearGradient:first-of-type stop:last-child {stop-color:#446673;}
+.lightning-switch__dial linearGradient:nth-of-type(2) stop:first-child {stop-color:#bdd2d9;}
+.lightning-switch__dial linearGradient:nth-of-type(2) stop:last-child {stop-color:#477383;}
+.lightning-switch__dial .switch-dial__arm path:last-child {fill:#ff7068;stroke:#ff827a;stroke-width:1.3px;}
+.lightning-switch__dial .switch-dial__arm {transform-box:view-box;transform-origin:32px 32px;transition:transform .19s ease-out;}
+
+.lightning-switches__mound { grid-column:1/-1; }
+.lightning-switches__mound .lightning-switch {
+  grid-template-columns: 1fr var(--knob) auto 6px 1fr;
+  background:linear-gradient(100deg,#1c2225,#34383a 50%,#1c2225);
+  position:relative;
+}
+.lightning-switches__mound .lightning-switch::before {
+  content:''; grid-column:1/-1; grid-row:1; height:1px; pointer-events:none;
+  background:linear-gradient(90deg,transparent,#777277 16%,transparent 30% 70%,#777277 84%,transparent);
+}
+.lightning-switches__mound .lightning-switch__dial {grid-column:2;grid-row:1;}
+.lightning-switches__mound .lightning-switch__label {grid-column:3;grid-row:1;}
+.lightning-switches__mound .lightning-switch::after { grid-column:4; grid-row:1; }
+.lightning-switch.is-set { border-color:#719185; background:linear-gradient(150deg,#2b3b36,#1b2825); }
+.lightning-switch.is-set::after { background:#b1e9cc;box-shadow:0 0 0 1px #111c17,0 0 6px #8cdcb577; }
+.lightning-switch.is-set .lightning-switch__target { color:#b4e6cf; }
+@media(hover:hover){.lightning-switch:hover {border-color:#c4b4c9;}}
+.lightning-switch:active {box-shadow:inset 0 2px 5px #080b0d90;}
+
+.lightning-switches__foot {display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding:.55rem var(--plate-pad) .65rem;}
+.staff-sheet .lightning-switches__note {margin:0;max-width:34ch;font-size:.96rem;line-height:1.26;color:#c8c9c8;}
+.lightning-switches__controls {display:flex;align-items:center;flex:none;gap:.3rem;}
+.lightning-switches__controls button {
+  display:inline-flex; align-items:center; justify-content:center; gap:.25rem; cursor:pointer;
+  min-height:44px; padding:.3rem .5rem; border:1px solid #495054; border-radius:3px;
+  color:#e8e1e9; background:linear-gradient(#293035,#202529);font:600 .95rem var(--o-font);
+}
+.lightning-switches__controls svg { width:1em;height:1em; }
+.lightning-switches__controls button[aria-pressed=true] { color:var(--element); }
+.lightning-switches__unlocked {display:inline-flex;align-items:center;min-height:44px;margin-inline:var(--plate-pad);color:#b1e6d0;}
+@container(max-width:405px) {
+  .lightning-switches__foot { align-items:flex-start;flex-wrap:wrap;gap:.2rem; }
+  .staff-sheet .lightning-switches__note {max-width:none;}
+  .lightning-switches__controls {margin-left:auto;}
+}
+@media(prefers-reduced-motion:reduce){.lightning-switch,.lightning-switch__dial .switch-dial__arm {transition:none;}}

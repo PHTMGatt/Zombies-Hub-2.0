@@ -220,7 +220,7 @@ const mapData = [
     game: "Black Ops 2",
     dlc: "DLC 4 – Apocalypse",
     isEasterEgg: true,
-    internalRoute: '/maps/origins',
+    internalRoute: '/maps/origins/og',
     coverImage: getCover("BO2", "origins"),
     layoutImage: getLayout("BO2", "origins"),
     hoverImage: dlcArt["apocalypse"]

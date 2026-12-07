@@ -66,7 +66,7 @@ try {
   // no expanding cards, no images, video or maps, every step about two lines.
   const debt = readFlatDebt();
   const allGuides = Object.keys(debt).filter((key) => key !== '_note');
-  const flatGuides = allGuides.filter((guide) => isFlat(guide, debt));
+  const flatGuides = allGuides.filter((guide) => guide !== 'origins' && isFlat(guide, debt)); // Origins has its own compact quest and in-place timing reference.
   for (const guide of flatGuides) {
     await page.goto(`${base}/maps/${guide}`, { waitUntil: 'networkidle' });
     await settled(page);

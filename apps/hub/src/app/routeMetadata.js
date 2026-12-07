@@ -33,6 +33,10 @@ const displayName = (slug) => names[slug] || slug.replace(/([a-z])([A-Z])/g, '$1
 
 export function routeTitle(pathname) {
   const path = pathname.replace(/\/+$/, '') || '/';
+  if (path === '/maps/origins/og' || path.startsWith('/maps/origins/og/')) {
+    const tab = path.split('/')[4];
+    return `Origins Original Guide${tab ? ' · ' + displayName(tab) : ''} | Zombies Hub 2.0`;
+  }
   if (labels[path]) return `${labels[path]} | Zombies Hub 2.0`;
   const [, section, map, ...detail] = path.split('/');
   if (['maps', 'info', 'easter-eggs', 'side-easter-eggs'].includes(section) && map) {

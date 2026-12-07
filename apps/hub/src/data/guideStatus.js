@@ -1,5 +1,5 @@
 import guides from './EasterEggGuides';
-import { dedicatedGuideSet } from './dedicatedGuides';
+import { dedicatedGuideSet, getDedicatedGuideRoute } from './dedicatedGuides';
 import { getUnlocked, mainAchievementFor } from '../../../../shared/achievements/achievements';
 
 const hasVideoSlug = (slug) => Boolean(guides.find((guide) => guide.slug === slug)?.videoUrl);
@@ -15,7 +15,7 @@ export function mainEggStatus(map) {
   if (dedicatedGuideSet.has(map.slug)) {
     const achievement = mainAchievementFor(map.slug);
     const badge = achievement && getUnlocked()[achievement.id] ? '✓ Complete' : 'Full guide';
-    return { badge, kind: 'tracked', to: `/maps/${map.slug}` };
+    return { badge, kind: 'tracked', to: getDedicatedGuideRoute(map.slug, map.game) };
   }
   if (hasVideoSlug(routeSlug(map))) return { badge: 'Video guide', kind: 'video', to: `/easter-eggs/${routeSlug(map)}` };
   const search = map.game ? `?game=${encodeURIComponent(map.game)}` : '';

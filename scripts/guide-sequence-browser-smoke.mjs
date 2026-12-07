@@ -76,11 +76,10 @@ try {
     }
     results.push(`${name}: Gorod, DE and Shadows guides link to their Side Easter Egg videos`);
 
-    // Origins is a flat main guide: no expanding cards; the staff steps link out to the staff pages.
     await page.goto(`${base}/maps/origins`, { waitUntil: 'networkidle' });
-    assert.equal(await page.locator('main .flat-guide details, main .flat-guide [aria-expanded]').count(), 0, 'Origins main guide has no expanding cards');
-    assert((await page.locator('#build-staffs a[data-step-link]').count()) > 0, 'Build the Staffs links to the staff pages');
-    results.push(`${name}: Origins flat guide, staff steps link out`);
+    assert.equal(await mainSteps(page).count(), 11, 'All Origins quest steps are immediately visible');
+    assert.equal(await page.locator('.quest-sequence a').count(), 0, 'Reading the quest never requires leaving the Main Guide');
+    results.push(`${name}: complete Origins quest sequence`);
     assert.deepEqual(errors, [], `${name}: page errors: ${errors.join('; ')}`);
     await context.close();
 

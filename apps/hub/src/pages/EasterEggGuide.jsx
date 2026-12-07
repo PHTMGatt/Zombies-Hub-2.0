@@ -1,5 +1,5 @@
 import React from 'react';
-import { useParams, Navigate, Link } from 'react-router-dom';
+import { useParams, useSearchParams, Navigate, Link } from 'react-router-dom';
 import guides from '../data/EasterEggGuides';
 import { getDedicatedGuideRoute } from '../data/dedicatedGuides';
 import NotFound from '../../../../shared/ui/NotFound';
@@ -35,7 +35,7 @@ function VideoPending({ map, slug, guide }) {
           {related.length > 0 && (
             <nav className="egg-guide__related" aria-label="Related maps">
               {related.map(item => (
-                <Link key={item.slug} to={getDedicatedGuideRoute(item.slug) ?? `/easter-eggs/${item.slug}`} className="egg-card__link">
+                <Link key={item.slug} to={getDedicatedGuideRoute(item.slug, item.game) ?? `/easter-eggs/${item.slug}`} className="egg-card__link">
                   {item.name} →
                 </Link>
               ))}
@@ -51,7 +51,9 @@ function VideoPending({ map, slug, guide }) {
 export default function EasterEggGuide() {
   const { slug: requestedSlug } = useParams();
   const slug = requestedSlug.replace(/-chronicles$/, '');
-  const dedicatedRoute = getDedicatedGuideRoute(slug);
+  const [params] = useSearchParams();
+  const game = requestedSlug.endsWith('-chronicles') ? 'Black Ops 3' : params.get('game');
+  const dedicatedRoute = getDedicatedGuideRoute(slug, game);
 
   if (dedicatedRoute) {
     return <Navigate to={dedicatedRoute} replace />;
