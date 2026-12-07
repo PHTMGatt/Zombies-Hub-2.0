@@ -14,6 +14,8 @@
     "test:browser": "node scripts/run-browser-smokes.mjs",
     "dev": "vite",
     "check": "node scripts/verify.mjs && node scripts/data-check.mjs",
+    "sources:status": "node scripts/sources.mjs",
+    "sources:init": "node scripts/sources.mjs init",
     "compile": "vite build && node scripts/prerender-meta.mjs && node scripts/bundle-budget.mjs && node scripts/write-build-info.mjs",
     "build": "npm run check && npm run compile",
     "ci": "npm run build",

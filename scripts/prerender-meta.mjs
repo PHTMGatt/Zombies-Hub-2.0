@@ -30,6 +30,7 @@ export const SHARED_PAGES = [
   '/easter-eggs/ascension', '/easter-eggs/call-of-the-dead', '/easter-eggs/moon', '/easter-eggs/tranzit', '/easter-eggs/die-rise',
   '/easter-eggs/buried', '/easter-eggs/the-giant', '/easter-eggs/shangri-la-chronicles',
   '/side-easter-eggs/kino', '/side-easter-eggs/gk', '/side-easter-eggs/de', '/side-easter-eggs/soe', '/side-easter-eggs/origins-speedrun',
+  '/side-easter-eggs/mob', '/side-easter-eggs/zns', '/side-easter-eggs/rev',
 ];
 export const HUB_ROUTES = ['/allmaps', '/maps', '/easter-eggs', '/side-easter-eggs', '/achievements', '/search', '/coming-soon', ...SHARED_PAGES];
 
