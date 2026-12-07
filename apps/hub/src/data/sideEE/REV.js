@@ -1,3 +1,7 @@
+import revelationsFreePerkWallRun from '../../assets/images/Secrets/revelations-free-perk-wall-run.webp';
+import revelationsLilArniesUpgrade from '../../assets/images/Secrets/revelations-lil-arnies-upgrade.webp';
+import revelationsAllZombieSongsRadio from '../../assets/images/Secrets/revelations-all-zombie-songs-radio.webp';
+import revelationsTheGiftKinoTeddyBear from '../../assets/images/Secrets/revelations-the-gift-kino-teddy-bear.webp';
 import apothicon from '../../../../../maps/revelations/src/assets/helmets/apothicon.webp';
 // src/data/sideEE/rev.js
 // Revelations side Easter eggs. Checked 2026-12-06 (Zombies dept): every line has two or more independent guides
@@ -20,7 +24,7 @@ import apothicon from '../../../../../maps/revelations/src/assets/helmets/apothi
 export const revSteps = [
   {
     id: 'free-perk',
-    film: { videoId: 'WTGTp5VJNts', start: '00:29' },
+    film: { artwork: revelationsFreePerkWallRun, videoId: 'WTGTp5VJNts', start: '00:29' },
     title: 'Free perk (wall-run)',
     goal: 'In the Der Eisendrache section, turn on low gravity, then wall-run and jump up and around the outside of the room to a perk bottle: a random perk, for everyone in co-op.',
   },
@@ -77,13 +81,13 @@ export const revSteps = [
   },
   {
     id: 'arnies',
-    film: { videoId: '5ubYEOggujY', start: '05:41' },
+    film: { artwork: revelationsLilArniesUpgrade, videoId: '5ubYEOggujY', start: '05:41' },
     title: 'Upgraded Li’l Arnies (SBZ)',
     goal: 'Get 150 Li’l Arnie kills, then throw one into the Spawn church window and wait for Samantha’s laugh.',
   },
   {
     id: 'radio',
-    film: { videoId: 'cRQaGmif6rU', start: '00:20' },
+    film: { artwork: revelationsAllZombieSongsRadio, videoId: 'cRQaGmif6rU', start: '00:20' },
     title: 'Old-songs radio',
     goal: 'Open Nacht (override any Corruption Engine), then press four hidden buttons fast until a chime. Shoot the WW2 radio that appears in Nacht: shoot again to skip a song, knife it to stop.',
     refs: [{
@@ -99,7 +103,7 @@ export const revSteps = [
   },
   {
     id: 'song',
-    film: { videoId: 'qljon85gwaQ', start: '00:18' },
+    film: { artwork: revelationsTheGiftKinoTeddyBear, videoId: 'qljon85gwaQ', start: '00:18' },
     title: 'Song: “The Gift”',
     goal: 'Hold Use on three teddy bears: Verrückt, on a wheelchair in the green-container room (KN-44 wall-buy) · Kino, front-row seat facing the stage · the Mob of the Dead section, on a stool.',
   },

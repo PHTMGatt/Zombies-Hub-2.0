@@ -1,7 +1,7 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import './ZoomImage.css';
 
-export default function ZoomImage({ src, alt, width, height, caption, className = '' }) {
+export default function ZoomImage({ src, alt, width, height, caption, triggerLabel, className = '' }) {
   const dialog = useRef(null);
   const viewport = useRef(null);
   const photo = useRef(null);
@@ -36,9 +36,11 @@ export default function ZoomImage({ src, alt, width, height, caption, className 
 
   return (
     <figure className={`zoom-image ${className}`.trim()}>
-      <button type="button" className="zoom-image__open" onClick={() => dialog.current?.showModal()} aria-label={`Enlarge: ${alt}`}>
-        <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
-        <span className="zoom-image__hint" aria-hidden="true">Tap to enlarge</span>
+      <button type="button" className={triggerLabel ? "zoom-image__text" : "zoom-image__open"} onClick={() => dialog.current?.showModal()} aria-label={`Enlarge: ${alt}`}>
+        {triggerLabel || <>
+          <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+          <span className="zoom-image__hint" aria-hidden="true">Tap to enlarge</span>
+        </>}
       </button>
       {caption && <figcaption>{caption}</figcaption>}
       <dialog ref={dialog} className="zoom-image__dialog" aria-label={alt} onClose={() => setDetailWidth(0)}>

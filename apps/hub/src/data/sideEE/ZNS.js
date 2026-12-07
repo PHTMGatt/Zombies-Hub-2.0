@@ -1,3 +1,7 @@
+import znsFriendlyThrasherSpore from '../../assets/images/Secrets/zns-friendly-thrasher-spore.webp';
+import znsGoldenBucket from '../../assets/images/Secrets/zns-golden-bucket.webp';
+import znsSpiderBaitRedSmokeSpider from '../../assets/images/Secrets/zns-spider-bait-red-smoke-spider.webp';
+import znsDeadFlowersLabAMonkey from '../../assets/images/Secrets/zns-dead-flowers-lab-a-monkey.webp';
 import chargedShield from '../../../../../maps/zetsubou-no-shima/src/assets/field/cog-3-shield.webp';
 import trials from '../../../../../maps/zetsubou-no-shima/src/assets/field/trial-of-the-ancients.webp';
 import water from '../../../../../maps/zetsubou-no-shima/src/assets/field/blue-water.webp';
@@ -18,7 +22,7 @@ import water from '../../../../../maps/zetsubou-no-shima/src/assets/field/blue-w
 export const znsSteps = [
   {
     id: 'perk-fruit',
-    film: { videoId: 'wd0JtJqhIUU', start: '06:47', end: '06:58' },
+    film: { artwork: water, videoId: 'wd0JtJqhIUU', start: '06:47', end: '06:58' },
     title: 'Perk fruit (free perk)',
     goal: 'Plant a seed in a mud planter, water it once a round for three rounds with Blue, Green and Purple water (one colour each round), then eat the fruit: a random free perk.',
     refs: [{
@@ -41,13 +45,13 @@ export const znsSteps = [
   },
   {
     id: 'thrasher',
-    film: { videoId: 'wd0JtJqhIUU', start: '10:50', end: '11:11' },
+    film: { artwork: znsFriendlyThrasherSpore, videoId: 'wd0JtJqhIUU', start: '10:50', end: '11:11' },
     title: 'Friendly Thrasher',
     goal: 'Needs the Skull and the Masamune. In the bunker’s test-subjects room, Mesmerize the wall by the doorway with the Skull to reveal a spore, clear its vines with the Masamune, then let a zombie get infected: it becomes a Thrasher that fights for you.',
   },
   {
     id: 'golden-bucket',
-    film: { artwork: water, videoId: 'wd0JtJqhIUU', start: '01:37' },
+    film: { artwork: znsGoldenBucket, videoId: 'wd0JtJqhIUU', start: '01:37' },
     title: 'Golden Bucket',
     goal: 'First grow one of each plant: all-blue, all-green, all-purple and a mixed fruit plant. Then Mesmerize the vines on the planter under Lab B, place your bucket, plant seeds in the three new mounds and let the plants eat zombies.',
     refs: [{ type: 'facts', items: [
@@ -57,7 +61,7 @@ export const znsSteps = [
   },
   {
     id: 'spider-bait',
-    film: { videoId: 'wd0JtJqhIUU', start: '09:50', end: '10:50' },
+    film: { artwork: znsSpiderBaitRedSmokeSpider, videoId: 'wd0JtJqhIUU', start: '09:50', end: '10:50' },
     title: 'Spider Bait',
     goal: 'Needs every player’s Trials, the Skull, the Giant Spider dead and the Lab A cage already used for the KT-4 venom; second Spider round or later.',
     refs: [{ type: 'facts', label: 'Steps', items: [
@@ -86,6 +90,7 @@ export const znsSteps = [
   },
   {
     id: 'song',
+    artwork: znsDeadFlowersLabAMonkey,
     title: 'Song: “Dead Flowers”',
     goal: 'Hold Use on three stuffed monkeys: Lab A, near the blue-water pool · Lab B, top floor, on a table · the bunker, on a table.',
   },

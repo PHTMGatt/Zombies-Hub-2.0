@@ -8,6 +8,7 @@ import mapData from '../data/mapData';
 import { videoGuideRoute } from '../data/guideStatus';
 import { mapVariant } from '../data/mapVariant';
 import { mapArtwork } from '../data/mapArtwork';
+import questFilmStills from '../data/questFilmStills';
 import mapInfo from '../data/mapInfo';
 import ComingSoon from './ComingSoon';
 import { comingSoonSlugs, videoTodoSlugs } from '../data/videoTodo';
@@ -86,15 +87,18 @@ export default function EasterEggGuide() {
     return <VideoPending map={mapData.find(item => item.slug === slug)} slug={slug} guide={guide} />;
   }
 
+  const art = mapArtwork(variant);
+  const still = questFilmStills[guide.slug];
   return (
-    <article className="egg-card guide-page egg-screening" data-map={requestedSlug}>
+    <article className="egg-card guide-page egg-screening" data-map={requestedSlug} style={{ '--screening-scene': `url(${art.src})` }}>
       <header className="egg-guide__header">
         <span>VIDEO GUIDE · {variant.game ?? guide.game}</span>
         <h1>{guide.title}</h1>
       </header>
 
       <div className="egg-guide__layout">
-        <GuideFilm key={requestedSlug} title={guide.title} author={guide.author} watchUrl={guide.videoUrl} artwork={mapArtwork(variant).src} embedUrl={embedUrl} />
+        <GuideFilm key={requestedSlug} title={guide.title} author={guide.author} watchUrl={guide.videoUrl} artwork={still?.src ?? art.src}
+          referenceLabel={still?.label} caption={still?.label} embedUrl={embedUrl} />
         <aside className="egg-guide__sidebar">
           <p className="egg-screening__brief">{variant.game && variant.game !== guide.game
             ? (mapInfo[slug + '-chronicles'] ?? mapInfo[slug])?.description : guide.description}</p>

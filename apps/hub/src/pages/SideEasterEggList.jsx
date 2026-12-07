@@ -39,7 +39,8 @@ export default function SideEasterEggList() {
   return (
     <div className="ee-page-wrapper side-ee-list-page">
       <header className="side-ee-list-heading">
-        <h1>Side Easter Eggs</h1>
+        <div><h1>Side Easter Eggs</h1>
+          <p>{MAPS.length} maps <span aria-hidden="true">/</span> 2 speed runs</p></div>
       </header>
 
       <section className="side-runs" aria-labelledby="side-runs-heading">

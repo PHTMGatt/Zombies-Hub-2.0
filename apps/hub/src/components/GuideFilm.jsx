@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { IoPlay, IoReload } from 'react-icons/io5';
+import ZoomImage from '../../../../shared/ui/ZoomImage';
 import '../styles/compStyles/EggGuideCard.css';
 
-export default function GuideFilm({ title, author, artwork, embedUrl, watchUrl, time, caption }) {
+export default function GuideFilm({ title, author, artwork, embedUrl, watchUrl, time, caption, referenceLabel }) {
   const [attempt, setAttempt] = useState(0);
   const playing = attempt > 0;
   const play = () => setAttempt(value => value + 1);
@@ -17,17 +18,22 @@ export default function GuideFilm({ title, author, artwork, embedUrl, watchUrl, 
             onClick={play}>
             {artwork && <img src={artwork} alt="" />}
             <span><IoPlay aria-hidden="true" /></span>
-            {time && <small className="egg-film__time" aria-hidden="true">{time}</small>}
           </button>
         )}
       </div>
       {(caption || author || watchUrl) && <figcaption>
-        {caption && <strong>{caption}</strong>}
+        {(time || caption) && <div className="egg-film__cue">
+          {time && <span className="egg-film__clock">{time}</span>}
+          {caption && <strong>{caption}</strong>}
+        </div>}
         {author && <span>Video by <strong>{author}</strong></span>}
-        <span className="egg-film__actions" style={playing ? undefined : { visibility: 'hidden' }}>
-          <button type="button" onClick={play} aria-label={'Replay ' + title + (time ? ', ' + time : '')}><IoReload aria-hidden="true" /></button>
-          {watchUrl && <a href={watchUrl} target="_blank" rel="noreferrer">Watch on YouTube ↗</a>}
-        </span>
+        <div className="egg-film__actions">
+          {referenceLabel && <ZoomImage src={artwork} alt={referenceLabel} triggerLabel="View still" />}
+          {playing && <>
+            <button type="button" onClick={play} aria-label={'Replay ' + title + (time ? ', ' + time : '')}><IoReload aria-hidden="true" /></button>
+            {watchUrl && <a href={watchUrl} target="_blank" rel="noreferrer">Watch on YouTube ↗</a>}
+          </>}
+        </div>
       </figcaption>}
     </figure>
   );

@@ -265,3 +265,33 @@
 @media(prefers-reduced-motion:reduce) {
   .side-ee-card__media .side-art-alternate, .side-runs__picture .side-art-alternate { transition: none; }
 }
+
+.side-ee-list-page { width: min(1240px,calc(100% - 2rem)); padding: clamp(.8rem,2vw,1.5rem) 0 2rem; }
+.side-ee-list-heading {
+  display: flex; align-items: end; max-width: none; min-height: clamp(145px,15vw,214px); margin: 0 0 1.2rem;
+  padding: clamp(1.05rem,3vw,2.3rem); border: 1px solid #606158; border-radius: 7px;
+  background: linear-gradient(90deg,#09101693,transparent 75%),url('../../assets/images/Featured/projection-booth.webp') right 53% / cover;
+}
+.side-ee-list-heading h1 { font-size: clamp(2.15rem,4vw,3.75rem); letter-spacing:-.045em; text-shadow:0 2px 12px #000; color:#fff4de; }
+.side-ee-list-heading p { margin: .35rem 0 0; color:#e2d5c0; font-variant-numeric:tabular-nums; }
+.side-ee-list-heading p span { margin:0 .38em; color:#ac8b65; }
+.side-ee-list-page :is(.side-ee-subheading,.side-runs h2) { display:flex; align-items:center; gap:.8rem; color:#ece6d9; }
+.side-ee-list-page :is(.side-ee-subheading,.side-runs h2)::after { content:''; height:1px; background:#83796760; flex:1; }
+.side-ee-card { border-radius:6px; border-color:#674f383f; }
+.side-ee-card:focus-visible, .side-ee-card:hover { border-color:#c8af83; box-shadow:0 8px 22px #0005; }
+.side-runs__link { border-color:#475155; background:linear-gradient(100deg,#252925,#101b20 80%); }
+.side-runs__picture img:not(.side-art-alternate) { object-fit:cover; }
+.side-runs__link > span:last-child { color:#e6cda3; }
+@media(max-width:560px) {
+  .side-ee-list-page { width:calc(100% - 1rem); }
+  .side-ee-list-heading { min-height:130px; background-position:67% 55%; }
+  .side-ee-list-heading h1 { font-size:2.15rem; }
+  .side-ee-list-heading p { font-size:.88rem; }
+}
+@media(max-width:460px) {
+  .side-ee-card { display:grid; grid-template-columns:39% 1fr; align-items:center; }
+  .side-ee-card__body { padding:.55rem .65rem; }
+  .side-ee-card__media { width:100%; height:auto; align-self:center; aspect-ratio:16/9; }
+  .side-ee-card__cue { display:none; }
+  .side-ee-grid { gap:.55rem; }
+}

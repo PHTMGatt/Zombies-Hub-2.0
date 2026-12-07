@@ -1,3 +1,5 @@
+import dePanzerClawHelmetTunnelClawReady from '../../assets/images/Secrets/de-panzer-claw-helmet-tunnel-claw-ready.webp';
+import dePlungerMeleeWeapon935Clock from '../../assets/images/Secrets/de-plunger-melee-weapon-935-clock.webp';
 import ragnarok from '../../../../../maps/der-eisendrache/src/assets/armory/panzer-ragnarok-part.webp';
 // src/data/sideEE/de.js
 // Der Eisendrache side Easter eggs. Checked 2026-12-06 (Zombies dept): every line has two or more independent
@@ -33,7 +35,7 @@ export const deSteps = [
   },
   {
     id: 'panzer-helmet',
-    film: { videoId: 'FxpIlV5dN1g', start: '03:28', end: '04:23' },
+    film: { artwork: dePanzerClawHelmetTunnelClawReady, videoId: 'FxpIlV5dN1g', start: '03:28', end: '04:23' },
     title: 'Panzer Claw helmet',
     goal: 'Shoot down the three ceiling claws, each as a Panzersoldat walks under it, so the claw kills him. After three claw kills the helmet equips itself: less damage from Panzers.',
     refs: [{
@@ -68,7 +70,7 @@ export const deSteps = [
   },
   {
     id: 'plunger',
-    film: { videoId: 'FxpIlV5dN1g', start: '12:57' },
+    film: { artwork: dePlungerMeleeWeapon935Clock, videoId: 'FxpIlV5dN1g', start: '12:57' },
     title: 'Plunger (Clock Tower)',
     goal: 'Needs the Wrath of the Ancients bow and a Ragnarok. A Panzer killed with the Plunger burns for 60 seconds and kills in one hit.',
     refs: [{

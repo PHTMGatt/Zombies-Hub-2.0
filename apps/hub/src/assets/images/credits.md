@@ -9,3 +9,5 @@ Game artwork and screenshots depict Treyarch’s Call of Duty Zombies maps. Thes
 - World at War Nacht der Untoten pairs a [bunker scene](https://www.gamesradar.com/screwing-over-friends-and-fixing-up-windows-in-call-of-duty-world-at-wars-nazi-zombies/) with the approaching zombie from its introduction. Dead Ops Arcade II pairs its [beach arena](https://www.mobygames.com/game/75621/call-of-duty-black-ops-iii/screenshots/windows/834709/) with the [opening title](https://callofduty.fandom.com/wiki/File:Dead_Ops_Arcade_2_Loading_BO3.jpg).
 
 - Mob of the Dead shows [Anthony Saunders’ Alcatraz docks environment](https://www.anthonysaundersdesigns.com/new-page). Shadows of Evil shows the [Ruby Rabbit reveal image](https://zfrr.me/hub/shadows-of-evil-beast-and-districts/).
+
+- The projection-booth masthead is an original atmospheric illustration. The side quest chapter stills in `Secrets/` are in-game captures from [COD Zombies Guides](https://github.com/PlagueFPS/cod-zombies/tree/master/public/content). Their filenames retain the map and subject.

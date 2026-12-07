@@ -261,3 +261,26 @@
 }
 
 .home-index-links { justify-content: flex-start; margin-top: 1rem; border-top: 1px solid #354047; }
+
+/* The search desk sits below the cover so results can grow without covering the artwork. */
+.home-hero-panel { min-height: clamp(220px,22vw,320px); border-radius: 8px 8px 0 0; border-bottom: 0; background-position: center 43%; }
+.home-hero-copy { padding: clamp(1.2rem,3.2vw,2.8rem); }
+.home-title { max-width: 11ch; font: 700 clamp(3.2rem,5.7vw,5.4rem)/.9 'Rajdhani',sans-serif; letter-spacing: -.045em; }
+.home-subtitle { margin-top: .55rem; font-size: .99rem; color: #d6ddd8; }
+.home-actions { margin-top: .85rem; }
+.home-directory { padding: .8rem clamp(1rem,3.2vw,2.8rem); border: 1px solid #414c50; border-top-color: #696156; border-radius: 0 0 8px 8px; background: linear-gradient(125deg,#1c2428,#0f1a20 76%); display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: clamp(1rem,4vw,3.5rem); }
+.home-directory .home-search { min-width: 0; margin: 0; }
+.home-directory .zh-search { margin: 0; }
+.home-directory .home-stats { align-self: start; position: static; margin: .85rem 0 0; }
+.home-section-heading::after { content: ''; flex: 1 1 1rem; height: 1px; background: linear-gradient(90deg,#a1b0ad55,#a1b0ad22); }
+.home-section-heading .home-guide-links { order: 2; }
+@media(max-width:800px) {
+ .home-directory { grid-template-columns: 1fr; gap: .45rem; }
+ .home-directory .home-stats { margin: 0; }
+}
+@media(max-width:560px) {
+ .home-hero-panel { min-height: 212px; background-position: 70% 28%; }
+ .home-hero-overlay { background: linear-gradient(90deg,#070e15ec, #0c131ab8 38%, transparent 87%),linear-gradient(0deg,#080f16bd,transparent 55%); }
+ .home-directory { padding: .65rem .95rem; }
+ .home-section-heading::after { display: none; }
+}

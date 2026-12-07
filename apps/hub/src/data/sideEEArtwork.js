@@ -1,3 +1,4 @@
+import storm from '../../../../maps/origins/src/assets/images/speedrun-storm-mobile.webp';
 import mapData from './mapData';
 import { mapArtwork } from './mapArtwork';
 
@@ -6,7 +7,7 @@ function art(slug, game = 'Black Ops 3') {
 }
 
 export default {
-  'origins-speedrun': art('origins'),
+  'origins-speedrun': { ...art('origins'), src: storm, focus: '66% 55%' },
   kino: art('kino-der-toten', 'Black Ops 1'),
   gk: art('gorod-krovi'),
   de: art('der-eisendrache'),

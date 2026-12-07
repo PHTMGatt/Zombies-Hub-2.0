@@ -17,9 +17,6 @@ export default function Home() {
   return (
     <section className="home">
       <div className="home-shell">
-        <section className="home-search" aria-label="Search the guides">
-          <SearchBox compact />
-        </section>
         <section
           className="home-hero-panel"
           style={{ '--home-hero-image': `url(${heroImage})` }}
@@ -44,6 +41,9 @@ export default function Home() {
             </div>
           </div>
 
+        </section>
+        <div className="home-directory">
+          <section className="home-search" aria-label="Search the guides"><SearchBox compact /></section>
           <div className="home-stats" aria-label="Zombies Hub coverage summary">
             <div>
               <strong>{mapData.length}</strong>
@@ -58,7 +58,7 @@ export default function Home() {
               <span>Black Ops eras</span>
             </div>
           </div>
-        </section>
+        </div>
 
         <section className="home-featured" aria-labelledby="featured-routes-title">
           <div className="home-section-heading">

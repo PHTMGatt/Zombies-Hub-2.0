@@ -356,3 +356,9 @@
   .archive-eras button small { font-size: .7rem; }
   .archive-header .map-search span { font-size: .7rem; }
 }
+
+.quest-hero[data-filter="video-guides"] {
+  background-image: url('../../assets/images/Featured/projection-booth.webp');
+  background-position: center 56%;
+}
+.quest-hero[data-filter="video-guides"]::before { background: linear-gradient(90deg,#071015de, #07101578 44%, transparent 79%); }

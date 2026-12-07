@@ -1,3 +1,13 @@
+import soeFreeMegaGobblegumCandyShopPlate from '../../assets/images/Secrets/soe-free-mega-gobblegum-candy-shop-plate.webp';
+import soeNoireModeFilterFrame from '../../assets/images/Secrets/soe-noire-mode-filter-frame.webp';
+import soeShadowmanRoundSkip from '../../assets/images/Secrets/soe-shadowman-round-skip.webp';
+import soeSnakeskinBootsRubyRabbitClockLocation from '../../assets/images/Secrets/soe-snakeskin-boots-ruby-rabbit-clock-location.webp';
+import soeColdHardCashStage from '../../assets/images/Secrets/soe-cold-hard-cash-stage.webp';
+import soeFree500PointsOriginalTicket from '../../assets/images/Secrets/soe-free-500-points-original-ticket.webp';
+import soeUpgradedTripMinesCanalsCartLocation from '../../assets/images/Secrets/soe-upgraded-trip-mines-canals-cart-location.webp';
+import soeUpgradedLilArniesStage from '../../assets/images/Secrets/soe-upgraded-lil-arnies-stage.webp';
+import soeMargwaMaskFinalHeart from '../../assets/images/Secrets/soe-margwa-mask-final-heart.webp';
+import soeJumpscare from '../../assets/images/Secrets/soe-jumpscare.webp';
 // src/data/sideEE/SOE.js
 // Shadows of Evil side Easter eggs and hidden mechanics. Checked 2026-12-06 (Zombies dept) against at least two
 // independent guides each; anything only one source gave (exact bonus points, Margwa Mask numbers, the Mega
@@ -75,34 +85,34 @@ export const soeSteps = [
   },
   {
     id: 'mega-gum',
-    film: { videoId: 'oALSmR1lPV8', start: '25:36' },
+    film: { artwork: soeFreeMegaGobblegumCandyShopPlate, videoId: 'oALSmR1lPV8', start: '25:36' },
     title: 'Free Mega GobbleGum',
     goal: 'Throw a Widow’s Wine grenade into each of the four lion mouths in the Canals room next to that game’s perk room. Each lion drops a grey orb (one per player).',
     refs: [{ type: 'facts', label: 'Cash it in', items: [{ k: 'Shop', v: 'Put the orb on the plate in the spawn-area shop with the GobbleGum picture, wait, then take a random Mega' }] }],
   },
   {
     id: 'noir',
-    film: { videoId: 'JQZLNhnxBQo', start: '01:43', end: '02:08' },
+    film: { artwork: soeNoireModeFilterFrame, videoId: 'JQZLNhnxBQo', start: '01:43', end: '02:08' },
     title: 'Black-and-white "Noir" filter',
     goal: 'Boxing Gym upper floor (Waterfront): crouch at the desk’s front-right corner, hold Use, look at your feet, then straight up at the photo left of centre above the ring window.',
     refs: [{ type: 'facts', label: 'Effect', items: [{ k: 'Lasts', v: 'The rest of the match; only a restart turns it off' }] }],
   },
   {
     id: 'skip',
-    film: { videoId: 'JQZLNhnxBQo', start: '00:16', end: '00:40' },
+    film: { artwork: soeShadowmanRoundSkip, videoId: 'JQZLNhnxBQo', start: '00:16', end: '00:40' },
     title: 'Round skip (match start)',
     goal: 'Shoot the Shadowman on the Junction fire escape as the match starts. Enough damage jumps the game to round 5, 10 or 15 with bonus points.',
   },
   {
     id: 'song',
-    film: { videoId: 'JQZLNhnxBQo', start: '03:08', end: '03:33' },
+    film: { artwork: soeSnakeskinBootsRubyRabbitClockLocation, videoId: 'JQZLNhnxBQo', start: '03:08', end: '03:33' },
     title: 'Song: “Snakeskin Boots”',
     goal: 'Use the three radios: Boxing Gym upstairs desk, Ruby Rabbit ground floor, the bench by the Footlight station GobbleGum machine.',
   },
   // Added 2026-12-07 from the side-EE video walkthrough Bryen supplied (single source; re-check before calling it final).
   {
     id: 'song-2',
-    film: { videoId: 'JQZLNhnxBQo', start: '03:33', end: '04:06' },
+    film: { artwork: soeColdHardCashStage, videoId: 'JQZLNhnxBQo', start: '03:33', end: '04:06' },
     title: 'Second song (Black Lace stage)',
     goal: 'Collect three parts, then walk up to the Black Lace stage and the song starts.',
     refs: [{
@@ -117,14 +127,14 @@ export const soeSteps = [
   },
   {
     id: 'free-500',
-    film: { videoId: 'JQZLNhnxBQo', start: '00:40', end: '00:55' },
+    film: { artwork: soeFree500PointsOriginalTicket, videoId: 'JQZLNhnxBQo', start: '00:40', end: '00:55' },
     title: 'Free 500 points',
     goal: 'Laundromat window outside spawn: cook a grenade so it explodes on the ticket on the jacket. It drops onto the crate in front of the window; pick it up.',
     refs: [{ type: 'facts', label: 'Tip', items: [{ k: 'Also works', v: 'Widow’s Wine grenades' }] }],
   },
   {
     id: 'donut-mines',
-    film: { videoId: 'JQZLNhnxBQo', start: '00:55', end: '01:27' },
+    film: { artwork: soeUpgradedTripMinesCanalsCartLocation, videoId: 'JQZLNhnxBQo', start: '00:55', end: '01:27' },
     title: 'Donut Trip Mines',
     goal: 'Buy Trip Mines (Waterfront wall-buy). Stick one on each donut cart and let it kill a zombie: you hear Samantha laugh each time.',
     refs: [{
@@ -139,7 +149,7 @@ export const soeSteps = [
   },
   {
     id: 'arnies',
-    film: { videoId: 'JQZLNhnxBQo', start: '02:08', end: '02:40' },
+    film: { artwork: soeUpgradedLilArniesStage, videoId: 'JQZLNhnxBQo', start: '02:08', end: '02:40' },
     title: 'Upgraded Li’l Arnies',
     goal: 'Get Li’l Arnies from the Box and earn 100 kills with them, then throw one at each prop until it vanishes, and finish on the Black Lace stage.',
     refs: [{
@@ -161,7 +171,7 @@ export const soeSteps = [
   },
   {
     id: 'margwa-mask',
-    film: { videoId: 'JQZLNhnxBQo', start: '04:06' },
+    film: { artwork: soeMargwaMaskFinalHeart, videoId: 'JQZLNhnxBQo', start: '04:06' },
     title: 'Margwa Mask',
     goal: 'After you have the upgraded sword, shoot six Margwa hearts from the tram on two rides: Waterfront → Footlight, then on to Canals. Miss one and it resets.',
     critical: ['Explosives help: Ray Gun, XM-53 or the Apothicon Servant.'],
@@ -196,7 +206,7 @@ export const soeSteps = [
   },
   {
     id: 'jumpscare',
-    film: { videoId: 'JQZLNhnxBQo', start: '01:27', end: '01:43' },
+    film: { artwork: soeJumpscare, videoId: 'JQZLNhnxBQo', start: '01:27', end: '01:43' },
     title: 'Jumpscare',
     goal: 'After the main ritual opens Pack-a-Punch, take a sniper from the Box to the Waterfront by the Boxing Gym and scope the red light on the building across the water.',
   },

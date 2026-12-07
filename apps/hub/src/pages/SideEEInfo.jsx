@@ -6,7 +6,8 @@ import SecretFilm from '../components/SecretFilm';
 import SideEECard from '../components/SideEECard';
 import NotFound from '../../../../shared/ui/NotFound';
 import GuideSteps from '../../../../shared/guide/GuideSteps';
-import { kinoSteps } from '../data/sideEE/Kino';
+import KinoProjection from '../components/KinoProjection';
+import ZoomImage from '../../../../shared/ui/ZoomImage';
 import { soeSteps, soeSources } from '../data/sideEE/SOE';
 import { gkSteps, gkSources } from '../data/sideEE/GK';
 import { deSteps, deSources } from '../data/sideEE/DE';
@@ -20,9 +21,9 @@ const SIDE_EE_STEPS = {
   gk: { steps: gkSteps, sources: gkSources },
   de: { steps: deSteps, sources: deSources },
   soe: { steps: soeSteps, sources: soeSources },
-  mob: { steps: mobSteps, sources: mobSources },
+  mob: { steps: mobSteps, sources: mobSources, opening: 'golden-spork' },
   zns: { steps: znsSteps, sources: znsSources },
-  rev: { steps: revSteps, sources: revSources },
+  rev: { steps: revSteps, sources: revSources, opening: 'hats' },
 };
 
 const SIDE_EE_META = {
@@ -42,7 +43,7 @@ export default function SideEEInfo() {
   const navigate = useNavigate();
   const reference = SIDE_EE_STEPS[mapKey];
   const requested = location.hash.slice(1) || new URLSearchParams(location.search).get('secret');
-  const selected = reference?.steps.find(step => step.id === requested) ?? reference?.steps[0];
+  const selected = reference?.steps.find(step => step.id === (requested || reference.opening)) ?? reference?.steps[0];
   const choose = event => {
     const params = new URLSearchParams(location.search);
     params.set('secret', event.target.value);
@@ -81,10 +82,7 @@ export default function SideEEInfo() {
             </select>
           </label>}
           {mapKey === 'kino' ? (
-            // The reels and radios as a plain step list: every room, reel spot and radio location on the page.
-            <div className="side-ee-info__guide">
-              <GuideSteps label="Kino der Toten side Easter Eggs" steps={kinoSteps} />
-            </div>
+            <KinoProjection />
           ) : (
             <>
             <SecretFilm key={mapKey + '/' + (selected?.id ?? '')} step={selected} artwork={meta.artwork.src}
@@ -92,7 +90,8 @@ export default function SideEEInfo() {
             {reference && (
               <div className="side-ee-info__guide">
                 <GuideSteps label={`${meta.label} side Easter Eggs`} steps={reference.steps} activeStepId={selected.id} />
-                <p>
+                {selected.artwork && <ZoomImage src={selected.artwork} alt={selected.title} />}
+                <details className="side-reference__sources"><summary>Sources</summary>
                   Checked against{' '}
                   {reference.sources.map((source, index) => (
                     <React.Fragment key={source.href}>
@@ -100,7 +99,7 @@ export default function SideEEInfo() {
                       <a href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a>
                     </React.Fragment>
                   ))}.
-                </p>
+                </details>
               </div>
             )}
             {entries.filter(entry => !entry.videoUrl).map(entry => (

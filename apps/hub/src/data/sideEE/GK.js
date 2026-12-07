@@ -1,3 +1,10 @@
+import gkGauntletOfSiegfried from '../../../../../maps/gorod-krovi/src/assets/gk-gauntlet-of-siegfried.webp';
+import gkDragonStrikeUpgradeDragonCommandFlag from '../../assets/images/Secrets/gk-dragon-strike-upgrade-dragon-command-flag.webp';
+import gkHelmetsAndWingsDragonWings from '../../assets/images/Secrets/gk-helmets-and-wings-dragon-wings.webp';
+import gkHelmetsAndWingsManglerHelmet from '../../assets/images/Secrets/gk-helmets-and-wings-mangler-helmet.webp';
+import gkDragonShieldUpgradeDragonCommandSymbols from '../../assets/images/Secrets/gk-dragon-shield-upgrade-dragon-command-symbols.webp';
+import gkMonkeyBombsUpgradeBlueFlask from '../../assets/images/Secrets/gk-monkey-bombs-upgrade-blue-flask.webp';
+import gkMeleeWeapons from '../../assets/images/Secrets/gk-melee-weapons.webp';
 // src/data/sideEE/gk.js
 // Gorod Krovi side Easter eggs. Checked 2026-12-06 (Zombies dept): every line has two or more independent
 // guides behind it. Details the guides disagree on (kill counts, egg cooling time, the Wings mannequin floor and
@@ -17,7 +24,7 @@
 export const gkSteps = [
   {
     id: 'gauntlet',
-    film: { videoId: 'Z72BrqyOSbA', start: '04:29', label: 'Heating the dragon egg' },
+    film: { artwork: gkGauntletOfSiegfried, videoId: 'Z72BrqyOSbA', start: '04:29', label: 'Heating the dragon egg' },
     title: 'Gauntlet of Siegfried (dragon egg)',
     goal: 'Egg down, heated, three trials, incubated, then claim it at your spawn grave.',
     refs: [{
@@ -33,7 +40,7 @@ export const gkSteps = [
   },
   {
     id: 'dragon-strike',
-    film: { videoId: '1yAdvnjykT0', start: '02:54', end: '04:23', label: 'Iron Cross flags' },
+    film: { artwork: gkDragonStrikeUpgradeDragonCommandFlag, videoId: '1yAdvnjykT0', start: '02:54', end: '04:23', label: 'Iron Cross flags' },
     title: 'Upgraded Dragon Strike',
     goal: 'Dragon Strike kills until a dragon roars, burn your Iron Cross flag with Dragon Strike, then rerun the Hatchery lockdown.',
     refs: [{
@@ -50,7 +57,7 @@ export const gkSteps = [
   },
   {
     id: 'wings',
-    film: { videoId: 'Z72BrqyOSbA', start: '05:23', end: '05:44' },
+    film: { artwork: gkHelmetsAndWingsDragonWings, videoId: 'Z72BrqyOSbA', start: '05:23', end: '05:44' },
     title: 'Dragon Wings',
     goal: 'Ride the dragon from all three platforms (Dragon Command, Supply Depot, Tank Factory), then take the wings from a Department Store mannequin.',
     refs: [{
@@ -65,7 +72,7 @@ export const gkSteps = [
   },
   {
     id: 'helmets',
-    film: { videoId: 'Z72BrqyOSbA', start: '05:44', end: '06:19' },
+    film: { artwork: gkHelmetsAndWingsManglerHelmet, videoId: 'Z72BrqyOSbA', start: '05:44', end: '06:19' },
     title: 'Mangler and Valkyrie helmets',
     goal: 'Fight Manglers (or Valkyrie drones) until the completion jingle plays, then take the helmet from a Department Store mannequin.',
     refs: [{
@@ -86,7 +93,7 @@ export const gkSteps = [
   },
   {
     id: 'tiamats-maw',
-    film: { videoId: 'Z72BrqyOSbA', start: '01:49', label: 'Shield symbols' },
+    film: { artwork: gkDragonShieldUpgradeDragonCommandSymbols, videoId: 'Z72BrqyOSbA', start: '01:49', label: 'Shield symbols' },
     title: 'Tiamat’s Maw (shield upgrade)',
     goal: 'Get Guard of Fafnir kills, shoot the three purple symbols, hold the shield in dragon fire until a big roar, then use the dead dragon in spawn.',
     refs: [{
@@ -101,13 +108,13 @@ export const gkSteps = [
   },
   {
     id: 'monkey-upgrade',
-    film: { videoId: 'Z72BrqyOSbA', start: '06:19' },
+    film: { artwork: gkMonkeyBombsUpgradeBlueFlask, videoId: 'Z72BrqyOSbA', start: '06:19' },
     title: 'Upgraded Monkey Bombs',
     goal: 'Take the flowers from the desk upstairs-left in Dragon Command, light a candle with the shield fireball (four spots), then get 25 Monkey kills: a flask drops. Throw a Monkey at your tombstone and take the upgrade from the green flame.',
   },
   {
     id: 'time-trials',
-    film: { videoId: 'Z72BrqyOSbA', start: '00:55' },
+    film: { artwork: gkMeleeWeapons, videoId: 'Z72BrqyOSbA', start: '00:55' },
     title: 'Time-trial melee weapons (SBZ)',
     goal: 'Reach a round fast enough and a melee weapon unlocks: round 5 under 5 min (wrench), round 10 under 13 min, round 15 under 24 min, round 20 under 32 min (Fury’s Song).',
   },

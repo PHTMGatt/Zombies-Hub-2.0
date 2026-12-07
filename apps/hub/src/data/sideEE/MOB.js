@@ -1,3 +1,6 @@
+import motdSecondSpoonLocation from '../../assets/images/Secrets/motd-second-spoon-location.webp';
+import motdBlueNumbersOnSpiralStaircase from '../../assets/images/Secrets/motd-blue-numbers-on-spiral-staircase.webp';
+import motdHellSRetriever from '../../assets/images/Secrets/motd-hell-s-retriever.webp';
 // src/data/sideEE/mob.js
 // Mob of the Dead (BO2) side Easter eggs. Checked 2026-12-06 (Zombies dept): every line has two or more
 // independent guides behind it. The free Blundergat, the Spoon and Hell's Retriever are main-quest prerequisites
@@ -31,7 +34,7 @@ export const mobSteps = [
   },
   {
     id: 'where-are-we-going',
-    film: { videoId: '6cmhXCNU0Lo', start: '20:48', end: '21:10' },
+    film: { artwork: motdBlueNumbersOnSpiralStaircase, videoId: '6cmhXCNU0Lo', start: '20:48', end: '21:10' },
     title: 'Song: “Where Are We Going”',
     goal: 'Open the number pad at the bottom of the Citadel spiral stairs with the Warden’s Key, then in Afterlife shock 9-3-5 into it.',
   },
@@ -61,14 +64,14 @@ export const mobSteps = [
   },
   {
     id: 'golden-spork',
-    film: { videoId: '6cmhXCNU0Lo', start: '19:37', end: '20:30' },
+    film: { artwork: motdSecondSpoonLocation, videoId: '6cmhXCNU0Lo', start: '19:37', end: '20:30' },
     title: 'Golden Spork',
     goal: 'Needs the Spoon (Mob guide) and the Acid Gat. Drop the Spoon in the Infirmary blood tub, get Acid Gat kills in the Showers until a sound cue plays, then check the tub again. It replaces your knife.',
     refs: [{ type: 'facts', label: 'Co-op', items: [{ k: 'Kills', v: 'Everyone’s Acid Gat kills count; each player still needs their own spoon in the tub' }] }],
   },
   {
     id: 'hells-redeemer',
-    film: { videoId: '6cmhXCNU0Lo', start: '13:16' },
+    film: { artwork: motdHellSRetriever, videoId: '6cmhXCNU0Lo', start: '13:16' },
     title: 'Hell’s Redeemer',
     goal: 'Upgrade Hell’s Retriever. The Retriever stops one-shotting around round 20; a charged Redeemer kills any zombie.',
     refs: [{

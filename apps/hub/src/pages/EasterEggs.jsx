@@ -20,7 +20,7 @@ export default function EasterEggs() {
     .map(map => ({ map, status: mainEggStatus(map) }));
   return (
     <div className="maps-wrapper quest-catalog">
-      <header className="maps-hero quest-hero">
+      <header className="maps-hero quest-hero" data-filter={show}>
         <h1 className="page-title">Main Easter Eggs</h1>
         <MapFilter page="easter-eggs" value={show} onChange={setShow} counts={counts} />
       </header>
