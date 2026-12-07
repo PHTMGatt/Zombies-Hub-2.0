@@ -17,6 +17,8 @@ export const originsSpeedRun = {
     'Keep the Mauser. For tank-skip routes, Pack-a-Punch it into the Boomhilda before the Lightning section.',
     'Set attachments for the VMP and M8A7; both are useful wall buys during the run.',
     'Keep track of Mule Kick weapon order. The route intentionally manipulates staff slots later.',
+    // 2026-12-07, docs/sources/origins-speedrun.md (Missing from the guide); all from Freckleston's route video.
+    'Never trade the Mauser away. Take a third gun only when you pick up the Ice Staff, so Ice sits in the Mule Kick slot.',
   ],
 
   quickRules: [
@@ -31,6 +33,14 @@ export const originsSpeedRun = {
     {
       label: 'Trios',
       text: 'Robot trios alter the next cycle timing by about 10 seconds. Round timing can be used to skip an unwanted trio cycle.',
+    },
+    {
+      label: 'Trio rounds',
+      text: 'Trios come every four rounds from the end of Ascend From Darkness until Rain Fire; any foot can open on one.',
+    },
+    {
+      label: 'First dig',
+      text: 'The spawn and middle Ice pieces never come from the first dig in their area.',
     },
     {
       label: 'Reset pace',
@@ -69,6 +79,8 @@ export const originsSpeedRun = {
         'At Gen 2, watch the first robot while finishing the generator and clearing Tank Station collectibles.',
         'Desired exit state: Thor/spawn Wind piece, spawn Ice piece, Ice disc, and G-Strike tablet.',
         'Do not burn the round-4 zombies if you need them for the G-Strike tablet.',
+        'With Raindrops, nuke round 1 at about 18.65 s on the round timer.',
+        'Nuke round 3 after 2:40 so round 4 can’t open on a trio; ending round 4 before 4:40 skips its trio.',
       ],
     },
     {
@@ -82,6 +94,8 @@ export const originsSpeedRun = {
         'A build time around 6:45 or faster can allow the Ice puzzle before catching Odin.',
         '4-cycle: preferred clean route. 5-cycle: finish G-Strikes at Gen 2, then catch Odin fifth. 3-cycle: catch Odin early and route around Freya as the third robot.',
         'Target a fresh round 7 when leaving the mound with Wind built.',
+        'The G-Strike tablet needs 20 kills: about 12–15 at church on round 4, the rest at Gen 2 on round 7.',
+        'Tank-skip runs: turn on Gen 4 and shoot the Ice gravestones while catching Odin, then Pack-a-Punch the Mauser on the way out (tank riders can’t yet: Gen 4 is still off).',
       ],
     },
     {
@@ -95,6 +109,8 @@ export const originsSpeedRun = {
         'Safe route: use the Fire portal, exit through Ice, send the tank, do Gen 4 while it moves, and board only when needed to reduce cooldown time.',
         'Hildaless alternate: the first Lightning piece can be reached with movement + FPS/death-barrier timing instead of the tank or Boomhilda. The full sequence is on the Lightning Switches page.',
         'Use the Lightning Switches page for the seven dial directions instead of stopping the run to remember them.',
+        'Round 8: a Panzer spawns by the Wind tunnel; the Wind Staff kills it fast.',
+        'The sandbag jump onto the tank path is the moment to check it for a Maxis Drone part, which is hard to get later.',
       ],
     },
     {
@@ -118,6 +134,8 @@ export const originsSpeedRun = {
         'Transfer Ice and Wind through the Lightning tunnel and collect the Lightning crystal.',
         'Use G-Strikes for most Templar generator attacks; Gen 1 is especially bad for top pace.',
         'Buy a wall weapon before the second dupe. Fire → down/Self-Med → build Lightning → trade Fire for Lightning → hold the wall gun through Quick Revive.',
+        'Wall-gun options: HVK in the Lightning tunnel, M8A7 above the mound, or the Thompson.',
+        'The second Templar round lands on round 13, 14 or 15: keep Nukes ready.',
         'From here, cycle GobbleGum for Nukes and another Self-Medication charge for the ending skip.',
       ],
     },
@@ -132,6 +150,7 @@ export const originsSpeedRun = {
         'Kill roughly 7–8 additional zombies while moving to finish Ice/Wind progress.',
         'Round 13 has 39 regular zombies against a 40-soul need; a dig-site zombie can remove the extra round-change requirement.',
         'A precisely timed pre-Nuke can kill Templars before normal zombies spawn, preserving the souls you need.',
+        'After the last staffs go in, buy another wall gun (Vesper or STG-44 in the Crazy Place) and leave holding the upgraded Fire Staff as the Mule Kick weapon.',
       ],
     },
     {
@@ -155,6 +174,12 @@ export const originsSpeedRun = {
         'Down near the Thompson wall buy; during revive, trade the non-Mule-Kick wall weapon for the duplicate Ice Staff and immediately hold the Thompson.',
         'Quick Revive returns another Fire Staff. Repeat the down/revive placement sequence until all four pedestal slots register.',
         'This is the most timing-sensitive section of the route; use the linked video if the text timing is unclear.',
+        // 2026-12-07, docs/sources/origins-speedrun.md (Missing from the guide): the finish after the skip (video 29:59 on).
+        'A third box by the mound can be filled if you climb out around the :45 mark, before the trio walks.',
+        'Rain Fire is one foot in three. Pre-throw a G-Strike at the hole so the drone goes in as soon as you leave the robot.',
+        'No natural Zombie Blood? Shoot the Fire Chariots with the Ice Staff in hand to make one, then shoot down the pilot.',
+        'Every generator must still be on when you pick up the upgraded drone, or the ending cutscene won’t play.',
+        'Upgrade the fists on a fresh round, take the Fire Staff from the bottom of the mound to the Crazy Place, then get the 100 kills (about two rounds; Raindrops helps).',
       ],
     },
   ],

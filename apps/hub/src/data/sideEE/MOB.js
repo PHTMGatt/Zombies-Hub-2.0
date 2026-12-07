@@ -11,6 +11,8 @@
 //   spork:      mmmrkennedy ; codzombieguides
 //   jump scare: mmmrkennedy ; codzombieguides
 //   ending:     zombiescodex ; codzombieguides
+// 2026-12-07: Acid Gat spawn spots, the team Spork note, Hell's Redeemer, the shield, the tower trap and the map
+// basics come from docs/sources/mob-of-the-dead.md (two sources each, or one timestamped video with nothing against it).
 export const mobSteps = [
   {
     id: 'rusty-cage',
@@ -44,12 +46,69 @@ export const mobSteps = [
         { k: 'Acid bottle', v: 'Infirmary' },
         { k: 'Pack-a-Punch', v: 'Vitriolic Withering' },
       ],
+    }, {
+      type: 'facts',
+      label: 'Spawn spots (one of three each)',
+      items: [
+        { k: 'Case', v: 'Table outside spawn · under the stairs on the Warden’s side · by the Showers-entrance Afterlife box' },
+        { k: 'Motor', v: 'Beside the plane-part cell · left of the Mystery Box spot · left of the fireplace by Speed Cola' },
+        { k: 'Acid bottle', v: 'Roof-access hallway table · table by the bathtub · on the floor' },
+      ],
     }],
   },
   {
     id: 'golden-spork',
     title: 'Golden Spork',
     goal: 'Needs the Spoon (Mob guide) and the Acid Gat. Drop the Spoon in the Infirmary blood tub, get Acid Gat kills in the Showers until a sound cue plays, then check the tub again. It replaces your knife.',
+    refs: [{ type: 'facts', label: 'Co-op', items: [{ k: 'Kills', v: 'Everyone’s Acid Gat kills count; each player still needs their own spoon in the tub' }] }],
+  },
+  {
+    id: 'hells-redeemer',
+    title: 'Hell’s Redeemer',
+    goal: 'Upgrade Hell’s Retriever. The Retriever stops one-shotting around round 20; a charged Redeemer kills any zombie.',
+    refs: [{
+      type: 'facts',
+      label: 'Steps',
+      items: [
+        { k: '1', v: 'Retriever kills on the island until an Afterlife sound plays' },
+        { k: '2', v: 'Round 10+: a whole bridge round of Retriever-only kills (shooting resets it; knifing the air is fine)' },
+        { k: '3', v: 'Throw the Retriever into the lava pit under the Cerberus head by the B23R; it doesn’t come back' },
+        { k: '4', v: 'Next round, take the blue Redeemer from the Retriever room in Afterlife' },
+      ],
+    }],
+  },
+  {
+    id: 'shield',
+    title: 'Zombie Shield',
+    goal: 'Three parts, each in one of three spots. Build at any workbench.',
+    refs: [{
+      type: 'facts',
+      label: 'Parts',
+      items: [
+        { k: 'Door', v: 'Down the spiral stairs against a wall · the doorway toward the rigging lift · outside the generator room' },
+        { k: 'Clamp', v: 'Inside the generator room: one of two shelves, or by a generator' },
+        { k: 'Trolley', v: 'One of three spots on the Docks' },
+        { k: 'Workbenches', v: 'Docks by the Cerberus head · back of the Cafeteria · upper Cell Block by Electric Cherry' },
+      ],
+    }],
+  },
+  {
+    id: 'tower-trap',
+    title: 'Rocket tower trap',
+    goal: 'Start the Docks tower trap, then zap it in Afterlife during the first half of its run: the sniper switches to rockets.',
+  },
+  {
+    id: 'map-basics',
+    title: 'Map basics',
+    goal: 'Small things the main guide doesn’t cover.',
+    refs: [{
+      type: 'facts',
+      items: [
+        { k: 'Power-up cells', v: 'Three locked cells: shock the voltmeter or yank the power-up with the Retriever. Solo-menu games: all Double Points' },
+        { k: 'Gondola', v: 'Shock its voltmeter in Afterlife once, then 750 points a ride (upper Cell Block ↔ Docks)' },
+        { k: 'Brutus', v: 'Can lock perks, the Box and workbenches: 2,000 points to unlock' },
+      ],
+    }],
   },
   {
     id: 'jump-scare',

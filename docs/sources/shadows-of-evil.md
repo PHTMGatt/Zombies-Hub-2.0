@@ -182,20 +182,25 @@ S3 to S11 were collected 2026-12-07 (wiki via the fandom API, video subtitles on
 - Jumpscare unlock: after the main ritual opens Pack-a-Punch [S8 01:27] vs after the rituals [S4 §Jumpscare]; possibly the same moment.
 
 ## Missing from the guide
-- The Pack-a-Punch phase opens with "With the sword obtained"; no source makes the sword a prerequisite, and the videos open Pack-a-Punch first. [S3 §Achieving An Ancient Arsenal] [S9 12:04] [S7 07:34]
-- Guide says shock the symbols "in order" and "in the Footlight rift"; no source requires an order, and the symbol wall is in the underground Rift by the Mystery Box / GobbleGum machine (Footlight portal is just one way in). [S3 §Obtaining the Apothicon Swords] [S5 03:06] [S7 08:31]
-- Going down during an Arch-Ovum circle fails it (re-place the egg); circles refuse the egg while you hold a Death Machine. [S6 05:06] [S7 10:51] [S9 23:23]
-- Flag spot locations for Canals, Waterfront and Footlight (guide only has the Junction example). [S7 13:08] [S7 13:19] [S7 13:31]
-- The Shadowman can break the flag himself if left alone. [S7 12:22]
-- Each flag spot takes about 30 s (guide says this only for Canals). [S5 06:24]
-- Egg and Arch-Ovum progress can be checked on the scoreboard. [S7 08:51] [S7 11:25]
-- Beast Mode basics: one charge per round (three at solo start), pedestal cooldown, perks need a shock, Rift portals must be opened, perk bottles in the Junction. [S9 11:28] [S7 00:35] [S4 §Perk-a-Cola Machines]
-- Side page has no Rocket Shield or Civil Protector build (parts, fuses, master switch, 2000-point summon). [S9 14:13] [S9 15:44] [S9 16:48]
-- Side page lacks the free Mega GobbleGum (lions), now in two sources. [S4 §Weaponry and Equipment] [S9 25:36]
-- Side page lacks the Cream Cake Trip Mine route and calls the carts "donut carts". [S4 §Weaponry and Equipment] [S9 28:15]
-- Side page lacks the shield streak details (4 charges, broken shield keeps the streak) and the instrumental Snakeskin Boots. [S4 §Weaponry and Equipment] [S4 §Songs]
-- Side page round skip lacks the points and the solo/private-only limit. [S4 §Miscellaneous] [S4 §Trivia]
-- Servant: the Waterfront bench sits by the HVK wall-buy (guide: "behind the Gym"); the Fumigator always spawns at the start area. [S9 26:45] [S9 17:03]
+- The Pack-a-Punch phase opens with "With the sword obtained"; no source makes the sword a prerequisite, and the videos open Pack-a-Punch first. [S3 §Achieving An Ancient Arsenal] [S9 12:04] [S7 07:34] **Applied 2026-12-07.**
+- Guide says shock the symbols "in order" and "in the Footlight rift"; no source requires an order, and the symbol wall is in the underground Rift by the Mystery Box / GobbleGum machine (Footlight portal is just one way in). [S3 §Obtaining the Apothicon Swords] [S5 03:06] [S7 08:31] **Applied 2026-12-07.**
+- Going down during an Arch-Ovum circle fails it (re-place the egg); circles refuse the egg while you hold a Death Machine. [S6 05:06] [S7 10:51] [S9 23:23] **Applied 2026-12-07.**
+- Flag spot locations for Canals, Waterfront and Footlight (guide only has the Junction example). [S7 13:08] [S7 13:19] [S7 13:31] **Applied 2026-12-07.**
+- The Shadowman can break the flag himself if left alone. [S7 12:22] **Applied 2026-12-07.**
+- Each flag spot takes about 30 s (guide says this only for Canals). [S5 06:24] **Applied 2026-12-07.**
+- Egg and Arch-Ovum progress can be checked on the scoreboard. [S7 08:51] [S7 11:25] **Applied 2026-12-07.**
+- Beast Mode basics: one charge per round (three at solo start), pedestal cooldown, perks need a shock, Rift portals must be opened, perk bottles in the Junction. [S9 11:28] [S7 00:35] [S4 §Perk-a-Cola Machines] **Applied 2026-12-07.**
+- Side page has no Rocket Shield or Civil Protector build (parts, fuses, master switch, 2000-point summon). [S9 14:13] [S9 15:44] [S9 16:48] **Applied 2026-12-07.**
+- Side page lacks the free Mega GobbleGum (lions), now in two sources. [S4 §Weaponry and Equipment] [S9 25:36] **Applied 2026-12-07.**
+- Side page lacks the Cream Cake Trip Mine route and calls the carts "donut carts". [S4 §Weaponry and Equipment] [S9 28:15] Not applied: the cart naming is under Conflicts.
+- Side page lacks the shield streak details (4 charges, broken shield keeps the streak) and the instrumental Snakeskin Boots. [S4 §Weaponry and Equipment] [S4 §Songs] Not applied: one source only (the wiki).
+- Side page round skip lacks the points and the solo/private-only limit. [S4 §Miscellaneous] [S4 §Trivia] Not applied: one source only (the wiki).
+- Servant: the Waterfront bench sits by the HVK wall-buy (guide: "behind the Gym"); the Fumigator always spawns at the start area. [S9 26:45] [S9 17:03] **Applied 2026-12-07.**
 
 ## Guide changes
 - 2026-12-07: every line marked `added 2026-12-07` in `maps/shadows-of-evil/src/data/stepDetails.js` came from these notes (tram windows, Beast jobs, ritual items, statue tips, egg glow, Margwa targeting, flag details, Shadowman and finale details, rewards). Nothing was removed.
+- 2026-12-07 (data fixes, Missing bullets): `maps/shadows-of-evil/src/data/soeGuide.js`: Pack-a-Punch summary no longer needs the sword (#1); sword summary says the Rift by the Mystery Box and drops "in the order" (#2).
+- 2026-12-07: `maps/shadows-of-evil/src/data/soeGuideSteps.jsx` + `stepDetails.js`: sword goal reworded the same way (#2); old line listed in `scripts/fixtures/approved-removals.json`.
+- 2026-12-07: `stepDetails.js`: new "Beast Mode basics" facts on the rituals step (#8); egg progress on the scoreboard (#7); circle fails when downed, refuses the egg with a Death Machine, progress on the scoreboard (#3, #7).
+- 2026-12-07: `stepDetails.js`: Canals, Waterfront and Footlight flag spots (#4); about 30 s per spot (#6); the Shadowman can break the flag (#5).
+- 2026-12-07: `apps/hub/src/data/sideEE/SOE.js`: Waterfront Servant bench by the HVK and Fumigator spawn (#14); new Civil Protector and Rocket Shield builds (#9); new Free Mega GobbleGum entry (#10).

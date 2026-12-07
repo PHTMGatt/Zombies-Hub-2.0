@@ -11,6 +11,9 @@
 //   melee:     gameranx.com/features/id/73105 ; segmentnext.com/black-ops-3-zombies-revelations-secret-melee-weapons-locations-guide
 //   hats:      gameranx.com/features/id/72992 ; accelerated-ideas (as above)
 //   katana:    gameranx.com/features/id/74263 ; accelerated-ideas (as above)
+// 2026-12-07: katana rules and reward, the Wolf kill count, the Keeper hat's second step, the Margwa, Fury, King and
+// Apothicon headgear and the Li'l Arnie upgrade come from docs/sources/revelations.md (two sources, or one timestamped
+// video with nothing against it).
 export const revSteps = [
   {
     id: 'free-perk',
@@ -36,6 +39,8 @@ export const revSteps = [
     id: 'katana',
     title: 'Takeo’s Katana',
     goal: 'Only if you have finished all five earlier BO3 main Easter eggs. Grab the wisp on the Spawn truck’s headlights; when the main quest opens Samantha’s room, use the “?” box there. The Katana then appears on the Shangri-La melee board.',
+    critical: ['Take no damage while carrying the wisp.'],
+    refs: [{ type: 'facts', items: [{ k: 'Reward', v: 'One-hit kills to about round 42, and every wall or Box gun comes Pack-a-Punched' }] }],
   },
   {
     id: 'hats',
@@ -49,7 +54,23 @@ export const revSteps = [
         { k: 'Keeper', v: 'Let your summoned Keeper Protector kill zombies' },
         { k: 'Viking', v: 'Shoot the Der Eisendrache clock 9-3-5, then get headshot kills next to the 4 urns: Der Eisendrache, Kino projector room, Verrückt kitchen, Origins' },
       ],
+    }, {
+      type: 'facts',
+      label: 'More detail',
+      items: [
+        { k: 'Wolf kills', v: '15 near the floating skull' },
+        { k: 'Keeper, step 2', v: 'About 7 Enslaved Keepers with a Corruption Turret (skipped if you already have the Wolf head)' },
+        { k: 'Margwa head', v: 'One-shot every head of a regular, fire and void Margwa; wonder weapons don’t count' },
+        { k: 'Fury head', v: 'About 15 Fury headshots; Furies from the engines don’t count' },
+        { k: 'Helmet of the King (SBZ)', v: 'About 50 trap kills, plus shoot off a Panzer’s face plate and power core' },
+        { k: 'Apothicon mask (SBZ)', v: 'During the green mist, kills in the acid pool: 50 zombies, 10 Furies, 5 Keepers, 5 Parasites, 5 spiders, 3 Margwas' },
+      ],
     }],
+  },
+  {
+    id: 'arnies',
+    title: 'Upgraded Li’l Arnies (SBZ)',
+    goal: 'Get 150 Li’l Arnie kills, then throw one into the Spawn church window and wait for Samantha’s laugh.',
   },
   {
     id: 'radio',

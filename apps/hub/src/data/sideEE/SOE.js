@@ -17,6 +17,8 @@
 //              Meatballs drop it too; the script gives them no drop hook, so the page says no farm.
 //   skip:      mmmrkennedy ; margwa.net
 //   song:      mmmrkennedy ; margwa.net
+// 2026-12-07: Fumigator spawn, Waterfront bench, Civil Protector, Rocket Shield and the Mega GobbleGum lions added from
+// docs/sources/shadows-of-evil.md (two sources each, or one timestamped gameplay video with nothing against it).
 export const soeSteps = [
   {
     id: 'servant',
@@ -30,6 +32,8 @@ export const soeSteps = [
         { k: 'Margwa Tentacle', v: 'Purple Harvest Pods (open them with the Fumigator)' },
         { k: 'Xenomatter', v: 'Parasite kills from round 12–13: about 1 in 10 drops it' },
         { k: 'Benches', v: 'Waterfront behind the Gym · Canals by the Ruby Rabbit · Footlight below the train station' },
+        { k: 'Waterfront bench (video)', v: 'Next to the HVK wall-buy' },
+        { k: 'Fumigator', v: 'Always spawns in the starting area' },
       ],
     }],
     problems: ['One player holds the Servant at a time.'],
@@ -47,6 +51,30 @@ export const soeSteps = [
         { k: 'Instead', v: 'Kill Parasites from round 12–13: about 1 in 10 drops Xenomatter' },
       ],
     }],
+  },
+  {
+    id: 'civil-protector-build',
+    title: 'Civil Protector',
+    goal: 'Find three fuses, one per district, and place them at the master switch underground. That powers the summon panels around the map.',
+    refs: [{
+      type: 'facts',
+      label: 'Using him',
+      items: [
+        { k: 'Cost', v: '2000 points a summon; players can chip in together' },
+        { k: 'Helps', v: 'Kills nearby Margwas and revives a solo player without Quick Revive' },
+      ],
+    }],
+  },
+  {
+    id: 'rocket-shield-build',
+    title: 'Rocket Shield',
+    goal: 'Three parts, one each in Footlight, Waterfront and Canals (a few spawn spots per part). Build it at a workbench.',
+  },
+  {
+    id: 'mega-gum',
+    title: 'Free Mega GobbleGum',
+    goal: 'Throw a Widow’s Wine grenade into each of the four lion mouths in the Canals room next to that game’s perk room. Each lion drops a grey orb (one per player).',
+    refs: [{ type: 'facts', label: 'Cash it in', items: [{ k: 'Shop', v: 'Put the orb on the plate in the spawn-area shop with the GobbleGum picture, wait, then take a random Mega' }] }],
   },
   {
     id: 'noir',

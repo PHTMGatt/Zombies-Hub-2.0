@@ -10,6 +10,8 @@
 //   wings:    gameranx.com/features/id/64995 ; codzombiesguides.com/side-quests/black-ops-3/gorod-krovi/helmets-and-wings ; zombiescodex
 //   helmets:  gameranx.com/features/id/64972 ; codzombiesguides helmets-and-wings ; zombiescodex
 //   shield:   codzombiesguides dragon-shield-upgrade ; zombiescodex
+// 2026-12-07: the Tiamat's Maw robot shoulder, SBZ's helmet tasks and mannequins, the Monkey Bomb upgrade and the
+// time-trial melee weapons come from docs/sources/gorod-krovi.md (timestamped videos; nothing against them there).
 //   trials:   zombiescodex ; callofduty.fandom.com/wiki/Trials (search snippet) ; thegamer.com (free perk, Max Ammo)
 //   song:     gameranx.com/features/id/64305 ; segmentnext secret-song ; codzombiesguides.com/side-quests/black-ops-3/gorod-krovi/dead-ended/ ; zombiescodex
 export const gkSteps = [
@@ -69,6 +71,13 @@ export const gkSteps = [
         { k: 'Mangler helmet', v: '50% less damage from Manglers, 30% more damage to them' },
         { k: 'Valkyrie helmet', v: 'The same against Valkyrie drones' },
       ],
+    }, {
+      type: 'facts',
+      label: 'Tasks (SBZ)',
+      items: [
+        { k: 'Mangler helmet', v: 'Shoot off 5 Mangler helmets and 5 arm cannons; mannequin on the Department Store 2nd floor' },
+        { k: 'Valkyrie helmet', v: 'Shoot the arms off 6 drones and the chest plates off 6; mannequin in front of Juggernog' },
+      ],
     }],
   },
   {
@@ -80,10 +89,20 @@ export const gkSteps = [
       label: 'Purple symbols',
       items: [
         { k: '1', v: 'Dragon Command' },
-        { k: '2', v: 'Tank Factory, on the giant robot’s arm' },
+        { k: '2', v: 'Tank Factory, on the fallen robot’s shoulder (seen from the right dragon platform)' },
         { k: '3', v: 'Supply Depot, the broken roof' },
       ],
     }],
+  },
+  {
+    id: 'monkey-upgrade',
+    title: 'Upgraded Monkey Bombs',
+    goal: 'Take the flowers from the desk upstairs-left in Dragon Command, light a candle with the shield fireball (four spots), then get 25 Monkey kills: a flask drops. Throw a Monkey at your tombstone and take the upgrade from the green flame.',
+  },
+  {
+    id: 'time-trials',
+    title: 'Time-trial melee weapons (SBZ)',
+    goal: 'Reach a round fast enough and a melee weapon unlocks: round 5 under 5 min (wrench), round 10 under 13 min, round 15 under 24 min, round 20 under 32 min (Fury’s Song).',
   },
   {
     id: 'trials',

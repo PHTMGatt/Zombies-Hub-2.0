@@ -2460,5 +2460,47 @@
     ],
     "reason": "Reworded to \"Browse the map catalog from World at War to Black Ops 3, DLC releases, and Easter Egg coverage.\" now that the World at War originals are indexed (Bryen added them, 2026-11-16); no other change.",
     "spec": "Bryen 2026-11-16 World at War entries"
+  },
+  {
+    "text": "In the Footlight rift, shock your three train symbols in order in Beast Mode, then charge the egg at all four statues.",
+    "layer": "data",
+    "reason": "source correction 2026-12-07: shadows-of-evil.md#Missing-2 (no source requires a symbol order; the symbol wall is in the shared Rift by the Mystery Box, not a Footlight-only rift). Replaced by \"In the Rift by the Mystery Box, shock your three train symbols in Beast Mode, then charge the egg at all four statues.\"",
+    "spec": "docs/sources/shadows-of-evil.md (Missing from the guide, bullet 2)"
+  },
+  {
+    "text": "Overlooking village / spawn",
+    "layer": "data",
+    "reason": "source correction 2026-12-07: der-eisendrache.md#Missing-13 (the three Storm bonfires are the Clock Tower turret, the ridge over the Rocket Test and the Rocket Platform cliff; none overlooks spawn). Replaced by \"Cliff at the Rocket Platform\".",
+    "spec": "docs/sources/der-eisendrache.md (Missing from the guide, bullet 13)"
+  },
+  {
+    "text": "Upper Trophy / field window",
+    "layer": "data",
+    "reason": "source correction 2026-12-07: der-eisendrache.md#Missing-12 (wiki and MrRoflWaffles put this Void skull on an Upper Courtyard windowsill before the church). Replaced by \"Upper Courtyard windowsill, before the church\".",
+    "spec": "docs/sources/der-eisendrache.md (Missing from the guide, bullet 12)"
+  },
+  {
+    "text": "Use fully charged arrows to light the bonfires overlooking the village/spawn, outside the Clock Tower, and on the mountain near the Rocket Test area.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/electric"
+    ],
+    "reason": "source correction 2026-12-07: der-eisendrache.md#Missing-13. Replaced by the same line with \"on the cliff at the Rocket Platform\" in place of \"overlooking the village/spawn\".",
+    "spec": "docs/sources/der-eisendrache.md (Missing from the guide, bullet 13)"
+  },
+  {
+    "text": "Search the six fixed skull areas: Mule Kick side, Double Tap side, Samantha’s room, upper Trophy/field window area, teleporter-room sink, and the truck bed at Rocket Test.",
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/void"
+    ],
+    "reason": "source correction 2026-12-07: der-eisendrache.md#Missing-12. Replaced by the same line with \"the Upper Courtyard windowsill before the church\" in place of \"upper Trophy/field window area\".",
+    "spec": "docs/sources/der-eisendrache.md (Missing from the guide, bullet 12)"
+  },
+  {
+    "text": "Top of the tower seen from the alley by Double Tap Root Beer (interact)",
+    "layer": "data",
+    "reason": "source correction 2026-12-07: kino-der-toten.md#Missing-1 (wiki and Moonblast: the tower radio is shot or blown up; only the BO3 Monty radio uses Use). Replaced by \"Top of the tower seen from the alley by Double Tap Root Beer (shoot it)\".",
+    "spec": "docs/sources/kino-der-toten.md (Missing from the guide, bullet 1; Radios section [S1 §Radios] [S5 05:49] [S5 06:19])"
   }
 ]

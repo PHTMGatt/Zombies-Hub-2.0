@@ -90,6 +90,12 @@ const gorodGuideSteps = [
     refs: [
       { type: 'sequence', items: ['Shoot the egg down (Hatchery)', 'Warm it in the Dragon Command nest', 'Wait one round', '3 trials', 'Incubator (Hatchery basement)', 'Spawn tombstone'] },
       { type: 'chips', label: 'Three trials', items: ['Napalm / dragon-fire kills', 'Single-shot penetration multi-kills', 'Melee kills'] },
+      // 2026-12-07, docs/sources/gorod-krovi.md (Missing from the guide)
+      { type: 'facts', items: [
+        { k: 'Nest', v: 'Put the egg in before the dragon starts breathing' },
+        { k: 'Trial counts (MrRoflWaffles)', v: 'About 10 of each; melee with the shield' },
+        { k: 'Penetration', v: 'The mounted MG42 on the Hatchery top floor counts; the GKZ-45 Mk3 doesn’t' },
+      ] },
     ],
     checklist: ['Egg warmed', 'Napalm trial', 'Penetration trial', 'Melee trial', 'Incubated', 'Gauntlet collected'],
     how: how('Warm the Dragon Egg + Earn Siegfried'),
@@ -145,6 +151,9 @@ const gorodGuideSteps = [
       'Gersh: the orb hums and takes Pack-a-Punched damage, 3 times. About 2 minutes with no damage fails it.',
       'Mangler escort: no Monkey Bombs or Turned.',
       'Valkyrie escort: one shotgun hit kills it. Open a 3rd-floor debris path first.',
+      // 2026-12-07, docs/sources/gorod-krovi.md (Missing from the guide)
+      'Group 935: every player must press the Hatchery terminal. Kill all but one Mangler and train it until the download ends.',
+      'Groph drop: the Gauntlet must be charged. Solo: no zombies spawn inside the map during the defence.',
     ],
   },
   {
@@ -155,6 +164,11 @@ const gorodGuideSteps = [
       { type: 'sequence', items: ['Take the Power Core', 'Gauntlet Whelp at spawn', 'Back to S.O.P.H.I.A.', 'Enter the boss route'] },
       { type: 'chips', label: 'Bring', items: ['Strong perks', 'PaP Ray Gun Mark 3', 'Fresh shield', 'In Plain Sight'] },
       { type: 'facts', items: [{ k: 'Entry', v: 'Floor grate opens at S.O.P.H.I.A. · everyone stands on it · press the button in the pillar ring' }] },
+      // 2026-12-07, docs/sources/gorod-krovi.md (Missing from the guide)
+      { type: 'facts', items: [
+        { k: 'On the grate', v: 'Spread to the corners: a death-barrier glitch can kill you (MrRoflWaffles)' },
+        { k: 'Speech skip (SBZ)', v: 'Use the trap as the screen flashes to skip S.O.P.H.I.A.’s 25 s speech' },
+      ] },
     ],
     how: how('Take the Power Core + Open the Boss Fight'),
   },
@@ -177,6 +191,8 @@ const gorodGuideSteps = [
     refs: [
       { type: 'sequence', items: ['In Plain Sight', 'Lit sections + upper left / right', 'Center opens', 'Finish it'] },
       { type: 'chips', label: 'Targets before the center', items: ['2 torso lights', '2 shoulder cores'] },
+      // 2026-12-07, docs/sources/gorod-krovi.md (Missing from the guide)
+      { type: 'facts', items: [{ k: 'Shoulder cores', v: 'Only open while he deploys R.A.P.S.' }] },
       { type: 'facts', items: [{ k: 'Reward', v: 'Unlimited perk slots + all perks · 7500 XP · achievement' }] },
     ],
     how: how('Defeat Nikolai'),

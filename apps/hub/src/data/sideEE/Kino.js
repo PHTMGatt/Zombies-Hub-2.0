@@ -20,6 +20,8 @@ export const kinoSteps = [
       { id: 'film', label: 'Film played', hint: 'Back at the Pack-a-Punch projector, press Use' },
       { id: 'rocket', label: 'Rocket launched', hint: 'After the next teleport it appears in the Conference Room — shoot it' },
     ],
+    // 2026-12-07, docs/sources/kino-der-toten.md (Missing from the guide)
+    problems: ['The teleporter must be re-linked after each trip and has about a 90 s cooldown.'],
   },
   {
     id: 'radios',
@@ -27,7 +29,9 @@ export const kinoSteps = [
     goal: 'Shoot or throw an explosive at each radio to activate it.',
     tasks: [
       { id: 'chandelier', label: 'Chandelier', hint: 'Tucked inside the theater’s chandelier' },
-      { id: 'tower', label: 'Tower', hint: 'Top of the tower seen from the alley by Double Tap Root Beer (interact)' },
+      { id: 'tower', label: 'Tower', hint: 'Top of the tower seen from the alley by Double Tap Root Beer (shoot it)' },
+      // 2026-12-07, docs/sources/kino-der-toten.md (Missing from the guide)
+      { id: 'monty', label: 'Monty (BO3 only)', hint: 'Corner just left of the Pharo wall-buy; press Use' },
     ],
   },
 ];

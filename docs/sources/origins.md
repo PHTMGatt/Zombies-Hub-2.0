@@ -240,22 +240,24 @@ No CodeNamePizza full Origins EE guide with narration was found by search; S13 (
 - Gravestone weapon: any bullet weapon except Boomhilda [S14 06:48] [S12 05:04] vs also not the Ray Gun [S18 10:05].
 
 ## Missing from the guide
-- Rain Fire solo timing: press the button when Maxis counts "one" during the purge, not by ejecting; about 20 s window; a miss costs about 2 min until robots return. [S1 §Step 3] [S11 05:02] [S18 19:26] [S18 20:00]
-- Unleash the Horde: ten Panzers [S1 §Step 4] [S18 20:06]; og/Pages/MainGuide.tsx says 8 Panzers (wrong vs both sources).
-- Thunder Fists: 30 kills per chest, robot stomp resets an unfinished chest, dig-spot zombies do not count. [S9 §How to Obtain] [S18 06:05] [S19 01:02]
-- One Inch Punch pickup: bottom-most medal on a challenge box (spawn lab or Gen 6); guide says "reward box, usually the Gen 6 one". [S9 §How to Obtain] [S19 01:52]
-- Iron Fist: about 20 hits needed (one each, no kill); element from the staff held at pickup. Guide gives neither. [S1 §Step 6] [S18 08:45] [S11 11:18]
-- Pilot plane: needs a bullet weapon; Boomhilda fails. [S11 07:32]
-- G-Strike: only one player needs it; lost on bleed-out/Monkeys, Box can return it; no kills underground or in the Crazy Place. [S11 03:03] [S18 06:45] [S18 07:14]
-- Ice puzzle: a wrong tile resets all flipped tiles (guide silent). [S3 §How to upgrade to Ull's Arrow] [S14 06:48]
-- Fire cauldrons go out if you leave midway. [S15 04:47]
-- Fire grates: og/Pages/FireStaff.tsx says 32 kills on each of four grates; sources say about 30 Fire Staff kills in total. [S4 §How to upgrade to Kagutsuchi's Blood] [S18 16:06]
-- Fire torches: og page's "within 15 seconds" has no source here; sources only say quickly. [S15 06:47] [S19 09:12]
-- Crystal rule: crystal only from the matching tunnel; parts not needed for it. [S3 §How to obtain] [S18 09:25]
-- Charging counts (about 20; 25 for Lightning) and HUD outline colour (BO2 red, BO3 white). [S3 §How to upgrade to Ull's Arrow] [S6 §How to upgrade to Kimat's Bite] [S18 10:45]
-- Step 2 skips: BO2 Fire pedestal loop; BO3 Self Medication duplicate. [S1 §Step 2] [S18 18:06]
-- Raise Hell after-effect: rocks stop falling, Crazy Place becomes a safe spot. [S1 §Step 7]
-- Lightning dial directions: our data (shared/data/originsLightning.js) points every arrow opposite to the handle direction the sources give (sources: spawn left, Tank Station down, Gen 5 down, Gen 4 up, basement right, upstairs up, Excavation up). The file's guideConvention note says this is deliberate; press counts agree. [S6 §How to upgrade to Kimat's Bite] [S17 06:51] [S19 13:18]
-- Side Easter Eggs with no guide coverage found in maps/origins data: Golden Shovel/Helmet, extra perk slots, Magna Collider, music EEs (Archangel, Shepherd of Fire, Aether, Remember Forever), jumpscare, challenge rewards, shield and drone part spawns. [S18 00:42] [S18 02:42] [S18 07:25] [S2 §Songs] [S19 01:02] [S8 §Origins] [S7 §Parts Locations]
+- Rain Fire solo timing: press the button when Maxis counts "one" during the purge, not by ejecting; about 20 s window; a miss costs about 2 min until robots return. [S1 §Step 3] [S11 05:02] [S18 19:26] [S18 20:00] **Applied 2026-12-07.**
+- Unleash the Horde: ten Panzers [S1 §Step 4] [S18 20:06]; og/Pages/MainGuide.tsx says 8 Panzers (wrong vs both sources). **Applied 2026-12-07.** (main had no count; there is no og page on main)
+- Thunder Fists: 30 kills per chest, robot stomp resets an unfinished chest, dig-spot zombies do not count. [S9 §How to Obtain] [S18 06:05] [S19 01:02] **Applied 2026-12-07.**
+- One Inch Punch pickup: bottom-most medal on a challenge box (spawn lab or Gen 6); guide says "reward box, usually the Gen 6 one". [S9 §How to Obtain] [S19 01:52] Not applied: the box location is under Conflicts.
+- Iron Fist: about 20 hits needed (one each, no kill); element from the staff held at pickup. Guide gives neither. [S1 §Step 6] [S18 08:45] [S11 11:18] **Applied 2026-12-07** (20 hits only; the element is under Conflicts).
+- Pilot plane: needs a bullet weapon; Boomhilda fails. [S11 07:32] **Applied 2026-12-07.**
+- G-Strike: only one player needs it; lost on bleed-out/Monkeys, Box can return it; no kills underground or in the Crazy Place. [S11 03:03] [S18 06:45] [S18 07:14] **Applied 2026-12-07.**
+- Ice puzzle: a wrong tile resets all flipped tiles (guide silent). [S3 §How to upgrade to Ull's Arrow] [S14 06:48] **Applied 2026-12-07.**
+- Fire cauldrons go out if you leave midway. [S15 04:47] **Applied 2026-12-07.**
+- Fire grates: og/Pages/FireStaff.tsx says 32 kills on each of four grates; sources say about 30 Fire Staff kills in total. [S4 §How to upgrade to Kagutsuchi's Blood] [S18 16:06] Already right on main: originsStaffPages.js says about 30 (32 was only on the og page).
+- Fire torches: og page's "within 15 seconds" has no source here; sources only say quickly. [S15 06:47] [S19 09:12] Already right on main: no 15 s claim outside the og page.
+- Crystal rule: crystal only from the matching tunnel; parts not needed for it. [S3 §How to obtain] [S18 09:25] **Applied 2026-12-07.**
+- Charging counts (about 20; 25 for Lightning) and HUD outline colour (BO2 red, BO3 white). [S3 §How to upgrade to Ull's Arrow] [S6 §How to upgrade to Kimat's Bite] [S18 10:45] Not applied: the kill counts are under Conflicts.
+- Step 2 skips: BO2 Fire pedestal loop; BO3 Self Medication duplicate. [S1 §Step 2] [S18 18:06] Not applied: glitch skips; whether exploits belong in the main guide is Bryen's call.
+- Raise Hell after-effect: rocks stop falling, Crazy Place becomes a safe spot. [S1 §Step 7] **Applied 2026-12-07** (also [S18 21:27] in Step 7 above).
+- Lightning dial directions: our data (shared/data/originsLightning.js) points every arrow opposite to the handle direction the sources give (sources: spawn left, Tank Station down, Gen 5 down, Gen 4 up, basement right, upstairs up, Excavation up). The file's guideConvention note says this is deliberate; press counts agree. [S6 §How to upgrade to Kimat's Bite] [S17 06:51] [S19 13:18] Not applied: originsLightning.js documents the opposite arrows as a deliberate convention; press counts agree.
+- Side Easter Eggs with no guide coverage found in maps/origins data: Golden Shovel/Helmet, extra perk slots, Magna Collider, music EEs (Archangel, Shepherd of Fire, Aether, Remember Forever), jumpscare, challenge rewards, shield and drone part spawns. [S18 00:42] [S18 02:42] [S18 07:25] [S2 §Songs] [S19 01:02] [S8 §Origins] [S7 §Parts Locations] Not applied: Origins has no side Easter Egg page; needs a new page (Astra).
 
 ## Guide changes
+- 2026-12-07: `maps/origins/src/data/stepDetails.js`: Rain Fire timing facts, solo press on "one", 20 s window, 2 min retry (#1); ten Panzers (#2); soul chest rules, 30 kills, stomp reset, dig-spot zombies (#3); about 20 one-punch Templars (#5); plane needs a bullet weapon, not Boomhilda (#6); G-Strike holder, loss and no-kill zones (#7); Raise Hell after-effect (#15).
+- 2026-12-07: `maps/origins/src/data/originsStaffPages.js`: Ice wrong-stone reset (#8); Fire cauldrons go out if you leave (#9, new puzzle note); shared Crystal rule row on all four staffs (#12).
