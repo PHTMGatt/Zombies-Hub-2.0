@@ -123,19 +123,20 @@ record video (S9) has no captions, so nothing below is taken from them. A claim 
 - S3 (August 2025) said BO2 would never go under 34 minutes; the BO2 Patched solo board now shows 33:32.55. [S3 33:44] [S6 §Solo Patched EE]
 
 ## Missing from the guide
-- No category or version note: the route only fits BO3 Easter Egg (Megas) or Any%; Classics and No Gums cannot use Self-Medication, and BO2 has its own boards and different tricks. Self-Med being a Mega gum is our reading of the rules. [S5 §Classics] [S1 01:03] [S3 27:24]
-- No record table or date: current holders and times by player count and loadout. [S5 §Megas 1P EE] [S6 §Solo Non-Patched EE]
-- Rules worth stating: timing (fade-in to final cutscene), knife exploit banned outside Any%, reset proof for top 3. [S5 §Easter Egg] [S5 §Number of Players]
-- The whole finish after the Fire Staff skip: third box before the trio, Rain Fire foot odds, pre-thrown G-Strike, Zombie Blood from the Chariots, pilot, fists, Fire Staff to the Crazy Place, 100 kills. [S1 29:59] [S1 30:22] [S1 31:09] [S1 32:04]
-- All six generators must be on when the upgraded drone is picked up; otherwise no ending. [S1 31:36]
-- First-dig rule for the spawn and middle Ice pieces. [S1 02:03]
-- Trio timing details: trios every four rounds from AFD to Rain Fire, plus nuking round 3 after 2:40 and ending round 4 before 4:40. [S1 02:53] [S1 03:23] [S1 06:58]
-- Ice Staff as the third (Mule Kick) weapon, and keeping the Mauser. [S1 04:07]
-- Round 1 Raindrops nuke timing and the Extra Credit fallback. [S1 04:39]
-- G-Strike tablet math (20 kills, split church round 4 and Gen 2 round 7). [S1 08:34] [S1 14:08]
-- Boomhilda Pack-a-Punch timing, Gen 4 gravestones, the round-8 Panzer and the Maxis Drone part on the tank path. [S1 13:39] [S1 10:57] [S1 14:24] [S1 16:10]
-- Second wall-gun buy (Vesper/STG) before the final staff upgrade, and leaving with the upgraded Fire Staff. [S1 25:59]
-- Wall-gun options for dupe #2 (HVK, M8A7, Thompson). [S1 22:26]
-- Second Templar round range (13 to 15). [S1 23:29]
+- No category or version note: the route only fits BO3 Easter Egg (Megas) or Any%; Classics and No Gums cannot use Self-Medication, and BO2 has its own boards and different tricks. Self-Med being a Mega gum is our reading of the rules. [S5 §Classics] [S1 01:03] [S3 27:24] Not applied: needs a category/version section (Astra).
+- No record table or date: current holders and times by player count and loadout. [S5 §Megas 1P EE] [S6 §Solo Non-Patched EE] Not applied: needs a record table (Astra).
+- Rules worth stating: timing (fade-in to final cutscene), knife exploit banned outside Any%, reset proof for top 3. [S5 §Easter Egg] [S5 §Number of Players] Not applied: needs a rules section (Astra).
+- The whole finish after the Fire Staff skip: third box before the trio, Rain Fire foot odds, pre-thrown G-Strike, Zombie Blood from the Chariots, pilot, fists, Fire Staff to the Crazy Place, 100 kills. [S1 29:59] [S1 30:22] [S1 31:09] [S1 32:04] **Applied 2026-12-07.**
+- All six generators must be on when the upgraded drone is picked up; otherwise no ending. [S1 31:36] **Applied 2026-12-07.**
+- First-dig rule for the spawn and middle Ice pieces. [S1 02:03] **Applied 2026-12-07.**
+- Trio timing details: trios every four rounds from AFD to Rain Fire, plus nuking round 3 after 2:40 and ending round 4 before 4:40. [S1 02:53] [S1 03:23] [S1 06:58] **Applied 2026-12-07.**
+- Ice Staff as the third (Mule Kick) weapon, and keeping the Mauser. [S1 04:07] **Applied 2026-12-07.**
+- Round 1 Raindrops nuke timing and the Extra Credit fallback. [S1 04:39] **Applied 2026-12-07.** (Extra Credit fallback not detailed in the source notes)
+- G-Strike tablet math (20 kills, split church round 4 and Gen 2 round 7). [S1 08:34] [S1 14:08] **Applied 2026-12-07.**
+- Boomhilda Pack-a-Punch timing, Gen 4 gravestones, the round-8 Panzer and the Maxis Drone part on the tank path. [S1 13:39] [S1 10:57] [S1 14:24] [S1 16:10] **Applied 2026-12-07.**
+- Second wall-gun buy (Vesper/STG) before the final staff upgrade, and leaving with the upgraded Fire Staff. [S1 25:59] **Applied 2026-12-07.**
+- Wall-gun options for dupe #2 (HVK, M8A7, Thompson). [S1 22:26] **Applied 2026-12-07.**
+- Second Templar round range (13 to 15). [S1 23:29] **Applied 2026-12-07.**
 
 ## Guide changes
+- 2026-12-07: `shared/data/originsSpeedRun.js` (one timestamped source, the route video itself, nothing against it): finish lines (video 29:59 on) added to the AFD-skip phase, so the route keeps its 8 checkpoints (#4, #5); First dig quick rule (#6); round 1 and round 3 nuke timing with the 4:40 trio skip (#7, #9); Trio rounds quick rule (#7); Mauser and Ice-in-Mule-Kick loadout line (#8); G-Strike tablet math (#10); Gen 4 gravestones, Boomhilda timing, round-8 Panzer and tank-path drone part (#11); Vesper/STG buy and leaving with the upgraded Fire Staff (#12); dupe #2 wall-gun options (#13); second Templar round 13–15 (#14).

@@ -70,6 +70,12 @@ const originsStepDetails = [
       // 2026-11-14: "Gen 6 footprint" corrected to the Church path footprint. Wiki and both video guides
       // agree no chest is at Generator 6 (research:zombies:2026-11-13, origins.md disagreement 5).
       { type: 'chips', label: 'Soul chests', items: ['Gen 5 footprint', 'Mound footprint', 'Church path footprint', 'Footprint behind Juggernog'] },
+      // 2026-12-07, docs/sources/origins.md (Missing from the guide)
+      { type: 'facts', label: 'Filling them', items: [
+        { k: 'Each chest', v: '30 kills' },
+        { k: 'Robot stomp', v: 'Closes an unfinished chest and resets its count' },
+        { k: 'Dig-spot zombies', v: 'Don’t count' },
+      ] },
     ],
   },
   {
@@ -79,6 +85,12 @@ const originsStepDetails = [
     goal: 'Take the tablet from the Tank Station, purify it with melee kills at the church basin, carry it back without touching mud, then melee kill again at the table.',
     refs: [
       { type: 'sequence', items: ['Tablet', 'Church melee kills', 'Return — no mud', 'Table melee kills', 'G-Strikes'] },
+      // 2026-12-07, docs/sources/origins.md (Missing from the guide)
+      { type: 'facts', items: [
+        { k: 'Who', v: 'Only one player needs them' },
+        { k: 'Lost', v: 'Bleeding out or taking Monkeys loses them; the Mystery Box can give them back' },
+        { k: 'Underground / Crazy Place', v: 'They lure zombies but the strike doesn’t kill' },
+      ] },
     ],
     critical: ['Do not step in mud on the way back with the tablet.'],
     how: [
@@ -100,6 +112,12 @@ const originsStepDetails = [
     refs: [
       // 2026-11-15, origins-open-facts.md #4: the way in is the one lit foot, shot open; Odin is the solo route only.
       { type: 'sequence', items: ['A robot’s lit foot (solo: Odin)', 'Red button', 'G-Strike the seal at Gen 5'] },
+      // 2026-12-07, docs/sources/origins.md (Missing from the guide)
+      { type: 'facts', label: 'Timing', items: [
+        { k: 'Solo press', v: 'When Maxis says “one” in the purge countdown: quicker than ejecting' },
+        { k: 'Window', v: 'About 20 s to land the G-Strike' },
+        { k: 'Missed', v: 'The beacon vanishes. Retry when the robots come back (about 2 min)' },
+      ] },
     ],
     critical: ['The G-Strike must land right after the press: in co-op, have the thrower waiting at the seal; solo, use Odin, then drop out, run and throw. A miss wastes the G-Strike.'],
     how: [
@@ -118,6 +136,8 @@ const originsStepDetails = [
     goal: 'Send the Maxis Drone into the opened seal, then kill the Panzers that spawn.',
     refs: [
       { type: 'sequence', items: ['Seal opens', 'Maxis Drone into the hole', 'Kill the Panzers'] },
+      // 2026-12-07, docs/sources/origins.md (Missing from the guide)
+      { type: 'facts', items: [{ k: 'Panzers', v: 'Ten fly out of the pit' }] },
     ],
     how: ['As soon as the seal opens, send the Maxis Drone into the hole and defeat the Panzer Soldiers that spawn.'],
   },
@@ -130,6 +150,8 @@ const originsStepDetails = [
     refs: [
       { type: 'sequence', items: ['Zombie Blood', 'Shoot the glowing plane', 'Kill the pilot', 'Take the drone'] },
       { type: 'facts', items: [{ k: 'Pilot', v: 'Invisible · runs clockwise · stay in Zombie Blood' }] },
+      // 2026-12-07, docs/sources/origins.md (Missing from the guide)
+      { type: 'facts', items: [{ k: 'Plane', v: 'Any bullet weapon; Boomhilda doesn’t work' }] },
     ],
     problems: ['No Zombie Blood from the Panzers? The Ice Staff bonfire method can produce a free one near Pack-a-Punch.'],
   },
@@ -139,6 +161,8 @@ const originsStepDetails = [
     goal: 'In the mound, One Inch Punch the glowing Templar zombies until the fist upgrades.',
     refs: [
       { type: 'sequence', items: ['Mound', 'One Inch Punch glowing Templars', 'Collect the upgraded fist'] },
+      // 2026-12-07, docs/sources/origins.md (Missing from the guide)
+      { type: 'facts', items: [{ k: 'Templars', v: 'About 20, one punch each. No kill needed' }] },
     ],
     // User-provided source (Origins Easter Egg guide), 2026-11-02.
     critical: ['Every player needs the Iron Fist. Do not hit Templars still climbing in through the walls: the tablet can drop out of reach and end the Easter Egg.'],
@@ -150,6 +174,8 @@ const originsStepDetails = [
     goal: 'All four upgraded staffs in their Crazy Place holders, then 100 kills without removing them.',
     refs: [
       { type: 'sequence', items: ['4 staffs in Crazy Place holders', '100 kills'] },
+      // 2026-12-07, docs/sources/origins.md (Missing from the guide)
+      { type: 'facts', items: [{ k: 'After', v: 'The rocks stop falling: the Crazy Place becomes a safe spot' }] },
     ],
     critical: ['The Fire Staff must be back in its Crazy Place holder before the 100 kills — and never take a staff out.'],
   },

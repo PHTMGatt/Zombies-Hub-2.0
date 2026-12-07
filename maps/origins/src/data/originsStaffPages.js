@@ -24,6 +24,9 @@ const GRAMOPHONE = [
   { k: 'Black Record', v: 'Around the outside of the Excavation: by the Excavation sign, in the wheelbarrow by Pack-a-Punch, or in the trench by the church debris. Play it on the table inside the Excavation to open the stairs down to the staff pedestals.' },
 ];
 
+// 2026-12-07, docs/sources/origins.md (Missing from the guide): the crystal rule, shared by all four staffs.
+const CRYSTAL_RULE = { k: 'Crystal rule', v: 'Only through this staff’s own tunnel. The staff parts aren’t needed for it.' };
+
 const originsStaffPages = {
   ice: {
     id: 'ice',
@@ -35,6 +38,7 @@ const originsStaffPages = {
       { k: 'Part 3', v: 'Dig snowy dig sites around the Church area.' },
       { k: 'Blue Record', v: 'Check the three spawn points inside the Tank Station by Generator 2.' },
       ...GRAMOPHONE,
+      CRYSTAL_RULE,
       { k: 'Crystal', v: 'Take the blue record and Gramophone to the Ice Tunnel by Generator 6, enter the Crazy Place, and collect the blue crystal.' },
       { k: 'Build', v: 'Use the blue pedestal beneath the Excavation Site.' },
     ],
@@ -44,6 +48,8 @@ const originsStaffPages = {
         'Return through the Ice Tunnel and enter the Crazy Place with the Ice Staff.',
         'Use the code chart to match the blue-dot pillar symbol to the correct ceiling stone.',
         'Shoot each matching ceiling stone with the Ice Staff until the puzzle completes.',
+        // 2026-12-07, docs/sources/origins.md (Missing from the guide)
+        'A wrong stone resets every stone already flipped: start the set again.',
       ],
       // User-provided, 2026-10-31: the displayed pillar sequence is game-dependent.
       note: 'The pillar order is different every game. Follow the order the game shows, and use the chart to turn each dot pattern into its ceiling stone.',
@@ -74,6 +80,7 @@ const originsStaffPages = {
       { k: 'Part 3', v: 'After the church path is open, shoot down the orange glowing plane and collect the fallen part near the Excavation mound.' },
       { k: 'Red Record', v: 'Check its three spawn points in the Church / Generator 6 area.' },
       ...GRAMOPHONE,
+      CRYSTAL_RULE,
       { k: 'Crystal', v: 'Take the red record and Gramophone to the Fire Tunnel near spawn, enter the Crazy Place, and collect the red crystal.' },
       { k: 'Build', v: 'Use the red pedestal beneath the Excavation Site.' },
     ],
@@ -87,6 +94,8 @@ const originsStaffPages = {
         'Go upstairs in the Church: four symbols are lit on the far wall. Turn each into a number with the chart.',
         'In the Church basement (where the tank parks), light the four matching numbered torches with the Fire Staff before the puzzle resets. 4 is always one of them; its torch has a bloodstain instead of a chalk number.',
       ],
+      // 2026-12-07, docs/sources/origins.md (Missing from the guide)
+      note: 'Leave the Crazy Place before all four cauldrons are lit and they go out: fill them again.',
     },
     upgrade: {
       steps: [
@@ -108,6 +117,7 @@ const originsStaffPages = {
       { k: 'Part 3', v: 'Enter Freya, the robot that walks through the Church area.' },
       { k: 'Yellow Record', v: 'Check the Generator 5 area, including Stamin-Up and the Lightning Tunnel entrance.' },
       ...GRAMOPHONE,
+      CRYSTAL_RULE,
       { k: 'Crystal', v: 'Take the yellow record and Gramophone to the Wind Tunnel near Generator 4, enter the Crazy Place, and collect the yellow crystal.' },
       { k: 'Build', v: 'Use the yellow pedestal beneath the Excavation Site.' },
     ],
@@ -140,6 +150,7 @@ const originsStaffPages = {
       { k: 'Part 3', v: 'Tank Gen 2 → Church, jump right just before Church.' },
       { k: 'Purple Record', v: 'Generator 4 / Jug / Wind Tunnel area.' },
       ...GRAMOPHONE,
+      CRYSTAL_RULE,
       { k: 'Crystal', v: 'Open the Lightning Tunnel beside Generator 5 with the Gramophone + purple record, then grab the purple crystal in the Crazy Place.' },
       { k: 'Build', v: 'Under Excavation.' },
     ],
