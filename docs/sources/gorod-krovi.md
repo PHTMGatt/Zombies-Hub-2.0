@@ -162,19 +162,20 @@ A second CodeNamePizza guide (XKAkVUR3fUw, 14:21) was found but not pulled.
 - Supply Depot flag: left of the dragon platform, medium distance [S5 §Upgrading to the Draconite Controller] [S11 01:31]; GK.js:42 says far off in the fog by a wrecked building.
 
 ## Missing from the guide
-- stepDetails.js:96 says the egg can be warmed with a Dragon Strike; no source here supports that, all use dragon breath. [S6 §How to Obtain] [S7 01:30]
-- Egg must be in the nest before the breath starts: not in gorodRun.js:21 or GK.js:25. [S6 §How to Obtain]
-- Egg trial counts (about 10 each), MG42 counting, GKZ not counting: not in gorodRun.js:24 / buildables.js:30. [S7 02:31] [S6 §How to Obtain]
-- Groph Pod needs 15 kills; a failed pod needs a new cylinder: not in gorodRun.js:9. [S3 §Obtaining the Modules]
-- Dragon Strike lockdown: all players use the crystal, floating Max Ammo, round frozen: not in gorodRun.js:13-18. [S5 §Obtaining the Dragon Strike]
-- Group 935: all players must press the terminal; keep one Mangler alive (gorodRun.js:67, gorodChallenges:156). [S1 §Step Five: S.O.P.H.I.A.'s Six Tasks] [S9 07:03]
-- Groph Pod task: solo has no inside spawns; Gauntlet must be charged (gorodChallenges:151-152). [S10 11:22] [S1 §Step Five: S.O.P.H.I.A.'s Six Tasks]
-- Mangler task: spawn areas and banned items beyond Monkeys/Turned (Idle Eyes, In Plain Sight) missing (stepDetails.js:146). [S1 §Step Five: S.O.P.H.I.A.'s Six Tasks]
-- Boss grate death-barrier glitch and the dialogue-skip trick are not in gorodRun.js:71-75. [S7 27:37] [S10 12:12]
-- Nikolai shoulder cores only show during R.A.P.S. / attacks; not in gorodRun.js:89. [S1 §Step Seven: The Boss Fight] [S10 13:09]
-- GK.js:2-4 leaves out kill counts and helmet tasks as disputed; SBZ gives helmet tasks and floors. [S10 05:44] [S10 06:01]
-- GK.js:77 Tiamat's Maw: fire must be survived twice (wiki, Rofl); symbols need the kills first; GK.js:83 says robot arm, sources say shoulder. [S4 §Tiamat's Maw] [S12 02:39]
-- Not in GK.js: Monkey Bomb upgrade, time-trial melee weapons, Ace of Spades, Samantha's Sorrow, Valkyrie helmet spot. [S10 06:19] [S10 00:55] [S2 §Music Easter Eggs]
+- stepDetails.js:96 says the egg can be warmed with a Dragon Strike; no source here supports that, all use dragon breath. [S6 §How to Obtain] [S7 01:30] Not applied: no source says a Dragon Strike fails, so it is unsupported rather than shown wrong; left for Bryen.
+- Egg must be in the nest before the breath starts: not in gorodRun.js:21 or GK.js:25. [S6 §How to Obtain] **Applied 2026-12-07** (also [S10 04:29] [S7 01:30] under Dragon Egg above).
+- Egg trial counts (about 10 each), MG42 counting, GKZ not counting: not in gorodRun.js:24 / buildables.js:30. [S7 02:31] [S6 §How to Obtain] **Applied 2026-12-07.**
+- Groph Pod needs 15 kills; a failed pod needs a new cylinder: not in gorodRun.js:9. [S3 §Obtaining the Modules] Not applied: one source only (the wiki).
+- Dragon Strike lockdown: all players use the crystal, floating Max Ammo, round frozen: not in gorodRun.js:13-18. [S5 §Obtaining the Dragon Strike] Not applied: one source only (the wiki).
+- Group 935: all players must press the terminal; keep one Mangler alive (gorodRun.js:67, gorodChallenges:156). [S1 §Step Five: S.O.P.H.I.A.'s Six Tasks] [S9 07:03] **Applied 2026-12-07.**
+- Groph Pod task: solo has no inside spawns; Gauntlet must be charged (gorodChallenges:151-152). [S10 11:22] [S1 §Step Five: S.O.P.H.I.A.'s Six Tasks] **Applied 2026-12-07.**
+- Mangler task: spawn areas and banned items beyond Monkeys/Turned (Idle Eyes, In Plain Sight) missing (stepDetails.js:146). [S1 §Step Five: S.O.P.H.I.A.'s Six Tasks] Not applied: banned items are wiki-only and the spawn areas are under Conflicts.
+- Boss grate death-barrier glitch and the dialogue-skip trick are not in gorodRun.js:71-75. [S7 27:37] [S10 12:12] **Applied 2026-12-07.**
+- Nikolai shoulder cores only show during R.A.P.S. / attacks; not in gorodRun.js:89. [S1 §Step Seven: The Boss Fight] [S10 13:09] **Applied 2026-12-07.**
+- GK.js:2-4 leaves out kill counts and helmet tasks as disputed; SBZ gives helmet tasks and floors. [S10 05:44] [S10 06:01] **Applied 2026-12-07.**
+- GK.js:77 Tiamat's Maw: fire must be survived twice (wiki, Rofl); symbols need the kills first; GK.js:83 says robot arm, sources say shoulder. [S4 §Tiamat's Maw] [S12 02:39] **Applied 2026-12-07** (shoulder, not arm); the twice-in-fire detail is not in SBZ, so it stays out; the kills-first order was already there.
+- Not in GK.js: Monkey Bomb upgrade, time-trial melee weapons, Ace of Spades, Samantha's Sorrow, Valkyrie helmet spot. [S10 06:19] [S10 00:55] [S2 §Music Easter Eggs] **Applied 2026-12-07** (Monkey Bomb upgrade, time-trial melee weapons, Valkyrie helmet spot); Ace of Spades and Samantha's Sorrow are wiki-only and stay out.
 
 ## Guide changes
-- Not yet applied (this sheet is research only; guide files were not edited).
+- 2026-12-07: `maps/gorod-krovi/src/data/stepDetails.js`: egg facts, nest before the breath, about 10 per trial, MG42 counts and the Mk3 does not (#2, #3); Group 935 terminal and one-Mangler tip, Groph Gauntlet charge and solo spawns (#6, #7); grate corner warning and speech skip (#9); shoulder cores only during R.A.P.S. (#10).
+- 2026-12-07: `apps/hub/src/data/sideEE/GK.js`: Tiamat’s Maw symbol on the fallen robot’s shoulder, not its arm (#12); SBZ helmet tasks and mannequins (#11, #13); new Upgraded Monkey Bombs and Time-trial melee weapons entries (#13).
