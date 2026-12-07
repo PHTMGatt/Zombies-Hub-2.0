@@ -127,7 +127,7 @@ const GuideVideoPlayer = forwardRef(function GuideVideoPlayer({ title, poster, c
             <div className="rev-video__film-edge">
               <span className="rev-video__plate">{photoLabel}</span>
               {failed ? (
-                <a className="rev-film-play" href={youtubeHref} target="_blank" rel="noopener noreferrer"
+                <a className="rev-film-play rev-video__external" href={youtubeHref} target="_blank" rel="noopener noreferrer"
                   aria-label={`Play ${clip.title} on YouTube`}><FiExternalLink aria-hidden="true" /> Open clip</a>
               ) : (
                 <button className="rev-film-play" type="button" aria-label={`Play ${clip.title}`}
@@ -155,9 +155,9 @@ const GuideVideoPlayer = forwardRef(function GuideVideoPlayer({ title, poster, c
           <button type="button" className="rev-photo-open" onClick={inspectPhoto} aria-label={`Enlarge photo: ${photoTitle}`}>
             <FiMaximize2 aria-hidden="true" /><span>Photo</span>
           </button>
-          <a className="rev-video__external" href={youtubeHref} target="_blank" rel="noopener noreferrer"
+          {!failed && <a className="rev-video__external" href={youtubeHref} target="_blank" rel="noopener noreferrer"
             aria-label={`Watch ${clip.title} at ${formatTime(clip.start)} on YouTube`}
-            title={`Video by ${HUNT_VIDEO.author}`}>YouTube <FiExternalLink aria-hidden="true" /></a>
+            title={`Video by ${HUNT_VIDEO.author}`}>YouTube <FiExternalLink aria-hidden="true" /></a>}
         </div>
       </figcaption>
       {zoomed && <RevPhotoDialog image={{ src: poster, alt: photoTitle }} onClose={() => setZoomed(false)} />}

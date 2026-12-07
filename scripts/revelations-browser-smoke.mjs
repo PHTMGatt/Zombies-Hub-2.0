@@ -340,7 +340,9 @@ try {
   await blockedPage.getByRole('heading', { name: 'Sound Step', level: 2 }).waitFor();
   await blockedPage.getByRole('status').filter({ hasText: /Player unavailable here/ }).waitFor({ timeout: 15000 });
   assert.match(await nowPlaying(blockedPage).innerText(), /Player unavailable here/, 'Blocked YouTube shows the unavailable note');
-  assert(await blockedPage.getByRole('link', { name: /on YouTube/ }).first().isVisible(), 'Blocked YouTube keeps the YouTube link');
+  const fallback = blockedPage.locator('.rev-video').getByRole('link', { name: /on YouTube/ });
+  assert.equal(await fallback.count(), 1, 'A blocked embed offers one external playback action');
+  assert(await fallback.isVisible(), 'Blocked YouTube keeps the YouTube link');
   results.push({ width: 390, route: '/maps/revelations/sound-step', check: 'blocked YouTube shows the unavailable note', passed: true });
   await blocked.close();
 

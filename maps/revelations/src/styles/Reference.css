@@ -215,7 +215,7 @@
 .revelations-module .rev-video__title { color: #f3f5f9; font-size: clamp(1.16rem, 1.7vw, 1.55rem); line-height: 1.13; letter-spacing: -.025em; }
 .revelations-module .rev-video__cue { color: #c1cbd6; font-size: .94rem; line-height: 1.35; }
 .revelations-module .rev-video__tools { display: flex; align-items: center; flex: none; gap: .2rem; }
-.revelations-module .rev-video__external, .revelations-module .rev-photo-open {
+.revelations-module .rev-video__tools :is(.rev-video__external, .rev-photo-open) {
   display: inline-flex; justify-content: center; align-items: center; gap: .35rem; min-height: 44px; padding: .3rem .5rem;
   border: 0; border-radius: 4px; background: transparent; color: #d3e1ec; font-family: inherit; font-weight: 650; font-size: .82rem;
   cursor: pointer;
@@ -369,7 +369,7 @@
 @media (max-width: 700px) {
   .revelations-module .rev-video__caption { gap: .2rem .5rem; align-items: flex-start; padding: .65rem .7rem; }
   .revelations-module .rev-video__tools { flex-direction: column; }
-  .revelations-module .rev-video__external { padding: .2rem .3rem; }
+  .revelations-module .rev-video__tools .rev-video__external { padding: .2rem .3rem; }
   .revelations-module .rev-video__film-edge { padding: 1.15rem .55rem .4rem; }
   .revelations-module .rev-option { grid-template-columns: 3.75rem minmax(0, 1fr); }
   .revelations-module .summoning-key-page .rev-option { min-height: 4.65rem; }
