@@ -33,6 +33,7 @@ section names. BO2 = Black Ops II, BO3 = the Zombies Chronicles remaster.
 | S18 | side-ee | SBZ vSylent, "Origins - Every Easter Egg Fast Guide" (BO2 and BO3, 22:23) | https://www.youtube.com/watch?v=gLqro3eWGTM | 2026-12-07 |
 | S19 | side-ee | AceOfSpades, "Origins: Ultimate Guide" (BO2 and BO3, 21:41) | https://www.youtube.com/watch?v=aWjhvP1nGCo | 2026-12-07 |
 | S20 | side-ee | MrWilliamThor, "Origins - All Easter Eggs and Secrets" (BO3, 25:32; gameplay and in-game audio only, no narration, not cited) | https://www.youtube.com/watch?v=SFc7NvzvfJE | 2026-12-07 |
+| S21 | other | Game script: Shipped EE script `zm_tomb_ee_main_step_4` (BO2 plutoniummod/t6-scripts, BO3 shiversoftdev/t7-source; identical): spawns while fewer than 8 have spawned, at most 4 alive, Max Ammo on kill 4, Nuke on kill 8 ends the step | https://github.com/plutoniummod/t6-scripts | 2026-12-07 |
 
 No CodeNamePizza full Origins EE guide with narration was found by search; S13 (staff puzzles) is his only tutorial-style Origins EE video found. His other Origins uploads are multi-hour livestreams (not pulled).
 
@@ -136,7 +137,7 @@ No CodeNamePizza full Origins EE guide with narration was found by search; S13 (
 - Practise the arc with grenades. [S11 05:45]
 
 ### Step 4 Unleash the Horde
-- Deploy the Maxis Drone next to the open pit; it flies in and ten Panzer Soldats fly out. [S1 §Step 4] [S18 20:06]
+- Deploy the Maxis Drone next to the open pit; it flies in and 8 Panzer Soldats fly out, up to 4 at once. [S21] (S1 and S18 say ten: see Conflicts)
 - These Panzers are weaker than the normal ones; Fire or Lightning staffs work well. [S18 20:34] [S11 06:16]
 - The drone stops respawning at its bench until recovered in step 5. [S7 §Little Lost Girl]
 - Drone parts: brain on the spawn-room table (only spot); rotor at the Excavation (top by GobbleGum, by the gramophone table, or a box on the bottom scaffolding by a lever); frame on the mud tank paths by crossbone signs or at the bottom of the Ice tunnel. [S7 §Parts Locations] [S18 04:44] [S11 06:16]
@@ -237,11 +238,12 @@ No CodeNamePizza full Origins EE guide with narration was found by search; S13 (
 - Lightning chords: shot in sequence [S13 00:51] [S17 05:30] vs any chord order works [S18 13:19].
 - One Inch Punch box: Rituals board by Gen 6 [S9 §Overview] [S11 10:34] vs either box, spawn lab or Gen 6 [S18 06:05] [S19 01:52].
 - Lightning part 1 jump: right before the Gen 2 trench [S6 §How to obtain] vs right side just past Gen 4 / over Gen 3 [S17 03:27] [S18 11:25] (likely the same spot, described from different points).
+- Unleash the Horde Panzer count: ten [S1 §Step 4] [S18 20:06] vs 8, at most 4 alive [S21]. Game script decides it: guide says 8 (Fable check, 2026-12-07).
 - Gravestone weapon: any bullet weapon except Boomhilda [S14 06:48] [S12 05:04] vs also not the Ray Gun [S18 10:05].
 
 ## Missing from the guide
 - Rain Fire solo timing: press the button when Maxis counts "one" during the purge, not by ejecting; about 20 s window; a miss costs about 2 min until robots return. [S1 §Step 3] [S11 05:02] [S18 19:26] [S18 20:00] **Applied 2026-12-07.**
-- Unleash the Horde: ten Panzers [S1 §Step 4] [S18 20:06]; og/Pages/MainGuide.tsx says 8 Panzers (wrong vs both sources). **Applied 2026-12-07.** (main had no count; there is no og page on main)
+- Unleash the Horde: 8 Panzers, up to 4 at once [S21]. S1 and S18 say ten; the game script overrides them (see Conflicts). **Applied 2026-12-07** (first shipped as ten, corrected the same day).
 - Thunder Fists: 30 kills per chest, robot stomp resets an unfinished chest, dig-spot zombies do not count. [S9 §How to Obtain] [S18 06:05] [S19 01:02] **Applied 2026-12-07.**
 - One Inch Punch pickup: bottom-most medal on a challenge box (spawn lab or Gen 6); guide says "reward box, usually the Gen 6 one". [S9 §How to Obtain] [S19 01:52] Not applied: the box location is under Conflicts.
 - Iron Fist: about 20 hits needed (one each, no kill); element from the staff held at pickup. Guide gives neither. [S1 §Step 6] [S18 08:45] [S11 11:18] **Applied 2026-12-07** (20 hits only; the element is under Conflicts).
@@ -261,3 +263,4 @@ No CodeNamePizza full Origins EE guide with narration was found by search; S13 (
 ## Guide changes
 - 2026-12-07: `maps/origins/src/data/stepDetails.js`: Rain Fire timing facts, solo press on "one", 20 s window, 2 min retry (#1); ten Panzers (#2); soul chest rules, 30 kills, stomp reset, dig-spot zombies (#3); about 20 one-punch Templars (#5); plane needs a bullet weapon, not Boomhilda (#6); G-Strike holder, loss and no-kill zones (#7); Raise Hell after-effect (#15).
 - 2026-12-07: `maps/origins/src/data/originsStaffPages.js`: Ice wrong-stone reset (#8); Fire cauldrons go out if you leave (#9, new puzzle note); shared Crystal rule row on all four staffs (#12).
+- 2026-12-07: `maps/origins/src/data/stepDetails.js`: Panzer count ten -> 8, up to 4 at once (game script S21, Fable verification).
