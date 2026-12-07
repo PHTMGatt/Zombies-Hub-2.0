@@ -39,16 +39,16 @@ function EggClips() {
   const [region, setRegion] = useState(regions[0]);
   const [spot, setSpot] = useState(null);
 
-  function playRegion(name) {
+  function selectRegion(name) {
     const next = regions.find((item) => item.title === name);
     setRegion(next);
     setSpot(null);
-    videoRef.current?.playSegment(next.start, next.end);
+    videoRef.current?.showPhoto();
   }
 
-  function playSpot(next) {
+  function selectSpot(next) {
     setSpot(next);
-    videoRef.current?.playSegment(next.start, next.end);
+    videoRef.current?.showPhoto();
   }
 
   return (
@@ -60,13 +60,13 @@ function EggClips() {
         clip={spot ? { ...spot, headline: spot.title, title: `${region.title} · ${spot.title}` } : region}
       />
     }>
-      <RevRegionPicker regions={regions.map((item) => item.title)} current={region.title} onSelect={playRegion} />
+      <RevRegionPicker regions={regions.map((item) => item.title)} current={region.title} onSelect={selectRegion} />
       <RevOptionList
         label={`${region.title} egg locations`}
         heading="Egg spawns"
         options={region.spots}
         activeKey={spot?.key}
-        onSelect={playSpot}
+        onSelect={selectSpot}
       />
     </RevReferenceDesk>
   );

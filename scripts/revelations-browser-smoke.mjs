@@ -26,12 +26,31 @@ const tabs = [
 ];
 const [{ servantRocks, boneSpots, turretShot }] = await loadModules(['maps/revelations/src/data/revReferenceShots.js']);
 
-async function assertClip(page, start, label) {
-  const href = new URL(await page.locator('.rev-video__external').getAttribute('href'));
-  assert.equal(href.hostname, 'www.youtube.com');
-  assert.equal(href.searchParams.get('v'), HUNT_VIDEO.id);
-  assert.equal(href.searchParams.get('t'), start + 's', label);
+async function assertClip(page, start, end, label) {
+  const card = page.locator('.rev-video');
+  assert.equal(await card.locator('iframe').count(), 0, 'Selecting a location shows its photo before playing');
+  assert(await card.locator('.rev-video__poster').isVisible());
   assert((await nowPlaying(page).innerText()).includes(label), 'Player names the selected clip: ' + label);
+  const route = page.url();
+  await card.getByRole('button', { name: /^Play / }).click();
+  const player = card.locator('iframe');
+  assert(await player.isVisible());
+  const src = new URL(await player.getAttribute('src'));
+  assert.equal(src.origin, 'https://www.youtube-nocookie.com');
+  assert.equal(src.pathname, '/embed/' + HUNT_VIDEO.id);
+  assert.equal(Number(src.searchParams.get('start')), start);
+  assert.equal(Number(src.searchParams.get('end')), end);
+  assert.equal(src.searchParams.get('playsinline'), '1');
+  assert.equal(src.searchParams.get('autoplay'), '1');
+  assert.equal(await card.getByRole('link').count(), 0);
+  assert.equal(page.context().pages().length, 1);
+  assert.equal(page.url(), route);
+}
+
+function clipEnd(spot) {
+  if (spot.end != null) return spot.end;
+  const [minutes, seconds] = spot.time.split('-')[1].trim().split(':').map(Number);
+  return minutes * 60 + seconds;
 }
 
 const timestamp = seconds => Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
@@ -49,7 +68,7 @@ async function checkClips(page, groupName, items, checkSelection) {
     await option.click();
     assert.equal(await option.getAttribute('aria-pressed'), 'true');
     assert.equal(await options.and(page.locator('[aria-pressed="true"]')).count(), 1, groupName + ': one selected clip');
-    await assertClip(page, item.start, label);
+    await assertClip(page, item.start, clipEnd(item), label);
     const reference = await option.locator('img').getAttribute('src');
     assert(reference, label + ' has a location thumbnail');
     const enlarge = page.getByRole('button', { name: /^Enlarge photo:/ });
@@ -99,6 +118,8 @@ const browser = await chromium.launch({ headless: true });
 try {
   for (const { name: viewportName, width, height } of VIEWPORTS) {
     const context = await browser.newContext({ viewport: { width, height } });
+    await context.route('https://www.youtube-nocookie.com/embed/**', route =>
+      route.fulfill({ contentType: 'text/html', body: '<title>Embedded player</title>' }));
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -240,7 +261,7 @@ try {
       const choice = region.getByRole('button', { name: area.section, exact: true });
       await choice.click();
       assert.equal(await choice.getAttribute('aria-pressed'), 'true');
-      await assertClip(page, area.sectionStart, area.section);
+      await assertClip(page, area.sectionStart, area.sectionEnd, area.section);
       await checkClips(page, area.section + ' egg locations', area.locations);
     }
     const references = page.getByRole('navigation', { name: 'Egg Locations references' });
@@ -269,7 +290,7 @@ try {
       const spots = soundSpots.filter(spot => spot.area === area);
       assert.equal(spots.length, 3);
       await region.getByRole('button', { name: area, exact: true }).click();
-      await assertClip(page, spots[0].start, spots[0].label);
+      await assertClip(page, spots[0].start, clipEnd(spots[0]), spots[0].label);
       await checkClips(page, area + ' sound step locations', spots);
     }
     results.push({ width, route: mainRoute + '/sound-step', passed: true });
@@ -332,18 +353,24 @@ try {
   }
   await tall.close();
 
-  // A blocked YouTube never fires the player's ready or error events: the page still says so in time.
+  // A blocked embed stays inside the guide. The same selection can be retried or returned to its photo.
   const blocked = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  await blocked.route(/^https:\/\/([a-z0-9-]+\.)?(youtube\.com|youtube-nocookie\.com|ytimg\.com)\//, (route) => route.abort());
+  await blocked.route('https://www.youtube-nocookie.com/embed/**', route => route.abort());
   const blockedPage = await blocked.newPage();
-  await blockedPage.goto(`${base}/maps/revelations/sound-step`, { waitUntil: 'domcontentloaded' });
-  await blockedPage.getByRole('heading', { name: 'Sound Step', level: 2 }).waitFor();
-  await blockedPage.getByRole('status').filter({ hasText: /Player unavailable here/ }).waitFor({ timeout: 15000 });
-  assert.match(await nowPlaying(blockedPage).innerText(), /Player unavailable here/, 'Blocked YouTube shows the unavailable note');
-  const fallback = blockedPage.locator('.rev-video').getByRole('link', { name: /on YouTube/ });
-  assert.equal(await fallback.count(), 1, 'A blocked embed offers one external playback action');
-  assert(await fallback.isVisible(), 'Blocked YouTube keeps the YouTube link');
-  results.push({ width: 390, route: '/maps/revelations/sound-step', check: 'blocked YouTube shows the unavailable note', passed: true });
+  await blockedPage.goto(base + mainRoute + '/sound-step');
+  const card = blockedPage.locator('.rev-video');
+  await card.getByRole('button', { name: /^Play / }).click();
+  const frame = card.locator('iframe');
+  const firstFrame = await frame.elementHandle();
+  const segment = await frame.getAttribute('src');
+  await card.getByRole('button', { name: /^Replay / }).click();
+  assert.equal(await firstFrame.evaluate(el => el.isConnected), false);
+  assert.equal(await frame.getAttribute('src'), segment);
+  await blockedPage.locator('.rev-option[aria-pressed="true"]').click();
+  assert.equal(await frame.count(), 0);
+  assert(await card.locator('.rev-video__poster').isVisible());
+  assert.equal(blocked.pages().length, 1);
+  results.push({ width: 390, route: mainRoute + '/sound-step', check: 'inline retry and same-location poster', passed: true });
   await blocked.close();
 
   // The four target viewports: every section fits, nothing clips, and the phone step selector stays compact.

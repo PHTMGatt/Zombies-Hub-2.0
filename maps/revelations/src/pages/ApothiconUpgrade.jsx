@@ -25,9 +25,9 @@ export default function ApothiconUpgrade() {
   const videoRef = useRef(null);
   const [location, setLocation] = useState(locations[0]);
 
-  function playLocation(next) {
+  function selectLocation(next) {
     setLocation(next);
-    videoRef.current?.playSegment(next.start, next.end);
+    videoRef.current?.showPhoto();
   }
 
   return (
@@ -46,7 +46,7 @@ export default function ApothiconUpgrade() {
             clip={location}
           />
         }>
-          <RevOptionList label="Apothicon upgrade locations" heading="Rock locations" options={locations} activeKey={location.key} onSelect={playLocation} />
+          <RevOptionList label="Apothicon upgrade locations" heading="Rock locations" options={locations} activeKey={location.key} onSelect={selectLocation} />
           <RevShotSection title={`${location.rock.label} · Aim & stance`} images={location.rock.images} />
         </RevReferenceDesk>
       </section>

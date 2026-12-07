@@ -18,9 +18,9 @@ export default function SoundStep() {
   const videoRef = useRef(null);
   const [spot, setSpot] = useState(spots[0]);
 
-  function playSpot(next) {
+  function selectSpot(next) {
     setSpot(next);
-    videoRef.current?.playSegment(next.start, next.end);
+    videoRef.current?.showPhoto();
   }
 
   return (
@@ -39,13 +39,13 @@ export default function SoundStep() {
             clip={{ ...spot, headline: spot.title, title: `${spot.area} · ${spot.title}` }}
           />
         }>
-          <RevRegionPicker regions={regions} current={spot.area} onSelect={(area) => playSpot(spots.find((item) => item.area === area))} />
+          <RevRegionPicker regions={regions} current={spot.area} onSelect={(area) => selectSpot(spots.find((item) => item.area === area))} />
           <RevOptionList
             label={`${spot.area} sound step locations`}
             heading="Rune spots"
             options={spots.filter((item) => item.area === spot.area)}
             activeKey={spot.key}
-            onSelect={playSpot}
+            onSelect={selectSpot}
           />
         </RevReferenceDesk>
       </section>

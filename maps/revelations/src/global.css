@@ -61,10 +61,10 @@
 
 .revelations-module .rev-backdrop {
   position: absolute;
-  inset: 0;
+  inset: -5px;
   z-index: -2;
   background: #0a0e1d url('./assets/rev-guide/Main/Revelations.webp') center top / 100% auto no-repeat;
-  filter: saturate(.89);
+  filter: blur(2.5px) saturate(.89);
   pointer-events: none;
 }
 

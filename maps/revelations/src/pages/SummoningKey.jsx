@@ -16,9 +16,9 @@ export default function SummoningKey() {
   const videoRef = useRef(null);
   const [target, setTarget] = useState(targets[0]);
 
-  function playTarget(next) {
+  function selectTarget(next) {
     setTarget(next);
-    videoRef.current?.playSegment(next.start, next.end);
+    videoRef.current?.showPhoto();
   }
 
   return (
@@ -32,7 +32,7 @@ export default function SummoningKey() {
         <RevReferenceDesk media={
           <GuideVideoPlayer ref={videoRef} title="Revelations Summoning Key throws" poster={target.photo} clip={target} />
         }>
-          <RevOptionList label="Summoning Key throws" heading="Throw targets" options={targets} activeKey={target.key} onSelect={playTarget} />
+          <RevOptionList label="Summoning Key throws" heading="Throw targets" options={targets} activeKey={target.key} onSelect={selectTarget} />
         </RevReferenceDesk>
       </section>
     </div>
