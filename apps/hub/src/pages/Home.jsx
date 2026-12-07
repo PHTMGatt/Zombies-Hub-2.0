@@ -32,17 +32,15 @@ export default function Home() {
         >
           <div className="home-hero-overlay" />
           <div className="home-hero-copy">
-            <span className="home-kicker">Zombies Hub 2.0</span>
-            <h1 className="home-title">Every map. Every hunt. One hub.</h1>
+            <h1 className="home-title">Zombies field guide</h1>
             <p className="home-subtitle">
-              A unified Call of Duty Zombies companion for map guides, Easter eggs,
-              side quests, and the details you actually need mid-run.
+              Main quests, side Easter eggs and speed runs. World at War through Black Ops III.
             </p>
 
             <div className="home-actions">
               <Link to="/allmaps" className="home-cta home-cta-primary">
                 <IoMapOutline aria-hidden="true" />
-                Browse every map
+                Browse maps
                 <IoArrowForward aria-hidden="true" />
               </Link>
               <Link to="/easter-eggs" className="home-cta home-cta-secondary">
@@ -71,11 +69,10 @@ export default function Home() {
         <section className="home-featured" aria-labelledby="featured-routes-title">
           <div className="home-section-heading">
             <div>
-              <span className="home-kicker">Featured routes</span>
-              <h2 id="featured-routes-title">Pick your next run.</h2>
+              <h2 id="featured-routes-title">Map guides</h2>
             </div>
             <Link to="/allmaps" className="home-text-link">
-              Full map index <IoArrowForward aria-hidden="true" />
+              All maps <IoArrowForward aria-hidden="true" />
             </Link>
           </div>
 
@@ -89,7 +86,7 @@ export default function Home() {
                   <div className="bg-main" style={{ backgroundImage: `url(${entry.image})` }} />
                 </div>
                 <div className="map-info">
-                  <div><h2>{entry.name}</h2><p className="map-dlc">Open guide</p></div>
+                  <div><h2>{entry.name}</h2><p className="map-dlc">Music, unlocks and speed runs</p></div>
                   <IoArrowForward className="map-card__arrow" aria-hidden="true" />
                 </div>
               </Link>
@@ -97,17 +94,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="home-utility-strip" aria-label="Quick access">
-          <div>
-            <span className="home-kicker">Quick access</span>
-            <h2>Know what you need?</h2>
-          </div>
-          <div className="home-utility-actions">
-            <Link to="/side-easter-eggs">Side Easter eggs</Link>
-            <Link to="/allmaps">Map index</Link>
-            <Link to="/easter-eggs">Main quest guides</Link>
-          </div>
-        </section>
+
       </div>
     </section>
   );

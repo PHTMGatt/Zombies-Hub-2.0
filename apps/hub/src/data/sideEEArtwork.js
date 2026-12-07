@@ -5,7 +5,7 @@ import kinoArtwork from '../assets/images/BO1/Kino_Der_Toten.webp';
 import gorodArtwork from '../assets/images/Featured/GK.webp';
 import derEisendracheArtwork from '../assets/images/Featured/DE.webp';
 import shadowsArtwork from '../assets/images/Featured/SOE.webp';
-import mobArtwork from '../assets/images/Featured/MOTD.webp';
+import mobArtwork from '../assets/images/Featured/MOTD-side.webp';
 import zetsubouArtwork from '../../../../maps/zetsubou-no-shima/src/assets/images/Zetsubou.webp';
 import revelationsArtwork from '../assets/images/Featured/Rev.webp';
 

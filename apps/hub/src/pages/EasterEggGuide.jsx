@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { IoPlay } from 'react-icons/io5';
 import { useParams, useSearchParams, Navigate, Link } from 'react-router-dom';
 import guides from '../data/EasterEggGuides';
 import { getDedicatedGuideRoute } from '../data/dedicatedGuides';
@@ -48,6 +49,27 @@ function VideoPending({ map, slug, guide }) {
   );
 }
 
+function GuideFilm({ guide, artwork, embedUrl }) {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <figure className="egg-film">
+      <div className="egg-guide__video">
+        {playing ? (
+          <iframe src={embedUrl} title={guide.title + ' Easter Egg guide'} allowFullScreen
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen" />
+        ) : (
+          <button className="egg-film__play" type="button" aria-label={'Play ' + guide.title + ' video guide'}
+            onClick={() => setPlaying(true)}>
+            {artwork && <img src={artwork} alt="" />}
+            <span><IoPlay aria-hidden="true" /></span>
+          </button>
+        )}
+      </div>
+      {guide.author && <figcaption>Video by <strong>{guide.author}</strong></figcaption>}
+    </figure>
+  );
+}
+
 export default function EasterEggGuide() {
   const { slug: requestedSlug } = useParams();
   const slug = requestedSlug.replace(/-chronicles$/, '');
@@ -73,57 +95,30 @@ export default function EasterEggGuide() {
   }
 
   const match = guide.videoUrl?.match(/(?:\?v=|\/embed\/|\.be\/)([a-zA-Z0-9_-]{11})/);
-  const embedUrl = match ? `https://www.youtube.com/embed/${match[1]}?rel=0` : null;
+  const embedUrl = match ? `https://www.youtube.com/embed/${match[1]}?autoplay=1&playsinline=1&rel=0` : null;
 
   if (!embedUrl) {
     return <VideoPending map={mapData.find(item => item.slug === slug)} slug={slug} guide={guide} />;
   }
 
   return (
-    <div className="egg-card guide-page">
+    <article className="egg-card guide-page egg-screening" data-map={requestedSlug}>
       <header className="egg-guide__header">
         <span>VIDEO GUIDE · {guide.game}</span>
         <h1>{guide.title}</h1>
-        <p>{guide.description}</p>
       </header>
 
       <div className="egg-guide__layout">
-        <div className="egg-card__media egg-guide__video">
-          <iframe
-            src={embedUrl}
-            title={`${guide.title} Easter Egg guide`}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
-        </div>
-
+        <GuideFilm key={requestedSlug} guide={guide} artwork={variant?.layoutImage ?? variant?.coverImage} embedUrl={embedUrl} />
         <aside className="egg-guide__sidebar">
-          <div className="egg-guide__meta-row">
-            <span>Game</span>
-            <strong>{guide.game}</strong>
-          </div>
-          <div className="egg-guide__meta-row">
-            <span>DLC</span>
-            <strong>{guide.dlc}</strong>
-          </div>
-          {guide.released && (
-            <div className="egg-guide__meta-row">
-              <span>Released</span>
-              <strong>{guide.released}</strong>
-            </div>
-          )}
-          {guide.author && (
-            <div className="egg-guide__meta-row">
-              <span>Video by</span>
-              <strong>{guide.author}</strong>
-            </div>
-          )}
-
-          <Link to="/easter-eggs" className="egg-card__link">
-            ← Easter Egg Maps
-          </Link>
+          <p className="egg-screening__brief">{guide.description}</p>
+          <dl className="egg-screening__credits">
+            <div><dt>DLC</dt><dd>{guide.dlc}</dd></div>
+            {guide.released && <div><dt>Released</dt><dd>{guide.released}</dd></div>}
+          </dl>
+          <Link to="/easter-eggs" className="egg-card__link">← Easter Egg Maps</Link>
         </aside>
       </div>
-    </div>
+    </article>
   );
 }

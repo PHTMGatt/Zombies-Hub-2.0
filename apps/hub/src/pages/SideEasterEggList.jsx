@@ -7,12 +7,11 @@ import sideEEArtwork from '../data/sideEEArtwork';
 import '../styles/SideEE/SideEasterEggList.css';
 
 const MAPS = [
-  { key: 'origins-speedrun', label: 'Origins Speed Run', detail: 'BO3 speedrun route', to: '/maps/origins/speed-run' },
   { key: 'kino', label: 'Kino der Toten', detail: 'Film reels + hidden radios' },
-  { key: 'gk', label: 'Gorod Krovi', detail: 'Gauntlet, Wings, helmets + Side Easter Egg video guide' },
-  { key: 'de', label: 'Der Eisendrache', detail: 'Panzer helmet, Plunger, gondola + Side Easter Egg video guide' },
-  { key: 'soe', label: 'Shadows of Evil', detail: 'Servant parts, Noir filter + Side Easter Egg video guide' },
-  // Mob of the Dead's page is live (search + /side-easter-eggs/mob); its card waits for a 16:9 cover crop (design).
+  { key: 'gk', label: 'Gorod Krovi', detail: 'Dragon Wings, helmets and Gauntlet' },
+  { key: 'de', label: 'Der Eisendrache', detail: 'Panzer helmet, Plunger and gondola' },
+  { key: 'soe', label: 'Shadows of Evil', detail: 'Apothicon Servant parts and Noir mode' },
+  { key: 'mob', label: 'Mob of the Dead', detail: 'Acid Gat, Golden Spork and Hell’s Redeemer' },
   { key: 'zns', label: 'Zetsubou No Shima', detail: 'Perk fruit, Imprint plant, Dead Flowers' },
   { key: 'rev', label: 'Revelations', detail: 'Free perk, melee time trials, The Gift' },
 ].map((entry) => ({ ...entry, cover: sideEEArtwork[entry.key].src, focus: sideEEArtwork[entry.key].focus }));
@@ -22,16 +21,30 @@ export default function SideEasterEggList() {
   return (
     <div className="ee-page-wrapper side-ee-list-page">
       <header className="side-ee-list-heading">
-        <span>OPTIONAL + ADVANCED</span>
         <h1>Side Easter Eggs</h1>
-        <p>Quick references, music eggs, and advanced routes that stay separate from the main quest flow.</p>
       </header>
 
-      <section className="side-ee-grid">
-        {MAPS.map(({ key, label, detail, focus, cover, to }) => (
+      <section className="side-runs" aria-labelledby="side-runs-heading">
+        <h2 id="side-runs-heading">Speed runs</h2>
+        <div className="side-runs__links">
+          {[
+            { key: 'origins-speedrun', name: 'Origins', detail: unlocked ? 'Round route and switch practice' : 'Unlock with the seven Lightning switches', path: unlocked ? '/maps/origins/speed-run' : SWITCHES_PATH },
+            { key: 'soe', name: 'Shadows of Evil', detail: 'Solo route and four-player finish', path: '/maps/shadows-of-evil/speed-run' },
+          ].map(({ key, name, detail, path }) => (
+            <Link key={key} to={path} aria-label={name + ' Speed Run — ' + detail} className="side-runs__link">
+              <img alt="" src={sideEEArtwork[key].src} style={{ objectPosition: sideEEArtwork[key].focus }} />
+              <span><strong>{name}</strong><small>{detail}</small></span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <h2 className="side-ee-subheading" id="side-map-heading">Map secrets</h2>
+      <section className="side-ee-grid" aria-labelledby="side-map-heading">
+        {MAPS.map(({ key, label, detail, focus, cover }) => (
           <Link
             key={key}
-            to={key === 'origins-speedrun' && !unlocked ? SWITCHES_PATH : to ?? `/side-easter-eggs/${key}`}
+            to={`/side-easter-eggs/${key}`}
             className="side-ee-card"
           >
             <div className="side-ee-card__media">
@@ -47,7 +60,7 @@ export default function SideEasterEggList() {
             </div>
             <div className="side-ee-card__body">
               <span className="side-ee-card__title">{label}</span>
-              <span className="side-ee-card__detail">{key === 'origins-speedrun' && !unlocked ? 'Locked · Set the seven Lightning switches' : detail}</span>
+              <span className="side-ee-card__detail">{detail}</span>
             </div>
             <span className="side-ee-card__cue" aria-hidden="true">→</span>
           </Link>

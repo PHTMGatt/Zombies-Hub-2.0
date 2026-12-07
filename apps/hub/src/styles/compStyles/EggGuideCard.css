@@ -256,3 +256,43 @@
 }
 .egg-guide__related { display: flex; flex-direction: column; margin: 0.5rem 0; }
 .egg-guide__related a { display: flex; align-items: center; min-height: 44px; }
+
+/* Map loading-screen illustrations double as the reels' title frames. */
+.egg-card.egg-screening {
+  --film-ink: #b7cbd7;
+  width: min(calc(100% - 2rem), 1150px);
+  margin: clamp(1.25rem, 4vw, 3rem) auto;
+  padding: clamp(.9rem, 2.3vw, 1.8rem);
+  border: 1px solid #7580874a;
+  border-radius: 12px;
+  background: linear-gradient(125deg, #192027f2, #0b1117f7 55%, #151a1ff7);
+  box-shadow: 0 20px 55px #0005;
+}
+.egg-screening[data-map="buried"], .egg-screening[data-map="tranzit"] { --film-ink: #e0bc91; }
+.egg-screening[data-map="die-rise"], .egg-screening[data-map="shangri-la-chronicles"] { --film-ink: #c9cfa2; }
+.egg-screening .egg-guide__header { display: block; padding-bottom: .9rem; border-bottom: 1px solid #b1bab827; }
+.egg-screening .egg-guide__header span { color: var(--film-ink); font-size: .76rem; letter-spacing: .13em; }
+.egg-screening .egg-guide__header h1 { margin: .25rem 0 0; font-size: clamp(1.9rem, 4vw, 3.1rem); line-height: 1.02; }
+.egg-screening .egg-guide__layout { grid-template-columns: minmax(0, 2.4fr) minmax(13rem, 1fr); align-items: start; gap: clamp(.85rem, 2vw, 1.75rem); padding-top: 1rem; }
+.egg-film { margin: 0; min-width: 0; overflow: hidden; border: 1px solid #95a7a650; border-radius: 7px; background: #05090e; }
+.egg-film .egg-guide__video { border: 0; border-radius: 0; background: #05090e; }
+.egg-film__play { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; color: #fff; background: #060a0c; }
+.egg-film__play img { position: absolute; width: 100%; height: 100%; object-fit: contain; }
+.egg-film__play span { position: relative; display: grid; place-items: center; width: 64px; height: 46px; background: #081017e8; border: 1px solid var(--film-ink); border-radius: 9px; box-shadow: 0 3px 16px #0008; }
+.egg-film__play:hover span, .egg-film__play:focus-visible span { background: #233036; }
+.egg-film__play:focus-visible { outline-offset: -4px; }
+.egg-film figcaption { color: #b4c0c9; padding: .52rem .85rem; font-size: .88rem; text-align: left; }
+.egg-film figcaption strong { color: var(--film-ink); }
+.egg-screening .egg-guide__sidebar { display: block; padding: .15rem 0; }
+.egg-screening__brief { margin: 0 0 1rem; color: #e0e5e7; font-size: 1rem; line-height: 1.48; text-wrap: pretty; }
+.egg-screening__credits { margin: 0; }
+.egg-screening__credits div { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; padding: .55rem 0; border-top: 1px solid #9aabaf36; }
+.egg-screening__credits dt { color: #afbac3; font-size: .86rem; }
+.egg-screening__credits dd { margin: 0; color: var(--film-ink); text-align: right; font-size: .94rem; }
+.egg-screening .egg-card__link { display: inline-flex; align-items: center; min-height: 44px; color: var(--film-ink); font-size: .9rem; }
+@media (max-width: 680px) {
+  .egg-card.egg-screening { width: calc(100% - 1rem); margin: .8rem auto; }
+  .egg-screening .egg-guide__layout { grid-template-columns: 1fr; }
+  .egg-screening__credits { display: flex; flex-wrap: wrap; gap: 0 1.25rem; border-top: 1px solid #9aabaf36; }
+  .egg-screening__credits div { gap: .4rem; border: 0; }
+}

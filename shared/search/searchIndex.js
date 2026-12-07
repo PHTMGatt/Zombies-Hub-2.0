@@ -86,6 +86,7 @@ export const SEARCH_ENTRIES = [
   { map: 'mob-of-the-dead', kind: 'ref', title: 'Headphones (audio trail)', stepId: 'audio', to: ref('mob-of-the-dead', 'audio'), keywords: ['headphones', 'audio', 'audio trail', 'recordings'] },
 
   // Shadows of Evil
+  { map: 'shadows-of-evil', kind: 'page', title: 'Shadows of Evil Speed Run', to: '/maps/shadows-of-evil/speed-run', keywords: ['speedrun', 'speed run', 'solo', 'four player', 'route', 'megas', 'classics'] },
   { map: 'shadows-of-evil', kind: 'guide', title: 'Shadows of Evil — tracked guide', to: '/maps/shadows-of-evil', keywords: ['main easter egg', 'main quest', 'ee', 'walkthrough', 'steps'] },
   { map: 'shadows-of-evil', kind: 'tool', title: 'Train symbols notepad + rituals', stepId: 'rituals', to: ref('shadows-of-evil', 'rituals'), keywords: ['train symbols', 'symbols', 'train', 'rituals', 'gateworms', 'beast mode'] },
   { map: 'shadows-of-evil', kind: 'ref', title: 'Apothicon Sword egg + statues', stepId: 'sword', to: ref('shadows-of-evil', 'sword'), keywords: ['sword', 'apothicon sword', 'egg', 'statues', 'sword egg'] },
