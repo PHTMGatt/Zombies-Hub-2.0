@@ -3469,7 +3469,6 @@
       "quest-enabled maps",
       "BO1",
       "5",
-      "DLC 4 – Apocalypse",
       "10",
       "BO3"
     ],
@@ -3478,11 +3477,15 @@
       "Full guides",
       "Video guides",
       "Map info",
-      "BO2",
+      "Black Ops 2",
+      "DLC 4 – Apocalypse",
+      "Black Ops 3",
+      "Zombies Chronicles",
+      "7 maps · 8 versions",
       "OG",
       "Origins"
     ],
-    "reason": "Entries are grouped by destination. The original Origins edition links separately. DLC release details remain in the map catalog.",
+    "reason": "Each Origins edition has its own card, spelled-out game label and release name. The catalog counts both versions and seven distinct full-guide maps.",
     "spec": "Bryen’s December 7 Hub card and count directive"
   },
   {
