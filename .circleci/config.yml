@@ -1,0 +1,27 @@
+# CircleCI: a real check on every push. It runs the same install, tests and production build
+# that Render runs (npm run render), so a red CircleCI status means the deploy would break.
+# GitHub Actions (build.yml, security-*.yml) stay the main CI; this does not replace them.
+# No secrets, no contexts, no deploys.
+version: 2.1
+
+jobs:
+  verify:
+    docker:
+      - image: cimg/node:22.12
+    resource_class: medium
+    steps:
+      - checkout
+      - run:
+          name: Install (as Render does)
+          command: npm ci --include=dev --no-audit --no-fund
+      - run:
+          name: Unit, guide-content and CSS-scope tests
+          command: npm test
+      - run:
+          name: Source checks and production build
+          command: npm run ci
+
+workflows:
+  verify:
+    jobs:
+      - verify
