@@ -95,3 +95,6 @@
 /* Calm pass: readable tab labels and 44px taps. */
 .de-nav__link { min-height: 44px; padding: 0.4rem 0.8rem; font-size: 1rem; letter-spacing: 0; }
 @media (max-width: 700px) { .de-nav__link { font-size: 1rem; } }
+.de-header .de-nav { border-radius: 0; }
+.de-module .de-header .de-nav a.de-nav__link { border-radius: 2px; border-color: transparent; background: #0c1724ad; }
+.de-module .de-header .de-nav a.de-nav__link[aria-current="page"] { color: #ffedbd !important; border-color: #c2ab78 !important; background: #1e2a34 !important; }

@@ -88,3 +88,11 @@
 /* Calm pass: readable bow tabs, no micro-caps label. */
 .de-module .de-bow-nav__label { font-size: 0.95rem; letter-spacing: 0; text-transform: none; }
 .de-module .de-bow-nav__links a, .de-module .de-bow-nav__links button { min-height: 44px; font-size: 1rem; }
+.de-module .de-bow-nav { width: min(100%,1010px); border-radius: 2px; border-color: var(--de-line); box-shadow: none; }
+.de-module .de-bow-nav a { border-radius: 2px; }
+.de-module .de-bow-nav__link--wolf { --bow-nav-accent: #91dec9; }
+@media (max-width: 550px) {
+  .de-module .de-bow-nav { padding: 0.12rem; }
+  .de-module .de-bow-nav__links { display: grid; grid-template-columns: 1.45fr repeat(5,minmax(0,1fr)); gap: 0; }
+  .de-module .de-bow-nav__links a { padding-inline: 0.12rem; font-size: 0.9rem; }
+}

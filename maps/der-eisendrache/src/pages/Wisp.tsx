@@ -1,71 +1,93 @@
 import React from 'react';
-import { GuideChip, GuideHero } from '../../../../shared/ui/GuideLayout';
+import SafeCodeNote from '../components/SafeCodeNote';
+import quickRevive from '../assets/armory/quick-revive-phone-wisp.webp';
+import wheel from '../assets/armory/double-tap-car-wisp.webp';
+import box from '../assets/armory/double-tap-box-wisp.webp';
+import globe from '../assets/armory/globe-wisp.webp';
+import power from '../assets/armory/power-switch-phone-wisp.webp';
+import clock from '../assets/armory/church-clock-wisp.webp';
+import radio from '../assets/armory/church-radio-wisp.webp';
+import bridge from '../assets/armory/bridge-clock-wisp.webp';
 import '../styles/pages/Wisp.css';
 
-const WISP_VIDEO_URL = 'https://www.youtube.com/watch?v=NhDv6R5YPEs&t=109s';
-
-const wispLocations = [
-  ['Spawn / Quick Revive', 'Phone on the table in front of the Quick Revive side of spawn.'],
-  ['Spawn → Double Tap', 'Front wheel / tire of the broken car on the route toward Double Tap.'],
-  ['Above Double Tap', 'Cabinet / box in the room above Double Tap.'],
-  ['Samantha / Richtofen Rooms', 'Globe in the bedroom / study area past Samantha’s room.'],
-  ['Power Room', 'Phone in the Power Switch room.'],
-  ['Mission Control', 'Clock above / near the dragon in Mission Control.'],
-  ['Lower Mission Control', 'Radio / machinery object on the lower floor of Mission Control.'],
-  ['Courtyard / Clock Tower Route', 'Clock on the upstairs route out of the courtyard toward the Clock Tower.'],
+const locations = [
+  {
+    area: 'Spawn / Quick Revive',
+    object: 'Phone on the table in front of the Quick Revive side of spawn.',
+    photo: quickRevive,
+  },
+  {
+    area: 'Spawn → Double Tap',
+    object: 'Front wheel / tire of the broken car on the route toward Double Tap.',
+    photo: wheel,
+  },
+  { area: 'Above Double Tap', object: 'Cabinet / box in the room above Double Tap.', photo: box },
+  {
+    area: 'Samantha / Richtofen Rooms',
+    object: 'Globe in the bedroom / study area past Samantha’s room.',
+    photo: globe,
+  },
+  { area: 'Power Room', object: 'Phone in the Power Switch room.', photo: power },
+  { area: 'Mission Control', object: 'Clock above / near the dragon in Mission Control.', photo: clock },
+  {
+    area: 'Lower Mission Control',
+    object: 'Radio / machinery object on the lower floor of Mission Control.',
+    photo: radio,
+  },
+  {
+    area: 'Courtyard / Clock Tower Route',
+    object: 'Clock on the upstairs route out of the courtyard toward the Clock Tower.',
+    photo: bridge,
+  },
 ];
 
-const Wisp: React.FC = () => (
-  <div className="de-wisp-page">
-    <GuideHero
-      kicker="Teleporter Puzzle"
-      title="Wisp Cycles"
-      description="Prime the teleporter, find four active wisps, teleport to the past, then repeat once more later in the quest."
-    >
-      <GuideChip>8 possible objects</GuideChip>
-      <GuideChip>4 hits per cycle</GuideChip>
-      <GuideChip>2 cycles</GuideChip>
-    </GuideHero>
-
-    <section className="de-wisp-sheet">
-      <div className="de-wisp-section">
-        <h2>How the Cycle Works</h2>
-        <ol className="de-wisp-rules">
-          <li><strong>Prime:</strong> Shoot all six teleporter prongs with the base Wrath of the Ancients until they glow orange/gold.</li>
-          <li><strong>Swap:</strong> Use an upgraded bow to shoot the active wisp object.</li>
-          <li><strong>Hunt:</strong> The wisp moves after every hit. Find four total before the timer expires.</li>
-          <li><strong>Teleport:</strong> After the fourth hit, the teleporter turns purple. Send the team through together.</li>
-        </ol>
-        <p className="de-wisp-warning">If the cycle fails, wait for the next round and prime the teleporter again.</p>
-        <a className="de-wisp-timestamp" href={WISP_VIDEO_URL} target="_blank" rel="noreferrer">
-          <span>Video quick find</span>
-          <strong>1:49–2:30 · Wisp locations ↗</strong>
-        </a>
-      </div>
-
-      <div className="de-wisp-section">
-        <h2>8 Possible Wisp Objects</h2>
-        <div className="de-wisp-grid">
-          {wispLocations.map(([area, detail], index) => (
-            <div key={area} className="de-wisp-location">
-              <span>{index + 1}</span>
-              <div><strong>{area}</strong><small>{detail}</small></div>
-            </div>
+export default function Wisp() {
+  return (
+    <div className="de-wisp-page de-reference">
+      <header className="de-section-head">
+        <span className="de-caption">Teleporter Puzzle · 4 hits per cycle</span>
+        <h2>Wisp Cycles</h2>
+        <p>
+          Shoot all six teleporter prongs with the base Wrath of the Ancients until they glow orange/gold. Use an
+          upgraded bow to shoot the active wisp object.
+        </p>
+      </header>
+      <section className="de-wisp-atlas" aria-labelledby="de-wisp-objects">
+        <h3 id="de-wisp-objects">8 Possible Wisp Objects</h3>
+        <ul>
+          {locations.map(({ area, object, photo }) => (
+            <li key={area}>
+              <img src={photo} width="540" height="304" alt={photo === wheel ? 'The wreck on the snowy approach to Double Tap' : `Wisp location marked in ${area}`} loading="lazy" />
+              <strong>{area}</strong>
+              <span>{object}</span>
+            </li>
           ))}
-        </div>
-      </div>
-
-      <div className="de-wisp-trip-grid">
+        </ul>
+      </section>
+      <section className="de-cycle-notes">
+        <h3>How the Cycle Works</h3>
+        <p>
+          The wisp moves after every hit. Find four total before the timer expires. Each hit resets the roughly
+          two-minute timer. An object cannot repeat within one cycle. After the fourth hit, the teleporter turns
+          purple. Send the team through together.
+        </p>
+        <p className="de-wisp-warning">
+          Shoot only the sparking object. A wrong hit, a nearby Widow’s Wine grenade or ending the round can break
+          the cycle. Listen for the growl next round to retry.
+        </p>
+      </section>
+      <div className="de-wisp-trips">
         <section>
-          <h2>First Trip</h2>
+          <h3>First Trip</h3>
           <ul>
             <li>Collect the blue soul canister.</li>
             <li>Collect the small fuses.</li>
             <li>Memorize the three safe symbols top-to-bottom.</li>
           </ul>
+          <SafeCodeNote />
         </section>
         <section>
-          <h2>Second Trip</h2>
+          <h3>Second Trip</h3>
           <ul>
             <li>Repeat the six-prong + four-wisp cycle.</li>
             <li>Use the past-lab interaction to open the Keeper Stone case.</li>
@@ -73,20 +95,26 @@ const Wisp: React.FC = () => (
           </ul>
         </section>
       </div>
-
       <details className="de-wisp-video-reference">
         <summary>Watch the 1:49–2:30 wisp clip</summary>
         <div className="de-wisp-video">
           <iframe
+            loading="lazy"
             src="https://www.youtube.com/embed/NhDv6R5YPEs?start=109&end=150&rel=0&modestbranding=1"
             title="Der Eisendrache wisp location reference"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
           />
         </div>
+        <a
+          className="de-text-link"
+          href="https://www.youtube.com/watch?v=NhDv6R5YPEs&t=109s"
+          target="_blank"
+          rel="noreferrer"
+        >
+          1:49–2:30 · Wisp locations ↗
+        </a>
       </details>
-    </section>
-  </div>
-);
-
-export default Wisp;
+    </div>
+  );
+}

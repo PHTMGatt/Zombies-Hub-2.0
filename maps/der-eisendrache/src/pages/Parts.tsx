@@ -1,4 +1,5 @@
 import React from 'react';
+import part from '../assets/armory/panzer-ragnarok-part.webp';
 import '../styles/pages/Parts.css';
 
 const shieldZones = [
@@ -24,12 +25,11 @@ const ragnarokSteps = [
 ];
 
 const Parts: React.FC = () => (
-  <div className="de-parts-page">
-    <header className="de-sheet-header">
-      <span>Gear & Buildables</span>
-      <h2>Shield + Ragnarok DG-4</h2>
+  <div className="de-parts-page de-reference">
+    <header className="de-reference-banner"><div className="de-section-head">
+      <span className="de-caption">Gear &amp; Buildables</span><h2>Shield + Ragnarok DG-4</h2>
       <p>Grab the setup you need and get back to the Easter Egg. The Ragnaroks are required for boss entry; the Shield is worth building early.</p>
-    </header>
+    </div><figure><img src={part} alt="The glowing Ragnarok part dropped by the first Panzersoldat" width="640" height="360" /><figcaption>Ragnarok part · first Panzersoldat</figcaption></figure></header>
 
     <section className="de-gear-section">
       <div className="de-gear-section__title">

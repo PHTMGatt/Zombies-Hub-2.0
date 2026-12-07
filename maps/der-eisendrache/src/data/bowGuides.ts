@@ -14,7 +14,7 @@ export const bowGuides = {
       { title: 'Feed the Courtyard dragon', detail: 'Kill eight zombies one at a time beneath the dragon above the tunnel near Double Tap. Wait for each eating animation before making the next kill.' },
       { title: 'Feed the Mission Control dragon', detail: 'Repeat the eight single-feed kills at the dragon in the fireplace / Mission Control area by Speed Cola.' },
       { title: 'Feed the Undercroft dragon', detail: 'Repeat the process at the dragon in the Pyramid / Undercroft. The head crumbles when it is completely fed.' },
-      { title: 'Claim the bow', detail: 'After all three dragons crumble, go to the Family Crypt / Knight’s Tomb room above the Undercroft and take the Wrath of the Ancients from the altar.' },
+      { title: 'Claim the bow', reference: 'crypt', detail: 'After all three dragons crumble, go to the Family Crypt / Knight’s Tomb room above the Undercroft and take the Wrath of the Ancients from the altar.' },
     ],
     tips: ['A dragon only accepts one corpse at a time.', 'Start feeding dragons while opening the map so the base bow is ready early.'],
   },
@@ -31,7 +31,7 @@ export const bowGuides = {
     steps: [
       { title: 'Take the broken arrow', detail: 'Shoot the weather vane near the Death Ray with the base bow. Pick up the broken arrow that drops.' },
       { title: 'Ignite three distant bonfires', detail: 'Use fully charged arrows to light the bonfires on the cliff at the Rocket Platform, outside the Clock Tower, and on the mountain near the Rocket Test area.' },
-      { title: 'Run all five wall symbols', detail: 'Activate low gravity in the Undercroft and wall-run across all five glowing wind symbols without touching the floor.' },
+      { title: 'Run all five wall symbols', reference: 'wind', detail: 'Activate low gravity in the Undercroft and wall-run across all five glowing wind symbols without touching the floor.' },
       { title: 'Charge the three urns', detail: 'Feed zombie souls into the urns under the Clock Tower stairs, in the room above Double Tap near the workbench, and in the Rocket tunnel.' },
       { title: 'Electrify and re-shoot the bonfires', detail: 'Draw a charged shot beside each filled urn to electrify the arrow, then use that charged arrow on one bonfire. Each urn powers one shot.' },
       { title: 'Forge the arrow', detail: 'Return to the weather vane / electrical cloud and interact to receive the reforged Storm arrow.' },
@@ -52,7 +52,7 @@ export const bowGuides = {
     steps: [
       { title: 'Start the quest', detail: 'Shoot the glowing red symbol near the top of the Clock Tower spiral stairs with the base bow and collect the broken arrow.' },
       { title: 'Shoot the heated rock', detail: 'After the Rocket Test finishes, quickly shoot the glowing heated rock on the building at the Rocket Platform. This activates the ritual circles.' },
-      { title: 'Hit three circles while airborne', detail: 'Use the Wunderspheres and shoot each faded ritual circle while you are in the air: Clock Tower area, Death Ray area, and the route between spawn and Double Tap.' },
+      { title: 'Hit three circles while airborne', reference: 'circles', detail: 'Use the Wunderspheres and shoot each faded ritual circle while you are in the air: Clock Tower area, Death Ray area, and the route between spawn and Double Tap.' },
       { title: 'Charge every ritual circle', detail: 'Stand inside each lit circle and kill zombies until that circle erupts and finishes charging.' },
       { title: 'Read the fireplace symbol', detail: 'Return to the Clock Tower clockwork and interact to reveal the symbol that identifies the fireplace you must hit.' },
       { title: 'Route the flame to the fireplace', detail: 'From the active ritual circle, you have four total shots to move the volcanic rock to the matching fireplace. The first shot spawns the rock; make each later shot from the red-aura landing point and put the final shot into the fireplace. Interact with the fireplace when it lights.' },
@@ -74,7 +74,7 @@ export const bowGuides = {
     video: { id: '9xBsUQrpDag', start: 127, author: 'MrTLexify', link: 'https://www.youtube.com/@MrTLexify' },
     intro: 'A route-heavy upgrade with a fixed painting story order, a ghost-wolf escort, and one anti-gravity wall shot.',
     steps: [
-      { title: 'Activate the paintings in story order', detail: 'Interact with the four paintings in this order: King on throne with wolves → King on horseback holding a flag → mountain castle struck by lightning → slain king with his servant mourning him.' },
+      { title: 'Activate the paintings in story order', reference: 'paintings', detail: 'Interact with the four paintings in this order: King on throne with wolves → King on horseback holding a flag → mountain castle struck by lightning → slain king with his servant mourning him.' },
       { title: 'Take the broken arrow', detail: 'The wall / crypt in the Undercroft opens after the painting sequence. Collect the broken Wolf arrow inside.' },
       { title: 'Drop the wolf skull', detail: 'At the Rocket Test site, shoot the red flag high on the mountain to make the wolf skull fall.' },
       { title: 'Summon the ghost wolf', detail: 'Place the skull on the wolf skeleton near the Pyramid. Follow the ghost wolf when it begins moving.' },
@@ -100,7 +100,7 @@ export const bowGuides = {
     steps: [
       { title: 'Start the Void quest', detail: 'Shoot the purple glyph above the Gate Trap / Double Tap side with the base bow and collect the broken arrow.' },
       { title: 'Open the ritual tile', detail: 'In the Trophy Room / tunnel area, get a melee kill on the glowing purple tile while holding the bow, then activate the Keeper urn that opens.' },
-      { title: 'Collect all six skulls', detail: 'Search the six fixed skull areas: Mule Kick side, Double Tap side, Samantha’s room, the Upper Courtyard windowsill before the church, teleporter-room sink, and the truck bed at Rocket Test.' },
+      { title: 'Collect all six skulls', reference: 'skulls', detail: 'Search the six fixed skull areas: Mule Kick side, Double Tap side, Samantha’s room, the Upper Courtyard windowsill before the church, teleporter-room sink, and the truck bed at Rocket Test.' },
       { title: 'Feed six crawlers', detail: 'Return to the ritual urn, make six crawlers, and feed them into it. Listen carefully when the Keeper speaks its three-word name.' },
       { title: 'Translate the Keeper name', detail: 'Match each spoken word to the knight statues / symbols and memorize the translated three-symbol sequence.' },
       { title: 'Collect the matching runes', detail: 'Kill zombies until the correct three rune/glyph drops appear for the symbols you memorized.' },

@@ -7,6 +7,7 @@ import React from 'react';
 import SafeCodeNote from '../components/SafeCodeNote';
 import { deGuide } from './deGuide';
 import { bowGuides } from './bowGuides';
+import { altarRule, fireCircles, wolfPaintings } from './bowReferences';
 
 /*
  * My Brother's Keeper as guide steps. Facts come from the existing Der Eisendrache data (deGuide.ts
@@ -19,7 +20,7 @@ const TONE = {
   base: '#d8edff',
   storm: '#59bfff',
   fire: '#ff9853',
-  wolf: '#a7d7ff',
+  wolf: '#79dcca',
   void: '#b58cff',
 };
 
@@ -86,16 +87,8 @@ const deGuideSteps = [
             links: [{ to: `${BASE}/bows/fire`, label: 'Fire Bow page', tone: TONE.fire }],
             refs: [
               { type: 'facts', items: [{ k: 'Start', v: bowGuides.fire.start }, { k: 'Difficulty', v: bowGuides.fire.difficulty }] },
-              { type: 'facts', label: 'Circle → Wundersphere to use', items: [
-                { k: 'Death Ray circle', v: 'Courtyard sphere', tone: TONE.fire },
-                { k: 'Clock Tower circle', v: 'Double Tap sphere', tone: TONE.fire },
-                { k: 'Double Tap circle', v: 'Rocket Test sphere', tone: TONE.fire },
-              ] },
-              { type: 'facts', label: 'Lit circle → fireplace', items: [
-                { k: 'Death Ray circle', v: 'Church fireplace', tone: TONE.fire },
-                { k: 'Clock Tower circle', v: 'Near Wonderfizz, outside Samantha’s room', tone: TONE.fire },
-                { k: 'Double Tap circle', v: 'Inside Samantha’s room', tone: TONE.fire },
-              ] },
+              { type: 'facts', label: 'Circle → Wundersphere to use', items: fireCircles.map(({ circle, sphere }) => ({ k: circle, v: sphere, tone: TONE.fire })) },
+              { type: 'facts', label: 'Lit circle → fireplace', items: fireCircles.map(({ circle, fireplace }) => ({ k: circle, v: fireplace, tone: TONE.fire })) },
               { type: 'warning', text: 'Four shots total to land the rock in the fireplace.' },
               { type: 'list', items: stepTitles('fire') },
             ],
@@ -106,7 +99,7 @@ const deGuideSteps = [
             links: [{ to: `${BASE}/bows/wolf`, label: 'Wolf Bow page', tone: TONE.wolf }],
             refs: [
               { type: 'facts', items: [{ k: 'Start', v: bowGuides.wolf.start }, { k: 'Difficulty', v: bowGuides.wolf.difficulty }] },
-              { type: 'sequence', label: 'Painting order (positions vary, order doesn’t)', items: ['King on throne with wolves', 'King on horseback with flag', 'Castle struck by lightning', 'Slain king, servant mourning'] },
+              { type: 'sequence', label: 'Painting order (positions vary, order doesn’t)', items: wolfPaintings },
               // 2026-12-07, docs/sources/der-eisendrache.md (Missing from the guide)
               { type: 'chips', label: 'Wolf dig sites · about 10 kills each', items: ['Upper Courtyard', 'Outside spawn before the Gate Trap', 'Undercroft by the Pack-a-Punch spot'] },
               { type: 'list', items: stepTitles('wolf').slice(1) },
@@ -134,7 +127,7 @@ const deGuideSteps = [
     // Troubleshooting and the bow page link follow the selected tab (tab.problems / tab.links).
     problems: ['Only tick the bows you need; mark the step done when your lobby’s requirement is met.',
       // 2026-12-07, docs/sources/der-eisendrache.md (Missing from the guide)
-      'Every altar wants 20 kills, and only your own kills count.'],
+      altarRule],
     video: video('00:48', 'Watch the Storm Bow route'),
   },
   {

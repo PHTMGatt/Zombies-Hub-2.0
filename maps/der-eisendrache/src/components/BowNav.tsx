@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import '../styles/components/BowNav.css';
 
 const bows = [
@@ -13,22 +13,25 @@ const bows = [
 
 const BASE = '/maps/der-eisendrache/bows';
 
-const BowNav: React.FC = () => (
-  <nav className="de-bow-nav" aria-label="Der Eisendrache bow selection">
-    <span className="de-bow-nav__label">Bow Path</span>
-    <div className="de-bow-nav__links">
-      {bows.map(({ path, label, accent }) => (
-        <NavLink
-          key={label}
-          to={path ? `${BASE}/${path}` : BASE}
-          end={!path}
-          className={({ isActive }) => `de-bow-nav__link de-bow-nav__link--${accent}${isActive ? ' is-active' : ''}`}
-        >
-          {label}
-        </NavLink>
-      ))}
-    </div>
-  </nav>
-);
+const BowNav: React.FC = () => {
+  const { search } = useLocation();
+  return (
+    <nav className="de-bow-nav" aria-label="Der Eisendrache bow selection">
+      <span className="de-bow-nav__label">Bow Path</span>
+      <div className="de-bow-nav__links">
+        {bows.map(({ path, label, accent }) => (
+          <NavLink
+            key={label}
+            to={{ pathname: path ? `${BASE}/${path}` : BASE, search }}
+            end={!path}
+            className={({ isActive }) => `de-bow-nav__link de-bow-nav__link--${accent}${isActive ? ' is-active' : ''}`}
+          >
+            {label}
+          </NavLink>
+        ))}
+      </div>
+    </nav>
+  );
+};
 
 export default BowNav;

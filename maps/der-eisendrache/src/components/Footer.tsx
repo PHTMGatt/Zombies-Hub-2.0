@@ -8,6 +8,7 @@ const Footer: React.FC = () => (
       <strong>Der Eisendrache</strong>
       <span aria-hidden="true">•</span>
       <span>My Brother’s Keeper</span>
+      <div className="de-footer__credits">Bow renders and paintings via <a href="https://callofduty.fandom.com/wiki/Wrath_of_the_Ancients" target="_blank" rel="noreferrer">Call of Duty Wiki</a> · Gameplay via <a href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">COD Zombies Guides</a></div>
     </div>
   </footer>
 );

@@ -1,13 +1,14 @@
 import React from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useMatch } from 'react-router-dom';
 import BowNav from '../../components/BowNav';
 import '../../styles/pages/Bows.css';
 
-const Bows: React.FC = () => (
-  <div className="bows-page">
-    <BowNav />
-    <Outlet />
-  </div>
-);
-
-export default Bows;
+export default function Bows() {
+  const overview = useMatch('/maps/der-eisendrache/bows');
+  return (
+    <div className="bows-page">
+      {!overview && <BowNav />}
+      <Outlet />
+    </div>
+  );
+}
