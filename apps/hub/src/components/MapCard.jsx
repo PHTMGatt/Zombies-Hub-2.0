@@ -30,7 +30,7 @@ export default function MapCard({ map, isPreview = true, disableLink = false, to
   const { src, alternate, focus } = mapArtwork(map);
   const game = map.videoEditions ? map.videoEditions.map(edition => edition.game.replace('Black Ops ', '')).join(' / ') : null;
   const gameLabel = game ? 'Black Ops ' + game : map.game;
-  const dlcLabel = game ? 'Original & Zombies Chronicles' : map.dlc;
+  const dlcLabel = game ? map.dlc + ' · Chronicles' : map.dlc;
   const original = map.editions?.find(edition => edition.game === 'Black Ops 2');
   const activeArt = originalPreview && original ? mapArtwork(original).src : hover && (map.videoEditions?.at(-1).layoutImage ?? alternate);
   useEffect(() => {

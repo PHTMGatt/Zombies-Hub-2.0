@@ -64,3 +64,5 @@
   .origins-guide__inner {grid-template-columns:minmax(0,1fr);}
   .origins-field-notes__photo {min-height:9rem;}
 }
+
+.quest-sequence .origins-horde-count { margin-top: .15rem; color: #dfc49f; font-weight: 650; }

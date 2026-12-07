@@ -16,11 +16,14 @@ export default function MainGuide() {
         <PlateHeading id="quest-heading">Main quest</PlateHeading>
         <ol className="quest-sequence" aria-label="Little Lost Girl">
           {originsGuide.map((step, i) => {
-            const timing = originsStepDetails[i].refs?.find(ref => ref.label === 'Timing');
+            const detail = originsStepDetails.find(item => item.id === step.id);
+            const timing = detail?.refs?.find(ref => ref.label === 'Timing');
+            const horde = step.id === 'unleash-horde' && detail?.refs?.find(ref => ref.type === 'facts')?.items[0];
             return <li id={step.id} key={step.id}>
               <span className="quest-index" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
               <h3 aria-label={`Step ${i + 1}: ${step.title}`}>{step.title}</h3>
               <div><p>{step.goal}</p>
+                {horde && <p className="origins-horde-count">{horde.v}.</p>}
                 {timing && <details><summary>Solo timing &amp; retries</summary>
                   <dl>{timing.items.map(item => <div key={item.k}><dt>{item.k}</dt><dd>{item.v}</dd></div>)}</dl>
                 </details>}

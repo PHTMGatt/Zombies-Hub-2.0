@@ -98,6 +98,12 @@ export async function captureSegments(page, route) {
   } else {
     await visitTabs();
   }
+  const wispLocations = page.getByRole('group', { name: 'Wisp location', exact: true }).getByRole('button');
+  for (const button of await wispLocations.all()) {
+    await button.click();
+    await button.and(page.locator('[aria-pressed="true"]')).waitFor();
+    await collect();
+  }
   const secrets = page.getByRole('combobox', { name: 'Map secret', exact: true });
   if (await secrets.count()) {
     for (const id of await secrets.locator('option').evaluateAll(options => options.map(option => option.value))) {

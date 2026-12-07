@@ -297,3 +297,5 @@
   .egg-screening__credits div { gap: .4rem; border: 0; }
 }
 .egg-screening .egg-film__play img { object-fit: contain; }
+.egg-film figcaption { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .2rem .65rem; }
+.egg-film figcaption a { display: inline-flex; align-items: center; min-height: 44px; color: #daebef; text-underline-offset: .2em; }

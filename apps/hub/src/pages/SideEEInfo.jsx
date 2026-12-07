@@ -77,7 +77,7 @@ export default function SideEEInfo() {
   return (
     <div className="side-ee-info-page">
       <div className={`side-ee-info${reference ? ' side-reference' : ''}`} data-map={mapKey}>
-        <div className="side-ee-info__header" style={{ backgroundImage: `url(${meta.artwork.src})`, backgroundPosition: meta.artwork.focus }}>
+        <div className="side-ee-info__header" style={{ backgroundImage: `url(${meta.artwork.src})`, backgroundPosition: meta.artwork.bannerFocus ?? meta.artwork.focus }}>
           <h1 className="side-ee-info__title">{meta.label}</h1>
         </div>
 

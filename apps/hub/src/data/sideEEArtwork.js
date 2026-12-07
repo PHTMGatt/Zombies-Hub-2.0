@@ -11,7 +11,7 @@ export default {
   gk: art('gorod-krovi'),
   de: art('der-eisendrache'),
   soe: art('shadows-of-evil'),
-  mob: art('mob-of-the-dead', 'Black Ops 2'),
+  mob: { ...art('mob-of-the-dead', 'Black Ops 2'), bannerFocus: 'center 20%' },
   zns: art('zetsubou-no-shima'),
   rev: art('revelations'),
 };

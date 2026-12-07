@@ -23,7 +23,7 @@
       "Zombies field guide",
       "Main quests, side Easter eggs and speed runs.",
       "Browse maps",
-      "Map guides",
+      "Full guides",
       "All maps"
     ],
     "reason": "The homepage now leads with the map guides, the map index and the two quest catalogs.",
@@ -3416,5 +3416,72 @@
     "layer": "data",
     "reason": "source correction 2026-12-07: kino-der-toten.md#Missing-1 (wiki and Moonblast: the tower radio is shot or blown up; only the BO3 Monty radio uses Use). Replaced by \"Top of the tower seen from the alley by Double Tap Root Beer (shoot it)\".",
     "spec": "docs/sources/kino-der-toten.md (Missing from the guide, bullet 1; Radios section [S1 §Radios] [S5 05:49] [S5 06:19])"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/"
+    ],
+    "texts": [
+      "maps indexed",
+      "19",
+      "main EE maps"
+    ],
+    "replacedBy": [
+      "map releases",
+      "quest entries",
+      "Full guides"
+    ],
+    "reason": "Homepage counts distinguish game releases from distinct quest destinations.",
+    "spec": "Bryen’s December 7 Hub card and count directive"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/allmaps"
+    ],
+    "texts": [
+      "Map archive",
+      "BO1",
+      "Main EE",
+      "BO2",
+      "BO3"
+    ],
+    "replacedBy": [
+      "All Zombies Maps",
+      "Black Ops 1",
+      "Black Ops 2",
+      "Black Ops 3",
+      "Full guide"
+    ],
+    "reason": "Release names are spelled out. Badges now match the destination.",
+    "spec": "Bryen’s December 7 Hub card and count directive"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/easter-eggs"
+    ],
+    "texts": [
+      "Main quests",
+      "Easter Egg Maps",
+      "19",
+      "quest-enabled maps",
+      "BO1",
+      "5",
+      "DLC 4 – Apocalypse",
+      "10",
+      "BO3"
+    ],
+    "replacedBy": [
+      "Main Easter Eggs",
+      "Full guides",
+      "Video guides",
+      "Map info",
+      "BO2 original",
+      "Origins"
+    ],
+    "reason": "Entries are grouped by destination. The original Origins edition links separately. DLC release details remain in the map catalog.",
+    "spec": "Bryen’s December 7 Hub card and count directive"
   }
 ]

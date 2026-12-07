@@ -89,7 +89,7 @@ export default function EasterEggGuide() {
       </header>
 
       <div className="egg-guide__layout">
-        <GuideFilm key={requestedSlug} title={guide.title} author={guide.author} artwork={mapArtwork(variant).src} embedUrl={embedUrl} />
+        <GuideFilm key={requestedSlug} title={guide.title} author={guide.author} watchUrl={guide.videoUrl} artwork={mapArtwork(variant).src} embedUrl={embedUrl} />
         <aside className="egg-guide__sidebar">
           <p className="egg-screening__brief">{guide.description}</p>
           <dl className="egg-screening__credits">
