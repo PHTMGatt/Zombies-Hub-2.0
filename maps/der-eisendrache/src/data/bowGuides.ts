@@ -30,7 +30,7 @@ export const bowGuides = {
     intro: 'The fastest and most forgiving upgrade path. Excellent for the main quest and crowd control.',
     steps: [
       { title: 'Take the broken arrow', detail: 'Shoot the weather vane near the Death Ray with the base bow. Pick up the broken arrow that drops.' },
-      { title: 'Ignite three distant bonfires', detail: 'Use fully charged arrows to light the bonfires overlooking the village/spawn, outside the Clock Tower, and on the mountain near the Rocket Test area.' },
+      { title: 'Ignite three distant bonfires', detail: 'Use fully charged arrows to light the bonfires on the cliff at the Rocket Platform, outside the Clock Tower, and on the mountain near the Rocket Test area.' },
       { title: 'Run all five wall symbols', detail: 'Activate low gravity in the Undercroft and wall-run across all five glowing wind symbols without touching the floor.' },
       { title: 'Charge the three urns', detail: 'Feed zombie souls into the urns under the Clock Tower stairs, in the room above Double Tap near the workbench, and in the Rocket tunnel.' },
       { title: 'Electrify and re-shoot the bonfires', detail: 'Draw a charged shot beside each filled urn to electrify the arrow, then use that charged arrow on one bonfire. Each urn powers one shot.' },
@@ -59,7 +59,9 @@ export const bowGuides = {
       { title: 'Collect the reforged arrow', detail: 'Return to the Death Ray / floating fire interaction and complete the final fire step to receive the reforged arrow.' },
       { title: 'Finish at the Pyramid', detail: 'Place the forged arrow into the Fire altar, feed zombie souls, insert the base bow, and collect the upgraded Fire Bow.' },
     ],
-    tips: ['Practice the Wundersphere circle shots before attempting a speed run.', 'The fireplace route allows four total shots — plan the landing points before firing.'],
+    tips: ['Practice the Wundersphere circle shots before attempting a speed run.', 'The fireplace route allows four total shots — plan the landing points before firing.',
+      // 2026-12-07, docs/sources/der-eisendrache.md (Missing from the guide)
+      'Each lit circle needs about 10 kills, any weapon.', 'Land the rock in three shots or fewer for a Max Ammo.'],
   },
   wolf: {
     id: 'wolf',
@@ -81,7 +83,9 @@ export const bowGuides = {
       { title: 'Take the reforged arrow', detail: 'A platform appears. Reach it and interact with the skeleton to receive the reforged Wolf arrow.' },
       { title: 'Finish at the Pyramid', detail: 'Place the arrow into the Wolf altar, feed zombie souls, insert the base bow, and take the upgraded Wolf Bow.' },
     ],
-    tips: ['The painting positions can vary; the story order does not.', 'Keep the last zombie controlled before the anti-gravity wall shot.'],
+    tips: ['The painting positions can vary; the story order does not.', 'Keep the last zombie controlled before the anti-gravity wall shot.',
+      // 2026-12-07, docs/sources/der-eisendrache.md (Missing from the guide)
+      'The wall symbol may take more than one hit; MrTLexify lands two shots in one airborne pass.'],
   },
   void: {
     id: 'void',
@@ -96,7 +100,7 @@ export const bowGuides = {
     steps: [
       { title: 'Start the Void quest', detail: 'Shoot the purple glyph above the Gate Trap / Double Tap side with the base bow and collect the broken arrow.' },
       { title: 'Open the ritual tile', detail: 'In the Trophy Room / tunnel area, get a melee kill on the glowing purple tile while holding the bow, then activate the Keeper urn that opens.' },
-      { title: 'Collect all six skulls', detail: 'Search the six fixed skull areas: Mule Kick side, Double Tap side, Samantha’s room, upper Trophy/field window area, teleporter-room sink, and the truck bed at Rocket Test.' },
+      { title: 'Collect all six skulls', detail: 'Search the six fixed skull areas: Mule Kick side, Double Tap side, Samantha’s room, the Upper Courtyard windowsill before the church, teleporter-room sink, and the truck bed at Rocket Test.' },
       { title: 'Feed six crawlers', detail: 'Return to the ritual urn, make six crawlers, and feed them into it. Listen carefully when the Keeper speaks its three-word name.' },
       { title: 'Translate the Keeper name', detail: 'Match each spoken word to the knight statues / symbols and memorize the translated three-symbol sequence.' },
       { title: 'Collect the matching runes', detail: 'Kill zombies until the correct three rune/glyph drops appear for the symbols you memorized.' },

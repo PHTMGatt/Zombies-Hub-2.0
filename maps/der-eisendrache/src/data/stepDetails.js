@@ -75,7 +75,7 @@ const deGuideSteps = [
             links: [{ to: `${BASE}/bows/electric`, label: 'Storm Bow page', tone: TONE.storm }],
             refs: [
               { type: 'facts', items: [{ k: 'Start', v: bowGuides.storm.start }, { k: 'Difficulty', v: bowGuides.storm.difficulty }] },
-              { type: 'chips', label: 'Bonfires (charged shots)', items: ['Overlooking village / spawn', 'Outside the Clock Tower', 'Mountain near Rocket Test'] },
+              { type: 'chips', label: 'Bonfires (charged shots)', items: ['Cliff at the Rocket Platform', 'Outside the Clock Tower', 'Mountain near Rocket Test'] },
               { type: 'chips', label: 'Urns (souls)', items: ['Under the Clock Tower stairs', 'Above Double Tap by the workbench', 'Rocket tunnel'] },
               { type: 'list', items: stepTitles('storm') },
             ],
@@ -107,6 +107,8 @@ const deGuideSteps = [
             refs: [
               { type: 'facts', items: [{ k: 'Start', v: bowGuides.wolf.start }, { k: 'Difficulty', v: bowGuides.wolf.difficulty }] },
               { type: 'sequence', label: 'Painting order (positions vary, order doesn’t)', items: ['King on throne with wolves', 'King on horseback with flag', 'Castle struck by lightning', 'Slain king, servant mourning'] },
+              // 2026-12-07, docs/sources/der-eisendrache.md (Missing from the guide)
+              { type: 'chips', label: 'Wolf dig sites · about 10 kills each', items: ['Upper Courtyard', 'Outside spawn before the Gate Trap', 'Undercroft by the Pack-a-Punch spot'] },
               { type: 'list', items: stepTitles('wolf').slice(1) },
             ],
           },
@@ -116,7 +118,7 @@ const deGuideSteps = [
             links: [{ to: `${BASE}/bows/void`, label: 'Void Bow page', tone: TONE.void }],
             refs: [
               { type: 'facts', items: [{ k: 'Start', v: bowGuides.void.start }, { k: 'Difficulty', v: bowGuides.void.difficulty }] },
-              { type: 'chips', label: '6 skulls', items: ['Mule Kick side', 'Double Tap side', 'Samantha’s room', 'Upper Trophy / field window', 'Teleporter-room sink', 'Truck bed at Rocket Test'] },
+              { type: 'chips', label: '6 skulls', items: ['Mule Kick side', 'Double Tap side', 'Samantha’s room', 'Upper Courtyard windowsill, before the church', 'Teleporter-room sink', 'Truck bed at Rocket Test'] },
               { type: 'facts', items: [{ k: 'Success cue', v: '“That is my name.”' }] },
               { type: 'list', items: stepTitles('void') },
             ],
@@ -130,7 +132,9 @@ const deGuideSteps = [
       'Finish the required upgrade before starting the wisp cycle — the wisps are shot with an upgraded bow.',
     ],
     // Troubleshooting and the bow page link follow the selected tab (tab.problems / tab.links).
-    problems: ['Only tick the bows you need; mark the step done when your lobby’s requirement is met.'],
+    problems: ['Only tick the bows you need; mark the step done when your lobby’s requirement is met.',
+      // 2026-12-07, docs/sources/der-eisendrache.md (Missing from the guide)
+      'Every altar wants 20 kills, and only your own kills count.'],
     video: video('00:48', 'Watch the Storm Bow route'),
   },
   {
@@ -164,12 +168,19 @@ const deGuideSteps = [
     refs: [
       { type: 'sequence', items: ['Base bow → 6 prongs', 'Upgraded bow → 4 wisps', 'Purple teleporter · everyone'] },
       { type: 'list', label: '8 possible wisp objects', items: wispObjects },
+      // 2026-12-07, docs/sources/der-eisendrache.md (Missing from the guide)
+      { type: 'facts', label: 'Wisp rules', items: [
+        { k: 'Timer (SBZ)', v: 'About two minutes per wisp; every hit resets it' },
+        { k: 'Instant fail', v: 'Too slow, a shot on an object that isn’t sparking, a base bow, the round ending, or a Widow’s Wine grenade near a wisp' },
+      ] },
     ],
     checklist: ['6 prongs primed', '4 wisps hit', 'Teleported'],
     how: howFrom('first-wisps', ['Prime all six teleporter prongs', 'Shoot four wisps', 'Travel together']),
     problems: [
       'Only one wisp is active at a time, and it moves after every hit.',
       'If the cycle fails, wait for the next round and prime the teleporter again.',
+      // 2026-12-07, docs/sources/der-eisendrache.md (Missing from the guide)
+      'Prongs: use uncharged shots. SBZ says a charged shot doesn’t register.',
     ],
     video: { url: 'https://www.youtube.com/watch?v=NhDv6R5YPEs&t=109s', label: 'Watch the wisp locations (1:49)' },
   },
@@ -251,6 +262,8 @@ const deGuideSteps = [
       'Hellhound kills and arrow melee do not count for the circles.',
       'Hellhounds spawn nonstop once the ghost Keeper is out.',
       'Ranked solo: every circle wants your one upgraded bow.',
+      // 2026-12-07, docs/sources/der-eisendrache.md (Missing from the guide)
+      'SBZ: about 40 kills per circle.',
     ],
     video: video('03:59'),
   },
@@ -277,7 +290,9 @@ const deGuideSteps = [
     ],
     checklist: ['Keeper phase 1', 'Keeper phase 2', 'Keeper phase 3'],
     how: deGuide.bossFight.map((item) => `${item.title}: ${item.detail}`),
-    problems: ['Recharge the Ragnaroks during every Panzer wave.', 'Hellhounds join from the second damage phase; keep the arena controlled.'],
+    problems: ['Recharge the Ragnaroks during every Panzer wave.', 'Hellhounds join from the second damage phase; keep the arena controlled.',
+      // 2026-12-07, docs/sources/der-eisendrache.md (Missing from the guide)
+      'Pick your Ragnarok back up after every plant, or it won’t recharge.'],
     video: video('05:22'),
   },
   {

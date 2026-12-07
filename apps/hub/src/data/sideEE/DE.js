@@ -11,6 +11,8 @@
 //   plunger:  codzombiesguides.com/side-quests/black-ops-3/der-eisendrache/plunger-melee-weapon/ ; mmmrkennedy ; margwa.net ; zombiescodex
 //   gobblegum: codzombiesguides free-mega-gobblegum ; mmmrkennedy ; margwa.net ; zombiescodex
 //   song:     mmmrkennedy ; margwa.net ; zombiescodex
+// 2026-12-07: Ragnarok part 1 re-drop and part 2 spot, shield parts, skeleton zombies, disco and the two extra songs come
+// from docs/sources/der-eisendrache.md (two sources each, or one timestamped video with nothing against it).
 export const deSteps = [
   {
     id: 'ragnarok',
@@ -21,11 +23,11 @@ export const deSteps = [
       label: 'Parts',
       items: [
         { k: '1', v: 'Dropped by the first Panzersoldat you kill' },
-        { k: '2', v: 'Turn on the Death Ray: the part glows in the sky above spawn or above the Death Ray platform. Wundersphere into it and grab it mid-air' },
+        { k: '2', v: 'Turn on the Death Ray: the part glows in the sky above the Bastion, in one of two spots. Grab it mid-air from the Upper Courtyard or Lower Courtyard (above Double Tap) Wundersphere' },
         { k: '3', v: 'During a rocket test, flip the lever at the rocket, then the lever beside the teleporter once all 3 lights are green. The part appears in the teleporter' },
       ],
     }],
-    problems: ['Part 2 despawns if you are too slow.'],
+    problems: ['Part 2 despawns if you are too slow.', 'Part 1 vanished? The next Panzersoldat drops it again.'],
   },
   {
     id: 'panzer-helmet',
@@ -78,6 +80,31 @@ export const deSteps = [
     id: 'mega-gum',
     title: 'Free Mega GobbleGum',
     goal: 'Take the plant from the cabinet right of the Teleporter Room door. During the main quest’s time travel, put it back on the same cabinet. Claim the grown plant when you return.',
+  },
+  {
+    id: 'shield',
+    title: 'Shield parts',
+    goal: 'Three parts, each in one of three spots: near the first dragon, around the Clock Tower / courtyard, and in the Undercroft (reached during low gravity). Small tanks on the floor refill one shield shot.',
+  },
+  {
+    id: 'skeletons',
+    title: 'Skeleton zombies',
+    goal: 'With the In Plain Sight GobbleGum active, shoot three invisible skulls with the bow: Double Tap ledge, Mule Kick ledge, Upper Courtyard above the church door. The stacked skulls on the church chair turn it off.',
+  },
+  {
+    id: 'disco',
+    title: 'Disco',
+    goal: 'In the church, shoot the Moon globe, then the small rocket when it sits next to it.',
+  },
+  {
+    id: 'song-lullaby',
+    title: 'Song: “Samantha’s Lullaby”',
+    goal: 'Use the music box on Samantha’s bedside table.',
+  },
+  {
+    id: 'song-dies-irae',
+    title: 'Song: “Dies Irae”',
+    goal: 'Use three gramophones: Samantha’s shelf · the control-room chair · the pyramid room, facing the crypt stairs.',
   },
   {
     id: 'song',

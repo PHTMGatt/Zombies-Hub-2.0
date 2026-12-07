@@ -209,23 +209,25 @@ The raw folder also holds `wiki-keeper-protector.txt`, fetched by mistake (a Rev
 - Second gondola: two grenades [S17 02:45]; apps/hub/src/data/sideEE/DE.js:61 says one grenade at the departing gondola.
 
 ## Missing from the guide
-- deGuide.ts:91 and stepDetails.js:194 put the key card "at the terminal" after the coils; the wiki and SBZ use it on the past-lab computer. [S1 §Step 6: Retrieving the MPD from Moon] [S17 16:56]
-- deGuide.ts:103 says take the Vril Generator from the pod wreckage; wiki says it sits by the rocket debris, away from the electrified pod. [S1 §Step 5: Sabotage]
-- deGuide.ts:46 / stepDetails.js:165 say "six prongs"; no source here gives a count. Sources do say use uncharged shots. [S1 §Step 1: Shooting the Beacons] [S17 11:34]
-- deGuide.ts:50: the wisp fail rules (empty object, round end, Widow's Wine, base bow) and the per-wisp timer are missing. [S17 11:40] [S17 11:51] [S17 14:22]
-- deGuide.ts:212 says the third successful stun ends the fight; wiki says each Keeper phase may need several stuns. [S1 §Phase 1] [S9 17:09]
-- Ragnarok must be picked up after each plant to recharge: not in deGuide.ts:184-215. [S9 18:00]
-- DE.js:24 says part 2 can float above spawn; sources put both spots above the Bastion. [S8 §Part Locations (Der Eisendrache)] [S17 00:52]
-- DE.js:28 "Part 2 despawns" has no source here; the wiki instead says a lost Panzer part drops again from the next Panzer. [S8 §Part Locations (Der Eisendrache)]
-- bowGuides.ts:77 (Wolf flag): wiki says hit the base of the flag, not the cloth. [S6 §How to Obtain]
-- bowGuides.ts:80 (Wolf wall shot): it may take several hits; Lexify needs two shots in one airborne pass. [S6 §How to Obtain] [S16 03:19]
-- bowGuides.ts:79 (Wolf dig spots): no locations or kill count (about 10). [S6 §How to Obtain] [S14 03:20]
-- stepDetails.js:119 (Void skulls) "Upper Trophy / field window": sources place that skull on an Upper Courtyard windowsill before the church. [S7 §How to Obtain] [S15 01:20]
-- stepDetails.js:78 (Storm bonfires) "Overlooking village / spawn": sources describe a turret near the Clock Tower, a ridge over the Rocket Test and the Rocket Platform cliff. [S4 §How to Obtain] [S17 05:23]
-- Altar kill count (20 per bow) and "only your own kills count" are missing from bowGuides.ts:38/60/82/104. [S4 §How to Obtain] [S13 06:38] [S16 02:03]
-- Fire: three-or-fewer shots gives a Max Ammo; ring kills about 10. Not in bowGuides.ts:56-58. [S5 §How to Obtain] [S13 03:33]
-- Keeper circle kill count (SBZ about 40) and Hellhounds starting after the coils (SBZ) are not in the guide. [S17 16:35] [S17 15:20]
-- Side eggs missing from DE.js: shield part spawns, skeleton zombies, disco, Dies Irae and Samantha's Lullaby songs, Panzer-part re-drop. [S17 01:08] [S17 04:23] [S2 §Musical Easter Eggs] [S8 §Part Locations (Der Eisendrache)]
+- deGuide.ts:91 and stepDetails.js:194 put the key card "at the terminal" after the coils; the wiki and SBZ use it on the past-lab computer. [S1 §Step 6: Retrieving the MPD from Moon] [S17 16:56] Not applied: key card use is under Conflicts.
+- deGuide.ts:103 says take the Vril Generator from the pod wreckage; wiki says it sits by the rocket debris, away from the electrified pod. [S1 §Step 5: Sabotage] Not applied: the Vril Generator spot is under Conflicts.
+- deGuide.ts:46 / stepDetails.js:165 say "six prongs"; no source here gives a count. Sources do say use uncharged shots. [S1 §Step 1: Shooting the Beacons] [S17 11:34] **Applied 2026-12-07** (uncharged shots; the prong count is unsupported, not shown wrong, so it stays).
+- deGuide.ts:50: the wisp fail rules (empty object, round end, Widow's Wine, base bow) and the per-wisp timer are missing. [S17 11:40] [S17 11:51] [S17 14:22] **Applied 2026-12-07.**
+- deGuide.ts:212 says the third successful stun ends the fight; wiki says each Keeper phase may need several stuns. [S1 §Phase 1] [S9 17:09] Not applied: stuns per phase are under Conflicts.
+- Ragnarok must be picked up after each plant to recharge: not in deGuide.ts:184-215. [S9 18:00] **Applied 2026-12-07.**
+- DE.js:24 says part 2 can float above spawn; sources put both spots above the Bastion. [S8 §Part Locations (Der Eisendrache)] [S17 00:52] **Applied 2026-12-07.**
+- DE.js:28 "Part 2 despawns" has no source here; the wiki instead says a lost Panzer part drops again from the next Panzer. [S8 §Part Locations (Der Eisendrache)] **Applied 2026-12-07** (re-drop, with [S17 01:02] from Ragnarok DG-4 above); "Part 2 despawns" is unsupported, not shown wrong, so it stays.
+- bowGuides.ts:77 (Wolf flag): wiki says hit the base of the flag, not the cloth. [S6 §How to Obtain] Not applied: one source only (the wiki).
+- bowGuides.ts:80 (Wolf wall shot): it may take several hits; Lexify needs two shots in one airborne pass. [S6 §How to Obtain] [S16 03:19] **Applied 2026-12-07.**
+- bowGuides.ts:79 (Wolf dig spots): no locations or kill count (about 10). [S6 §How to Obtain] [S14 03:20] **Applied 2026-12-07.**
+- stepDetails.js:119 (Void skulls) "Upper Trophy / field window": sources place that skull on an Upper Courtyard windowsill before the church. [S7 §How to Obtain] [S15 01:20] **Applied 2026-12-07.**
+- stepDetails.js:78 (Storm bonfires) "Overlooking village / spawn": sources describe a turret near the Clock Tower, a ridge over the Rocket Test and the Rocket Platform cliff. [S4 §How to Obtain] [S17 05:23] **Applied 2026-12-07.**
+- Altar kill count (20 per bow) and "only your own kills count" are missing from bowGuides.ts:38/60/82/104. [S4 §How to Obtain] [S13 06:38] [S16 02:03] **Applied 2026-12-07.**
+- Fire: three-or-fewer shots gives a Max Ammo; ring kills about 10. Not in bowGuides.ts:56-58. [S5 §How to Obtain] [S13 03:33] **Applied 2026-12-07.**
+- Keeper circle kill count (SBZ about 40) and Hellhounds starting after the coils (SBZ) are not in the guide. [S17 16:35] [S17 15:20] **Applied 2026-12-07** (40 kills only; the Hellhound start differs from the wiki, so it stays out).
+- Side eggs missing from DE.js: shield part spawns, skeleton zombies, disco, Dies Irae and Samantha's Lullaby songs, Panzer-part re-drop. [S17 01:08] [S17 04:23] [S2 §Musical Easter Eggs] [S8 §Part Locations (Der Eisendrache)] **Applied 2026-12-07.**
 
 ## Guide changes
-- Not yet applied (this sheet is research only; guide files were not edited).
+- 2026-12-07: `maps/der-eisendrache/src/data/stepDetails.js`: Storm bonfire chip now the Rocket Platform cliff (#13) and Void skull chip the Upper Courtyard windowsill (#12), old chips in `scripts/fixtures/approved-removals.json`; Wolf dig-site chips (#11); altar 20 kills, own kills only (#14); uncharged prong shots (#3); Wisp rules facts, timer and instant fails (#4); about 40 kills per Keeper circle (#16); pick the Ragnarok back up (#6).
+- 2026-12-07: `maps/der-eisendrache/src/data/bowGuides.ts`: Storm bonfire and Void skull step lines corrected the same way (#12, #13; rendered lines approved); Fire tips for 10 kills per circle and the three-shot Max Ammo (#15); Wolf wall-symbol tip (#10).
+- 2026-12-07: `apps/hub/src/data/sideEE/DE.js`: Ragnarok part 2 above the Bastion, not spawn (#7); part 1 re-drop (#8); new Shield parts, Skeleton zombies, Disco, Samantha’s Lullaby and Dies Irae entries (#17).
