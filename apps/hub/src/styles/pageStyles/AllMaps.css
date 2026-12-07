@@ -342,3 +342,10 @@
   .archive-eras button { padding: .35rem; }
   .archive-eras span { font-size: .73rem; }
 }
+@media (min-width: 851px), (max-width: 560px) {
+  .archive-eras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .archive-eras button { height: clamp(76px, 6.1vw, 96px); }
+}
+.archive-eras button::before {
+  background: linear-gradient(0deg, #061015e8, transparent 62%), linear-gradient(90deg, #0b101533, transparent 70%);
+}

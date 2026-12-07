@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import banner from '../assets/GK_Banner.webp';
+import banner from '../assets/GK_BG.webp';
 import '../styles/Header.css';
 
 const BASE = '/maps/gorod-krovi';
@@ -31,7 +31,7 @@ export default function Header() {
     <header className={`gorod-header${isCover ? ' is-cover' : ''}`} style={{ backgroundImage: `url(${banner})` }}>
       <div className="gorod-mast">
         <div className="gorod-mast__identity">
-          <p className="gorod-mast__stamp">Stalingrad field manual</p>
+          <p className="gorod-mast__stamp">Black Ops III / Stalingrad</p>
           <h1>Gorod Krovi</h1>
           <p className="gorod-mast__quest">Love and War</p>
         </div>

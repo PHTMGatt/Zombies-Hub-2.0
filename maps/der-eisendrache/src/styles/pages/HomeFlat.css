@@ -205,3 +205,37 @@
 .de-home-page .flat-guide__title a::after {
   margin-left: 0.28rem;
 }
+
+.de-home-page .de-armory { display: block; border-color: #526879; border-top-color: #b1cad8; background: #18232b; }
+.de-home-page .de-armory__intro { display: grid; grid-template-columns: 1fr auto; column-gap: 1.1rem; padding: .95rem 1.25rem; }
+.de-home-page .de-armory__intro .de-caption, .de-home-page .de-armory__intro h2, .de-home-page .de-armory__intro p { grid-column: 1; }
+.de-home-page .de-armory__intro h2 { font-size: clamp(1.8rem,3.2vw,2.85rem); }
+.de-home-page .de-armory__intro p { max-width: none; margin: .2rem 0 0; }
+.de-home-page .de-armory__intro a { grid-column: 2; grid-row: 1/4; align-self: end; }
+.de-home-page .de-rack__bow { padding: .5rem .5rem .7rem; overflow: hidden; background: radial-gradient(ellipse at 50% 76%, var(--bow-metal), #101b24 73%); border-top: 1px solid #43505c; }
+.de-home-page .de-rack__bow::before { inset: .25rem 15% -.55rem; border-color: color-mix(in srgb,var(--bow-ink) 38%,transparent); border-bottom: 0; border-radius: 50% 50% 0 0 / 42% 42% 0 0; }
+.de-home-page .de-rack__bow img { height: clamp(6.8rem, 10.75vw, 9.6rem); object-fit: contain; position: relative; }
+.de-home-page .de-rack__bow strong { margin-top: .25rem; }
+.de-mission { margin-top: 1.6rem; }
+.de-mission > .de-section-head { padding-bottom: .7rem; }
+.de-mission__phase { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(15rem, .95fr); align-items: start; background: #0e1a23; border: 1px solid #384c5c; margin-bottom: .9rem; }
+.de-mission__heading { grid-column: 1/-1; display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; border-bottom: 1px solid #3b4c58; padding: .55rem 1.05rem; background: linear-gradient(105deg,#273b49,#19252e); }
+.de-mission__heading h3 { margin: 0; font: 500 1.55rem/1.15 var(--de-display); color: #f5ead3; }
+.de-mission__heading span { color: #bfd0dc; font-size: .86rem; }
+.de-mission__objectives { min-width: 0; padding: .25rem 1rem .5rem; }
+.de-mission__phase--weapons .de-mission__objectives { grid-column: 1/-1; }
+.de-mission__phase--weapons ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.de-mission__phase--weapons .flat-guide__step { border: 0; }
+.de-mission .de-field-notes { background: #142430; border: 0; border-left: 1px solid #3b4c58; padding: .9rem; }
+.de-mission .de-lab-note { margin-top: .75rem; padding-top: .6rem; }
+@media(max-width:740px) {
+  .de-mission__phase { display: block; }
+  .de-mission__phase--weapons ol { display: block; }
+  .de-mission__phase--weapons .flat-guide__step + li { border-top: 1px solid var(--de-line); }
+  .de-mission .de-field-notes { border-left: 0; border-top: 1px solid #3b4c58; }
+}
+@media(max-width:500px) {
+  .de-home-page .de-armory__intro { display: block; padding: .7rem .8rem .25rem; }
+  .de-home-page .de-rack__bow img { height: 4.5rem; }
+  .de-home-page .de-rack__bow { padding-inline: .15rem; }
+}

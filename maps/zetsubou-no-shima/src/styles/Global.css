@@ -162,3 +162,35 @@
   .zets-module .island-cog-row::before { display: none; }
   .zets-module .island-cog-row > span:not(.island-arrow) { padding: .25rem .35rem .35rem; }
 }
+
+.zets-module .zets-main-guide { display: block; }
+.zets-main-guide .island-route .island-cog-gallery {
+  display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2px;
+  background: #24362b; margin: 0 0 1.4rem; border-top: 1px solid #849773;
+}
+.island-cog-gallery .island-rule-title { grid-column: 1/-1; background: #18251c; }
+.zets-module .island-cog-gallery .island-cog-row {
+  display: flex; align-items: end; justify-content: space-between; min-height: clamp(8.3rem,13.5vw,11.5rem);
+  padding: .7rem .8rem; border: 0; border-bottom: 2px solid var(--cog-tone);
+}
+.zets-module .island-cog-gallery .island-cog-row img { width: 100%; height: 100%; left: 0; filter: none; }
+.zets-module .island-cog-gallery .island-cog-row::before { background: linear-gradient(0deg,#09130ef9 4%,#101b139a 34%,transparent 67%); }
+.zets-module .island-cog-gallery .island-cog-row small { color: #e8ecd7; font-size: .72rem; }
+.zets-module .island-cog-gallery .island-cog-row strong { color: #fff8de; }
+.zets-main-guide .island-sequence ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 clamp(1rem,2.3vw,2rem); }
+.zets-main-guide .island-sequence .island-phase { background: transparent; padding-inline: 0; border: 0; border-bottom: 1px solid #718575; }
+.zets-main-guide .island-sequence section { margin-bottom: 1.1rem; }
+.zets-main-guide .island-reference { border-top: 1px solid #526855; margin-top: 1rem; }
+.zets-main-guide .island-reference .island-cycles { margin-top: 0; border: 0; }
+.zets-main-guide .island-cycles dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+@media(max-width:850px) {
+  .zets-main-guide .island-sequence ol { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:600px) {
+  .zets-main-guide .island-sequence ol, .zets-main-guide .island-cycles dl { display: block; }
+  .zets-module .island-cog-gallery .island-cog-row { display: block; padding: .38rem; align-content: end; min-height: 7.5rem; }
+  .zets-module .island-cog-gallery .island-cog-row strong { font-size: 1.02rem; }
+  .island-cog-gallery .island-arrow, .island-cog-gallery .island-place { display: none; }
+}
+.zets-module .island-cog-gallery .island-cog-row img { position: absolute; inset: 0; z-index: -2; object-fit: cover; }
+.zets-module .island-cog-gallery .island-cog-row::before { display: block; }

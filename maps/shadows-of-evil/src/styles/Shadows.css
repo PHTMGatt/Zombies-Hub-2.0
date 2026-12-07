@@ -117,3 +117,11 @@
   .shadows-module .soe-shell { padding-top: .8rem; }
   .soe-shell .soe-intro h2 { font-size: 1.65rem; }
 }
+
+.shadows-module { background: radial-gradient(ellipse at 87% 10rem, #302129, transparent 46rem), #141317; }
+.shadows-module .soe-header__image { width: 73%; object-position: 53% 38%; }
+.shadows-module .soe-header::before { background: linear-gradient(90deg,#16141b 12%,#221a20ef 31%,#20151c5c 58%,transparent 81%), linear-gradient(0deg,#111318bc,transparent 43%); }
+@media(max-width:740px) {
+  .shadows-module .soe-header__image { width: 87%; object-position: 48% 32%; }
+  .shadows-module .soe-header::before { background: linear-gradient(90deg,#17121bef,#1b121cb3 42%,transparent 86%),linear-gradient(0deg,#19151b85,transparent 55%); }
+}

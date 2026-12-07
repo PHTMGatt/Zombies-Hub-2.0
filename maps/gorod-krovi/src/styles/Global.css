@@ -19,7 +19,7 @@
   flex-direction: column;
   position: relative;
   color: #ede4ce;
-  background: radial-gradient(ellipse at 78% 12%, #3b382a, transparent 42rem), #20211c;
+  background: radial-gradient(ellipse at 90% 0, #39262a, transparent 47rem), #14171a;
   font-family: 'Segoe UI', system-ui, sans-serif;
 }
 .gorod-module .gorod-content { flex: 1 0 auto; width: var(--gk-width); margin: 0 auto; }

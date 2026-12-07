@@ -15,20 +15,20 @@ import useHashFocus from './useHashFocus';
 const grouped = (links) => links.length > 1 && links.every((l) => l.label.includes(': '));
 const linkText = (link, group) => (group ? link.label.split(': ')[0] : link.label);
 
-export default function FlatGuide({ steps, label, footer, detailRoute, references, photos, map, className = '' }) {
+export default function FlatGuide({ steps, label, footer, detailRoute, references, photos, map, start = 1, className = '' }) {
   useHashFocus();
   return (
     <div className={`flat-guide ${className}`.trim()}>
-      <ol className="flat-guide__list" aria-label={label}>
+      <ol className="flat-guide__list" aria-label={label} start={start}>
         {steps.map((step, i) => {
           const detail = detailRoute && step.links?.find(link => link.to === detailRoute);
           const reference = references?.find(item => item.id === step.id);
           const links = detail ? step.links.filter(link => link !== detail) : step.links;
           return (
             <li className="flat-guide__step" id={step.id} key={step.id}>
-              <span className="flat-guide__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span className="flat-guide__num" aria-hidden="true">{String(start + i).padStart(2, '0')}</span>
               <div className="flat-guide__body">
-                <h2 className="flat-guide__title"><span className="flat-guide__sr">Step {i + 1}: </span>{detail ? (
+                <h2 className="flat-guide__title"><span className="flat-guide__sr">Step {start + i}: </span>{detail ? (
                   <QuestReferenceLink reference={reference} map={map} photo={photos?.[step.id]} to={stepLinkHref(detail, step.id)} data-step-link={detail.section}>{step.title}</QuestReferenceLink>
                 ) : step.title}</h2>
                 {step.goal && <p className="flat-guide__line">{step.goal}</p>}
@@ -42,7 +42,7 @@ export default function FlatGuide({ steps, label, footer, detailRoute, reference
                         key={`${link.to}#${link.section ?? ''}`}
                         to={stepLinkHref(link, step.id)}
                         data-step-link={link.section ?? ''}
-                        aria-label={`${linkText(link, grouped(links))}, step ${i + 1}: ${step.title}`}
+                        aria-label={`${linkText(link, grouped(links))}, step ${start + i}: ${step.title}`}
                         style={link.tone ? { '--flat-tone': link.tone } : undefined}
                       >
                         {linkText(link, grouped(links))} <span aria-hidden="true">→</span>

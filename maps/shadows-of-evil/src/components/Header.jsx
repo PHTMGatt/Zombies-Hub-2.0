@@ -1,5 +1,5 @@
 import React from 'react';
-import city from '../../../../apps/hub/src/assets/images/Maps/Shadows_Of_Evil.webp';
+import city from '../../../../apps/hub/src/assets/images/Featured/Morg-City.webp';
 import '../styles/Shadows.css';
 
 export default function Header() {

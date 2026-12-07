@@ -48,6 +48,14 @@ export default function MainGuide() {
       <div className="island-route">
         <FieldTitle label="Main quest · 11 steps" title="Seeds of Doubt">Equip Anywhere But Here! before the match. Pick up a bucket and at least two seeds during setup.</FieldTitle>
         <div className="island-mobile-jumps"><Link to="#trials">Quest steps ↓</Link><Link to="#plant-cycles">Plant cycles ↓</Link></div>
+        <div className="island-cog-index island-cog-gallery">
+          <div className="island-rule-title"><h2 id="elevator-cogs">Elevator cogs</h2><span>Any order</span></div>
+          {cogRoutes.map((cog, i) => <Link className={`island-cog-row tone-${cog.tone}`} to={`${BASE}/cogs/${i + 1}`} key={cog.name}>
+            <FieldImage file={cog.file} alt={cog.alt} loading="eager" />
+            <span><small>Cog 0{i + 1}<span className="island-place"> / {cog.place}</span></small><strong>{cog.name}</strong></span>
+            <span className="island-arrow" aria-hidden="true">→</span>
+          </Link>)}
+        </div>
         <div className="flat-guide island-sequence">
           {phases.map(({ title, start, end }) => (
             <section key={title}>
@@ -61,14 +69,6 @@ export default function MainGuide() {
         </div>
       </div>
       <aside className="island-reference" aria-label="Quick references">
-        <div className="island-cog-index">
-          <div className="island-rule-title"><h2 id="elevator-cogs">Elevator cogs</h2><span>Any order</span></div>
-          {cogRoutes.map((cog, i) => <Link className={`island-cog-row tone-${cog.tone}`} to={`${BASE}/cogs/${i + 1}`} key={cog.name}>
-            <FieldImage file={cog.file} loading="eager" />
-            <span><small>Cog 0{i + 1}<span className="island-place"> / {cog.place}</span></small><strong>{cog.name}</strong></span>
-            <span className="island-arrow" aria-hidden="true">→</span>
-          </Link>)}
-        </div>
         <PlantCycles />
         <Link className="island-side-link" to="/side-easter-eggs/zns">Island side Easter Eggs <span aria-hidden="true">→</span></Link>
       </aside>

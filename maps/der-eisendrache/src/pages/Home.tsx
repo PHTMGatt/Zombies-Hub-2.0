@@ -14,6 +14,12 @@ import '../styles/pages/HomeFlat.css';
 
 const BASE = '/maps/der-eisendrache';
 
+const phases = [
+  { key: 'weapons', title: 'Arm the team', start: 0, end: 3 },
+  { key: 'past', title: 'Travel to the past', start: 3, end: 8 },
+  { key: 'keeper', title: 'Summon the Keeper', start: 8, end: 12 },
+];
+
 export default function Home() {
   return (
     <div className="de-home-page">
@@ -28,15 +34,15 @@ export default function Home() {
         </div>
         <BowRack from="upgrade-bow" />
       </section>
-      <div className="de-operation">
-        <section className="de-operation__quest" aria-labelledby="de-quest-title">
-          <div className="de-section-head">
-            <span className="de-caption">Main quest</span>
-            <h2 id="de-quest-title">My Brother’s Keeper</h2>
-          </div>
+      <section className="de-mission" aria-labelledby="de-quest-title">
+        <div className="de-section-head"><span className="de-caption">Main quest</span><h2 id="de-quest-title">My Brother’s Keeper</h2></div>
+        {phases.map(phase => (
+          <section className={`de-mission__phase de-mission__phase--${phase.key}`} key={phase.key}>
+            <header className="de-mission__heading"><h3>{phase.title}</h3><span>Steps {phase.start + 1}–{phase.end}</span></header>
+            <div className="de-mission__objectives">
           <FlatGuide
-            label="My Brother’s Keeper"
-            steps={deGuideSteps} references={references} map="der-eisendrache"
+            label={phase.title} start={phase.start + 1}
+            steps={deGuideSteps.slice(phase.start, phase.end)} references={references} map="der-eisendrache"
             photos={{
               'base-bow': { src: baseBow, alt: 'Wrath of the Ancients in the castle' },
               gear: { src: gear, alt: 'The Ragnarok part dropped by a Panzer' },
@@ -44,15 +50,15 @@ export default function Home() {
               'keeper-boss': { src: keeper, alt: 'The Keeper’s exposed chest' },
             }}
             detailRoute={`${BASE}/step-details`}
-            footer={
+            footer={phase.end === deGuideSteps.length &&
               <div className="de-quest-footer">
                 <CompleteEasterEgg mapId="der-eisendrache" />
                 <Link to="/side-easter-eggs/de">Side Easter Egg video →</Link>
               </div>
             }
           />
-        </section>
-        <aside className="de-field-notes" aria-label="Castle references">
+            </div>
+            {phase.key === 'past' && <aside className="de-field-notes" aria-label="Time travel references">
           <section className="de-field-card">
             <Link className="de-photo-link" to={`${BASE}/wisps?from=first-wisps`}>
               <img
@@ -74,6 +80,8 @@ export default function Home() {
             <p>Read the symbols in the past. Enter them at the Clock Tower in the same round.</p>
             <SafeCodeNote />
           </section>
+            </aside>}
+            {phase.key === 'keeper' && <aside className="de-field-notes" aria-label="Keeper reference">
           <section className="de-field-card">
             <Link className="de-photo-link" to={`${BASE}/boss?from=keeper-boss`}>
               <img
@@ -92,8 +100,10 @@ export default function Home() {
               wave.
             </p>
           </section>
-        </aside>
-      </div>
+            </aside>}
+          </section>
+        ))}
+      </section>
     </div>
   );
 }

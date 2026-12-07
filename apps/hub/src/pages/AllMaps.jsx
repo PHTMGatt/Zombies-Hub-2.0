@@ -11,9 +11,9 @@ import { applyFilter, filterCounts, guideInventoryLabel, MAP_FILTERS } from '../
 import '../styles/pageStyles/AllMaps.css';
 
 const editions = [
-  { game: 'World at War', code: 'waw', cover: 'nacht-der-untoten' },
+  { game: 'World at War', code: 'waw', cover: 'der-riese' },
   { game: 'Black Ops 1', code: 'bo1', cover: 'kino-der-toten' },
-  { game: 'Black Ops 2', code: 'bo2', cover: 'mob-of-the-dead' },
+  { game: 'Black Ops 2', code: 'bo2', cover: 'origins' },
   { game: 'Black Ops 3', code: 'bo3', cover: 'shadows-of-evil' },
 ].map(edition => ({
   ...edition,
