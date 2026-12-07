@@ -8,8 +8,8 @@ import { OPEN_FLAG, RAW_DIR, SHEET_DIR } from './sources.mjs';
  * Fact sheets in docs/sources/ (rules: docs/sources/README.md): front matter, a valid sources table, a citation on every
  * fact, and, where the raw text exists on this machine, no 12-word run copied from it.
  */
-const SOURCE_KINDS = new Set(['wiki', 'main-ee', 'side-ee', 'other']);
-const CITED_SECTIONS = new Set(['Main Easter Egg', 'Side Easter Eggs', 'Conflicts']);
+const SOURCE_KINDS = new Set(['wiki', 'main-ee', 'side-ee', 'speedrun', 'other']);
+const CITED_SECTIONS = new Set(['Main Easter Egg', 'Side Easter Eggs', 'Speedrun', 'Conflicts', 'Missing from the guide']);
 const CITATION = /\[(S\d+(?:\|S\d+)*)(?:\s+([^\]]+))?\]/g;
 const LOCATOR = /^(?:\d{1,2}:\d{2}(?::\d{2})?|§.+|ch\.\s*\d+)(?:[,–-]\s*.*)?$/;
 
@@ -48,11 +48,12 @@ test('there is at least one fact sheet and the template is intact', () => {
 
 for (const file of sheets()) {
   const slug = file.replace(/\.md$/, '');
+  const mapSlug = slug.replace(/-speedrun$/, ''); // <map>-speedrun.md: the map's speedrun sheet
   const text = readFileSync(join(SHEET_DIR, file), 'utf8');
   const { meta, sources, facts } = parseSheet(text);
 
   test(`${file}: front matter and sources table`, () => {
-    assert.equal(meta.map, slug, 'front matter map: must match the file name');
+    assert.equal(meta.map, mapSlug, 'front matter map: must match the file name (without -speedrun)');
     assert.match(meta.updated ?? '', /^\d{4}-\d{2}-\d{2}$/, 'front matter updated: YYYY-MM-DD');
     assert(sources.length >= 1, 'sources table is empty');
     const ids = sources.map((s) => s.id);
@@ -82,7 +83,7 @@ for (const file of sheets()) {
   });
 
   test(`${file}: no wording copied from the raw sources on this machine`, (t) => {
-    const dir = join(RAW_DIR, slug);
+    const dir = join(RAW_DIR, mapSlug);
     if (!existsSync(dir)) { t.skip('no raw sources here'); return; }
     const words = (s) => s.toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').split(/\s+/).filter(Boolean);
     const grams = new Set();

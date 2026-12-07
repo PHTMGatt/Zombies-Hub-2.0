@@ -17,7 +17,7 @@ import { loadModules } from './guide-content.mjs';
 const root = resolve(import.meta.dirname, '..');
 export const RAW_DIR = resolve(root, 'sources/raw');
 export const SHEET_DIR = resolve(root, 'docs/sources');
-export const KINDS = ['wiki', 'main-ee', 'side-ee'];
+export const KINDS = ['wiki', 'main-ee', 'side-ee', 'speedrun'];
 
 // apps/hub/src/data/sideEE/index.js keys → map slugs, and each side EE data file.
 export const SIDE_EE = {

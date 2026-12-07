@@ -14,6 +14,10 @@ Our own wording. Raw text: `sources/raw/<slug>/` (local, not committed). Workflo
 
 ## Side Easter Eggs
 
+## Speedrun
+
 ## Conflicts
+
+## Missing from the guide
 
 ## Guide changes
