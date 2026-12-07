@@ -124,6 +124,7 @@ export const SEARCH_ENTRIES = [
   { map: 'gorod-krovi', kind: 'ref', title: 'KRONOS', stepId: 'kronos', to: ref('gorod-krovi', 'kronos'), keywords: ['kronos', 'letters', 'letter wheels'] },
 
   // Revelations
+  { map: 'revelations', kind: 'page', title: 'Hats and helmets', to: '/maps/revelations/helmets', keywords: ['mask', 'masks', 'helmets', 'hats', 'siegfried', 'dire wolf', 'margwa', 'fury', 'keeper skull', 'king', 'apothicon mask', 'al’s hat'] },
   { map: 'revelations', kind: 'guide', title: 'For The Good Of All — tracked guide', to: '/maps/revelations', keywords: ['main easter egg', 'main quest', 'ee', 'walkthrough', 'steps'] },
   { map: 'revelations', kind: 'ref', title: 'Apothicon Servant blue rocks', stepId: 'servant', to: ref('revelations', 'servant'), keywords: ['servant', 'apothicon servant', 'rocks', 'blue rocks', 'upgrade servant', 'wonder weapon'] },
   { map: 'revelations', kind: 'ref', title: 'Six bones', stepId: 'reel-3', to: ref('revelations', 'reel-3'), keywords: ['bones', 'bone', 'reel 3'] },

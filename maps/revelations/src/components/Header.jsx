@@ -11,6 +11,7 @@ const SECTIONS = [
   { to: `${BASE}/summoning-key`, label: 'Summoning Key' },
   { to: `${BASE}/sound-step`, label: 'Sound Step' },
   { to: `${BASE}/step-details`, label: 'Step details' },
+  { to: `${BASE}/helmets`, label: 'Helmets' },
 ];
 
 function Header() {
@@ -38,7 +39,7 @@ function Header() {
       </div>
 
       <nav className="rev-header__nav" aria-label="Revelations guide navigation">
-        <div className="rev-header__tabs" ref={tabsRef}>
+        <div className="rev-guide-tabs" ref={tabsRef}>
           {SECTIONS.map(({ to, label, end }) => (
             <NavLink key={to} to={to} end={end} className="rev-nav-link">{label}</NavLink>
           ))}

@@ -1,6 +1,7 @@
 import './smoke-ready.mjs'; // first: waits for the app to render after each navigation
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+import helmets from '../maps/revelations/src/data/helmets.js';
 import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { CHOSEN, chosenClip, clipOptions, guideNav, guideTabs, mainSteps, nowPlaying, stepList } from './smoke-contract.mjs';
@@ -56,7 +57,7 @@ try {
       links.filter(link => !link.closest('nav[aria-label$="guide navigation"]') && !link.hasAttribute('data-step-link')).map(link => link.textContent.trim()),
     );
     assert.deepEqual(sectionLinksOutsideHeader, [], `Revelations renders a second section navigation: ${sectionLinksOutsideHeader.join(', ')}`);
-    assert.equal(await guideTabs(page).count(), 6, 'Header nav reaches all six Revelations sections (with Step details)');
+    assert.equal(await guideTabs(page).count(), 7, 'Header nav reaches all seven Revelations sections, including Helmets');
     await page.reload({ waitUntil: 'networkidle' });
 
     // Flat main guide: all twelve steps in order, every one on screen at once, nothing to expand or open.
@@ -73,7 +74,7 @@ try {
     assert.match(await page.locator('#boss').getByRole('heading').innerText(), /Final boss — Shadowman/);
 
     // The detail moved to the tabs: the steps link there, and the tab sections hold the captures.
-    assert.match(await page.locator('#servant a[data-step-link]').first().getAttribute('href'), /^\/maps\/revelations\/apothicon-upgrade\?from=servant/,
+    assert.match(await page.locator('#servant a[data-step-link="servant-rocks"]').getAttribute('href'), /^\/maps\/revelations\/apothicon-upgrade\?from=servant/,
       'The Servant step links to the Apothicon Upgrade tab');
     await page.goto(`${base}/maps/revelations/apothicon-upgrade#servant-rocks`, { waitUntil: 'networkidle' });
     const rockShot = page.locator('#servant-rocks img').first();
@@ -186,6 +187,26 @@ try {
     results.push({ width, route: soundRoute, interaction: 'island pick + location selection', passed: true });
 
     errors.length = 0;
+    const helmetsRoute = '/maps/revelations/helmets';
+    await page.goto(base + helmetsRoute);
+    const items = page.getByRole('navigation', { name: 'Choose headgear' });
+    assert.equal(await items.getByRole('link').count(), helmets.length);
+    for (const helmet of helmets) {
+      const choice = items.getByRole('link', { name: helmet.name, exact: true });
+      await choice.click();
+      await page.getByRole('heading', { name: helmet.name, exact: true }).waitFor();
+      assert.equal(await choice.getAttribute('aria-current'), 'true');
+      assert.equal(new URL(page.url()).searchParams.get('item'), helmet.id);
+      assert.equal(await page.locator('.rev-exhibit__effect').innerText(), helmet.effect);
+      assert(await page.locator('.rev-exhibit__photo img').evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }));
+      await page.locator('.rev-helmet-notes summary').click();
+      for (const note of helmet.notes) assert(await page.getByText(note, { exact: true }).isVisible());
+      await assertNoHorizontalOverflow(page, helmetsRoute);
+    }
+    await page.reload();
+    await page.getByRole('heading', { name: helmets.at(-1).name, exact: true }).waitFor();
+    results.push({ width, route: helmetsRoute, interactions: 'eight portraits, effects, field notes and shareable selections', passed: true });
+
     const badRoute = '/maps/revelations/not-a-guide';
     response = await page.goto(`${base}${badRoute}`, { waitUntil: 'domcontentloaded' });
     assert(response?.ok(), `${badRoute} returned ${response?.status()}`);

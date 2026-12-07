@@ -9,7 +9,7 @@ export default function MainGuide() {
   return (
     <div className="rev-page rev-main-guide">
       <section className="rev-run" aria-label="For The Good Of All">
-        <FlatGuide label="For The Good Of All" steps={revGuideSteps} footer={<CompleteEasterEgg mapId="revelations" />} />
+        <FlatGuide detailRoute="/maps/revelations/step-details" label="For The Good Of All" steps={revGuideSteps} footer={<CompleteEasterEgg mapId="revelations" />} />
       </section>
     </div>
   );

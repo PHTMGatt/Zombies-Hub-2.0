@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import poster from '../assets/rev-ref/servant-spawn.webp';
 import GuideVideoPlayer from '../components/GuideVideoPlayer';
 import RevSectionHeader from '../components/RevSectionHeader';
 import RevOptionList, { formatRange } from '../components/RevOptionList';
@@ -35,6 +36,7 @@ const ApothiconUpgrade = () => {
         <div className="rev-workspace">
           <div className="rev-workspace__media">
             <GuideVideoPlayer
+              poster={poster}
               ref={videoRef}
               title="Apothicon Servant upgrade locations"
               caption="Choose a location to play only that segment."

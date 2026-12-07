@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import poster from '../assets/rev-ref/bone-origins.webp';
 import GuideVideoPlayer from '../components/GuideVideoPlayer';
 import RevSectionHeader from '../components/RevSectionHeader';
 import RevOptionList, { formatRange } from '../components/RevOptionList';
@@ -46,6 +47,7 @@ const EggLocations = () => {
         <div className="rev-workspace">
           <div className="rev-workspace__media">
             <GuideVideoPlayer
+              poster={poster}
               ref={videoRef}
               title="Revelations egg locations"
               caption="Choose an area or spot to play only that clip."

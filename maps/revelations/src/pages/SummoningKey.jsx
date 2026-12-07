@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import poster from '../assets/images/RevRed.jpg';
 import GuideVideoPlayer from '../components/GuideVideoPlayer';
 import RevSectionHeader from '../components/RevSectionHeader';
 import RevOptionList, { formatRange } from '../components/RevOptionList';
@@ -44,6 +45,7 @@ function SummoningKey() {
         <div className="rev-workspace">
           <div className="rev-workspace__media">
             <GuideVideoPlayer
+              poster={poster}
               ref={videoRef}
               title="Revelations Summoning Key throws"
               caption="Choose a throw to play only that clip."

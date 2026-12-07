@@ -14,6 +14,7 @@ const GuideVideoPlayer = forwardRef(function GuideVideoPlayer(
   {
     videoId = GUIDE_VIDEO.id,
     title = 'Revelations guide video',
+    poster,
     caption = 'Choose a section to jump directly to that part of the guide.',
     nowPlaying = null,
   },
@@ -23,6 +24,7 @@ const GuideVideoPlayer = forwardRef(function GuideVideoPlayer(
   const stopTimerRef = useRef(null);
   const pendingSegmentRef = useRef(null);
   const [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false);
   const [selectedStart, setSelectedStart] = useState(0);
 
   const clearStopTimer = () => {
@@ -111,6 +113,7 @@ const GuideVideoPlayer = forwardRef(function GuideVideoPlayer(
             clearStopTimer();
           }}
           onReady={(event) => {
+            setReady(true);
             setFailed(false);
             playerRef.current = event.target;
 
@@ -123,6 +126,7 @@ const GuideVideoPlayer = forwardRef(function GuideVideoPlayer(
           className="rev-video__player"
           iframeClassName="rev-video-player__iframe"
         />
+        {poster && (!ready || failed) && <img className="rev-video__poster" src={poster} alt="" />}
       </div>
       <figcaption className="rev-video__bar">
         <span className="rev-video__now" role="status">

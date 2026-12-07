@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import poster from '../assets/images/Rev2.jpg';
 import GuideVideoPlayer from '../components/GuideVideoPlayer';
 import RevSectionHeader from '../components/RevSectionHeader';
 import RevOptionList from '../components/RevOptionList';
@@ -60,6 +61,7 @@ function SoundStep() {
         <div className="rev-workspace">
           <div className="rev-workspace__media">
             <GuideVideoPlayer
+              poster={poster}
               ref={videoRef}
               title="Revelations Rune of Creation sound-step locations"
               caption="The video only jumps when you choose a spot."
