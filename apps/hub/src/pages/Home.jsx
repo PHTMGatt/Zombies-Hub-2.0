@@ -65,9 +65,10 @@ export default function Home() {
             <div>
               <h2 id="featured-routes-title">Full guides</h2>
             </div>
-            <Link to="/allmaps" className="home-text-link">
-              All maps <IoArrowForward aria-hidden="true" />
-            </Link>
+            <nav className="home-guide-links" aria-label="More guides">
+              <Link to="/easter-eggs?show=video-guides">Video guides</Link>
+              <Link to="/side-easter-eggs#side-runs-heading">Speed runs <IoArrowForward aria-hidden="true" /></Link>
+            </nav>
           </div>
 
           <div className="home-grid">
@@ -76,10 +77,6 @@ export default function Home() {
             ))}
           </div>
         </section>
-        <nav className="home-followups" aria-label="More guides">
-          <Link to="/easter-eggs?show=video-guides">Video guides <IoArrowForward aria-hidden="true" /></Link>
-          <Link to="/side-easter-eggs">Side Easter Eggs &amp; speed runs <IoArrowForward aria-hidden="true" /></Link>
-        </nav>
       </div>
     </section>
   );

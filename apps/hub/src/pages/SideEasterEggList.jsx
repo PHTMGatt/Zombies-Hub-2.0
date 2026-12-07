@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SWITCHES_PATH, useSpeedrunUnlock } from '../../../../maps/origins/src/components/speedrunUnlock';
+import useHashLanding from '../../../../shared/guide/useHashLanding';
 import sideEEArtwork from '../data/sideEEArtwork';
 import '../styles/SideEE/SideEasterEggList.css';
 
@@ -34,6 +35,7 @@ function ArtworkLink({ artKey, run = false, children, ...link }) {
 
 export default function SideEasterEggList() {
   const { unlocked } = useSpeedrunUnlock();
+  useHashLanding(['side-runs-heading']);
   return (
     <div className="ee-page-wrapper side-ee-list-page">
       <header className="side-ee-list-heading">

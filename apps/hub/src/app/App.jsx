@@ -1,5 +1,5 @@
 import React, { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Outlet, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import AppRoutes from './AppRoutes';
 import HubHeader from '../components/HubHeader';
 import HubFooter from '../components/HubFooter';
@@ -44,11 +44,28 @@ function RouteLoading({ onShow }) {
   return <div className="zh-status-page" role="status" aria-live="polite">Loading your guide…</div>;
 }
 
+const catalogues = new Set(['/', '/allmaps', '/easter-eggs', '/side-easter-eggs']);
+const cardSelector = 'a.map-card, a.map-editions__original, a.side-ee-card, a.side-runs__link';
+
 function RootLayout() {
   const { pathname, hash, search, state, key } = useLocation();
   const navigate = useNavigate();
   const isDedicatedMapRoute = isDedicatedMapPath(pathname);
   const mainRef = useRef(null);
+  const cardVisits = useRef(new Map());
+  const navigationType = useNavigationType();
+  const returningCard = navigationType === 'POP' && catalogues.has(pathname) && !hash
+    ? cardVisits.current.get(key) : null;
+
+  function rememberCard(event) {
+    if (!catalogues.has(pathname) || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const card = event.target.closest?.(cardSelector);
+    if (!card) return;
+    const visits = cardVisits.current;
+    if (visits.size >= 30 && !visits.has(key)) visits.delete(visits.keys().next().value);
+    visits.set(key, { href: card.getAttribute('href'), top: card.getBoundingClientRect().top });
+  }
+
   const previousPathRef = useRef(pathname);
   const [routeLoading, setRouteLoading] = useState(false);
   const scrollEntry = useRef(null);
@@ -81,6 +98,16 @@ function RootLayout() {
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
   }, [pathname, hash, state, key]);
 
+  // A lazy catalogue has to mount before its original card can be lined up under the cursor.
+  useLayoutEffect(() => {
+    if (!returningCard || routeLoading) return;
+    const card = Array.from(mainRef.current.querySelectorAll(cardSelector)).find(link =>
+      link.getAttribute('href') === returningCard.href);
+    if (!card) return;
+    window.scrollBy({ top: card.getBoundingClientRect().top - returningCard.top, behavior: 'instant' });
+    card.focus({ preventScroll: true });
+  }, [returningCard, routeLoading]);
+
   // Runs finished under the old step tracker are credited once, silently.
   useEffect(() => {
     backfillLegacyMainAchievements();
@@ -89,14 +116,14 @@ function RootLayout() {
   useEffect(() => {
     const pathChanged = previousPathRef.current !== pathname;
     previousPathRef.current = pathname;
-    if (pathChanged && !hash) mainRef.current?.focus({ preventScroll: true });
-  }, [pathname, hash]);
+    if (pathChanged && !hash && !returningCard) mainRef.current?.focus({ preventScroll: true });
+  }, [pathname, hash, returningCard]);
 
   return (
     <div className="zh-app">
       <a className="zh-skip-link" href="#zh-main">Skip to guide</a>
       <HubHeader />
-      <main ref={mainRef} className="zh-main" id="zh-main" tabIndex="-1">
+      <main ref={mainRef} onClickCapture={rememberCard} className="zh-main" id="zh-main" tabIndex="-1">
         <div className={isDedicatedMapRoute ? 'map-route-host' : 'hub-content'}>
           <RouteBoundary key={pathname}>
             <Suspense fallback={<RouteLoading onShow={setRouteLoading} />}>

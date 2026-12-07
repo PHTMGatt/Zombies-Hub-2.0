@@ -112,8 +112,21 @@ try {
     assert.deepEqual(brokenArt, [], `map card art fails to load: ${brokenArt.join(', ')}`);
 
     await page.goto(`${base}/allmaps`);
+    const browse = page.getByRole('group', { name: 'Browse by game' });
+    await browse.getByRole('button', { name: 'Black Ops 2', exact: true }).click();
+    await page.waitForURL(url => url.searchParams.get('q') === 'Black Ops 2');
+    assert((await page.locator('.map-card').evaluateAll(items => items.map(item => item.dataset.game))).every(game => game === 'Black Ops 2'));
+    await page.getByRole('searchbox').fill('bo3 origins');
+    await page.waitForURL(url => url.searchParams.get('q') === 'bo3 origins');
+    const edition = page.locator('.map-card[data-game="Black Ops 3"][data-map="origins"]');
+    await edition.click();
+    await page.waitForURL(url => url.pathname === '/maps/origins');
+    await page.goBack();
+    await page.waitForFunction(() => document.activeElement?.matches('.map-card[data-map="origins"]'));
+    assert.equal(await page.getByRole('searchbox').inputValue(), 'bo3 origins');
     await page.getByRole('searchbox').fill('Origins');
-    assert((await page.locator('.map-card').count()) > 0);
+    await page.waitForURL(url => url.searchParams.get('q') === 'Origins');
+    assert.equal(await page.locator('.map-card').count(), 2);
     assert((await page.locator('.map-card').allTextContents()).every(text => text.includes('Origins')));
     await page.getByRole('searchbox').fill('no-map-can-match-this');
     await page.getByText(/No maps matched/).waitFor();

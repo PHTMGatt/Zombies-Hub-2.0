@@ -63,7 +63,27 @@ try {
     const valveSelects = page.locator('.gorod-valve-fields select');
     await valveSelects.nth(0).selectOption('Armory');
     await valveSelects.nth(1).selectOption('Dragon Command');
-    assert((await page.locator('.gorod-valve-setting').count()) > 0, 'Valve Solver returns settings');
+    const settings = await page.locator('.gorod-valve-setting').allTextContents();
+    assert.equal(settings.length, 5);
+    await page.reload();
+    assert.equal(await valveSelects.nth(0).inputValue(), 'Armory');
+    assert.equal(await valveSelects.nth(1).inputValue(), 'Dragon Command');
+    assert.deepEqual(await page.locator('.gorod-valve-setting').allTextContents(), settings);
+    const mapButton = page.getByRole('button', { name: 'Enlarge: Gorod Krovi map with the six valve locations marked' });
+    await mapButton.click();
+    const mapView = page.getByRole('dialog');
+    const image = mapView.locator('img');
+    await image.evaluate(node => node.decode());
+    const fit = await image.boundingBox();
+    await mapView.getByRole('button', { name: 'Zoom in' }).click();
+    await mapView.getByRole('button', { name: 'Fit image' }).waitFor();
+    assert((await image.boundingBox()).width >= 1.99 * fit.width);
+    await page.keyboard.press('Escape');
+    assert(await mapButton.evaluate(node => node === document.activeElement));
+    await page.getByRole('button', { name: 'Reset', exact: true }).click();
+    await page.reload();
+    assert.equal(await valveSelects.nth(0).inputValue(), '');
+    assert.equal(await valveSelects.nth(1).inputValue(), '');
     results.push({ width, route: mainRoute, passed: true });
 
     errors.length = 0;

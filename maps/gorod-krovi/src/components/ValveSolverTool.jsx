@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import valveSolutions from '../data/valveSolutions';
 import '../styles/ValveSolver.css';
 
@@ -25,19 +25,31 @@ export const VALVE_HINTS = {
  * The valve solver itself: pick where the green light starts and where the Master Code Cylinder is,
  * get the five valve settings (the cylinder's own valve is left alone). Used by the Valve Solver page and embedded in the guide's valve step.
  */
+const sessionKey = 'zh-gorod-valve-pair';
+const blankPair = { green: '', cylinder: '' };
+
+function readPair() {
+  try {
+    const pair = JSON.parse(window.sessionStorage.getItem(sessionKey));
+    const green = VALVE_LOCATIONS.includes(pair?.green) ? pair.green : '';
+    const cylinder = VALVE_LOCATIONS.includes(pair?.cylinder) && pair.cylinder !== green ? pair.cylinder : '';
+    return { green, cylinder };
+  } catch {
+    return blankPair;
+  }
+}
+
 export default function ValveSolverTool({ compact = false }) {
-  const [greenValve, setGreenValve] = useState('');
-  const [cylinderLocation, setCylinderLocation] = useState('');
-
-  const solution = useMemo(() => {
-    if (!greenValve || !cylinderLocation) return null;
-    return valveSolutions.find((entry) => entry.start === greenValve && entry.end === cylinderLocation) || null;
-  }, [greenValve, cylinderLocation]);
-
-  const reset = () => {
-    setGreenValve('');
-    setCylinderLocation('');
-  };
+  const [{ green: greenValve, cylinder: cylinderLocation }, setPair] = useState(readPair);
+  function selectPair(green, cylinder) {
+    const next = { green, cylinder: cylinder === green ? '' : cylinder };
+    setPair(next);
+    try {
+      if (green || next.cylinder) window.sessionStorage.setItem(sessionKey, JSON.stringify(next));
+      else window.sessionStorage.removeItem(sessionKey);
+    } catch { /* The solver still works when browser storage is blocked. */ }
+  }
+  const solution = valveSolutions.find(entry => entry.start === greenValve && entry.end === cylinderLocation);
 
   return (
     <div className={`gorod-valve-tool${compact ? ' is-compact' : ''}`}>
@@ -47,10 +59,7 @@ export default function ValveSolverTool({ compact = false }) {
             <span>Green light starts at</span>
             <select
               value={greenValve}
-              onChange={(e) => {
-                setGreenValve(e.target.value);
-                if (e.target.value === cylinderLocation) setCylinderLocation('');
-              }}
+              onChange={event => selectPair(event.target.value, cylinderLocation)}
             >
               <option value="">Choose location</option>
               {VALVE_LOCATIONS.map((loc) => <option key={loc} value={loc}>{loc}</option>)}
@@ -59,7 +68,7 @@ export default function ValveSolverTool({ compact = false }) {
 
           <label>
             <span>Master Cylinder is at</span>
-            <select value={cylinderLocation} onChange={(e) => setCylinderLocation(e.target.value)}>
+            <select value={cylinderLocation} onChange={event => selectPair(greenValve, event.target.value)}>
               <option value="">Choose location</option>
               {/* The cylinder is never behind the green-lit valve, so that pair has no solution. */}
               {VALVE_LOCATIONS.map((loc) => <option key={loc} value={loc} disabled={loc === greenValve}>{loc}</option>)}
@@ -70,7 +79,7 @@ export default function ValveSolverTool({ compact = false }) {
         <p className="gorod-valve-whistle">Leave the whistling valve untouched. It holds the Master Code Cylinder.</p>
 
         {(greenValve || cylinderLocation) && (
-          <button type="button" className="gorod-valve-reset" onClick={reset}>Reset</button>
+          <button type="button" className="gorod-valve-reset" onClick={() => selectPair('', '')}>Reset</button>
         )}
       </div>
 
