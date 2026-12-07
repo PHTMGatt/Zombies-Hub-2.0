@@ -16,7 +16,7 @@ const soeGuideSteps = [
   {
     id: 'sword',
     title: 'Apothicon Sword',
-    goal: 'In the Footlight rift, shock your three train symbols in order in Beast Mode, then charge the egg at all four statues.',
+    goal: 'In the Rift by the Mystery Box, shock your three train symbols in Beast Mode, then charge the egg at all four statues.',
     links: [{ to: DETAILS, section: 'step-2', label: 'Step details' }],
   },
   {

@@ -13,7 +13,7 @@ const soeGuide = [
   },
   {
     title: 'Obtain the Apothicon Sword',
-    summary: 'In the Footlight rift, enter Beast Mode and shock the three train symbols in the order you recorded. Take the egg and charge it at all four Cthulhu statues.',
+    summary: 'In the Rift by the Mystery Box, enter Beast Mode and shock the three train symbols you recorded. Take the egg and charge it at all four Cthulhu statues.',
     notes: [
       'Shock the three matching wall symbols in the underground rift to reveal the egg.',
       'Charge the egg with zombie souls at four statues: underground rift, Footlight, Waterfront, and Canals.',
@@ -23,7 +23,7 @@ const soeGuide = [
   },
   {
     title: 'Open Pack-a-Punch',
-    summary: 'With the sword obtained, perform the main underground ritual: place all four Gateworms, put the Summoning Key on the ritual table, and survive until the ritual finishes.',
+    summary: 'With all four Gateworms (the sword is not needed), perform the main underground ritual: place all four Gateworms, put the Summoning Key on the ritual table, and survive until the ritual finishes.',
     notes: [
       'Place the four Gateworms in the underground Pack-a-Punch ritual room.',
       'Place the Summoning Key on the center ritual table.',

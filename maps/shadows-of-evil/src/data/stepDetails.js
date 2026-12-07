@@ -87,6 +87,14 @@ const soeGuideSteps = [
         { k: 'Waterfront (Floyd)', v: 'Open the door at the bottom of the station stairs. Grapple up, knock the crate off the chain, open the rift doors and the gym’s ritual doors' },
         { k: 'Footlight (Jessica)', v: 'Grapple to the Black Lace, shock the power box, grapple across, knock the box off the ledge, open the statue box on the ground, open the rift doors' },
       ] },
+      // added 2026-12-07 (docs/sources/shadows-of-evil.md)
+      { type: 'facts', label: 'Beast Mode basics', items: [
+        { k: 'Charges', v: 'One per round; solo starts with three' },
+        { k: 'Pedestal', v: 'Used once, it stays off until the round ends' },
+        { k: 'Perks', v: 'Shock a machine as the Beast before you can buy from it' },
+        { k: 'Perk clue', v: 'In the Junction, the broken bottle by each district door shows that district’s perk: red Jug, green Speed Cola, yellow Double Tap' },
+        { k: 'Rift portals', v: 'Break the door as the Beast, then switch it on as a human' },
+      ] },
       { type: 'facts', label: 'Ritual items', items: [
         { k: 'Lawyer’s Pen', v: 'Shock the meter; the crane drops the crate outside Easy Street. Altar above Easy Street' },
         { k: 'Championship Belt', v: 'Grapple up as the Beast and smack the hanging crate (Waterfront). Altar at the Anvil Gym' },
@@ -105,7 +113,7 @@ const soeGuideSteps = [
   {
     id: 'sword',
     title: 'Apothicon Sword',
-    goal: 'In the Footlight rift, shock your three train symbols in order in Beast Mode, then charge the egg at all four statues.',
+    goal: 'In the Rift by the Mystery Box, shock your three train symbols in Beast Mode, then charge the egg at all four statues.',
     refs: [
       { type: 'custom', key: 'train-note', render: trainNote },
       { type: 'facts', label: 'Numbers', items: [
@@ -120,6 +128,7 @@ const soeGuideSteps = [
         { k: 'Canals', v: 'Behind the Ruby Rabbit front stairs. Run at the barrier by the statue to pull spawns' },
         { k: 'Egg glow', v: 'White when that statue is full, blue once all four are done' },
         { k: 'Order', v: 'Any. In co-op one statue can charge all four eggs at once' },
+        { k: 'Progress', v: 'Your egg’s icon on the scoreboard' },
       ] },
     ],
     checklist: ['Symbols shocked, egg taken', 'Statue — underground rift', 'Statue — Footlight', 'Statue — Waterfront', 'Statue — Canals', 'Sword from the altar'],
@@ -155,6 +164,9 @@ const soeGuideSteps = [
         { k: 'Target', v: 'The ones from your circle only chase you' },
         { k: 'Video tip', v: 'With the Pop Shocks gum, one knife kills a Margwa' },
         { k: 'Finish', v: 'Bring the egg and sword back to your Keeper for the Reborn Keeper Sword' },
+        { k: 'Going down', v: 'Fails the circle. Place the egg again to restart' },
+        { k: 'Death Machine', v: 'The circle won’t take the egg while you hold one' },
+        { k: 'Progress', v: 'Shown on the scoreboard' },
       ] },
     ],
     checklist: ['Junction', 'Boxing Gym', 'Black Lace / Burlesque', 'Ruby Rabbit', 'Upgraded sword from your Keeper'],
@@ -176,10 +188,15 @@ const soeGuideSteps = [
         { k: 'Pace', v: 'One district per round' },
         { k: 'At the ritual table', v: 'The Keeper turns solid, a Margwa spawns and the round resumes' },
         { k: 'Junction spots (wiki example)', v: 'By Stamin-Up at the Footlight entrance, then the Easy Street entrance, then Nero’s table' },
+        { k: 'Canals spots (video)', v: 'The Canals bridge entrance, then by the Civil Protector panel before the Ruby Rabbit bridge' },
+        { k: 'Waterfront spots (video)', v: 'By the Mystery Box / GobbleGum machine, then near the Beast pedestal up the stairs' },
+        { k: 'Footlight spots (video)', v: 'By the GobbleGum machine near the entrance, then out in the street' },
+        { k: 'Each spot', v: 'About 30 s. The flag then sparks red and can be lifted' },
       ] },
       { type: 'facts', label: 'While you defend', items: [
         { k: 'Dark purple circles', v: 'They hurt. Stay out' },
         { k: 'Shadowman', v: 'He spawns Parasites. Shoot him' },
+        { k: 'Left alone', v: 'The Shadowman can break the flag himself' },
         { k: 'Broken flag', v: 'It respawns underground and you can retry straight away' },
         { k: 'Moving', v: 'Use the Rift portals' },
         { k: 'Helps', v: 'Fearin’ Headlights gum, Civil Protector, Li’l Arnie, Apothicon Servant, an upgraded KRM or HVK, a fresh Rocket Shield' },

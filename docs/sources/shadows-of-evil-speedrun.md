@@ -113,15 +113,16 @@ Lex Lounge "15:52" video (1bv3IzgkTL4) hit a YouTube rate limit twice. The S7 su
 - Sword location: `soeGuide.js` says "In the Footlight rift"; the speed route enters the Rift from Waterfront and does the symbol wall there, so it is the shared Rift, not a Footlight-only area. [S4 07:56]
 
 ## Missing from the guide
-- No Shadows of Evil speedrun page exists; only Origins has one (`shared/data/originsSpeedRun.js`, `/maps/origins/speed-run`). A SoE page could reuse that shape: intro, loadout, quick rules, route. [S4 00:29]
-- No leaderboard snapshot: the Megas, Classics and No Gums records for 1–4 players and the Any% EE records, with the date they were read. [S1 §Easter Egg] [S1 §Any% EE]
-- No category rules: start and stop points, solo ending at the Shadowman versus four players ending at the cutscene, banned gums, BOIII client ban, Practice Mod, latest-patch rule. [S2 §Category Easter Egg] [S3 §USE OF MODS/PATCHES]
-- No character advice (Nero) or gum pack. [S4 00:29] [S4 01:24]
-- No round plan: round 1–2 Junction ritual, round 4 Footlight ritual, round 5 Canals and Waterfront rituals plus Pack-a-Punch, rounds 5–8 one Arch-Ovum per round, then flags. [S4 03:46] [S4 10:42] [S4 13:03] [S4 18:38]
-- No spawn-manipulation spots (Rift, Footlight wall, Waterfront window) or the Canals couch spot for the Keepers. [S4 07:27] [S4 10:14] [S4 11:37] [S4 12:36]
-- No Beast Mode movement: wire climb, human grapple, wireless. [S5 00:00] [S5 00:44]
-- No Anywhere But Here notes, including the guaranteed jump to the boss after the last flag. [S4 18:08]
-- No co-op speedrun role split. None of these sources explains one; the co-op records only show that each runner records a POV. [S2 §Number of Players]
-- No version note: runs must be on the latest patch, and the board does not split PC and console. [S3 §GENERAL RULES] [S1 §Easter Egg]
+- No Shadows of Evil speedrun page exists; only Origins has one (`shared/data/originsSpeedRun.js`, `/maps/origins/speed-run`). A SoE page could reuse that shape: intro, loadout, quick rules, route. [S4 00:29] Not applied: needs a new page (Astra).
+- No leaderboard snapshot: the Megas, Classics and No Gums records for 1–4 players and the Any% EE records, with the date they were read. [S1 §Easter Egg] [S1 §Any% EE] Not applied: needs a new page (Astra).
+- No category rules: start and stop points, solo ending at the Shadowman versus four players ending at the cutscene, banned gums, BOIII client ban, Practice Mod, latest-patch rule. [S2 §Category Easter Egg] [S3 §USE OF MODS/PATCHES] Not applied: needs a new page (Astra).
+- No character advice (Nero) or gum pack. [S4 00:29] [S4 01:24] Not applied: needs a new page (Astra).
+- No round plan: round 1–2 Junction ritual, round 4 Footlight ritual, round 5 Canals and Waterfront rituals plus Pack-a-Punch, rounds 5–8 one Arch-Ovum per round, then flags. [S4 03:46] [S4 10:42] [S4 13:03] [S4 18:38] Not applied: needs a new page (Astra).
+- No spawn-manipulation spots (Rift, Footlight wall, Waterfront window) or the Canals couch spot for the Keepers. [S4 07:27] [S4 10:14] [S4 11:37] [S4 12:36] Not applied: needs a new page (Astra).
+- No Beast Mode movement: wire climb, human grapple, wireless. [S5 00:00] [S5 00:44] Not applied: needs a new page (Astra).
+- No Anywhere But Here notes, including the guaranteed jump to the boss after the last flag. [S4 18:08] Not applied: needs a new page (Astra).
+- No co-op speedrun role split. None of these sources explains one; the co-op records only show that each runner records a POV. [S2 §Number of Players] Not applied: no source explains a split.
+- No version note: runs must be on the latest patch, and the board does not split PC and console. [S3 §GENERAL RULES] [S1 §Easter Egg] Not applied: needs a new page (Astra).
 
 ## Guide changes
+- 2026-12-07: none applied. Every bullet needs a Shadows of Evil speed-run page that does not exist yet (route + components), so it is listed for Astra. The Rift wording in Conflicts was fixed through shadows-of-evil.md (Missing #2).
