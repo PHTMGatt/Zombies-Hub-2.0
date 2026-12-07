@@ -1,13 +1,39 @@
-/* Shadows of Evil main guide: flat list on one calm panel (list styles: shared/guide/flat-guide.css). */
-.shadows-module .soe-page__content.soe-main-flat {
-  --flat-accent: #ffb454;
-  --flat-ink: #fff7ec;
-  --flat-text: #eadfce;
-  width: min(100% - 1.5rem, var(--zh-panel-width));
-  margin: 1rem auto 2rem;
-  padding: 0.75rem clamp(1rem, 3vw, 2rem) 1.5rem;
-  border-radius: var(--zh-radius-panel);
-  background: rgba(14, 8, 4, 0.93);
+.soe-main > .soe-columns { margin-top: 1.5rem; }
+.shadows-module .soe-main-route { border-top: 3px double #997650; }
+.soe-main-route .flat-guide { width: 100%; }
+.soe-main-route .flat-guide__step { grid-template-columns: 2.65rem minmax(0,1fr); gap: 0 1.05rem; padding: 1.15rem 0 .8rem; align-items: start; }
+.soe-main-route .flat-guide__num { display: grid; place-items: center; width: 2.65rem; height: 2.65rem; margin-top: .12rem; color: var(--soe-gold); border-block: 1px solid #9b7753; background: linear-gradient(130deg, #39272a, #231a25); font: normal 1.45rem/1 var(--soe-serif); }
+.soe-main-route .flat-guide__title { font: normal clamp(1.25rem, 2.3vw, 1.65rem)/1.2 var(--soe-serif); color: #ffedda; letter-spacing: -.025em; }
+.soe-main-route .flat-guide__line { color: #ded2d9; }
+.soe-main-route .flat-guide__links a { min-height: 44px; font-size: .92rem; }
+.soe-district-picker { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .35rem; margin-top: 1rem; }
+.soe-district-picker button {
+  text-align: center;
+  min-height: 44px;
+  padding: .35rem;
+  border: 1px solid #765c77;
+  border-radius: 3px;
+  background: #261e2b;
+  color: #e8d9e8;
+  font-size: .91rem;
+  font-weight: 600;
+  cursor: pointer;
 }
-.shadows-module .soe-main-flat .flat-guide { width: 100%; }
-.shadows-module .soe-main-flat__related { display: inline-flex; align-items: center; min-height: var(--zh-target); margin-top: 0.75rem; color: #ffb454; font-weight: 600; }
+.soe-district-picker button[aria-pressed="true"] { color: #241a2e; background: #d9b9ed; border-color: #efd0fc; }
+.soe-district-picker button:hover { border-color: #ecd2f8; }
+.soe-district-room { color: #ffdfaa; margin: 1.15rem 0 0; font: normal 1.42rem/1.3 var(--soe-serif); }
+.soe-district-room small { display: block; color: #d8c5d8; font: normal .88rem/1.4 system-ui, sans-serif; }
+.soe-district .soe-fields { margin-top: .4rem; }
+.soe-guide-end { border-top: 1px solid var(--soe-line); padding-top: 1rem; }
+.shadows-module .soe-step-details { flex: 1; }
+.shadows-module .soe-step-details > p { margin: 0 0 1rem; color: var(--soe-muted); }
+.soe-detail-index { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem 1.15rem; }
+.soe-detail-index a { display: inline-flex; min-height: 44px; align-items: center; color: var(--soe-gold); font-weight: 650; text-decoration: underline; text-underline-offset: .24em; }
+.soe-step-details .step-details { width: min(100%, 54rem); margin: 1rem 0 0; padding: 0; }
+.soe-step-details .step-details__step { padding-block: 1.45rem; }
+.soe-step-details .step-details__step h3 { font: normal 1.65rem/1.2 var(--soe-serif); }
+.soe-step-details .step-details__ref h4 { color: #d6b0ed; }
+@media (max-width: 480px) {
+  .soe-main-route .flat-guide__step { grid-template-columns: 2.05rem minmax(0,1fr); column-gap: .75rem; }
+  .soe-main-route .flat-guide__num { width: 2.05rem; height: 2.2rem; font-size: 1.18rem; }
+}

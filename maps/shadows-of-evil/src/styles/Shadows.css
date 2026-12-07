@@ -1,201 +1,119 @@
 .shadows-module {
-  --soe-purple: #aa79df;
-  --soe-gold: #d9b461;
-  --soe-ink: #08070d;
-
+  --soe-gold: #f3c177;
+  --soe-violet: #c4a3f2;
+  --soe-ink: #110e18;
+  --soe-text: #f4ebe4;
+  --soe-muted: #c9bdc7;
+  --soe-line: #483842;
+  --soe-serif: Georgia, 'Times New Roman', serif;
+  --flat-accent: var(--soe-gold);
+  --flat-text: var(--soe-muted);
+  --flat-ink: var(--soe-text);
+  --flat-line: var(--soe-line);
   display: flex;
   flex-direction: column;
+  color: var(--soe-text);
+  background: radial-gradient(ellipse at 90% 18rem, #2d1b32 0, transparent 49rem), var(--soe-ink);
 }
-
-/* The guide fills the module column; any other route still pins the footer to the bottom. */
-.shadows-module > .soe-page {
-  flex: 1 0 auto;
-}
-
-.shadows-module > .soe-footer {
-  margin-top: auto;
-}
-
 .shadows-module .soe-header {
   position: relative;
-  min-height: 86px;
-  overflow: hidden;
   isolation: isolate;
-  border-bottom: 1px solid rgba(210, 178, 103, 0.14);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+  overflow: hidden;
+  border-bottom: 1px solid #82623e;
+  background: #221420;
 }
-
-.shadows-module .soe-header__image,
-.shadows-module .soe-footer__image {
+.shadows-module .soe-header__image {
   position: absolute;
-  inset: -8px;
-  width: calc(100% + 16px);
-  height: calc(100% + 16px);
+  z-index: -3;
+  right: 0;
+  width: 84%;
+  height: 100%;
   object-fit: cover;
-  filter: blur(1px) saturate(0.78) brightness(0.58);
-  transform: scale(1.02);
+  object-position: center 49%;
 }
-
-.shadows-module .soe-header__overlay,
-.shadows-module .soe-footer__overlay {
+.soe-header::before {
   position: absolute;
+  content: '';
   inset: 0;
-  background: linear-gradient(90deg, rgba(7, 6, 12, 0.88), rgba(8, 7, 13, 0.3), rgba(8, 7, 13, 0.82));
+  z-index: -2;
+  background: linear-gradient(90deg, #1c111d 1%, #241721f2 23%, #261524a1 44%, #27152008 69%), linear-gradient(0deg, #1d11287a, transparent 53%);
 }
-
+.shadows-module .soe-header__content,
+.shadows-module .soe-shell {
+  width: min(72rem, calc(100% - clamp(2rem, 7vw, 7rem)));
+  margin-inline: auto;
+}
 .shadows-module .soe-header__content {
-  position: relative;
-  z-index: 2;
-  width: min(1160px, calc(100% - 32px));
-  min-height: 86px;
-  margin: 0 auto;
+  padding: clamp(1.8rem, 4.6vw, 4.2rem) 0 clamp(1.5rem, 3.4vw, 3rem);
+}
+.soe-header__content p {
   display: flex;
   align-items: center;
-  color: #f6f0ff;
+  gap: .7rem;
+  margin: 0 0 .6rem;
+  color: #f4d2a1;
+  font-size: .75rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: .18em;
 }
-
-.shadows-module .soe-header__identity {
-  min-width: 0;
-  display: flex;
-  align-items: baseline;
-  gap: 0.7rem;
-  white-space: nowrap;
-}
-
+.soe-header__content p span { font-size: .48rem; }
 .shadows-module .soe-header h1 {
   margin: 0;
-  font-size: clamp(1.85rem, 3vw, 2.4rem);
-  line-height: 1;
-  text-shadow: 0 2px 10px #000, 0 0 20px rgba(170, 121, 223, 0.25);
+  color: #fff0da;
+  font: normal clamp(2.9rem, 5.5vw, 5.1rem)/1.07 var(--soe-serif);
+  letter-spacing: -.06em;
+  text-shadow: 0 2px 13px #1a0e19;
 }
-
-.shadows-module .soe-header p {
-  margin: 0;
-  color: #cbbbd8;
-  font-size: 0.82rem;
-  font-weight: 600;
+.soe-header h1 i { font-weight: normal; font-size: .73em; }
+.soe-marquee-rule { display: flex; align-items: center; gap: .45rem; margin-top: 1.1rem; color: var(--soe-gold); }
+.soe-marquee-rule::before, .soe-marquee-rule::after { content: ''; height: 3px; width: 2.7rem; border-block: 1px solid currentColor; }
+.soe-marquee-rule span { width: .46rem; height: .46rem; background: currentColor; transform: rotate(45deg); }
+.shadows-module .soe-shell { padding-block: clamp(1.3rem, 2.5vw, 2.35rem) 3.5rem; }
+.soe-intro, .soe-rulebook__heading { display: flex; justify-content: space-between; gap: 1rem 2rem; align-items: end; }
+.soe-shell h2 { margin: 0; color: var(--soe-text); font: normal clamp(1.85rem, 3.6vw, 3rem)/1.12 var(--soe-serif); letter-spacing: -.04em; }
+.soe-shell p { line-height: 1.58; }
+.soe-intro p, .soe-rulebook__heading p { color: var(--soe-muted); margin: .45rem 0 0; max-width: 68ch; }
+.soe-jump, .soe-text-link, .soe-shortcuts a, .soe-disclosure a, .soe-guide-end a { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; color: var(--soe-gold); text-decoration: underline; text-underline-offset: .23em; font-size: .95rem; font-weight: 650; }
+.soe-jump { flex-shrink: 0; }
+.soe-jump:hover, .soe-text-link:hover, .soe-shortcuts a:hover, .soe-disclosure a:hover, .soe-guide-end a:hover { color: #ffe2b9; }
+.soe-columns { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(15rem, .88fr); gap: clamp(1rem, 3.5vw, 3rem); align-items: start; }
+.soe-section-head h3, .soe-sidepanel h3 { margin: 0; font: normal clamp(1.45rem, 2.7vw, 2rem)/1.15 var(--soe-serif); color: var(--soe-text); letter-spacing: -.025em; }
+.soe-section-head p { margin: .45rem 0 0; color: var(--soe-muted); }
+.soe-sidepanel {
+  padding: clamp(1rem, 1.9vw, 1.55rem);
+  background: linear-gradient(125deg, #35253a, #201a29 88%);
+  border: 1px solid #604656;
+  border-top: 3px double #ac849f;
 }
-
-.shadows-module .soe-page {
-  position: relative;
-  /* clip, not hidden: hidden would make this the scroll container and break the sticky step rail. */
-  overflow: clip;
-  isolation: isolate;
-  background: #08070d;
+.soe-fields { margin: .9rem 0 0; }
+.soe-fields > div + div { border-top: 1px solid #503c51; }
+.soe-fields > div { padding: .8rem 0; }
+.soe-fields dt { font-size: .76rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; color: #e0bdf2; }
+.soe-fields dd { margin: .3rem 0 0; color: #e1d6df; line-height: 1.52; }
+.shadows-module .soe-footer { position: relative; margin-top: auto; overflow: hidden; isolation: isolate; border-top: 1px solid var(--soe-line); background: #160f17; }
+.soe-footer__image { position: absolute; object-fit: cover; object-position: 50% 84%; z-index: -2; height: 100%; width: 100%; opacity: .25; }
+.soe-footer__overlay { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #140e19cf, #1c112083, #140e19cf); }
+.soe-footer__content { display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 4.3rem; color: #e4d5db; font-size: .92rem; }
+.soe-footer__content strong { color:#ffdfa7; }
+.soe-shell :is(section, aside, [id]), .shadows-module .step-details__step { scroll-margin-top: calc(var(--hub-pin-height) + 1rem); }
+@media (max-width: 740px) {
+  .soe-columns { grid-template-columns: 1fr; }
+  .soe-intro, .soe-rulebook__heading { align-items: start; flex-direction: column; gap: .3rem; }
+  .soe-header::before { background: linear-gradient(90deg, #221522f2, #241828c7 38%, #1c152834 90%), linear-gradient(0deg, #21132373, transparent); }
+  .shadows-module .soe-header__image { width: 100%; }
 }
-
-.shadows-module .soe-page__background {
-  position: absolute;
-  inset: -24px;
-  z-index: -2;
-  background: url('../../../../apps/hub/src/assets/images/Maps/Shadows_Of_Evil.webp') center / cover no-repeat;
-  filter: blur(16px) brightness(0.22) saturate(0.7);
-  transform: scale(1.05);
+@media (max-height: 510px) and (orientation: landscape) {
+  .soe-marquee-rule { display: none; }
 }
-
-.shadows-module .soe-page::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(to bottom, rgba(8, 7, 13, 0.76), rgba(8, 7, 13, 0.94));
-}
-
-.shadows-module .soe-page__content {
-  --guide-accent: #aa79df;
-  --guide-accent-soft: rgba(126, 74, 161, 0.14);
-  --guide-panel: rgba(11, 9, 17, 0.74);
-  --guide-panel-strong: rgba(8, 7, 13, 0.92);
-  --guide-border: rgba(190, 152, 223, 0.15);
-  --guide-text: #f5effa;
-  --guide-muted: #c3b9ca;
-
-  width: min(100% - 1.5rem, 1080px);
-  margin: 0 auto;
-  padding: 1.1rem 0 2rem;
-}
-
-.shadows-module .soe-page__content .zh-guide-hero {
-  border-left-color: var(--soe-gold);
-  background: linear-gradient(90deg, rgba(124, 71, 158, 0.16), transparent 48%);
-}
-
-.shadows-module .soe-player-note {
-  width: min(100%, 980px);
-  margin: 0 auto 0.8rem;
-  box-sizing: border-box;
-  --guide-accent: #d9b461;
-}
-
-.shadows-module .soe-page__content .zh-guide-step-card {
-  border-left: 3px solid rgba(170, 121, 223, 0.56);
-}
-
-.shadows-module .soe-footer {
-  position: relative;
-  min-height: 58px;
-  overflow: clip;
-  isolation: isolate;
-  border-top: 0;
-  background: #08070d;
-}
-
-.shadows-module .soe-footer::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -34px;
-  height: 36px;
-  background: linear-gradient(to bottom, transparent, rgba(8, 7, 13, 0.76));
-  filter: blur(4px);
-  pointer-events: none;
-}
-
-.shadows-module .soe-footer__content {
-  position: relative;
-  z-index: 2;
-  min-height: 58px;
-  width: min(1120px, calc(100% - 32px));
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  color: #c9bdcf;
-  font-size: 0.8rem;
-  text-align: center;
-}
-
-.shadows-module .soe-footer__content strong {
-  color: #f2eaf6;
-}
-
-@media (max-width: 720px) {
-  .shadows-module .soe-header__content {
-    min-height: 0;
-    padding: 0.65rem 0;
-    justify-content: center;
-    text-align: center;
-  }
-
-  .shadows-module .soe-header__identity {
-    white-space: normal;
-    justify-content: center;
-  }
-
-  .shadows-module .soe-page__content {
-    width: min(100% - 1rem, 680px);
-    padding-top: 0.8rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .shadows-module .soe-header__identity {
-    display: block;
-  }
-
-  .shadows-module .soe-header p {
-    margin-top: 0.18rem;
-  }
+.soe-sidepanel .soe-landmark { margin-top: .85rem; }
+.soe-landmark .zoom-image__open { border: 1px solid #755c6f; }
+.soe-landmark figcaption { margin-top: .3rem; font-size: .8rem; line-height: 1.4; color: #dfcddd; }
+.soe-landmark figcaption a { color: #f0ca97; text-decoration: underline; text-underline-offset: .18em; }
+@media (max-height: 510px) and (orientation: landscape) {
+  .shadows-module .soe-header__content { display: flex; align-items: baseline; gap: 1rem; padding-block: .53rem; }
+  .soe-header__content p { order: 1; margin: 0; font-size: .66rem; }
+  .shadows-module .soe-header h1 { font-size: 2rem; }
+  .shadows-module .soe-shell { padding-top: .8rem; }
+  .soe-shell .soe-intro h2 { font-size: 1.65rem; }
 }

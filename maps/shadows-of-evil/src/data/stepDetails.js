@@ -104,7 +104,7 @@ const soeGuideSteps = [
     ],
     // added 2026-12-07
     tips: [
-      { k: 'Any order', v: 'Everything before the flag step can be done in any order' },
+      { k: 'District order', v: 'You can complete the four district rituals in any order. The four Gateworms open the Sacred Place, and sword charging can overlap the rituals.' },
       { k: 'Spawns', v: 'Every ritual spawns Keepers. The 2nd and 4th also spawn a Margwa' },
     ],
     checklist: [{ k: 'Junction — Nero', v: 'Truck box: Summoning Key + pen' }, { k: 'Canals — Ruby Rabbit', v: 'Expose the police badge' }, { k: 'Waterfront — Boxing Gym', v: 'Expose the championship belt' }, { k: 'Footlight — Black Lace', v: 'Kill the Margwa that spawns' }],
@@ -181,6 +181,7 @@ const soeGuideSteps = [
     refs: [
       { type: 'sequence', label: 'District order', items: ['Canals', 'Waterfront', 'Footlight', 'Junction'] },
       { type: 'facts', label: 'The flag', items: [
+        { k: 'Route choice', v: 'The sequence above follows the walkthrough. A speed run can start at Junction and save Waterfront for last.' },
         { k: 'Each district', v: 'Defend the flag at 2 purple-lightning spots until the chime (Max Ammo each time)' },
         // added 2026-12-07
         { k: 'Book', v: 'On the floor in Nero’s room once everyone has the upgraded sword' },
