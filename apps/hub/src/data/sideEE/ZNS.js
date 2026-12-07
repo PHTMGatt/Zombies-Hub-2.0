@@ -10,6 +10,8 @@
 //                 trophieshunter.com (One Too Many achievement: full perks makes you vomit)
 //   imprint:      segmentnext plants ; zombiescodex
 //   thrasher:     codzombieguides ; zombiescodex
+// 2026-12-07: Golden Bucket, Spider Bait, the electrified-shield discount, the free Widow's Wine and the Trials reward
+// tiers now have two or more sources (or one timestamped video with nothing against it): docs/sources/zetsubou-no-shima.md.
 export const znsSteps = [
   {
     id: 'perk-fruit',
@@ -36,6 +38,41 @@ export const znsSteps = [
     id: 'thrasher',
     title: 'Friendly Thrasher',
     goal: 'Needs the Skull and the Masamune. In the bunker’s test-subjects room, Mesmerize the wall by the doorway with the Skull to reveal a spore, clear its vines with the Masamune, then let a zombie get infected: it becomes a Thrasher that fights for you.',
+  },
+  {
+    id: 'golden-bucket',
+    title: 'Golden Bucket',
+    goal: 'First grow one of each plant: all-blue, all-green, all-purple and a mixed fruit plant. Then Mesmerize the vines on the planter under Lab B, place your bucket, plant seeds in the three new mounds and let the plants eat zombies.',
+    refs: [{ type: 'facts', items: [
+      { k: 'Reward', v: 'Harvest the bucket plant: every player can take a Golden Bucket that never empties and cycles water' },
+      { k: 'Watch out', v: 'Thrashers kill the plants' },
+    ] }],
+  },
+  {
+    id: 'spider-bait',
+    title: 'Spider Bait',
+    goal: 'Needs every player’s Trials, the Skull, the Giant Spider dead and the Lab A cage already used for the KT-4 venom; second Spider round or later.',
+    refs: [{ type: 'facts', label: 'Steps', items: [
+      { k: '1', v: 'Mesmerize the Spiders to find the one with red mist. Keep it alive and let it drink purple, green and blue water' },
+      { k: '2', v: 'Cage it at Lab A, raise it, shock the panel with an electrified shield, lower it again' },
+      { k: '3', v: 'Survive the next Spider round (all red, aggressive), then raise the cage: Spider Bait for everyone' },
+    ] }],
+  },
+  {
+    id: 'shield-discount',
+    title: 'Electrified shield discount',
+    goal: 'Once the Trials lightning has electrified your shield, it halves perk and GobbleGum prices, the Sewer Pipe and the zipline.',
+    refs: [{ type: 'facts', items: [
+      { k: 'GobbleGum', v: 'Only the first buy is halved; later spins take 250 off' },
+      { k: 'No effect', v: 'Traps and Pack-a-Punch' },
+      { k: 'Lab A cage', v: 'Shock it and lower it: a power-up, once per game' },
+    ] }],
+  },
+  {
+    id: 'trials-rewards',
+    title: 'Trials rewards and free Widow’s Wine',
+    goal: 'Top trial: a free perk. Middle: a weapon (Dingo, SVG-100 or 205 Brecci; you can re-roll). Bottom: a Max Ammo.',
+    refs: [{ type: 'facts', items: [{ k: 'Widow’s Wine', v: 'Killing the Giant Spider opens a free Widow’s Wine pool (needs an empty perk slot)' }] }],
   },
   {
     id: 'song',

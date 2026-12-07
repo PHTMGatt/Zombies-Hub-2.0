@@ -68,6 +68,14 @@ const zetsGuideSteps = [
     title: 'Bunker + Pack-a-Punch',
     goal: 'Power both labs with green and blue water, open the bunker, survive the underwater lockdown, take the three parts.',
     checklist: [{ k: 'Both labs powered', v: 'Green and blue water on the generators' }, 'Underwater power lockdown', 'Pack-a-Punch parts (3)', { k: 'Zombie Shield built', v: 'Under Lab A · Lab B tree · bunker AA room' }, { k: 'Gas Mask built', v: 'Crashed plane · Lab B green water · lower docks' }],
+    // 2026-12-07, docs/sources/zetsubou-no-shima.md (Missing from the guide)
+    refs: [{ type: 'facts', items: [
+      { k: 'Orange zombie', v: 'Kill the glowing one inside the Bunker door fast, or it turns into a Thrasher' },
+      { k: 'Left door part', v: 'Tear the webs underwater, survive the lockdown, flip the power: a fan pushes the part out' },
+      { k: 'Right door part', v: 'Knife the hanging cocoons' },
+      { k: 'Middle door part', v: 'In the flooded tunnels' },
+      { k: 'Valves', v: 'Then turn the valve in front of each door' },
+    ] }],
     how: [...how(BUNKER), ...gear('Zombie Shield').parts, ...gear('Gas Mask').parts],
   },
   {
@@ -99,6 +107,8 @@ const zetsGuideSteps = [
       { k: 'Spider fang', v: 'Cave behind the blue-water pool by Lab A: clear the webs (KT-4), kill the Giant Spider, take the fang' },
       { k: 'Rainbow plant', v: 'Mesmerize the torn blueprint (Living Quarters), then the right wall by the old underwater plant: hidden planter' },
       { k: 'Rainbow water', v: 'Empty bucket into the Sewer Pipe ride (Bunker → behind Lab B), press Use after the 2nd blue section' },
+      // 2026-12-07, docs/sources/zetsubou-no-shima.md (Missing from the guide)
+      { k: 'Rainbow cue (SBZ)', v: 'A small 115 rock marks the spot' },
       { k: 'Water', v: '3 times over 3 rounds' },
       { k: 'Craft', v: '2nd bench next to the KT-4 bench, KT-4 in hand' },
     ] }],
@@ -124,6 +134,8 @@ const zetsGuideSteps = [
       { type: 'facts', items: [
         { k: 'Plant', v: 'The pod may hold a flak shell: grow 3 at once' },
         { k: 'Fire', v: 'As the plane lines up with the barrel (the gun can’t aim; it passes every 2-2.5 min)' },
+        // 2026-12-07, docs/sources/zetsubou-no-shima.md (Missing from the guide)
+        { k: 'No plane?', v: 'It only starts flying once the elevator wall has been Mesmerized' },
       ] },
       { type: 'chips', label: '3 smoking landing spots', items: ['Big tree outside the Bunker', 'Back stairs to the Lab A zipline', 'Meteor behind Lab B'] },
     ],
@@ -142,6 +154,8 @@ const zetsGuideSteps = [
         { k: 'Co-op', v: 'A teammate electrifies the panel for the rider' },
         { k: 'Shield', v: 'Stand on the ritual platform with the shield out when the lightning hits' },
         { k: 'Zipline', v: 'Lab A ↔ Docks; melee to drop onto the small dock under it (start from the Docks side)' },
+        // 2026-12-07, docs/sources/zetsubou-no-shima.md (Missing from the guide)
+        { k: 'Co-op timing', v: 'Shock the panel only once the rider is over the dock: too early drops them in the water and kills them' },
       ] },
     ],
     how: [step(COG3).summary],

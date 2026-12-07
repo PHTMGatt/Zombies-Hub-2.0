@@ -173,19 +173,20 @@ YouTube returned HTTP 429 on the first pass for S11 and S12; the retry fetched t
 - Electrified-shield cage vial in solo: lowers by itself [S9 09:20] vs panel shocks described for co-op only [S3 §Masamune].
 
 ## Missing from the guide
-- Plane only starts after the elevator wall is Mesmerized: not in zetsRun.js:37-43 or stepDetails.js:118-133. [S6 03:23] [S7 03:59]
-- Where to use Anywhere But Here! for Cog 1 is not given (zetsRun.js:55, stepDetails.js:110-113). [S6 07:16] [S9 15:23]
-- Skull step lacks pedestal spots, solo Keeper count (20), 500-point reward and reset rule (zetsRun.js:11-16, stepDetails.js:60-64). [S4 §Obtaining]
-- KT-4 vial: scientist only spawns after Bunker power, near Lab B (zetsRun.js:31, zetsGear.js:28). [S3 §KT-4]
-- KT-4 venom: last-Spider Max Ammo in the cage (zetsGear.js:29). [S3 §KT-4]
-- Masamune ingredients need the KT-4 first and have no pickup icon; craft with the KT-4 in hand (zetsGear.js:38-44, stepDetails.js:103 has the bench only). [S3 §Masamune]
-- Rainbow water: a full bucket may block it; SBZ's 115 rock cue (stepDetails.js:101). [S3 §Masamune] [S9 08:30]
-- Bunker: glowing orange zombie becomes a Thrasher; Pack-a-Punch parts and valves not listed (zetsRun.js:19-26). [S9 02:44] [S9 03:26]
-- Cog 3: "start from the Docks" is there (stepDetails.js:144) but the too-early co-op shock death risk is not. [S1 §Cog 3] [S6 09:40]
-- Boss: optional kills, vine slam and the reward details beyond stepDetails.js:165 (respawn in arena, slots unchanged). [S1 §Step 3: Activating the Elevator and Fighting the Giant Thrasher] [S1 §Rewards]
-- ZNS.js:2-5 drops Golden Bucket, Spider Bait and the shield discount as single-source; each has two or more sources here. [S2 §Golden Bucket] [S9 01:37] [S2 §Spider Bait] [S9 09:50] [S11 00:30] [S12 05:19]
-- ZNS.js:37-38 Friendly Thrasher names a "test-subjects room"; SBZ and Greg do not name the room. [S9 10:50] [S12 01:02]
-- Not in ZNS.js: Trials reward tiers, free Widow's Wine, Samantha's Lullaby, jump scare, sea monster. [S9 11:11] [S5 §Rewards] [S2 §Musical Easter Eggs] [S2 §Miscellaneous Easter Eggs]
+- Plane only starts after the elevator wall is Mesmerized: not in zetsRun.js:37-43 or stepDetails.js:118-133. [S6 03:23] [S7 03:59] **Applied 2026-12-07.**
+- Where to use Anywhere But Here! for Cog 1 is not given (zetsRun.js:55, stepDetails.js:110-113). [S6 07:16] [S9 15:23] Not applied: the spot is under Conflicts.
+- Skull step lacks pedestal spots, solo Keeper count (20), 500-point reward and reset rule (zetsRun.js:11-16, stepDetails.js:60-64). [S4 §Obtaining] Not applied: one source only (the wiki).
+- KT-4 vial: scientist only spawns after Bunker power, near Lab B (zetsRun.js:31, zetsGear.js:28). [S3 §KT-4] Not applied: one source only (the wiki).
+- KT-4 venom: last-Spider Max Ammo in the cage (zetsGear.js:29). [S3 §KT-4] Not applied: one source only (the wiki).
+- Masamune ingredients need the KT-4 first and have no pickup icon; craft with the KT-4 in hand (zetsGear.js:38-44, stepDetails.js:103 has the bench only). [S3 §Masamune] Not applied: one source only (the wiki).
+- Rainbow water: a full bucket may block it; SBZ's 115 rock cue (stepDetails.js:101). [S3 §Masamune] [S9 08:30] **Applied 2026-12-07** (115 rock cue; the empty-bucket rule was already in the guide).
+- Bunker: glowing orange zombie becomes a Thrasher; Pack-a-Punch parts and valves not listed (zetsRun.js:19-26). [S9 02:44] [S9 03:26] **Applied 2026-12-07.**
+- Cog 3: "start from the Docks" is there (stepDetails.js:144) but the too-early co-op shock death risk is not. [S1 §Cog 3] [S6 09:40] **Applied 2026-12-07.**
+- Boss: optional kills, vine slam and the reward details beyond stepDetails.js:165 (respawn in arena, slots unchanged). [S1 §Step 3: Activating the Elevator and Fighting the Giant Thrasher] [S1 §Rewards] Not applied: one source only (the wiki).
+- ZNS.js:2-5 drops Golden Bucket, Spider Bait and the shield discount as single-source; each has two or more sources here. [S2 §Golden Bucket] [S9 01:37] [S2 §Spider Bait] [S9 09:50] [S11 00:30] [S12 05:19] **Applied 2026-12-07.**
+- ZNS.js:37-38 Friendly Thrasher names a "test-subjects room"; SBZ and Greg do not name the room. [S9 10:50] [S12 01:02] Not applied: unnamed is not the same as wrong; left for Bryen.
+- Not in ZNS.js: Trials reward tiers, free Widow's Wine, Samantha's Lullaby, jump scare, sea monster. [S9 11:11] [S5 §Rewards] [S2 §Musical Easter Eggs] [S2 §Miscellaneous Easter Eggs] **Applied 2026-12-07** (Trials reward tiers, free Widow's Wine); Samantha's Lullaby, jump scare and sea monster are wiki-only and stay out.
 
 ## Guide changes
-- Not yet applied (this sheet is research only; guide files were not edited).
+- 2026-12-07: `maps/zetsubou-no-shima/src/data/stepDetails.js`: Bunker facts, orange zombie, the three Pack-a-Punch part doors and valves (#8); rainbow-water 115 rock cue (#7); plane needs the Mesmerized elevator wall (#1); co-op zipline shock timing (#9).
+- 2026-12-07: `apps/hub/src/data/sideEE/ZNS.js`: new Golden Bucket, Spider Bait, Electrified shield discount (#11) and Trials rewards with the free Widow’s Wine (#13) entries.
