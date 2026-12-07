@@ -120,6 +120,27 @@ try {
     } else if (viewportName === 'desktop') {
       assert(await indexLinks.last().isVisible(), 'Desktop exposes all twelve step links');
       assert.equal(await phoneSelect.isVisible(), false);
+      // Click at fixed screen coordinates. Locator.click() alone would conceal a moving sidebar.
+      for (const index of [4, 9, 11, 3, 0, 8, 2, 6, 10, 1, 5, 7]) {
+        const row = indexLinks.nth(index);
+        await row.evaluate(element => {
+          const rect = element.getBoundingClientRect();
+          if (rect.top < 75 || rect.bottom > innerHeight) element.scrollIntoView({ block: 'center', behavior: 'instant' });
+        });
+        const rect = await row.boundingBox();
+        const point = { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
+        const readPosition = () => row.evaluate((element, { x, y }) => ({
+          scroll: window.scrollY, rowTop: element.getBoundingClientRect().top,
+          underPointer: element.contains(document.elementFromPoint(x, y)),
+        }), point);
+        const before = await readPosition();
+        assert(before.underPointer);
+        await page.mouse.click(point.x, point.y);
+        await page.locator('.rev-current-step#' + stepIds[index]).waitFor();
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        assert.deepEqual(await readPosition(), before, 'Step ' + (index + 1) + ' stays under the cursor');
+      }
+
     }
     for (const [i, id] of stepIds.entries()) {
       await selectQuestStep(page, id);
@@ -180,7 +201,9 @@ try {
       assert(response?.ok(), route + ' returns OK');
       await page.getByRole('heading', { name: title, exact: true, level: 2 }).waitFor();
       assert.equal(await nav.locator('a[aria-current="page"]').getAttribute('href'), route);
-      assert.equal(await page.locator('main [data-area-picker], main figure svg').count(), 0, route + ' uses real captures');
+      assert.equal(await page.locator('main [data-area-picker], main .rev-isles, main .rev-isles__svg').count(), 0, route + ' has no schematic island map');
+      const poster = page.locator('.rev-video__poster');
+      assert(await poster.evaluate(async image => { await image.decode(); return image.naturalWidth > 0; }), route + ' loads real map artwork');
       await assertNoHorizontalOverflow(page, route);
     };
 

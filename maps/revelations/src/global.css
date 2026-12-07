@@ -1,4 +1,8 @@
 .revelations-module {
+  --rev-width: 1200px;
+  --rev-accent: #98e4f1;
+  --rev-metal: #9fb7d14a;
+  --rev-glass: linear-gradient(126deg, #10202df5, #0b1120f5 56%, #161426f7);
   --rev-cyan: #6dd6ff;
   --rev-cyan-strong: #38c4ff;
   --rev-violet: #a98bff;
@@ -57,10 +61,10 @@
 
 .revelations-module .rev-backdrop {
   position: absolute;
-  inset: -24px;
+  inset: 0;
   z-index: -2;
-  background: url('./assets/rev-guide/Main/Revelations.webp') center 35% / cover no-repeat;
-  filter: blur(12px) brightness(0.42) saturate(1.12);
+  background: #0a0e1d url('./assets/rev-guide/Main/Revelations.webp') center top / 100% auto no-repeat;
+  filter: saturate(.89);
   pointer-events: none;
 }
 
@@ -71,8 +75,8 @@
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(56, 196, 255, 0.12), transparent 70%),
-    linear-gradient(180deg, rgba(7, 10, 22, 0.55), rgba(5, 8, 20, 0.12) 14%, rgba(5, 8, 20, 0.5) 88%);
+    radial-gradient(ellipse 48% 14rem at 50% 5rem, #10152bf2 6%, #10162baa 56%, transparent),
+    linear-gradient(180deg, #10132921, #0a101b45 13rem, #070c18b0 31rem, #080c18 57rem);
 }
 
 .revelations-module .rev-page {
@@ -86,16 +90,16 @@
 /* Shell: a single glass surface per section instead of nested bordered boxes. */
 .revelations-module .rev-shell {
   position: relative;
-  width: min(100%, 1200px);
+  width: min(100%, var(--rev-width));
   margin: 0 auto;
   padding: 1.6rem 1.75rem 1.75rem;
-  border: 1px solid var(--rev-line);
-  border-radius: 22px;
-  background: linear-gradient(180deg, rgba(12, 20, 38, 0.74), rgba(4, 8, 18, 0.8));
+  border: 1px solid var(--rev-metal);
+  border-radius: 14px;
+  background: var(--rev-glass);
   box-shadow:
     0 30px 80px rgba(0, 0, 0, 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(18px) saturate(1.15);
+
 }
 
 .revelations-module .rev-shell::before {
@@ -311,25 +315,14 @@
   }
 }
 
-/* Shared palette for the guide and its specialist reference pages. */
-.revelations-module {
-  --rev-width: 1200px;
-  --rev-gutter: clamp(1.25rem, 5vw, 4rem);
-  --rev-metal: rgb(136 207 240 / 27%);
-  --rev-glass: linear-gradient(120deg, rgb(8 16 27 / 92%), rgb(5 8 20 / 89%));
+@media (max-width: 760px) {
+  .revelations-module .rev-backdrop { background-size: auto 38rem; background-position: 45% top; }
+  .revelations-module .rev-stage::before {
+    background: radial-gradient(ellipse 93% 11rem at 50% 3rem, #090f22da 10%, #0810219c 62%, transparent),
+      linear-gradient(180deg, #08102117, #090e1b88 18rem, #080c18 38rem);
+  }
 }
-.revelations-module .rev-backdrop {
-  background-position: center;
-  filter: blur(12px) brightness(.5);
-}
-.revelations-module .rev-stage::before {
-  background: linear-gradient(180deg, #06081214, #06081255);
-}
-.revelations-module .rev-shell {
-  border-color: var(--rev-metal);
-  background: var(--rev-glass);
-}
-.revelations-module .rev-video__frame {position:relative;aspect-ratio:16/9;background:#080e19;}
-.revelations-module .rev-video__poster {
-  position:absolute;inset:0;pointer-events:none;width:100%;height:100%;object-fit:cover;
+@keyframes rev-develop {
+  from { opacity: .64; }
+  to { opacity: 1; }
 }

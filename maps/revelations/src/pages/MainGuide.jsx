@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
 import stepReferences from '../data/stepDetails';
@@ -9,20 +9,44 @@ import '../styles/MainGuide.css';
 
 const base = '/maps/revelations';
 const stepUrl = step => base + '#' + step.id;
+const selectionState = { inPlaceSelection: true };
 const number = index => String(index + 1).padStart(2, '0');
 const tombstones = stepReferences.find(step => step.id === 'engines').refs.find(ref => ref.type === 'sequence');
 
 export default function MainGuide() {
   const { hash } = useLocation();
   const navigate = useNavigate();
+  const guideRef = useRef(null);
   const index = Math.max(0, steps.findIndex(step => '#' + step.id === hash));
   const step = steps[index];
   const refs = stepReferences.find(item => item.id === step.id)?.refs ?? [];
   const sequence = step.id === 'engines' && tombstones;
   const note = refs.find(ref => ref.type === 'custom');
 
+  useEffect(() => {
+    const guide = guideRef.current;
+    const release = () => guide.style.removeProperty('min-height');
+    const releaseAtTop = () => { if (window.scrollY === 0) release(); };
+    window.addEventListener('resize', release);
+    window.addEventListener('scroll', releaseAtTop, { passive: true });
+    return () => {
+      window.removeEventListener('resize', release);
+      window.removeEventListener('scroll', releaseAtTop);
+    };
+  }, []);
+
+  // At the foot of a long step the browser would clamp scrollY when a shorter step replaces it.
+  // Retain only the space already visible below the cursor, allowing longer articles to grow normally.
+  function keepVisibleSpace() {
+    if (window.scrollY === 0) return;
+    const guide = guideRef.current;
+    const outsideGuide = document.documentElement.scrollHeight - guide.offsetHeight;
+    const required = window.scrollY + document.documentElement.clientHeight - outsideGuide;
+    guide.style.minHeight = Math.max(0, Math.ceil(required) + 1) + 'px';
+  }
+
   return (
-    <div className="rev-page rev-main-guide">
+    <div className="rev-page rev-main-guide" ref={guideRef}>
       <header className="rev-intro">
         <h2>For The Good Of All</h2>
         <p>This is the final Easter Egg in Revelations. Complete the steps to summon S.O.P.H.I.A. and defeat the Shadowman.
@@ -32,19 +56,22 @@ export default function MainGuide() {
         <aside className="rev-quest-rail">
           <nav className="rev-quest-index" aria-label="Quest steps">
             {steps.map((item, i) => (
-              <Link key={item.id} to={stepUrl(item)} aria-current={i === index ? 'step' : undefined}>
+              <Link key={item.id} to={stepUrl(item)} state={selectionState} onClick={keepVisibleSpace} aria-current={i === index ? 'step' : undefined}>
                 <span>{number(i)}</span>{item.title}
               </Link>
             ))}
           </nav>
           <select className="rev-quest-select" aria-label="Quest step" value={step.id}
-            onChange={event => navigate(base + '#' + event.target.value)}>
+            onChange={event => {
+              keepVisibleSpace();
+              navigate(base + '#' + event.target.value, { state: selectionState });
+            }}>
             {steps.map((item, i) => <option key={item.id} value={item.id}>{number(i)} · {item.title}</option>)}
           </select>
         </aside>
         <div className="rev-quest-focus">
-          <article className="rev-current-step" id={step.id} aria-labelledby="rev-current-heading">
-            <div className="rev-step-art">
+          <article className="rev-current-step" id={step.id} style={{ '--quest-progress': ((index + 1) / steps.length) * 100 + '%' }} aria-labelledby="rev-current-heading">
+            <div className="rev-step-art" key={step.id}>
               <span className="rev-step-count">Step {number(index)} / {steps.length}</span>
               <h3 id="rev-current-heading" aria-label={'Step ' + (index + 1) + ': ' + step.title}>{step.title}</h3>
             </div>
@@ -63,8 +90,8 @@ export default function MainGuide() {
               {step.id === 'boss' && <CompleteEasterEgg mapId="revelations" />}
             </div>
             <div className="rev-step-turn">
-              {index > 0 && <Link to={stepUrl(steps[index - 1])} rel="prev">← Previous</Link>}
-              {index < steps.length - 1 && <Link to={stepUrl(steps[index + 1])} rel="next">Next <span>· {steps[index + 1].title}</span> →</Link>}
+              {index > 0 && <Link to={stepUrl(steps[index - 1])} state={selectionState} onClick={keepVisibleSpace} rel="prev">← Previous</Link>}
+              {index < steps.length - 1 && <Link to={stepUrl(steps[index + 1])} state={selectionState} onClick={keepVisibleSpace} rel="next">Next <span>· {steps[index + 1].title}</span> →</Link>}
             </div>
           </article>
           <Link className="rev-headgear-link" to={base + '/helmets'}>

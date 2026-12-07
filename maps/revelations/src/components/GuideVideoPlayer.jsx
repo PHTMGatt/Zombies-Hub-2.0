@@ -113,7 +113,12 @@ const GuideVideoPlayer = forwardRef(function GuideVideoPlayer({ title, poster, c
         {showPoster && (
           <>
             <img className="rev-video__poster" src={poster} alt="" />
-            {!failed && (
+            {failed ? (
+              <a className="rev-video__start" href={youtubeHref} target="_blank" rel="noopener noreferrer"
+                tabIndex={-1} aria-hidden="true" title={`Open ${clip.title} on YouTube`}>
+                <span className="rev-video__play-icon"><FiExternalLink /></span>
+              </a>
+            ) : (
               <button
                 type="button"
                 className="rev-video__start"

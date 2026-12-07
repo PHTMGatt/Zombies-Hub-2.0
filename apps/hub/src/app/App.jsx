@@ -45,13 +45,14 @@ function RouteLoading({ onShow }) {
 }
 
 function RootLayout() {
-  const { pathname, hash, search } = useLocation();
+  const { pathname, hash, search, state, key } = useLocation();
   const navigate = useNavigate();
   const isDedicatedMapRoute = isDedicatedMapPath(pathname);
   const mainRef = useRef(null);
   const previousPathRef = useRef(pathname);
   const [routeLoading, setRouteLoading] = useState(false);
-  useTabSectionLanding();
+  const scrollEntry = useRef(null);
+  useTabSectionLanding(scrollEntry);
 
   // Links from before step anchors (/maps/<map>?ref=<stepId>) land on the same step.
   useLayoutEffect(() => {
@@ -60,6 +61,16 @@ function RootLayout() {
   }, [pathname, search, navigate]);
 
   useLayoutEffect(() => {
+    // A local picker shares its fragment with external deep links. Only the in-page interaction
+    // opts out of landing. A fresh document and a return from another route still land normally.
+    const previous = scrollEntry.current;
+    if (previous?.key !== key) {
+      scrollEntry.current = {
+        key, pathname, hash,
+        inPlace: previous?.pathname === pathname && state?.inPlaceSelection === true,
+      };
+    }
+    if (scrollEntry.current.inPlace || (previous?.pathname === pathname && previous.hash === hash)) return;
     syncHead(pathname);
     if (hash) {
       const target = document.getElementById(hash.slice(1));
@@ -68,7 +79,7 @@ function RootLayout() {
     }
 
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-  }, [pathname, hash]);
+  }, [pathname, hash, state, key]);
 
   // Runs finished under the old step tracker are credited once, silently.
   useEffect(() => {

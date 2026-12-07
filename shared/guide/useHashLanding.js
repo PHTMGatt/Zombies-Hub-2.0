@@ -70,12 +70,13 @@ export default function useHashLanding(ids) {
 // The app shell's landing for every map page: a tab section (/maps/<map>/<tab>#section, where main-guide
 // step links point) and a main-guide step (/maps/<map>#<step>, where "Back to step N" points). The flat
 // main guide has no landing of its own; a guide that still lands itself just lands on the same target.
-export function useTabSectionLanding() {
+export function useTabSectionLanding(scrollEntry) {
   const { pathname, hash, search } = useLocation();
   useEffect(() => {
+    if (scrollEntry.current?.inPlace) return undefined;
     // An old ?ref=<id> link counts too: its redirect to #id can land before the router reports the new hash.
     const id = fragmentId(hash) || new URLSearchParams(search).get('ref');
     if (!id || !/^\/maps\/[^/]+/.test(pathname)) return undefined;
     return landOn(id);
-  }, [pathname, hash, search]);
+  }, [pathname, hash, search, scrollEntry]);
 }
