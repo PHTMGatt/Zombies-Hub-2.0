@@ -187,16 +187,19 @@ try {
     await page.getByRole('heading', { name: 'Side Easter Eggs' }).waitFor();
     const sideCards = page.locator('.side-ee-card');
     assert.equal(await sideCards.count(), 7, 'Side Easter Eggs keeps all seven guide cards');
-    const sideArtworkRatios = await sideCards.evaluateAll(cards => Promise.all(cards.map(async card => {
+    const sideArtwork = await sideCards.evaluateAll(cards => Promise.all(cards.map(async card => {
       const image = card.querySelector('.side-ee-card__art');
       if (!image?.currentSrc) throw new Error('Side Easter Egg card has no rendered artwork source');
       await image.decode();
-      return image.naturalWidth / image.naturalHeight;
+      const { width, height } = image.getBoundingClientRect();
+      return { label: card.textContent, frame: width / height, source: image.naturalWidth / image.naturalHeight, fit: getComputedStyle(image).objectFit };
     })));
-    assert(
-      sideArtworkRatios.every(ratio => ratio >= 1.6 && ratio <= 1.9),
-      `Side Easter Egg cards use clean widescreen artwork instead of catalog strips: ${sideArtworkRatios.join(', ')}`,
-    );
+    for (const { label, frame, source, fit } of sideArtwork) {
+      assert(Math.abs(frame - 16 / 9) < 0.03 && fit === 'cover', `${label}: scene must fill its 16:9 card`);
+      // Kino's theater still is an authentic 2.37:1 panorama. Keep it intact for other surfaces.
+      const maxSourceRatio = label.includes('Kino der Toten') ? 2.4 : 1.9;
+      assert(source >= 1.6 && source <= maxSourceRatio, `${label}: unexpected source aspect ratio ${source}`);
+    }
     // Count cards in the first visual row (the grid uses extra tracks to center a short last row).
     // offsetTop ignores the hover lift, so a pointer left over a card cannot skew the row count.
     const sideColumns = await sideCards.evaluateAll(cards => {
