@@ -116,7 +116,8 @@ try {
     await browse.getByRole('button', { name: 'Black Ops 2', exact: true }).click();
     await page.waitForURL(url => url.searchParams.get('q') === 'Black Ops 2');
     assert((await page.locator('.map-card').evaluateAll(items => items.map(item => item.dataset.game))).every(game => game === 'Black Ops 2'));
-    await page.getByRole('searchbox').fill('bo3 origins');
+    await page.getByRole('searchbox').fill('');
+    await page.getByRole('searchbox').pressSequentially('bo3 origins', { delay: 10 });
     await page.waitForURL(url => url.searchParams.get('q') === 'bo3 origins');
     const edition = page.locator('.map-card[data-game="Black Ops 3"][data-map="origins"]');
     await edition.click();

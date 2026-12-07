@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import React, { useLayoutEffect, useMemo, useState } from 'react';
+import { useLocation, useNavigationType, useSearchParams } from 'react-router-dom';
 import { IoSearchOutline } from 'react-icons/io5';
 import mapData from '../data/mapData';
 import { mapArtwork } from '../data/mapArtwork';
@@ -10,14 +10,18 @@ import MapFilter, { useMapFilter } from '../components/MapFilter';
 import { applyFilter, filterCounts, guideInventoryLabel, MAP_FILTERS } from '../data/mapFilters';
 import '../styles/pageStyles/AllMaps.css';
 
-const games = ['World at War', 'Black Ops 1', 'Black Ops 2', 'Black Ops 3'];
-
-const archiveCovers = ['nacht-der-untoten', 'kino-der-toten', 'mob-of-the-dead', 'shadows-of-evil'];
-const editions = games.map((game, i) => ({
-  game,
-  art: mapArtwork(mapData.find(map => map.game === game && map.slug === archiveCovers[i])),
+const editions = [
+  { game: 'World at War', code: 'waw', cover: 'nacht-der-untoten' },
+  { game: 'Black Ops 1', code: 'bo1', cover: 'kino-der-toten' },
+  { game: 'Black Ops 2', code: 'bo2', cover: 'mob-of-the-dead' },
+  { game: 'Black Ops 3', code: 'bo3', cover: 'shadows-of-evil' },
+].map(edition => ({
+  ...edition,
+  art: mapArtwork(mapData.find(map => map.game === edition.game && map.slug === edition.cover)),
 }));
-const gameTerms = { 'World at War': 'waw', 'Black Ops 1': 'bo1', 'Black Ops 2': 'bo2', 'Black Ops 3': 'bo3' };
+const games = editions.map(edition => edition.game);
+const gameTerms = Object.fromEntries(editions.map(edition => [edition.game, edition.code]));
+const shortNames = new Set(Object.values(MAP_ALIASES).flat().filter(alias => alias.length <= 2));
 
 function searchMaps(query) {
   const normalized = normalize(query).replace(/\b(?:black ops|bo)\s*(iii|ii|i|[123])\b/g, (_, edition) =>
@@ -26,21 +30,29 @@ function searchMaps(query) {
   return mapData.filter(map => {
     const aliases = MAP_ALIASES[map.slug] ?? [];
     const fields = normalize([map.name, map.dlc, map.game, gameTerms[map.game], ...aliases].join(' ')).split(' ');
-    return terms.every(term => fields.some(word => term.length < 3 ? word === term : word.startsWith(term)));
+    return terms.every(term => fields.some(word => shortNames.has(term) ? word === term : word.startsWith(term)));
   });
 }
 
 export default function AllMaps() {
   const [params, setParams] = useSearchParams();
-  const query = params.get('q') ?? '';
+  const urlQuery = params.get('q') ?? '';
+  const [query, setDraft] = useState(urlQuery);
+  const location = useLocation();
+  const action = useNavigationType();
+  // Typing must paint immediately. A slower URL transition must never overwrite the next keystroke.
+  useLayoutEffect(() => {
+    if (action !== 'REPLACE' || !location.state?.archiveSearch) setDraft(urlQuery);
+  }, [action, location.key, location.state, urlQuery]);
   const [show, setShow] = useMapFilter('allmaps');
   function setQuery(value) {
+    setDraft(value);
     setParams(previous => {
       const next = new URLSearchParams(previous);
       if (value) next.set('q', value);
       else next.delete('q');
       return next;
-    }, { replace: true, preventScrollReset: true });
+    }, { replace: true, preventScrollReset: true, state: { archiveSearch: true } });
   }
   const searchedMaps = useMemo(() => searchMaps(query), [query]);
   const counts = useMemo(() => filterCounts('allmaps', searchedMaps), [searchedMaps]);
@@ -51,33 +63,33 @@ export default function AllMaps() {
     <div className="maps-wrapper release-archive">
       <header className="maps-hero archive-header">
         <div className="archive-controls">
-        <h1 className="page-title">All Zombies Maps</h1>
+          <h1 className="page-title">All Zombies Maps</h1>
 
-        <label className="map-search" htmlFor="map-search-input">
-          <IoSearchOutline aria-hidden="true" />
-          <input
-            id="map-search-input"
-            type="search"
-            aria-label="Search maps, games, or DLC"
-            value={query}
-            onChange={event => setQuery(event.target.value)}
-            placeholder="Search maps, games or DLC"
-            autoComplete="off"
-          />
-          <span>{filteredMaps.length} {show === 'full-guides' ? 'guides' : 'releases'}</span>
-          {query && (
-            <button
-              type="button"
-              className="map-search__clear"
-              aria-label="Clear search"
-              onClick={(event) => { event.preventDefault(); setQuery(''); document.getElementById('map-search-input')?.focus(); }}
-            >
-              ×
-            </button>
-          )}
-        </label>
+          <label className="map-search" htmlFor="map-search-input">
+            <IoSearchOutline aria-hidden="true" />
+            <input
+              id="map-search-input"
+              type="search"
+              aria-label="Search maps, games, or DLC"
+              value={query}
+              onChange={event => setQuery(event.target.value)}
+              placeholder="Search maps, games or DLC"
+              autoComplete="off"
+            />
+            <span>{filteredMaps.length} {show === 'full-guides' ? 'guides' : 'releases'}</span>
+            {query && (
+              <button
+                type="button"
+                className="map-search__clear"
+                aria-label="Clear search"
+                onClick={(event) => { event.preventDefault(); setQuery(''); document.getElementById('map-search-input')?.focus(); }}
+              >
+                ×
+              </button>
+            )}
+          </label>
 
-        <MapFilter page="allmaps" value={show} onChange={setShow} counts={counts} />
+          <MapFilter page="allmaps" value={show} onChange={setShow} counts={counts} />
         </div>
         <div className="archive-eras" role="group" aria-label="Browse by game">
           {editions.map(({ game, art }) => (
