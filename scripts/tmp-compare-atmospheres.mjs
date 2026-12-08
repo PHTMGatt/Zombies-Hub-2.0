@@ -6,7 +6,6 @@ import './smoke-ready.mjs'; // first: waits for the app to render after each nav
  * only text that disappeared does. Text that moved to another page of the same map (a flat main guide's
  * detail moving to its Step details tab, /maps/<map>/step-details) still counts as kept.
  */
-import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { criticalRoutes } from './critical-routes.mjs';
@@ -25,6 +24,7 @@ const isApproved = (text, route, currentText) => approved.some((entry) => {
 
 const browser = await chromium.launch({ headless: true });
 const results = [];
+let failingPages = 0;
 try {
   const context = await newContentContext(browser);
   const page = await context.newPage();
@@ -39,11 +39,15 @@ try {
     const missing = segments.filter((text) => !transient.has(text) && !shown.get(route).includes(text) && !isApproved(text, route, shown.get(route)));
     const moved = missing.filter((text) => sameMap.some(([, otherText]) => otherText.includes(text)));
     const lost = missing.filter((text) => !moved.includes(text));
-    if(lost.length) console.log('MISSING', JSON.stringify({route,lost}));
+    if (lost.length) {
+      failingPages++;
+      console.error('MISSING', JSON.stringify({ route, lost }));
+    }
     results.push(`${route} (${segments.length} pieces${moved.length ? `, ${moved.length} moved to another page of this map` : ''})`);
   }
 } finally {
   await browser.close();
 }
-console.log(`${results.length}/${results.length} pages keep all their baseline text.`);
+console.log(`${results.length - failingPages}/${results.length} pages keep all their baseline text.`);
+if (failingPages || results.length === 0) process.exitCode = 1;
 results.forEach((line) => console.log(`- ${line}`));
