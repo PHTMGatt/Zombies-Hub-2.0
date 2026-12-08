@@ -36,29 +36,47 @@ const refs = [
 
 function EggClips() {
   const videoRef = useRef(null);
-  const [region, setRegion] = useState(regions[0]);
-  const [spot, setSpot] = useState(null);
-
-  function selectRegion(name) {
-    const next = regions.find((item) => item.title === name);
-    setRegion(next);
-    setSpot(null);
+  const landmark = useRef(null);
+  const [selection, setSelection] = useState(() => {
+    try { return JSON.parse(sessionStorage.getItem('rev-egg-sighting')) || {}; }
+    catch { return {}; }
+  });
+  const region = regions.find(item => item.title === selection.region) ?? regions[0];
+  const spot = region.spots.find(item => item.key === selection.spot);
+  function remember(regionName, spotKey) {
+    const next = { region: regionName, spot: spotKey };
+    setSelection(next);
+    try { sessionStorage.setItem('rev-egg-sighting', JSON.stringify(next)); } catch { /* The viewer works without storage. */ }
     videoRef.current?.showPhoto();
   }
 
+  function selectRegion(name) {
+    remember(name, null);
+  }
+
   function selectSpot(next) {
-    setSpot(next);
-    videoRef.current?.showPhoto();
+    remember(region.title, next.key);
+    if (window.matchMedia('(max-width: 700px)').matches) {
+      requestAnimationFrame(() => {
+        const frame = landmark.current;
+        if (frame && frame.getBoundingClientRect().top < 0) {
+          frame.focus({ preventScroll: true });
+          frame.scrollIntoView({ block: 'center' });
+        }
+      });
+    }
   }
 
   return (
     <RevReferenceDesk media={
+      <div className="rev-egg-sighting" ref={landmark} tabIndex={-1} role="group" aria-label={spot?.title ?? region.title}>
       <GuideVideoPlayer
         ref={videoRef}
         title="Revelations egg locations"
         poster={spot?.photo ?? region.photo}
         clip={spot ? { ...spot, headline: spot.title, title: `${region.title} · ${spot.title}` } : region}
       />
+      </div>
     }>
       <RevRegionPicker regions={regions.map((item) => item.title)} current={region.title} onSelect={selectRegion} />
       <RevOptionList
