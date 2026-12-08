@@ -3539,5 +3539,152 @@
     ],
     "reason": "The selected secret now has its sourced video cue. The full walkthrough still plays in the same card, and its source link appears on Play.",
     "spec": "December 7 owner direction on compact side guides and in-card playback"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/side-easter-eggs/origins-speedrun",
+      "/maps/origins/speed-run",
+      "/maps/origins/speed-run/prep",
+      "/maps/origins/speed-run/lightning"
+    ],
+    "texts": [
+      "Watch full route",
+      "↗"
+    ],
+    "replacedBy": [
+      "Freckleston’s full route"
+    ],
+    "reason": "The full-route link names the creator. The old outbound arrow was decorative.",
+    "spec": "December 7 map-atmospheres recovery and gameplay preservation check"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/trophies"
+    ],
+    "texts": [
+      "Keep the two most location-heavy parts of Love and War in one focused reference instead of burying them inside the main run.",
+      "6 trophies",
+      "6 challenges",
+      "Silver Trophies",
+      "Challenge Board",
+      "Recognize the task, then execute",
+      "Each card gives you the objective and the one thing most likely to make the challenge fail.",
+      "Tip:"
+    ],
+    "replacedBy": [
+      "six silver trophies",
+      "Dragon Command challenge board",
+      "/ 6 collected",
+      "/ 6 complete",
+      "Bomb Sequence",
+      "Mark challenge complete",
+      "accidental damage can fail the challenge"
+    ],
+    "reason": "The collection board and six challenge records contain the counts, silver trophies, task selection and failure conditions.",
+    "spec": "December 7 map-atmospheres recovery and gameplay preservation check"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/trophies"
+    ],
+    "texts": [
+      "Randomized challenge order",
+      "Important",
+      "The first five challenge types can appear in a different order. The Group 935 keycard lockdown always comes last after those five are complete.",
+      "This challenge always comes last after the other five are complete."
+    ],
+    "replacedBy": [
+      "The first five tasks appear in random order. The Group 935 keycard lockdown always comes last."
+    ],
+    "reason": "The challenge monitor states the random order and final keycard requirement together.",
+    "spec": "December 7 map-atmospheres recovery and gameplay preservation check"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/valves"
+    ],
+    "texts": [
+      "Choose where the green light starts and where the Master Code Cylinder is located. The solver returns the five valve settings for that game."
+    ],
+    "replacedBy": [
+      "Green light starts at",
+      "Master Cylinder is at",
+      "Your five valve settings appear here.",
+      "It holds the Master Code Cylinder."
+    ],
+    "reason": "The two labeled controls and result instructions retain both inputs and the five-valve result.",
+    "spec": "December 7 map-atmospheres recovery and gameplay preservation check"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "texts": [
+      "Quest Gear"
+    ],
+    "replacedBy": [
+      "Operations Bunker · Quest gear",
+      "Buildables + Gear"
+    ],
+    "reason": "The workbench heading keeps the same gear category.",
+    "spec": "December 7 map-atmospheres recovery and gameplay preservation check"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/boss"
+    ],
+    "texts": [
+      "Final Battle",
+      "Two phases. Bring a fresh shield, strong perks, and preferably a Pack-a-Punched Ray Gun Mark 3.",
+      "Recommended:",
+      "Fresh Shield",
+      "Dragon Phase",
+      "Nikolai Phase"
+    ],
+    "replacedBy": [
+      "Final battle · Steps 10–11",
+      "01 · Dragon",
+      "02 · Nikolai",
+      "Strong perks · PaP Ray Gun Mark 3 · Fresh shield"
+    ],
+    "reason": "Both encounters have their own controls. The loadout line retains all three recommendations.",
+    "spec": "December 7 map-atmospheres recovery and gameplay preservation check"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/boss"
+    ],
+    "texts": [
+      "Repeat the exposed-weak-point cycle as the dragon lands at its different positions."
+    ],
+    "replacedBy": [
+      "Nikolai’s shot opens a glowing wound when the dragon lands.",
+      "Repeat at each landing."
+    ],
+    "reason": "The sighting photograph and the dragon instructions retain the repeatable damage window.",
+    "spec": "December 7 map-atmospheres recovery and gameplay preservation check"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/boss"
+    ],
+    "texts": [
+      "Focus the lit mech sections and the upper left/right weak points first."
+    ],
+    "replacedBy": [
+      "2 torso lights + 2 shoulder cores",
+      "Use the Pack-a-Punched Ray Gun Mark 3 on the lit sections.",
+      "then shoot the center when it opens."
+    ],
+    "reason": "The marked mech reference distinguishes the four lit outer targets from the subsequent center target.",
+    "spec": "December 7 map-atmospheres recovery and gameplay preservation check"
   }
 ]

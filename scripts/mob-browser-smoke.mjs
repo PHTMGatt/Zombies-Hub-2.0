@@ -2,7 +2,6 @@ import './smoke-ready.mjs'; // first: waits for the app to render after each nav
 import { chromium } from 'playwright';
 import { stepDetails, visibleTitle } from './smoke-helpers.mjs';
 import assert from 'node:assert/strict';
-import { mainSteps } from './smoke-contract.mjs';
 import fs from 'node:fs/promises';
 
 const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
@@ -97,11 +96,28 @@ try {
       results.push({ width, route: guide.route, passed: true });
     }
 
-    // The guide is one sequence: 12 steps in order, the codes and audio trail readable without any clicks.
+    // The four crossing tabs expose twelve ordered steps across the trip to the bridge.
     errors.length = 0;
     await page.goto(`${base}/maps/mob-of-the-dead`, { waitUntil: 'networkidle' });
-    await mainSteps(page).first().waitFor();
-    assert.equal(await mainSteps(page).count(), 12, 'Mob guide should list 12 steps');
+    const tabs = page.getByRole('tablist', { name: 'Bridge crossing' }).getByRole('tab');
+    assert.equal(await tabs.count(), 4);
+    const stepIds = [];
+    for (let index = 0; index < 4; index++) {
+      await tabs.nth(index).click();
+      const pane = page.locator('#' + await tabs.nth(index).getAttribute('aria-controls') + '[aria-hidden="false"]');
+      await pane.waitFor();
+      stepIds.push(...await pane.locator('li.flat-guide__step').evaluateAll(items => items.map(item => item.id)));
+      if (index === 0) {
+        const uniforms = pane.getByRole('checkbox', { name: 'Uniforms', exact: true });
+        await uniforms.check();
+        await page.reload({ waitUntil: 'networkidle' });
+        assert(await uniforms.isChecked());
+      }
+      if (index === 1) await pane.getByRole('checkbox', { name: 'Docks', exact: true }).check();
+      if (index === 2) assert(!await pane.getByRole('checkbox', { name: 'Docks', exact: true }).isChecked());
+      if (index === 3) await pane.getByRole('checkbox', { name: 'Code 101 accepted' }).check();
+    }
+    assert.deepEqual(stepIds, ['key', 'plane', 'trip-1', 'retriever', 'trip-2', 'skulls', 'spoon', 'trip-3', 'codes', 'audio', 'flight', 'showdown']);
     assert.equal(await visibleTitle(page.locator('#codes :is(h2, h3)')), 'Afterlife codes');
     // The codes and the audio trail live on the Step details tab (flat main guide).
     const codesText = await (await stepDetails(page, base, '/maps/mob-of-the-dead', 'codes')).innerText();
