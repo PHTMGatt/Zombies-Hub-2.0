@@ -7,7 +7,7 @@ import { prisonerNumbers } from '../data/mobGuide';
 const codeKey = (number) => `zh-mob-accepted-code-${number}`;
 const loadCodes = () => prisonerNumbers.filter((number) => read(codeKey(number), false) === true);
 
-export default function PrisonerCodes() {
+export default function PrisonerCodes({ compact = false }) {
   const [accepted, setAccepted] = useState(loadCodes);
   const firstInput = useRef(null);
   useEffect(() => {
@@ -29,8 +29,8 @@ export default function PrisonerCodes() {
   };
 
   return (
-    <div className="mob-prison-record">
-      <img src={prisoners} width="1280" height="720" alt="The four Mob of the Dead inmates in the Alcatraz cellblock" />
+    <div className={compact ? "mob-afterlife-codes" : "mob-prison-record"}>
+      {!compact && <img src={prisoners} width="1280" height="720" alt="The four Mob of the Dead inmates in the Alcatraz cellblock" />}
       <fieldset className="mob-codeboard">
       <legend>Check each accepted number</legend>
       <div>
@@ -47,8 +47,8 @@ export default function PrisonerCodes() {
           </label>
         ))}
       </div>
-      <footer><output aria-live="polite">{accepted.length} / {prisonerNumbers.length} accepted</output>
-        <button type="button" className="mob-code-clear" disabled={!accepted.length} onClick={clear}>Clear codes for a new run</button></footer>
+      <div className="mob-code-actions"><output aria-live="polite">{accepted.length} / {prisonerNumbers.length} accepted</output>
+        <button type="button" className="mob-code-clear" disabled={!accepted.length} onClick={clear}>Clear codes for a new run</button></div>
       </fieldset>
     </div>
   );

@@ -7,6 +7,8 @@ import docks from '../../../../apps/hub/src/assets/images/Featured/Alcatraz-dock
 import chairs from '../assets/images/motd-electric-chairs.webp';
 import panel from '../assets/images/motd-num-pad-locked-behind-cage.webp';
 import steps from '../data/mobGuideSteps';
+import FlightChecklist from './FlightChecklist';
+import PrisonerCodes from './PrisonerCodes';
 import { prisonerNumbers } from '../data/mobGuide';
 
 export const crossings = [
@@ -51,7 +53,7 @@ function reference(id) {
 
 export default function FlightLog({ flight }) {
   return (
-    <aside className="mob-flight-log" aria-label={flight.name + ' flight notes'}>
+    <aside className={'mob-flight-log' + (flight.step === 'flight' ? ' is-afterlife' : '')} aria-label={flight.name + ' flight notes'}>
       <ZoomImage src={flight.photo} alt={flight.alt} caption={flight.caption} />
       <div className="mob-flight-log__notes">
         <small>{flight.name}</small>
@@ -59,6 +61,7 @@ export default function FlightLog({ flight }) {
         <p>{flight.note}</p>
         <Link to={reference(flight.step)}>{flight.guide} <span aria-hidden="true">→</span></Link>
       </div>
+      {flight.step === 'flight' ? <PrisonerCodes compact /> : <FlightChecklist crossing={flight.step} />}
       <Link className="mob-flight-log__codes" to={reference('codes')}>
         <span>Prisoner numbers <i aria-hidden="true">→</i></span>
         <strong>{prisonerNumbers.join(' · ')}</strong>

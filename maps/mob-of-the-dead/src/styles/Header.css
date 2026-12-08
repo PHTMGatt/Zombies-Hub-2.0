@@ -3,7 +3,25 @@
   display: grid;
   align-items: end;
   min-height: clamp(12rem, 17vw, 15.5rem);
-  background: linear-gradient(0deg, #0818238a, transparent 36%);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(0deg, #05121dc7, transparent 36%);
+}
+.mob-mast::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(44%, 47rem);
+  background: linear-gradient(0deg, #0d263aa6, transparent 65%),
+    url('../../../../apps/hub/src/assets/images/Featured/Mob-prisoners.webp') center 37% / cover;
+  mask-image: linear-gradient(90deg, transparent, #0009 24%, #000 46%);
+  opacity: .82;
+  mix-blend-mode: luminosity;
+}
+@media (max-width: 700px) {
+  .mob-mast::after { width: 43%; opacity: .52; background-position: center, 58% 34%; }
 }
 .mob-mast__inner {
   width: min(calc(100% - 2 * var(--mob-gutter)), var(--mob-width));
@@ -40,7 +58,9 @@
 .mob-mast__quest::before { content: ''; width: 2.2rem; height: 1px; background: #c39a69; }
 .mob-nav {
   border-block: 1px solid #a979493d;
-  background: linear-gradient(90deg, #261d19ee, #413025e6 46%, #201e1dea);
+  background: linear-gradient(90deg, #26130ddc, #402119bb 52%, #251b1ac9),
+    url('../assets/images/mob-banner_header.png') center / cover;
+  border-bottom: 2px solid #9e663f;
 }
 .mob-nav__rail {
   display: flex;
