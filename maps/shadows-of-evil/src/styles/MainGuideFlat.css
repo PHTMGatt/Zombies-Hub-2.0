@@ -32,7 +32,7 @@
 .soe-route .soe-rituals { position: relative; }
 .soe-route .soe-rituals::after { content: ''; position: absolute; top: .3rem; right: .35rem; width: 1.5rem; height: 1.5rem; border-top: 1px solid #ad8164; border-right: 1px solid #ad8164; }
 .soe-district { margin-top: 1rem; overflow-anchor: none; }
-.soe-district > h3 { margin: 0 0 .5rem; color: #dac7bb; font-size: .72rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+.soe-reference-head h3 { margin: 0 0 .5rem; color: #dac7bb; font-size: .72rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
 .soe-district-picker { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 2px; }
 .soe-district-picker button {
   position: relative; min-height: 3.6rem; padding: .35rem .3rem .45rem; color: #f3e2d5; border: 1px solid #795d5c;

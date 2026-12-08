@@ -88,4 +88,5 @@
   background: #282219; cursor: pointer;
 }
 .gorod-module button.gorod-valve-setting:is(:hover,[aria-pressed=true]) { border-color: #ffb077; background: #493224; }
+.gorod-module .gk-station-report h3 { scroll-margin-top: calc(var(--hub-pin-height, 4rem) + .7rem); }
 .gorod-module .gk-station-report h3:focus-visible { outline: 2px solid #ffd09a; outline-offset: 4px; }

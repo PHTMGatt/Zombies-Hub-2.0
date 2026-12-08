@@ -46,7 +46,11 @@
 .mob-main-quest :is(#codes,#audio,#flight,#showdown) .flat-guide__num { color: #a2cfe2; }
 .mob-main-quest .zh-complete { margin-top: 1.2rem; }
 @media(max-width: 700px) {
-  .mob-quest-intro::after { background-position: center, right 27%; background-size: auto, auto 115%; }
+  .mob-quest-intro::after {
+    background-image: linear-gradient(90deg,#1a1011 8%,#1a1011ef 40%,#1a10116b 68%,transparent 86%),
+      url('../assets/images/alcatraz-cerberus-cellblock.webp');
+    background-position: center, right 27%; background-size: auto, auto 115%;
+  }
   .mob-quest-intro p { max-width: 74%; font-size: .9rem; }
   .mob-quest-intro .mob-quest-setup { max-width: 77%; font-size: .78rem; }
   .mob-quest-intro h2 { max-width: 72%; }

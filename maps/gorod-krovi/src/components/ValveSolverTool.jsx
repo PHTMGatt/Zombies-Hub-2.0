@@ -39,8 +39,8 @@ export default function ValveSolverTool() {
   const reportHeading = useRef(null);
   function inspectSetting(location) {
     setStation(location);
-    reportHeading.current?.focus();
-    reportHeading.current?.scrollIntoView({ block: 'center' });
+    reportHeading.current?.focus({ preventScroll: true });
+    reportHeading.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
   const station = stations.find(item => item.name === stationName);
   const solution = valveSolutions.find(entry => entry.start === green && entry.end === cylinder);
