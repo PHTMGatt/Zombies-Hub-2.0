@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import ZoomImage from '../../../../shared/ui/ZoomImage';
 import SafeCodeNote from '../components/SafeCodeNote';
 import quickRevive from '../assets/armory/quick-revive-phone-wisp.webp';
@@ -45,6 +46,8 @@ const locations = [
 export default function Wisp() {
   const [selected, setSelected] = useState(0);
   const spot = locations[selected];
+  const { pathname, search } = useLocation();
+  const secondTrip = new URLSearchParams(search).get('from') === 'second-wisps';
   return (
     <div className="de-wisp-page de-reference">
       <header className="de-section-head">
@@ -54,6 +57,9 @@ export default function Wisp() {
           Shoot all six teleporter prongs with the base Wrath of the Ancients until they glow orange/gold. Use an
           upgraded bow to shoot the active wisp object.
         </p>
+        <Link className="de-text-link de-trip-slip" to={{ pathname, search, hash: secondTrip ? '#second-lab-visit' : '#first-lab-visit' }}>
+          {secondTrip ? 'Second trip · Keeper Stone' : 'First trip · canister, fuses and safe symbols'} ↓
+        </Link>
       </header>
       <section className="de-wisp-atlas" aria-labelledby="de-wisp-objects">
         <h3 id="de-wisp-objects">8 Possible Wisp Objects</h3>
@@ -86,7 +92,7 @@ export default function Wisp() {
         </p>
       </section>
       <div className="de-wisp-trips">
-        <section>
+        <section id="first-lab-visit" tabIndex={-1}>
           <h3>First Trip</h3>
           <ul>
             <li>Collect the blue soul canister.</li>
@@ -95,7 +101,7 @@ export default function Wisp() {
           </ul>
           <SafeCodeNote />
         </section>
-        <section>
+        <section id="second-lab-visit" tabIndex={-1}>
           <h3>Second Trip</h3>
           <ul>
             <li>Repeat the six-prong + four-wisp cycle.</li>

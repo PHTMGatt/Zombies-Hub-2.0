@@ -229,3 +229,7 @@
     font-size: 0.94rem;
   }
 }
+
+.de-bow-issue > p { margin: 0; padding: .55rem 1rem; background: #14212b; border-block: 1px solid #637481; color: #d8e2e6; font: .88rem/1.35 system-ui,sans-serif; }
+.de-bow-issue > p strong { margin-right: .6rem; color: #ffdfa8; }
+.de-bow-issue > p span { margin-inline: .25rem; color: #a19c8e; }

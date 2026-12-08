@@ -32,7 +32,10 @@ export default function Home() {
             Get the base bow <span aria-hidden="true">→</span>
           </Link>
         </div>
-        <BowRack from="upgrade-bow" />
+        <div className="de-bow-issue">
+          <p><strong>Upgraded bows</strong> Ranked online · one per player <span> / </span> Local, offline or unranked · all four</p>
+          <BowRack from="upgrade-bow" />
+        </div>
       </section>
       <section className="de-mission" aria-labelledby="de-quest-title">
         <div className="de-section-head"><h2 id="de-quest-title">Quest route</h2></div>

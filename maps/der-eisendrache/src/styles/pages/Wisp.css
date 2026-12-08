@@ -56,3 +56,7 @@
   .de-wisp-select { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: .6rem; margin-bottom: .5rem; }
   .de-wisp-select select { width: 100%; min-height: 44px; padding: .4rem; border: 1px solid #66747c; background: #19242a; color: #eef2f4; font-size: 1rem; }
 }
+
+.de-wisp-page .de-trip-slip { display: inline-flex; align-items: center; min-height: 44px; margin-top: .15rem; }
+.de-wisp-trips [id] { scroll-margin-top: calc(var(--hub-pin-height,4rem) + 1rem); }
+.de-wisp-trips :target { outline: 2px solid #efc87e; outline-offset: 3px; }
