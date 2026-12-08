@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { kinoReelRooms, kinoSteps } from '../data/sideEE/Kino';
 import useHashLanding from '../../../../shared/guide/useHashLanding';
 
@@ -28,6 +29,10 @@ export default function KinoProjection() {
 
   return (
     <div className="kino-desk">
+      <div className="kino-program">
+        <p>Black Ops · Side Easter Eggs</p>
+        <nav aria-label="Kino side secrets"><Link to="#reels">Film reels</Link><Link to="#radios">Hidden radios</Link></nav>
+      </div>
       <section id="reels" aria-labelledby="kino-reels">
         <header><h2 id="kino-reels">{reels.title}</h2><span aria-live="polite">{found.size} / 3</span></header>
         <p>{reels.goal}</p>
