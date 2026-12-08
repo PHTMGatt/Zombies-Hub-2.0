@@ -92,7 +92,7 @@ export const soeSteps = [
   },
   {
     id: 'noir',
-    film: { artwork: soeNoireModeFilterFrame, videoId: 'JQZLNhnxBQo', start: '01:43', end: '02:08' },
+    film: { artwork: soeNoireModeFilterFrame, videoId: 'JQZLNhnxBQo', start: '01:43', end: '02:08', caption: 'Noir Mode begins at 1:49' },
     title: 'Black-and-white "Noir" filter',
     goal: 'Boxing Gym upper floor (Waterfront): crouch at the desk’s front-right corner, hold Use, look at your feet, then straight up at the photo left of centre above the ring window.',
     refs: [{ type: 'facts', label: 'Effect', items: [{ k: 'Lasts', v: 'The rest of the match; only a restart turns it off' }] }],

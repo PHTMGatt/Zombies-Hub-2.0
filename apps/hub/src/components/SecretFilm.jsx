@@ -26,7 +26,7 @@ export default function SecretFilm({ step, walkthrough, artwork }) {
   return (
     <section className="side-reference__film" aria-label={title + ' video'}>
       <GuideFilm key={embed.href} title={title} artwork={cue?.artwork ?? artwork}
-        embedUrl={embed.href} watchUrl={watchUrl} time={time} caption={cue ? cue.label : title}
+        embedUrl={embed.href} watchUrl={watchUrl} time={time} caption={cue ? (cue.caption ?? cue.label) : title}
         referenceLabel={cue?.artwork ? step.title : undefined} />
       {step?.film && walkthrough && (
         <button type="button" className="side-reference__film-choice" onClick={() => setShowWalkthrough(!showWalkthrough)}>

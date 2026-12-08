@@ -102,6 +102,13 @@ try {
     await page.goto(`${base}/maps/mob-of-the-dead`, { waitUntil: 'networkidle' });
     const nav = page.getByRole('navigation', { name: 'Mob of the Dead guide navigation' });
     assert.deepEqual(await nav.getByRole('link').allTextContents(), ['Main guide', 'Icarus plane', 'Hell’s Retriever']);
+    if (height >= 700) {
+      const key = await page.locator('#key .flat-guide__line').boundingBox();
+      assert(key && key.y >= 0 && key.y + key.height <= height, 'Cold view includes the full Warden’s Key instruction');
+    }
+    await page.getByRole('link', { name: /Back from trip two/ }).click();
+    await page.waitForFunction(() => document.activeElement.id === 'skulls');
+    assert.match(await page.locator('#skulls .mob-landing').innerText(), /second bridge trip/i);
     const steps = page.locator('.mob-main-quest li.flat-guide__step:visible');
     const stepIds = await steps.evaluateAll(items => items.map(item => item.id));
     assert.deepEqual(stepIds, ['key', 'plane', 'trip-1', 'retriever', 'trip-2', 'skulls', 'spoon', 'trip-3', 'codes', 'audio', 'flight', 'showdown']);
