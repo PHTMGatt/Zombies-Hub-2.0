@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { FiArrowRight } from 'react-icons/fi';
 import ZoomImage from '../../../../shared/ui/ZoomImage';
 import QuestReferenceLink from '../../../../shared/guide/QuestReferenceLink';
@@ -38,20 +38,33 @@ function Playbill() {
 }
 
 function DistrictReference() {
-  const [selected, setSelected] = useState(0);
+  const { hash } = useLocation();
+  const lookupFlags = hash === '#district-flags';
+  const [selected, setSelected] = useState(() => {
+    try { return Math.max(0, districts.findIndex(d => d.name === sessionStorage.getItem('soe-last-district'))); }
+    catch { return 0; }
+  });
+  function selectDistrict(index) {
+    setSelected(index);
+    try { sessionStorage.setItem('soe-last-district', districts[index].name); } catch { /* The lookup also works offline without storage. */ }
+  }
   const [view, setView] = useState('item');
   const district = districts[selected];
   const itemView = view === 'item';
   return (
     <section className="soe-district" id="districts" aria-labelledby="soe-districts-title">
-      <h3 id="soe-districts-title">District reference</h3>
+      <div id="district-flags" className="soe-reference-head">
+        <h3 id="soe-districts-title">{lookupFlags ? 'District flag placements' : 'District reference'}</h3>
+        {lookupFlags && <Link className="soe-inline-jump" to="#flag">Return to flag defense ↓</Link>}
+      </div>
       <div className="soe-district-picker" aria-label="Choose a district" role="group">
         {districts.map(({ name, character, photo }, index) => (
-          <button key={name} style={{ '--district-preview': `url("${photo}")` }} onClick={() => setSelected(index)} type="button" aria-label={name} aria-pressed={selected === index}>
+          <button key={name} style={{ '--district-preview': `url("${photo}")` }} onClick={() => selectDistrict(index)} type="button" aria-label={name} aria-pressed={selected === index}>
             {name}<small>{character}</small>
           </button>
         ))}
       </div>
+      {lookupFlags && <p className="soe-flag-address"><strong>{district.name}</strong>{district.flag}</p>}
       <div className="soe-district-scene" aria-live="polite">
         <div className="soe-district-evidence">
           <ZoomImage className="soe-landmark" src={itemView ? district.itemPhoto : district.photo}
@@ -68,7 +81,7 @@ function DistrictReference() {
           <dl className="soe-fields">
             <div><dt>{district.item}</dt><dd>{district.pickup}</dd></div>
             <div><dt>Arch-Ovum circle</dt><dd>{district.circle}</dd></div>
-            <div><dt>Flag placements</dt><dd>{district.flag}</dd></div>
+            {!lookupFlags && <div><dt>Flag placements</dt><dd>{district.flag}</dd></div>}
           </dl>
         </div>
       </div>
@@ -136,7 +149,7 @@ export default function MainGuide() {
             <div className="soe-gate-count"><strong>4</strong><span>Gateworms</span><strong>~30 s</strong><span>Ritual</span></div>
           </Step>
           <Step index={3}>{references[3].refs.find(ref => ref.key === 'keeper').render()}</Step>
-          <Step index={4}><Link className="soe-inline-jump" to="#districts">Look up district flag placements ↑</Link></Step>
+          <Step index={4}><Link className="soe-inline-jump" to="#district-flags">Look up district flag placements ↑</Link></Step>
           <Step index={5}><div className="soe-boss-players"><span>Solo <b>1 Keeper</b></span><span>Co-op <b>4 Keepers</b></span></div></Step>
           <Step index={6}><TramPosts /></Step>
         </ol>

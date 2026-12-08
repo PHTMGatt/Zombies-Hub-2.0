@@ -108,5 +108,8 @@
 .shadows-module .soe-header__image { width: 70%; object-position: 50% 34%; }
 .soe-title-sign { filter: drop-shadow(0 1px 3px #291917) drop-shadow(0 0 .38rem #a5574735); }
 @media(max-width:740px) {
-  .shadows-module .soe-header__image { width: 90%; object-position: 60% 36%; }
+  .shadows-module .soe-header__image { width: 100%; object-position: 78% 39%; }
+  .shadows-module .soe-header__content { padding-block: 1rem; }
+  .shadows-module .soe-title-sign { padding: .5rem .88rem .4rem; }
+  .shadows-module .soe-header h1 { font-size: clamp(1.85rem,6.1vw,2.75rem); }
 }

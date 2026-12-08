@@ -157,3 +157,7 @@
   .soe-district-scene { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: .6rem; }
   .soe-district-note .soe-fields dd { font-size: .83rem; }
 }
+
+.soe-reference-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; }
+.soe-flag-address { margin: .8rem 0 0; padding: .7rem .85rem; border-left: 3px solid #d0a265; color: #f5e5cd; background: #352d29; }
+.soe-flag-address strong { margin-right: .7rem; color: #ffd49b; }
