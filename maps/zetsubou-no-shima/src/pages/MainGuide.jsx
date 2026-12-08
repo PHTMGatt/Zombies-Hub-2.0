@@ -50,12 +50,8 @@ export default function MainGuide() {
       <header className="island-brief">
         <h2 className="zh-guide-title">Seeds of Doubt</h2>
         <p>Equip <strong>Anywhere But Here!</strong> before the match. Pick up a bucket and at least two seeds during setup.</p>
-        <div className="island-jumps"><Link to="#elevator-cogs">Cogs <span aria-hidden="true">↓</span></Link><Link to="#trials">Quest steps <span aria-hidden="true">↓</span></Link></div>
+        <div className="island-jumps"><Link to="#elevator-cogs">Cogs <span aria-hidden="true">↓</span></Link><Link to="#plant-cycles">Plant cycles <span aria-hidden="true">↓</span></Link></div>
       </header>
-      <div className="island-workbench">
-        <PlantCycles />
-        <CogRack />
-      </div>
       <div className="island-sequence">
         {phases.map(({ title, start, end, file, caption }) => (
           <section key={title} className="island-chapter">
@@ -67,6 +63,8 @@ export default function MainGuide() {
               <ol start={start + 1} aria-label={title}>
                 {zetsGuideSteps.slice(start, end).map((step, i) => <QuestStep key={step.id} step={step} number={start + i + 1} />)}
               </ol>
+              {start === 0 && <PlantCycles />}
+              {start === 6 && <CogRack />}
               {end === zetsGuideSteps.length && <CompleteEasterEgg mapId="zetsubou-no-shima" />}
             </div>
           </section>

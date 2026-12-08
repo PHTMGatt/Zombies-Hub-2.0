@@ -180,3 +180,7 @@
   .zets-module .island-chapter ol { display: block; }
   .zets-module .island-step { padding-block: .65rem .15rem; }
 }
+
+.zets-module .island-sequence { margin-top: .5rem; }
+.zets-module .island-chapter .growth-log, .zets-module .island-chapter .cog-rack { margin-top: 1.2rem; }
+.zets-module #plant-cycles { scroll-margin-top: calc(var(--hub-pin-height,4rem) + .6rem); }
