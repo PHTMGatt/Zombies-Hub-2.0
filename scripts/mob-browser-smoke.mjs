@@ -102,10 +102,8 @@ try {
     await page.goto(`${base}/maps/mob-of-the-dead`, { waitUntil: 'networkidle' });
     const nav = page.getByRole('navigation', { name: 'Mob of the Dead guide navigation' });
     assert.deepEqual(await nav.getByRole('link').allTextContents(), ['Main guide', 'Icarus plane', 'Hell’s Retriever']);
-    if (height >= 700) {
-      const key = await page.locator('#key .flat-guide__line').boundingBox();
-      assert(key && key.y >= 0 && key.y + key.height <= height, 'Cold view includes the full Warden’s Key instruction');
-    }
+    const key = await page.locator('#key .flat-guide__line').boundingBox();
+    assert(key && key.y >= 0 && key.y + key.height <= height, 'Cold view includes the full Warden’s Key instruction');
     await page.getByRole('link', { name: /Back from trip two/ }).click();
     await page.waitForFunction(() => document.activeElement.id === 'skulls');
     assert.match(await page.locator('#skulls .mob-landing').innerText(), /second bridge trip/i);
@@ -115,7 +113,8 @@ try {
     assert.equal(await visibleTitle(page.locator('#codes :is(h2, h3)')), 'Afterlife codes');
     assert.match(await page.locator('#trip-3').innerText(), /three round-trips, the free Blundergat and the spoon/);
     assert.match(await page.locator('#showdown').innerText(), /break the cycle.*continue it/s);
-    for (const id of ['plane', 'skulls']) {
+    assert.deepEqual(await page.locator('#codes .mob-prisoner-numbers span').allTextContents(), ['101', '386', '872', '481']);
+    for (const id of ['plane', 'skulls', 'trip-2', 'trip-3']) {
       await page.locator(`[data-step-link="${id}"]`).click();
       const back = page.locator(`[data-back-to-step="${id}"]`);
       await back.click();

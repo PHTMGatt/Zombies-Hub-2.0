@@ -1,12 +1,10 @@
-import { prisonerNumbers } from './mobGuide';
-
 const BASE = '/maps/mob-of-the-dead';
 
 const mobGuideSteps = [
   {
     id: 'key',
     title: 'Warden’s Key',
-    goal: 'Look above the Cafeteria entrance or outside the Warden’s Office. Shock the generator in Afterlife, revive yourself and take the key.',
+    goal: 'From spawn, look above the Cafeteria entrance. No key? Try outside the Warden’s Office. Shock the generator in Afterlife, revive, take it.',
   },
   {
     id: 'plane',
@@ -29,7 +27,7 @@ const mobGuideSteps = [
     id: 'trip-2',
     title: 'Second bridge trip',
     goal: 'Fly back to the bridge and return by chair. Advance the round for the next five fuel cans.',
-    links: [{ to: BASE + '/plane', section: 'trip-2', label: 'Fuel locations' }],
+    links: [{ to: BASE + '/plane', section: 'trip-2', label: 'Fuel for trip two' }],
   },
   {
     id: 'skulls',
@@ -47,11 +45,12 @@ const mobGuideSteps = [
     id: 'trip-3',
     title: 'Third bridge trip',
     goal: 'Refuel, fly and return by chair. With three round-trips, the free Blundergat and the spoon complete, the Citadel number panel will cycle.',
+    links: [{ to: BASE + '/plane', section: 'trip-3', label: 'Fuel for trip three' }],
   },
   {
     id: 'codes',
     title: 'Afterlife codes',
-    goal: `In Afterlife, enter ${prisonerNumbers.join(' · ')} in any order. Use multiple visits if needed. A grey screen starts Ferguson’s recording.`,
+    goal: 'Enter all four in Afterlife, in any order. Use multiple visits if needed. A grey screen starts Ferguson’s recording.',
     links: [{ to: BASE + '/codes', section: 'codes', label: 'Code tracker' }],
   },
   {

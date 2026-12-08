@@ -79,7 +79,9 @@ export const SEARCH_ENTRIES = [
   // Mob of the Dead
   { map: 'mob-of-the-dead', kind: 'guide', title: 'Pop Goes the Weasel — tracked guide', to: '/maps/mob-of-the-dead', keywords: ['main easter egg', 'main quest', 'ee', 'walkthrough', 'steps'] },
   { map: 'mob-of-the-dead', kind: 'ref', title: 'Plane parts', stepId: 'plane', to: ref('mob-of-the-dead', 'plane'), keywords: ['plane parts', 'plane', 'icarus', 'parts', 'build plane', 'uniforms', 'rigging', 'tanks', 'engine', 'control valve'] },
-  { map: 'mob-of-the-dead', kind: 'ref', title: 'Cerberus heads + Hell’s Retriever', stepId: 'retriever', to: ref('mob-of-the-dead', 'retriever'), keywords: ['dogs', 'dog heads', 'hellhounds', 'cerberus', 'retriever', 'tomahawk', 'feed', 'fuel'] },
+  { map: 'mob-of-the-dead', kind: 'tool', title: 'Fuel for trip two', to: '/maps/mob-of-the-dead/plane?from=trip-2#trip-2', keywords: ['gas cans', 'fuel locations', 'trip 2 fuel', 'second flight fuel'] },
+  { map: 'mob-of-the-dead', kind: 'tool', title: 'Fuel for trip three', to: '/maps/mob-of-the-dead/plane?from=trip-3#trip-3', keywords: ['gas cans', 'fuel locations', 'trip 3 fuel', 'third flight fuel'] },
+  { map: 'mob-of-the-dead', kind: 'ref', title: 'Cerberus heads + Hell’s Retriever', stepId: 'retriever', to: ref('mob-of-the-dead', 'retriever'), keywords: ['dogs', 'dog heads', 'hellhounds', 'cerberus', 'retriever', 'tomahawk', 'feed'] },
   { map: 'mob-of-the-dead', kind: 'ref', title: 'Five blue skulls', stepId: 'skulls', to: ref('mob-of-the-dead', 'skulls'), keywords: ['skulls', 'blue skulls', 'blundergat', 'free blundergat'] },
   { map: 'mob-of-the-dead', kind: 'ref', title: 'Spoon', stepId: 'spoon', to: ref('mob-of-the-dead', 'spoon'), keywords: ['spoon', 'spork', 'cafeteria'] },
   { map: 'mob-of-the-dead', kind: 'ref', title: 'Afterlife codes 101 · 386 · 872 · 481', stepId: 'codes', to: ref('mob-of-the-dead', 'codes'), keywords: ['codes', 'numbers', 'prisoner numbers', 'afterlife codes', '101', '386', '872', '481', 'keypad'] },

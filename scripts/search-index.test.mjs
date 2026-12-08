@@ -41,6 +41,8 @@ test('player-language queries land on the right reference first', () => {
     ['ice staff code', 'origins', 'Ice Staff'],
     ['staff upgrades', 'origins', 'Secure the Keys (upgrade the staffs)'],
     ['gorod valves', 'gorod-krovi', 'Valve Solver'],
+    ['mob trip 3 fuel', 'mob-of-the-dead', 'Fuel for trip three'],
+    ['mob trip 2 fuel', 'mob-of-the-dead', 'Fuel for trip two'],
     ['mob plane parts', 'mob-of-the-dead', 'Plane parts'],
     ['DE wisps', 'der-eisendrache', 'Wisps'],
     ['soe train symbols', 'shadows-of-evil', 'Train symbols notepad + rituals'],

@@ -22,8 +22,7 @@
     url('../assets/images/alcatraz-cerberus-cellblock.webp') right 37% / auto 195% no-repeat;
 }
 .mob-quest-intro h2 { margin: 0; color: #fff0db; font: 900 clamp(2.15rem,4.4vw,4rem)/.98 var(--mob-display); }
-.mob-quest-intro p { max-width: 62%; margin: .45rem 0 0; color: #f0ded0; font-size: .98rem; line-height: 1.35; }
-.mob-quest-intro .mob-quest-setup { color: #d4bcb2; font-size: .84rem; }
+.mob-quest-setup { max-width: 60%; margin: .45rem 0 0; color: #e5d2c8; font-size: .95rem; line-height: 1.4; }
 .mob-quest-setup strong { color: #ffc0a8; }
 .mob-resume { display: inline-flex; align-items: center; gap: .35em; min-height: 44px; color: #eed0c5; font-size: .84rem; text-decoration: none; }
 .mob-resume strong { color: #ffe3cc; text-decoration: underline; text-underline-offset: .19em; }
@@ -51,8 +50,7 @@
       url('../assets/images/alcatraz-cerberus-cellblock.webp');
     background-position: center, right 27%; background-size: auto, auto 115%;
   }
-  .mob-quest-intro p { max-width: 74%; font-size: .9rem; }
-  .mob-quest-intro .mob-quest-setup { max-width: 77%; font-size: .78rem; }
+  .mob-quest-setup { max-width: 69%; font-size: .88rem; }
   .mob-quest-intro h2 { max-width: 72%; }
   .mob-main-quest .flat-guide__step { grid-template-columns: 1.6rem minmax(0,1fr); gap: .5rem; padding: .74rem 0; }
   .mob-main-quest .flat-guide__body { display: block; }
@@ -67,21 +65,62 @@
   font: 700 .78rem/1.3 var(--mob-mono); text-transform: uppercase; letter-spacing: .06em;
 }
 #codes .mob-landing { color: #d5f3ff; border-color: #6faac4; background: linear-gradient(90deg,#204252,#14232c); }
-.mob-main-quest #key {
-  grid-template-columns: 2.1rem minmax(0,1fr) clamp(8.5rem,18vw,14rem);
-  align-items: center; background: linear-gradient(90deg,#50221988,transparent);
+.mob-main-quest .flat-guide__step:has(.mob-sighting) {
+  grid-template-columns: 2.1rem minmax(0,1fr) minmax(10rem,30%);
+  grid-template-areas: "number info photo";
+  align-items: center;
+  gap: .4rem 1rem;
 }
-.mob-main-quest #key .flat-guide__num { grid-column: 1; grid-row: 2; align-self: start; padding-left: .2rem; }
-.mob-main-quest #key .flat-guide__body { grid-column: 2; grid-row: 2; display: block; }
-.mob-main-quest #key .flat-guide__title { font: 900 clamp(1.8rem,3.1vw,2.7rem)/1 var(--mob-display); }
-.mob-main-quest #key .flat-guide__line { max-width: 60ch; margin: .4rem 0; }
-.mob-key-sighting { grid-column: 3; grid-row: 2; margin: 0; }
-.mob-key-sighting img { display: block; width: 100%; height: auto; }
+.mob-main-quest :is(#key, #codes):has(.mob-sighting) {
+  grid-template-areas: "landing landing landing" "number info photo";
+}
+.mob-main-quest #codes:has(.mob-sighting) {
+  grid-template-areas: "landing landing landing" "number title photo" ". codes photo" ". rule photo" ". tracker photo";
+  background: linear-gradient(105deg,#142831,#121416 78%);
+}
+.mob-main-quest #key { background: linear-gradient(95deg,#58261e88,#271516 78%); }
+.mob-main-quest .flat-guide__step:has(.mob-sighting) .mob-landing { grid-area: landing; }
+.mob-main-quest .flat-guide__step:has(.mob-sighting) .flat-guide__num { grid-area: number; align-self: start; }
+.mob-main-quest .flat-guide__step:has(.mob-sighting) .flat-guide__body { grid-area: info; display: block; }
+.mob-main-quest .flat-guide__step:has(.mob-sighting) .flat-guide__line { max-width: 53ch; margin-top: .35rem; }
+.mob-main-quest #key .flat-guide__title { font: 900 clamp(1.85rem,3.1vw,2.7rem)/1 var(--mob-display); }
+.mob-main-quest #codes .flat-guide__body { display: contents; }
+.mob-main-quest #codes .flat-guide__title { grid-area: title; }
+.mob-main-quest #codes .flat-guide__line { grid-area: rule; margin: 0; }
+.mob-main-quest #codes .flat-guide__links { grid-area: tracker; }
+.mob-prisoner-numbers {
+  grid-area: codes; display: flex; flex-wrap: wrap; align-items: baseline; gap: .16em;
+  margin: 0; color: #c8edff; font: 700 clamp(1.4rem,2.8vw,2.3rem)/1.1 var(--mob-mono);
+  font-variant-numeric: tabular-nums;
+}
+.mob-prisoner-numbers i { color: #81a7ba; font-style: normal; }
+.mob-sighting { grid-area: photo; margin: 0; align-self: center; }
+.mob-sighting .zoom-image__open img { aspect-ratio: 2.7; object-fit: cover; }
+.mob-sighting figcaption {
+  padding: .25rem .5rem; background: #201819; color: #eee1d6;
+  font: 600 .83rem/1.3 var(--mob-serif);
+}
 @media (max-width: 700px) {
-  .mob-main-quest #key { grid-template-columns: 1.6rem minmax(0,1fr) clamp(4.7rem,21vw,8rem); }
-  .mob-main-quest #key .flat-guide__body { display: contents; }
-  .mob-main-quest #key .flat-guide__title { grid-column: 2; grid-row: 2; }
-  .mob-main-quest #key .flat-guide__line { grid-column: 2 / -1; grid-row: 3; margin: 0; }
-  .mob-main-quest #key .flat-guide__num { align-self: center; }
-  .mob-landing { font-size: .7rem; }
+  .mob-main-quest .flat-guide__step:has(.mob-sighting) {
+    grid-template-columns: 1.6rem minmax(0,1fr);
+    grid-template-areas: "number info" ". photo";
+    gap: .45rem .5rem;
+  }
+  .mob-main-quest #key:has(.mob-sighting) {
+    grid-template-areas: "landing landing" "number info" ". photo";
+  }
+  .mob-main-quest #codes:has(.mob-sighting) {
+    grid-template-areas: "landing landing" "number title" ". codes" ". rule" ". tracker" ". photo";
+  }
+  .mob-sighting { width: min(100%, 23rem); }
+  .mob-sighting .zoom-image__open img { aspect-ratio: 3; }
+  .mob-landing { font-size: .75rem; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .mob-quest-intro { padding-block: .45rem 0; }
+  .mob-quest-intro h2 { font-size: 1.9rem; }
+  .mob-quest-setup { max-width: 75%; margin-top: .2rem; font-size: .88rem; }
+  .mob-main-quest #key .flat-guide__line { margin-top: .2rem; }
+  .mob-main-quest #key .mob-sighting { max-width: 12rem; justify-self: end; }
 }

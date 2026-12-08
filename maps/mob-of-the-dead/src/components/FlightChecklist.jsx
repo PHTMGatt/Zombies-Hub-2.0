@@ -25,7 +25,7 @@ export default function FlightChecklist({ crossing }) {
   const parts = crossing === 'plane';
   return (
     <fieldset className="mob-flight-check">
-      <legend>{parts ? 'Parts fitted to Icarus' : 'Fuel delivered to the roof'}</legend>
+      <legend>{parts ? 'Parts fitted to Icarus' : `Fuel delivered for ${crossing === 'trip-2' ? 'trip two' : 'trip three'}`}</legend>
       <div className="mob-flight-check__count" aria-live="polite">{checked.size} / {icarusParts.length}</div>
       <div className={parts ? "mob-flight-check__parts" : "mob-flight-check__fuel"}>
         {icarusParts.map(part => (

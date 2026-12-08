@@ -95,6 +95,7 @@ export const mobRun = [
     summary: 'Refuel the plane and complete the third bridge round-trip. The Citadel number panel can now unlock the final story sequence.',
     details: [
       'After returning, the Citadel number panel should be cycling rapidly; if it is not, confirm that all three bridge round-trips are complete.',
+      'An idle panel also needs the free Blundergat from the Warden’s desk and the Cafeteria spoon. A Mystery Box Blundergat does not count.',
     ],
   },
   {
