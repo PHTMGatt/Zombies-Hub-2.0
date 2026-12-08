@@ -6,7 +6,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { VIEWPORTS } from './smoke-viewports.mjs';
 import { settled, selectQuestStep } from './smoke-helpers.mjs';
-import { isFlat, readFlatDebt } from './main-guide-shape.mjs';
+import { loadGuides } from './guide-content.mjs';
 
 const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
 const guides = ['/maps/der-eisendrache', '/maps/gorod-krovi', '/maps/revelations', '/maps/zetsubou-no-shima'];
@@ -85,41 +85,20 @@ try {
   await page.goto(`${base}/maps/origins/fire-staff`, { waitUntil: 'networkidle' });
   assert.equal(await page.locator('[data-back-to-step]').count(), 0, 'opened from the nav: no back link');
   results.push('Origins Fire Staff: #puzzle lands in view; back link only when opened from a real step');
-  // A guide whose data is flat (no leftovers in fixtures/main-guide-flat.json) must also render flat:
-  // no expanding cards, no images, video or maps, every step about two lines.
-  const debt = readFlatDebt();
-  const allGuides = Object.keys(debt).filter((key) => key !== '_note');
-  const flatGuides = allGuides.filter((guide) => !['origins', 'revelations'].includes(guide) && isFlat(guide, debt)); // Origins has its own compact quest and in-place timing reference.
-  for (const guide of flatGuides) {
-    await page.goto(`${base}/maps/${guide}`, { waitUntil: 'networkidle' });
-    await settled(page);
-    const shape = await page.evaluate(() => {
-      // The guide itself, not the map's header or nav around it.
-      const main = document.querySelector('main .flat-guide') ?? document.querySelector('main');
-      const steps = [...main.querySelectorAll('li[id]')];
-      return {
-        steps: steps.length,
-        folds: main.querySelectorAll('details, [aria-expanded]').length,
-        media: main.querySelectorAll('img, video, iframe, picture, canvas').length,
-        // Lines of each step's one explanation (the goal, ≤ 140 characters: two lines on a desktop, up to four
-        // on a 390px phone), and how many explanation paragraphs a step has (one).
-        tallest: Math.max(0, ...steps.map((step) => [...step.querySelectorAll('.flat-guide__line')].reduce((lines, line) => {
-          const lineHeight = parseFloat(getComputedStyle(line).lineHeight) || 24;
-          return lines + Math.round(line.getBoundingClientRect().height / lineHeight);
-        }, 0))),
-        paragraphs: Math.max(0, ...steps.map((step) => step.querySelectorAll('.flat-guide__line').length)),
-      };
-    });
-    assert(shape.steps > 0, `${guide}: the flat guide lists its steps`);
-    assert(await page.locator('main .flat-guide').count(), `${guide}: renders the flat guide (FlatGuide)`);
-    assert.equal(shape.folds, 0, `${guide}: a flat guide has no expanding cards`);
-    assert.equal(shape.media, 0, `${guide}: a flat guide has no images, video or maps`);
-    assert(shape.paragraphs <= 1, `${guide}: each step has one explanation line`);
-    // The ≤ 140-character rule is enforced on the data; on screen it may wrap to a few lines on a phone.
-    assert(shape.tallest <= 6, `${guide}: each explanation is short (longest wraps to ${shape.tallest} lines at ${width}px)`);
-    results.push(`${guide}: renders flat (${shape.steps} steps)`);
+  // Every verified step must remain directly reachable on a phone, including steps inside
+  // a different bridge crossing. Each map can place its puzzle photos and controls around it.
+  const fieldGuides = (await loadGuides()).filter(({ route }) =>
+    route.startsWith('/maps/') && !['/maps/origins', '/maps/revelations'].includes(route));
+  for (const { route, steps } of fieldGuides) {
+    for (const step of steps) {
+      await page.goto(base + route + '#' + step.id, { waitUntil: 'networkidle' });
+      const target = page.locator('main [id="' + step.id + '"]');
+      await target.waitFor({ state: 'visible' });
+      assert.equal(await target.count(), 1, route + ': unique anchor ' + step.id);
+      assert((await target.innerText()).includes(step.title), route + ': heading for ' + step.id);
+    }
+    results.push(route + ': all ' + steps.length + ' quest steps reachable by their original addresses');
   }
-  results.push(`flat main guides: ${flatGuides.length} of ${allGuides.length}${flatGuides.length < allGuides.length ? ' (the rest are listed in fixtures/main-guide-flat.json)' : ''}`);
   assert.deepEqual(errors, [], `page errors: ${errors.join('; ')}`);
 } finally {
   await browser.close();

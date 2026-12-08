@@ -35,7 +35,7 @@ export default function SpeedRunLayout() {
             <h1><span>Origins</span> Speed Run</h1>
           </div>
           {unlocked && <a className="speedrun-watch" href={originsSpeedRunVideo.url} target="_blank" rel="noreferrer">
-            <IoPlay aria-hidden="true" /> Watch full route
+            <IoPlay aria-hidden="true" /> Freckleston’s full route
           </a>}
         </div>
       </header>

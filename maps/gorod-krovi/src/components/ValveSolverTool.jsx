@@ -77,7 +77,7 @@ export default function ValveSolverTool() {
         <div className="gk-city-plan" aria-label="Stalingrad valve stations" role="group">
           {stations.map((item,i) => <button type="button" key={item.name} className="gk-plan-pin"
             style={{ left: item.x + '%', top: item.y + '%' }} aria-label={'Inspect ' + item.name}
-            title={item.name} aria-pressed={station === item} onClick={() => setStation(item.name)}>{i + 1}</button>)}
+            title={item.name} aria-pressed={station === item} onClick={() => setStation(item.name)}><span aria-hidden="true">{i + 1}</span></button>)}
         </div>
         <ZoomImage className="gk-full-map" src={map} alt="Gorod Krovi map with the six valve locations marked" width={1600} height={1040} />
       </section>

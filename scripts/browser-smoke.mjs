@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 import { settled } from './smoke-helpers.mjs';
-import { clipOptions, guideTabs } from './smoke-contract.mjs';
+import { guideTabs } from './smoke-contract.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -346,8 +346,8 @@ try {
     await page.waitForLoadState('networkidle');
     assert.equal(new URL(page.url()).pathname, mobTarget, 'Mob of the Dead guide navigation reaches its intended route');
 
-    await page.goto(`${base}/maps/revelations/apothicon-upgrade`);
-    await clipOptions(page).nth(1).click();
+    await page.goto(`${base}/maps/revelations/apothicon-upgrade`, { waitUntil: 'networkidle' });
+    await page.getByRole('group', { name: 'Apothicon upgrade locations' }).getByRole('button', { name: /Der Eisendrache/ }).click();
     const clipCard = page.locator('.rev-video');
     await clipCard.getByRole('button', { name: /Play .* from 2:14 to 2:21/ }).waitFor();
     assert.equal(await clipCard.getByRole('link').count(), 0, 'selected clip plays inside its card');
@@ -361,9 +361,9 @@ try {
     assert.equal(await selects.count(), 2, 'valve solver exposes both required inputs');
     await selects.nth(0).selectOption({ label: 'Armory' });
     await selects.nth(1).selectOption({ label: 'Department Store' });
-    const solution = page.locator('.gorod-valve-solution');
+    const solution = page.getByRole('region', { name: 'Valve settings' });
     await solution.waitFor();
-    assert.match(await solution.textContent(), /Armory\s*→\s*Department Store/);
+    assert.equal(await solution.locator('.gorod-valve-setting').count(), 5, 'all five solved settings are visible');
     assert((await page.locator('.gorod-valve-setting').count()) > 0, 'known valve route renders stored settings');
     await page.getByRole('button', { name: 'Reset' }).click();
     await page.getByText('Select both locations.').waitFor();
@@ -389,7 +389,7 @@ try {
     const headline = await page.locator('h1').boundingBox();
     assert(headline && headline.y + headline.height <= 390, `Home headline ends at ${Math.round(headline.y + headline.height)}px, below the 390px landscape viewport`);
     await page.goto(`${base}/side-easter-eggs/kino`, { waitUntil: 'networkidle' });
-    const kinoStep = await page.locator('li.guide-seq__step h3, li.flat-guide__step h2').first().boundingBox();
+    const kinoStep = await page.locator('#reels h2').boundingBox();
     assert(kinoStep && kinoStep.y + kinoStep.height <= 390, `Kino's first step title ends at ${Math.round(kinoStep ? kinoStep.y + kinoStep.height : NaN)}px; it must be fully on the 390px landscape screen`);
     results.push({ width: 844, height: 390, check: 'no pinned headers; Home headline and Kino first step in the first screen', passed: true });
 

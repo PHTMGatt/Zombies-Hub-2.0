@@ -20,8 +20,30 @@
 .gorod-module .gk-station-atlas { align-self: start; background: #291f17; border: 1px solid #855c42; }
 .gorod-module .gk-station-atlas header { padding: .5rem .8rem; }
 .gorod-module .gk-city-plan { position: relative; width: 100%; aspect-ratio: 405/378; background: url('../assets/GK_Map.webp') 17.47% 49.3% / 197.53% 137.57%; }
-.gorod-module .gk-plan-pin { display: grid; place-items: center; padding: 0; transform: translate(-50%,-50%); position: absolute; width: clamp(1.55rem,3vw,2.65rem); aspect-ratio: 1; border: 2px solid #f8d0a5; border-radius: 100%; background: #372b21; color: #ffdfb5; box-shadow: 0 1px 4px #1c0f08; font: 700 1.1rem/1 var(--gk-label); }
-.gorod-module .gk-plan-pin[aria-pressed='true'] { background: #923e1f; color: white; outline: 2px solid #3e2519; }
+.gorod-module .gk-plan-pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ffdfb5;
+  font: 700 1.1rem/1 var(--gk-label);
+}
+.gorod-module .gk-plan-pin span {
+  display: grid;
+  place-items: center;
+  width: clamp(24px, 3vw, 38px);
+  aspect-ratio: 1;
+  border: 2px solid #f8d0a5;
+  border-radius: 50%;
+  background: #372b21;
+  box-shadow: 0 1px 4px #1c0f08;
+}
+.gorod-module .gk-plan-pin[aria-pressed='true'] span { background: #923e1f; color: white; outline: 2px solid #3e2519; }
 .gorod-module .gk-full-map .zoom-image__open { height: 44px; background: #38291e; }
 .gorod-module .gk-full-map .zoom-image__open img { display: none; }
 .gorod-module .gk-full-map .zoom-image__hint { display: inline-flex; inset: 0; align-items: center; justify-content: center; background: none; font-size: 0; }
@@ -43,7 +65,6 @@
   .gorod-module .gk-station-layout, .gorod-module .gk-generator > div { grid-template-columns: 1fr; }
   .gorod-module .gk-station-atlas { width: min(100%,26rem); justify-self: center; }
   .gorod-module .gk-station-report { grid-row: 2; }
-  .gorod-module .gk-plan-pin { width: 2rem; }
   .gorod-module .gk-dials { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
   .gorod-module .gorod-valve-setting { width: 28%; }
 }

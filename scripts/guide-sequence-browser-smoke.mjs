@@ -25,18 +25,17 @@ try {
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
 
-    // Origins has its own run sheet (origins-browser-smoke.mjs); every other guide is a plain sequence,
-    // or (Revelations) a step picker that shows the same sequence one step at a time.
-    // A flat main guide (FlatGuide) lists the same steps; its titles carry a screen-reader "Step N:" prefix.
-    const readSteps = () => page.locator('li.guide-seq__step, li.flat-guide__step').evaluateAll((items) => items.map((item) => {
-      const title = item.querySelector('h2, h3')?.cloneNode(true);
-      title?.querySelector('.flat-guide__sr')?.remove();
-      return { id: item.id, title: title?.textContent.trim() };
-    }));
-    const readText = async () => (await page.locator('section.guide, .flat-guide').first().textContent()).replace(/\s+/g, ' ');
+    // Read each map's own presentation in quest order. Mob shows one bridge trip at a time.
+    const readSteps = () => page.locator('li.guide-seq__step:visible, li.flat-guide__step:visible').evaluateAll(items => items
+      .filter(item => !item.closest('[aria-hidden="true"]')).map(item => {
+        const heading = item.querySelector('h2, h3').cloneNode(true);
+        heading.querySelector('.flat-guide__sr')?.remove();
+        return { id: item.id, title: heading.textContent.trim() };
+      }));
+    const readText = async () => (await page.getByRole('main').innerText()).replace(/\s+/g, ' ');
     for (const { guide, route, steps } of guides.filter((entry) => entry.guide !== 'origins')) {
       await page.goto(`${base}${route}`, { waitUntil: 'networkidle' });
-      const picks = page.locator('[data-step-tabs] [role="tab"]');
+      const picks = page.locator('[data-step-tabs] [role="tab"], [role="tablist"][aria-label="Bridge crossing"] [role="tab"]');
       const rendered = [];
       let guideText = '';
       if (guide === 'revelations') {
@@ -52,6 +51,19 @@ try {
             `#${step.id}: goal, actions and warnings are readable in the Main Guide`);
           guideText += ' ' + text;
         }
+      } else if (guide === 'kino-side') {
+        for (const step of steps) {
+          const section = page.locator('main #' + step.id);
+          assert(await section.getByRole('heading', { name: step.title, exact: true }).isVisible());
+          rendered.push({ id: await section.getAttribute('id'), title: step.title });
+        }
+        guideText = await readText();
+        const reelButtons = page.getByRole('group', { name: 'Collected reels' }).getByRole('button');
+        assert.equal(await reelButtons.count(), 3);
+        await reelButtons.first().click();
+        assert.equal(await reelButtons.first().getAttribute('aria-pressed'), 'true');
+        await page.reload();
+        assert.equal(await reelButtons.first().getAttribute('aria-pressed'), 'true');
       } else if (await picks.count()) {
         for (let index = 0; index < await picks.count(); index += 1) {
           await picks.nth(index).click();
@@ -85,7 +97,7 @@ try {
     // Links the old Quick refs sheet carried that no map nav covers: each map's Side Easter Egg video.
     for (const [route, href] of [['/maps/gorod-krovi', '/side-easter-eggs/gk'], ['/maps/der-eisendrache', '/side-easter-eggs/de'], ['/maps/shadows-of-evil', '/side-easter-eggs/soe']]) {
       await page.goto(`${base}${route}`, { waitUntil: 'networkidle' });
-      assert.equal(await page.locator(`:is(section.guide, .flat-guide) a[href="${href}"]`).count(), 1, `${route}: guide links to its Side Easter Egg video (${href})`);
+      assert.equal(await page.locator(`main a[href="${href}"]`).count(), 1, `${route}: guide links to its Side Easter Egg video (${href})`);
     }
     results.push(`${name}: Gorod, DE and Shadows guides link to their Side Easter Egg videos`);
 

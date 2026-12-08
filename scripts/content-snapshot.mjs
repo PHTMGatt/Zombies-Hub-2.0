@@ -37,6 +37,14 @@ const visibleText = () => {
     if (!parent.checkVisibility({ visibilityProperty: true })) continue;
     pieces.push(text);
   }
+  // Inline emphasis may split a single factual sentence into several DOM text nodes.
+  // Also retain each rendered paragraph or item as the player reads it.
+  for (const block of main.querySelectorAll('p, li, dd, dt, figcaption')) {
+    if (!block.closest('[aria-hidden="true"], [inert]') && block.checkVisibility({ visibilityProperty: true })) {
+      const text = block.innerText.replace(/\s+/g, ' ').trim();
+      if (text) pieces.push(text);
+    }
+  }
   return pieces;
 };
 
@@ -112,6 +120,20 @@ export async function captureSegments(page, route) {
       await page.waitForFunction(value => !document.getElementById(value)?.hidden, id);
       await collect();
       await visitTabs();
+    }
+  }
+  // Watch the challenge monitor and both speed-run routes change as players select them.
+  for (const groupName of ['Choose the lit challenge', 'Choose a run route']) {
+    const choices = page.getByRole('group', { name: groupName, exact: true }).getByRole('button');
+    for (const choice of await choices.all()) {
+      await choice.click();
+      await choice.and(page.locator('[aria-pressed="true"]')).waitFor();
+      await collect();
+      const splits = page.getByRole('group', { name: 'Choose a run split' }).getByRole('button');
+      for (const split of await splits.all()) {
+        await split.click();
+        await collect();
+      }
     }
   }
   // Each area exposes its own spot names and timestamps.
