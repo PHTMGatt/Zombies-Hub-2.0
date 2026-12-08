@@ -78,16 +78,18 @@ try {
       assert(response?.ok(), `${guide.route} returned ${response?.status()}`);
       assert.equal(errors.length, 0, `${guide.route} page errors: ${errors.join('; ')}`);
       await page.getByRole('heading', { name: guide.heading, level: 2 }).waitFor();
-      let text = await page.locator('.mob-section-page').innerText();
+      const text = await page.locator('.mob-section-page').innerText();
       if (guide.route.endsWith('/plane')) {
-        const picker = page.getByRole('combobox', { name: 'Plane part' });
-        const places = ['Showers / laundry', 'Citadel Tunnels', 'Docks', "Warden's Office", 'Infirmary'];
-        assert.equal(await picker.locator('option').count(), places.length);
-        for (const [index, location] of places.entries()) {
-          await picker.selectOption(String(index));
-          assert.equal(await page.locator('.mob-manifest h4').innerText(), location);
-          text += ' ' + await page.locator('.mob-manifest').innerText();
-        }
+        const parts = page.locator('#plane .mob-flight-check');
+        const locations = ['Showers / laundry', 'Citadel Tunnels', 'Docks', "Warden's Office", 'Infirmary'];
+        assert.deepEqual(await parts.locator('.mob-part-location').allTextContents(), locations);
+        const uniforms = parts.getByRole('checkbox', { name: /Uniforms/ });
+        await uniforms.check();
+        await page.reload({ waitUntil: 'networkidle' });
+        assert(await uniforms.isChecked(), 'Icarus checklist persists on reload');
+        const second = page.locator('#trip-2').getByRole('checkbox', { name: 'Docks gate' });
+        await second.check();
+        assert(!(await page.locator('#trip-3').getByRole('checkbox', { name: 'Docks gate' }).isChecked()), 'Each flight tracks its own fuel');
       }
       for (const required of guide.required) assert.match(text, required, `${guide.route} is missing ${required}`);
       await assertImagesLoaded(page, guide.route);
@@ -96,30 +98,29 @@ try {
       results.push({ width, route: guide.route, passed: true });
     }
 
-    // The four crossing tabs expose twelve ordered steps across the trip to the bridge.
     errors.length = 0;
     await page.goto(`${base}/maps/mob-of-the-dead`, { waitUntil: 'networkidle' });
-    const tabs = page.getByRole('tablist', { name: 'Bridge crossing' }).getByRole('tab');
-    assert.equal(await tabs.count(), 4);
-    const stepIds = [];
-    for (let index = 0; index < 4; index++) {
-      await tabs.nth(index).click();
-      const pane = page.locator('#' + await tabs.nth(index).getAttribute('aria-controls') + '[aria-hidden="false"]');
-      await pane.waitFor();
-      stepIds.push(...await pane.locator('li.flat-guide__step').evaluateAll(items => items.map(item => item.id)));
-      if (index === 0) {
-        const uniforms = pane.getByRole('checkbox', { name: 'Uniforms', exact: true });
-        await uniforms.check();
-        await page.reload({ waitUntil: 'networkidle' });
-        assert(await uniforms.isChecked());
-      }
-      if (index === 1) await pane.getByRole('checkbox', { name: 'Docks', exact: true }).check();
-      if (index === 2) assert(!await pane.getByRole('checkbox', { name: 'Docks', exact: true }).isChecked());
-      if (index === 3) await pane.getByRole('checkbox', { name: 'Code 101 accepted' }).check();
-    }
+    const nav = page.getByRole('navigation', { name: 'Mob of the Dead guide navigation' });
+    assert.deepEqual(await nav.getByRole('link').allTextContents(), ['Main guide', 'Icarus plane', 'Hell’s Retriever']);
+    const steps = page.locator('.mob-main-quest li.flat-guide__step:visible');
+    const stepIds = await steps.evaluateAll(items => items.map(item => item.id));
     assert.deepEqual(stepIds, ['key', 'plane', 'trip-1', 'retriever', 'trip-2', 'skulls', 'spoon', 'trip-3', 'codes', 'audio', 'flight', 'showdown']);
     assert.equal(await visibleTitle(page.locator('#codes :is(h2, h3)')), 'Afterlife codes');
-    // The codes and the audio trail live on the Step details tab (flat main guide).
+    assert.match(await page.locator('#trip-3').innerText(), /three round-trips, the free Blundergat and the spoon/);
+    assert.match(await page.locator('#showdown').innerText(), /break the cycle.*continue it/s);
+    for (const id of ['plane', 'skulls']) {
+      await page.locator(`[data-step-link="${id}"]`).click();
+      const back = page.locator(`[data-back-to-step="${id}"]`);
+      await back.click();
+      await page.waitForURL(`**/maps/mob-of-the-dead#${id}`);
+      await page.waitForFunction(target => document.activeElement.id === target, id);
+    }
+    await page.locator('[data-step-link="codes"]').click();
+    await page.getByRole('checkbox', { name: 'Code 101 accepted' }).check();
+    await page.locator('[data-back-to-step="codes"]').click();
+    await page.waitForURL('**/maps/mob-of-the-dead#codes');
+    await page.goto(`${base}/maps/mob-of-the-dead?crossing=3`);
+    await page.waitForURL('**/maps/mob-of-the-dead#skulls');
     const codesText = await (await stepDetails(page, base, '/maps/mob-of-the-dead', 'codes')).innerText();
     for (const code of ['101', '386', '872', '481']) assert.match(codesText, new RegExp(`\\b${code}\\b`), `Afterlife codes step shows ${code}`);
     assert.match(await (await stepDetails(page, base, '/maps/mob-of-the-dead', 'audio')).innerText(), /walkway, Warden.s Office ↔ Cafeteria/i);

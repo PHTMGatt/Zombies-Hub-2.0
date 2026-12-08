@@ -11,7 +11,7 @@ import { VIEWPORTS } from './smoke-viewports.mjs';
  */
 const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
 const REV = `${base}/maps/revelations`;
-const MOB = `${base}/maps/mob-of-the-dead?crossing=4`;
+const MOB = `${base}/maps/mob-of-the-dead`;
 const SHELF = `${base}/achievements`;
 const COMPLETE = 'I completed this Easter Egg';
 

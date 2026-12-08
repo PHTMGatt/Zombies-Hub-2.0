@@ -3,7 +3,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem;
-  padding: .45rem max(var(--mob-gutter), calc((100% - var(--mob-width)) / 2));
+  padding: .45rem max(var(--mob-gutter), calc((100% - 64rem) / 2));
   border-block: 1px solid #61241f;
   background: #200e0e;
   color: #f4ece0;

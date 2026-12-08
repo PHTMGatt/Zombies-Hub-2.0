@@ -1,137 +1,54 @@
-.mob-main-flat {
-  margin: 0 auto 1.6rem;
-  --flat-ink: #fff1e6;
-  --flat-text: #e5d1c8;
-  --flat-line: #94544380;
-  --flat-accent: #ff967d;
-  color: var(--flat-ink);
+.mob-main-quest {
+  width: min(100%, 64rem);
+  margin: 0 auto 2rem;
+  --flat-ink: #fff1e5;
+  --flat-text: #e0cdc4;
+  --flat-line: #643c36;
+  --flat-accent: #ffad91;
 }
-.mob-crossing-switch {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 1rem; border-bottom: 1px solid #87312a;
+.mob-quest-intro {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(.85rem, 1.6vw, 1.25rem) 0 .9rem;
+  border-bottom: 2px solid #a34735;
 }
-.mob-crossing-switch h2 {
-  margin: 0; color: #cfaaa0; font: 700 .73rem/1.2 var(--mob-mono);
-  letter-spacing: .1em; text-transform: uppercase;
+.mob-quest-intro::after {
+  content: '';
+  position: absolute; z-index: -1; inset: 0 0 0 auto; width: 36%;
+  opacity: .57;
+  background: linear-gradient(90deg, #1c1011, transparent 50%), url('../assets/images/alcatraz-cerberus-cellblock.webp') 89% 43% / 128% auto;
+  mask-image: linear-gradient(90deg, transparent, #000 30%);
 }
-.mob-flight-picker { display: flex; gap: clamp(.4rem, 1.6vw, 1.6rem); }
-.mob-flight-picker button {
-  display: inline-flex; align-items: center; gap: .4rem; min-height: 46px;
-  padding: .2rem .28rem; border: 0; border-bottom: 2px solid transparent; border-radius: 0;
-  background: none; color: #dbc0b8; font: 650 .9rem/1.1 'Segoe UI', sans-serif; cursor: pointer;
+.mob-quest-intro h2 {
+  color: #ffeddf; margin: 0;
+  font: 900 clamp(2rem,3.5vw,3.2rem)/1 var(--mob-display); letter-spacing: -.015em;
 }
-.mob-flight-picker button span { color: #c78374; font: 700 .74rem/1 var(--mob-mono); }
-.mob-flight-picker button[aria-selected="true"] { color: #fff1e4; border-color: #ff7051; }
-.mob-flight-picker button[aria-selected="true"] span { color: #ff8970; }
-.mob-flight-picker button:last-child[aria-selected="true"] { border-color: #82ccf2; }
-.mob-flight-picker button:last-child[aria-selected="true"] span { color: #a9dfff; }
-.mob-flight-picker button:hover { color: white; }
-.mob-flight-picker button:focus-visible { outline-offset: -3px; }
-.mob-crossing-page[aria-hidden="true"] { display: none; }
-
-.mob-ledger {
-  --scene: url('../assets/images/alcatraz-cerberus-cellblock.webp');
-  --scene-base: #180c0d;
-  --signal: #ff8065;
-  position: relative; isolation: isolate;
-  background-color: var(--scene-base);
+.mob-quest-intro p { max-width: min(65%, 43rem); margin: .5rem 0 0; color: #e9d8cf; font-size: 1rem; line-height: 1.4; }
+.mob-quest-intro .mob-quest-setup { font-size: .86rem; color: #d1b8ac; }
+.mob-quest-setup strong { color: #ffad91; }
+.mob-main-quest .flat-guide { width: 100%; margin: 0; }
+.mob-main-quest .flat-guide__step {
+  display: grid; grid-template-columns: 2.1rem minmax(0,1fr);
+  gap: .7rem; padding: .85rem 0; border: 0; border-bottom: 1px solid #603e3970;
+  scroll-margin-top: calc(var(--hub-pin-height, 0px) + .8rem);
 }
-.mob-ledger::before {
-  content: ''; position: absolute; z-index: -1; inset: 0 0 0 23%;
-  background-image: linear-gradient(90deg, var(--scene-base), transparent 26%), var(--scene);
-  background-position: center, center 56%; background-size: cover;
+.mob-main-quest .flat-guide__num { align-self: baseline; color: #ee8d77; font: 900 1.43rem/1.1 var(--mob-display); }
+.mob-main-quest .flat-guide__body {
+  display: grid; align-items: baseline; grid-template-columns: minmax(12rem,.63fr) minmax(0,1.55fr);
+  gap: 0 clamp(.65rem,1.8vw,1.7rem);
 }
-.mob-crossing-page[data-crossing="trip-3"] .mob-ledger {
-  --scene: url('../assets/images/motd-num-pad-locked-behind-cage.webp');
-}
-.mob-crossing-page[data-crossing="flight"] .mob-ledger {
-  --scene: url('../assets/images/motd-electric-chairs.webp');
-  --signal: #a3dfff; --scene-base: #0b1923; --flat-line: #547a8e80;
-}
-.mob-ledger__copy {
-  width: 54%; padding: clamp(.75rem, 1vw, 1rem) clamp(1.1rem, 2.8vw, 2.65rem) 1rem;
-  background: linear-gradient(90deg, var(--scene-base) 48%, transparent);
-}
-.mob-ledger__head p, .mob-ledger__range {
-  margin: 0; color: var(--signal); font: 700 .75rem/1.35 var(--mob-mono);
-  text-transform: uppercase; letter-spacing: .09em;
-}
-.mob-ledger__head p span { padding-inline: .22em; opacity: .7; }
-.mob-ledger__head h2 {
-  margin: .03em 0 .06em; color: #ffebdc; font: 900 clamp(3rem, 4.8vw, 4.4rem)/.95 var(--mob-display);
-  letter-spacing: -.02em; text-transform: uppercase; text-wrap: balance;
-}
-.mob-ledger__range { margin-bottom: .25rem; color: #cdb4ad; font-size: .69rem; }
-.mob-main-flat .flat-guide { width: 100%; }
-.mob-main-flat .flat-guide__list { margin: 0; }
-.mob-main-flat .flat-guide__step {
-  position: relative; display: grid; grid-template-columns: 2rem minmax(0,1fr); gap: .65rem;
-  padding: .75rem 1.25rem .75rem 0; border-top: 1px solid var(--flat-line);
-}
-.mob-main-flat .flat-guide__num {
-  display: block; color: var(--signal); font: 900 1.65rem/.98 var(--mob-display);
-  padding-top: .1rem; background: none; border: 0;
-}
-.mob-main-flat .flat-guide__title { margin: 0; color: var(--flat-ink); font: 700 1.12rem/1.18 var(--mob-serif); }
-.mob-main-flat .flat-guide__title a { color: inherit; text-decoration: none; }
-.mob-main-flat .flat-guide__title a::before { content: ''; position: absolute; inset: 0; }
-.mob-main-flat .flat-guide__title a::after { content: '+'; color: var(--signal); position: absolute; right: 0; top: .8rem; font: 600 1rem/1 var(--mob-mono); }
-.mob-main-flat .flat-guide__step:hover .flat-guide__title a { color: var(--signal); text-decoration: underline; }
-.mob-main-flat .flat-guide__line { margin: .2rem 0 0; font-size: .93rem; line-height: 1.38; color: #e7d6cd; }
-.mob-art-link {
-  position: absolute; right: 1rem; bottom: .85rem; min-height: 44px; display: flex; gap: .8rem;
-  align-items: center; padding: .35rem .8rem; color: #ffe1cf; background: #1b0d0de8;
-  border: 1px solid #ae6046; font: 700 .73rem/1 var(--mob-mono); text-decoration: none;
-}
-.mob-art-link:hover { color: white; background: #5a1e19; }
-.mob-flight-log {
-  display: grid; grid-template-columns: minmax(12rem, .68fr) minmax(0, 1.4fr);
-  gap: clamp(1.1rem,2.5vw,2.25rem); padding: 1.15rem 0 .85rem; align-items: center;
-  border-top: 3px solid #b4382a; border-bottom: 1px solid #653831;
-}
-.mob-flight-log.is-afterlife { border-top-color: #5797b2; }
-.mob-flight-log .zoom-image { margin: 0; position: relative; }
-.mob-flight-log .zoom-image__open img { display: block; width: 100%; aspect-ratio: 3.3; object-fit: cover; }
-.mob-flight-log figcaption { margin-top: .25rem; color: #dbc8b9; font: italic .87rem/1.2 var(--mob-serif); }
-.mob-flight-log .zoom-image__hint { font-size: .7rem; }
-.mob-flight-log__tools { min-width: 0; }
-.mob-flight-log__tools > p { margin: .28rem 0 0; font-size: .91rem; color: #d7beb5; }
-.mob-flight-log__links { display: flex; column-gap: 1.3rem; flex-wrap: wrap; align-items: center; }
-.mob-flight-log__links a { display: inline-flex; flex-wrap: wrap; min-height: 44px; align-items: center; gap: .38rem; color: #ffac8d; text-underline-offset: .2rem; font-size: .84rem; }
-.mob-code-sequence { color: #b9ddec; font: 700 .83rem/1.2 var(--mob-mono); }
-.mob-flight-check { min-width: 0; margin: 0; padding: 0; border: 0; }
-.mob-flight-check legend, .mob-afterlife-codes legend { float: left; margin: 0; padding: 0; color: #ffecdf; font: 900 clamp(1.35rem,2vw,1.7rem)/1.1 var(--mob-display); text-transform: uppercase; }
-.mob-flight-check__count { text-align: right; color: #ffa48a; font: 700 .86rem/1.7 var(--mob-mono); }
-.mob-flight-check__items { clear: both; display: flex; flex-wrap: wrap; gap: 0 1.3rem; }
-.mob-flight-check label { display: inline-flex; align-items: center; min-height: 44px; gap: .4rem; color: #f3dfd3; font-size: .93rem; cursor: pointer; }
-.mob-flight-check input { width: 1.05rem; height: 1.05rem; accent-color: #f26a51; }
-.mob-flight-check label:has(:checked) span { color: #c4a79f; text-decoration: line-through; }
-.mob-flight-check button { min-height: 44px; padding-inline: 0; color: #ffae91; background: none; border: 0; text-decoration: underline; cursor: pointer; }
-.mob-afterlife-codes .mob-codeboard { margin: 0; }
-.mob-afterlife-codes .mob-codeboard > div { clear: both; }
-.mob-ledger__requirements { margin: .65rem 0 0; color: #c9ada3; font-size: .84rem; }
-.mob-main-flat .zh-complete, .mob-main-flat .zh-complete--earned a { color: #b6e4fb; }
-
-@media(max-width: 840px) {
-  .mob-ledger__copy { width: 58%; }
-  .mob-flight-log { grid-template-columns: minmax(10rem,.65fr) minmax(0,1.35fr); }
-}
-@media(max-width: 650px) {
-  .mob-crossing-switch { display: block; }
-  .mob-crossing-switch h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .mob-flight-picker { justify-content: space-between; gap: 0; }
-  .mob-flight-picker button { font-size: .82rem; gap: .28rem; }
-  .mob-ledger { padding-top: 0; }
-  .mob-ledger::before { inset: 0 0 auto; height: 8.15rem; background-size: cover; background-position: center, center 49%; }
-  .mob-ledger__copy { width: 100%; padding: 0 .8rem; background: none; }
-  .mob-ledger__head { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 8.15rem; max-width: 100%; padding: .7rem 0; }
-  .mob-ledger__head::before { content: ''; position: absolute; inset: 0 -.8rem; z-index: -1; background: linear-gradient(0deg, var(--scene-base), transparent 65%); }
-  .mob-ledger__head p { font-size: .60rem; text-shadow: 0 1px 4px #000; }
-  .mob-ledger__head h2 { max-width: 78%; font-size: clamp(2.45rem,8.8vw,3.4rem); }
-  .mob-ledger__range { margin-bottom: 0; font-size: .6rem; }
-  .mob-art-link { position: static; width: fit-content; margin: .15rem .8rem .7rem auto; }
-  .mob-flight-log { grid-template-columns: 1fr; gap: .65rem; padding-top: .75rem; }
-  .mob-flight-log .zoom-image { grid-row: 2; }
-  .mob-flight-log .zoom-image__open img { max-height: 8.5rem; }
-  .mob-flight-check__items { column-gap: 1rem; }
+.mob-main-quest .flat-guide__title { margin: 0; color: var(--flat-ink); font: 700 1.09rem/1.35 var(--mob-serif); }
+.mob-main-quest .flat-guide__line { margin: 0; color: var(--flat-text); font-size: .96rem; line-height: 1.45; }
+.mob-main-quest .flat-guide__links { grid-column: 2; margin: 0; }
+.mob-main-quest .flat-guide__links a { color: #ffad91; font: 650 .84rem/1.2 'Segoe UI',sans-serif; min-height: 44px; margin: 0 0 -.45rem; }
+.mob-main-quest .flat-guide__step:target { background: #58282055; outline: 1px solid #a96956; outline-offset: 3px; }
+.mob-main-quest :is(#codes,#audio,#flight,#showdown) .flat-guide__num { color: #a2cfe2; }
+.mob-main-quest .zh-complete { margin-top: 1.2rem; }
+@media(max-width: 700px) {
+  .mob-quest-intro p { max-width: 78%; font-size: .94rem; }
+  .mob-quest-intro .mob-quest-setup { max-width: 88%; font-size: .8rem; }
+  .mob-quest-intro::after { width: 32%; opacity: .31; background-size: auto, auto 100%; }
+  .mob-main-quest .flat-guide__step { grid-template-columns: 1.6rem minmax(0,1fr); gap: .5rem; padding: .74rem 0; }
+  .mob-main-quest .flat-guide__body { display: block; }
+  .mob-main-quest .flat-guide__line { margin-top: .18rem; font-size: .92rem; }
 }

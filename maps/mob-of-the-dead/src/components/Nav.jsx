@@ -3,11 +3,9 @@ import { NavLink, useLocation } from 'react-router-dom';
 
 const base = '/maps/mob-of-the-dead';
 const tabs = [
-  ['', 'Guide'],
-  ['/plane', 'Plane'],
-  ['/retriever-skulls', 'Retriever + Skulls'],
-  ['/codes', 'Codes'],
-  ['/final-step', 'Final Fight'],
+  ['', 'Main guide'],
+  ['/plane', 'Icarus plane'],
+  ['/retriever-skulls', 'Hell’s Retriever'],
 ];
 
 export default function Nav() {

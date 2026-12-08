@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useLocation } from 'react-router-dom';
 import BackToStep from '../../../../shared/guide/BackToStep';
 import { stepOrigin } from '../../../../shared/guide/stepLinks';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
 import detailedSteps from '../data/stepDetails';
-import { icarusParts, mobRun, roofAccess } from '../data/mobGuide';
+import { mobRun, roofAccess } from '../data/mobGuide';
 import mainSteps from '../data/mobGuideSteps';
+import FlightChecklist from './FlightChecklist';
 import PrisonerCodes from './PrisonerCodes';
 import ZoomImage from '../../../../shared/ui/ZoomImage';
 import schematic from '../../../../apps/hub/src/assets/images/BO2/Mob_Of_The_Dead.webp';
@@ -35,25 +36,6 @@ function LocationLine({ text }) {
   return <><strong>{text.slice(0, divider + 1)}</strong>{text.slice(divider + 1)}</>;
 }
 
-function PlaneManifest({ tips }) {
-  const [selected, setSelected] = useState(0);
-  const part = icarusParts[selected];
-  const notes = tips.filter(item => item.k.split(',')[0] === part.name);
-
-  return (
-    <div className="mob-manifest">
-      <label>Plane part <select value={selected} onChange={event => setSelected(Number(event.target.value))}>
-        {icarusParts.map((item, i) => <option key={item.name} value={i}>{item.name}</option>)}
-      </select></label>
-      <div className="mob-manifest__location" aria-live="polite">
-        <h4>{part.location}</h4><p>{part.instruction}</p>
-        {notes.map(note => <p key={note.k}><strong>{note.k}.</strong> {note.v}</p>)}
-      </div>
-      <p><LocationLine text={roofAccess} /></p>
-    </div>
-  );
-}
-
 const earlierAnchors = { plane: 'parts', 'trip-1': 'trips', retriever: 'heads' };
 
 function Entry({ step, back }) {
@@ -75,10 +57,14 @@ function Entry({ step, back }) {
       {back}
       {step.id === 'codes' && <PrisonerCodes />}
       <p>{step.summary}</p>
-      {step.id === 'plane' ? <PlaneManifest tips={extra?.items ?? []} /> : <Lines className="mob-sheet-step__lines">
+      {step.id === 'plane' ? <>
+        <FlightChecklist crossing="plane" />
+        <p><LocationLine text={roofAccess} /></p>
+      </> : <Lines className="mob-sheet-step__lines">
         {step.details.map((detail) => <li key={detail}><LocationLine text={detail} /></li>)}
       </Lines>}
-      {step.id !== 'plane' && (extra || notes?.length > 0) && (
+      {(step.id === 'trip-2' || step.id === 'trip-3') && <FlightChecklist crossing={step.id} />}
+      {(extra || notes?.length > 0) && (
         <details className="mob-notes">
           <summary>{extra?.label || name || 'Troubleshooting'}</summary>
           <ul>

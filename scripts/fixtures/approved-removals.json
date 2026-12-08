@@ -2,6 +2,44 @@
   {
     "layer": "rendered",
     "routes": [
+      "/maps/mob-of-the-dead",
+      "/maps/mob-of-the-dead/plane",
+      "/maps/mob-of-the-dead/retriever-skulls",
+      "/maps/mob-of-the-dead/codes",
+      "/maps/mob-of-the-dead/final-step"
+    ],
+    "texts": [
+      "Guide",
+      "Final Fight"
+    ],
+    "replacedBy": [
+      "Main guide",
+      "Icarus plane",
+      "Hell’s Retriever"
+    ],
+    "reason": "Mob’s main route now includes both showdown outcomes. Only the plane and Retriever have primary reference links.",
+    "spec": "Mob owner review, December 7, 2026"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/plane"
+    ],
+    "texts": [
+      "Build Icarus once, then use the refuel cycle to make the three required trips without digging through the rest of the quest.",
+      "Run note"
+    ],
+    "replacedBy": [
+      "Fit the five parts to Icarus. After the first flight, each return trip needs five fuel cans.",
+      "Carrying parts in co-op",
+      "In co-op, each player can carry only one plane part at a time."
+    ],
+    "reason": "Shorten the introduction and name the co-op note by its subject.",
+    "spec": "Mob owner review, December 7, 2026"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
       "/"
     ],
     "texts": [

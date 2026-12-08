@@ -4,6 +4,8 @@ Status: implemented 2026-11-16 for all seven maps (see "As built" at the end). D
 
 ## The rule
 
+Start with the quest itself. Trace what unlocks each action, what players can do in parallel, and where someone would need help mid-round. Keep the complete route readable in play order. Give a mechanic its own reference when the player needs locations, a chart, or a tool that would interrupt that route. Each map earns its own navigation and use of art. Origins illustrates this decision process through its four staffs.
+
 > **The Easter Egg builds the page, not the other way around.** (Bryen, 2026-11-16, via Gandalf.)
 
 - **Main guide** = only the Easter Egg steps, A to Z, lean. Each step is a title, a 1–3 line goal, an optional tiny checklist, and a "details" link to the tab that owns the depth.
@@ -36,7 +38,7 @@ On 2026-11-05 Bryen approved **collapsed quick references** inside the Origins m
 | Gorod Krovi | 11 steps | **Valve Solver**, **Trophies** (six trophy methods), **Buildables** (Dragon Shield parts), **Boss Fight** (dragon and Nikolai phases). |
 | Der Eisendrache | EE quest | **Bows** (Storm / Fire / Wolf / Void sub-pages), **Wisps**, **Gear** (Rocket Shield, Ragnarok parts), **Boss**. |
 | Zetsubou No Shima | 11 steps | **Prerequisites**, **Reveal Blueprint**, **Cogs** (1–3), **Boss Fight**, **Buildables**. |
-| Mob of the Dead | 12 steps | **Plane** (five parts), **Retriever + Skulls**, **Codes** (101 · 386 · 872 · 481), **Final Fight**. |
+| Mob of the Dead | 12 steps | **Icarus plane** covers five parts and both refuels. **Hell’s Retriever** covers feeding the heads and using the Retriever for the skulls and spoon. The route gives the four numbers, headphone order and both endings directly. An optional tracker opens at the codes step. |
 | Shadows of Evil | 7 steps | No tabs by design: one page with the per-game "Your game" panel (character → Keeper room, this game's train symbols). |
 
 ## Audit: tab content currently embedded in main-guide data

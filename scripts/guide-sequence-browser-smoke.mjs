@@ -35,7 +35,7 @@ try {
     const readText = async () => (await page.getByRole('main').innerText()).replace(/\s+/g, ' ');
     for (const { guide, route, steps } of guides.filter((entry) => entry.guide !== 'origins')) {
       await page.goto(`${base}${route}`, { waitUntil: 'networkidle' });
-      const picks = page.locator('[data-step-tabs] [role="tab"], [role="tablist"][aria-label="Bridge crossing"] [role="tab"]');
+      const picks = page.locator('[data-step-tabs] [role="tab"]');
       const rendered = [];
       let guideText = '';
       if (guide === 'revelations') {

@@ -8,10 +8,10 @@ export const mobPrerequisites = [
 
 export const icarusParts = [
   { name: "Uniforms", location: "Showers / laundry", instruction: "unlock the washer area with the Warden’s Key, power the machine in Afterlife, start the wash, survive the lockdown, then collect the part." },
-  { name: "Rigging", location: "Citadel Tunnels", instruction: "unlock the number panel, read the three glowing numbers while in Afterlife, enter them on the panel, then collect the lowered elevator part." },
-  { name: "Tanks", location: "Docks", instruction: "unlock the outer gate with the Warden’s Key and use the Afterlife voltmeter to open the inner gate to the tanks." },
+  { name: "Rigging", fuelLocation: "Citadel number panel", location: "Citadel Tunnels", instruction: "unlock the number panel, read the three glowing numbers while in Afterlife, enter them on the panel, then collect the lowered elevator part." },
+  { name: "Tanks", fuelLocation: "Docks gate", location: "Docks", instruction: "unlock the outer gate with the Warden’s Key and use the Afterlife voltmeter to open the inner gate to the tanks." },
   { name: "Engine", location: "Warden's Office", instruction: "shock all three generators in the Docks generator room to disable the electrified office gate, then collect the engine." },
-  { name: "Control Valve", location: "Infirmary", instruction: "use the Warden’s Key on the glowing green case near the Cerberus head / roof access." },
+  { name: "Control Valve", fuelLocation: "Roof", location: "Infirmary", instruction: "use the Warden’s Key on the glowing green case near the Cerberus head / roof access." },
 ];
 
 export const roofAccess = "Roof access: from the Infirmary, enter Afterlife, take the blue doorway to the roof, and shock the roof-door voltmeter.";
@@ -49,6 +49,10 @@ export const mobRun = [
     details: [
       'Fuel cans respawn at or near the original plane-part locations; return all five to the rooftop plane before the next trip.',
       'Feed the Cerberus heads in the Broadway Cell Block, the Infirmary, and the Docks.',
+      'Broadway Cell Block: upstairs from spawn, by the B23R.',
+      'Infirmary: by the Afterlife box before the roof.',
+      'Lower Docks: beside the workbench.',
+      'Wait for the head to swallow each zombie before killing the next. Six per head, in any order.',
       "After all three heads disappear, collect Hell's Retriever from the opened alcove in the Citadel Tunnels between the Showers and the spiral staircase.",
     ],
   },

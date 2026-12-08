@@ -6,7 +6,7 @@ export default function FlightChecklist({ crossing }) {
   const [checked, setChecked] = useState(() => {
     try {
       const saved = JSON.parse(sessionStorage.getItem(storageKey));
-      return new Set(icarusParts.filter(part => saved?.includes(part.name)).map(part => part.name));
+      return new Set(icarusParts.filter(part => Array.isArray(saved) && saved.includes(part.name)).map(part => part.name));
     } catch { return new Set(); }
   });
 
@@ -27,11 +27,16 @@ export default function FlightChecklist({ crossing }) {
     <fieldset className="mob-flight-check">
       <legend>{parts ? 'Parts fitted to Icarus' : 'Fuel delivered to the roof'}</legend>
       <div className="mob-flight-check__count" aria-live="polite">{checked.size} / {icarusParts.length}</div>
-      <div className="mob-flight-check__items">
+      <div className={parts ? "mob-flight-check__parts" : "mob-flight-check__fuel"}>
         {icarusParts.map(part => (
           <label key={part.name}>
             <input type="checkbox" checked={checked.has(part.name)} onChange={() => toggle(part.name)} />
-            <span>{parts ? part.name : part.location}</span>
+            <span>
+              <strong>{parts ? part.name : (part.fuelLocation || part.location)}</strong>
+              {parts && <> <span className="mob-part-location">{part.location}</span>
+                <span className="mob-part-task">{part.instruction[0].toUpperCase() + part.instruction.slice(1)}</span>
+              </>}
+            </span>
           </label>
         ))}
       </div>
