@@ -176,3 +176,9 @@ YouTube returned HTTP 429 on the first pass for S7, S9 and S10; the retry fetche
 ## Guide changes
 - 2026-12-07: `maps/mob-of-the-dead/src/data/stepDetails.js`: Afterlife basics on the key step (#7); plane Part tips for rigging, tanks co-op and solo, engine portal (#1, #2, #3); fuel-can round tip on trip 1 (#6); skull Throw tips (#5); spoon poster prerequisite and round flip (#4).
 - 2026-12-07: `apps/hub/src/data/sideEE/MOB.js`: Acid Gat spawn spots (#10); team kills for the Spork (#11); new Hell’s Redeemer (#8), Zombie Shield (#9), Rocket tower trap and Map basics entries (#13).
+
+### Alcatraz visual references
+
+- [BO2 wall hounds and Hell’s Retriever](https://mmmrkennedy.com/games/BO2/mob_of_the_dead/mob_of_the_dead_guide#hells_retriever). The cellblock, infirmary and docks each have a wall head. Each takes six zombies, one at a time. [GamesRadar’s BO2 walkthrough](https://www.gamesradar.com/call-duty-black-ops-2-mob-dead-guide-and-walkthrough/) also identifies the orange wall mark at Broadway.
+- [Mob’s Mystery Box](https://callofduty.fandom.com/wiki/Mystery_Box#Mob_of_the_Dead/Blood_of_the_Dead). The curved, spiked iron lid, flame-lit stand and red lock informed the guide palette.
+- `maps/mob-of-the-dead/src/assets/images/alcatraz-cerberus-cellblock.webp` is an original generated atmosphere illustration. Its hound and box share a composition for the guide. Use the existing map photographs and Weasel’s drawing for location and puzzle references.

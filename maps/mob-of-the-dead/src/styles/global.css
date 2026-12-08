@@ -1,27 +1,34 @@
+@font-face {
+  font-family: 'Mob Condensed';
+  src: url('../../../gorod-krovi/src/assets/barlow-condensed-black-latin.woff') format('woff');
+  font-weight: 900;
+  font-display: swap;
+}
 .mob-module {
-  --mob-sheet: #ece6d7;
-  --mob-ink: #252b2b;
-  --mob-muted: #4c5352;
-  --mob-rust: #84412c;
-  --mob-line: #b8b1a2;
-  --mob-night: #11232c;
+  --mob-sheet: #211918;
+  --mob-ink: #f6e8dc;
+  --mob-muted: #d4c2ba;
+  --mob-rust: #ff8c74;
+  --mob-line: #63403b;
+  --mob-night: #160c0d;
   --flat-ink: var(--mob-ink);
   --flat-text: var(--mob-muted);
   --flat-accent: var(--mob-rust);
   --flat-line: var(--mob-line);
-  --mob-gold: #e7be78;
-  --mob-cyan: #add9dd;
+  --mob-gold: #ffad80;
+  --mob-cyan: #a6dcec;
   --mob-mono: 'Courier Prime', 'Courier New', monospace;
-  --mob-serif: 'STIX Two Text', Georgia, 'Times New Roman', serif;
-  --mob-width: 65rem;
-  --mob-gutter: clamp(1rem, 4vw, 2.25rem);
+  --mob-serif: 'STIX Two Text', Georgia, serif;
+  --mob-display: 'Mob Condensed', 'Arial Narrow', Impact, sans-serif;
+  --mob-width: 76rem;
+  --mob-gutter: clamp(.85rem, 4vw, 3rem);
   isolation: isolate;
   position: relative;
   display: flex;
   flex-direction: column;
   min-height: calc(100vh - var(--hub-nav-height));
   color: var(--mob-ink);
-  background: #091923;
+  background: #130c0d;
   font-family: Inter, 'Segoe UI', sans-serif;
   line-height: 1.48;
 }
@@ -30,16 +37,7 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-color: #091923;
-  background-image:
-    linear-gradient(180deg, transparent 18rem, #091923 35rem, transparent 86vh),
-    linear-gradient(90deg, #0e2633 24%, #0e2633bb 35%, transparent 63%),
-    url('../assets/images/mob-bg.webp'),
-    url('../assets/images/mob-bg.webp');
-  background-position: top, top, right -9.5rem, center bottom;
-  background-size: 100% 100%, 100% 33rem, max(76vw, 60rem) auto, cover;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+  background: linear-gradient(180deg, #310c10ed, #100d0ef5 38rem), url('../assets/images/mob-bg.webp') center top / cover;
 }
 .mob-module .app-main {
   flex: 1;
@@ -47,13 +45,13 @@
   margin: 0 auto;
   padding: 0;
 }
-.mob-module :is(a, summary, button, select):focus-visible { outline: 3px solid #e9b568; outline-offset: 2px; }
+.mob-module :is(a, summary, button, select):focus-visible { outline: 3px solid #b1e9fa; outline-offset: 2px; }
 .mob-module a.guide-back-to-step {
   margin: .7rem 0 0;
-  border: 1px solid #618084;
+  border: 1px solid #76514b;
   border-radius: 0;
   color: #edf6ed;
-  background: #152b34;
+  background: #281819;
 }
 .mob-module .guide-back-to-step + :is(.mob-section-page, .mob-step-details) { margin-top: .65rem; }
 .mob-module .mob-step-details {
@@ -64,32 +62,6 @@
 }
 .mob-module .mob-step-details .step-details__warn strong { color: var(--mob-rust); }
 .mob-module .mob-step-details h2, .mob-module .mob-step-details h3 { font-family: var(--mob-serif); }
-@media (max-width: 1050px) {
-  .mob-module .bg-blur {
-    background-image:
-      linear-gradient(180deg, transparent 14rem, #091923 24rem 29rem, transparent 83vh),
-      linear-gradient(90deg, #071a26a6, transparent 65%),
-      url('../assets/images/mob-bg.webp'),
-      url('../assets/images/mob-bg.webp');
-    background-position: top, top, center -7.7rem, center bottom;
-    background-size: 100% 100%, 100% 26rem, max(100%, 54rem) auto, cover;
-  }
-}
-@media (max-width: 600px) {
-  .mob-module .bg-blur {
-    background-position: top, top, 38% -1.8rem, center bottom;
-    background-size: 100% 100svh, 100% 25rem, 35rem auto, auto 100svh;
-    background-image:
-      linear-gradient(180deg, transparent 10rem, #091923 19rem 23rem, transparent 90svh),
-      linear-gradient(90deg, #071a26c9, transparent 80%),
-      url('../assets/images/mob-bg.webp'),
-      url('../assets/images/mob-bg.webp');
-  }
-}
-@media (orientation: landscape) and (max-height: 500px) {
-  .mob-module .bg-blur { background-position: top, top, center -12rem, center bottom; }
-}
-
 @media (max-width: 700px) {
   .mob-module .zoom-image__open .zoom-image__hint {
     right: .2rem;

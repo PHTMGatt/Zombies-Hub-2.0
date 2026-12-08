@@ -9,14 +9,14 @@ import mainSteps from '../data/mobGuideSteps';
 import PrisonerCodes from './PrisonerCodes';
 import ZoomImage from '../../../../shared/ui/ZoomImage';
 import schematic from '../../../../apps/hub/src/assets/images/BO2/Mob_Of_The_Dead.webp';
-import docks from '../../../../apps/hub/src/assets/images/Featured/Alcatraz-docks.webp';
+import cerberus from '../assets/images/alcatraz-cerberus-cellblock.webp';
 import chairs from '../assets/images/motd-electric-chairs.webp';
 import panel from '../assets/images/motd-num-pad-locked-behind-cage.webp';
 import '../styles/MobSections.css';
 
 const sectionPhotos = {
   key: { src: schematic, alt: 'Weasel’s hand-drawn plan for Icarus' },
-  retriever: { src: docks, alt: 'Alcatraz dockside below the prison' },
+  retriever: { src: cerberus, alt: 'Illustration of the flaming Cerberus head in an Alcatraz cellblock' },
   codes: { src: panel, alt: 'The three-digit Citadel number panel behind its cage' },
   flight: { src: chairs, alt: 'The electric chairs on the Golden Gate Bridge' },
 };

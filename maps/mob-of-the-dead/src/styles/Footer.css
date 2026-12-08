@@ -1,7 +1,7 @@
 .mob-footer {
   color: #d6d2bf;
-  background: #101d20;
-  border-top: 1px solid #45524f;
+  background: #1b1112;
+  border-top: 1px solid #68322a;
   text-align: center;
   padding: .85rem;
   font-size: .875rem;
@@ -9,4 +9,4 @@
 .mob-footer__content { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: .5rem; }
 .mob-footer__content strong { color: #f3e7cc; }
 
-.mob-footer__content a { display: inline-flex; align-items: center; min-height: 44px; margin-inline-start: .5rem; color: #e8c899; text-decoration: underline; text-underline-offset: .2em; }
+.mob-footer__content a { display: inline-flex; align-items: center; min-height: 44px; margin-inline-start: .5rem; color: #ffa48a; text-decoration: underline; text-underline-offset: .2em; }

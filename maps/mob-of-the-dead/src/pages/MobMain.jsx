@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import QuestReferenceLink from '../../../../shared/guide/QuestReferenceLink';
 import references from '../data/stepDetails';
 import keyPhoto from '../assets/images/motd-warden-s-key-cafeteria-spawn.webp';
@@ -23,6 +23,9 @@ const linkedSteps = mobGuideSteps.map(({ title, links, ...step }) => ({
   title: <QuestReferenceLink map="mob-of-the-dead" reference={references.find(ref => ref.id === step.id)}
     photo={photos[step.id]} to={stepLinkHref(links[0], step.id)} data-step-link={links[0].section}>{title}</QuestReferenceLink>,
 }));
+
+const retrieverStep = mobGuideSteps.find(step => step.id === 'retriever');
+const retrieverUrl = stepLinkHref(retrieverStep.links[0], retrieverStep.id);
 
 function crossingForLocation(hash, search) {
   const params = new URLSearchParams(search);
@@ -82,19 +85,25 @@ export default function MobMain() {
       </header>
       <div className="mob-crossing-pages">
         {crossings.map((flight, index) => (
-          <div key={flight.step} role="tabpanel" id={`mob-flight-${index}`} aria-labelledby={`mob-crossing-${index}`}
+          <div key={flight.step} data-crossing={flight.step} role="tabpanel" id={`mob-flight-${index}`} aria-labelledby={`mob-crossing-${index}`}
             inert={selected !== index} aria-hidden={selected !== index} className="mob-crossing-page">
-            <FlightLog flight={flight} />
             <section className="mob-ledger" aria-labelledby={`mob-plan-${index}`}>
-              <header className="mob-ledger__head">
-                <h2 id={`mob-plan-${index}`}>Escape plan</h2>
-                <span>Steps {flight.start + 1}–{flight.end} of {linkedSteps.length}</span>
-              </header>
-              <p className="mob-ledger__requirements"><strong>Original difficulty.</strong> The finale needs 2+ players. In a two- or three-player game, bring Weasel.</p>
-              <FlatGuide label={flight.name + ' escape plan'} start={flight.start + 1}
-                steps={linkedSteps.slice(flight.start, flight.end)}
-                footer={flight.end === linkedSteps.length && <CompleteEasterEgg mapId="mob-of-the-dead" />} />
+              <div className="mob-ledger__copy">
+                <header className="mob-ledger__head">
+                  <p>Pop Goes the Weasel <span aria-hidden="true">/</span> {flight.name}</p>
+                  <h2 id={`mob-plan-${index}`}>{flight.title}</h2>
+                  <div className="mob-ledger__range">Escape plan <span aria-hidden="true">·</span> Steps {flight.start + 1}–{flight.end} of {linkedSteps.length}</div>
+                </header>
+                <FlatGuide label={flight.name + ' escape plan'} start={flight.start + 1}
+                  steps={linkedSteps.slice(flight.start, flight.end)}
+                  footer={flight.end === linkedSteps.length && <CompleteEasterEgg mapId="mob-of-the-dead" />} />
+              </div>
+              {index < 2 && <Link className="mob-art-link" to={retrieverUrl}>
+                Hell’s Retriever <span aria-hidden="true">↗</span>
+              </Link>}
             </section>
+            <FlightLog flight={flight} />
+            <p className="mob-ledger__requirements"><strong>Original difficulty.</strong> The finale needs 2+ players. In a two- or three-player game, bring Weasel.</p>
           </div>
         ))}
       </div>

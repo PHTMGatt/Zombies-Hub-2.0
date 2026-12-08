@@ -55,17 +55,14 @@ export default function FlightLog({ flight }) {
   return (
     <aside className={'mob-flight-log' + (flight.step === 'flight' ? ' is-afterlife' : '')} aria-label={flight.name + ' flight notes'}>
       <ZoomImage src={flight.photo} alt={flight.alt} caption={flight.caption} />
-      <div className="mob-flight-log__notes">
-        <small>{flight.name}</small>
-        <h3>{flight.title}</h3>
+      <div className="mob-flight-log__tools">
+        {flight.step === 'flight' ? <PrisonerCodes compact /> : <FlightChecklist crossing={flight.step} />}
         <p>{flight.note}</p>
-        <Link to={reference(flight.step)}>{flight.guide} <span aria-hidden="true">→</span></Link>
+        <div className="mob-flight-log__links">
+          <Link to={reference(flight.step)}>{flight.guide} <span aria-hidden="true">→</span></Link>
+          <Link to={reference('codes')}>Prisoner numbers <span className="mob-code-sequence">{prisonerNumbers.join(' · ')}</span></Link>
+        </div>
       </div>
-      {flight.step === 'flight' ? <PrisonerCodes compact /> : <FlightChecklist crossing={flight.step} />}
-      <Link className="mob-flight-log__codes" to={reference('codes')}>
-        <span>Prisoner numbers <i aria-hidden="true">→</i></span>
-        <strong>{prisonerNumbers.join(' · ')}</strong>
-      </Link>
     </aside>
   );
 }
