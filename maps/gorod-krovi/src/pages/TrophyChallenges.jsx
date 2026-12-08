@@ -101,11 +101,11 @@ function ChallengeBoard() {
           <i aria-hidden="true" /><span>{task.title}</span>{done.includes(task.title) && <FiCheck aria-label="Complete" />}</button>)}
       </div>
       <article className="gk-task-readout"><p className="gk-label">{current === 5 ? 'Final lockdown' : 'Active challenge'}</p><h3>{item.title}</h3>
-        <ZoomImage key={item.title} className="gk-figure" src={image} alt={alt} width={850} height={500} />
         <p>{item.objective}</p>
+        {current === 1 && <BombRecorder />}
+        <ZoomImage key={item.title} className="gk-figure" src={image} alt={alt} width={850} height={500} />
         <ul>{item.rules.map(rule => <li key={rule}>{rule.replace(/^[^:]+: /, '')}</li>)}</ul>
         {current < 5 && current !== 1 && <p className="gk-task-tip">{item.tip}</p>}
-        {current === 1 && <BombRecorder />}
         <button type="button" className="gk-action" aria-pressed={complete} onClick={() => save(complete ? done.filter(name => name !== item.title) : [...done,item.title])}>
           {complete && <FiCheck aria-hidden="true" />}{complete ? 'Challenge complete' : 'Mark challenge complete'}</button>
       </article>

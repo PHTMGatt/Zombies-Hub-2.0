@@ -43,13 +43,13 @@ function NikolaiEncounter() {
   const [center, setCenter] = useState(false);
   return <div className="gk-encounter">
     <div className="gk-sighting">
-      <ZoomImage key={String(center)} className="gk-figure" src={center ? finalCore : mech} width={850} height={500}
-        alt={center ? 'The exposed central power core on Nikolai’s mech' : 'Four marked targets on Nikolai’s mech, two on the torso and two at the shoulders'}
-        caption={center ? 'The central core opens after the four outer targets are destroyed.' : 'The two shoulder cores open when Nikolai deploys R.A.P.S.'} />
       <div className="gk-mech-views" role="group" aria-label="Mech target photograph">
         <button type="button" className="gk-action" aria-pressed={!center} onClick={() => setCenter(false)}>Outer targets</button>
         <button type="button" className="gk-action" aria-pressed={center} onClick={() => setCenter(true)}>Center core</button>
       </div>
+      <ZoomImage key={String(center)} className="gk-figure" src={center ? finalCore : mech} width={850} height={500}
+        alt={center ? 'The exposed central power core on Nikolai’s mech' : 'Four marked targets on Nikolai’s mech, two on the torso and two at the shoulders'}
+        caption={center ? 'The central core opens after the four outer targets are destroyed.' : 'The two shoulder cores open when Nikolai deploys R.A.P.S.'} />
     </div>
     <div className="gk-engagement"><p className="gk-label"><FiCrosshair aria-hidden="true" />Mech weak points</p><h3>Defeat Nikolai</h3>
       <ol className="gk-targets"><li><b>1</b>2 torso lights + 2 shoulder cores</li><li><b>2</b>Center core</li></ol>

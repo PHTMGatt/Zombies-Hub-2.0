@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { FiCheck, FiRotateCcw } from 'react-icons/fi';
 import ZoomImage from '../../../../shared/ui/ZoomImage';
 import valveSolutions from '../data/valveSolutions';
@@ -36,6 +36,12 @@ function readPair() {
 export default function ValveSolverTool() {
   const [{ green, cylinder }, setPair] = useState(readPair);
   const [stationName, setStation] = useState(green || cylinder || stations[0].name);
+  const reportHeading = useRef(null);
+  function inspectSetting(location) {
+    setStation(location);
+    reportHeading.current?.focus();
+    reportHeading.current?.scrollIntoView({ block: 'center' });
+  }
   const station = stations.find(item => item.name === stationName);
   const solution = valveSolutions.find(entry => entry.start === green && entry.end === cylinder);
   function selectPair(green, cylinder) {
@@ -65,9 +71,11 @@ export default function ValveSolverTool() {
     <section className="gk-setting-bank" aria-label="Valve settings" aria-live="polite" aria-atomic="true">
       <header><h3>Valve settings</h3><span>{solution ? '5 settings' : 'Awaiting locations'}</span></header>
       {solution ? <div className="gk-dials">{Object.entries(solution.valves).map(([location, value]) =>
-        <div className="gorod-valve-setting" key={location}>
-          <div className="gk-dial" style={{ '--turn': (value - 2) * 48 + 'deg' }}><strong>{value}</strong></div><span>{location}</span>
-        </div>)}</div>
+        <button type="button" className="gorod-valve-setting" key={location}
+          aria-label={location + ', setting ' + value + '. Show valve location'} aria-pressed={location === stationName}
+          onClick={() => inspectSetting(location)}>
+          <span className="gk-dial" style={{ '--turn': (value - 2) * 48 + 'deg' }}><strong>{value}</strong></span><span>{location}</span>
+        </button>)}</div>
         : <p>Select both locations. Your five valve settings appear here.</p>}
       <p className="gk-cylinder-rule">Leave the whistling valve untouched. It holds the Master Code Cylinder.</p>
     </section>
@@ -82,7 +90,7 @@ export default function ValveSolverTool() {
         <ZoomImage className="gk-full-map" src={map} alt="Gorod Krovi map with the six valve locations marked" width={1600} height={1040} />
       </section>
       <section className="gk-station-report" aria-label="Selected valve location">
-        <header><span className="gk-label">Valve {String(stations.indexOf(station)+1).padStart(2,'0')} / 06</span><h3>{station.name}</h3></header>
+        <header><span className="gk-label">Valve {String(stations.indexOf(station)+1).padStart(2,'0')} / 06</span><h3 ref={reportHeading} tabIndex={-1}>{station.name}</h3></header>
         <ZoomImage key={station.name} className="gk-figure" src={station.image} alt={'Marked valve at ' + station.name} width={850} height={500} />
         <p>{station.hint}</p>
         <div className="gk-station-actions">

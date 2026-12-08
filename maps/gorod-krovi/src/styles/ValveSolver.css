@@ -82,3 +82,10 @@
   .gorod-module .gorod-valve-fields select { width: 100%; }
   .gorod-module .gk-setting-bank { grid-area: settings; }
 }
+
+.gorod-module button.gorod-valve-setting {
+  min-width: 0; padding: .45rem .25rem; border: 1px solid #806047;
+  background: #282219; cursor: pointer;
+}
+.gorod-module button.gorod-valve-setting:is(:hover,[aria-pressed=true]) { border-color: #ffb077; background: #493224; }
+.gorod-module .gk-station-report h3:focus-visible { outline: 2px solid #ffd09a; outline-offset: 4px; }

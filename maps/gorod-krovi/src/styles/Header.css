@@ -6,13 +6,13 @@
   content: ''; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(90deg, #17120fed 0%, #211611ab 22%, #21160f28 45%, transparent 70%), linear-gradient(0deg,#21170ed9 3%,transparent 35%);
 }
-.gorod-module .gorod-mast { width: var(--gk-width); margin-inline: auto; display: flex; align-items: center; min-height: clamp(16rem, 31vw, 29rem); padding: clamp(1.6rem, 3.5vw, 3.3rem) 0; }
+.gorod-module .gorod-mast { width: var(--gk-width); margin-inline: auto; display: flex; align-items: center; min-height: clamp(13rem, 21vw, 18rem); padding: clamp(1.1rem, 2.3vw, 2rem) 0; }
 .gorod-module .gorod-mast__identity { text-shadow: 0 2px 16px #1d100ad1; }
 .gorod-module .gorod-mast__stamp, .gorod-module .gorod-mast__meta { display: flex; gap: .7rem; align-items: center; margin: 0; font: 700 .86rem/1.2 var(--gk-label); text-transform: uppercase; letter-spacing: .15em; color: #ffe0b9; }
 .gorod-module .gorod-mast__stamp > span { color: #f67e53; font-size: 1rem; }
 .gorod-module .gorod-mast__stamp i { font-style: normal; color: #d68a64; }
 .gorod-module .gorod-mast h1 {
-  margin: .72rem 0 .45rem; font: 900 clamp(5.35rem,9.2vw,8.55rem)/.77 var(--gk-display); text-transform: uppercase;
+  margin: .72rem 0 .45rem; font: 900 clamp(4.2rem,6.4vw,6.1rem)/.77 var(--gk-display); text-transform: uppercase;
   color: #fff0d9; letter-spacing: -.025em; text-shadow: 0 3px 1px #35251d;
 }
 .gorod-module .gorod-mast h1 span { display: block; color: #fe8e63; }
@@ -20,7 +20,7 @@
 .gorod-module .gorod-mast__meta { font-size: .77rem; letter-spacing: .095em; margin-top: 1.25rem; }
 .gorod-module .gorod-mast__meta i { background: #e99a70; width: 3px; height: 3px; }
 .gorod-module .is-interior { background-position: center 32%; }
-.gorod-module .is-interior .gorod-mast { min-height: clamp(10rem,15vw,13.3rem); padding-block: 1.5rem; }
+.gorod-module .is-interior .gorod-mast { min-height: clamp(5.5rem,9vw,8rem); padding-block: .7rem; }
 .gorod-module .is-interior .gorod-mast h1 { font-size: clamp(3.1rem,5.3vw,5.3rem); line-height: .89; }
 .gorod-module .is-interior .gorod-mast h1 span { display: inline; }
 .gorod-module .is-interior .gorod-mast__quest { font-size: 1.25rem; margin-top: .58rem; }
@@ -39,7 +39,7 @@
 @media(max-width:740px) {
   .gorod-module .gorod-header { background-position: 57% 32%; }
   .gorod-module .gorod-mast { width: calc(100% - 2.4rem); }
-  .gorod-module .is-cover .gorod-mast { min-height: 17.7rem; padding-top: 2rem; }
+  .gorod-module .is-cover .gorod-mast { min-height: 12.8rem; padding-top: 1rem; }
   .gorod-module .gorod-header::before { background: linear-gradient(90deg,#1b140fa8,#1b140f4a 47%,transparent 80%),linear-gradient(0deg,#26190ee3,transparent 55%); }
   .gorod-module .gorod-mast__meta { margin-top: 1rem; letter-spacing: .04em; }
   .gorod-module .gorod-mast__stamp { font-size: .76rem; }
