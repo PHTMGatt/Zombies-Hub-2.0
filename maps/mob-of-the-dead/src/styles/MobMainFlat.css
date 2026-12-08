@@ -9,23 +9,24 @@
 .mob-quest-intro {
   position: relative;
   isolation: isolate;
-  padding: clamp(.85rem, 1.6vw, 1.25rem) 0 .9rem;
-  border-bottom: 2px solid #a34735;
+  overflow: hidden;
+  background: #1a1011;
+  padding: clamp(.8rem, 1.6vw, 1.3rem) clamp(.85rem, 2vw, 1.55rem) .25rem;
 }
 .mob-quest-intro::after {
   content: '';
-  position: absolute; z-index: -1; inset: 0 0 0 auto; width: 36%;
-  opacity: .57;
-  background: linear-gradient(90deg, #1c1011, transparent 50%), url('../assets/images/alcatraz-cerberus-cellblock.webp') 89% 43% / 128% auto;
-  mask-image: linear-gradient(90deg, transparent, #000 30%);
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #1a1011 22%, #1a1011df 43%, transparent 75%),
+    url('../assets/images/alcatraz-cerberus-cellblock.webp') right 37% / auto 195% no-repeat;
 }
-.mob-quest-intro h2 {
-  color: #ffeddf; margin: 0;
-  font: 900 clamp(2rem,3.5vw,3.2rem)/1 var(--mob-display); letter-spacing: -.015em;
-}
-.mob-quest-intro p { max-width: min(65%, 43rem); margin: .5rem 0 0; color: #e9d8cf; font-size: 1rem; line-height: 1.4; }
-.mob-quest-intro .mob-quest-setup { font-size: .86rem; color: #d1b8ac; }
-.mob-quest-setup strong { color: #ffad91; }
+.mob-quest-intro h2 { margin: 0; color: #fff0db; font: 900 clamp(2.15rem,4.4vw,4rem)/.98 var(--mob-display); }
+.mob-quest-intro p { max-width: 62%; margin: .45rem 0 0; color: #f0ded0; font-size: .98rem; line-height: 1.35; }
+.mob-quest-intro .mob-quest-setup { color: #d4bcb2; font-size: .84rem; }
+.mob-quest-setup strong { color: #ffc0a8; }
+.mob-resume { display: inline-flex; align-items: center; gap: .35em; min-height: 44px; color: #eed0c5; font-size: .84rem; text-decoration: none; }
+.mob-resume strong { color: #ffe3cc; text-decoration: underline; text-underline-offset: .19em; }
 .mob-main-quest .flat-guide { width: 100%; margin: 0; }
 .mob-main-quest .flat-guide__step {
   display: grid; grid-template-columns: 2.1rem minmax(0,1fr);
@@ -45,10 +46,38 @@
 .mob-main-quest :is(#codes,#audio,#flight,#showdown) .flat-guide__num { color: #a2cfe2; }
 .mob-main-quest .zh-complete { margin-top: 1.2rem; }
 @media(max-width: 700px) {
-  .mob-quest-intro p { max-width: 78%; font-size: .94rem; }
-  .mob-quest-intro .mob-quest-setup { max-width: 88%; font-size: .8rem; }
-  .mob-quest-intro::after { width: 32%; opacity: .31; background-size: auto, auto 100%; }
+  .mob-quest-intro::after { background-position: center, right 27%; background-size: auto, auto 115%; }
+  .mob-quest-intro p { max-width: 74%; font-size: .9rem; }
+  .mob-quest-intro .mob-quest-setup { max-width: 77%; font-size: .78rem; }
+  .mob-quest-intro h2 { max-width: 72%; }
   .mob-main-quest .flat-guide__step { grid-template-columns: 1.6rem minmax(0,1fr); gap: .5rem; padding: .74rem 0; }
   .mob-main-quest .flat-guide__body { display: block; }
   .mob-main-quest .flat-guide__line { margin-top: .18rem; font-size: .92rem; }
+}
+
+.mob-main-quest li:has(.mob-landing) { padding-top: 0; }
+.mob-landing {
+  grid-column: 1 / -1; margin: 0; padding: .38rem .75rem .34rem;
+  color: #ffe0c6; border-left: 4px solid #fc6645; border-top: 1px solid #ad4733;
+  background: linear-gradient(90deg,#6a261e,#36191a 62%,#291518);
+  font: 700 .78rem/1.3 var(--mob-mono); text-transform: uppercase; letter-spacing: .06em;
+}
+#codes .mob-landing { color: #d5f3ff; border-color: #6faac4; background: linear-gradient(90deg,#204252,#14232c); }
+.mob-main-quest #key {
+  grid-template-columns: 2.1rem minmax(0,1fr) clamp(8.5rem,18vw,14rem);
+  align-items: center; background: linear-gradient(90deg,#50221988,transparent);
+}
+.mob-main-quest #key .flat-guide__num { grid-column: 1; grid-row: 2; align-self: start; padding-left: .2rem; }
+.mob-main-quest #key .flat-guide__body { grid-column: 2; grid-row: 2; display: block; }
+.mob-main-quest #key .flat-guide__title { font: 900 clamp(1.8rem,3.1vw,2.7rem)/1 var(--mob-display); }
+.mob-main-quest #key .flat-guide__line { max-width: 60ch; margin: .4rem 0; }
+.mob-key-sighting { grid-column: 3; grid-row: 2; margin: 0; }
+.mob-key-sighting img { display: block; width: 100%; height: auto; }
+@media (max-width: 700px) {
+  .mob-main-quest #key { grid-template-columns: 1.6rem minmax(0,1fr) clamp(4.7rem,21vw,8rem); }
+  .mob-main-quest #key .flat-guide__body { display: contents; }
+  .mob-main-quest #key .flat-guide__title { grid-column: 2; grid-row: 2; }
+  .mob-main-quest #key .flat-guide__line { grid-column: 2 / -1; grid-row: 3; margin: 0; }
+  .mob-main-quest #key .flat-guide__num { align-self: center; }
+  .mob-landing { font-size: .7rem; }
 }

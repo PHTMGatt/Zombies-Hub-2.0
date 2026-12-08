@@ -15,7 +15,7 @@ import useHashFocus from './useHashFocus';
 const grouped = (links) => links.length > 1 && links.every((l) => l.label.includes(': '));
 const linkText = (link, group) => (group ? link.label.split(': ')[0] : link.label);
 
-export default function FlatGuide({ steps, label, footer, detailRoute, references, photos, map, start = 1, className = '' }) {
+export default function FlatGuide({ steps, label, footer, detailRoute, references, photos, map, renderStepLead, start = 1, className = '' }) {
   useHashFocus();
   return (
     <div className={`flat-guide ${className}`.trim()}>
@@ -26,6 +26,7 @@ export default function FlatGuide({ steps, label, footer, detailRoute, reference
           const links = detail ? step.links.filter(link => link !== detail) : step.links;
           return (
             <li className="flat-guide__step" id={step.id} key={step.id}>
+              {renderStepLead?.(step)}
               <span className="flat-guide__num" aria-hidden="true">{String(start + i).padStart(2, '0')}</span>
               <div className="flat-guide__body">
                 <h2 className="flat-guide__title"><span className="flat-guide__sr">Step {start + i}: </span>{detail ? (
