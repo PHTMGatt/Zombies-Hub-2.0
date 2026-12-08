@@ -1,6 +1,7 @@
 import React from "react";
 import ReviveIcon from "../../src/assets/images/Skull.png";
 import LightningCode from "../../src/assets/images/lightning_staff_code.webp";
+import ZoomImage from "../../../../shared/ui/ZoomImage";
 import LightningSwitches from "../components/LightningSwitches";
 import "../Styles/PageStyles/LightningStaff.css";
 
@@ -9,9 +10,16 @@ const LightningStaff = () => {
     <div className="lightning-staff">
       <div className="staff-grid">
         <div className="left-column">
+          <section className="staff-section image-section chart-section">
+            <h2>
+              <img src={ReviveIcon} className="revive-icon" alt="" /> Piano Code Chart
+            </h2>
+            <ZoomImage width={1600} height={1040} src={LightningCode} alt="Lightning piano code: first chord 1-3-6, second 3-5-7, third 2-4-6" className="lightning-code" />
+          </section>
+
           <section className="staff-section parts-section">
             <h2>
-              <img src={ReviveIcon} className="revive-icon" alt="Revive Icon" /> Lightning Staff Parts
+              <img src={ReviveIcon} className="revive-icon" alt="" /> Lightning Staff Parts
             </h2>
             <ul>
               <li>Part 1: Tank Church → Gen 2: past Gen 4, jump right onto the wooden platform before the Gen 2 trench</li>
@@ -21,19 +29,16 @@ const LightningStaff = () => {
               <li>Gramophone: Inside Excavation Site</li>
             </ul>
           </section>
-
-          <section className="staff-section image-section chart-section">
-            <h2>
-              <img src={ReviveIcon} className="revive-icon" alt="Revive Icon" /> Piano Code Chart
-            </h2>
-            <img src={LightningCode} alt="Lightning piano code: first chord 1-3-6, second 3-5-7, third 2-4-6" className="lightning-code" />
-          </section>
         </div>
 
         <div className="right-column">
+          <aside className="switch-speedrun">
+            <LightningSwitches id="switches" />
+          </aside>
+
           <section className="staff-section notes-section">
             <h2>
-              <img src={ReviveIcon} className="revive-icon" alt="Revive Icon" /> Puzzle Notes
+              <img src={ReviveIcon} className="revive-icon" alt="" /> Puzzle Notes
             </h2>
             <ul>
               <li>Shoot the three chords on the bottom-row triangles</li>
@@ -43,10 +48,6 @@ const LightningStaff = () => {
               <li>Place staff on pedestal and get 20 kills</li>
             </ul>
           </section>
-
-          <aside className="switch-speedrun">
-            <LightningSwitches id="switches" />
-          </aside>
         </div>
       </div>
     </div>

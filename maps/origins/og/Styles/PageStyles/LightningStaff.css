@@ -68,12 +68,10 @@
   margin-top: 1rem;
   border-radius: 6px;
   box-shadow: 0 0 10px #bb86fc;
-  transition: transform 0.3s ease;
+  margin-inline: 0;
 }
 
-.lightning-code:hover {
-  transform: scale(1.02);
-}
+.lightning-code .zoom-image__open, .lightning-code img { width: 100%; height: auto; display: block; }
 
 /* The switches sit in a plain panel like the others (Bryen 2026-12-03: no purple wireframe around them). */
 .switch-speedrun {
@@ -126,4 +124,14 @@ li {
   .switch-speedrun {
     padding: 1rem 0.6rem;
   }
+}
+
+@media screen and (max-width: 900px) {
+  .lightning-staff { padding: .8rem; }
+  .lightning-staff .staff-grid { gap: .85rem; }
+  .lightning-staff .left-column, .lightning-staff .right-column { display: contents; }
+  .lightning-staff .chart-section { order: 0; padding: .75rem; }
+  .lightning-staff .switch-speedrun { order: 1; }
+  .lightning-staff .parts-section { order: 2; }
+  .lightning-staff .notes-section { order: 3; }
 }
