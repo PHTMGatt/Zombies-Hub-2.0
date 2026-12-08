@@ -38,14 +38,27 @@ function Upgrade({ staff, notes }) {
 }
 
 function PianoChart({ chart, chords }) {
-  const [activeRow, setActiveRow] = useState(null);
+  const [activeRow, setActiveRow] = useState(() => {
+    try {
+      const index = chords.indexOf(sessionStorage.getItem('origins-piano-chord'));
+      return index < 0 ? null : index;
+    } catch { return null; }
+  });
+  function highlight(index) {
+    const next = activeRow === index ? null : index;
+    setActiveRow(next);
+    try {
+      if (next === null) sessionStorage.removeItem('origins-piano-chord');
+      else sessionStorage.setItem('origins-piano-chord', chords[next]);
+    } catch { /* Highlighting also works without session storage. */ }
+  }
   return <div className="piano-reference" style={activeRow === null ? undefined : { '--piano-row': activeRow }}>
     <ZoomImage {...chart} className={`staff-page__chart${activeRow === null ? '' : ' has-piano-row'}`} />
     <ol className="piano-chords" aria-label="Three piano chords">
       {chords.map((chord, index) => <li key={chord}>
         <button type="button" aria-pressed={activeRow === index}
           aria-label={`Highlight chord ${index + 1}: ${chord.split('-').join(', ')}`}
-          onClick={() => setActiveRow(activeRow === index ? null : index)}>
+          onClick={() => highlight(index)}>
           {chord.split('-').map(key => <span key={key} aria-hidden="true">{key}</span>)}
         </button>
       </li>)}

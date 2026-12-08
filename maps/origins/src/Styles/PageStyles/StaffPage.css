@@ -98,6 +98,7 @@
   box-shadow:0 0 0 1px #33213d,0 0 0 100vmax rgb(12 6 19 / 34%);
 }
 @media(min-width:761px){
+  .staff-sheet[data-staff=lightning] { --staff-columns: minmax(0,1.55fr) minmax(0,1fr); }
   .staff-sheet[data-staff=lightning] .staff-plate {align-self:stretch;}
   .staff-sheet[data-staff=lightning] .staff-notes {
     grid-column:1/-1;
