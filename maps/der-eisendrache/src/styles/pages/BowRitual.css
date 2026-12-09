@@ -427,3 +427,38 @@
 .de-painting-note > .zoom-image { grid-column: 1; }
 .de-painting-note > label { grid-column: 2; grid-row: 1 / 3; }
 @media (max-width: 650px) { .de-painting-note > label { grid-column: 1; grid-row: auto; } }
+
+.de-storm-bearing { margin-block: .8rem .45rem; padding-inline-start: .75rem; border-left: 2px solid #aed9eb; }
+.de-storm-bearing .de-label { color: #add8ef; }
+.de-storm-bearing .de-storm-approach { margin: .15rem 0; }
+.de-ritual--storm .de-sightline { border: 1px solid #4a6675; }
+.de-ritual--storm .de-sightline figcaption { gap: .7rem; background: #172e3b; }
+.de-ritual--fire .de-hearth-match { gap: 1.1rem; }
+.de-ritual--fire .de-hearth-match figcaption { padding: .4rem .15rem; }
+.de-ritual--fire .de-hearth-match .de-field-photo { border-top: 2px solid #ab7853; }
+.de-ritual--wolf .de-gallery { grid-template-columns: repeat(4, minmax(0,1fr)); gap: .35rem; }
+.de-ritual--wolf .de-canvas { height: clamp(56px,7vw,88px); border: none; background: #151b19; }
+.de-ritual--wolf .de-plate { min-height: 36px; font-size: .84rem; }
+.de-wolf-reader {
+  display: grid; grid-template-columns: minmax(120px,.9fr) minmax(0,1fr); gap: clamp(.75rem,2vw,1.4rem);
+  padding: .9rem 0; margin-top: .8rem; border-block: 1px solid #5b6659; align-items: center;
+}
+.de-module .de-selected-canvas .zoom-image__open img { width: 100%; height: clamp(160px,20vw,270px); object-fit: contain; }
+.de-selected-canvas .zoom-image__open { background: #131a17; }
+.de-ritual .de-wolf-reader .de-painting-note { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0; padding: 0; border: 0; }
+.de-wolf-reader .de-painting-note label { grid-area: auto; display: grid; }
+.de-ritual--void .de-skull-board { grid-template-columns: minmax(140px,.62fr) minmax(0,1.38fr); gap: .8rem; }
+.de-pickup-view { min-width: 0; border-top: 2px solid #9988a7; background: #1d232d; }
+.de-pickup-view figcaption, .de-pickup-view .de-skull-status { padding-inline: .7rem; }
+.de-pickup-view .de-skull-status { padding-block: .12rem; }
+.de-ritual--base .de-dragon-check { grid-template-columns: minmax(100px,45%) minmax(0,1fr); border-bottom: 1px solid #5b584c; }
+@media (max-width: 600px) {
+  .de-ritual--void .de-skull-board { grid-template-columns: minmax(0,1fr); }
+  .de-ritual--void .de-skull-locations { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .de-ritual--fire .de-hearth-match { gap:.8rem; }
+  .de-ritual--wolf .de-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .de-ritual--wolf .de-gallery button { display: grid; grid-template-columns: 40% 1fr; align-items: center; }
+  .de-ritual--wolf .de-canvas { height: 52px; }
+  .de-wolf-reader { grid-template-columns: minmax(90px,.8fr) minmax(0,1fr); }
+  .de-wolf-reader select { width: 100%; min-width: 0; }
+}

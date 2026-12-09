@@ -10,34 +10,29 @@ import '../styles/pages/BossFight.css';
 const BossFight: React.FC = () => (
   <article className="de-boss-page">
     <header className="de-keeper-hero">
-      <FieldPhoto src={chest} width={720} height={424} focus={[51, 43.5, 1.28]}
-        alt="The orange chest opens between the blue pillars during the damage window"
-        caption="Damage window · exposed orange chest" />
       <div className="de-keeper-heading">
         <p className="de-caption">Boss fight</p>
         <h2>Corrupted Keeper</h2>
       </div>
+      <p className="de-window__fallback" role="note"><strong>Missed the stun?</strong> Get behind a blue pillar before the shockwave.</p>
     </header>
 
     <div className="de-keeper-body">
       <section className="de-window" aria-labelledby="de-window-title">
         <h3 id="de-window-title">Keeper damage loop</h3>
-        <ol className="de-window__actions" role="list">
-          <li><strong>Watch for the orb</strong><p>Look beneath the Keeper in the center of the arena.</p></li>
-          <li><strong>Plant a charged Ragnarok</strong><p>Place it in the electrical orb directly beneath the Keeper to stun it.</p></li>
-          <li><strong>Fire into the open chest</strong><p>Use your strongest weapon before it closes.</p></li>
-        </ol>
-        <p className="de-window__fallback" role="note"><strong>Missed the stun?</strong> Get behind a blue pillar before the shockwave.</p>
-        <details className="de-keeper-proof">
-          <summary>See the orb and exposed chest in-game</summary>
-          <div className="de-window__photos">
-            <FieldPhoto src={orb} width={720} height={424} focus={[53, 72, 1.35]}
-              alt="A bright electrical orb forms directly beneath the Keeper" caption="Electrical orb beneath the Keeper" />
-            <FieldPhoto src={chest} width={720} height={424} focus={[51, 43.5, 1.85]}
-              alt="The stunned Keeper exposes its glowing orange chest" caption="Exposed chest after the stun" />
+        <div className="de-damage-cues">
+          <div className="de-orb-cue">
+            <FieldPhoto src={orb} width={720} height={424} alt="A bright electrical orb forms directly beneath the Keeper" />
+            <h4>Watch for the orb</h4><p>Look beneath the Keeper in the center of the arena.</p>
+            <h4>Plant a charged Ragnarok</h4><p>Place it in the electrical orb directly beneath the Keeper to stun it.</p>
           </div>
-          <a className="de-text-link" href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">Gameplay photos · COD Zombies Guides</a>
-        </details>
+          <div className="de-chest-cue">
+            <FieldPhoto src={chest} width={720} height={424} focus={[51, 43.5, 1.5]}
+              alt="The stunned Keeper exposes its glowing orange chest" />
+            <h4>Fire into the open chest</h4><p>Use your strongest weapon before it closes.</p>
+          </div>
+        </div>
+        <a className="de-photo-credit" href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">Gameplay photos · COD Zombies Guides</a>
       </section>
 
       <div className="de-boss-columns">
@@ -74,8 +69,8 @@ const BossFight: React.FC = () => (
       </div>
 
       <aside className="de-ritual-reference">
-        <FieldPhoto src={ritual} focus={[56, 49, 1.45]} alt="Ghost Keeper at the Double Tap bridge ritual site"
-          caption="Double Tap bridge · ritual circle" />
+        <FieldPhoto src={ritual} focus={[56, 49, 1.45]} alt="The Keeper beside the Double Tap bridge in Theatre mode"
+          caption="Double Tap bridge · Theatre location reference" />
         <div>
           <h3>Ghost Keeper ritual</h3>
           <p>At Double Tap, insert the Keeper Stone before filling the circle. Blue asks for Storm, teal for Wolf, orange for Fire and purple for Void.</p>

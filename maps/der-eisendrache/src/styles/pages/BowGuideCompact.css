@@ -225,3 +225,19 @@
     margin-top: 0.7rem;
   }
 }
+
+/* The reference tool leads the page; the numbered route remains in view beside it on wide screens. */
+.de-bow-banner { min-height: 148px; grid-template-columns: minmax(0,1fr) minmax(130px,.35fr); }
+.de-bow-banner__copy { padding: clamp(.8rem,2vw,1.5rem); }
+.de-module .de-bow-relic .de-field-photo .zoom-image__open img { height: clamp(86px,10vw,135px); }
+.de-bow-banner .zh-guide-title { font-size: clamp(2.1rem,4.4vw,3.8rem); }
+.de-bow-jumps { display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; padding: 0 .9rem; background: #101e29; border-bottom: 1px solid var(--de-line); }
+.de-bow-jumps a { display: inline-flex; align-items: center; min-height: 44px; font-size: .88rem; text-underline-offset: .22em; }
+.de-bow-guide :is(#bow-notes,#bow-route,#bow-ritual) { scroll-margin-top: calc(var(--de-header-clearance) + 28px); }
+.de-bow-notes p { color: var(--de-text); line-height: 1.5; }
+.de-bow-layout .de-bow-sheet { background: #15232d; }
+@media (max-width: 590px) {
+  .de-bow-banner { min-height: 0; grid-template-columns: minmax(0,1fr) minmax(90px,.65fr); }
+  .de-module .de-bow-relic .de-field-photo .zoom-image__open img { height: 76px; }
+  .de-bow-jumps { column-gap: .8rem; padding: 0 .65rem; }
+}

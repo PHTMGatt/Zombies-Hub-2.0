@@ -53,13 +53,13 @@ const deGuideSteps = [
     title: 'Wrath of the Ancients',
     goal: 'Feed all three dragons, then take the base bow from the Family Crypt.',
     refs: [
-      { type: 'chips', label: 'Dragons · 8 single kills each', items: ['Courtyard — above the Double Tap tunnel', 'Mission Control — fireplace by Speed Cola', 'Undercroft — Pyramid'] },
+      { type: 'chips', label: 'Dragon mounts · feed until they crumble', items: ['Courtyard — above the Double Tap tunnel', 'Mission Control — fireplace by Speed Cola', 'Undercroft — Pyramid'] },
       { type: 'facts', items: [{ k: 'Bow', v: 'Family Crypt / Knight’s Tomb, above the Undercroft' }] },
     ],
     checklist: ['Courtyard dragon', 'Mission Control dragon', 'Undercroft dragon', 'Bow collected'],
     how: bowGuides.base.steps.map((step) => `${step.title}: ${step.detail}`),
     problems: [...bowGuides.base.tips, bowGuides.base.warning],
-    video: video('00:30'),
+    video: { url: 'https://www.youtube.com/watch?v=FxpIlV5dN1g&t=304s', label: 'Watch the dragon feeding · SBZ vSylent' },
   },
   {
     id: 'upgrade-bow',
@@ -137,16 +137,16 @@ const deGuideSteps = [
     critical: ['Activate the Death Ray at least once before the quest reaches the fuse and safe sequence.'],
     refs: [
       { type: 'facts', label: 'Ragnarok DG-4 parts', items: [
-        { k: 'Panzer', v: 'First Panzersoldat drop' },
+        { k: 'Panzer', v: 'First Panzersoldat drop. If it vanishes, collect it from the next Panzer' },
         { k: 'Death Ray', v: 'After the Death Ray stops, spot the part and take the Wundersphere outside the church or above Double Tap' },
-        { k: 'Rocket Test', v: 'Arm the stair switch, survive in the bunker, then pull the switch beside the teleporter when all three lights are green' },
+        { k: 'Rocket Test', v: 'Pull the stair lever when it turns green, survive in the bunker, then pull the switch beside the teleporter when all three lights are green' },
       ] },
       { type: 'chips', label: 'Shield · one part per zone', items: ['Lower Courtyard / Gate Trap', 'Clock Tower / Mission Control', 'Undercroft — anti-gravity'] },
       { type: 'facts', items: [{ k: 'Workbench', v: 'Church · Gatehouse above Double Tap · Undercroft' }] },
     ],
     checklist: ['Rocket Shield', 'Panzer part', 'Death Ray part', 'Rocket Test part', 'Ragnaroks built'],
     how: [
-      'Ragnarok parts: kill the first Panzersoldat; after the Death Ray stops, use the Wundersphere outside the church or above Double Tap to intercept the airborne part; during a Rocket Test, arm the stair switch, survive in the bunker, then pull the switch beside the teleporter when all three lights turn green.',
+      'Ragnarok parts: kill the first Panzersoldat; after the Death Ray stops, use the Wundersphere outside the church or above Double Tap to intercept the airborne part; during a Rocket Test, pull the stair lever when it turns green, survive in the bunker, then pull the switch beside the teleporter when all three lights turn green.',
       'Build the Ragnaroks at a workbench. Every player needs one before the boss-entry tiles.',
       'Shield parts sit in three zones (Lower Courtyard / Gate Trap, Clock Tower / Mission Control, Undercroft anti-gravity). Build it early.',
       'Stand on all four Pyramid floor plates so anti-gravity cycles become available, and move the three Pack-a-Punch teleporter pieces into position early.',

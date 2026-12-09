@@ -21,14 +21,6 @@
   color: #f1e7cf;
   font: 500 clamp(1.15rem, 1.8vw, 1.45rem)/1.24 var(--de-display);
 }
-.de-wisp-cue .de-wisp-warning {
-  margin-top: .85rem;
-  padding: .6rem .85rem;
-  border-left: 3px solid #d1af75;
-  background: #2a2c29;
-  color: #f3deb1;
-}
-.de-wisp-cue .de-wisp-warning p { margin-top: .15rem; color: #e5e2d6; }
 .de-wisp-atlas { grid-area: atlas; min-width: 0; padding: clamp(10px, 1.25vw, 18px); border: 1px solid #4b5b64; background: #192630; }
 .de-wisp-page h3 { color: var(--de-paper); font: 500 1.45rem/1.2 var(--de-display); }
 .de-wisp-atlas select {
@@ -63,3 +55,11 @@
   .de-wisp-hunt { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'cue' 'atlas' 'sequence'; gap: 1rem; }
   .de-wisp-trips { grid-template-columns: minmax(0, 1fr); }
 }
+
+.de-wisp-trip-links { display: flex; flex-wrap: wrap; gap: .15rem .9rem; margin-top: .25rem; }
+.de-wisp-trip-links a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .22em; font-size: .9rem; }
+.de-wisp-atlas .de-wisp-warning { padding: .65rem .85rem; margin: .35rem 0; border-left: 3px solid #d1af75; background: #282c2c; color: #f1dfbf; }
+.de-wisp-atlas .de-wisp-warning p { line-height: 1.45; color: #dedfd9; }
+.de-wisp-plate figcaption { border-bottom: 1px solid #4c6570; padding-inline: .35rem; }
+.de-wisp-hunt .de-wisp-atlas { background: #152630; border-top: 2px solid #89a7b4; }
+@media (max-width: 760px) { .de-wisp-cue .de-wisp-action { margin-top: .2rem; } }

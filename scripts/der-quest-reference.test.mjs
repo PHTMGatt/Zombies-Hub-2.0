@@ -39,3 +39,17 @@ test('memory screens, crash pickup, MPD and Plunger each name the actionable obj
   assert.match(guide.deGuide.ending[0], /Vril Interface.*reveal the Summoning Key.*again to pick it up/);
   assert.match(side.deSteps.find(item => item.id === 'plunger').goal, /ignite the weapon for one minute/);
 });
+
+test('feeding uses the crumble cue and the matching SBZ chapter', () => {
+  const base = step('base-bow');
+  assert.match(base.how.join(' '), /one nearby kill.*one corpse at a time/);
+  assert.match(base.how.join(' '), /head crumbles/);
+  assert.equal(base.video.url, 'https://www.youtube.com/watch?v=FxpIlV5dN1g&t=304s');
+});
+
+test('first-trip priming follows the elemental upgrade and the six uncharged shots target prongs', () => {
+  assert.match(step('first-wisps').critical.join(' '), /elemental bow upgrade first.*uncharged shots.*six teleporter prongs/);
+  const gear = JSON.stringify(step('gear'));
+  assert.match(gear, /next Panzer/);
+  assert.match(gear, /stair lever when it turns green/);
+});

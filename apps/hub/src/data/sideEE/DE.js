@@ -28,10 +28,10 @@ export const deSteps = [
       items: [
         { k: '1', v: 'Dropped by the first Panzersoldat you kill' },
         { k: '2', v: 'Turn on the Death Ray: the part glows in the sky above the Bastion, in one of two spots. Grab it mid-air from the Upper Courtyard or Lower Courtyard (above Double Tap) Wundersphere' },
-        { k: '3', v: 'During a rocket test, flip the lever at the rocket, then the lever beside the teleporter once all 3 lights are green. The part appears in the teleporter' },
+        { k: '3', v: 'During a rocket test, flip the lever at the rocket when it turns green, then the lever beside the teleporter once all 3 lights are green. The part appears in the teleporter' },
       ],
     }],
-    problems: ['Part 2 despawns if you are too slow.', 'Part 1 vanished? The next Panzersoldat drops it again.'],
+    problems: ['Part 1 vanished? The next Panzersoldat drops it again.'],
   },
   {
     id: 'panzer-helmet',
@@ -66,7 +66,7 @@ export const deSteps = [
   {
     id: 'gondola',
     title: 'Second gondola',
-    goal: 'Right at spawn, hit the departing gondola with a grenade before it leaves. On your fifth Tram Fuse use, the second gondola comes with a reward: Monkey Bombs, or a Pack-a-Punched Man-o-War or Haymaker.',
+    goal: 'Right at spawn, throw grenades into the departing gondola before it leaves. On your fifth Tram Fuse use, the second gondola comes with a reward: Monkey Bombs, or a Pack-a-Punched Man-o-War or Haymaker.',
   },
   {
     id: 'plunger',
@@ -78,7 +78,7 @@ export const deSteps = [
       label: 'In order',
       items: [
         { k: 'Tower top', v: 'Charged-shoot the fire symbol, place the Ragnarok at the gears' },
-        { k: 'Clock', v: 'Ground-floor lever starts it: stop it at 9:35. A lightning strike, then an orb above the pyramid' },
+        { k: 'Clock', v: 'Pull the ground-floor lever to start the clock. Pull it again at 9:35. A lightning strike, then an orb above the pyramid' },
         { k: 'Past', v: 'Undercroft low gravity: wall-run the glowing circle by the pyramid, then grab the Plunger' },
       ],
     }],

@@ -30,13 +30,14 @@ const shots: Partial<Record<keyof typeof armory, Record<number, Shot>>> = {
 
 export default function BowGuide({ guide }: { guide: Guide }) {
   const [showVideo, setShowVideo] = useState(false);
+  const ritualNames = { base: 'Dragon locations', storm: 'Bonfire sightlines', fire: 'Circle and hearth', wolf: 'Painting order', void: 'Skull locations' };
   return (
     <article className={`de-bow-guide de-element--${guide.id}`}>
       <header className="de-bow-banner">
         <div className="de-bow-banner__copy">
           <span className="de-caption">{guide.name}</span>
           <h2 className="zh-guide-title">{guide.shortName}</h2>
-          <p>{guide.intro}</p>
+
           <p className="de-bow-start">
             <strong>Start:</strong> {guide.start}
           </p>
@@ -46,6 +47,11 @@ export default function BowGuide({ guide }: { guide: Guide }) {
         </div>
       </header>
 
+      <nav className="de-bow-jumps" aria-label={guide.shortName + ' guide sections'}>
+        <a href="#bow-ritual">{ritualNames[guide.id]}</a>
+        <a href="#bow-route">{guide.id === 'base' ? 'Feed and claim' : 'Upgrade route'}</a>
+        <a href="#bow-notes">Notes and video</a>
+      </nav>
       <div className="de-bow-layout">
         <BowRitual bow={guide.id} />
         <section className="de-bow-sheet" id="bow-route">
@@ -75,8 +81,9 @@ export default function BowGuide({ guide }: { guide: Guide }) {
           </ol>
         </section>
 
-        <aside className="de-bow-notes">
+        <aside className="de-bow-notes" id="bow-notes">
           <h3>Quick Notes</h3>
+          <p>{guide.intro}</p>
           <ul>
             {guide.tips.map((tip) => (
               <li key={tip}>{tip}</li>

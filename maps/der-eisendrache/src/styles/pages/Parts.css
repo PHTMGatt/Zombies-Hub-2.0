@@ -236,3 +236,17 @@
   }
 }
 
+
+.de-reference-banner .de-build-index { display: flex; flex-direction: column; border-inline-start: 2px solid #a28d6a; }
+.de-build-index a { padding: .55rem 1rem; min-height: 44px; font-weight: 600; text-decoration: none; }
+.de-build-index a:hover { text-decoration: underline; }
+.de-build-index span { display: block; color: #b1bec5; font-weight: 400; font-size: .86rem; }
+.de-parts-page :is(#ragnarok-build,#shield-build) { scroll-margin-top: calc(var(--de-header-clearance) + 24px); }
+.de-dg-evidence { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); align-items: start; gap: clamp(1rem, 3vw, 2.25rem); }
+.de-dg-evidence .de-ragnarok-grid { grid-template-columns: 1fr; }
+.de-dg-evidence .de-ragnarok-step { padding: .6rem .1rem; border-color: var(--de-line); }
+.de-module .de-dg-build .de-ragnarok-step h4 { font: 500 1.22rem/1.24 var(--de-display); color: #f4e5c9; }
+.de-dg-build .de-ragnarok-step > span { color: #e2cba7; border: 1px solid #71634f; background: #1c252c; border-radius: 0; }
+.de-module .de-parts-page .de-parts-zone-card { background: #172732; border-radius: 0; border: 0; border-top: 2px solid #6c838f; padding: .8rem; }
+.de-module .de-parts-zone-card__number { background: transparent; color: #aad0df; }
+@media (max-width: 700px) { .de-dg-evidence { grid-template-columns: minmax(0,1fr); gap: .2rem; } }

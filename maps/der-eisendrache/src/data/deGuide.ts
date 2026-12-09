@@ -21,7 +21,7 @@ export const deGuide = {
       steps: [
         {
           title: 'Feed the three dragons',
-          detail: 'Kill zombies one at a time in front of the dragon heads in the Courtyard, Mission Control, and Undercroft. Each dragon eats eight zombies and crumbles when full.',
+          detail: 'Kill zombies one at a time in front of the dragon heads in the Courtyard, Mission Control, and Undercroft. The first kill wakes the head. Wait for each bite before the next kill, until the head crumbles.',
         },
         {
           title: 'Claim Wrath of the Ancients',
@@ -39,7 +39,7 @@ export const deGuide = {
       title: 'First Wisp Cycle & First Time Travel',
       summary: 'Prime the teleporter, find four active wisps, and raid the past laboratory for the first quest items.',
       time: '02:01',
-      warning: 'Use the BASE Wrath of the Ancients on the six teleporter prongs. The wisps themselves are shot with an upgraded bow.',
+      warning: 'Finish an elemental bow upgrade first. Use uncharged shots from the BASE Wrath of the Ancients on the six teleporter prongs. The wisps themselves are shot with an upgraded bow.',
       steps: [
         {
           title: 'Prime all six teleporter prongs',
@@ -96,7 +96,7 @@ export const deGuide = {
         },
         {
           title: 'Bring Dempsey’s pod down',
-          detail: 'Press the green Death Ray button after both terminals are solved. The rocket/pod crashes into the courtyard.',
+          detail: 'Press the lit green Death Ray button after both terminals are solved. The rocket/pod crashes into the courtyard.',
         },
         {
           title: 'TAKE THE VRIL GENERATOR',

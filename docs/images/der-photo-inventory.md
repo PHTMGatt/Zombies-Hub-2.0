@@ -19,3 +19,16 @@ The approved masthead uses DE-Header1.webp, the body uses castle-ravine.webp, an
 The Der side entry reuses the downed Panzer frame. Its claw and Plunger video covers use de-panzer-claw-helmet-tunnel-claw-ready.webp and de-plunger-melee-weapon-935-clock.webp. The shield, safe and rocket switches retain their guide and video references.
 
 The photo credit is [COD Zombies Guides](https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache). The bow profiles and Wolf paintings are credited to the [Call of Duty Wiki](https://callofduty.fandom.com/wiki/Wrath_of_the_Ancients). Private activated-dragon references were used for comparison only.
+
+## Der field guide · December 9 private review
+
+All 46 armory originals are retained. The three phase landmarks on Main Quest lead to the original twelve steps. Select a dragon room to inspect its carved head or switch to the credited wide view. The private feeding captures and illustrated castle encounter are excluded.
+
+| Route | What the photograph establishes |
+| --- | --- |
+| Base / Storm | Three unlit mounted heads and the crypt pickup. Each Storm sightline pairs its marked target with the shooting position; a separate still shows the charged result. |
+| Fire / Wolf / Void | Fire pairs the launch circle with a hearth location; the clockwork gives the deciding glyph. Wolf order follows the story, with rooms recorded per run. Void pairs the six pickup landmarks with the collected marks. |
+| Wisps / Gear | All eight objects have the full frame available, including the rear tire. The Panzer photo establishes encounter context only. The DG-4 instructions describe the drop and lever timing separately. |
+| Boss / step details | The ground orb and exposed orange chest are separate frames with different actions. The occupied Double Tap bridge still is a Theatre location reference. |
+
+Independent footage and caption audit: active Der source record, independentArtEditionVerification20261209.fixes. SBZ’s feeding chapter (05:04) replaces the conflicting base-bow clip. The guide leaves the disputed teleporter cost and gondola grenade count unspecified. Public image rights and Bryen’s live design review remain separate from this local comparison.

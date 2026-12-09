@@ -278,3 +278,40 @@
   filter: brightness(1.26);
 }
 .de-opening-atlas .de-dragon-frame img { aspect-ratio: auto; }
+
+/* Phase links use the objects players recognize when they return to a run. */
+.de-opening-links { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem 1.1rem; }
+.de-opening-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.de-room-thumbnail { flex: none; width: clamp(82px, 10vw, 136px); }
+.de-room-thumbnail img { display: block; width: 100%; height: auto; border: 1px solid #69777d; }
+.de-dragon-frame:has(.de-dragon-sight[hidden]) img { filter: brightness(1.2); }
+.de-dragon-opening .de-dragon-frame { transform-origin: center; }
+.de-dragon-opening .de-opening-brief { background: linear-gradient(135deg, #21343e, #111e28 74%); }
+.de-phase-index {
+  display: grid; grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 1px; background: #465660; border: 1px solid #465660; margin-bottom: 1.4rem;
+}
+.de-phase-index a {
+  display: grid; grid-template-columns: minmax(66px, .67fr) minmax(0, 1fr);
+  align-items: center; gap: .75rem; padding-right: .6rem;
+  min-height: 72px; background: #14232c; text-decoration: none;
+}
+.de-phase-index img { width: 100%; height: 84px; object-fit: cover; }
+.de-phase-index strong { display: block; color: #f5e7cf; font: 500 clamp(1rem,1.65vw,1.45rem)/1.16 var(--de-display); }
+.de-phase-index small { display: block; margin-bottom: .24rem; color: #afc2ce; font-size: .76rem; }
+.de-phase-index a:hover strong { text-decoration: underline; text-underline-offset: .18em; }
+.de-mission__phase, #quest-route { scroll-margin-top: calc(var(--de-header-clearance) + 24px); }
+.de-mission__phase .de-mission__heading {
+  padding: clamp(.85rem, 2vw, 1.35rem);
+  border-left: 3px solid #ab956d; background: #1b2b35;
+}
+.de-mission__phase--past .de-mission__heading { border-left-color: #94c1cd; }
+.de-mission__phase--keeper .de-mission__heading { border-left-color: #c39870; }
+@media (max-width: 620px) {
+  .de-phase-index a { grid-template-columns: 1fr; grid-template-rows: 54px 1fr; align-items: start; padding: 0; gap: 0; }
+  .de-phase-index img { height: 54px; }
+  .de-phase-index a > span { padding: .55rem .4rem .7rem; }
+  .de-phase-index strong { font-size: 1rem; }
+  .de-phase-index small { font-size: .71rem; }
+  .de-opening-brief .de-opening-finish { margin-top: .55rem; padding-top: .55rem; }
+}

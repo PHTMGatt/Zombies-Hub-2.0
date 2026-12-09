@@ -3969,7 +3969,8 @@
       "Shoot all six teleporter prongs with the base Wrath of the Ancients until they glow orange/gold."
     ],
     "replacedBy": [
-      "Use uncharged base-bow shots on the teleporter prongs"
+      "Complete an elemental bow upgrade first.",
+      "Use uncharged base-bow shots on all six teleporter prongs"
     ],
     "reason": "The corrected action or landmark must remain available at this route.",
     "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
@@ -4015,5 +4016,131 @@
     ],
     "reason": "The corrected action or landmark must remain available at this route.",
     "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+  },
+  {
+    "layer": "data",
+    "text": "Dragons · 8 single kills each",
+    "reason": "Lead with wake-up, feeding and crumble.",
+    "spec": "docs/sources/der-eisendrache.md, December 9 independent footage check"
+  },
+  {
+    "layer": "data",
+    "text": "Feed the Courtyard dragon: Kill eight zombies one at a time beneath the dragon above the tunnel near Double Tap. Wait for each eating animation before making the next kill.",
+    "reason": "Distinguish the wake-up kill from the feeds and use the actual doorway.",
+    "spec": "docs/sources/der-eisendrache.md, December 9 independent footage check"
+  },
+  {
+    "layer": "data",
+    "text": "Feed the Mission Control dragon: Repeat the eight single-feed kills at the dragon in the fireplace / Mission Control area by Speed Cola.",
+    "reason": "The wake-up kill precedes feeding.",
+    "spec": "docs/sources/der-eisendrache.md, December 9 independent footage check"
+  },
+  {
+    "layer": "data",
+    "text": "https://www.youtube.com/watch?v=NhDv6R5YPEs&t=30s",
+    "reason": "Replace the conflicting feed-count chapter with SBZ at 05:04.",
+    "spec": "docs/sources/der-eisendrache.md, December 9 independent footage check"
+  },
+  {
+    "layer": "data",
+    "text": "First Panzersoldat drop",
+    "reason": "Also explain the verified re-drop.",
+    "spec": "docs/sources/der-eisendrache.md, December 9 independent footage check"
+  },
+  {
+    "layer": "data",
+    "text": "Use the BASE Wrath of the Ancients on the six teleporter prongs. The wisps themselves are shot with an upgraded bow.",
+    "reason": "Include the elemental-upgrade prerequisite and uncharged shots.",
+    "spec": "docs/sources/der-eisendrache.md, December 9 independent footage check"
+  },
+  {
+    "layer": "data",
+    "text": "Bring Dempsey’s pod down: Press the green Death Ray button after both terminals are solved. The rocket/pod crashes into the courtyard.",
+    "reason": "Identify the lit button.",
+    "spec": "docs/sources/der-eisendrache.md, December 9 independent footage check"
+  },
+  {
+    "layer": "data",
+    "text": "The old guide was wrong: you do NOT collect arrows from the dragon throats and you do NOT place three arrows into the Pyramid.",
+    "reason": "Give the direct route to the crypt after the third head crumbles.",
+    "spec": "docs/sources/der-eisendrache.md, December 9 independent footage check"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/base"
+    ],
+    "texts": [
+      "Kill eight zombies one at a time beneath the dragon above the tunnel near Double Tap. Wait for each eating animation before making the next kill.",
+      "Repeat the eight single-feed kills at the dragon in the fireplace / Mission Control area by Speed Cola.",
+      "The old guide was wrong: you do NOT collect arrows from the dragon throats and you do NOT place three arrows into the Pyramid."
+    ],
+    "replacedBy": [
+      "Wake the dragon above the Undercroft doorway",
+      "After the third, go straight to the Family Crypt"
+    ],
+    "reason": "Distinguish the wake-up from the feeds and use the crumble cue.",
+    "spec": "docs/sources/der-eisendrache.md, December 9 independent footage check"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/wolf"
+    ],
+    "texts": [
+      "Interact with the four paintings in this order: King on throne with wolves → King on horseback holding a flag → mountain castle struck by lightning → slain king with his servant mourning him.",
+      "At the Rocket Test site, shoot the red flag high on the mountain to make the wolf skull fall."
+    ],
+    "replacedBy": [
+      "paintings shuffle each game",
+      "shoot the base of the red flag"
+    ],
+    "reason": "Keep story order and identify the actual aim point.",
+    "spec": "docs/sources/der-eisendrache.md, December 9 independent footage check"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/void"
+    ],
+    "texts": [
+      "Match each spoken word to the knight statues / symbols and memorize the translated three-symbol sequence."
+    ],
+    "replacedBy": [
+      "Interact with the knight statues",
+      "Shoot the urn to hear the name again"
+    ],
+    "reason": "Make translation and replay actionable.",
+    "spec": "docs/sources/der-eisendrache.md, December 9 independent footage check"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache"
+    ],
+    "texts": [
+      "Dragons · 8 single kills each",
+      "The old guide was wrong: you do NOT collect arrows from the dragon throats and you do NOT place three arrows into the Pyramid."
+    ],
+    "replacedBy": [
+      "Wake the stone head with a kill beneath it.",
+      "When all three heads crumble"
+    ],
+    "reason": "Replace the count with the observed lifecycle.",
+    "spec": "docs/sources/der-eisendrache.md, December 9 independent footage check"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/wisps"
+    ],
+    "texts": [
+      "If the cycle fails, wait for the next round and prime the teleporter again."
+    ],
+    "replacedBy": [
+      "Listen for the growl next round to retry."
+    ],
+    "reason": "Retry on the growl, without re-priming the prongs.",
+    "spec": "docs/sources/der-eisendrache.md, December 9 independent footage check"
   }
 ]

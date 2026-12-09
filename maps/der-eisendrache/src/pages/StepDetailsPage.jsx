@@ -1,15 +1,21 @@
 import React from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import StepDetails, { stepAnchor } from '../../../../shared/guide/StepDetails';
 import deStepDetails from '../data/stepDetails';
 import FieldPhoto from '../components/FieldPhoto';
 import crypt from '../assets/armory/wrath-of-the-ancients.webp';
 import ritual from '../assets/armory/double-tap-bridge-keeper-location.webp';
+import panzer from '../assets/armory/panzer-ragnarok-part.webp';
+import phone from '../assets/armory/quick-revive-phone-wisp.webp';
+import tire from '../assets/armory/double-tap-car-wisp.webp';
 import chest from '../assets/armory/boss-fight-damage-phase.webp';
 
 const evidence = {
   'base-bow': { src: crypt, alt: 'The Family Crypt between Mission Control and the Undercroft' },
-  'keeper-ritual': { src: ritual, alt: 'The Ghost Keeper beside the bridge at Double Tap' },
+  gear: { src: panzer, alt: 'Encounter reference · a downed Panzersoldat in the snow' },
+  'first-wisps': { src: phone, alt: 'Possible wisp object · phone on the table beside Quick Revive' },
+  'second-wisps': { src: tire, alt: 'Possible wisp object · rear tire beside the Double Tap stairs' },
+  'keeper-ritual': { src: ritual, alt: 'The Keeper beside the Double Tap bridge · Theatre location reference' },
   'keeper-boss': { src: chest, alt: 'The orange damage window in the stunned Keeper’s chest', focus: [51, 43.5, 1.6] },
 };
 
@@ -26,11 +32,6 @@ export default function DeStepDetails() {
   }
   return (
     <div className="de-step-details">
-      <div className="step-details">
-        <h2 className="step-details__title">Before you start</h2>
-        <p>Ranked/online: one upgraded bow per player. Local/offline or unranked: all four bows.</p>
-        <p>Build the Shield / Ragnarok pieces as they become available, and finish your lobby’s bow requirement before the Keeper ritual.</p>
-      </div>
       <label className="de-reference-picker">Quest step
         <select value={stepAnchor(index)} onChange={choose}>
           {deStepDetails.map((item, i) => <option value={stepAnchor(i)} key={item.id}>{i + 1}. {item.title}</option>)}
@@ -42,6 +43,21 @@ export default function DeStepDetails() {
         <FieldPhoto {...photo} caption={photo.alt} />
         <a className="de-photo-credit" href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">Photo · COD Zombies Guides</a>
       </details>}
+      <nav className="de-detail-turn" aria-label="Adjacent quest steps">
+        {[-1, 1].map(offset => {
+          const next = index + offset;
+          if (!deStepDetails[next]) return null;
+          return <Link key={offset} to={{ pathname: location.pathname, search: location.search, hash: stepAnchor(next) }}
+            state={{ ...location.state, inPlaceSelection: false }}>
+            <small>{offset < 0 ? 'Previous step' : 'Next step'}</small>{deStepDetails[next].title}
+          </Link>;
+        })}
+      </nav>
+      <details className="de-lobby-setup">
+        <summary>Before you start</summary>
+        <p>Ranked/online: one upgraded bow per player. Local/offline or unranked: all four bows.</p>
+        <p>Build the Shield / Ragnarok pieces as they become available, and finish your lobby’s bow requirement before the Keeper ritual.</p>
+      </details>
     </div>
   );
 }

@@ -26,7 +26,7 @@ function Dragons() {
     <>
       <header>
         <h3>The three dragons</h3>
-        <p>Feed each head eight zombies, one at a time. Mark it when the stone crumbles.</p>
+        <p>Wake the head with a nearby kill. Feed it one corpse at a time until the stone crumbles, then mark the room.</p>
       </header>
       <div className="de-dragons">
         {dragons.map(({ name, image, clue }, i) => (
@@ -71,7 +71,9 @@ function Bonfires() {
         ))}
       </div>
       <div aria-live="polite" className="de-storm-reference">
-        <p className="de-storm-approach">{shot.line}</p>
+        <div className="de-storm-bearing"><span className="de-label">{shot.post}</span>
+          <p className="de-storm-approach">{shot.line}</p>
+        </div>
         <figure className="de-sightline">
           <img src={shot.image} alt={`The green ring marks the ${shot.target.toLowerCase()} from ${shot.post}.`} width="920" height={shot.height} />
           <figcaption>
@@ -99,7 +101,7 @@ function FirePaths() {
         <h3>Circle to fireplace</h3>
         <p>
           Pick a circle for its launch point. After charging all three, use the one still burning to find your
-          fireplace.
+          fireplace. Check the symbol against the Clock Tower clockwork.
         </p>
       </header>
       <div className="de-fire-choices" aria-label="Ritual circle" role="group">
@@ -109,7 +111,7 @@ function FirePaths() {
           </button>
         ))}
       </div>
-      <div className="de-hearth-match">
+      <div className="de-hearth-match" aria-live="polite">
         <FieldPhoto src={path.ring} alt={`Aerial view of the ${path.circle}`} caption={<>
             <span className="de-label">{path.circle}</span>
             <strong>Launch from the {path.sphere}</strong>
@@ -147,7 +149,7 @@ function Paintings() {
       <header>
         <h3>The Wolf King’s paintings</h3>
         <p>
-          Activate the paintings in numbered order. The rooms shuffle each game. Select a painting to record
+          Activate the paintings in numbered order. The rooms stay fixed. Which painting hangs in each room changes each game. Select a painting to record
           where you found it.
         </p>
       </header>
@@ -171,25 +173,27 @@ function Paintings() {
           </button>
         ))}
       </div>
-      <div className="de-painting-note">
-        <p>
-          <span className="de-label">Painting {index + 1} of 4</span>
-          <strong>{selected.clue}</strong>
-        </p>
-        <ZoomImage src={selected.image} alt={selected.clue} triggerLabel="Inspect painting" />
-        <label>
-          Room found
-          <select
-            aria-label={`Room for ${selected.title}`}
-            value={rooms[index]}
-            onChange={(event) => setRoom(event.target.value)}
-          >
-            <option value="">Select room</option>
-            {paintingRooms.map((room) => (
-              <option key={room}>{room}</option>
-            ))}
-          </select>
-        </label>
+      <div className="de-wolf-reader">
+        <FieldPhoto src={selected.image} alt={selected.clue} className="de-selected-canvas" />
+        <div className="de-painting-note">
+          <p>
+            <span className="de-label">Painting {index + 1} of 4</span>
+            <strong>{selected.clue}</strong>
+          </p>
+          <label>
+            Room found
+            <select
+              aria-label={`Room for ${selected.title}`}
+              value={rooms[index]}
+              onChange={(event) => setRoom(event.target.value)}
+            >
+              <option value="">Select room</option>
+              {paintingRooms.map((room) => (
+                <option key={room}>{room}</option>
+              ))}
+            </select>
+          </label>
+        </div>
       </div>
     </>
   );
@@ -215,21 +219,23 @@ function Skulls() {
             </button>
           ))}
         </div>
-        <FieldPhoto className="de-skull-clue" src={selected.image}
-          alt={`Circled skull pickup at ${selected.name}`} focus={[selected.x, selected.y, 1.55]}
-          caption={<><strong>{selected.name}</strong>{selected.clue}</>} />
-      </div>
-      <div className="de-skull-status">
-        <label>
-          <input
-            type="checkbox"
-            checked={marked[index]}
-            onChange={() => toggle(index)}
-            aria-label={`${selected.name} skull collected`}
-          />
-          Collected here
-        </label>
-        <span aria-live="polite">{count} / 6 collected</span>
+        <div className="de-pickup-view">
+          <FieldPhoto className="de-skull-clue" src={selected.image}
+            alt={`Circled skull pickup at ${selected.name}`} focus={[selected.x, selected.y, 1.55]}
+            caption={<><strong>{selected.name}</strong>{selected.clue}</>} />
+          <div className="de-skull-status">
+            <label>
+              <input
+                type="checkbox"
+                checked={marked[index]}
+                onChange={() => toggle(index)}
+                aria-label={`${selected.name} skull collected`}
+              />
+              Collected here
+            </label>
+            <span aria-live="polite">{count} / 6 collected</span>
+          </div>
+        </div>
       </div>
     </>
   );
@@ -240,7 +246,7 @@ const puzzles = { base: Dragons, storm: Bonfires, fire: FirePaths, wolf: Paintin
 export default function BowRitual({ bow }: { bow: keyof typeof armory }) {
   const Puzzle = puzzles[bow];
   return (
-    <section className={`de-ritual de-ritual--${bow}`} aria-label="Bow puzzle reference">
+    <section id="bow-ritual" className={`de-ritual de-ritual--${bow}`} aria-label="Bow puzzle reference">
       <Puzzle />
       {bow === 'wolf' && <a className="de-photo-credit" href="https://callofduty.fandom.com/wiki/Wrath_of_the_Ancients/Kreeholo_lu_Kreemasaleet" target="_blank" rel="noreferrer">Paintings · Call of Duty Wiki</a>}
       {bow !== 'storm' && bow !== 'wolf' && <a className="de-photo-credit" href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">Bow references · COD Zombies Guides</a>}

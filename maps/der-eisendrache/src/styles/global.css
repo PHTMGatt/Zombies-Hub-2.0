@@ -349,3 +349,12 @@
   font-size: 1rem;
   line-height: 1.5;
 }
+
+.de-module .de-step-details { max-width: 950px; background: #101d27; }
+.de-step-details .de-reference-picker { margin-top: 0; border-top: 2px solid #ad986e; }
+.de-detail-turn { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; border-block: 1px solid var(--de-line); }
+.de-detail-turn a { flex: 1 1 11rem; padding: .7rem .2rem; min-height: 50px; font: 500 1.05rem/1.3 var(--de-display); }
+.de-detail-turn small { display: block; color: var(--de-text); font: .78rem/1.5 system-ui,sans-serif; }
+.de-lobby-setup { margin-top: 1.1rem; color: var(--de-text); }
+.de-lobby-setup summary { min-height: 44px; padding-block: .65rem; cursor: pointer; color: var(--de-ice); }
+.de-lobby-setup p { max-width: 65ch; margin-block: .3rem; line-height: 1.5; }

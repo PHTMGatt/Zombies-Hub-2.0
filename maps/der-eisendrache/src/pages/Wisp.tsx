@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import React from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import FieldPhoto from '../components/FieldPhoto';
 import SafeCodeNote from '../components/SafeCodeNote';
 import quickRevive from '../assets/armory/quick-revive-phone-wisp.webp';
@@ -14,70 +14,79 @@ import '../styles/pages/Wisp.css';
 
 const locations = [
   {
-    area: 'Spawn / Quick Revive', target: 'Phone',
+    id: 'quick-revive-phone', area: 'Spawn / Quick Revive', target: 'Phone',
     object: 'Look on the red table to the left of Quick Revive. The green ring marks the phone.',
     photo: quickRevive, focus: [38.7, 58, 1.8], width: 540, height: 317,
   },
   {
-    area: 'Spawn → Double Tap', target: 'Back tire',
+    id: 'rear-tire', area: 'Spawn → Double Tap', target: 'Back tire',
     object: 'The back tire of the wrecked car on the way to Double Tap.',
     photo: wheel, focus: [54.1, 50, 1.65], width: 1837, height: 1080,
   },
   {
-    area: 'Above Double Tap', target: 'Cabinet',
+    id: 'cabinet', area: 'Above Double Tap', target: 'Cabinet',
     object: 'Cabinet / box in the room above Double Tap.',
     photo: box, focus: [51.2, 44.3, 1.65], width: 540, height: 316,
   },
   {
-    area: 'Samantha / Richtofen Rooms', target: 'Globe',
+    id: 'globe', area: 'Samantha / Richtofen Rooms', target: 'Globe',
     object: 'Globe in the bedroom / study area past Samantha’s room.',
     photo: globe, focus: [50.4, 49.4, 1.75], width: 540, height: 318,
   },
   {
-    area: 'Power Room', target: 'Phone',
+    id: 'power-phone', area: 'Power Room', target: 'Phone',
     object: 'Phone in the Power Switch room.',
     photo: power, focus: [53.7, 50, 1.75], width: 540, height: 317,
   },
   {
-    area: 'Mission Control', target: 'Clock',
+    id: 'church-clock', area: 'Mission Control', target: 'Clock',
     object: 'Clock above / near the dragon in Mission Control.',
     photo: clock, focus: [52.5, 36.5, 1.6], width: 640, height: 377,
   },
   {
-    area: 'Lower Mission Control', target: 'Radio',
+    id: 'radio', area: 'Lower Mission Control', target: 'Radio',
     object: 'Radio / machinery object on the lower floor of Mission Control.',
     photo: radio, focus: [53, 49, 1.75], width: 540, height: 317,
   },
   {
-    area: 'Courtyard / Clock Tower Route', target: 'Clock',
+    id: 'bridge-clock', area: 'Courtyard / Clock Tower Route', target: 'Clock',
     object: 'Clock on the upstairs route out of the courtyard toward the Clock Tower.',
     photo: bridge, focus: [53.9, 46.8, 1.65], width: 540, height: 318,
   },
 ];
 
 export default function Wisp() {
-  const [selected, setSelected] = useState(0);
-  const spot = locations[selected];
-  const { pathname, search } = useLocation();
-  const secondTrip = new URLSearchParams(search).get('from') === 'second-wisps';
+  const { pathname, search, hash, state } = useLocation();
+  const navigate = useNavigate();
+  const params = new URLSearchParams(search);
+  const spot = locations.find(location => location.id === params.get('spot')) ?? locations[0];
+  const secondTrip = params.get('from') === 'second-wisps';
+  function selectSpot(id: string) {
+    const next = new URLSearchParams(search);
+    next.set('spot', id);
+    navigate({ pathname, search: next.toString(), hash }, {
+      replace: true, preventScrollReset: true, state: { ...state, inPlaceSelection: true },
+    });
+  }
   return (
     <div className="de-wisp-page">
       <div className="de-wisp-hunt">
         <header className="de-wisp-cue de-section-head">
           <span className="de-caption">Teleporter Puzzle · 4 hits per cycle</span>
           <h2>Wisp Cycles</h2>
+          <div className="de-wisp-trip-links" role="group" aria-label="Lab visits">
+            <Link to={{ pathname, search, hash: '#first-lab-visit' }}>First trip · safe code</Link>
+            <Link to={{ pathname, search, hash: '#second-lab-visit' }}>Second trip · Keeper Stone</Link>
+          </div>
           <p className="de-wisp-action"><strong>Look for sparks.</strong> Use an upgraded bow to shoot the active wisp object.</p>
           <p>Each hit resets the roughly two-minute timer. An object cannot repeat within one cycle.</p>
-          <aside className="de-wisp-warning" aria-label="Cycle recovery">
-            <strong>Missed the cycle?</strong>
-            <p>Listen for the growl next round to retry. A wrong hit, a nearby Widow’s Wine grenade or ending the round can break the cycle.</p>
-          </aside>
+
         </header>
         <section className="de-wisp-atlas" aria-labelledby="de-wisp-objects">
           <h3 id="de-wisp-objects"><label htmlFor="de-wisp-location">8 Possible Wisp Objects</label></h3>
-          <select id="de-wisp-location" value={selected} onChange={event => setSelected(Number(event.target.value))}>
-            {locations.map(({ area, target }, index) => (
-              <option key={area} value={index}>{target} · {area}</option>
+          <select id="de-wisp-location" value={spot.id} onChange={event => selectSpot(event.target.value)}>
+            {locations.map(({ id, area, target }) => (
+              <option key={id} value={id}>{target} · {area}</option>
             ))}
           </select>
           <div className="de-wisp-plate" aria-live="polite">
@@ -85,6 +94,10 @@ export default function Wisp() {
               alt={spot.photo === wheel ? 'Rear tire circled in green on the wrecked car beside the Double Tap stairs' : `${spot.target} circled in green at ${spot.area}`}
               caption={<><strong>{spot.area}</strong><span>{spot.object}</span></>} />
           </div>
+          <aside className="de-wisp-warning" aria-label="Cycle recovery">
+            <strong>Missed the cycle?</strong>
+            <p>Listen for the growl next round to retry. A wrong hit, a nearby Widow’s Wine grenade or ending the round can break the cycle.</p>
+          </aside>
           <div className="de-wisp-sources">
             <a href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">Photo · COD Zombies Guides</a>
             <a href="https://www.youtube.com/watch?v=YiHpYaKzxjg&t=48s" target="_blank" rel="noreferrer">All eight locations · SBZ vSylent</a>
@@ -93,7 +106,7 @@ export default function Wisp() {
         <section className="de-wisp-sequence" aria-labelledby="de-cycle-title">
           <h3 id="de-cycle-title">How the Cycle Works</h3>
           <ol>
-            <li><strong>{secondTrip ? 'Wait for the next-round growl.' : 'Prime the teleporter.'}</strong> {secondTrip ? 'Start the next four-wisp hunt with an upgraded bow.' : 'Use uncharged base-bow shots on the teleporter prongs until they glow orange/gold.'}</li>
+            <li><strong>{secondTrip ? 'Wait for the next-round growl.' : 'Prime the teleporter.'}</strong> {secondTrip ? 'Start the next four-wisp hunt with an upgraded bow.' : 'Complete an elemental bow upgrade first. Use uncharged base-bow shots on all six teleporter prongs until they glow orange/gold.'}</li>
             <li><strong>Follow the growl.</strong> The wisp moves after every hit. Find four total before the timer expires.</li>
             <li><strong>Travel together.</strong> After the fourth hit, the teleporter turns purple. Send the team through together.</li>
           </ol>

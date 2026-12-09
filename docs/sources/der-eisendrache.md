@@ -52,7 +52,7 @@ The raw folder also holds `wiki-keeper-protector.txt`, fetched by mistake (a Rev
 
 ### Wrath of the Ancients (base bow)
 - Three dragon heads: Courtyard above the tunnel near Double Tap; Mission Control (church) above the fireplace by Speed Cola; Undercroft pyramid room across from the workbench. [S3 §How To Get The Bow] [S17 04:57]
-- Each dragon eats 8 zombies, one corpse at a time; the first kill wakes it. [S3 §How To Get The Bow] [S17 05:04] [S16 00:04]
+- SBZ counts one wake-up kill and seven feeds. Lexify counts eight kills total. Finish when the head crumbles. [S3 §How To Get The Bow] [S17 05:04] [S16 00:04]
 - When all three crumble, take the bow from the room above the Undercroft with the resting knight (Family Crypt / Knight's Tomb). [S3 §How To Get The Bow] [S9 00:41]
 - Losing it to a bleed-out: take it again from the same spot. [S3 §Overview]
 
@@ -91,7 +91,7 @@ The raw folder also holds `wiki-keeper-protector.txt`, fetched by mistake (a Rev
 - Each solved terminal lights one coil orb. [S1 §Step 5: Sabotage] [S9 09:05]
 
 ### Step 5 Sabotage
-- Hit the green button (lit once both orbs glow) at the rear of the Death Ray; a rocket knocks the Clock Tower bell off and Dempsey's pod lands in the Upper Courtyard behind an electric barrier. [S1 §Step 5: Sabotage] [S9 09:39] [S17 16:12]
+- Hit the green button (lit once both orbs glow) on the Death Ray; a rocket knocks the Clock Tower bell off and Dempsey's pod lands in the Upper Courtyard behind an electric barrier. [S1 §Step 5: Sabotage] [S9 09:39] [S17 16:12]
 - Pick up the Vril Generator in the snow by the rocket debris (not at the pod). No prompt, no HUD icon. [S1 §Step 5: Sabotage] [S9 10:19]
 
 ### Step 6 Keeper Stone and ghost Keeper
@@ -211,15 +211,15 @@ The raw folder also holds `wiki-keeper-protector.txt`, fetched by mistake (a Rev
 - Fireplace shots: four or fewer [S5 §How to Obtain] [S13 05:20] vs four to five [S17 08:18].
 - Void urn room: Trophy Room [S7 §How to Obtain] vs above Mule Kick [S15 00:29] vs under the Clock Tower [S17 09:01] (likely one room named three ways).
 - Wolf third painting: castle with lightning [S6 §How to Obtain] [S14 01:01] vs battlefield [S16 02:16] vs dark aftermath [S17 10:28].
-- Second gondola: two grenades [S17 02:45]; apps/hub/src/data/sideEE/DE.js:61 says one grenade at the departing gondola.
+- Second gondola: two grenades [S17 02:45]; the side-quest photo guide says one. The December 9 candidate describes the departing car and fifth fuse without specifying a grenade count.
 
 ## Missing from the guide
-- deGuide.ts:46 / stepDetails.js:165 say "six prongs"; no source here gives a count. Sources do say use uncharged shots. [S1 §Step 1: Shooting the Beacons] [S17 11:34] **Applied 2026-12-07** (uncharged shots; the prong count is unsupported, not shown wrong, so it stays).
+- deGuide.ts:46 / stepDetails.js:165 say "six prongs"; the credited six-target locator confirms the count (S21, Step 1). Sources do say use uncharged shots. [S1 §Step 1: Shooting the Beacons] [S17 11:34] **Applied 2026-12-07** (uncharged shots). Six positions independently checked December 9.
 - deGuide.ts:50: the wisp fail rules (empty object, round end, Widow's Wine, base bow) and the per-wisp timer are missing. [S17 11:40] [S17 11:51] [S17 14:22] **Applied 2026-12-07.**
 - The Boss guide repeats the stun and chest damage until the Keeper falls. A Keeper phase may take several stuns. [S1 §Phase 1] [S9 17:09]
 - Ragnarok must be picked up after each plant to recharge: not in deGuide.ts:184-215. [S9 18:00] **Applied 2026-12-07.**
 - DE.js:24 says part 2 can float above spawn; sources put both spots above the Bastion. [S8 §Part Locations (Der Eisendrache)] [S17 00:52] **Applied 2026-12-07.**
-- DE.js:28 "Part 2 despawns" has no source here; the wiki instead says a lost Panzer part drops again from the next Panzer. [S8 §Part Locations (Der Eisendrache)] **Applied 2026-12-07** (re-drop, with [S17 01:02] from Ragnarok DG-4 above); "Part 2 despawns" is unsupported, not shown wrong, so it stays.
+- DE.js:28 "Part 2 despawns" has no source here; the wiki instead says a lost Panzer part drops again from the next Panzer. [S8 §Part Locations (Der Eisendrache)] **Applied 2026-12-07** (re-drop, with [S17 01:02] from Ragnarok DG-4 above); the unsupported second-piece despawn claim was removed in the December 9 field guide.
 - bowGuides.ts:77 (Wolf flag): wiki says hit the base of the flag, not the cloth. [S6 §How to Obtain] Not applied: one source only (the wiki).
 - bowGuides.ts:80 (Wolf wall shot): it may take several hits; Lexify needs two shots in one airborne pass. [S6 §How to Obtain] [S16 03:19] **Applied 2026-12-07.**
 - bowGuides.ts:79 (Wolf dig spots): no locations or kill count (about 10). [S6 §How to Obtain] [S14 03:20] **Applied 2026-12-07.**
