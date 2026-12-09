@@ -1,3 +1,4 @@
+import { bowLobbyRule } from '../data/bowReferences';
 import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import StepDetails, { stepAnchor } from '../../../../shared/guide/StepDetails';
@@ -55,7 +56,7 @@ export default function DeStepDetails() {
       </nav>
       <details className="de-lobby-setup">
         <summary>Before you start</summary>
-        <p>Ranked/online: one upgraded bow per player. Local/offline or unranked: all four bows.</p>
+        <p>{bowLobbyRule}</p>
         <p>Build the Shield / Ragnarok pieces as they become available, and finish your lobby’s bow requirement before the Keeper ritual.</p>
       </details>
     </div>

@@ -3,6 +3,7 @@
  * short line, small links. Warnings, how-to lines, task lines and reference lists moved to the Step details tab
  * (stepDetails.js, section #step-N). Facts come from deGuide.ts, bowGuides.ts and the bow, wisp, gear and boss pages. Per-game state (the safe code note), the bow routes and the video links live on the Step details tab.
  */
+import { bowLobbyRule } from './bowReferences';
 const BASE = '/maps/der-eisendrache';
 const DETAILS = `${BASE}/step-details`;
 
@@ -16,7 +17,7 @@ const deGuideSteps = [
   {
     id: 'upgrade-bow',
     title: 'Upgrade your bow',
-    goal: 'Ranked / online: one upgraded bow per player. Local / offline or unranked: all four bows.',
+    goal: bowLobbyRule,
     links: [{ to: DETAILS, section: 'step-2', label: 'Step details' }],
   },
   {

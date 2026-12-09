@@ -7,7 +7,7 @@ import React from 'react';
 import SafeCodeNote from '../components/SafeCodeNote';
 import { deGuide } from './deGuide';
 import { bowGuides } from './bowGuides';
-import { altarRule, fireCircles, wolfPaintings } from './bowReferences';
+import { altarRule, bowLobbyRule, fireCircles, wolfPaintings } from './bowReferences';
 
 /*
  * My Brother's Keeper as guide steps. Facts come from the existing Der Eisendrache data (deGuide.ts
@@ -64,7 +64,7 @@ const deGuideSteps = [
   {
     id: 'upgrade-bow',
     title: 'Upgrade your bow',
-    goal: 'Ranked / online: one upgraded bow per player. Local / offline or unranked: all four bows.',
+    goal: bowLobbyRule,
     refs: [
       {
         type: 'tabs',

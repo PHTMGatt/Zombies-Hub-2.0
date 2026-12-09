@@ -1,3 +1,5 @@
+export const bowLobbyRule = 'Ranked games: one upgraded bow per player (solo: one). Local/offline and unranked games: all four.';
+
 // The circle-to-sphere and fireplace pairings are shared with the full quest instructions.
 export const fireCircles = [
   { circle: 'Death Ray circle', sphere: 'Courtyard sphere', fireplace: 'Church fireplace' },

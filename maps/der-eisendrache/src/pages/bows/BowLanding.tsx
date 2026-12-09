@@ -1,3 +1,4 @@
+import { bowLobbyRule } from '../../data/bowReferences';
 import React from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import BowRack from '../../components/BowRack';
@@ -14,8 +15,7 @@ export default function BowLanding() {
           <span className="de-caption">Wrath of the Ancients</span>
           <h2>Choose Your Bow</h2>
           <p className="de-lobby-rule">
-            <strong>Quest rule:</strong> ranked/online needs one upgraded bow per player (solo one).
-            Local/offline or unranked private games require all four bows.
+            <strong>Quest rule:</strong> {bowLobbyRule}
           </p>
         </div>
         <Link className="bow-choice-card de-base-reference" to={stepLinkHref({ to: '/maps/der-eisendrache/bows/base' }, from)}>

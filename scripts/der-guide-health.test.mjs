@@ -6,14 +6,21 @@ import { resolve } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 const read = path => readFileSync(resolve(root, path), 'utf8');
 
-test('Der rendered setup guidance explicitly warns local/offline or unranked games require all four bows', () => {
-  const landing = read('maps/der-eisendrache/src/pages/bows/BowLanding.tsx');
-  // The upgrade-bow step's line holds this warning; the flat main guide renders it (2026-11-16).
-  const home = read('maps/der-eisendrache/src/data/deGuideSteps.jsx');
-  for (const source of [landing, home]) {
-    assert.match(source, /(local|offline)/i);
-    assert.match(source, /unranked/i);
-    assert.match(source, /all four bows/i);
+test('Der uses the ranked lobby requirement on all six guide surfaces', () => {
+  const pages = {
+    'pages/bows/BowLanding.tsx': '<strong>Quest rule:</strong> {bowLobbyRule}',
+    'pages/Home.tsx': '<strong>Upgraded bows</strong> {bowLobbyRule}',
+    'pages/StepDetailsPage.jsx': '<p>{bowLobbyRule}</p>',
+    'data/deGuideSteps.jsx': 'goal: bowLobbyRule',
+    'data/stepDetails.js': 'goal: bowLobbyRule',
+    'data/deGuide.ts': '    bowLobbyRule,',
+  };
+  const rule = read('maps/der-eisendrache/src/data/bowReferences.ts');
+  assert.ok(rule.includes('Ranked games: one upgraded bow per player (solo: one). Local/offline and unranked games: all four.'));
+  for (const [file, usage] of Object.entries(pages)) {
+    const source = read('maps/der-eisendrache/src/' + file);
+    assert.ok(source.includes(usage), file);
+    assert.doesNotMatch(source, /ranked\s*\/\s*online/i, file);
   }
 });
 

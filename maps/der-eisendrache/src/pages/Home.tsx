@@ -1,3 +1,4 @@
+import { bowLobbyRule } from '../data/bowReferences';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import FlatGuide from '../../../../shared/guide/FlatGuide';
@@ -60,7 +61,7 @@ export default function Home() {
             </div>
             {phase.key === 'weapons' && (
               <div className="de-bow-issue">
-                <p><strong>Upgraded bows</strong> Ranked online · one per player <span> / </span> Local/offline or unranked · all four bows</p>
+                <p><strong>Upgraded bows</strong> {bowLobbyRule}</p>
                 <BowRack from="upgrade-bow" />
               </div>
             )}

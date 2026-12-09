@@ -443,8 +443,7 @@
       "Precision"
     ],
     "replacedBy": [
-      "one upgraded bow per player",
-      "require all four bows",
+      "Ranked games: one upgraded bow per player (solo: one). Local/offline and unranked games: all four.",
       "Storm Bow",
       "Fire Bow",
       "Wolf Bow",
@@ -4142,5 +4141,39 @@
     ],
     "reason": "Retry on the growl, without re-priming the prongs.",
     "spec": "docs/sources/der-eisendrache.md, December 9 independent footage check"
+  },
+  {
+    "layer": "data",
+    "text": "Ranked / online: one upgraded bow per player. Local / offline or unranked: all four bows.",
+    "reason": "Ranked status determines the per-player rule. Online unranked and local games require all four upgrades.",
+    "spec": "docs/sources/der-eisendrache.md [S1 Prerequisites; S10 02:56] and DevOps lobby-rule verification on 88738946"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache"
+    ],
+    "texts": [
+      "Ranked/online: one upgraded bow per player. Local/offline or unranked: all four bows."
+    ],
+    "replacedBy": [
+      "Ranked games: one upgraded bow per player (solo: one). Local/offline and unranked games: all four."
+    ],
+    "reason": "Ranked status determines the per-player rule. Online unranked and local games require all four upgrades.",
+    "spec": "docs/sources/der-eisendrache.md [S1 Prerequisites; S10 02:56] and DevOps lobby-rule verification on 88738946"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows"
+    ],
+    "texts": [
+      "ranked/online needs one upgraded bow per player (solo one). Local/offline or unranked private games require all four bows."
+    ],
+    "replacedBy": [
+      "Ranked games: one upgraded bow per player (solo: one). Local/offline and unranked games: all four."
+    ],
+    "reason": "Ranked status determines the per-player rule. Online unranked and local games require all four upgrades.",
+    "spec": "docs/sources/der-eisendrache.md [S1 Prerequisites; S10 02:56] and DevOps lobby-rule verification on 88738946"
   }
 ]

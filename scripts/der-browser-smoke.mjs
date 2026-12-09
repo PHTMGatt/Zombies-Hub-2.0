@@ -55,9 +55,7 @@ try {
     assert.match(await page.locator('body').innerText(), /My Brother’s Keeper/, 'the Easter Egg name is still on the page');
     assert.equal(errors.length, 0, `${mainRoute} page errors: ${errors.join('; ')}`);
     const mainText = await page.locator('.de-home-page').innerText();
-    assert.match(mainText, /local\s*\/\s*offline/i);
-    assert.match(mainText, /unranked/i);
-    assert.match(mainText, /all four bows/i);
+    assert.ok(mainText.includes('Ranked games: one upgraded bow per player (solo: one). Local/offline and unranked games: all four.'));
     await assertHeaderArtLoaded(page, mainRoute);
     assert.equal(await page.locator('.de-nav').count(), 1, 'Der Eisendrache keeps one map-level navigation row');
     assert.equal(await page.locator('.de-quick-links').count(), 0, 'Der Eisendrache duplicate bottom navigation stays removed');
@@ -91,8 +89,7 @@ try {
     await page.getByRole('heading', { name: 'Choose Your Bow', level: 2 }).waitFor();
     assert.equal(await page.locator('.bow-choice-card').count(), 5, 'Der bow landing keeps base + four upgrade cards');
     const bowLandingText = await page.locator('.bow-landing').innerText();
-    assert.match(bowLandingText, /local\s*\/\s*offline/i);
-    assert.match(bowLandingText, /all four bows/i);
+    assert.ok(bowLandingText.includes('Ranked games: one upgraded bow per player (solo: one). Local/offline and unranked games: all four.'));
     assert.equal(errors.length, 0, `${bowsRoute} page errors: ${errors.join('; ')}`);
     await assertNoHorizontalOverflow(page, bowsRoute);
     results.push({ width, route: bowsRoute, passed: true });
