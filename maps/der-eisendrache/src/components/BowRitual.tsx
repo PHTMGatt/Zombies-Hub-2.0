@@ -57,7 +57,7 @@ function Bonfires() {
     <>
       <header>
         <h3>Bonfire sightlines</h3>
-        <p>Choose where you’re standing. The green ring marks the distant bonfire.</p>
+        <p>Light the three bonfires in any order. Choose your position to see the distant target.</p>
       </header>
       <div className="de-shot-positions" aria-label="Shooting position" role="group">
         {bonfires.map(({ post }, i) => (
@@ -66,17 +66,21 @@ function Bonfires() {
           </button>
         ))}
       </div>
-      <figure className="de-sightline">
-        <img src={shot.image} alt={`Sightline from ${shot.post} to the ${shot.target.toLowerCase()}`} />
-        <figcaption>
-          <strong>{shot.target}</strong>
-          <span>{shot.line}</span>
-        </figcaption>
-      </figure>
-      <p className="de-urn-location">
-        <strong>Nearest urn</strong>
-        {shot.urn}
-      </p>
+      <div aria-live="polite" className="de-storm-reference">
+        <p className="de-storm-approach">{shot.line}</p>
+        <figure className="de-sightline">
+          <img src={shot.image} alt={`The green ring marks the ${shot.target.toLowerCase()} from ${shot.post}.`} width="920" height={shot.height} />
+          <figcaption>
+            <span className="de-target-detail" aria-hidden="true">
+              <img src={shot.image} alt="" style={{ transform: `translate(-${shot.centerX}%, -${shot.centerY}%)` }} />
+            </span>
+            <div><span className="de-label">Bonfire detail</span><strong>{shot.target}</strong></div>
+          </figcaption>
+        </figure>
+        <p className="de-urn-location"><strong>Nearest urn</strong>{shot.urn}</p>
+      </div>
+      <p className="de-storm-note">On the return shot, draw beside a full urn to electrify the arrow, then hit the bonfire again.</p>
+      <a className="de-text-link" href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">Gameplay photos · COD Zombies Guides</a>
     </>
   );
 }

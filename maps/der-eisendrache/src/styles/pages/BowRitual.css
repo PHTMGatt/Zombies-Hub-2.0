@@ -86,7 +86,6 @@
 }
 .de-dragons strong,
 .de-hearth-match strong,
-.de-sightline figcaption strong,
 .de-skull-clue strong,
 .de-painting-note p strong {
   display: block;
@@ -127,17 +126,28 @@
   color: #e1f2ff;
   background: #223443;
 }
-.de-sightline img,
 .de-skull-clue img {
   width: 100%;
   height: auto;
   display: block;
 }
-.de-sightline figcaption {
-  display: grid;
-  gap: 0.3rem;
-  padding: 0.65rem 0 0;
+.de-ritual .de-storm-approach { margin: .3rem 0 .7rem; color: var(--de-paper); font-weight: 600; }
+.de-sightline > img { display: block; width: 100%; height: auto; }
+.de-ritual .de-sightline figcaption {
+  display: flex; align-items: center; gap: 1rem; padding: .6rem;
+  background: #1a2a34; border-bottom: 1px solid #4c626f;
 }
+.de-target-detail {
+  display: block; position: relative; overflow: hidden; flex: none;
+  width: clamp(80px, 8.5vw, 116px); aspect-ratio: 1.4; border: 1px solid #6e8592;
+}
+.de-target-detail img {
+  display: block; position: absolute; left: 50%; top: 50%;
+  width: 1200%; max-width: none; height: auto;
+}
+.de-sightline figcaption strong { color: #e5f3ff; font: 500 1.35rem/1.2 var(--de-display); }
+.de-ritual .de-storm-note { margin: .4rem 0 0; color: var(--de-text); }
+
 .de-urn-location {
   display: flex;
   flex-wrap: wrap;

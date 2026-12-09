@@ -29,23 +29,24 @@ export const dragons = [
   { image: pyramidDragon, name: 'Undercroft', clue: 'Across from the workbench in the pyramid room.', frame: { x: 53.1, y: 43.2, width: 8.6, height: 23.6 } },
 ];
 
+// Percent coordinates center the detail view on the green ring in the credited room frame.
 export const bonfires = [
   {
-    image: tower,
+    image: tower, height: 541, centerX: 53.4, centerY: 50,
     post: 'Clock Tower',
     target: 'Castle rampart',
     line: 'Look left from outside the Clock Tower toward the turret.',
     urn: 'Under the Clock Tower stairs.',
   },
   {
-    image: krm,
+    image: krm, height: 542, centerX: 52.2, centerY: 49.9,
     post: 'Double Tap',
     target: 'Mountain ridge',
     line: 'Stand at the KRM wall buy. Aim over the parapet at the distant ridge.',
     urn: 'At the workbench above Double Tap.',
   },
   {
-    image: rocket,
+    image: rocket, height: 544, centerX: 52.6, centerY: 48.5,
     post: 'Rocket Test',
     target: 'Rock face',
     line: 'From the rocket platform, look to the right of the rocket at the snowy cliff.',
