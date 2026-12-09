@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { FiCheck, FiRotateCcw } from 'react-icons/fi';
-import ZoomImage from '../../../../shared/ui/ZoomImage';
+import ZoomImage from '../components/ZoomImage';
 import RouteTabs from '../components/RouteTabs';
 import useRunList from '../components/useRunList';
 import { gorodChallenges, gorodTrophies } from '../data/gorodRun';
@@ -77,15 +77,26 @@ function TrophyBoard() {
   </>;
 }
 
-function ChallengeBoard() {
-  const [current, setCurrent] = useState(() => {
+function ChallengeBoard({ requested }) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [saved, setSaved] = useState(() => {
     try { return Math.max(0, challengeNames.indexOf(window.sessionStorage.getItem('zh-gorod-lit-challenge'))); }
     catch { return 0; }
   });
+  const current = requested >= 0 ? requested : saved;
+  useEffect(() => {
+    if (requested < 0 || location.hash === '#trophy-list') return;
+    setSaved(requested);
+    try { window.sessionStorage.setItem('zh-gorod-lit-challenge', challengeNames[requested]); }
+    catch { /* Keep the current challenge in memory when storage is unavailable. */ }
+  }, [requested, location.hash]);
+
   function selectChallenge(index) {
-    setCurrent(index);
-    try { window.sessionStorage.setItem('zh-gorod-lit-challenge', challengeNames[index]); }
-    catch { /* The monitor also works without storage. */ }
+    const params = new URLSearchParams(location.search);
+    params.set('challenge', gorodChallenges[index].id);
+    navigate({ pathname: location.pathname, search: params.toString(), hash: 'challenge-list' },
+      { replace: true, preventScrollReset: true, state: { ...location.state, inPlaceSelection: true } });
   }
   const [done, save] = useRunList('zh-gorod-challenges', challengeNames);
   const item = gorodChallenges[current];
@@ -104,7 +115,7 @@ function ChallengeBoard() {
         <p>{item.objective}</p>
         {current === 1 && <BombRecorder />}
         <ZoomImage key={item.title} className="gk-figure" src={image} alt={alt} width={850} height={500} />
-        <ul>{item.rules.map(rule => <li key={rule}>{rule.replace(/^[^:]+: /, '')}</li>)}</ul>
+        <ul>{item.rules.map(rule => <li key={rule}>{rule}</li>)}</ul>
         {current < 5 && current !== 1 && <p className="gk-task-tip">{item.tip}</p>}
         <button type="button" className="gk-action" aria-pressed={complete} onClick={() => save(complete ? done.filter(name => name !== item.title) : [...done,item.title])}>
           {complete && <FiCheck aria-hidden="true" />}{complete ? 'Challenge complete' : 'Mark challenge complete'}</button>
@@ -115,9 +126,11 @@ function ChallengeBoard() {
 
 export default function TrophyChallenges() {
   const { search } = useLocation();
-  const fallback = new URLSearchParams(search).get('from') === 'challenges' ? 1 : 0;
+  const params = new URLSearchParams(search);
+  const requested = gorodChallenges.findIndex(task => task.id === params.get('challenge'));
+  const fallback = requested >= 0 || params.get('from') === 'challenges' ? 1 : 0;
   return <div className="gorod-trophies-page gk-paper">
     <header className="gk-sheet-head"><p className="gk-label">Dragon Command · Steps 07–08</p><h2 className="zh-guide-title">Trophies + S.O.P.H.I.A. Challenges</h2></header>
-    <RouteTabs tabs={views} label="Gorod Krovi reference type" fallback={fallback}><TrophyBoard /><ChallengeBoard /></RouteTabs>
+    <RouteTabs tabs={views} label="Gorod Krovi reference type" fallback={fallback}><TrophyBoard /><ChallengeBoard requested={requested} /></RouteTabs>
   </div>;
 }

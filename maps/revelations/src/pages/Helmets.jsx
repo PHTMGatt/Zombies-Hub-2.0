@@ -2,17 +2,17 @@ import React from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { IoChevronDown, IoOpenOutline, IoShieldHalfOutline } from 'react-icons/io5';
 import helmets, { helmetRules } from '../data/helmets';
-import al from '../assets/helmets/als-hat.webp';
-import wolf from '../assets/helmets/dire-wolf.webp';
-import siegfried from '../assets/helmets/siegfried.webp';
-import margwa from '../assets/helmets/margwa.webp';
-import fury from '../assets/helmets/fury.webp';
-import keeper from '../assets/helmets/keeper-skull.webp';
-import king from '../assets/helmets/king.jpg';
-import apothicon from '../assets/helmets/apothicon.webp';
+import al from '../assets/mannequins/als-hat.webp';
+import wolf from '../assets/mannequins/dire-wolf.webp';
+import siegfried from '../assets/mannequins/siegfried.webp';
+import margwa from '../assets/mannequins/margwa.webp';
+import fury from '../assets/mannequins/fury.webp';
+import keeper from '../assets/mannequins/keeper-skull.webp';
+import king from '../assets/mannequins/king.webp';
+import apothicon from '../assets/mannequins/apothicon.webp';
 import '../styles/Helmets.css';
 
-// Short shelf labels accompany the original in-game photographs.
+// The navigator and selected exhibit use the same mannequin portrait.
 const portraits = {
   'als-hat': [al, 'Al’s Hat'],
   'dire-wolf': [wolf, 'Dire Wolf'],
@@ -23,14 +23,14 @@ const portraits = {
   king: [king, 'King'],
   apothicon: [apothicon, 'God Mask'],
 };
-const imageCredit = 'https://zfrr.me/hub/revelations-hats-and-trials/';
-const kingCredit = 'https://www.youtube.com/watch?v=SzuDfrqBiLk';
+const photoReference = 'https://zfrr.me/hub/revelations-hats-and-trials/';
+const kingReference = 'https://www.youtube.com/watch?v=SzuDfrqBiLk';
 const research = 'https://github.com/PHTMGatt/Zombies-Hub-2.0/blob/d26a72606d21dc88a040a85d34b07335870cfbaa/docs/sources/revelations.md#hats-and-helmets';
 
 function MaskKills({ text }) {
   const [condition, counts] = text.split(': ');
   return <>{condition}
-    <ul className="rev-mask-kills" aria-label="Kills during the mist">
+    <ul className="rev-mask-kills" aria-label="PC script counters during green mist">
       {counts.replace(/\.$/, '').split(', ').map(entry => {
         const space = entry.indexOf(' ');
         return <li key={entry}><strong>{entry.slice(0, space)}</strong> {entry.slice(space + 1)}</li>;
@@ -51,7 +51,7 @@ function HelmetSteps({ steps, id }) {
   return (
     <ol className="rev-helmet-steps">
       {route.map(({ text, rooms }) => (
-        <li key={text}><div>{id === 'apothicon' && text.startsWith('Standing in the acid during the mist, kill: ')
+        <li key={text}><div>{id === 'apothicon' && text.startsWith('PC script counters: ')
           ? <MaskKills text={text} /> : text}
           {rooms.length > 0 && <ul className="rev-urns">{rooms.map(room => <li key={room}>{room}</li>)}</ul>}
         </div></li>
@@ -70,16 +70,16 @@ export default function Helmets() {
   return (
     <section className="rev-page rev-helmets-page" aria-labelledby="rev-collection-heading">
       <div className="rev-collection">
-        <h2 id="rev-collection-heading" className="rev-collection__heading">Hats &amp; helmets</h2>
+        <h2 id="rev-collection-heading" className="rev-collection__heading">Masks &amp; Helmets</h2>
         <div className="rev-collection__display">
-          <nav className="rev-portraits" aria-label="Choose headgear">
+          <nav className="rev-portraits" aria-labelledby="rev-collection-heading">
             {helmets.map(item => {
               const [thumbnail, label] = portraits[item.id];
               return (
                 <Link key={item.id} to={{ search: '?item=' + item.id }} preventScrollReset
                   className="rev-portrait" data-item={item.id} aria-label={item.name}
                   aria-current={item.id === selected.id ? 'true' : undefined}>
-                  <img src={thumbnail} alt="" width="84" height="64" />
+                  <img src={thumbnail} alt="" width="96" height="96" />
                   <span>{label}</span>
                 </Link>
               );
@@ -88,7 +88,7 @@ export default function Helmets() {
 
           <article className="rev-exhibit" key={selected.id} data-item={selected.id} aria-labelledby="rev-helmet-name">
             <figure className="rev-exhibit__photo">
-              <img src={src} alt={selected.name} decoding="async" />
+              <img src={src} alt={selected.name + ' on a mannequin'} decoding="async" />
             </figure>
             <header className="rev-exhibit__header">
               {selected.id === 'apothicon' && <span className="rev-mask-alias">God Mask</span>}
@@ -102,7 +102,11 @@ export default function Helmets() {
               <details className="rev-helmet-notes">
                 <summary>Field notes <IoChevronDown aria-hidden="true" /></summary>
                 <ul>{selected.notes.map(note => <li key={note}>{note}</li>)}</ul>
-                <a href={selected.id === 'king' ? kingCredit : imageCredit} target="_blank" rel="noreferrer">Image source <IoOpenOutline aria-hidden="true" /></a>
+                <a href={selected.id === 'king' ? kingReference : photoReference} target="_blank" rel="noreferrer">In-game reference <IoOpenOutline aria-hidden="true" /></a>
+                {['apothicon', 'fury', 'margwa', 'keeper-skull', 'king'].includes(selected.id) && <>
+                  <a href="https://github.com/shiversoftdev/t7-source/blob/main/scripts/zm/zm_genesis_wearables.gsc" target="_blank" rel="noreferrer">PC headgear script <IoOpenOutline aria-hidden="true" /></a>
+                  <a href="https://github.com/colin969/bo3_archipelago/blob/main/SAVE_SYSTEM.md#revelations" target="_blank" rel="noreferrer">PC save reference <IoOpenOutline aria-hidden="true" /></a>
+                </>}
                 <a href={research} target="_blank" rel="noreferrer">Sources {selected.sources.join(' · ')} <IoOpenOutline aria-hidden="true" /></a>
               </details>
             </div>

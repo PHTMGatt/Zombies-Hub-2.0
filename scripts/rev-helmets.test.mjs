@@ -1,12 +1,24 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { loadModules } from './guide-content.mjs';
 import helmets, { helmetRules } from '../maps/revelations/src/data/helmets.js';
 
 // Revelations hats and helmets (data contract for a later page): shape, unique ids, and citations that resolve.
+const [{ revSteps }] = await loadModules(['apps/hub/src/data/sideEE/REV.js']);
 const sheetText = readFileSync(new URL('../docs/sources/revelations.md', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const table = sheetText.split('\n## Sources\n')[1].split('\n## ')[0];
 const known = new Set([...table.matchAll(/^\| (S\d+) \|/gm)].map((m) => m[1]));
+
+test('the Hub and mask guides attribute disputed Keeper and Fury counts', () => {
+  const hub = revSteps.find(step => step.id === 'hats').refs.flatMap(ref => ref.items);
+  const item = name => hub.find(fact => fact.k === name).v;
+  const mask = id => helmets.find(helmet => helmet.id === id);
+  assert.match(item('Apothicon mask'), /PC script counts.*10 Keepers/);
+  assert.match(mask('apothicon').steps.join(' '), /PC script counters:.*10 Enslaved Keepers/);
+  assert.match(item('Fury head'), /Guides report about 15 headshots.*PC script counts 40 bullet kills/);
+  assert.match(mask('fury').notes.join(' '), /15 headshots.*40 Fury bullet kills/);
+});
 
 test('the Sources table parses', () => {
   assert(known.has('S3'), 'S3 (wiki Hats and Helmets) missing from the Sources table');

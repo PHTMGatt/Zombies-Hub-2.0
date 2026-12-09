@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useSearchParams } from 'react-router-dom';
 import { IoFlagOutline, IoFlashOutline, IoOptionsOutline, IoPlay } from 'react-icons/io5';
 import originsSpeedRun, { originsSpeedRunVideo } from '../../../../../shared/data/originsSpeedRun';
 import { SWITCHES_PATH, useSpeedrunUnlock } from '../../components/speedrunUnlock';
+import SpeedRunLock from '../../../../../shared/ui/SpeedRunLock';
 import SpeedRunScene from './SpeedRunScene';
 import '../../Styles/PageStyles/SpeedRun.css';
 
@@ -59,9 +60,7 @@ export default function SpeedRunLayout() {
         <div className="speedrun-shell speedrun-content"><Outlet context={{ checkpoint, setCheckpoint, checkpointSearch }} /></div>
       </> : <section className="speedrun-shell speedrun-content">
         <div className="speedrun-card speedrun-locked">
-          <h2>Electrical panel locked</h2>
-          <p>Set all seven switches on the Lightning Staff guide to unlock the route.</p>
-          <Link className="speedrun-watch" to={SWITCHES_PATH}>Open the switches <span aria-hidden="true">→</span></Link>
+          <Link className="speedrun-watch" to={SWITCHES_PATH} aria-label="Origins Speed Run — Locked"><SpeedRunLock /></Link>
         </div>
       </section>}
       <footer className="speedrun-end">

@@ -1,3 +1,5 @@
+import { gersh, bombs, mangler, valkyrie, groph, group935 } from './challengeDirectory.js';
+
 export const gorodRun = [
   {
     title: 'Power + Dragon Network Controller',
@@ -127,7 +129,7 @@ export const gorodTrophies = [
 
 export const gorodChallenges = [
   {
-    title: 'Gersh Orb',
+    ...gersh,
     objective: 'Find the floating orb, damage it, follow its teleports, and repeat until it returns to Dragon Command.',
     tip: 'The Pack-a-Punched Ray Gun Mark 3 makes the repeated damage windows much easier.',
     rules: [
@@ -135,7 +137,7 @@ export const gorodChallenges = [
     ],
   },
   {
-    title: 'Bomb Sequence',
+    ...bombs,
     objective: 'Watch the Dragon Command screen, memorize the flashed location order, then disable every terminal in that same order.',
     tip: 'Write or screenshot the sequence before leaving Dragon Command if needed.',
     rules: [
@@ -144,7 +146,7 @@ export const gorodChallenges = [
     ],
   },
   {
-    title: 'Mangler Escort',
+    ...mangler,
     objective: 'Find the green-eyed Mangler, break the correct shoulder armor, then walk him onto the Dragon Command circle without killing him.',
     tip: 'Use a normal un-Pack-a-Punched bullet weapon for the shoulder shot and keep stray bullets away from the Mangler afterward.',
     rules: [
@@ -152,7 +154,7 @@ export const gorodChallenges = [
     ],
   },
   {
-    title: 'Valkyrie Escort',
+    ...valkyrie,
     objective: 'Find the injured Valkyrie at the back of spawn and stay with it while it travels toward Dragon Command.',
     tip: 'Avoid Widow’s Wine and Electric Cherry effects near the drone because accidental damage can fail the challenge.',
     rules: [
@@ -160,7 +162,7 @@ export const gorodChallenges = [
     ],
   },
   {
-    title: 'Groph Module Drop',
+    ...groph,
     objective: 'Go to the location called out on screen, defend the Groph Module, then use the Gauntlet Whelp to collect its drop and return it to S.O.P.H.I.A.',
     tip: 'The called-out module can be at Dragon Command, Tank Factory, or Supply Depot.',
     rules: [
@@ -168,7 +170,7 @@ export const gorodChallenges = [
     ],
   },
   {
-    title: 'Group 935 Challenge',
+    ...group935,
     objective: 'Take the keycard to the Hatchery computer, survive the Mangler lockdown while the download completes, retrieve the keycard, and return it to S.O.P.H.I.A.',
     tip: 'This challenge always comes last after the other five are complete.',
     rules: [

@@ -1,6 +1,7 @@
 export default [
   {
     slug: 'ascension',
+    sharedVideoEditions: ['Black Ops 3'],
     title: 'Ascension',
     game: 'Black Ops 1',
     dlc: 'First Strike',

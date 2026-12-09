@@ -1,7 +1,6 @@
 // Assets use the stable huntData IDs so a timestamp correction never swaps the shot.
 // Most are annotated location photographs from COD Zombies Guides (credited in the footer).
-// For disputed landmarks use CodeNamePizza's frame from inside that clip. The cell-block
-// clip falls between storyboard frames, so its neighbouring Mob still is labelled as an area view.
+// The three Mob rune stills come from the individual stops in CodeNamePizza’s film.
 const photos = import.meta.glob('../assets/field/*.webp', { eager: true, import: 'default' });
 
 export function fieldPhoto(id) {
@@ -9,10 +8,10 @@ export function fieldPhoto(id) {
 }
 
 export function huntFrame(record) {
-  const areaView = record.id === 'rune-origins-mob-of-the-dead-wall-next-to-cell-block';
+  const filmStill = record.check || (record.set === 'Origins / Mob of the Dead' && record.id.startsWith('rune-'));
   return {
     photo: fieldPhoto(record.id),
-    photoLabel: areaView ? 'Mob of the Dead · Area view' : record.check ? 'Clip still' : 'Location photo',
+    photoLabel: filmStill ? 'Clip still' : 'Location photo',
     cue: record.check ? '' : record.sourceLandmark,
   };
 }

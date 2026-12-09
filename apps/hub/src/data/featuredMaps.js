@@ -1,7 +1,20 @@
-import mapData from './mapData';
-import { dedicatedGuideSlugs } from './dedicatedGuides';
-export { default as heroImage } from '../assets/images/Featured/AllMaps.webp';
+import AllMapsImg        from '../assets/images/Featured/AllMaps.webp';
+import OriginsImg        from '../assets/images/Featured/Origins.webp';
+import RevelationsImg    from '../assets/images/Featured/Rev.webp';
+import MobOfTheDeadImg   from '../assets/images/Featured/MOTD.webp';
+import DerEisendracheImg from '../assets/images/Featured/DE.webp';
+import GorodKroviImg     from '../assets/images/Featured/GK.webp';
+import SideEEImg         from '../assets/images/Featured/SideEE.webp';
+import { getDedicatedGuideRoute } from './dedicatedGuides';
 
-export const featuredGuides = dedicatedGuideSlugs.map(slug =>
-  mapData.find(map => map.slug === slug && (slug !== 'origins' || map.game === 'Black Ops 3'))
-);
+const featuredMaps = [
+  { name: 'All Maps', route: '/allmaps', image: AllMapsImg },
+  { name: 'Origins', route: getDedicatedGuideRoute('origins'), image: OriginsImg },
+  { name: 'Revelations', route: getDedicatedGuideRoute('revelations'), image: RevelationsImg },
+  { name: 'Mob of the Dead', route: getDedicatedGuideRoute('mob-of-the-dead'), image: MobOfTheDeadImg },
+  { name: 'Der Eisendrache', route: getDedicatedGuideRoute('der-eisendrache'), image: DerEisendracheImg },
+  { name: 'Gorod Krovi', route: getDedicatedGuideRoute('gorod-krovi'), image: GorodKroviImg },
+  { name: 'Side Easter Eggs', route: '/side-easter-eggs', image: SideEEImg },
+];
+
+export default featuredMaps;

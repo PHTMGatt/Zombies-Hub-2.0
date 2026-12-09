@@ -144,6 +144,63 @@
   gap: 1rem;
 }
 
+/* The original catalog framed the whole illustration over a blurred copy, with the title on the art. */
+.allmaps-art-grid .map-card {
+  display: block;
+  aspect-ratio: 260 / 160;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.allmaps-art-grid .map-card__picture {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+}
+
+.map-card__art-backdrop {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat;
+  filter: blur(15px);
+  transform: scale(1.2);
+}
+
+.allmaps-art-grid .map-card .bg-main,
+.allmaps-art-grid .map-card__alternate {
+  background-size: contain;
+  background-color: transparent;
+}
+
+.allmaps-art-grid .map-card::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent);
+  pointer-events: none;
+}
+
+.map-card__art-title {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0.6rem 0.75rem;
+  margin: 0;
+  color: #fff;
+  font-size: 1.125rem;
+  line-height: 1.2;
+  font-weight: 600;
+  text-align: center;
+  text-shadow: 0 1px 3px #000;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .allmaps-art-grid .map-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+  }
+  .allmaps-art-grid .map-card__picture { transition: transform 0.6s ease-out; }
+  .allmaps-art-grid .map-card:hover .map-card__picture { transform: scale(1.05); }
+}
+
 .maps-empty-state {
   width: min(620px, 100%);
   margin: 4rem auto 0;
@@ -254,111 +311,3 @@
 }
 .map-search__clear:hover { color: #fff; }
 .map-search:has(.map-search__clear) { grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 0.5rem; }
-
-.quest-catalog { padding-top: clamp(.8rem, 2vw, 1.5rem); }
-.quest-hero {
-  position: relative; overflow: hidden; isolation: isolate; text-align: left;
-  width: min(1240px, calc(100% - 2rem)); padding: clamp(1.15rem,3.6vw,3rem);
-  border: 1px solid #4e5453; border-radius: 9px;
-  background: #111617 url('../../assets/images/Featured/AllMaps.webp') 82% 40% / cover;
-}
-.quest-hero::before {
-  content: ''; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg,#0c1012 4%,#0e1519ec 37%,#111b2185 65%,transparent),
-              linear-gradient(0deg,#060a0e9c,transparent 60%);
-}
-.quest-hero .page-title { color: #f3efe4; font-size: clamp(2.45rem,5.2vw,4.2rem); margin: 0; }
-.quest-hero .map-filter { margin: 1rem 0 0; }
-.quest-hero .map-filter__legend { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
-.quest-hero .map-filter__options { justify-content: flex-start; }
-.quest-hero .map-filter__option { border-radius: 5px; color: #d2dadd; background: #10171bed; border-color: #435057; font-size: .85rem; }
-.quest-hero .map-filter__option:has(input:checked) { color: #fff5df; background: #483827; border-color: #af8a57; }
-.quest-hero .map-filter__count { padding: 0; min-width: auto; color: inherit; background: none; font-variant-numeric: tabular-nums; }
-.quest-catalog .game-section { margin-top: clamp(1.1rem,2.5vw,2rem); }
-.quest-catalog .game-header { justify-content: flex-start; gap: .6rem; padding-bottom: .6rem; margin-bottom: .8rem; border-color: #64757855; }
-.quest-catalog .game-title { margin: 0; color: #eee9df; }
-.quest-catalog .game-count { color: #bcc5c5; font-variant-numeric: tabular-nums; }
-@media (max-width: 560px) {
-  .quest-hero { width: calc(100% - 1rem); padding: 1rem .78rem; background-position: 72% 35%; }
-  .quest-hero .map-filter__options { gap: .3rem; }
-  .quest-hero .map-filter__option { padding: 0 .5rem; gap: .28rem; font-size: .79rem; }
-  .quest-catalog .maps-grid { gap: .5rem; }
-}
-.maps-wrapper:not(.quest-catalog) .maps-hero { padding-block: clamp(1.4rem,3.5vw,2.5rem) .25rem; }
-@media (max-width: 560px) {
-  .quest-hero .map-filter__options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .quest-hero .map-filter__option { justify-content: space-between; padding-inline: .7rem; }
-}
-
-.release-archive .archive-header {
-  width: min(1240px, calc(100% - 2rem));
-  margin-top: clamp(.8rem, 2vw, 1.5rem);
-  padding: clamp(1rem, 2.2vw, 1.8rem);
-  display: grid;
-  grid-template-columns: minmax(19rem, .92fr) minmax(0, 1.08fr);
-  gap: clamp(1.2rem, 3vw, 3rem);
-  align-items: center;
-  text-align: left;
-  border: 1px solid #414a4b;
-  border-radius: 9px;
-  background: linear-gradient(115deg, #17242b, #10161a 68%);
-}
-.archive-header .page-title {
-  margin: 0;
-  color: #f3efe4;
-  font-size: clamp(2.15rem, 3.7vw, 3.6rem);
-  line-height: 1;
-}
-.archive-header .map-search { margin: 1rem 0 0; min-height: 44px; padding-block: .24rem; border-radius: 5px; }
-.archive-header .map-filter { margin: .45rem 0 0; }
-.archive-header .map-filter__legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.archive-header .map-filter__options { justify-content: flex-start; gap: .35rem; }
-.archive-header .map-filter__option { min-height: 44px; padding: 0 .6rem; gap: .35rem; border-radius: 5px; font-size: .85rem; }
-.archive-header .map-filter__count { min-width: 0; padding: 0; background: transparent; color: inherit; font-variant-numeric: tabular-nums; }
-.archive-eras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; }
-.archive-eras button {
-  position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end;
-  min-width: 0; height: clamp(128px, 12vw, 162px); padding: .6rem;
-  text-align: left; color: #fff; border: 1px solid #525c5d; border-radius: 4px;
-  background: #182229; cursor: pointer;
-}
-.archive-eras img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-.archive-eras button::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, #060a0ff0, transparent 70%); }
-.archive-eras span { font-weight: 750; font-size: clamp(.76rem, 1.05vw, .96rem); line-height: 1.15; text-shadow: 0 1px 3px #000; }
-.archive-eras button:is(:hover, :focus-visible) { border-color: #b3d5df; }
-.archive-eras button[aria-pressed="true"] { border-color: #f2d391; box-shadow: inset 0 -3px #f2d391; color: #ffdf9f; }
-.archive-eras button:focus-visible { outline: 2px solid #c4eafd; outline-offset: 2px; }
-.release-archive .game-section { margin-top: clamp(1rem, 2vw, 1.7rem); }
-.release-archive .game-title { margin: 0; }
-@media (max-width: 850px) {
-  .release-archive .archive-header { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
-  .archive-header .map-search { width: 100%; }
-  .archive-eras button { height: clamp(64px, 13vw, 92px); }
-}
-@media (max-width: 560px) {
-  .release-archive .archive-header { width: calc(100% - 1rem); padding: .85rem .7rem; gap: .65rem; }
-  .archive-header .map-search { margin-top: .65rem; }
-  .archive-header .page-title { font-size: clamp(1.95rem, 9vw, 2.8rem); }
-  .archive-eras button { padding: .35rem; }
-  .archive-eras span { font-size: .73rem; }
-}
-@media (min-width: 851px), (max-width: 560px) {
-  .archive-eras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .archive-eras button { height: clamp(76px, 6.1vw, 96px); }
-}
-.archive-eras button::before {
-  background: linear-gradient(0deg, #061015e8, transparent 62%), linear-gradient(90deg, #0b101533, transparent 70%);
-}
-.archive-eras button { align-content: end; }
-.archive-eras button small { display: block; margin-top: .12rem; color: #e2dcce; font-size: .78rem; font-weight: 500; }
-.archive-eras button::before { background: linear-gradient(0deg,#070d12f5,transparent 76%),linear-gradient(90deg,#0c131951,transparent 72%); }
-@media(max-width:560px) {
-  .archive-eras button small { font-size: .7rem; }
-  .archive-header .map-search span { font-size: .7rem; }
-}
-
-.quest-hero[data-filter="video-guides"] {
-  background-image: url('../../assets/images/Featured/projection-booth.webp');
-  background-position: center 56%;
-}
-.quest-hero[data-filter="video-guides"]::before { background: linear-gradient(90deg,#071015de, #07101578 44%, transparent 79%); }

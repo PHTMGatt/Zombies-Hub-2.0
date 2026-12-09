@@ -67,7 +67,7 @@ export default function EasterEggGuide() {
   // One route per game for a map in two games: `<slug>` is the original, `<slug>-chronicles` the BO3 remaster.
   const variant = mapVariant(mapData, requestedSlug, game);
   const editionRoute = variant.slug && videoGuideRoute(variant);
-  if (game && editionRoute && editionRoute !== '/easter-eggs/' + requestedSlug) {
+  if (game && editionRoute && editionRoute.split('?')[0] !== '/easter-eggs/' + requestedSlug) {
     return <Navigate replace to={editionRoute} />;
   }
   if (comingSoonSlugs.includes(requestedSlug)) return <ComingSoon map={variant} />;

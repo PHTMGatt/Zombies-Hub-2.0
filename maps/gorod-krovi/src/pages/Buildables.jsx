@@ -1,5 +1,5 @@
 import React from 'react';
-import ZoomImage from '../../../../shared/ui/ZoomImage';
+import ZoomImage from '../components/ZoomImage';
 import useRunList from '../components/useRunList';
 import buildables from '../data/buildables';
 import part from '../assets/gk-shield-maw-first-spawn.webp';

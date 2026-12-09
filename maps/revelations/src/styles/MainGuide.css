@@ -1,6 +1,7 @@
 .revelations-module .rev-main-guide {
   padding: 0 clamp(.8rem, 3.5vw, 2.4rem) clamp(1.2rem, 3vw, 2.4rem);
 }
+.revelations-module .rev-page.rev-main-guide { padding-bottom: .875rem; }
 .revelations-module .rev-intro {
   margin: 0 auto;
   padding: clamp(1.6rem, 3.1vw, 2.9rem) 0 clamp(1.45rem, 2.5vw, 2.25rem);
@@ -38,8 +39,9 @@
 .revelations-module .rev-quest {
   display: grid;
   grid-template-columns: minmax(232px, .78fr) minmax(0, 2.12fr);
+  grid-template-areas: 'rail article';
   align-items: start;
-  gap: clamp(.8rem, 1.6vw, 1.4rem);
+  gap: .55rem clamp(.8rem, 1.6vw, 1.4rem);
   width: min(100%, var(--rev-width));
   margin: 0 auto;
 }
@@ -51,83 +53,106 @@
   box-shadow: 0 12px 35px #03061273, inset 0 1px #d8edff10;
   overflow: hidden;
 }
-.revelations-module .rev-quest-rail { padding: .48rem; align-self: start; }
-.revelations-module .rev-quest-index { display: grid; gap: 1px; }
+.revelations-module .rev-quest-rail { grid-area: rail; padding: .38rem; }
+.revelations-module .rev-quest-index { display: grid; gap: 2px; }
 .revelations-module .rev-quest-index a {
   display: grid;
-  grid-template-columns: 1.6rem minmax(0, 1fr);
+  grid-template-columns: 1.85rem minmax(0, 1fr);
   align-items: center;
-  gap: .55rem;
-  min-height: 2.24rem;
-  padding: .32rem .65rem;
+  gap: .72rem;
+  min-height: 44px;
+  padding: .3rem .65rem;
   border: 1px solid transparent;
-  transition: color .15s, background-color .15s, border-color .15s;
-  border-radius: 6px;
-  color: #d5e2ef;
-  font: 550 .96rem/1.25 'Poppins', sans-serif;
+  border-radius: 5px;
+  color: #d6e0ec;
+  font: 600 .96rem/1.22 'Poppins', sans-serif;
 }
 .revelations-module .rev-quest-index a span {
   display: grid;
   place-items: center;
-  color: #95a9c3;
-  width: 1.6rem;
-  height: 1.4rem;
-  border-radius: 3px;
-  font-size: .76rem;
+  width: 1.85rem;
+  aspect-ratio: 1;
+  border: 1px solid #75849b6b;
+  border-radius: 50%;
+  color: #bdcbdc;
+  font: 600 .8rem/1 ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
 }
-.revelations-module .rev-quest-index a[aria-current] {
-  color: #f1fcff;
-  border-color: #96d8eb56;
-  background: linear-gradient(100deg, #224551, #22324b 75%, #22273a);
-  box-shadow: inset 2px 0 #9eefff;
+@media (hover: hover) {
+  .revelations-module .rev-quest-index a:hover { color: #fff; border-color: #79879b80; }
 }
-.revelations-module .rev-quest-index a[aria-current] span { color: #152633; background: #b1e6f2; }
-.revelations-module .rev-quest-index a:hover { background-color: #25394b; border-color: #a3c9e140; color: #fff; }
-.revelations-module .rev-quest-index a:focus-visible { outline-offset: -2px; }
+.revelations-module .rev-quest-index a[aria-current] {
+  color: #fff3db;
+  border-color: #a48555;
+  background: #302a26;
+  box-shadow: inset 3px 0 #e5c48d;
+}
+.revelations-module .rev-quest-index a[aria-current] span {
+  border-color: #e3c189;
+  color: #241b12;
+  background: #e3c189;
+}
+.revelations-module .rev-quest-index a:focus-visible,
+.revelations-module .rev-quest-select:focus-visible {
+  outline: 2px solid #b8ecff;
+  outline-offset: -3px;
+}
 .revelations-module .rev-quest-select { display: none; }
-.revelations-module .rev-quest-focus { display: grid; min-width: 0; gap: .7rem; }
+.revelations-module .rev-quest-focus {
+  grid-area: article;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .65rem;
+  min-width: 0;
+}
 .revelations-module .rev-current-step {
-  --scene: url('../assets/images/Rev2.jpg');
-  --scene-position: 50% 47%;
   --light: #a1ecff;
+  --chapter-focus: 54%;
   overflow-anchor: none;
   scroll-margin-top: calc(var(--hub-pin-height, 72px) + .75rem);
 }
-.revelations-module #engines { --scene: url('../assets/field/tombstones.webp'); --scene-position: 50% 40%; }
-.revelations-module #keeper { --scene: url('../assets/field/summoning-altar.webp'); }
-.revelations-module #servant { --scene: url('../assets/rev-ref/servant-shang.webp'); --scene-position: 50% 41%; }
+.revelations-module #engines { --scene: url('../assets/chapter/engines.webp'); --chapter-focus: 90%; }
+.revelations-module #keeper { --scene: url('../assets/chapter/keeper.webp'); --chapter-focus: 75%; }
+.revelations-module #servant { --scene: url('../assets/chapter/servant.webp'); }
+.revelations-module #reel-1 { --scene: url('../assets/chapter/reel-1.webp'); }
+.revelations-module #reel-2 { --scene: url('../assets/chapter/reel-2.webp'); }
+.revelations-module #reel-3 { --scene: url('../assets/chapter/reel-3.webp'); }
+.revelations-module #sophia { --scene: url('../assets/chapter/sophia.webp'); }
+.revelations-module #eggs { --scene: url('../assets/chapter/eggs.webp'); }
+.revelations-module #runes { --scene: url('../assets/chapter/runes.webp'); --chapter-focus: 82%; }
+.revelations-module #symbols { --scene: url('../assets/chapter/symbols.webp'); }
+.revelations-module #throws { --scene: url('../assets/chapter/seven-key-throws.webp'); }
+.revelations-module #boss { --scene: url('../assets/chapter/boss.webp'); }
 .revelations-module :is(#reel-1, #reel-2, #reel-3) { --light: #ffccaa; }
-.revelations-module #reel-1 { --scene: url('../assets/field/pointy-rock.webp'); }
-.revelations-module #reel-2 { --scene: url('../assets/field/apothicon-hole.webp'); }
-.revelations-module #reel-3 { --scene: url('../assets/rev-ref/bone-origins.webp'); --scene-position: 50% 42%; }
-.revelations-module #sophia { --scene: url('../assets/rev-ref/turret-beam.webp'); --light: #ffbead; }
+.revelations-module #sophia { --light: #ffbead; }
 .revelations-module :is(#eggs, #runes, #symbols) { --light: #d8bdff; }
-.revelations-module #eggs { --scene: url('../assets/field/kronorium.webp'); }
-.revelations-module #runes { --scene: url('../assets/field/glowing-circle.webp'); }
-.revelations-module #symbols { --scene: url('../assets/field/kronorium-symbol.webp'); }
 .revelations-module :is(#throws, #boss) { --light: #ffc0a4; }
-.revelations-module #throws { --scene: url('../assets/field/throw-kino-chandelier.webp'); }
-.revelations-module #boss { --scene: url('../assets/field/shadow-man-defeated.webp'); }
 .revelations-module .rev-step-art {
+  --chapter-height: 10rem;
   position: relative;
   isolation: isolate;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: flex-end;
-  min-height: clamp(7rem, 11.6vw, 10rem);
-  padding: 1.15rem clamp(1.15rem, 2.5vw, 2rem);
-  background: #0b1727;
+  justify-content: center;
+  height: var(--chapter-height);
+  padding: .65rem clamp(1.15rem, 3.5vw, 3rem);
+  background: #05090d;
 }
 .revelations-module .rev-step-art::before {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 0 0 0 21%;
-  background: linear-gradient(90deg, #0b1727, #0b1727a8 21%, #0a132318 65%),
-    var(--scene) var(--scene-position) / cover no-repeat;
+  inset: 0 0 auto auto;
+  height: 100%;
+  width: min(100%, calc(var(--chapter-height) * 3.03));
+  background: var(--scene) var(--chapter-focus) center / auto 100% no-repeat;
+  mask-image: linear-gradient(90deg, transparent, black 14%);
+}
+.revelations-module #keeper .rev-step-art::before,
+.revelations-module #eggs .rev-step-art::before {
+  background-size: cover;
 }
 .revelations-module .rev-step-art::after {
   content: '';
@@ -145,7 +170,8 @@
 }
 .revelations-module .rev-step-art h3 {
   margin: .3rem 0 0;
-  max-width: 90%;
+  max-width: 51%;
+  text-wrap: balance;
   letter-spacing: -.033em;
   color: #f3fbff;
   font: 750 clamp(1.6rem, 2.8vw, 2.45rem)/1.1 'Poppins', sans-serif;
@@ -199,20 +225,111 @@
 .revelations-module .rev-step-turn [rel="next"] { color: #bce9ff; margin-left: auto; }
 .revelations-module .rev-step-turn a:hover { color: #fff; }
 .revelations-module .rev-headgear-link {
-  display: flex; align-items: center; gap: .85rem; min-height: 58px;
-  border: 1px solid #a3a9df38; padding: .35rem 1rem .35rem .4rem;
-  border-radius: 9px; background: linear-gradient(100deg, #272537f0, #141c2aec 60%, #182234ed);
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .7rem;
+  min-height: 60px;
+  padding: .3rem .85rem .3rem .65rem;
+  border: 1px solid #465d73;
+  border-radius: 7px;
+  background: #101d2b;
 }
-.revelations-module .rev-headgear-link img { display: block; border-radius: 6px; object-fit: cover; object-position: center 33%; filter: brightness(1.18); }
-.revelations-module .rev-headgear-link b { color: #eee9fa; }
-.revelations-module .rev-headgear-link small { margin-left: .8rem; color: #c6c5da; font-size: .9rem; }
-.revelations-module .rev-headgear-arrow { margin-left: auto; color: #c8badf; }
-.revelations-module .rev-headgear-link:hover { border-color: #b1a2d083; }
-.revelations-module .run-note { margin-top: .85rem; }
-.revelations-module .run-note__slots { padding: 0; margin: .35rem 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem; }
-.revelations-module .run-note__slots input { display: block; width: 100%; min-width: 0; min-height: 44px; padding-inline: .5rem; border: 1px solid #688294; border-radius: 5px; background: #06131d; color: white; }
-.revelations-module .run-note__slots label { color: #a5c2d8; font-size: .9rem; }
-.revelations-module .run-note__clear { min-height: 44px; color: #bcdeee; background: transparent; border: none; cursor: pointer; }
+.revelations-module .rev-headgear-portrait {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.revelations-module .rev-headgear-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.14);
+  transform-origin: 50% 24%;
+}
+.revelations-module .rev-headgear-link b { color: #dce8f4; line-height: 1.25; }
+.revelations-module .rev-headgear-link small { display: block; color: #adbdcd; font-size: .82rem; }
+.revelations-module .rev-headgear-arrow { color: #a5c1d5; }
+.revelations-module .rev-headgear-link:hover { border-color: #7594ac; }
+.revelations-module .rev-headgear-link:focus-visible { outline: 2px solid #b8ecff; outline-offset: 2px; }
+.revelations-module .rev-rune-note {
+  max-width: 29rem;
+  margin-top: .85rem;
+}
+.revelations-module .rev-rune-cue {
+  margin: 0 0 .35rem;
+  color: #e1e8f1;
+  font-size: .94rem;
+  line-height: 1.35;
+}
+.revelations-module .rev-rune-cue span { color: #b3c0d0; }
+.revelations-module .rev-rune-choices,
+.revelations-module .rev-rune-order {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(44px, 1fr));
+}
+.revelations-module .rev-rune-choices {
+  padding: 0;
+  border-block: 1px solid #516273;
+  background: #0b1621;
+}
+.revelations-module .rev-rune-note button { cursor: pointer; }
+.revelations-module .rev-rune-choices button,
+.revelations-module .rev-rune-order :is(button, span) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 .15rem;
+  border: 0;
+  background: transparent;
+  color: #edf5ff;
+  font: 650 1rem/1.15 ui-monospace, monospace;
+}
+.revelations-module .rev-rune-choices button { position: relative; }
+.revelations-module .rev-rune-choices button + button { border-inline-start: 1px solid #38495a; }
+.revelations-module .rev-rune-choices img,
+.revelations-module .rev-rune-order img { display: block; width: 2rem; height: 2rem; object-fit: contain; flex: 0 1 auto; min-width: 0; }
+.revelations-module .rev-rune-choices small { position: absolute; top: .1rem; right: .18rem; color: #a8ded0; font-size: .68rem; }
+.revelations-module .rev-rune-choices [aria-disabled="true"] { cursor: default; }
+.revelations-module .rev-rune-toolbar { display: flex; align-items: center; gap: .3rem; }
+.revelations-module .rev-rune-caption { flex: 1; margin: 0; font-size: .9rem; font-weight: 600; color: #e1e8f1; }
+.revelations-module .rev-rune-caption small { color: #b3c0d0; font-weight: 400; white-space: nowrap; }
+.revelations-module .rev-rune-toolbar button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 .25rem;
+  border: 0;
+  background: transparent;
+  color: #bcdeee;
+  font: inherit;
+  font-size: .86rem;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.revelations-module .rev-rune-toolbar button:disabled { color: #8998a8; cursor: default; text-decoration: none; }
+.revelations-module .rev-rune-order { margin: 0; padding: 0; list-style: none; }
+.revelations-module .rev-rune-order li { position: relative; display: grid; min-width: 0; }
+.revelations-module .rev-rune-order li + li::before {
+  content: '';
+  position: absolute;
+  left: -.125rem;
+  top: 50%;
+  width: .3rem;
+  height: .3rem;
+  border: solid #8f9eaf;
+  border-width: 1px 1px 0 0;
+  transform: translateY(-50%) rotate(45deg);
+  pointer-events: none;
+}
+.revelations-module .rev-rune-order button { overflow-wrap: anywhere; }
+.revelations-module .rev-rune-order span { color: #8e9dab; }
+.revelations-module .rev-rune-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-reduced-motion: no-preference) {
   .revelations-module .rev-step-art::before { animation: rev-develop .19s ease-out; }
 }
@@ -221,21 +338,23 @@
   .revelations-module .rev-intro { padding: 1.35rem .3rem 1.2rem; }
   .revelations-module .rev-intro p { line-height: 1.45; }
   .revelations-module .rev-quest { display: block; }
+  .revelations-module .rev-step-art { --chapter-height: 8rem; }
   .revelations-module .rev-quest-rail { padding: 0; margin-bottom: .55rem; border-radius: 8px; }
   .revelations-module .rev-quest-index { display: none; }
   .revelations-module .rev-quest-select { display: block; width: 100%; min-height: 46px; padding: .45rem .85rem; border: 0; color: #d4f4ff; background: #0d2334; font-weight: 600; }
-  .revelations-module .rev-step-art { min-height: 5.9rem; }
   .revelations-module .rev-step-turn [rel="next"] span { display: none; }
-  .revelations-module .rev-headgear-link small { display: block; margin: .12rem 0 0; }
 }
 @media (max-width: 450px) {
   .revelations-module .rev-intro h2::before, .revelations-module .rev-intro h2::after { display: none; }
-  .revelations-module .rev-step-art::before { left: 10%; }
+  .revelations-module .rev-step-art { --chapter-height: 7rem; padding: .45rem .85rem; }
+  .revelations-module .rev-step-count { font-size: .72rem; }
+  .revelations-module .rev-step-art h3 { font-size: clamp(1.23rem, 5.6vw, 1.45rem); }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .revelations-module .rev-intro { padding-block: .85rem; }
   .revelations-module .rev-intro h2 { font-size: 1.65rem; margin-bottom: .35rem; }
-  .revelations-module .rev-step-art { min-height: 5rem; }
+  .revelations-module .rev-step-art { --chapter-height: 6rem; padding-block: .4rem; }
+  .revelations-module .rev-step-art h3 { max-width: 60%; font-size: clamp(1.35rem, 3vw, 1.7rem); }
 }
 
 

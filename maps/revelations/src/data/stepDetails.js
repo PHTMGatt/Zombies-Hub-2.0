@@ -1,5 +1,5 @@
 import React from 'react';
-import RunNote from '../../../../shared/guide/RunNote';
+import KronoriumOrder from '../components/KronoriumOrder';
 import apothiconSteps from './ApothiconSteps';
 /*
  * Revelations "Step details" tab (one anchored section per step: #step-1 ... #step-12). Holds everything the flat
@@ -8,8 +8,6 @@ import apothiconSteps from './ApothiconSteps';
  * (test-guarded). The blue-rock, bone and turret screenshots moved to the Apothicon Upgrade and Egg Locations tabs
  * (revReferenceShots.js). Moved here 2026-11-16 (Bryen flat main-guide spec).
  */
-const MAP = 'revelations';
-const SYMBOL_NOTE_KEY = 'zh-rev-kronorium-symbols';
 
 const phase = (title) => {
   const found = apothiconSteps.find((item) => item.title === title);
@@ -121,13 +119,7 @@ const revStepDetails = [
       {
         type: 'custom',
         key: 'symbol-note',
-        render: () => React.createElement(RunNote, {
-          storageKey: SYMBOL_NOTE_KEY,
-          mapId: MAP,
-          label: 'Kronorium order · this game',
-          hint: 'enter it at the back of the room',
-          slots: ['1st', '2nd', '3rd', '4th'],
-        }),
+        render: () => React.createElement(KronoriumOrder),
       },
     ],
     checklist: ['Margwa wave 1', 'Margwa wave 2', 'Margwa wave 3', 'Margwa wave 4'],

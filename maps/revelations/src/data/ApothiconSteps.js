@@ -1,8 +1,6 @@
 /*
  * 2026-11-15: corrected against the accuracy audit (claude-command-center
- * docs/research/zombies/origins-revelations-audit.md, Revelations #1-#4, #7, #9, #11). Each old line is in
- * scripts/fixtures/approved-removals.json. Left as they were, because the audit could not settle them:
- * the "inventory/menu" symbol line (#10) and the Focusing Stone colour.
+ * docs/research/zombies/origins-revelations-audit.md, Revelations #1-#4, #7, #9, #11). See docs/sources/revelations.md for later source checks.
  */
 const apothiconSteps = [
   {
@@ -29,7 +27,7 @@ const apothiconSteps = [
     title: 'Upgrade the Apothicon Servant',
     detail: 'Shoot all five blue rocks in the sky with the Apothicon Servant, then Pack-a-Punch it inside the Giant Apothicon for 5,000 points.',
     bullets: [
-      'The transcript demonstrates shots from Spawn, Der Eisendrache, Shangri-La/Verrückt, Mob of the Dead, and Nacht.',
+      'CodeNamePizza shoots from Spawn, Der Eisendrache or the Shangri-La stairs for the same rock, Verrückt, Mob of the Dead, and Nacht.',
       'All five rocks must be hit with the Apothicon Servant before the weapon can be upgraded.',
       'The Thunder Gun is optional but strongly recommended for the later Margwa phases.',
     ],
@@ -116,7 +114,7 @@ const apothiconSteps = [
     bullets: [
       'Kino: chandelier.',
       'Der Eisendrache: clocktower face near the Corruption Engine.',
-      'Shangri-La: Focusing Stone / blue orb on the staff at the top of the stairs.',
+      'Shangri-La: Focusing Stone on the staff at the top of the temple stairs.',
       'Origins: tombstone at the top of the mound.',
       'Mob of the Dead: poster inside the open cell.',
       'Verrückt: MG42 mounted on the fountain.',

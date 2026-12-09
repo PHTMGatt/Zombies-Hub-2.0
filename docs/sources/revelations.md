@@ -1,6 +1,6 @@
 ---
 map: revelations
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 # Revelations: source facts
 
@@ -9,7 +9,7 @@ Our own wording. Raw text: `sources/raw/revelations/` (local, not committed). Wo
 Collected 2026-12-07 (Opus research agent). Wiki text came from the fandom wiki API (wikitext); video text is the
 auto-caption track, so names and numbers can be misheard. Video locators are caption times; wiki locators are section
 names. All sources are the Black Ops III map. S6 was recorded on solve day (2016); S4 (2022) and S5 (2026) are later
-and shorter. Facts were checked against captions and wiki text only: no video frames were watched.
+and shorter. The December 7 pass used captions and wiki text. The December 8 visual and mechanics review is recorded below.
 
 ## Sources
 | id | kind | source | where | added |
@@ -33,6 +33,8 @@ and shorter. Facts were checked against captions and wiki text only: no video fr
 | S17 | side-ee | MrRoflWaffles, Knight hat guide (4:40, 2016) | https://www.youtube.com/watch?v=p3bbJDeVi64 | 2026-12-07 |
 | S18 | side-ee | MrRoflWaffles, God mask guide (5:08, 2016) | https://www.youtube.com/watch?v=94GOkgFLK7M | 2026-12-07 |
 | S19 | side-ee | Ray Pooperton III, "The ULTIMATE God Mask Guide! The TRUE STEPS! 100% Tested!" (7:14, 2017) | https://www.youtube.com/watch?v=Usig6O8itOU | 2026-12-07 |
+| S20 | other | shiversoftdev, PC script transcription of Revelations wearables | https://github.com/shiversoftdev/t7-source/blob/main/scripts/zm/zm_genesis_wearables.gsc | 2026-12-08 |
+| S21 | other | colin969, BO3 Archipelago mod save documentation, Revelations | https://github.com/colin969/bo3_archipelago/blob/main/SAVE_SYSTEM.md#revelations | 2026-12-08 |
 
 Also fetched but not used for facts: wiki "Summoning Key" and "Revelations (map)/Radios, Wisps and Audio Reels" (read
 only the radio intro). DizzyOP's Nacht radio video (tglL1R_6v6o) has no caption track. A second Lexify video
@@ -104,7 +106,7 @@ S14-S18 are from 2016, before every hat was solved, and some of their counts are
 
 ### Step 7 Symbol room and Summoning Key
 - All players stand on the purple rift in the Kino projector room. [S1 §Step 7: Recovering the Summoning Key] [S6 18:45]
-- Read the Kronorium: four symbols in a random order; number your four inventory runes 1-4 to remember it. [S4 09:07] [S6 19:12] [S1 §Step 7: Recovering the Summoning Key]
+- The Kronorium displays four runes in a new order each game. The Step 10 buttons use the fixed positions under **Runes of Creation** in the BO3 Tab inventory. From left to right the portraits show magenta chevrons (1), icy blue points (2), gold lobes (3) and cyan loops (4). The choices and saved order use the same transparent glyphs cut from CodeNamePizza’s inventory at [9:06](https://www.youtube.com/watch?v=tt3mpH7Rrfo&t=546s). [S6 19:12] [S1 §Step 7: Recovering the Summoning Key]
 - Back where you arrived, press Use on each symbol as it cycles; a correct pick turns gold; a wrong pick or waiting too long sends you back until next round, with a new order. [S1 §Step 7: Recovering the Summoning Key] [S7 18:27]
 - Idle Eyes blocks the symbol inputs and the final Kronorium press. [S7 18:39] [S7 21:31]
 - Then two Max Ammos that stay, and four waves of two Margwas (one more per wave in co-op) across lava, lightning, fire and void arenas, random order. [S1 §Step 7: Recovering the Summoning Key] [S7 18:45]
@@ -204,14 +206,14 @@ S14-S18 are from 2016, before every hat was solved, and some of their counts are
 
 ## Conflicts
 - Servant rock vantage points: Spawn, DE engine or Shangri-La stairs, Verrückt stairs, Mob engine, Nacht [S4 02:12] vs Spawn, DE, Verrückt tree, an engine, Origins [S5 02:15] vs Nacht, DE engine, Verrückt engine, Verrückt Mob pad, Mob engine (or all five from Nacht) [S7 04:19]. Guide (stepDetails.js:63-64, revReferenceShots.js:43-47) uses Pizza's list; Pizza shows DE and Shangri-La are two angles on the same rock.
-- Katana gate: someone in the lobby completed A Better Tomorrow [S2 §Other Easter Eggs] vs every EE from Shadows of Evil to Gorod Krovi [S7 10:48]. REV.js:38 follows SBZ.
+- Katana gate: someone in the lobby completed A Better Tomorrow [S2 §Other Easter Eggs] vs every EE from Shadows of Evil to Gorod Krovi [S7 10:48]. The side guide now names both accounts and starts with the visible wisp.
 - Katana board: Shangri-La stairs [S2 §Other Easter Eggs] [S7 15:01] vs "between Shangri-La and DE" [S7 11:15].
 - Viking urns: six headshots each [S3 §Helmet of Siegfried] vs about five [S7 07:01].
-- Verrückt teddy bear: chair at the start of the hall to the jump pad [S2 §Musical Easter Egg] vs a wheelchair downstairs near the Mob pad landing [S10 01:00]; REV.js:72 says the green-container room by the KN-44.
-- Focusing Stone colour: green-tinted orb [S1 §Step 8: Gathering the Objects] [S7 20:31]; ApothiconSteps.js:115 says blue. SBZ's wording looks taken from the wiki, so this is one source, not two.
+- Verrückt teddy bear: chair at the start of the hall to the jump pad [S2 §Musical Easter Egg] vs a wheelchair downstairs near the Mob pad landing [S10 01:00]; The side guide now uses the Mob-pad vicinity.
+- Focusing Stone colour: green-tinted orb [S1 §Step 8: Gathering the Objects] [S7 20:31]; The guide now identifies the staff without a colour requirement. SBZ's wording looks taken from the wiki, so this is one source, not two.
 - Thundergun: optional [S1 §Prerequisites] [S4 02:49] vs required [S5 02:07].
 - Keeper altar count: three (Verrückt, Kino, DE) [S4 03:13] vs four with Origins [S7 02:37] [S5 04:46]. ApothiconSteps.js:21 lists four.
-- Mob/Origins rune labels: huntData.js:78 pins "Back Wall by Corruption Engine" to the KN-44 lantern and huntData.js:80 pins the tunnel to a Generator 3 door; wiki and SBZ put the tunnel rune under the KN-44 lantern [S1 §Step 6: Retrieving the Runes of Creation] [S7 17:50]. Looks swapped; needs the S4 clip at 8:30-8:38.
+- Mob/Origins rune labels: huntData.js:78 pins "Back Wall by Corruption Engine" to the KN-44 lantern and huntData.js:80 pins the tunnel to a Generator 3 door; wiki and SBZ put the tunnel rune under the KN-44 lantern [S1 §Step 6: Retrieving the Runes of Creation] [S7 17:50]. Resolved against the S4 frames below. The tunnel now carries the wall-buy cue.
 - Fourth Mob/Origins egg: robot footprint past the Vesper [S1 §Step 5: Acquiring the Apothicon Eggs] [S4 07:45] vs rocks away from the fogger trap [S7 16:23] vs by a fire on a stone wall near old Speed Cola [S6 15:50]. May be the same spot.
 - Siegfried urns: six headshots each [S3 §Helmet of Siegfried] vs about five [S12 01:05] [S13 01:20] [S15 00:35]. Data says about 5 and notes the wiki.
 - Siegfried Verrückt urn: by the bloody table [S3 §Helmet of Siegfried] [S15 01:32] vs on the stove [S12 01:15] [S14 02:56]. Same kitchen.
@@ -219,13 +221,13 @@ S14-S18 are from 2016, before every hat was solved, and some of their counts are
 - Siegfried mannequin: right side [S3 §Helmet of Siegfried] vs back right, first mannequin [S12 01:25]. Not a real clash.
 - Dire Wolf kills: 15 [S3 §Dire Wolf Head] [S12 00:28] [S13 00:38] vs about 20 [S14 01:22]. Data says 15.
 - Dire Wolf mannequin: back centre [S3 §Dire Wolf Head] vs behind the stage, centre, left mannequin [S12 00:33]. Data says back centre.
-- Keeper Protector kills: about 30 [S3 §Keeper Skull Head] [S12 01:37] [S13 03:49] vs 10-20 [S16 01:06] vs 20-30 [S14 08:48]. Data says about 30.
+- Keeper Protector kills: about 30 [S3 §Keeper Skull Head] [S12 01:37] [S13 03:49] vs 10-20 [S16 01:06] vs 20-30 [S14 08:48]. The PC comparison below separates the Protector route from the reported turret alternative.
 - King trap kills: about 50 [S3 §Helmet of the King] [S12 02:19] [S13 04:44] vs about 30 [S14 09:45] vs 30-50 [S17 02:48]. Data says about 50.
-- Fury Head: about 15 headshots [S3 §Fury Head] [S12 02:41] [S13 03:03] vs about 50 non-Wonder-Weapon kills [S14 07:38]. Data says 15 headshots.
-- Margwa Head: one of each type [S3 §Margwa Head] [S12 03:10] [S13 02:13] vs two elemental Margwas, a regular counting only if killed first [S14 11:03] [S14 11:29]. Data follows the three.
-- Apothicon Mask Parasites and spiders: 15 each [S3 §Apothicon Mask] vs 5 each [S12 04:24] [S13 05:18] [S19 03:33] [S19 03:46] vs 8-15 [S14 04:42] vs 3 Parasites and 10-20 spiders [S18 00:49] [S18 01:07]. Data says 5 and notes the wiki's 15.
+- Fury Head: about 15 headshots [S3 §Fury Head] [S12 02:41] [S13 03:03] vs about 50 non-Wonder-Weapon kills [S14 07:38]. See the December 8 comparison below.
+- Margwa Head: one of each type [S3 §Margwa Head] [S12 03:10] [S13 02:13] vs two elemental Margwas, a regular counting only if killed first [S14 11:03] [S14 11:29]. See the December 8 comparison for the separate sniper and elemental conditions.
+- Apothicon Mask Parasites and spiders: 15 each [S3 §Apothicon Mask] vs 5 each [S12 04:24] [S13 05:18] [S19 03:33] [S19 03:46] vs 8-15 [S14 04:42] vs 3 Parasites and 10-20 spiders [S18 00:49] [S18 01:07]. See the December 8 comparison below.
 - Apothicon Mask Margwas: any three with at least two types [S3 §Apothicon Mask] [S19 02:19] vs one of each type [S13 05:30].
-- Apothicon Mask Keepers and Furies: 5 and 10 [S3 §Apothicon Mask] [S12 04:24] [S19 03:56] vs 10-20 each [S18 00:56] vs 10-15 Keepers and 8-15 Furies [S14 04:45]. Data follows the first.
+- Apothicon Mask Keepers and Furies: 5 and 10 [S3 §Apothicon Mask] [S12 04:24] [S19 03:56] vs 10-20 each [S18 00:56] vs 10-15 Keepers and 8-15 Furies [S14 04:45]. The PC script and mod save documentation instead list 10 Keepers.
 - Apothicon Mask Panzer: not needed [S14 06:03] [S19 03:14] vs one Panzer killed by helmet or core [S18 02:00]. Data says not needed.
 
 ## Missing from the guide
@@ -252,7 +254,41 @@ S14-S18 are from 2016, before every hat was solved, and some of their counts are
 - REV.js hats: Al's Hat missing. [S3 §Al's Hat] [S12 04:42] [S13 00:07] **Applied 2026-12-07.**
 - REV.js hats: King and Apothicon mask lines no longer single-source; traps named; wiki's 15 Parasites and spiders noted. [S3 §Helmet of the King] [S13 04:44] [S19 03:33] **Applied 2026-12-07.**
 - Fury scoreboard check: one creator only. [S12 02:47] Not applied.
-- Hats per-item data with steps, effects and mannequin spots now in maps/revelations/src/data/helmets.js (not rendered yet). [S3 §Intro]
+- Hats per-item data with steps, effects and mannequin spots now in maps/revelations/src/data/helmets.js (rendered in the guide). [S3 §Intro]
+
+## December 8 review of the playable guide
+
+### Chapter and reference images
+
+The twelve chapter illustrations were compared with S4 at the following points. These are chapter illustrations. The selectable location photographs and the original film remain available for aiming and navigation.
+
+| Chapters | Recorded action and decision |
+| --- | --- |
+| 1–3 | S4 0:37–0:49 shows the two pairs of Spawn graves. Chapter 2 shows the small, low pink-purple gemstone on the round side table beside the torn red seat in Kino. [Pizza at 1:25](https://www.youtube.com/watch?v=tt3mpH7Rrfo&t=85s) supplies its setting and proportions. The gem is three quarters across the illustration. At 2:14 the Servant aims at the sky fragment. The blue celestial body is scenery. |
+| 4–6 | At 3:33–3:36 the hooded Protector channels pale light at the pad. The revised painting removes the large projected triangle. The small stone identifies the pad before the ritual. The Arnie jar and low opening at 4:08–4:10, and the revealed bone and Servant shot at 5:02–5:10, support chapters 5–6. |
+| 7–8 | The engine turret aligns to a crystal at 6:03–6:04. Chapter 8 illustrates the Kronorium opening between the two microphones on the red Kino stage lectern. The book comes from Samantha’s bed. Blue wisps leave the lectern at activation, before players collect the four regional eggs. [Pizza at 6:20–6:22](https://www.youtube.com/watch?v=tt3mpH7Rrfo&t=380s) |
+| 9 | Revised to the three recessed statues and their candles at 8:13. The approach has no raised Key-shaped collectible. An activated rune appears violet in the demonstration at 8:02. |
+| 10 | Revised to the hovering, finely inscribed Kronorium at 9:03. Players read their own sequence. |
+| 11 | At 9:56–9:57 the bronze Key has a cyan marking under the Kino chandelier. The approved art matches. Nacht is Pizza’s seventh throw. |
+| 12 | Frame the hovering Shadowman as the chapter subject. Keep his horned silhouette, dark robes, red chest marking and outstretched arms legible at banner height. The [boss close-up](https://zfrr.me/wp-content/uploads/2026/10/revelations-shadowman-boss.webp) supplies the character details. [S4 at 10:46–10:47](https://www.youtube.com/watch?v=tt3mpH7Rrfo&t=646s) shows him inside his shield. The later mouth and book interaction belongs in the walkthrough. This brief supersedes the earlier finale composition. |
+
+All eight mannequin illustrations were compared with their respective originals in `assets/helmets`. The hat, wolf muzzle, Siegfried horns, Margwa mouth, Fury jaw, Keeper teeth, King cross visor and God Mask lenses/tusks distinguish the exhibits. The studio bust for Al’s Hat depicts the item only. Its pickup is upstairs in Mob.
+
+The 16 egg, 12 rune, seven throw and five Servant clip locations were checked against S4. Two storyboard egg pictures caught the previous stop. Kino’s first egg now uses S4 6:43.5 and the Mob–Origins tunnel egg uses 7:41.8. The Mob rune pictures now use the back wall and fallen board at 8:32, timber by the cell block at 8:34.6, and the tunnel opposite the white wall buy at 8:36.2. All five replacement pictures are credited CodeNamePizza stills. Existing clip bounds and hunt IDs are unchanged. The captions and S1/S7 support identifying the tunnel wall buy as the KN-44. The still establishes its position, not the gun model.
+
+The six bone sites and absorption view retain their in-game captures. S1 and S6 put the DE bone at the bottom of the third floating wall, now also printed next to its capture. The absorption view shows the gathered remains upstairs at Nacht (S4 5:40). The caption now identifies the pile. The two descriptions of the Origins bone and the fourth Mob/Origins egg remain separate where the exact identification is uncertain. The Focusing Stone is identified by its staff and temple stairs. The perk applies to each player who makes the run, and the Verrückt teddy is near the Mob pad. The katana starts with the visible headlight wisp. S2 and S7 disagree about lobby prerequisites. The radio directions follow the named S8 demonstration at 0:24–0:38. S8 and S9 confirm the four-button action, but only S8 supplies the individual landmarks.
+
+### Version-dependent headgear
+
+S20 is a public community transcription of PC game logic. S21 documents what a mod restores. Neither identifies the exact game build running on the reader’s console or PC. Treyarch’s December 2016 PC Update 18 mentions a high-round Apothicon Mask fix without specifying revised counters. These are source differences, not proof of a particular hotfix. [PC update history](https://store.steampowered.com/news/posts/?appids=311210&enddate=1491499527)
+
+| Item | What the player can use | Evidence and limits |
+| --- | --- | --- |
+| God Mask | Keep the player and target in the acid during green mist. Listen for each enemy group’s cue and the final unlock. | S20 lines 1048–1192 and 1290–1330 count 50 zombies, 10 Furies, 10 Keepers, five Parasites, five spiders and three Margwas. S21 lists the same totals. S3 and the videos disagree on Keepers, Parasites, spiders and Margwa types. |
+| Fury | Finish the four engines, then use a bullet weapon and aim for headshots until the chime. | S20 lines 1220–1252 and 1368–1376 count 40 bullet kills after all four power flags. S3/S12/S13 report approximately 15 headshots. |
+| Keeper Skull | Complete the Wolf challenge and let the Protector kill zombies until the cue. | S21 records the Wolf and 30 Protector zombie kills. S20 lines 864–920 share the Wolf flag and count 30 Protector kills. S3/S12/S13 describe a turret alternative. Its exact threshold varies by source. |
+| Margwa | Use a sniper to break all three mouths of one Margwa. Defeat the fire and void types. | S20 lines 930–1010 and S21 distinguish the sniper and elemental objectives. S3/S12/S13 describe a one-hit-per-head route on all three types. |
+| King | Listen for trap and Panzer cues. The faceplate is common to both accounts. | S20 lines 632–686 and S21 track gun and faceplate detachment. S3/S12/S13 describe aiming at the chest core. |
 
 ## Guide changes
 - 2026-12-07: `maps/revelations/src/data/huntData.js`: Der Eisendrache bone on the third floating wall, not the fourth (#3).
@@ -260,3 +296,11 @@ S14-S18 are from 2016, before every hat was solved, and some of their counts are
 - 2026-12-07: `apps/hub/src/data/sideEE/REV.js`: katana no-damage rule and reward (#12); hat details, Wolf kills, Keeper step 2, Margwa, Fury, King and Apothicon headgear (#13, #14, #17); new Upgraded Li’l Arnies entry (#17).
 - 2026-12-07: `maps/revelations/src/data/helmets.js` (new data module, not imported): eight hats and helmets.
 - 2026-12-07: `apps/hub/src/data/sideEE/REV.js`: Wolf hole spot, Al's Hat, King traps, Apothicon counts note, Fury engine rule marked wiki-only.
+
+## Chapter illustrations and mannequin portraits
+
+- The film card uses CodeNamePizza’s original cover for [the S4 guide](https://www.youtube.com/watch?v=tt3mpH7Rrfo). [Creator thumbnail](https://i.ytimg.com/vi/tt3mpH7Rrfo/maxresdefault.jpg)
+- The chapter illustration shows the Key in flight beneath the Kino chandelier. CodeNamePizza shows the Key and chandelier together at [9:56](https://www.youtube.com/watch?v=tt3mpH7Rrfo&t=596s) and reaches the red barrel at Nacht seventh in his route. The Photo control uses the original credited landmark images.
+
+- The other eleven chapter illustrations follow the corresponding quest actions in the S4 film. The eight new portraits depict the headgear on studio mannequins. Al’s Hat still has its original pickup instructions.
+- The field notes on the headgear page link to the original in-game visual references. The gallery navigator and selected exhibit use the commissioned mannequin portraits. The Masks & Helmets link below the chapter uses the same Apothicon Mask (God Mask) portrait as the selected exhibit, cropped around the face at thumbnail size.

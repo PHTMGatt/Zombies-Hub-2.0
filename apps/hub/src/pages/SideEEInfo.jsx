@@ -50,6 +50,7 @@ export default function SideEEInfo() {
     navigate({ pathname: location.pathname, search: params.toString(), hash: '' },
       { replace: true, preventScrollReset: true, state: { inPlaceSelection: true } });
   };
+  const game = new URLSearchParams(location.search).get('game');
   const meta = SIDE_EE_META[mapKey];
   const entries = sideEEs[mapKey] || [];
 
@@ -82,7 +83,7 @@ export default function SideEEInfo() {
             </select>
           </label>}
           {mapKey === 'kino' ? (
-            <KinoProjection />
+            <KinoProjection key={game} game={game} />
           ) : (
             <>
             <SecretFilm key={mapKey + '/' + (selected?.id ?? '')} step={selected} artwork={meta.artwork.src}

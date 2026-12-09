@@ -1,4 +1,4 @@
-// Revelations hats and helmets: data contract only, not imported yet (Astra renders it).
+// Revelations headgear for the guide and its field notes.
 // Facts: docs/sources/revelations.md, "### Hats and helmets" and Conflicts. `sources` ids are that sheet's Sources table.
 // Shape: { id, name, effect, steps: [imperative strings, in play order], notes: [tips, conflicts, single-source facts], sources }.
 // Purple Jugg / purple Stamin-Up sit on a second perk row and stack with the real perks.
@@ -21,7 +21,7 @@ export default [
   {
     id: 'dire-wolf',
     name: 'Dire Wolf Head',
-    effect: 'Purple Stamin-Up (longer sprint). Skips the Keeper Skull turret step.',
+    effect: 'Purple Stamin-Up (longer sprint).',
     steps: [
       'Der Eisendrache Undercroft: stand on the four plates round the pyramid for low gravity.',
       'Grenade the high wall hole by the Kuda wall-buy; a wolf skull drops.',
@@ -60,13 +60,13 @@ export default [
     name: 'Margwa Head',
     effect: 'Purple Stamin-Up. Margwas: 50% less damage taken, 33% more dealt. Hidden: no damage or stun from void skulls or purple marks.',
     steps: [
-      'Kill a regular, a fire and a void Margwa, each with one shot per head.',
-      'Use a Pack-a-Punched sniper or shotgun; Double Tap is fine.',
+      'Use an upgraded sniper to break all three mouths of one Margwa. Aim for one shot per open mouth.',
+      'Defeat both a fire and a void Margwa. The second reel brings rounds of each type.',
       'Chime: take it from the Kino stage, left side, next to the Fury Head.',
     ],
     notes: [
-      'Any Wonder Weapon damage voids that Margwa.',
-      'Main quest Reel 2 calls 9 Margwas, 3 of each type.',
+      'The community PC script tracks three sniper head breaks on one Margwa and separate fire and void kills.',
+      'The wiki and SBZ describe one-shotting each head on one Margwa of each type.',
       'Don’t shoot while every mouth is shut.',
       'ToPro (2016): two elemental Margwas were enough; a regular only counted if killed first.',
     ],
@@ -77,12 +77,12 @@ export default [
     name: 'Fury Head',
     effect: 'Purple Jugg: +1 hit from zombies. Furies: 33% less melee damage taken, 50% more dealt.',
     steps: [
-      'Get about 15 Fury headshot kills; a sniper or shotgun helps.',
+      'Finish the four Corruption Engines. Kill Furies with a bullet weapon, aiming for headshots, until the chime.',
       'Chime: take it from the Kino stage, left side.',
     ],
     notes: [
-      'Furies from Corruption Engines don’t count (wiki).',
-      'Wonder Weapons can’t score headshots.',
+      'The wiki and video guides report about 15 headshots.',
+      'The community PC script counts 40 Fury bullet kills after all four engines are powered. Its counter does not check hit location.',
       'ToPro (2016) guessed about 50 kills with normal guns.',
     ],
     sources: ['S3', 'S12', 'S13', 'S14'],
@@ -94,11 +94,11 @@ export default [
     steps: [
       'Build the Summoning Altar and summon the Keeper Protector.',
       'Let it get about 30 kills; a chime plays.',
-      'Kill about 7 Enslaved Keepers with a Corruption Turret; skip this if you have the Dire Wolf Head.',
+      'Complete the Dire Wolf Head challenge. Listen for the Keeper Skull unlock chime after both parts.',
       'Take it from the Kino stage, back centre, right of the Dire Wolf Head.',
     ],
     notes: [
-      'Order is free: Protector kills first, Wolf later still works.',
+      'The wiki and later video guides describe an alternative using about seven turret kills on Enslaved Keepers. The PC save reference tracks the Dire Wolf and 30 Protector kills.',
       'Rofl (2016) heard the chime after 10-20 kills; ToPro after 20-30.',
     ],
     sources: ['S3', 'S12', 'S13', 'S14', 'S16'],
@@ -110,14 +110,14 @@ export default [
     steps: [
       'Any order:',
       'Kill about 50 zombies with traps: Verrückt electric trap or Origins flogger.',
-      'Destroy a Panzer’s chest power core; keep firing after it breaks until the cue.',
+      'For the Panzer weapon cue, the video guides shoot the chest core. If you still need the cue, target the arm gun.',
       'Shoot off a Panzer’s face plate.',
       'Final cue: take it from the Kino stage, right side, at the back.',
     ],
     notes: [
       'One Panzer can give both; fire in bursts so it doesn’t die first.',
       'First Panzer about round 18-20, the next about 10 rounds later (wiki).',
-      'Panzer step can glitch: if no chime, try another Panzer.',
+      'The community PC script and save reference track gun and faceplate detachment. If a cue never plays, try another Panzer.',
       'Also called the Knight or Crusader helmet.',
     ],
     sources: ['S3', 'S12', 'S13', 'S14', 'S17', 'S18'],
@@ -129,13 +129,14 @@ export default [
     steps: [
       'Go to the Giant Apothicon stomach (Pack-a-Punch room).',
       'Wait for the rumble and thick green mist (about every 3 min).',
-      'Standing in the acid during the mist, kill: 50 zombies, 10 Furies, 5 Enslaved Keepers, 5 Parasites, 5 spiders, 3 Margwas (2+ types).',
-      'Any order, any weapon; each enemy type chimes when done.',
+      'Keep yourself and the target in the stomach acid during green mist. Listen for a chime as each enemy group is complete.',
+      'PC script counters: 50 zombies, 10 Furies, 10 Enslaved Keepers, 5 Parasites, 5 spiders, 3 Margwas.',
+      'The wiki and Ray recommend including at least two Margwa types.',
       'Final chime: take it from the Kino stage, middle.',
     ],
     notes: [
-      'Wiki says 15 Parasites and 15 spiders; SBZ, ANDYANATOR and Ray Pooperton say 5 each.',
-      'No Panzer needed; Rofl’s 2016 guide added one.',
+      'The wiki lists 15 Parasites and 15 spiders. SBZ, ANDYANATOR and Ray Pooperton report five each. The PC script and save reference count five each and ten Keepers. Other guides list five Keepers.',
+      'The PC script lists six enemy groups. Rofl’s 2016 route also killed a Panzer.',
       'Li’l Arnies, Apothicon Servant and Wonder Weapons all count.',
     ],
     sources: ['S3', 'S12', 'S13', 'S14', 'S18', 'S19'],

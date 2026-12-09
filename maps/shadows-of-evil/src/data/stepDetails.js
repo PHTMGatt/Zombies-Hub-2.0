@@ -142,6 +142,7 @@ const soeGuideSteps = [
     refs: [
       { type: 'sequence', label: 'Order', items: ['Four Gateworms', 'Summoning Key on the table', 'Survive ~30 s'] },
       { type: 'facts', label: 'In the ritual room', items: [
+        { k: 'Sword', v: 'Not needed for this ritual' },
         { k: 'Pedestals', v: 'The 2 on the altar side make wall-run walls; the 2 far ones make a path back' },
         // added 2026-12-07
         { k: 'When it ends', v: 'The Shadowman takes the key, a Margwa spawns and Pack-a-Punch opens' },

@@ -4,11 +4,12 @@ import BackToStep from '../../../../shared/guide/BackToStep';
 import { stepOrigin } from '../../../../shared/guide/stepLinks';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
 import detailedSteps from '../data/stepDetails';
-import { mobRun, roofAccess } from '../data/mobGuide';
+import { mobRun, roofAccess, blueSkulls, skullThrowRule } from '../data/mobGuide';
 import mainSteps from '../data/mobGuideSteps';
+import useMobChecklist from './useMobChecklist';
 import FlightChecklist from './FlightChecklist';
 import PrisonerCodes from './PrisonerCodes';
-import ZoomImage from '../../../../shared/ui/ZoomImage';
+import MobPhoto from './MobPhoto';
 import schematic from '../../../../apps/hub/src/assets/images/BO2/Mob_Of_The_Dead.webp';
 import cerberus from '../assets/images/alcatraz-cerberus-cellblock.webp';
 import chairs from '../assets/images/motd-electric-chairs.webp';
@@ -36,6 +37,24 @@ function LocationLine({ text }) {
   return <><strong>{text.slice(0, divider + 1)}</strong>{text.slice(divider + 1)}</>;
 }
 
+function SkullChecklist() {
+  const { checked, toggle, clear } = useMobChecklist('zh-mob-blue-skulls', blueSkulls.map(skull => skull.name));
+  return <>
+    <p>{skullThrowRule}</p>
+    <fieldset className="mob-flight-check">
+      <legend>Blue skulls collected</legend>
+      <div className="mob-flight-check__count" aria-live="polite">{checked.size} / {blueSkulls.length}</div>
+      {blueSkulls.map(({ name, detail }) => (
+        <label key={name}>
+          <input type="checkbox" checked={checked.has(name)} onChange={() => toggle(name)} />
+          <span><strong>{name}:</strong> {detail}</span>
+        </label>
+      ))}
+      {checked.size > 0 && <button type="button" onClick={clear}>Clear skulls</button>}
+    </fieldset>
+  </>;
+}
+
 const earlierAnchors = { plane: 'parts', 'trip-1': 'trips', retriever: 'heads' };
 
 function Entry({ step, back }) {
@@ -60,7 +79,7 @@ function Entry({ step, back }) {
       {step.id === 'plane' ? <>
         <FlightChecklist crossing="plane" />
         <p><LocationLine text={roofAccess} /></p>
-      </> : <Lines className="mob-sheet-step__lines">
+      </> : step.id === 'skulls' ? <SkullChecklist /> : <Lines className="mob-sheet-step__lines">
         {step.details.map((detail) => <li key={detail}><LocationLine text={detail} /></li>)}
       </Lines>}
       {(step.id === 'trip-2' || step.id === 'trip-3') && <FlightChecklist crossing={step.id} />}
@@ -88,7 +107,7 @@ export default function MobSectionPage({ title, description, chips = [], note, s
       {origin && !steps.some((step) => step.id === origin) && back}
       <div className="mob-section-page">
         <header className="mob-sheet-header">
-          {photo && <ZoomImage className="mob-sheet-photo" {...photo} />}
+          {photo && <MobPhoto className="mob-sheet-photo" {...photo} />}
           <div className="mob-sheet-intro">
             <h2>{title}</h2>
             <ul className="mob-sheet-chips">{chips.map((chip) => <li key={chip}>{chip}</li>)}</ul>

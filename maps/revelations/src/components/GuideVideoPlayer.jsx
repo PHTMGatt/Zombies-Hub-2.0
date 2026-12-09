@@ -112,7 +112,7 @@ function TimedClip({ clip, title, onStatus }) {
   return <div className="rev-video__embed" ref={container} />;
 }
 
-const GuideVideoPlayer = forwardRef(function GuideVideoPlayer({ title, poster, clip }, ref) {
+const GuideVideoPlayer = forwardRef(function GuideVideoPlayer({ title, poster, filmPoster, clip }, ref) {
   const [status, setStatus] = useState('Ready');
   const [attempt, setAttempt] = useState(0);
   const [zoomed, setZoomed] = useState(false);
@@ -125,12 +125,13 @@ const GuideVideoPlayer = forwardRef(function GuideVideoPlayer({ title, poster, c
     setStatus('Ready');
     setZoomed(false);
   }
-  useImperativeHandle(ref, () => ({ showPhoto }), []);
-
   function play() {
+    setZoomed(false);
     setStatus('Loading');
     setAttempt(value => value + 1);
   }
+
+  useImperativeHandle(ref, () => ({ showPhoto, play }), []);
 
   return (
     <figure className="rev-video">
@@ -138,9 +139,9 @@ const GuideVideoPlayer = forwardRef(function GuideVideoPlayer({ title, poster, c
         {showCover ? (
           <button className="rev-video__cover" type="button" onClick={play}
             aria-label={`${status === 'Unavailable' ? 'Retry' : 'Play'} ${clip.title} from ${formatTime(clip.start)} to ${formatTime(clip.end)}`}>
-            <img className="rev-video__poster" src={poster} alt="" />
+            <img className="rev-video__poster" src={filmPoster ?? poster} alt="" />
             <span className="rev-film-play" aria-hidden="true"><FiPlay /></span>
-            {photoLabel !== 'Location photo' && <span className="rev-video__plate">{photoLabel}</span>}
+            {!filmPoster && photoLabel !== 'Location photo' && <span className="rev-video__plate">{photoLabel}</span>}
           </button>
         ) : (
           <TimedClip key={attempt} clip={clip} title={`${title} · ${clip.title}`} onStatus={setStatus} />
@@ -156,7 +157,7 @@ const GuideVideoPlayer = forwardRef(function GuideVideoPlayer({ title, poster, c
         <div className="rev-video__tools">
           {!showCover && <button type="button" onClick={play} aria-label={`Replay ${clip.title}`}><FiRotateCcw aria-hidden="true" /></button>}
           <button type="button" className="rev-photo-open" onClick={() => { showPhoto(); setZoomed(true); }} aria-label={`Enlarge photo: ${photoTitle}`}>
-            <FiMaximize2 aria-hidden="true" /><span>Photo</span>
+            <FiMaximize2 aria-hidden="true" /><span>{filmPoster ? 'Location photo' : 'Photo'}</span>
           </button>
         </div>
       </figcaption>

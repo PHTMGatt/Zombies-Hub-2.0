@@ -20,7 +20,7 @@ test('the compact Main Guide retains quest requirements and failure recovery on 
     eggs: [/Samantha’s bed.*Kino stage podium/, /four map regions/, /yellow nest/, /near(?:by| it)/i, /10 zombie(s| souls)/, /Gateworm/],
     runes: [/Gateworm/, /beeping/, /three possible spots/, /four runes/, /Kino projector room/],
     symbols: [/every player.*purple rift/i, /four symbols/i, /every game|each game|random/i, /inventory/, /back of the room/, /four waves of two Margwas/i, /one more per wave in co-op/, /two Max Ammos drop before/i, /next round.*new order/, /Idle Eyes/],
-    throws: [/Nacht for last/, /Kino chandelier/i, /clocktower face/i, /Focusing Stone/, /Origins mound tombstone/, /open Mob cell/, /MG42.*fountain/, /Nacht red barrel/, /Melee during the teleport/],
+    throws: [/red barrel at Nacht is seventh in CodeNamePizza’s route/i, /Kino chandelier/i, /clocktower face/i, /Focusing Stone/, /Origins mound tombstone/, /open Mob cell/, /MG42.*fountain/, /Nacht red barrel/, /Melee during the teleport/],
     boss: [/Kino teleporter/, /four altars/, /10 zombie kills/, /Key.*ghost S.O.P.H.I.A./, /Shadowman.*Apothicon’s mouth/, /interact with the book/, /Death Machine/],
   };
   assert.deepEqual(steps.map(step => step.id), Object.keys(facts));

@@ -4,7 +4,7 @@ import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg
 import stepReferences from '../data/stepDetails';
 import { stepLinkHref } from '../../../../shared/guide/stepLinks';
 import steps from '../data/revGuideSteps';
-import godMask from '../assets/helmets/apothicon.webp';
+import godMaskPortrait from '../assets/mannequins/apothicon.webp';
 import '../styles/MainGuide.css';
 
 const base = '/maps/revelations';
@@ -50,7 +50,7 @@ export default function MainGuide() {
       <header className="rev-intro">
         <h2>For The Good Of All</h2>
         <p>Summon S.O.P.H.I.A. and defeat the Shadowman.
-          {' '}Complete all prior Easter Eggs to also earn <em>“A Better Tomorrow.”</em></p>
+          {' '}Complete the earlier Black Ops III main quests to also earn <em>“A Better Tomorrow.”</em></p>
       </header>
       <div className="rev-quest">
         <aside className="rev-quest-rail">
@@ -95,8 +95,10 @@ export default function MainGuide() {
             </div>
           </article>
           <Link className="rev-headgear-link" to={base + '/helmets'}>
-            <img src={godMask} width="92" height="58" alt="" />
-            <span><b>Hats &amp; helmets</b><small>God Mask &amp; seven more</small></span>
+            <span className="rev-headgear-portrait">
+              <img src={godMaskPortrait} width="48" height="48" alt="" />
+            </span>
+            <span><b>Masks &amp; Helmets</b><small>God Mask &amp; seven more</small></span>
             <span className="rev-headgear-arrow" aria-hidden="true">→</span>
           </Link>
         </div>

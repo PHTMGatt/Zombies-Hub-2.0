@@ -40,8 +40,13 @@ try {
     await page.waitForURL('**/easter-eggs/shangri-la-chronicles');
     await page.goto(base + '/info/kino-der-toten?game=Black%20Ops%203');
     const release = page.locator('.release-sheet');
-    assert.equal(await release.getByRole('link', { name: 'Side Easter Eggs' }).getAttribute('href'), '/side-easter-eggs/kino');
+    const kinoSide = release.getByRole('link', { name: 'Side Easter Eggs' });
+    assert.equal(await kinoSide.getAttribute('href'), '/side-easter-eggs/kino?game=Black%20Ops%203');
     assert.equal(await release.getByText('Coming soon').count(), 0);
+    await kinoSide.click();
+    await page.getByRole('link', { name: 'Hidden radios' }).click();
+    assert.equal(new URL(page.url()).searchParams.get('game'), 'Black Ops 3');
+    assert.match(await page.locator('#radios').innerText(), /Pharo wall-buy; press Use/);
 
     await page.goto(`${base}/easter-eggs/tranzit`, { waitUntil: 'networkidle' });
     assert.equal(await page.locator('h1').first().textContent(), 'TranZit', `${name}: TranZit has its video page`);

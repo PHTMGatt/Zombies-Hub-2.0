@@ -47,7 +47,7 @@ export function guideInventoryLabel(maps) {
 function groupSharedVideos(maps) {
   const entries = new Map();
   for (const map of maps) {
-    const video = fullGuide(map) ? null : videoGuideRoute(map);
+    const video = fullGuide(map) ? null : videoGuideRoute(map)?.split('?')[0];
     if (!video) { entries.set(map, map); continue; }
     const first = entries.get(video);
     if (!first) entries.set(video, map);

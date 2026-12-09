@@ -8,7 +8,9 @@ const routeSlug = (map) => (map.game === 'Black Ops 3' && guides.some((guide) =>
 
 export function videoGuideRoute(map) {
   const slug = routeSlug(map);
-  return hasVideoSlug(slug) ? `/easter-eggs/${slug}` : null;
+  if (!hasVideoSlug(slug)) return null;
+  const shared = guides.find(guide => guide.slug === slug)?.sharedVideoEditions?.includes(map.game);
+  return '/easter-eggs/' + slug + (shared ? '?game=' + encodeURIComponent(map.game) : '');
 }
 
 /*

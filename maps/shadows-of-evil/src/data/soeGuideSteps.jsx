@@ -22,7 +22,7 @@ const soeGuideSteps = [
   {
     id: 'pap',
     title: 'Open Pack-a-Punch',
-    goal: 'Set four Gateworms on the Sacred Place pedestals, then place the Summoning Key on the table. Survive the ritual to open Pack-a-Punch.',
+    goal: 'Sword not needed here. Place four Gateworms on the Sacred Place pedestals and the Summoning Key on the table. Survive to open Pack-a-Punch.',
     links: [{ to: DETAILS, section: 'step-3', label: 'Gateworm pedestals' }],
   },
   {

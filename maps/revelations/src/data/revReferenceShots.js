@@ -1,8 +1,8 @@
 /*
  * Revelations reference screenshots that used to sit inside the Main Guide steps. The Main Guide is the Easter Egg
  * steps only; these belong to the tabs: servantRocks → Apothicon Upgrade (#servant-rocks), boneSpots and
- * turretShot → Egg Locations (#bone-spots, #turret-shot). The repo's own in-game captures, unchanged.
- * Moved verbatim from revGuideSteps.jsx; every alt text and caption is as it was.
+ * turretShot → Egg Locations (#bone-spots, #turret-shot). The guide’s existing in-game captures.
+ * See docs/sources/revelations.md for the frame and landmark checks.
  */
 import servantSpawn from '../assets/rev-ref/servant-spawn.webp';
 import servantSpawnAim from '../assets/rev-ref/servant-spawn-aim.webp';
@@ -54,7 +54,7 @@ export const boneSpots = [
   bone('verruckt', 'Verrückt', boneVerruckt),
   bone('de', 'Der Eisendrache', boneDe),
   bone('nacht', 'Nacht', boneNacht),
-  { id: 'absorb', label: 'Absorbing', images: [{ src: bonesAbsorb, alt: 'Absorbing a revealed bone with the upgraded Apothicon Servant', caption: 'Then absorb it with the upgraded Servant', ...IMG }] },
+  { id: 'absorb', label: 'Absorbing', images: [{ src: bonesAbsorb, alt: 'The assembled bone pile on the upper floor of Nacht', caption: 'At Nacht, shoot the assembled bones with the upgraded Servant', ...IMG }] },
 ];
 
 export const turretShot = { src: turretBeam, alt: 'Laser turret firing at the blue rock behind a rift', caption: 'Turret shot', ...IMG };

@@ -4175,5 +4175,11 @@
     ],
     "reason": "Ranked status determines the per-player rule. Online unranked and local games require all four upgrades.",
     "spec": "docs/sources/der-eisendrache.md [S1 Prerequisites; S10 02:56] and DevOps lobby-rule verification on 88738946"
+  },
+  {
+    "text": "Shangri-La: Focusing Stone / blue orb on the staff at the top of the stairs.",
+    "layer": "data",
+    "reason": "The guide identifies the same target by its staff and temple stairs. The source evidence does not establish blue as a reliable aiming cue.",
+    "spec": "Revelations December 8 lore audit, Focusing Stone"
   }
 ]

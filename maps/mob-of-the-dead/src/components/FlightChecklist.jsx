@@ -1,27 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
+import useMobChecklist from './useMobChecklist';
 import { icarusParts } from '../data/mobGuide';
 
 export default function FlightChecklist({ crossing }) {
-  const storageKey = 'zh-mob-icarus-' + crossing;
-  const [checked, setChecked] = useState(() => {
-    try {
-      const saved = JSON.parse(sessionStorage.getItem(storageKey));
-      return new Set(icarusParts.filter(part => Array.isArray(saved) && saved.includes(part.name)).map(part => part.name));
-    } catch { return new Set(); }
-  });
-
-  function update(next) {
-    setChecked(next);
-    try { sessionStorage.setItem(storageKey, JSON.stringify([...next])); } catch { /* Keep the current run in memory. */ }
-  }
-
-  function toggle(name) {
-    const next = new Set(checked);
-    if (next.has(name)) next.delete(name);
-    else next.add(name);
-    update(next);
-  }
-
+  const { checked, toggle, clear } = useMobChecklist('zh-mob-icarus-' + crossing, icarusParts.map(part => part.name));
   const parts = crossing === 'plane';
   return (
     <fieldset className="mob-flight-check">
@@ -40,7 +22,7 @@ export default function FlightChecklist({ crossing }) {
           </label>
         ))}
       </div>
-      {checked.size > 0 && <button type="button" onClick={() => update(new Set())}>Clear {parts ? 'parts' : 'fuel'}</button>}
+      {checked.size > 0 && <button type="button" onClick={clear}>Clear {parts ? 'parts' : 'fuel'}</button>}
     </fieldset>
   );
 }

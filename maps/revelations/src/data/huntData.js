@@ -24,7 +24,7 @@ export const bones = [
   { id: 'shang', order: 2, area: 'Shangri-La', landmark: 'Above the Stamin-Up machine.', sources: ['S1', 'S2'], shot: 'bone-shang.webp', video: null, gaps: ['video timestamp'] },
   { id: 'origins', order: 3, area: 'Origins', landmark: 'Outside the map: behind the VMP wall buy (S1), next to the Giant footprint (S2).', sources: ['S1', 'S2'], shot: 'bone-origins.webp', video: null, check: true, gaps: ['video timestamp', 'confirm the two anchors are the same spot'] },
   { id: 'verruckt', order: 4, area: 'Verrückt', landmark: 'Left of the Corruption Engine while facing it, above a big rock (near the waterfall).', sources: ['S1', 'S2'], shot: 'bone-verruckt.webp', video: null, gaps: ['video timestamp'] },
-  { id: 'de', order: 5, area: 'Der Eisendrache', landmark: 'Outside the map on the wall run (antigravity): on the lower end of the third floating wall.', sources: ['S1', 'S2'], shot: 'bone-de.webp', video: null, check: true, gaps: ['video timestamp', 'the "fourth wall" is single-source (S1)'] },
+  { id: 'de', order: 5, area: 'Der Eisendrache', landmark: 'Outside the map on the wall run (antigravity): on the lower end of the third floating wall.', sources: ['S1', 'S2'], shot: 'bone-de.webp', video: null, gaps: ['video timestamp'] },
   { id: 'nacht', order: 6, area: 'Nacht der Untoten', landmark: 'Roof of the bunker, above the portal to the Der Eisendrache area.', sources: ['S1', 'S2'], shot: 'bone-nacht.webp', video: null, gaps: ['video timestamp'] },
 ];
 export const boneFinish = { id: 'absorb', landmark: 'Upper level of Nacht: absorb the bone pile with the upgraded Servant, then shoot Sophia’s corpse for the reel.', shot: 'bones-absorb.webp', gaps: ['sources differ on whether the corpse is shot once or twice'] };
@@ -75,9 +75,9 @@ const runeSource = {
   'Jump Pad Toward Origins': ['Near the jump pad to Origins', false],
   'Jump Pad Toward Shangri-La': ['Near the jump pad to Shangri-La', false],
   'Next to Quick Revive': ['Left of Quick Revive', false],
-  'Back Wall by Corruption Engine': ['Mob of the Dead: across from the KN-44 wall buy, under a lamp', true],
-  'Wall Next to Cell Block': ['Mob of the Dead: left of the Cafeteria entrance, by the fallen bulletin board', true],
-  'Tunnel Between Origins and Mob': ['Origins: near the Generator 3 door to the Mob of the Dead area', false],
+  'Back Wall by Corruption Engine': ['Face the back wall by the engine and look down at the fallen board.', false],
+  'Wall Next to Cell Block': ['Leave the cell block through the doorway and check the wooden wall ahead.', false],
+  'Tunnel Between Origins and Mob': ['In the tunnel, check the timber opposite the KN-44 wall buy, under the lamp.', false],
   'Zetsubou Test Tubes': ['Right of the two test tubes in the Zetsubou No Shima room', false],
   'Metal Fence by Electric Trap': ['In front of the metal fencing in the Power Room', false],
   'Path Toward Kino Jump Pad': ['On the footpath to the Kino jump pad', false],
@@ -106,7 +106,7 @@ export const runeSets = runeAreas.map((name, i) => ({ id: slug(name), name, orde
 const throwSource = [
   'Radio in the chandelier (Kino)',
   'Clock above the Undercroft (Der Eisendrache)',
-  'Focusing Crystal, left of the temple entrance (Shangri-La)',
+  'Focusing Stone on the staff at the top of the Shangri-La temple stairs.',
   'Tombstone on a scaffolding platform, left of Wunderfizz (Origins)',
   'Poster in one of the cells (Mob of the Dead)',
   'Mounted MG42 atop the fountain, right of the Corruption Engine (Verrückt)',

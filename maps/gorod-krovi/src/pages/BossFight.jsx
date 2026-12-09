@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { FiCrosshair } from 'react-icons/fi';
 import { useLocation } from 'react-router-dom';
-import ZoomImage from '../../../../shared/ui/ZoomImage';
+import ZoomImage from '../components/ZoomImage';
 import RouteTabs from '../components/RouteTabs';
 import dragonPhoto from '../assets/gk-dragon-weak-point.webp';
 import mech from '../assets/gk-nikolai-weak-points.webp';

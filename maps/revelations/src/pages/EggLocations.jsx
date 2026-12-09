@@ -90,10 +90,9 @@ function EggClips() {
   );
 }
 
-// Conflicting source landmarks for these two captures are kept out of the directions.
+// The Origins captures use different landmarks. Let the player match the sightline.
 const captureDirections = {
   origins: 'Look beyond the playable area. Match the rock and your sightline to the capture.',
-  de: 'Activate anti-gravity and look outside the map during the wall run.',
   absorb: 'Fire the upgraded Servant at each revealed bone. Once all six are upstairs in Nacht, shoot the pile and then the body with the upgraded Servant.',
 };
 

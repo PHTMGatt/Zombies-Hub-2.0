@@ -1,69 +1,56 @@
+/* The original Rev3 lower crop, painted on the footer itself. */
 .revelations-module .rev-footer {
-  position: relative;
+  flex: none;
   width: 100%;
   min-height: 66px;
-  margin-top: 0;
+  padding: .75rem clamp(1rem, 3vw, 2rem);
+  border-top: 1px solid #7398b8;
+  background: linear-gradient(rgba(2, 5, 15, .68), rgba(2, 5, 15, .72)),
+    url('../assets/images/Rev3.webp') center 72% / cover no-repeat;
+  color: #e6ecff;
+}
+
+.revelations-module .rev-footer__inner {
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 0.75rem 1rem;
-  overflow: visible;
-  color: #ccccff;
-  background:
-    radial-gradient(ellipse 34% 95% at 50% 50%, rgba(3, 6, 16, 0.78), rgba(3, 6, 16, 0.36) 70%, transparent 100%),
-    linear-gradient(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.2)),
-    url('../assets/images/Rev3.webp') center 72% / cover no-repeat;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow: 0 -2px 14px rgba(0, 153, 255, 0.28);
-  isolation: isolate;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  max-width: var(--rev-width);
+  margin-inline: auto;
 }
-
-.revelations-module .rev-footer::before {
-  content: '';
-  position: absolute;
-  left: -2%;
-  right: -2%;
-  top: -40px;
-  height: 46px;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    linear-gradient(to top, rgba(5, 8, 20, 0.9), rgba(5, 8, 20, 0.34) 48%, transparent 100%),
-    url('../assets/images/Rev3.webp') center 72% / cover no-repeat;
-  filter: blur(10px) saturate(1.08);
-  opacity: 0.65;
-  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 34%, transparent 100%);
-  mask-image: linear-gradient(to top, #000 0%, #000 34%, transparent 100%);
+.revelations-module .rev-footer__identity {
+  display: grid;
+  gap: .15rem;
+  color: #d3e2f0;
+  font-size: .78rem;
+  line-height: 1.45;
 }
-
-.revelations-module .rev-footer p {
-  margin: 0;
+.revelations-module .rev-footer__identity strong {
+  color: var(--rev-ink);
+  font-size: .95rem;
+  font-weight: 750;
+}
+.revelations-module .rev-footer__sources {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+.revelations-module .rev-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: #e6ecff;
-  font-size: 0.82rem;
+  font-size: .82rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  text-shadow: 0 1px 4px #000, 0 0 12px rgba(0, 0, 0, 0.85);
+  text-decoration: underline;
+  text-decoration-color: #648196;
+  text-underline-offset: .22em;
 }
-
-@media (max-width: 768px) {
-  .revelations-module .rev-footer {
-    background:
-      radial-gradient(ellipse 70% 95% at 50% 50%, rgba(3, 6, 16, 0.78), rgba(3, 6, 16, 0.36) 70%, transparent 100%),
-      linear-gradient(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.2)),
-      url('../assets/images/Rev3.webp') center 72% / cover no-repeat;
-    min-height: 58px;
-    padding: 0.65rem 0.75rem;
-  }
-
-  .revelations-module .rev-footer::before {
-    top: -30px;
-    height: 34px;
-  }
-
-  .revelations-module .rev-footer p {
-    font-size: 0.75rem;
+@media (max-width: 640px) {
+  .revelations-module .rev-footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: .35rem;
   }
 }
-
-.revelations-module .rev-footer p { text-align: center; }
-.revelations-module .rev-footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .19em; }

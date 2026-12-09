@@ -3,8 +3,9 @@ import { huntFrame } from '../data/fieldPhotos';
 import GuideVideoPlayer from '../components/GuideVideoPlayer';
 import RevReferenceDesk from '../components/RevReferenceDesk';
 import RevSectionHeader from '../components/RevSectionHeader';
-import RevOptionList from '../components/RevOptionList';
-import { throwsTargets } from '../data/huntData';
+import ThrowJumpList from '../components/ThrowJumpList';
+import filmPoster from '../assets/rev-ref/codenamepizza-tt3mpH7Rrfo.jpg';
+import { HUNT_VIDEO, throwsTargets } from '../data/huntData';
 import '../styles/Reference.css';
 
 const targets = throwsTargets.map(record => ({
@@ -12,13 +13,27 @@ const targets = throwsTargets.map(record => ({
   ...huntFrame(record),
 }));
 
+const savedThrowKey = 'rev-summoning-key-target';
+
+function lastTarget() {
+  try {
+    const saved = window.sessionStorage.getItem(savedThrowKey);
+    return targets.find(target => target.key === saved) ?? targets[0];
+  } catch {
+    return targets[0];
+  }
+}
+
 export default function SummoningKey() {
   const videoRef = useRef(null);
-  const [target, setTarget] = useState(targets[0]);
+  const [target, setTarget] = useState(lastTarget);
 
   function selectTarget(next) {
     setTarget(next);
-    videoRef.current?.showPhoto();
+    try {
+      window.sessionStorage.setItem(savedThrowKey, next.key);
+    } catch { /* Keep the selection available for this visit when storage is blocked. */ }
+    videoRef.current?.play();
   }
 
   return (
@@ -27,12 +42,17 @@ export default function SummoningKey() {
         <RevSectionHeader
           kicker="Step 11 · Summoning Key"
           title="Summoning Key Throws"
-          intro="Throw the key at the first six targets in any order. Save the red barrel at Nacht for the seventh throw."
+          intro="Select a target to jump to its throw in the film. CodeNamePizza finishes at the red barrel in Nacht."
         />
         <RevReferenceDesk media={
-          <GuideVideoPlayer ref={videoRef} title="Revelations Summoning Key throws" poster={target.photo} clip={target} />
+          <div className="rev-throw-film">
+            <GuideVideoPlayer ref={videoRef} title="Revelations Summoning Key throws"
+              poster={target.photo} filmPoster={filmPoster} clip={target} />
+            <a className="rev-throw-credit" href={`https://www.youtube.com/watch?v=${HUNT_VIDEO.id}&t=${target.start}s`}
+              target="_blank" rel="noreferrer">Film by {HUNT_VIDEO.author}<span aria-hidden="true"> ↗</span></a>
+          </div>
         }>
-          <RevOptionList label="Summoning Key throws" heading="Throw targets" options={targets} activeKey={target.key} onSelect={selectTarget} />
+          <ThrowJumpList options={targets} activeKey={target.key} onSelect={selectTarget} />
         </RevReferenceDesk>
       </section>
     </div>

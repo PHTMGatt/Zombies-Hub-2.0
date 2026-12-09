@@ -1,3 +1,4 @@
+import { challengeDirectory } from '../../maps/gorod-krovi/src/data/challengeDirectory.js';
 /*
  * Player-language search: "ice staff code", "gorod valves", "mob plane parts", "de wisps".
  *
@@ -122,7 +123,11 @@ export const SEARCH_ENTRIES = [
   { map: 'gorod-krovi', kind: 'guide', title: 'Love and War — tracked guide', to: '/maps/gorod-krovi', keywords: ['bo3', 'main easter egg', 'main quest', 'ee', 'walkthrough', 'steps'] },
   { map: 'gorod-krovi', kind: 'tool', title: 'Valve Solver', stepId: 'valves', to: ref('gorod-krovi', 'valves'), keywords: ['valves', 'valve', 'valve solver', 'pipes', 'green light', 'cylinder', 'master code cylinder'] },
   { map: 'gorod-krovi', kind: 'ref', title: 'Six trophies', stepId: 'trophies', to: ref('gorod-krovi', 'trophies'), keywords: ['trophies', 'trophy', 'trophy locations', 'silver trophies'] },
-  { map: 'gorod-krovi', kind: 'ref', title: 'S.O.P.H.I.A. challenges', stepId: 'challenges', to: ref('gorod-krovi', 'challenges'), keywords: ['challenges', 'sophia', 'sophia challenges', 'gersh', 'bombs', 'mangler', 'valkyrie'] },
+  { map: 'gorod-krovi', kind: 'ref', title: 'S.O.P.H.I.A. challenges', stepId: 'challenges', to: ref('gorod-krovi', 'challenges'), keywords: ['challenges', 'sophia', 'sophia challenges'] },
+  ...challengeDirectory.map(({ id, title, keywords }) => ({
+    map: 'gorod-krovi', kind: 'ref', title, keywords,
+    to: '/maps/gorod-krovi/trophies?challenge=' + id + '#challenge-list',
+  })),
   { map: 'gorod-krovi', kind: 'ref', title: 'Code cylinders + Dragon Network', stepId: 'dragon-network', to: ref('gorod-krovi', 'dragon-network'), keywords: ['cylinders', 'code cylinders', 'groph', 'dragon network', 'power'] },
   { map: 'gorod-krovi', kind: 'ref', title: 'Dragon Shield parts', stepId: 'shield', to: ref('gorod-krovi', 'shield'), keywords: ['shield', 'shield parts', 'guard of fafnir', 'dragon shield'] },
   { map: 'gorod-krovi', kind: 'ref', title: 'Dragon egg → Gauntlet', stepId: 'egg', to: ref('gorod-krovi', 'egg'), keywords: ['egg', 'dragon egg', 'gauntlet', 'whelp', 'siegfried'] },

@@ -3,11 +3,9 @@ import revelationsLilArniesUpgrade from '../../assets/images/Secrets/revelations
 import revelationsAllZombieSongsRadio from '../../assets/images/Secrets/revelations-all-zombie-songs-radio.webp';
 import revelationsTheGiftKinoTeddyBear from '../../assets/images/Secrets/revelations-the-gift-kino-teddy-bear.webp';
 import apothicon from '../../../../../maps/revelations/src/assets/helmets/apothicon.webp';
+
 // src/data/sideEE/rev.js
-// Revelations side Easter eggs. Checked 2026-12-06 (Zombies dept): every line has two or more independent guides
-// behind it. The Keeper Protector is a main-quest step (Revelations guide). Left out as single-source or disputed:
-// the M1927 chalk messages (order and two spots disputed), the Buzz Cut time limit, melee weapon costs, the Katana
-// cost, the other hats' requirements and bonuses, upgraded Li'l Arnies.
+// Revelations side Easter eggs. See docs/sources/revelations.md for the videos, disputed figures and PC script comparison.
 //
 // Sources
 //   the gift:  zombiescodex.com/black-ops-3/revelations/ ; codzombieguides.com/revelations
@@ -26,7 +24,7 @@ export const revSteps = [
     id: 'free-perk',
     film: { artwork: revelationsFreePerkWallRun, videoId: 'WTGTp5VJNts', start: '00:29' },
     title: 'Free perk (wall-run)',
-    goal: 'In the Der Eisendrache section, turn on low gravity, then wall-run and jump up and around the outside of the room to a perk bottle: a random perk, for everyone in co-op.',
+    goal: 'Turn on low gravity at the Der Eisendrache pyramid and follow the outside wall-run to the perk bottle. In co-op, each player can make the run and claim a random perk.',
   },
   {
     id: 'melee-trials',
@@ -48,15 +46,15 @@ export const revSteps = [
     id: 'katana',
     film: { videoId: '5ubYEOggujY', start: '10:58', label: 'Spawn truck wisp' },
     title: 'Takeo’s Katana',
-    goal: 'Only if you have finished all five earlier BO3 main Easter eggs. Grab the wisp on the Spawn truck’s headlights; when the main quest opens Samantha’s room, use the “?” box there. The Katana then appears on the Shangri-La melee board.',
+    goal: 'Look for a wisp on the Spawn truck’s headlight. Carry it to the “?” box in Samantha’s room during the Kronorium trip. Buy the katana at the top of the Shangri-La stairs toward Der Eisendrache.',
     critical: ['Take no damage while carrying the wisp.'],
-    refs: [{ type: 'facts', items: [{ k: 'Reward', v: 'One-hit kills to about round 42, and every wall or Box gun comes Pack-a-Punched' }] }],
+    refs: [{ type: 'facts', items: [{ k: 'Wisp prerequisite', v: 'The wiki lists a lobby member with A Better Tomorrow. SBZ describes completing the five earlier main quests. Check the truck for the wisp.' }, { k: 'Reward', v: 'One-hit kills to about round 42, and every wall or Box gun comes Pack-a-Punched' }] }],
   },
   {
     id: 'hats',
     film: { artwork: apothicon, videoId: 'BA87HyIVmvw', start: '00:06' },
-    title: 'Hats on the Kino stage',
-    goal: 'Finish a hat’s challenge, then take it off a mannequin on the Kino der Toten stage.',
+    title: 'Masks & Helmets',
+    goal: 'Seven unlockable heads appear on the Kino stage. Pick up Al’s Hat directly from an upstairs Mob cell.',
     refs: [{
       type: 'facts',
       label: 'Challenges',
@@ -70,11 +68,11 @@ export const revSteps = [
       label: 'More detail',
       items: [
         { k: 'Wolf kills', v: '15 near the floating skull' },
-        { k: 'Keeper, step 2', v: 'About 7 Enslaved Keepers with a Corruption Turret (skipped if you already have the Wolf head)' },
-        { k: 'Margwa head', v: 'One-shot every head of a regular, fire and void Margwa; wonder weapons don’t count' },
-        { k: 'Fury head', v: 'About 15 Fury headshots; Furies from the engines don’t count (wiki)' },
-        { k: 'Helmet of the King', v: 'About 50 trap kills (Verrückt electric trap or Origins flogger), plus shoot off a Panzer’s face plate and power core, any order' },
-        { k: 'Apothicon mask', v: 'During the green mist, kills in the acid pool: 50 zombies, 10 Furies, 5 Keepers, 5 Parasites, 5 spiders, 3 Margwas (wiki says 15 Parasites and 15 spiders)' },
+        { k: 'Keeper, step 2', v: 'Earn the Dire Wolf Head and let the Keeper Protector kill zombies until its chime. Some guides also report a turret route.' },
+        { k: 'Margwa head', v: 'Use an upgraded sniper on all three mouths of one Margwa. Defeat a fire and a void Margwa and listen for the unlock chime.' },
+        { k: 'Fury head', v: 'Finish the four engines, then kill Furies with a bullet weapon until the chime. Guides report about 15 headshots. The PC script counts 40 bullet kills.' },
+        { k: 'Helmet of the King', v: 'Get trap kills until the cue and shoot off a Panzer’s faceplate. For the other cue, guides target the chest core. The PC script tracks gun detachment.' },
+        { k: 'Apothicon mask', v: 'During green mist, keep yourself and each enemy in the stomach acid. Listen for a chime for each group. The PC script counts 50 zombies, 10 Furies, 10 Keepers, 5 Parasites, 5 spiders and 3 Margwas. Guide counts differ.' },
         { k: 'Al’s Hat', v: 'No challenge: in an upstairs Mob of the Dead cell; cosmetic only, not on the stage' },
       ],
     }],
@@ -89,15 +87,15 @@ export const revSteps = [
     id: 'radio',
     film: { artwork: revelationsAllZombieSongsRadio, videoId: 'cRQaGmif6rU', start: '00:20' },
     title: 'Old-songs radio',
-    goal: 'Open Nacht (override any Corruption Engine), then press four hidden buttons fast until a chime. Shoot the WW2 radio that appears in Nacht: shoot again to skip a song, knife it to stop.',
+    goal: 'Override any Corruption Engine to open Nacht. Press its four hidden buttons quickly in any order until you hear a click. Shoot the downstairs radio to play or skip a song. Knife it to stop.',
     refs: [{
       type: 'facts',
-      label: 'Buttons',
+      label: 'EliteSnipersRF’s button route',
       items: [
-        { k: '1', v: 'Dark corner right of the Der Eisendrache portal' },
-        { k: '2', v: 'Upstairs in the Apothicon tesla room, by the crates' },
-        { k: '3', v: 'Top of the stairs by the Tombstone room, under a bright light' },
-        { k: '4', v: 'Bottom level by the spiral stairs, cracked corner wall' },
+        { k: '1', v: 'Upstairs, around the corner from the console' },
+        { k: '2', v: 'At the back of the upstairs floor' },
+        { k: '3', v: 'Downstairs, by the window' },
+        { k: '4', v: 'At the top of the stairs on the right' },
       ],
     }],
   },
@@ -105,11 +103,15 @@ export const revSteps = [
     id: 'song',
     film: { artwork: revelationsTheGiftKinoTeddyBear, videoId: 'qljon85gwaQ', start: '00:18' },
     title: 'Song: “The Gift”',
-    goal: 'Hold Use on three teddy bears: Verrückt, on a wheelchair in the green-container room (KN-44 wall-buy) · Kino, front-row seat facing the stage · the Mob of the Dead section, on a stool.',
+    goal: 'Hold Use on three teddy bears. In Verrückt, check the chair near the Mob jump-pad landing. In Kino, check the front row facing the stage. In Mob, look on the chair by the tunnel from Origins.',
   },
 ];
 
 export const revSources = [
+  { label: 'Revelations headgear · PC script', href: 'https://github.com/shiversoftdev/t7-source/blob/main/scripts/zm/zm_genesis_wearables.gsc' },
+  { label: 'Revelations mask paths · saved progress', href: 'https://github.com/colin969/bo3_archipelago/blob/main/SAVE_SYSTEM.md#revelations' },
+  { label: 'Radio button route · EliteSnipersRF', href: 'https://www.youtube.com/watch?v=cRQaGmif6rU&t=24s' },
+  { label: 'The Gift · GregFPS', href: 'https://www.youtube.com/watch?v=qljon85gwaQ' },
   { label: 'Zombies Codex', href: 'https://www.zombiescodex.com/black-ops-3/revelations/' },
   { label: 'CoD Zombie Guides', href: 'https://www.codzombieguides.com/revelations' },
   { label: 'Gameranx', href: 'https://gameranx.com/features/id/73105/article/black-ops-3-revelations-how-to-unlock-bonus-melee-weapons' },

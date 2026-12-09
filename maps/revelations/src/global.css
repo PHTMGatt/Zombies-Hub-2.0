@@ -55,28 +55,37 @@
   flex: 1 0 auto;
   display: flex;
   flex-direction: column;
-  overflow: clip;
+  --rev-blend: 16px;
+  clip-path: inset(calc(-1 * var(--rev-blend)) 0 0);
   isolation: isolate;
+}
+
+/* Let the actual stage photograph take over the last 16px of the masthead. */
+.revelations-module .rev-stage-art {
+  position: absolute;
+  inset: calc(-1 * var(--rev-blend)) 0 0;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / 16%) 4px,
+    rgb(0 0 0 / 84%) 12px, black var(--rev-blend));
 }
 
 .revelations-module .rev-backdrop {
   position: absolute;
-  inset: -5px;
+  inset: calc(var(--rev-blend) - 24px) -24px -24px;
   z-index: -2;
-  background: #0a0e1d url('./assets/rev-guide/Main/Revelations.webp') center top / 100% auto no-repeat;
-  filter: blur(2.5px) saturate(.89);
+  background: url('./assets/rev-guide/Main/Revelations.webp') center / cover no-repeat;
+  filter: blur(12px) brightness(.5);
   pointer-events: none;
 }
 
-.revelations-module .rev-stage::before {
+.revelations-module .rev-stage-art::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 48% 14rem at 50% 5rem, #10152bf2 6%, #10162baa 56%, transparent),
-    linear-gradient(180deg, #10132921, #0a101b45 13rem, #070c18b0 31rem, #080c18 57rem);
+  background: linear-gradient(180deg, #06081214 var(--rev-blend), #06081255);
 }
 
 .revelations-module .rev-page {
@@ -243,13 +252,6 @@
   }
 }
 
-@media (max-width: 760px) {
-  .revelations-module .rev-backdrop { background-size: auto 38rem; background-position: 45% top; }
-  .revelations-module .rev-stage::before {
-    background: radial-gradient(ellipse 93% 11rem at 50% 3rem, #090f22da 10%, #0810219c 62%, transparent),
-      linear-gradient(180deg, #08102117, #090e1b88 18rem, #080c18 38rem);
-  }
-}
 @keyframes rev-develop {
   from { opacity: .64; }
   to { opacity: 1; }

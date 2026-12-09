@@ -20,7 +20,9 @@ export default function RevelationsRoutes() {
       <Header />
       {/* One cinematic backdrop shared by every section, so pages only render their own content. */}
       <div className="rev-stage">
-        <div className="rev-backdrop" aria-hidden="true" />
+        <div className="rev-stage-art" aria-hidden="true">
+          <div className="rev-backdrop" />
+        </div>
         <BackToStep guidePath="/maps/revelations" steps={revGuideSteps} />
         <Routes>
           <Route index element={<MainGuide />} />

@@ -16,6 +16,16 @@ export const icarusParts = [
 
 export const roofAccess = "Roof access: from the Infirmary, enter Afterlife, take the blue doorway to the roof, and shock the roof-door voltmeter.";
 
+export const blueSkulls = [
+  { name: "Cell Block / Library", detail: "inside the toilet of the open cell." },
+  { name: "Docks", detail: "on the third wooden pier pillar." },
+  { name: "Juggernog", detail: "on the lamp post outside the perk area." },
+  { name: "Rooftop", detail: "on the far edge behind the plane." },
+  { name: "Outside the Warden's Office", detail: "on the power-line pole visible from the office window." },
+];
+
+export const skullThrowRule = 'The skulls are visible in Afterlife, but collect them while alive by throwing Hell’s Retriever through their positions.';
+
 export const mobRun = [
   {
     id: 'key',
@@ -69,14 +79,7 @@ export const mobRun = [
     id: 'skulls',
     title: 'Collect the Five Blue Skulls',
     summary: "Use Hell's Retriever to collect all five hidden skulls and spawn the free Blundergat in the Warden's Office.",
-    details: [
-      'Cell Block / Library: inside the toilet of the open cell.',
-      'Docks: on the third wooden pier pillar.',
-      'Juggernog: on the lamp post outside the perk area.',
-      'Rooftop: on the far edge behind the plane.',
-      "Outside the Warden's Office: on the power-line pole visible from the office window.",
-      'The skulls are visible in Afterlife, but collect them while alive by throwing Hell’s Retriever through their positions.',
-    ],
+    details: [...blueSkulls.map(skull => skull.name + ": " + skull.detail), skullThrowRule],
   },
   {
     id: 'spoon',

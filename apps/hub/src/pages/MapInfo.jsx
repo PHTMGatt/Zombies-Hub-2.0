@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { IoArrowBack, IoArrowForward, IoPlay } from 'react-icons/io5';
 import NotFound from '../../../../shared/ui/NotFound';
 import mapInfo from '../data/mapInfo';
@@ -18,6 +18,8 @@ const sideGuides = {
 export default function MapInfo() {
   const { slug } = useParams();
   const [params] = useSearchParams();
+  const { state } = useLocation();
+  const catalogSearch = typeof state?.catalogSearch === 'string' ? state.catalogSearch : '';
   const map = mapVariant(mapData, slug, params.get('game'));
   if (!map.slug) return <NotFound />;
 
@@ -37,7 +39,7 @@ export default function MapInfo() {
 
   return (
     <article className="release-page">
-      <Link className="release-back" to="/allmaps"><IoArrowBack aria-hidden="true" /> All maps</Link>
+      <Link className="release-back" to={{ pathname: '/allmaps', search: catalogSearch }}><IoArrowBack aria-hidden="true" /> All maps</Link>
       <div className="release-sheet">
         <figure className="release-art" style={{ '--release-art': 'url(' + art.src + ')' }}>
           <img src={art.src} alt={map.name + ' cover art'} />
@@ -51,13 +53,13 @@ export default function MapInfo() {
             <nav className="release-actions" aria-label={map.name + ' guides'}>
               {status && status.kind !== 'none' && <Link to={guideRoute}>{status.kind === 'video' ? <IoPlay aria-hidden="true" /> : null}
                 {status.kind === 'video' ? 'Video guide' : 'Main guide'} <IoArrowForward aria-hidden="true" /></Link>}
-              {side && <Link to={'/side-easter-eggs/' + side}>Side Easter Eggs <IoArrowForward aria-hidden="true" /></Link>}
+              {side && <Link to={'/side-easter-eggs/' + side + (side === 'kino' ? '?game=' + encodeURIComponent(map.game) : '')}>Side Easter Eggs <IoArrowForward aria-hidden="true" /></Link>}
             </nav>
           )}
         </section>
         {editions.length > 0 && <nav className="same-map release-editions" aria-label="Other releases">
           <span>Other releases</span>
-          {editions.map(other => <Link key={other.slug + other.game} to={'/info/' + other.slug + '?game=' + encodeURIComponent(other.game)}>
+          {editions.map(other => <Link key={other.slug + other.game} state={catalogSearch ? { catalogSearch } : undefined} to={'/info/' + other.slug + '?game=' + encodeURIComponent(other.game)}>
             {other.name} · {other.game} <IoArrowForward aria-hidden="true" /></Link>)}
         </nav>}
       </div>

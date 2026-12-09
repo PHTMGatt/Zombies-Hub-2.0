@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { FiCheck, FiRotateCcw } from 'react-icons/fi';
-import ZoomImage from '../../../../shared/ui/ZoomImage';
+import ZoomImage from './ZoomImage';
 import valveSolutions from '../data/valveSolutions';
 import map from '../assets/GK_Map.webp';
 import command from '../assets/gk-dragon-command-valve.webp';

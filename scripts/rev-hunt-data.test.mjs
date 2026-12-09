@@ -16,6 +16,15 @@ test('Revelations hunt data has the verified counts', () => {
   assert.equal(throwsTargets.length, huntCounts.throws, 'seven Summoning Key targets');
 });
 
+test('Mob rune landmark cues follow the three distinct film stops', () => {
+  const mob = runes.filter(rune => rune.set === 'Origins / Mob of the Dead');
+  assert.deepEqual(mob.map(rune => rune.video.start), [510, 513, 515]);
+  assert.deepEqual(mob.map(rune => rune.check), [false, false, false]);
+  assert.match(mob[0].sourceLandmark, /fallen board/);
+  assert.match(mob[1].sourceLandmark, /wooden wall/);
+  assert.match(mob[2].sourceLandmark, /opposite the KN-44/);
+});
+
 test('every hunt record has a landmark, a source and unique ids, and every shot file exists', () => {
   const all = [...bones, ...eggs, ...runes, ...throwsTargets];
   assert.equal(new Set(all.map((item) => item.id)).size, all.length, 'ids are unique');

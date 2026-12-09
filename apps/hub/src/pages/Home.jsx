@@ -1,37 +1,40 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { IoArrowForward, IoMapOutline, IoSparklesOutline } from 'react-icons/io5';
-import { heroImage, featuredGuides } from '../data/featuredMaps';
-import { applyFilter } from '../data/mapFilters';
+import featuredMaps from '../data/featuredMaps';
 import mapData from '../data/mapData';
-import MapCard from '../components/MapCard';
-import { getDedicatedGuideRoute } from '../data/dedicatedGuides';
 import SearchBox from '../../../../shared/search/SearchBox';
 import '../styles/pageStyles/Home.css';
 
 export default function Home() {
-  const easterEggCount = applyFilter('easter-eggs', 'all', mapData.filter(map => map.isEasterEgg)).length;
+  const [allMapsEntry, ...featuredRoutes] = featuredMaps;
+  const easterEggCount = mapData.filter(map => map.isEasterEgg).length;
   // "Black Ops eras": the World at War originals are indexed too but are not a Black Ops era.
   const gameCount = new Set(mapData.map(map => map.game).filter(game => game.startsWith('Black Ops'))).size;
 
   return (
     <section className="home">
       <div className="home-shell">
+        <section className="home-search" aria-label="Search the guides">
+          <SearchBox compact />
+        </section>
         <section
           className="home-hero-panel"
-          style={{ '--home-hero-image': `url(${heroImage})` }}
+          style={{ '--home-hero-image': `url(${allMapsEntry?.image})` }}
         >
           <div className="home-hero-overlay" />
           <div className="home-hero-copy">
-            <h1 className="home-title">Zombies field guide</h1>
+            <span className="home-kicker">Zombies Hub 2.0</span>
+            <h1 className="home-title">Every map. Every hunt. One hub.</h1>
             <p className="home-subtitle">
-              Main quests, side Easter eggs and speed runs. World at War through Black Ops III.
+              A unified Call of Duty Zombies companion for map guides, Easter eggs,
+              side quests, and the details you actually need mid-run.
             </p>
 
             <div className="home-actions">
               <Link to="/allmaps" className="home-cta home-cta-primary">
                 <IoMapOutline aria-hidden="true" />
-                Browse maps
+                Browse every map
                 <IoArrowForward aria-hidden="true" />
               </Link>
               <Link to="/easter-eggs" className="home-cta home-cta-secondary">
@@ -41,46 +44,63 @@ export default function Home() {
             </div>
           </div>
 
-        </section>
-        <div className="home-directory">
-          <section className="home-search" aria-label="Search the guides"><SearchBox compact /></section>
           <div className="home-stats" aria-label="Zombies Hub coverage summary">
             <div>
               <strong>{mapData.length}</strong>
-              <span>map releases</span>
+              <span>maps indexed</span>
             </div>
             <div>
               <strong>{easterEggCount}</strong>
-              <span>quest entries</span>
+              <span>main EE maps</span>
             </div>
             <div>
               <strong>{gameCount}</strong>
               <span>Black Ops eras</span>
             </div>
           </div>
-        </div>
+        </section>
 
         <section className="home-featured" aria-labelledby="featured-routes-title">
           <div className="home-section-heading">
             <div>
-              <h2 id="featured-routes-title">Full guides</h2>
+              <span className="home-kicker">Featured routes</span>
+              <h2 id="featured-routes-title">Pick your next run.</h2>
             </div>
-            <nav className="home-guide-links" aria-label="More guides">
-              <Link to="/easter-eggs?show=video-guides">Video guides</Link>
-              <Link to="/side-easter-eggs#side-runs-heading">Speed runs <IoArrowForward aria-hidden="true" /></Link>
-            </nav>
+            <Link to="/allmaps" className="home-text-link">
+              Full map index <IoArrowForward aria-hidden="true" />
+            </Link>
           </div>
 
           <div className="home-grid">
-            {featuredGuides.map(map => (
-              <MapCard key={map.slug} map={map} to={getDedicatedGuideRoute(map.slug, map.game)} />
+            {featuredRoutes.map(({ name, route, image }) => (
+              <Link
+                key={name}
+                to={route}
+                className="home-card"
+                style={{ backgroundImage: `url(${image})` }}
+              >
+                <div className="home-card-overlay" />
+                <div className="home-card-content">
+                  <span>Open guide</span>
+                  <h3>{name}</h3>
+                  <IoArrowForward aria-hidden="true" />
+                </div>
+              </Link>
             ))}
           </div>
         </section>
-        <nav className="home-guide-links home-index-links" aria-label="Browse the catalogue">
-          <Link to="/allmaps">All maps <IoArrowForward aria-hidden="true" /></Link>
-          <Link to="/side-easter-eggs">Side Easter Eggs <IoArrowForward aria-hidden="true" /></Link>
-        </nav>
+
+        <section className="home-utility-strip" aria-label="Quick access">
+          <div>
+            <span className="home-kicker">Quick access</span>
+            <h2>Know what you need?</h2>
+          </div>
+          <div className="home-utility-actions">
+            <Link to="/side-easter-eggs">Side Easter eggs</Link>
+            <Link to="/allmaps">Map index</Link>
+            <Link to="/easter-eggs">Main quest guides</Link>
+          </div>
+        </section>
       </div>
     </section>
   );

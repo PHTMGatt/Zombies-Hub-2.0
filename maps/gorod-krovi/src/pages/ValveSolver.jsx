@@ -1,7 +1,7 @@
 import React from 'react';
 import ValveSolverTool from '../components/ValveSolverTool';
 import generatorPhoto from '../assets/gk-power-generator.webp';
-import ZoomImage from '../../../../shared/ui/ZoomImage';
+import ZoomImage from '../components/ZoomImage';
 import { gorodRun } from '../data/gorodRun';
 import '../styles/ValveSolver.css';
 

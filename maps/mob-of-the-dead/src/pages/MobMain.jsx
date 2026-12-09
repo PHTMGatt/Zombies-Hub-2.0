@@ -4,7 +4,7 @@ import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg
 import FlatGuide from '../../../../shared/guide/FlatGuide';
 import mobGuideSteps from '../data/mobGuideSteps';
 import { prisonerNumbers } from '../data/mobGuide';
-import ZoomImage from '../../../../shared/ui/ZoomImage';
+import MobPhoto from '../components/MobPhoto';
 import keySpawn from '../assets/images/motd-warden-s-key-cafeteria-spawn.webp';
 import spoonPickup from '../../../../apps/hub/src/assets/images/Secrets/motd-second-spoon-location.webp';
 import citadelPanel from '../assets/images/motd-num-pad-locked-behind-cage.webp';
@@ -38,7 +38,7 @@ function arrival(step) {
   const sighting = sightings[step.id];
   return <>
     {landings[step.id] && <p className="mob-landing">{landings[step.id]}</p>}
-    {sighting && <ZoomImage className="mob-sighting" {...sighting} />}
+    {sighting && <MobPhoto className="mob-sighting" {...sighting} />}
     {step.id === 'codes' && <p className="mob-prisoner-numbers" aria-label={`Prisoner numbers: ${prisonerNumbers.join(', ')}`}>
       {prisonerNumbers.map((number, index) => <React.Fragment key={number}>
         {index > 0 && <i aria-hidden="true"> · </i>}<span>{number}</span>

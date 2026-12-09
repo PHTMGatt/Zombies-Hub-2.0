@@ -66,7 +66,7 @@ const revGuideSteps = [
   {
     id: 'runes',
     title: 'Runes of Creation',
-    goal: 'Use each Gateworm to find its hidden rune. Listen for the beeping at the correct placement.',
+    goal: 'Use each Gateworm to find its hidden rune. Follow the beeping as it gets faster. Press Use at the spot to reveal the rune.',
     actions: ['Each major region has three possible spots. Collect all four runes.', 'Head to the purple rift in the Kino projector room.'],
     links: [{ to: BASE + '/sound-step', label: 'Rune / sound reference' }],
   },
@@ -80,7 +80,7 @@ const revGuideSteps = [
   {
     id: 'throws',
     title: 'Seven key throws',
-    goal: 'Return to the map. Hit the seven targets with the Summoning Key and leave Nacht for last.',
+    goal: 'Return to the map and throw the Summoning Key at all seven targets. The red barrel at Nacht is seventh in CodeNamePizza’s route.',
     actions: ['Kino chandelier · DE clocktower face near the engine · Shangri-La Focusing Stone on the staff atop the stairs.', 'Origins mound tombstone · poster in the open Mob cell · MG42 on the Verrückt fountain · Nacht red barrel.'],
     cue: 'Melee during the teleport to Nacht to avoid losing the Key.',
     links: [{ to: BASE + '/summoning-key', label: 'Throw videos' }],
@@ -88,7 +88,7 @@ const revGuideSteps = [
   {
     id: 'boss',
     title: 'Final boss — Shadowman',
-    goal: 'Return through the Kino teleporter. Activate one of the four altars and charge it with roughly 10 zombie kills.',
+    goal: 'Return through the Kino teleporter. Place the Key on one of the four altars and charge it with roughly 10 zombie kills.',
     actions: ['Pick up the charged Key and throw it through ghost S.O.P.H.I.A.', 'Shoot the Shadowman into the Apothicon’s mouth, then interact with the book to finish.'],
     cue: 'Use a powerful bullet weapon or a Death Machine for the damage phase.',
   },
