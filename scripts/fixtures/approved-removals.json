@@ -3815,5 +3815,205 @@
     ],
     "reason": "The encounter name leads the illustrated Boss guide, as requested in the December 9 owner review.",
     "spec": "December 9 Der illustrated Boss review"
+  },
+  {
+    "layer": "data",
+    "text": "Double Tap sphere",
+    "reason": "Reconciled this instruction with the credited gameplay reference and the corresponding step in the guide.",
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+  },
+  {
+    "layer": "data",
+    "text": "Near Wonderfizz, outside Samantha’s room",
+    "reason": "Reconciled this instruction with the credited gameplay reference and the corresponding step in the guide.",
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+  },
+  {
+    "layer": "data",
+    "text": "Death Ray on → Wundersphere to the part above the Bastion",
+    "reason": "Reconciled this instruction with the credited gameplay reference and the corresponding step in the guide.",
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+  },
+  {
+    "layer": "data",
+    "text": "Arm the stair switch, survive the bunker, green teleporter console",
+    "reason": "Reconciled this instruction with the credited gameplay reference and the corresponding step in the guide.",
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+  },
+  {
+    "layer": "data",
+    "text": "Ragnarok parts: kill the first Panzersoldat; activate the Death Ray and use the correct Wundersphere route to catch the part floating above the Bastion; during a Rocket Test, arm the stair switch, survive in the bunker, then use the green teleporter console.",
+    "reason": "Reconciled this instruction with the credited gameplay reference and the corresponding step in the guide.",
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+  },
+  {
+    "layer": "data",
+    "text": "If the cycle fails, wait for the next round and prime the teleporter again.",
+    "reason": "Reconciled this instruction with the credited gameplay reference and the corresponding step in the guide.",
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+  },
+  {
+    "layer": "data",
+    "text": "The safe code changes every game — record it before you are sent back.",
+    "reason": "Reconciled this instruction with the credited gameplay reference and the corresponding step in the guide.",
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+  },
+  {
+    "layer": "data",
+    "text": "Memorize the safe code: Read Dr. Groph’s three safe symbols from top to bottom. The combination changes between games, so record it before leaving.",
+    "reason": "Reconciled this instruction with the credited gameplay reference and the corresponding step in the guide.",
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+  },
+  {
+    "layer": "data",
+    "text": "Key card at terminal",
+    "reason": "Reconciled this instruction with the credited gameplay reference and the corresponding step in the guide.",
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+  },
+  {
+    "layer": "data",
+    "text": "Coils + key card in",
+    "reason": "Reconciled this instruction with the credited gameplay reference and the corresponding step in the guide.",
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+  },
+  {
+    "layer": "data",
+    "text": "Install the large coils: Place the two large coils into the Death Ray pylons, switch the system back to Destroy, and use the key card at the terminal.",
+    "reason": "Reconciled this instruction with the credited gameplay reference and the corresponding step in the guide.",
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+  },
+  {
+    "layer": "data",
+    "text": "TAKE THE VRIL GENERATOR from the crashed pod — the game does not make the pickup obvious.",
+    "reason": "Reconciled this instruction with the credited gameplay reference and the corresponding step in the guide.",
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+  },
+  {
+    "layer": "data",
+    "text": "Complete both Simon Says terminals: Repeat the flashing symbol sequence at the Clock Tower terminal and again at the Rocket Platform terminal. Hellhounds may pressure you while the puzzle is active.",
+    "reason": "Reconciled this instruction with the credited gameplay reference and the corresponding step in the guide.",
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+  },
+  {
+    "layer": "data",
+    "text": "TAKE THE VRIL GENERATOR: Pick up the Vril Generator / Golden Rod from the crashed pod wreckage. It is easy to miss because the game does not make this pickup obvious.",
+    "reason": "Reconciled this instruction with the credited gameplay reference and the corresponding step in the guide.",
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+  },
+  {
+    "layer": "data",
+    "text": "Prime the teleporter again: Repeat the six-prong activation and complete another four-wisp cycle. The eight possible wisp objects are the same as the first cycle.",
+    "reason": "Reconciled this instruction with the credited gameplay reference and the corresponding step in the guide.",
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+  },
+  {
+    "layer": "data",
+    "text": "After the Keeper dies, return to the Moon Pyramid Device and collect the Summoning Key when it becomes available.",
+    "reason": "Reconciled this instruction with the credited gameplay reference and the corresponding step in the guide.",
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+  },
+  {
+    "layer": "data",
+    "text": "Summoning Key at the MPD",
+    "reason": "Reconciled this instruction with the credited gameplay reference and the corresponding step in the guide.",
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/boss"
+    ],
+    "texts": [
+      "After the Keeper dies, return to the Moon Pyramid Device and collect the Summoning Key when it becomes available."
+    ],
+    "replacedBy": [
+      "interact with the glowing blue Vril Interface"
+    ],
+    "reason": "The corrected action or landmark must remain available at this route.",
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/parts"
+    ],
+    "texts": [
+      "Activate the Death Ray, then use the correct Wundersphere route to catch the floating part above the Bastion."
+    ],
+    "replacedBy": [
+      "Wundersphere outside the church in the courtyard"
+    ],
+    "reason": "The corrected action or landmark must remain available at this route.",
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/parts"
+    ],
+    "texts": [
+      "During a Rocket Test, arm the stair switch, survive in the bunker, then interact with the green teleporter console to spawn the part."
+    ],
+    "replacedBy": [
+      "all three lights turn green"
+    ],
+    "reason": "The corrected action or landmark must remain available at this route.",
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/wisps"
+    ],
+    "texts": [
+      "Shoot all six teleporter prongs with the base Wrath of the Ancients until they glow orange/gold."
+    ],
+    "replacedBy": [
+      "Use uncharged base-bow shots on the teleporter prongs"
+    ],
+    "reason": "The corrected action or landmark must remain available at this route.",
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/wisps"
+    ],
+    "texts": [
+      "Phone on the table in front of the Quick Revive side of spawn."
+    ],
+    "replacedBy": [
+      "red table to the left of Quick Revive"
+    ],
+    "reason": "The corrected action or landmark must remain available at this route.",
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/wisps"
+    ],
+    "texts": [
+      "Repeat the six-prong + four-wisp cycle."
+    ],
+    "replacedBy": [
+      "Listen for the next-round growl and shoot four active wisps"
+    ],
+    "reason": "The corrected action or landmark must remain available at this route.",
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/wisps"
+    ],
+    "texts": [
+      "Use the past-lab interaction to open the Keeper Stone case."
+    ],
+    "replacedBy": [
+      "Use the key card at the past-lab computer"
+    ],
+    "reason": "The corrected action or landmark must remain available at this route.",
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
   }
 ]

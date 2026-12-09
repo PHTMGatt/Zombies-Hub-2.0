@@ -3,6 +3,11 @@ import { armory } from '../data/armory';
 import { bowGuides } from '../data/bowGuides';
 import { altarRule } from '../data/bowReferences';
 import BowRitual from './BowRitual';
+import FieldPhoto from './FieldPhoto';
+import vane from '../assets/armory/storm-bow-weathercock.webp';
+import sun from '../assets/armory/fire-bow-sun.webp';
+import skeleton from '../assets/armory/wolf-bow-skeleton.webp';
+import urn from '../assets/armory/void-bow-urn.webp';
 import crypt from '../assets/armory/wrath-of-the-ancients.webp';
 import windPanel from '../assets/armory/storm-bow-anti-gravity-panel.webp';
 import electrified from '../assets/armory/electrified-bonfire.webp';
@@ -13,7 +18,11 @@ type Guide = (typeof bowGuides)[keyof typeof bowGuides];
 type Shot = { image: string; caption: string };
 const shots: Partial<Record<keyof typeof armory, Record<number, Shot>>> = {
   base: { 4: { image: crypt, caption: 'The bow rests above the knight in the Family Crypt.' } },
+  fire: { 7: { image: sun, caption: 'The fire above the Death Ray during reforging.' } },
+  wolf: { 4: { image: skeleton, caption: 'The wolf skeleton beside the Pyramid.' } },
+  void: { 2: { image: urn, caption: 'The Void ritual tile as it opens.' } },
   storm: {
+    1: { image: vane, caption: 'The weather vane above the Death Ray.' },
     3: { image: windPanel, caption: 'Look for this wind emblem on all five panels.' },
     5: { image: electrified, caption: 'An electrified bonfire after the second shot.' },
   },
@@ -32,9 +41,8 @@ export default function BowGuide({ guide }: { guide: Guide }) {
             <strong>Start:</strong> {guide.start}
           </p>
         </div>
-        <div className="de-bow-relic" aria-hidden="true">
-          <span />
-          <img src={armory[guide.id].art} alt="" />
+        <div className="de-bow-relic">
+          <FieldPhoto src={armory[guide.id].art} alt={guide.shortName + ' weapon profile'} />
         </div>
       </header>
 
@@ -58,9 +66,7 @@ export default function BowGuide({ guide }: { guide: Guide }) {
                     <p>{step.detail}</p>
                     {guide.id !== 'base' && i === guide.steps.length - 1 && <p>{altarRule}</p>}
                     {shot && (
-                      <figure className="de-bow-shot">
-                        <img src={shot.image} alt={shot.caption} loading="lazy" />
-                      </figure>
+                      <FieldPhoto className="de-bow-shot" src={shot.image} alt={shot.caption} caption={shot.caption} />
                     )}
                   </div>
                 </li>

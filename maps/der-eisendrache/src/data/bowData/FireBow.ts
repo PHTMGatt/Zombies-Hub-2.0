@@ -39,7 +39,7 @@ export const fireBow = {
 
     // Fireplace Mapping
     { time: "01:28", label: "Death Ray Circle → Church Fireplace" },
-    { time: "01:30", label: "Clock Tower Circle → Near Wonderfizz (Outside Samantha's Room)" },
+    { time: "01:30", label: "Clock Tower Circle → Supply Room fireplace (near Wunderfizz)" },
     { time: "01:34", label: "Double Tap Circle → Inside Samantha's Room Fireplace" },
 
     // Shot Tips

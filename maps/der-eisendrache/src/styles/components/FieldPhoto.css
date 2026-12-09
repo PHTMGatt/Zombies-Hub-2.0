@@ -1,0 +1,27 @@
+.de-field-photo { min-width: 0; }
+.de-field-photo .zoom-image__open {
+  overflow: hidden;
+  background: #11191d;
+}
+.de-module .de-field-photo .zoom-image__open img {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  object-fit: contain;
+  transform: scale(var(--photo-zoom, 1));
+  transform-origin: var(--photo-center, center);
+}
+.de-module .de-field-photo .zoom-image__hint {
+  background: #0c151dea;
+  color: #f4e9ce;
+}
+.de-field-photo figcaption { color: var(--de-text); line-height: 1.4; }
+.de-photo-credit {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--de-ice); font-size: .85rem; text-underline-offset: .2em;
+}
+
+.de-step-frame { margin: .75rem 0; padding: 0 1rem; background: #14212a; border-inline-start: 2px solid #948465; }
+.de-step-frame summary { min-height: 44px; padding: .7rem 0; cursor: pointer; }
+.de-step-frame .de-field-photo { max-width: 640px; }

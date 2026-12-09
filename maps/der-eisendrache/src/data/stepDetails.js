@@ -138,15 +138,15 @@ const deGuideSteps = [
     refs: [
       { type: 'facts', label: 'Ragnarok DG-4 parts', items: [
         { k: 'Panzer', v: 'First Panzersoldat drop' },
-        { k: 'Death Ray', v: 'Death Ray on → Wundersphere to the part above the Bastion' },
-        { k: 'Rocket Test', v: 'Arm the stair switch, survive the bunker, green teleporter console' },
+        { k: 'Death Ray', v: 'After the Death Ray stops, spot the part and take the Wundersphere outside the church or above Double Tap' },
+        { k: 'Rocket Test', v: 'Arm the stair switch, survive in the bunker, then pull the switch beside the teleporter when all three lights are green' },
       ] },
       { type: 'chips', label: 'Shield · one part per zone', items: ['Lower Courtyard / Gate Trap', 'Clock Tower / Mission Control', 'Undercroft — anti-gravity'] },
       { type: 'facts', items: [{ k: 'Workbench', v: 'Church · Gatehouse above Double Tap · Undercroft' }] },
     ],
     checklist: ['Rocket Shield', 'Panzer part', 'Death Ray part', 'Rocket Test part', 'Ragnaroks built'],
     how: [
-      'Ragnarok parts: kill the first Panzersoldat; activate the Death Ray and use the correct Wundersphere route to catch the part floating above the Bastion; during a Rocket Test, arm the stair switch, survive in the bunker, then use the green teleporter console.',
+      'Ragnarok parts: kill the first Panzersoldat; after the Death Ray stops, use the Wundersphere outside the church or above Double Tap to intercept the airborne part; during a Rocket Test, arm the stair switch, survive in the bunker, then pull the switch beside the teleporter when all three lights turn green.',
       'Build the Ragnaroks at a workbench. Every player needs one before the boss-entry tiles.',
       'Shield parts sit in three zones (Lower Courtyard / Gate Trap, Clock Tower / Mission Control, Undercroft anti-gravity). Build it early.',
       'Stand on all four Pyramid floor plates so anti-gravity cycles become available, and move the three Pack-a-Punch teleporter pieces into position early.',
@@ -171,7 +171,7 @@ const deGuideSteps = [
     how: howFrom('first-wisps', ['Prime all six teleporter prongs', 'Shoot four wisps', 'Travel together']),
     problems: [
       'Only one wisp is active at a time, and it moves after every hit.',
-      'If the cycle fails, wait for the next round and prime the teleporter again.',
+      'If the cycle fails, listen for the growl at the start of the next round and hunt the four wisps again.',
       // 2026-12-07, docs/sources/der-eisendrache.md (Missing from the guide)
       'Prongs: use uncharged shots. SBZ says a charged shot doesn’t register.',
     ],
@@ -181,7 +181,7 @@ const deGuideSteps = [
     id: 'past-lab-1',
     title: 'Past lab: canister, fuses, safe code',
     goal: 'Grab the blue Soul Canister and the small fuses, and record the three safe symbols.',
-    critical: ['The safe code changes every game — record it before you are sent back.'],
+    critical: ['Record the code on this visit. If you repeat the wisp hunt after a failure, check the code again.'],
     refs: [
       { type: 'chips', label: 'Take', items: ['Blue Soul Canister', 'Small fuses'] },
       { type: 'custom', key: 'safe-code', render: () => React.createElement(SafeCodeNote) },
@@ -195,10 +195,10 @@ const deGuideSteps = [
     title: 'Death Ray + safe',
     goal: 'Fuses into the Death Ray, enter the safe code, loot the safe, power the pylons.',
     refs: [
-      { type: 'sequence', items: ['Kill the Panzer', 'Fuses → Death Ray panel', 'Lever: Protect', 'Code at Clock Tower terminal', 'Loot safe', 'Coils → pylons', 'Lever: Destroy', 'Key card at terminal'] },
+      { type: 'sequence', items: ['Kill the Panzer', 'Fuses → Death Ray panel', 'Lever: Protect', 'Code at Clock Tower terminal', 'Loot safe', 'Coils → pylons', 'Lever: Destroy', 'Start the memory terminal'] },
       { type: 'custom', key: 'safe-code-entry', render: () => React.createElement(SafeCodeNote) },
     ],
-    checklist: ['Panzer killed', 'Safe opened', 'Coils + key card in'],
+    checklist: ['Panzer killed', 'Safe opened', 'Coils installed, key card collected'],
     how: howFrom('safe', ['Kill the returning Panzer', 'Install the fuses and set Protect', 'Enter the safe code', 'Loot the safe', 'Install the large coils']),
     problems: ['The past trip through opening the safe has to happen in one round.', 'Wrong safe code: redo the wisp cycle and the trip to the past.'],
     video: video('02:45'),
@@ -207,7 +207,7 @@ const deGuideSteps = [
     id: 'simon-vril',
     title: 'Simon Says + Vril Generator',
     goal: 'Solve both memory terminals, crash Dempsey’s pod, take the Vril Generator.',
-    critical: ['TAKE THE VRIL GENERATOR from the crashed pod — the game does not make the pickup obvious.'],
+    critical: ['TAKE THE VRIL GENERATOR from the snow beside the rocket debris — the game does not make the pickup obvious.'],
     refs: [
       { type: 'sequence', items: ['Clock Tower terminal', 'Rocket Platform terminal', 'Green Death Ray button', 'Pod crashes in courtyard', 'Take Vril Generator'] },
     ],
@@ -220,9 +220,9 @@ const deGuideSteps = [
     id: 'second-wisps',
     title: 'Second wisp cycle + Keeper Stone',
     goal: 'Repeat the wisps, go back to the past, take the Keeper Stone.',
-    critical: [phase('first-wisps').warning],
+    critical: ['Listen for the next-round growl. Shoot the active wisps with your upgraded bow.'],
     refs: [
-      { type: 'sequence', items: ['Base bow → 6 prongs', 'Upgraded bow → 4 wisps', 'Past lab: open the case', 'Take the Keeper Stone'] },
+      { type: 'sequence', items: ['Next-round growl', 'Upgraded bow → 4 wisps', 'Past lab: open the case', 'Take the Keeper Stone'] },
       { type: 'facts', items: [{ k: 'Case computer', v: 'Left of the Kronorium (use the key card)' }] },
       { type: 'list', label: 'Same 8 wisp objects', items: wispObjects },
     ],
@@ -293,7 +293,7 @@ const deGuideSteps = [
     title: 'Ending',
     goal: 'Take the Summoning Key from the MPD to the Clock Tower terminal.',
     refs: [
-      { type: 'sequence', items: ['Summoning Key at the MPD', 'Clock Tower terminal', 'Griffin Station destroyed'] },
+      { type: 'sequence', items: ['Reveal the Key at the blue Vril Interface', 'Pick up the Summoning Key', 'Clock Tower terminal', 'Griffin Station destroyed'] },
       { type: 'facts', items: [{ k: 'Reward', v: 'All perks (lost if downed) · 2500 XP · achievement' }] },
     ],
     how: deGuide.ending,

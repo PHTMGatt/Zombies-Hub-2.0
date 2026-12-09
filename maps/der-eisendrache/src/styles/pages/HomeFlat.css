@@ -83,7 +83,7 @@
 .de-dragon-zoom[aria-pressed="true"] { color: #ffe9b8; border-color: #d4b67d; }
 .de-opening-atlas figcaption {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: .25rem .65rem;
@@ -265,3 +265,16 @@
 .de-bow-issue > p { margin: 0; padding: .55rem 1rem; background: #14212b; border-block: 1px solid #637481; color: #d8e2e6; font: .88rem/1.35 system-ui,sans-serif; }
 .de-bow-issue > p strong { margin-right: .6rem; color: #ffdfa8; }
 .de-bow-issue > p span { margin-inline: .25rem; color: #a19c8e; }
+
+.de-opening-atlas .de-dragon-identification {
+  display: flex; align-items: center; gap: .8rem; flex: 1 1 200px;
+}
+.de-carving-detail {
+  position: relative; flex: none; width: clamp(76px, 8vw, 115px); aspect-ratio: 1.15;
+  overflow: hidden; border: 1px solid #87775d; background: #14212a;
+}
+.de-carving-detail img {
+  position: absolute; top: 50%; left: 50%; width: 490%; height: auto; max-width: none;
+  filter: brightness(1.26);
+}
+.de-opening-atlas .de-dragon-frame img { aspect-ratio: auto; }

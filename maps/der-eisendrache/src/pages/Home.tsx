@@ -36,7 +36,7 @@ export default function Home() {
             steps={deGuideSteps.slice(phase.start, phase.end)} references={references} map="der-eisendrache"
             photos={{
               'base-bow': { src: baseBow, alt: 'Wrath of the Ancients in the castle' },
-              gear: { src: gear, alt: 'The Ragnarok part dropped by a Panzer' },
+              gear: { src: gear, alt: 'The first Panzersoldat down in the snow' },
               'first-wisps': { src: wisp, alt: 'The clock above the Mission Control fireplace' },
               'keeper-boss': { src: keeper, alt: 'The Keeper’s exposed chest' },
             }}

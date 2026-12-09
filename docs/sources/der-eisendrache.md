@@ -34,6 +34,9 @@ Void = Kreegakaleet lu Gosata'ahm [S3 §The Upgraded Bows].
 | S18 | side-ee | GregFPS, "All Der Eisendrache Side Easter Eggs" (10:16; mostly live gameplay, few facts) | https://www.youtube.com/watch?v=BfBoWcDIg7s | 2026-12-07 |
 | S19 | main-ee | COD Zombies Guides, Der Eisendrache, Travel Back in Time — marked car photograph | https://www.codzombiesguides.com/content/der-eisendrache/de-double-tap-car-wisp.webp | 2026-12-09 |
 | S20 | main-ee | SBZ vSylent, “Der Eisendrache - All Wisp Locations Fast Guide”; creator chapter for the first location starts at 0:48 | https://www.youtube.com/watch?v=YiHpYaKzxjg&t=48s | 2026-12-09 |
+| S21 | main-ee | COD Zombies Guides, Der Eisendrache Main Quest | https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache | 2026-12-09 |
+| S22 | main-ee | MargwaNetwork, Der Eisendrache | https://margwa.net/der-eisendrache | 2026-12-09 |
+| S23 | side-ee | COD Zombies Guides, Plunger Melee Weapon | https://www.codzombiesguides.com/side-quests/black-ops-3/der-eisendrache/plunger-melee-weapon/ | 2026-12-09 |
 
 YouTube returned HTTP 429 on the first pass for S11; the retry fetched its auto-caption track (`en-orig`).
 The raw folder also holds `wiki-keeper-protector.txt`, fetched by mistake (a Revelations article); it is not cited.
@@ -197,22 +200,20 @@ The raw folder also holds `wiki-keeper-protector.txt`, fetched by mistake (a Rev
 ## Conflicts
 - Dragon kills: 8 each [S3 §How To Get The Bow] [S16 00:04] [S17 05:04] vs 6 [S11 00:38]. Guide says 8.
 - Wisp 1 object: phone in the Quick Revive office [S1 §Step 2: Shooting the Sparks (Wisps)] [S17 12:23] vs table opposite Quick Revive [S9 01:30]. Barracks object: a clock [S1 §Step 2: Shooting the Sparks (Wisps)] [S17 12:07] vs a shelf [S9 02:16].
-- Key card use: in the past, computer left of the Kronorium [S1 §Step 6: Retrieving the MPD from Moon] [S17 16:56] vs Lexify's "Kronorium book" [S10 05:40] vs Pizza putting the floppy into the memory-game computers [S11 03:09]. Guide has both (stepDetails.js:194 terminal, stepDetails.js:222 Kronorium computer).
+- Key card use: in the past, computer left of the Kronorium [S1 §Step 6: Retrieving the MPD from Moon] [S17 16:56] vs Lexify's "Kronorium book" [S10 05:40] vs Pizza putting the floppy into the memory-game computers [S11 03:09]. The candidate keeps terminal activation and the past-lab card interaction distinct. See S21 and S22.
 - Keeper stone case: opens after the card [S1 §Step 6: Retrieving the MPD from Moon] [S11 03:51] vs opens on its own after a while, spam Use [S9 10:50].
 - Vril Generator spot: by the rocket debris, not the pod [S1 §Step 5: Sabotage] vs "golden rod" from the pod floor [S11 04:01] [S10 06:08].
 - Panzer Max Ammos in the boss: only the first Panzer per wave [S1 §Phase 2] vs every Panzer [S9 17:21].
 - Stuns per Keeper phase: repeat until enough damage [S1 §Phase 1] [S9 17:09] vs one per phase with an upgraded XM-53 [S11 05:46] [S17 18:06].
 - Keeper circle colours offline: all four bows [S1 §Step 6: Retrieving the MPD from Moon] vs Lexify's two bows for two players [S10 06:24].
 - Storm urn souls: 5 [S4 §How to Obtain] [S16 01:16] [S17 06:06] vs about 6 [S11 01:18] vs about 8 [S12 02:28].
-- Clock Tower ring fireplace: Lower Courtyard supply room across from the dragon [S5 §How to Obtain] vs outside Samantha's room near the Wundersphere [S17 08:12]. Guide (stepDetails.js:96) says near Wonderfizz outside Samantha's room.
+- Clock Tower ring fireplace: Lower Courtyard supply room across from the dragon [S5 §How to Obtain] vs outside Samantha's room near the Wundersphere [S17 08:12]. The candidate uses the Supply Room name and its matching photograph [S21].
 - Fireplace shots: four or fewer [S5 §How to Obtain] [S13 05:20] vs four to five [S17 08:18].
 - Void urn room: Trophy Room [S7 §How to Obtain] vs above Mule Kick [S15 00:29] vs under the Clock Tower [S17 09:01] (likely one room named three ways).
 - Wolf third painting: castle with lightning [S6 §How to Obtain] [S14 01:01] vs battlefield [S16 02:16] vs dark aftermath [S17 10:28].
 - Second gondola: two grenades [S17 02:45]; apps/hub/src/data/sideEE/DE.js:61 says one grenade at the departing gondola.
 
 ## Missing from the guide
-- deGuide.ts:91 and stepDetails.js:194 put the key card "at the terminal" after the coils; the wiki and SBZ use it on the past-lab computer. [S1 §Step 6: Retrieving the MPD from Moon] [S17 16:56] Not applied: key card use is under Conflicts.
-- deGuide.ts:103 says take the Vril Generator from the pod wreckage; wiki says it sits by the rocket debris, away from the electrified pod. [S1 §Step 5: Sabotage] Not applied: the Vril Generator spot is under Conflicts.
 - deGuide.ts:46 / stepDetails.js:165 say "six prongs"; no source here gives a count. Sources do say use uncharged shots. [S1 §Step 1: Shooting the Beacons] [S17 11:34] **Applied 2026-12-07** (uncharged shots; the prong count is unsupported, not shown wrong, so it stays).
 - deGuide.ts:50: the wisp fail rules (empty object, round end, Widow's Wine, base bow) and the per-wisp timer are missing. [S17 11:40] [S17 11:51] [S17 14:22] **Applied 2026-12-07.**
 - The Boss guide repeats the stun and chest damage until the Keeper falls. A Keeper phase may take several stuns. [S1 §Phase 1] [S9 17:09]
@@ -235,6 +236,15 @@ The raw folder also holds `wiki-keeper-protector.txt`, fetched by mistake (a Rev
 - 2026-12-07: `maps/der-eisendrache/src/data/bowGuides.ts`: Storm bonfire and Void skull step lines corrected the same way (#12, #13; rendered lines approved); Fire tips for 10 kills per circle and the three-shot Max Ammo (#15); Wolf wall-symbol tip (#10).
 - 2026-12-07: `apps/hub/src/data/sideEE/DE.js`: Ragnarok part 2 above the Bastion, not spawn (#7); part 1 re-drop (#8); new Shield parts, Skeleton zombies, Disco, Samantha’s Lullaby and Dies Irae entries (#17).
 
-### Boss encounter artwork
+### Der visual and route verification, December 9
 
-The Keeper hero is an original editorial illustration commissioned for this guide. The violet orb in the frozen arcade establishes the mood. For positioning, the two credited COD Zombies Guides gameplay photos show the orb beneath the Keeper and its exposed chest after the stun. See S1 §Phase 1, S9 16:25–16:53 and S17 18:15 for the damage window and blue-pillar cover.
+The guide uses the photographed fight for the Keeper, including the orange chest and electrical orb underneath it. The earlier fictional frozen arcade is archived in Git. The three dragon crops show the unlit wall carvings. Bryen’s activated references confirm the mounts and room identities. The private reference attachments are excluded from the app.
+
+| Source | Decisive check |
+| --- | --- |
+| [S21 · COD Zombies Guides](https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache) | Clock Tower ring to Supply Room, two memory terminals, generator in the snow, Ragnarok flight routes and the two interactions at the MPD. All location and encounter photos keep their original frames. |
+| [S22 · MargwaNetwork](https://margwa.net/der-eisendrache) | Initial beacons precede the wisp hunt. Retry the hunt after the round changes. Activate the terminals, then use the safe’s card at the computer in the past. |
+| [S23 · Plunger reference](https://www.codzombiesguides.com/side-quests/black-ops-3/der-eisendrache/plunger-melee-weapon/) | A finishing blow on a Panzer ignites the Plunger for one minute. |
+| S9 04:36, 07:49–08:25, 10:19 and S17 15:58, 16:56 | Recheck Groph’s current code after a retry. Match top-screen prompts to the memorized bottom-screen locations. Failure on terminal two resets both. The generator is beside the rocket debris. Save the card for the past-lab computer. |
+
+The renderer and exact file inventory are recorded in [Der photo inventory](../images/der-photo-inventory.md).

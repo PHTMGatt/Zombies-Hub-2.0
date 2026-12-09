@@ -4,13 +4,15 @@ import { deGuide } from '../data/deGuide';
 import orb from '../assets/armory/boss-electrical-ball.webp';
 import chest from '../assets/armory/boss-fight-damage-phase.webp';
 import ritual from '../assets/armory/double-tap-bridge-keeper-location.webp';
-import illustration from '../assets/images/keeper-charge-illustration.webp';
+import FieldPhoto from '../components/FieldPhoto';
 import '../styles/pages/BossFight.css';
 
 const BossFight: React.FC = () => (
   <article className="de-boss-page">
     <header className="de-keeper-hero">
-      <img src={illustration} width="1672" height="941" alt="Original illustration of violet lightning gathering in the frozen castle arcade" />
+      <FieldPhoto src={chest} width={720} height={424} focus={[51, 43.5, 1.28]}
+        alt="The orange chest opens between the blue pillars during the damage window"
+        caption="Damage window · exposed orange chest" />
       <div className="de-keeper-heading">
         <p className="de-caption">Boss fight</p>
         <h2>Corrupted Keeper</h2>
@@ -29,8 +31,10 @@ const BossFight: React.FC = () => (
         <details className="de-keeper-proof">
           <summary>See the orb and exposed chest in-game</summary>
           <div className="de-window__photos">
-            <figure><img src={orb} alt="A bright electrical orb forms directly beneath the Keeper" width="720" height="424" loading="lazy" /><figcaption>Electrical orb beneath the Keeper</figcaption></figure>
-            <figure><img src={chest} alt="The stunned Keeper exposes its glowing orange chest" width="720" height="424" loading="lazy" /><figcaption>Exposed chest after the stun</figcaption></figure>
+            <FieldPhoto src={orb} width={720} height={424} focus={[53, 72, 1.35]}
+              alt="A bright electrical orb forms directly beneath the Keeper" caption="Electrical orb beneath the Keeper" />
+            <FieldPhoto src={chest} width={720} height={424} focus={[51, 43.5, 1.85]}
+              alt="The stunned Keeper exposes its glowing orange chest" caption="Exposed chest after the stun" />
           </div>
           <a className="de-text-link" href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">Gameplay photos · COD Zombies Guides</a>
         </details>
@@ -70,7 +74,8 @@ const BossFight: React.FC = () => (
       </div>
 
       <aside className="de-ritual-reference">
-        <img src={ritual} alt="Ghost Keeper at the Double Tap bridge ritual site" loading="lazy" width="640" height="360" />
+        <FieldPhoto src={ritual} focus={[56, 49, 1.45]} alt="Ghost Keeper at the Double Tap bridge ritual site"
+          caption="Double Tap bridge · ritual circle" />
         <div>
           <h3>Ghost Keeper ritual</h3>
           <p>At Double Tap, insert the Keeper Stone before filling the circle. Blue asks for Storm, teal for Wolf, orange for Fire and purple for Void.</p>

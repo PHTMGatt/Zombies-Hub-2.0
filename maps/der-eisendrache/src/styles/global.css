@@ -141,7 +141,7 @@
 .de-keeper-frames figure {
   margin: 0;
 }
-.de-reference-banner img,
+.de-reference-banner > figure > img,
 .de-keeper-frames img {
   width: 100%;
   display: block;
@@ -169,7 +169,7 @@
   padding-top: 1rem;
   border-top: 1px solid var(--de-line);
 }
-.de-ritual-reference img {
+.de-ritual-reference > img {
   display: block;
   width: min(38%, 240px);
   aspect-ratio: 16/9;
@@ -330,7 +330,7 @@
   .de-ritual-reference {
     display: block;
   }
-  .de-ritual-reference img {
+  .de-ritual-reference > img {
     width: min(100%, 320px);
     margin-bottom: 0.65rem;
   }

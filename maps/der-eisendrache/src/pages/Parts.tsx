@@ -1,4 +1,5 @@
 import React from 'react';
+import FieldPhoto from '../components/FieldPhoto';
 import part from '../assets/armory/panzer-ragnarok-part.webp';
 import '../styles/pages/Parts.css';
 
@@ -19,8 +20,8 @@ const shieldZones = [
 
 const ragnarokSteps = [
   ['Panzer Part', 'Kill the first Panzersoldat and collect the dropped Ragnarok part.'],
-  ['Death Ray Part', 'Activate the Death Ray, then use the correct Wundersphere route to catch the floating part above the Bastion.'],
-  ['Rocket Test Part', 'During a Rocket Test, arm the stair switch, survive in the bunker, then interact with the green teleporter console to spawn the part.'],
+  ['Death Ray Part', 'When the Death Ray stops, look up for the floating part. Use the Wundersphere outside the church in the courtyard or the one above Double Tap to intercept it.'],
+  ['Rocket Test Part', 'During a Rocket Test, arm the stair switch, survive in the bunker, then pull the switch beside the teleporter when all three lights turn green. Collect the part inside the teleporter.'],
   ['Build It', 'Take all three pieces to a workbench. Make sure every player has Ragnaroks before the boss-entry tiles.'],
 ];
 
@@ -29,7 +30,11 @@ const Parts: React.FC = () => (
     <header className="de-reference-banner"><div className="de-section-head">
       <span className="de-caption">Gear &amp; Buildables</span><h2>Shield + Ragnarok DG-4</h2>
       <p>Grab the setup you need and get back to the Easter Egg. The Ragnaroks are required for boss entry; the Shield is worth building early.</p>
-    </div><figure><img src={part} alt="The glowing Ragnarok part dropped by the first Panzersoldat" width="640" height="360" /><figcaption>Ragnarok part · first Panzersoldat</figcaption></figure></header>
+    </div><div>
+      <FieldPhoto src={part} alt="The first Panzersoldat lies in the snow" width={640} height={376}
+        caption="First Panzersoldat · collect its dropped part after the kill" />
+      <a className="de-photo-credit" href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">Photo · COD Zombies Guides</a>
+    </div></header>
 
     <section className="de-gear-section">
       <div className="de-gear-section__title">

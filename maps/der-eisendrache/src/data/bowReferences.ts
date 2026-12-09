@@ -1,7 +1,7 @@
 // The circle-to-sphere and fireplace pairings are shared with the full quest instructions.
 export const fireCircles = [
   { circle: 'Death Ray circle', sphere: 'Courtyard sphere', fireplace: 'Church fireplace' },
-  { circle: 'Clock Tower circle', sphere: 'Double Tap sphere', fireplace: 'Near Wonderfizz, outside Samantha’s room' },
+  { circle: 'Clock Tower circle', sphere: 'Wundersphere above Double Tap', fireplace: 'Supply Room above the lower courtyard, near Wunderfizz' },
   { circle: 'Double Tap circle', sphere: 'Rocket Test sphere', fireplace: 'Inside Samantha’s room' },
 ];
 

@@ -72,7 +72,7 @@ export const deSteps = [
     id: 'plunger',
     film: { artwork: dePlungerMeleeWeapon935Clock, videoId: 'FxpIlV5dN1g', start: '12:57' },
     title: 'Plunger (Clock Tower)',
-    goal: 'Needs the Wrath of the Ancients bow and a Ragnarok. A Panzer killed with the Plunger burns for 60 seconds and kills in one hit.',
+    goal: 'Needs the Wrath of the Ancients bow and a Ragnarok. Finish a Panzer with the Plunger to ignite the weapon for one minute. While lit, it drops subsequent Panzers in one hit.',
     refs: [{
       type: 'facts',
       label: 'In order',

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import ZoomImage from '../../../../shared/ui/ZoomImage';
+import FieldPhoto from '../components/FieldPhoto';
 import SafeCodeNote from '../components/SafeCodeNote';
 import quickRevive from '../assets/armory/quick-revive-phone-wisp.webp';
 import wheel from '../assets/armory/double-tap-car-wisp.webp';
@@ -15,43 +15,43 @@ import '../styles/pages/Wisp.css';
 const locations = [
   {
     area: 'Spawn / Quick Revive', target: 'Phone',
-    object: 'Phone on the table in front of the Quick Revive side of spawn.',
-    photo: quickRevive, width: 540, height: 317,
+    object: 'Look on the red table to the left of Quick Revive. The green ring marks the phone.',
+    photo: quickRevive, focus: [38.7, 58, 1.8], width: 540, height: 317,
   },
   {
     area: 'Spawn → Double Tap', target: 'Back tire',
     object: 'The back tire of the wrecked car on the way to Double Tap.',
-    photo: wheel, width: 1837, height: 1080,
+    photo: wheel, focus: [54.1, 50, 1.65], width: 1837, height: 1080,
   },
   {
     area: 'Above Double Tap', target: 'Cabinet',
     object: 'Cabinet / box in the room above Double Tap.',
-    photo: box, width: 540, height: 316,
+    photo: box, focus: [51.2, 44.3, 1.65], width: 540, height: 316,
   },
   {
     area: 'Samantha / Richtofen Rooms', target: 'Globe',
     object: 'Globe in the bedroom / study area past Samantha’s room.',
-    photo: globe, width: 540, height: 318,
+    photo: globe, focus: [50.4, 49.4, 1.75], width: 540, height: 318,
   },
   {
     area: 'Power Room', target: 'Phone',
     object: 'Phone in the Power Switch room.',
-    photo: power, width: 540, height: 317,
+    photo: power, focus: [53.7, 50, 1.75], width: 540, height: 317,
   },
   {
     area: 'Mission Control', target: 'Clock',
     object: 'Clock above / near the dragon in Mission Control.',
-    photo: clock, width: 640, height: 377,
+    photo: clock, focus: [52.5, 36.5, 1.6], width: 640, height: 377,
   },
   {
     area: 'Lower Mission Control', target: 'Radio',
     object: 'Radio / machinery object on the lower floor of Mission Control.',
-    photo: radio, width: 540, height: 317,
+    photo: radio, focus: [53, 49, 1.75], width: 540, height: 317,
   },
   {
     area: 'Courtyard / Clock Tower Route', target: 'Clock',
     object: 'Clock on the upstairs route out of the courtyard toward the Clock Tower.',
-    photo: bridge, width: 540, height: 318,
+    photo: bridge, focus: [53.9, 46.8, 1.65], width: 540, height: 318,
   },
 ];
 
@@ -81,7 +81,7 @@ export default function Wisp() {
             ))}
           </select>
           <div className="de-wisp-plate" aria-live="polite">
-            <ZoomImage src={spot.photo} width={spot.width} height={spot.height}
+            <FieldPhoto focus={spot.focus} src={spot.photo} width={spot.width} height={spot.height}
               alt={spot.photo === wheel ? 'Rear tire circled in green on the wrecked car beside the Double Tap stairs' : `${spot.target} circled in green at ${spot.area}`}
               caption={<><strong>{spot.area}</strong><span>{spot.object}</span></>} />
           </div>
@@ -93,7 +93,7 @@ export default function Wisp() {
         <section className="de-wisp-sequence" aria-labelledby="de-cycle-title">
           <h3 id="de-cycle-title">How the Cycle Works</h3>
           <ol>
-            <li><strong>Prime the teleporter.</strong> Shoot all six teleporter prongs with the base Wrath of the Ancients until they glow orange/gold.</li>
+            <li><strong>{secondTrip ? 'Wait for the next-round growl.' : 'Prime the teleporter.'}</strong> {secondTrip ? 'Start the next four-wisp hunt with an upgraded bow.' : 'Use uncharged base-bow shots on the teleporter prongs until they glow orange/gold.'}</li>
             <li><strong>Follow the growl.</strong> The wisp moves after every hit. Find four total before the timer expires.</li>
             <li><strong>Travel together.</strong> After the fourth hit, the teleporter turns purple. Send the team through together.</li>
           </ol>
@@ -116,8 +116,8 @@ export default function Wisp() {
         <section id="second-lab-visit" tabIndex={-1}>
           <h3>Second Trip</h3>
           <ul>
-            <li>Repeat the six-prong + four-wisp cycle.</li>
-            <li>Use the past-lab interaction to open the Keeper Stone case.</li>
+            <li>Listen for the next-round growl and shoot four active wisps with an upgraded bow.</li>
+            <li>Use the key card at the past-lab computer to open the Keeper Stone case.</li>
             <li>Collect the Keeper Stone before you are returned.</li>
           </ul>
         </section>

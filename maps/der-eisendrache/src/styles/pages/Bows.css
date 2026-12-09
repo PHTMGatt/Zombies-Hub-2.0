@@ -70,7 +70,6 @@
   height: clamp(85px, 8.6vw, 122px);
   object-fit: contain;
   filter: drop-shadow(0 4px 4px #000b);
-  transition: transform 0.2s ease;
 }
 .de-rack__bow strong {
   font: 600 clamp(1rem, 1.6vw, 1.45rem) / 1.16 var(--de-carved);
@@ -81,9 +80,6 @@
   font:
     400 0.85rem/1.3 system-ui,
     sans-serif;
-}
-.de-rack__bow:hover img {
-  transform: translateY(-2px) scale(1.04);
 }
 .de-rack__bow:focus-visible {
   outline-offset: -4px !important;

@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import ZoomImage from '../../../../shared/ui/ZoomImage';
+import FieldPhoto from './FieldPhoto';
 import { read, write } from '../../../../shared/storage';
 import { bonfires, dragons, firePaths, paintingRooms, paintings, skulls } from '../data/ritualScenes';
 import { armory } from '../data/armory';
@@ -28,19 +30,21 @@ function Dragons() {
       </header>
       <div className="de-dragons">
         {dragons.map(({ name, image, clue }, i) => (
-          <label key={name}>
-            <img src={image} alt={`Dragon head in the ${name}`} />
-            <span>
-              <strong>{name}</strong>
-              <small>{clue}</small>
-            </span>
-            <input
-              type="checkbox"
-              checked={marked[i]}
-              onChange={() => toggle(i)}
-              aria-label={`${name} dragon fed`}
-            />
-          </label>
+          <div key={name} className="de-dragon-check">
+            <FieldPhoto src={image} alt={`Dragon head in the ${name}. ${clue}`} focus={[dragons[i].frame.x, dragons[i].frame.y, 1.8]} />
+            <label>
+              <span>
+                <strong>{name}</strong>
+                <small>{clue}</small>
+              </span>
+              <input
+                type="checkbox"
+                checked={marked[i]}
+                onChange={() => toggle(i)}
+                aria-label={`${name} dragon fed`}
+              />
+            </label>
+          </div>
         ))}
       </div>
       <p className="de-count" aria-live="polite">
@@ -77,6 +81,7 @@ function Bonfires() {
             <div><span className="de-label">Bonfire detail</span><strong>{shot.target}</strong></div>
           </figcaption>
         </figure>
+        <ZoomImage src={shot.image} alt={`Full sightline from ${shot.post}`} triggerLabel="Inspect full sightline" />
         <p className="de-urn-location"><strong>Nearest urn</strong>{shot.urn}</p>
       </div>
       <p className="de-storm-note">On the return shot, draw beside a full urn to electrify the arrow, then hit the bonfire again.</p>
@@ -105,23 +110,17 @@ function FirePaths() {
         ))}
       </div>
       <div className="de-hearth-match">
-        <figure>
-          <img src={path.ring} alt={`Aerial view of the ${path.circle}`} />
-          <figcaption>
+        <FieldPhoto src={path.ring} alt={`Aerial view of the ${path.circle}`} caption={<>
             <span className="de-label">{path.circle}</span>
             <strong>Launch from the {path.sphere}</strong>
-          </figcaption>
-        </figure>
+          </>} />
         <span className="de-hearth-arrow" aria-hidden="true">
           →
         </span>
-        <figure>
-          <img src={path.hearth} alt={`Fireplace for the ${path.circle}`} />
-          <figcaption>
+        <FieldPhoto src={path.hearth} alt={path.fireplace} caption={<>
             <span className="de-label">Fireplace</span>
             <strong>{path.fireplace}</strong>
-          </figcaption>
-        </figure>
+          </>} />
       </div>
     </>
   );
@@ -177,6 +176,7 @@ function Paintings() {
           <span className="de-label">Painting {index + 1} of 4</span>
           <strong>{selected.clue}</strong>
         </p>
+        <ZoomImage src={selected.image} alt={selected.clue} triggerLabel="Inspect painting" />
         <label>
           Room found
           <select
@@ -215,13 +215,9 @@ function Skulls() {
             </button>
           ))}
         </div>
-        <figure className="de-skull-clue">
-          <img src={selected.image} alt={`Circled skull pickup at ${selected.name}`} />
-          <figcaption>
-            <strong>{selected.name}</strong>
-            {selected.clue}
-          </figcaption>
-        </figure>
+        <FieldPhoto className="de-skull-clue" src={selected.image}
+          alt={`Circled skull pickup at ${selected.name}`} focus={[selected.x, selected.y, 1.55]}
+          caption={<><strong>{selected.name}</strong>{selected.clue}</>} />
       </div>
       <div className="de-skull-status">
         <label>
@@ -246,6 +242,8 @@ export default function BowRitual({ bow }: { bow: keyof typeof armory }) {
   return (
     <section className={`de-ritual de-ritual--${bow}`} aria-label="Bow puzzle reference">
       <Puzzle />
+      {bow === 'wolf' && <a className="de-photo-credit" href="https://callofduty.fandom.com/wiki/Wrath_of_the_Ancients/Kreeholo_lu_Kreemasaleet" target="_blank" rel="noreferrer">Paintings · Call of Duty Wiki</a>}
+      {bow !== 'storm' && bow !== 'wolf' && <a className="de-photo-credit" href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">Bow references · COD Zombies Guides</a>}
     </section>
   );
 }

@@ -59,7 +59,7 @@ export const deGuide = {
         },
         {
           title: 'Memorize the safe code',
-          detail: 'Read Dr. Groph’s three safe symbols from top to bottom. The combination changes between games, so record it before leaving.',
+          detail: 'Read Dr. Groph’s three safe symbols from top to bottom. Record this visit’s code. If you repeat the hunt after a failed attempt, read the new code.',
         },
       ],
     },
@@ -88,11 +88,11 @@ export const deGuide = {
         },
         {
           title: 'Install the large coils',
-          detail: 'Place the two large coils into the Death Ray pylons, switch the system back to Destroy, and use the key card at the terminal.',
+          detail: 'Place the two large coils into the Death Ray pylons, switch back to Destroy and interact with a memory terminal. Keep the key card for the past lab.',
         },
         {
           title: 'Complete both Simon Says terminals',
-          detail: 'Repeat the flashing symbol sequence at the Clock Tower terminal and again at the Rocket Platform terminal. Hellhounds may pressure you while the puzzle is active.',
+          detail: 'At each terminal, memorize the four symbols on the bottom screens. For each top-screen prompt, press the bottom screen that showed the matching symbol. Complete both Clock Tower and Rocket Platform. Hellhounds may pressure you while the puzzle is active.',
         },
         {
           title: 'Bring Dempsey’s pod down',
@@ -100,7 +100,7 @@ export const deGuide = {
         },
         {
           title: 'TAKE THE VRIL GENERATOR',
-          detail: 'Pick up the Vril Generator / Golden Rod from the crashed pod wreckage. It is easy to miss because the game does not make this pickup obvious.',
+          detail: 'Pick up the Vril Generator / Golden Rod from the snow beside the rocket debris. It is easy to miss because the game does not make this pickup obvious.',
           danger: true,
         },
       ],
@@ -113,8 +113,8 @@ export const deGuide = {
       time: '03:37',
       steps: [
         {
-          title: 'Prime the teleporter again',
-          detail: 'Repeat the six-prong activation and complete another four-wisp cycle. The eight possible wisp objects are the same as the first cycle.',
+          title: 'Listen for the next-round growl',
+          detail: 'At the next-round growl, find and shoot four active wisps with an upgraded bow. The eight possible wisp objects are the same as the first cycle.',
         },
         {
           title: 'Return to the past laboratory',
@@ -214,7 +214,7 @@ export const deGuide = {
     },
   ],
   ending: [
-    'After the Keeper dies, return to the Moon Pyramid Device and collect the Summoning Key when it becomes available.',
+    'Back at the MPD, interact with the glowing blue Vril Interface on its front to reveal the Summoning Key. Interact again to pick it up.',
     'Carry the Summoning Key to the terminal outside the Clock Tower — the same general terminal area used during the safe / memory sequence.',
     'Interact with the terminal to trigger the ending and destroy Griffin Station.',
   ],

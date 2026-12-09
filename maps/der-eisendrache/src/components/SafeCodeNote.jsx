@@ -3,7 +3,7 @@ import { read as readStored, write as writeStored } from '../../../../shared/sto
 import { PROGRESS_RESET_EVENT } from '../../../../shared/achievements/achievements';
 
 /*
- * Dr. Groph's safe code changes every game, and you read it in the past but enter it in the present.
+ * Dr. Groph's safe code can change on a repeat trip, and you read it in the past but enter it in the present.
  * Three quick slots to jot the symbols top → bottom; kept in this browser until cleared.
  */
 const KEY = 'zh-de-safe-code';
@@ -47,7 +47,7 @@ export default function SafeCodeNote() {
 
   return (
     <div className="de-safe-note">
-      <span className="gref__label">Safe code · this game <small>top → bottom</small></span>
+      <span className="gref__label">Safe code · this visit <small>top → bottom</small></span>
       <ol className="de-safe-note__slots">
         {slots.map((slot, index) => (
           <li key={index}>
@@ -67,7 +67,7 @@ export default function SafeCodeNote() {
         ))}
       </ol>
       <button type="button" className="de-safe-note__clear" onClick={() => setSlots(EMPTY)} disabled={slots.every((slot) => !slot)}>
-        Clear for a new game
+        Clear code
       </button>
     </div>
   );

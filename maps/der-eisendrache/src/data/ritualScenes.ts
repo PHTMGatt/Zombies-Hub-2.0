@@ -24,9 +24,9 @@ import { fireCircles, wolfPaintings } from './bowReferences';
 
 // Center and extent of each carving, in percentages of its original room frame.
 export const dragons = [
-  { image: courtyardDragon, name: 'Courtyard', clue: 'Above the tunnel past Double Tap.', frame: { x: 50.4, y: 38.5, width: 9.3, height: 18.2 } },
+  { image: courtyardDragon, name: 'Courtyard', clue: 'Above the lit doorway to the Undercroft, past Double Tap.', frame: { x: 50.4, y: 38.5, width: 9.3, height: 18.2 } },
   { image: churchDragon, name: 'Mission Control', clue: 'Over the church fireplace near Speed Cola.', frame: { x: 52.4, y: 43.3, width: 10.5, height: 21.7 } },
-  { image: pyramidDragon, name: 'Undercroft', clue: 'Across from the workbench in the pyramid room.', frame: { x: 53.1, y: 43.2, width: 8.6, height: 23.6 } },
+  { image: pyramidDragon, name: 'Undercroft', clue: 'On the wall beside the pyramid, across from the workbench.', frame: { x: 53.1, y: 43.2, width: 8.6, height: 23.6 } },
 ];
 
 // Percent coordinates center the detail view on the green ring in the credited room frame.
@@ -68,14 +68,14 @@ export const paintings = wolfPaintings.map((clue, i) => ({ clue, title: chapters
 export const paintingRooms = ['Trophy Room', 'Clock Tower', 'Church balcony', 'Hall by Samantha’s room'];
 
 export const skulls = [
-  { image: mule, name: 'Mule Kick', clue: 'Look on the broken wall beside the perk machine.' },
-  { image: tap, name: 'Double Tap', clue: 'Check the wall immediately right of Double Tap.' },
-  { image: chest, name: 'Samantha’s room', clue: 'Look inside the open toy chest.' },
+  { image: mule, x: 56, y: 48, name: 'Mule Kick', clue: 'Look on the broken wall beside the perk machine.' },
+  { image: tap, x: 58, y: 49, name: 'Double Tap', clue: 'Check the wall immediately right of Double Tap.' },
+  { image: chest, x: 60, y: 50, name: 'Samantha’s room', clue: 'Look inside the open toy chest.' },
   {
-    image: sill,
+    image: sill, x: 52, y: 48,
     name: 'Church windowsill',
     clue: 'Check the Upper Courtyard windowsill before the church, past the Vesper wall buy.',
   },
-  { image: sink, name: 'Teleporter', clue: 'Look in the sink to the right of the teleporter.' },
-  { image: truck, name: 'Rocket Test', clue: 'Check the truck bed left of the Trip Mines wall buy.' },
+  { image: sink, x: 40, y: 51, name: 'Teleporter', clue: 'Look in the sink to the right of the teleporter.' },
+  { image: truck, x: 61, y: 55, name: 'Rocket Test', clue: 'Check the truck bed left of the Trip Mines wall buy.' },
 ];

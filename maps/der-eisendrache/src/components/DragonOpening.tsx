@@ -13,7 +13,7 @@ export default function DragonOpening() {
         <p className="de-caption">My Brother’s Keeper · Step 01</p>
         <h2 id="de-opening-title">Feed the three dragons</h2>
         <p className="de-opening-task"><strong>Kill eight zombies beneath each head.</strong> Wait for the dragon to finish eating before the next kill.</p>
-        <p className="de-opening-finish">When all three heads crumble, take the Wrath of the Ancients from the Family Crypt above the Undercroft.</p>
+        <p className="de-opening-finish">The mount glows orange as the dragon feeds. When all three heads crumble, take the Wrath of the Ancients from the Family Crypt above the Undercroft.</p>
         <Link className="de-text-link" to="/maps/der-eisendrache/bows/base?from=base-bow">Base bow guide <span aria-hidden="true">→</span></Link>
       </div>
       <div className="de-opening-atlas">
@@ -23,7 +23,7 @@ export default function DragonOpening() {
               onClick={() => setDragon(item)}>{item.name}</button>
           ))}
         </div>
-        <figure>
+        <figure id="dragon-locations">
           <div className="de-dragon-photo">
             <div className="de-dragon-frame" style={{
               transform: closeUp ? 'scale(1.85)' : undefined,
@@ -39,7 +39,14 @@ export default function DragonOpening() {
               onClick={() => setCloseUp(!closeUp)}>Close-up</button>
           </div>
           <figcaption aria-live="polite">
-            <span><strong>{dragon.name}</strong> {dragon.clue}</span>
+            <span className="de-dragon-identification">
+              <span className="de-carving-detail" aria-hidden="true">
+                <img src={dragon.image} alt="" style={{
+                  transform: `translate(-${frame.x}%, -${frame.y}%)`,
+                }} />
+              </span>
+              <span><strong>{dragon.name}</strong> {dragon.clue}</span>
+            </span>
             <a href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">COD Zombies Guides</a>
           </figcaption>
         </figure>
