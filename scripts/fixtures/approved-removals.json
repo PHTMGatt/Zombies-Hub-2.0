@@ -3745,5 +3745,59 @@
     ],
     "reason": "Bryen confirmed the back tire on December 9. The full COD Zombies Guides photograph circles the rear wheel.",
     "spec": "docs/sources/der-eisendrache.md [S19]"
+  },
+  {
+    "layer": "data",
+    "text": "Final Keeper Damage Phase: Land the third successful Ragnarok stun and finish the glowing chest. In co-op, be ready for extra enemies during the final damage window.",
+    "reason": "The shared quest and Boss instructions cannot promise an exact number of stuns.",
+    "spec": "Dec 9 Der Boss review and docs/sources/der-eisendrache.md [S1 §Phase 1] [S9 17:09]"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/boss"
+    ],
+    "texts": [
+      "Land the third successful Ragnarok stun and finish the glowing chest. In co-op, be ready for extra enemies during the final damage window."
+    ],
+    "replacedBy": [
+      "Repeat the orb, Ragnarok stun and open-chest damage sequence until the Keeper falls. In co-op, be ready for extra enemies during the final damage window."
+    ],
+    "reason": "Keep the final damage instruction without a guaranteed stun count.",
+    "spec": "Dec 9 Der Boss review and docs/sources/der-eisendrache.md [S1 §Phase 1] [S9 17:09]"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/boss"
+    ],
+    "texts": [
+      "Five phases: Keeper → Panzers → Keeper → Panzers → Keeper. Recharge Ragnaroks between every damage window.",
+      "Electrical charge:",
+      "Plant a Ragnarok beneath the Keeper to interrupt it. If the stun is missed, get behind a blue pillar before the shockwave.",
+      "Watch center",
+      "Wait for the electrical orb/charge beneath the Keeper.",
+      "Plant Ragnarok",
+      "Drop a charged Ragnarok into the orb directly under the Keeper.",
+      "Chest opens",
+      "The successful stun exposes the glowing chest weak point.",
+      "Dump damage",
+      "Unload upgraded bows and your strongest weapons before it closes.",
+      "Watch for the electrical orb beneath the Keeper in the center. Plant a Ragnarok into the orb / directly beneath the Keeper to stun it, then unload into the glowing open chest."
+    ],
+    "replacedBy": [
+      "Watch for the orb",
+      "Plant a charged Ragnarok",
+      "Fire into the open chest",
+      "before it closes.",
+      "Get behind a blue pillar before the shockwave.",
+      "Recharge Ragnaroks between every damage window.",
+      "Panzer & Skeleton Wave",
+      "Second Keeper Damage Phase",
+      "Second Panzer Wave",
+      "Final Keeper Damage Phase"
+    ],
+    "reason": "The same three actions and missed-stun response are listed once before the gameplay frames. Enemy waves and recharge remain in fight order.",
+    "spec": "Dec 9 Der Boss review and docs/sources/der-eisendrache.md [S1 §Phase 1] [S9 17:09]"
   }
 ]

@@ -1,5 +1,4 @@
 import React from 'react';
-import NavBar from './NavBar';
 import '../styles/components/Header.css';
 
 const Header: React.FC = () => (
@@ -13,7 +12,6 @@ const Header: React.FC = () => (
           <span>My Brother’s Keeper</span>
         </div>
       </div>
-      <NavBar />
     </div>
   </header>
 );

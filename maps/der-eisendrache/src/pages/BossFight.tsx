@@ -7,64 +7,61 @@ import ritual from '../assets/armory/double-tap-bridge-keeper-location.webp';
 import '../styles/pages/BossFight.css';
 
 const BossFight: React.FC = () => (
-  <div className="de-boss-page de-reference">
-    <header className="de-section-head"><span className="de-caption">Keeper Boss · No Return</span>
-      <h2>Boss Fight Survival Sheet</h2><p>Five phases: Keeper → Panzers → Keeper → Panzers → Keeper. Recharge Ragnaroks between every damage window.</p>
+  <article className="de-boss-page">
+    <header className="de-section-head">
+      <span className="de-caption">Keeper Boss · No Return</span>
+      <h2>Boss Fight Survival Sheet</h2>
     </header>
-    <div className="de-keeper-frames"><figure><img src={orb} alt="A bright electrical orb forms directly beneath the Keeper" width="720" height="405" /><figcaption>Plant the Ragnarok in the orb</figcaption></figure>
-      <figure><img src={chest} alt="The stunned Keeper exposes its glowing orange chest" width="720" height="405" /><figcaption>Fire into the open chest</figcaption></figure></div>
-    <div role="note" className="de-boss-warning">
-      <strong>Electrical charge:</strong>
-      <span>Plant a Ragnarok beneath the Keeper to interrupt it. If the stun is missed, get behind a blue pillar before the shockwave.</span>
-    </div>
-
-    <section className="de-boss-mechanic">
-      <h3>Keeper damage loop</h3>
-      <div className="de-boss-mechanic-grid">
-        <div><span>1</span><strong>Watch center</strong><p>Wait for the electrical orb/charge beneath the Keeper.</p></div>
-        <div><span>2</span><strong>Plant Ragnarok</strong><p>Drop a charged Ragnarok into the orb directly under the Keeper.</p></div>
-        <div><span>3</span><strong>Chest opens</strong><p>The successful stun exposes the glowing chest weak point.</p></div>
-        <div><span>4</span><strong>Dump damage</strong><p>Unload upgraded bows and your strongest weapons before it closes.</p></div>
-      </div>
-    </section>
-
-    <section className="de-boss-order">
-      <h3>Fight order</h3>
-      <div className="de-boss-phase-grid">
-        {deGuide.bossFight.map((phase) => (
-          <article key={phase.phase} className={phase.title.includes('Panzer') ? 'is-panzer' : ''}>
-            <span>{phase.phase}</span>
-            <div>
-              <h4>{phase.title}</h4>
-              <p>{phase.detail}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <section className="de-boss-ending">
+    <section className="de-window" aria-labelledby="de-window-title">
       <div>
-        <h3>After the Keeper</h3>
-        <ol>{deGuide.ending.map((step) => <li key={step}>{step}</li>)}</ol>
+        <h3 id="de-window-title">Keeper damage loop</h3>
+        <ol className="de-window__actions">
+          <li><strong>Watch for the orb</strong> beneath the Keeper in the center.</li>
+          <li><strong>Plant a charged Ragnarok</strong> directly in the orb.</li>
+          <li><strong>Fire into the open chest</strong> with upgraded bows and your strongest weapons before it closes.</li>
+        </ol>
+        <p className="de-window__fallback" role="note"><strong>Missed the stun?</strong> Get behind a blue pillar before the shockwave.</p>
       </div>
-      <details>
-        <summary>Need the full boss video?</summary>
-        <div className="de-boss-video">
-          <iframe
-            loading="lazy"
-            src="https://www.youtube.com/embed/NhDv6R5YPEs?start=322&rel=0&modestbranding=1"
-            title="Der Eisendrache Keeper boss fight reference"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
-        </div>
-      </details>
+      <div className="de-window__photos">
+        <figure><img src={orb} alt="A bright electrical orb forms directly beneath the Keeper" width="720" height="424" /><figcaption>Electrical orb</figcaption></figure>
+        <figure><img src={chest} alt="The stunned Keeper exposes its glowing orange chest" width="720" height="424" /><figcaption>Exposed chest</figcaption></figure>
+      </div>
     </section>
-
+    <div className="de-boss-columns">
+      <section aria-labelledby="de-order-title">
+        <div className="de-order-heading"><h3 id="de-order-title">Fight order</h3><a href="#de-ending-title">After the Keeper ↓</a></div>
+        <p>Recharge Ragnaroks between every damage window.</p>
+        <ol className="de-phase-list" role="list">
+          {deGuide.bossFight.map((phase) => (
+            <li key={phase.phase} className={phase.title.includes('Panzer') ? 'de-phase-recharge' : undefined}>
+              <span className="de-phase-number" aria-hidden="true">{phase.phase}</span>
+              <div><h4>{phase.title}</h4>
+                {phase.phase !== '1' && <p>{phase.detail}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="de-after-keeper" aria-labelledby="de-ending-title">
+        <h3 id="de-ending-title">After the Keeper</h3>
+        <ol>{deGuide.ending.map((step) => <li key={step}>{step}</li>)}</ol>
+        <details>
+          <summary>Need the full boss video?</summary>
+          <div className="de-boss-video">
+            <iframe
+              loading="lazy"
+              src="https://www.youtube.com/embed/NhDv6R5YPEs?start=322&rel=0&modestbranding=1"
+              title="Der Eisendrache Keeper boss fight reference"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+        </details>
+      </section>
+    </div>
     <div className="de-ritual-reference"><img src={ritual} alt="Ghost Keeper at the Double Tap bridge ritual site" loading="lazy" width="640" height="360" /><div><h3>Ghost Keeper ritual</h3><p>At Double Tap, insert the Keeper Stone before filling the circle. Blue asks for Storm, teal for Wolf, orange for Fire and purple for Void.</p><Link className="de-text-link" to="/maps/der-eisendrache/step-details?from=keeper-ritual#step-9">Open the four ritual sites →</Link></div></div>
     <div className="de-boss-backlink"><Link to="/maps/der-eisendrache">← Main Quest</Link></div>
-  </div>
+  </article>
 );
 
 export default BossFight;

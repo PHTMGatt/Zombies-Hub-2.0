@@ -214,7 +214,7 @@ The raw folder also holds `wiki-keeper-protector.txt`, fetched by mistake (a Rev
 - deGuide.ts:103 says take the Vril Generator from the pod wreckage; wiki says it sits by the rocket debris, away from the electrified pod. [S1 §Step 5: Sabotage] Not applied: the Vril Generator spot is under Conflicts.
 - deGuide.ts:46 / stepDetails.js:165 say "six prongs"; no source here gives a count. Sources do say use uncharged shots. [S1 §Step 1: Shooting the Beacons] [S17 11:34] **Applied 2026-12-07** (uncharged shots; the prong count is unsupported, not shown wrong, so it stays).
 - deGuide.ts:50: the wisp fail rules (empty object, round end, Widow's Wine, base bow) and the per-wisp timer are missing. [S17 11:40] [S17 11:51] [S17 14:22] **Applied 2026-12-07.**
-- deGuide.ts:212 says the third successful stun ends the fight; wiki says each Keeper phase may need several stuns. [S1 §Phase 1] [S9 17:09] Not applied: stuns per phase are under Conflicts.
+- The Boss guide repeats the stun and chest damage until the Keeper falls. A Keeper phase may take several stuns. [S1 §Phase 1] [S9 17:09]
 - Ragnarok must be picked up after each plant to recharge: not in deGuide.ts:184-215. [S9 18:00] **Applied 2026-12-07.**
 - DE.js:24 says part 2 can float above spawn; sources put both spots above the Bastion. [S8 §Part Locations (Der Eisendrache)] [S17 00:52] **Applied 2026-12-07.**
 - DE.js:28 "Part 2 despawns" has no source here; the wiki instead says a lost Panzer part drops again from the next Panzer. [S8 §Part Locations (Der Eisendrache)] **Applied 2026-12-07** (re-drop, with [S17 01:02] from Ragnarok DG-4 above); "Part 2 despawns" is unsupported, not shown wrong, so it stays.

@@ -209,7 +209,7 @@ export const deGuide = {
     {
       phase: '5',
       title: 'Final Keeper Damage Phase',
-      detail: 'Land the third successful Ragnarok stun and finish the glowing chest. In co-op, be ready for extra enemies during the final damage window.',
+      detail: 'Repeat the orb, Ragnarok stun and open-chest damage sequence until the Keeper falls. In co-op, be ready for extra enemies during the final damage window.',
       time: '06:14',
     },
   ],
