@@ -3725,5 +3725,25 @@
     ],
     "reason": "The marked mech reference distinguishes the four lit outer targets from the subsequent center target.",
     "spec": "December 7 map-atmospheres recovery and gameplay preservation check"
+  },
+  {
+    "layer": "data",
+    "text": "Spawn → Double Tap — broken car front wheel",
+    "reason": "Bryen confirmed the back tire on December 9. The full COD Zombies Guides photograph circles the rear wheel.",
+    "spec": "docs/sources/der-eisendrache.md [S19]"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/wisps"
+    ],
+    "texts": [
+      "Front wheel / tire of the broken car on the route toward Double Tap."
+    ],
+    "replacedBy": [
+      "The back tire of the wrecked car on the way to Double Tap."
+    ],
+    "reason": "Bryen confirmed the back tire on December 9. The full COD Zombies Guides photograph circles the rear wheel.",
+    "spec": "docs/sources/der-eisendrache.md [S19]"
   }
 ]

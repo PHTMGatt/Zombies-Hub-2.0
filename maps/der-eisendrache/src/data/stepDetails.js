@@ -38,7 +38,7 @@ const stepTitles = (bow) => bowGuides[bow].steps.map((step) => step.title);
 
 const wispObjects = [
   'Spawn / Quick Revive — phone on the table',
-  'Spawn → Double Tap — broken car front wheel',
+  'Spawn → Double Tap — back tire of the wrecked car',
   'Above Double Tap — cabinet / box',
   'Samantha / Richtofen rooms — globe',
   'Power Room — phone',

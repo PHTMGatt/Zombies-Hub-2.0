@@ -1,6 +1,6 @@
 ---
 map: der-eisendrache
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 # Der Eisendrache: source facts
 
@@ -32,6 +32,7 @@ Void = Kreegakaleet lu Gosata'ahm [S3 §The Upgraded Bows].
 | S16 | main-ee | MrTLexify, "All Der Eisendrache Bow Upgrades, Easy Guide, 2026" (8:03) | https://www.youtube.com/watch?v=9xBsUQrpDag | 2026-12-07 |
 | S17 | side-ee | SBZ vSylent, "Der Eisendrache - Every Easter Egg Fast Guide (2026 Updated)" (18:47) | https://www.youtube.com/watch?v=FxpIlV5dN1g | 2026-12-07 |
 | S18 | side-ee | GregFPS, "All Der Eisendrache Side Easter Eggs" (10:16; mostly live gameplay, few facts) | https://www.youtube.com/watch?v=BfBoWcDIg7s | 2026-12-07 |
+| S19 | main-ee | COD Zombies Guides, Der Eisendrache, Travel Back in Time — marked car photograph | https://www.codzombiesguides.com/content/der-eisendrache/de-double-tap-car-wisp.webp | 2026-12-09 |
 
 YouTube returned HTTP 429 on the first pass for S11; the retry fetched its auto-caption track (`en-orig`).
 The raw folder also holds `wiki-keeper-protector.txt`, fetched by mistake (a Revelations article); it is not cited.
@@ -59,7 +60,7 @@ The raw folder also holds `wiki-keeper-protector.txt`, fetched by mistake (a Rev
 
 ### Step 2 Wisps
 - One sparking object (wisp) at a time; shoot four in a row with an upgraded bow. [S1 §Step 2: Shooting the Sparks (Wisps)] [S9 03:25] [S17 14:26]
-- Eight possible objects: phone in the Quick Revive office (spawn); front wheel of the car near Double Tap; box by the workbench above Double Tap (Wundersphere room); globe beside Samantha's room; phone on the power-switch pillar; clock in the barracks hallway between Clock Tower and church; radio near Speed Cola in the church; clock over the church fireplace. [S1 §Step 2: Shooting the Sparks (Wisps)] [S17 12:06] [S11 02:06]
+- Eight possible objects: phone in the Quick Revive office (spawn); back tire of the car near Double Tap [S19]; box by the workbench above Double Tap (Wundersphere room); globe beside Samantha's room; phone on the power-switch pillar; clock in the barracks hallway between Clock Tower and church; radio near Speed Cola in the church; clock over the church fireplace. [S1 §Step 2: Shooting the Sparks (Wisps)] [S17 12:06] [S11 02:06]
 - An object never repeats within one sequence. [S1 §Step 2: Shooting the Sparks (Wisps)]
 - About 5 s after a hit another growl means the next wisp is out. [S9 03:15]
 - SBZ: two minutes to find each wisp; the timer resets on every hit. [S17 14:22]
@@ -228,6 +229,7 @@ The raw folder also holds `wiki-keeper-protector.txt`, fetched by mistake (a Rev
 - Side eggs missing from DE.js: shield part spawns, skeleton zombies, disco, Dies Irae and Samantha's Lullaby songs, Panzer-part re-drop. [S17 01:08] [S17 04:23] [S2 §Musical Easter Eggs] [S8 §Part Locations (Der Eisendrache)] **Applied 2026-12-07.**
 
 ## Guide changes
+- 2026-12-09: Bryen confirmed the back tire. The full credited photograph shows the hood downhill and a green circle around the uphill rear tire beside the stairs. [S19]
 - 2026-12-07: `maps/der-eisendrache/src/data/stepDetails.js`: Storm bonfire chip now the Rocket Platform cliff (#13) and Void skull chip the Upper Courtyard windowsill (#12), old chips in `scripts/fixtures/approved-removals.json`; Wolf dig-site chips (#11); altar 20 kills, own kills only (#14); uncharged prong shots (#3); Wisp rules facts, timer and instant fails (#4); about 40 kills per Keeper circle (#16); pick the Ragnarok back up (#6).
 - 2026-12-07: `maps/der-eisendrache/src/data/bowGuides.ts`: Storm bonfire and Void skull step lines corrected the same way (#12, #13; rendered lines approved); Fire tips for 10 kills per circle and the three-shot Max Ammo (#15); Wolf wall-symbol tip (#10).
 - 2026-12-07: `apps/hub/src/data/sideEE/DE.js`: Ragnarok part 2 above the Bastion, not spawn (#7); part 1 re-drop (#8); new Shield parts, Skeleton zombies, Disco, Samantha’s Lullaby and Dies Irae entries (#17).

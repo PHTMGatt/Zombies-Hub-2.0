@@ -20,8 +20,8 @@ const locations = [
   },
   {
     area: 'Spawn → Double Tap',
-    object: 'Front wheel / tire of the broken car on the route toward Double Tap.',
-    photo: wheel,
+    object: 'The back tire of the wrecked car on the way to Double Tap.',
+    photo: wheel, width: 1837, height: 1080,
   },
   { area: 'Above Double Tap', object: 'Cabinet / box in the room above Double Tap.', photo: box },
   {
@@ -74,8 +74,8 @@ export default function Wisp() {
             </select>
           </label>
           <div className="de-wisp-plate" aria-live="polite">
-            <ZoomImage src={spot.photo} alt={spot.photo === wheel ? 'The wreck on the snowy approach to Double Tap' : `Wisp location marked in ${spot.area}`}
-              width={540} height={304} caption={<><strong>{spot.area}</strong>{spot.object}</>} />
+            <ZoomImage src={spot.photo} alt={spot.photo === wheel ? 'Rear tire circled in green on the wrecked car beside the Double Tap stairs' : `Wisp location marked in ${spot.area}`}
+              width={spot.width ?? 540} height={spot.height ?? 304} caption={<><strong>{spot.area}</strong>{spot.object}</>} />
           </div>
         </div>
       </section>
