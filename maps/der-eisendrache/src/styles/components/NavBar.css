@@ -1,7 +1,8 @@
 .de-module .de-nav {
   display: flex;
-  justify-content: center;
-  background: #101a22;
+  justify-content: flex-end;
+  margin-inline-start: auto;
+  background: #101a22eb;
   border-bottom: 1px solid #49505a;
 }
 .de-module .de-nav__link {
@@ -9,7 +10,7 @@
   justify-content: center;
   align-items: center;
   min-height: 44px;
-  padding: .4rem clamp(.8rem, 2.7vw, 2.5rem);
+  padding: .4rem clamp(.65rem, 1.4vw, 1.25rem);
   border-bottom: 3px solid transparent;
   color: #c5d0d5;
   font-size: 1rem;
@@ -26,7 +27,11 @@
 }
 .de-nav__short { display: none; }
 @media (max-width: 720px) {
-  .de-module .de-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .de-module .de-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-inline-start: 0;
+  }
   .de-module .de-nav__link { padding-inline: .15rem; }
   .de-nav__full { display: none; }
   .de-nav__short { display: inline; }

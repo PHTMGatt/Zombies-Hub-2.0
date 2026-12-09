@@ -2,7 +2,6 @@ import React from 'react';
 import NotFound from '../../../shared/ui/NotFound';
 import { Route, Routes } from 'react-router-dom';
 import Header from '../src/components/Header';
-import NavBar from '../src/components/NavBar';
 import Footer from '../src/components/Footer';
 import Home from '../src/pages/Home';
 import Parts from '../src/pages/Parts';
@@ -25,7 +24,6 @@ export default function DerEisendracheRoutes() {
     <section className="map-module de-module">
       <Header />
       <div className="header-spacer" />
-      <NavBar />
       <div className="de-page-shell">
         <BackToStep guidePath="/maps/der-eisendrache" steps={deGuideSteps} />
         <Routes>

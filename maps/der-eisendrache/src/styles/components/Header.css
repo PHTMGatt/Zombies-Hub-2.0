@@ -115,8 +115,8 @@
   }
 }
 
-/* Keep the masthead compact on short landscape screens. */
-@media (max-height: 500px) and (orientation: landscape) {
+/* Keep the single-row masthead compact where the title and five links fit. */
+@media (min-width: 721px) and (max-height: 500px) and (orientation: landscape) {
   .de-header {
     height: 58px;
   }
