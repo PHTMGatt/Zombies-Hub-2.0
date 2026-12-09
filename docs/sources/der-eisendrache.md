@@ -234,3 +234,7 @@ The raw folder also holds `wiki-keeper-protector.txt`, fetched by mistake (a Rev
 - 2026-12-07: `maps/der-eisendrache/src/data/stepDetails.js`: Storm bonfire chip now the Rocket Platform cliff (#13) and Void skull chip the Upper Courtyard windowsill (#12), old chips in `scripts/fixtures/approved-removals.json`; Wolf dig-site chips (#11); altar 20 kills, own kills only (#14); uncharged prong shots (#3); Wisp rules facts, timer and instant fails (#4); about 40 kills per Keeper circle (#16); pick the Ragnarok back up (#6).
 - 2026-12-07: `maps/der-eisendrache/src/data/bowGuides.ts`: Storm bonfire and Void skull step lines corrected the same way (#12, #13; rendered lines approved); Fire tips for 10 kills per circle and the three-shot Max Ammo (#15); Wolf wall-symbol tip (#10).
 - 2026-12-07: `apps/hub/src/data/sideEE/DE.js`: Ragnarok part 2 above the Bastion, not spawn (#7); part 1 re-drop (#8); new Shield parts, Skeleton zombies, Disco, Samantha’s Lullaby and Dies Irae entries (#17).
+
+### Boss encounter artwork
+
+The Keeper hero is an original editorial illustration commissioned for this guide. The violet orb in the frozen arcade establishes the mood. For positioning, the two credited COD Zombies Guides gameplay photos show the orb beneath the Keeper and its exposed chest after the stun. See S1 §Phase 1, S9 16:25–16:53 and S17 18:15 for the damage window and blue-pillar cover.

@@ -113,7 +113,7 @@ try {
     const focusedRoutes = [
       { route: '/maps/der-eisendrache/wisps', selector: '.de-wisp-page', required: [/8 Possible Wisp Objects/i, /4 hits per cycle/i, /Second Trip/i] },
       { route: '/maps/der-eisendrache/parts', selector: '.de-parts-page', required: [/Shield \+ Ragnarok DG-4/i, /Rocket Test Part/i, /Required for boss entry/i] },
-      { route: '/maps/der-eisendrache/boss', selector: '.de-boss-page', required: [/Boss Fight Survival Sheet/i, /Summoning Key/i, /Clock Tower/i] },
+      { route: '/maps/der-eisendrache/boss', selector: '.de-boss-page', required: [/Corrupted Keeper/i, /Summoning Key/i, /Clock Tower/i] },
     ];
 
     for (const guide of focusedRoutes) {

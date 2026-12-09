@@ -3799,5 +3799,21 @@
     ],
     "reason": "The same three actions and missed-stun response are listed once before the gameplay frames. Enemy waves and recharge remain in fight order.",
     "spec": "Dec 9 Der Boss review and docs/sources/der-eisendrache.md [S1 §Phase 1] [S9 17:09]"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/boss"
+    ],
+    "texts": [
+      "Boss Fight Survival Sheet",
+      "Keeper Boss · No Return"
+    ],
+    "replacedBy": [
+      "Boss fight",
+      "Corrupted Keeper"
+    ],
+    "reason": "The encounter name leads the illustrated Boss guide, as requested in the December 9 owner review.",
+    "spec": "December 9 Der illustrated Boss review"
   }
 ]
