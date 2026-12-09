@@ -14,32 +14,44 @@ import '../styles/pages/Wisp.css';
 
 const locations = [
   {
-    area: 'Spawn / Quick Revive',
+    area: 'Spawn / Quick Revive', target: 'Phone',
     object: 'Phone on the table in front of the Quick Revive side of spawn.',
-    photo: quickRevive,
+    photo: quickRevive, width: 540, height: 317,
   },
   {
-    area: 'Spawn → Double Tap',
+    area: 'Spawn → Double Tap', target: 'Back tire',
     object: 'The back tire of the wrecked car on the way to Double Tap.',
     photo: wheel, width: 1837, height: 1080,
   },
-  { area: 'Above Double Tap', object: 'Cabinet / box in the room above Double Tap.', photo: box },
   {
-    area: 'Samantha / Richtofen Rooms',
+    area: 'Above Double Tap', target: 'Cabinet',
+    object: 'Cabinet / box in the room above Double Tap.',
+    photo: box, width: 540, height: 316,
+  },
+  {
+    area: 'Samantha / Richtofen Rooms', target: 'Globe',
     object: 'Globe in the bedroom / study area past Samantha’s room.',
-    photo: globe,
+    photo: globe, width: 540, height: 318,
   },
-  { area: 'Power Room', object: 'Phone in the Power Switch room.', photo: power },
-  { area: 'Mission Control', object: 'Clock above / near the dragon in Mission Control.', photo: clock },
   {
-    area: 'Lower Mission Control',
+    area: 'Power Room', target: 'Phone',
+    object: 'Phone in the Power Switch room.',
+    photo: power, width: 540, height: 317,
+  },
+  {
+    area: 'Mission Control', target: 'Clock',
+    object: 'Clock above / near the dragon in Mission Control.',
+    photo: clock, width: 640, height: 377,
+  },
+  {
+    area: 'Lower Mission Control', target: 'Radio',
     object: 'Radio / machinery object on the lower floor of Mission Control.',
-    photo: radio,
+    photo: radio, width: 540, height: 317,
   },
   {
-    area: 'Courtyard / Clock Tower Route',
+    area: 'Courtyard / Clock Tower Route', target: 'Clock',
     object: 'Clock on the upstairs route out of the courtyard toward the Clock Tower.',
-    photo: bridge,
+    photo: bridge, width: 540, height: 318,
   },
 ];
 
@@ -49,48 +61,47 @@ export default function Wisp() {
   const { pathname, search } = useLocation();
   const secondTrip = new URLSearchParams(search).get('from') === 'second-wisps';
   return (
-    <div className="de-wisp-page de-reference">
-      <header className="de-section-head">
-        <span className="de-caption">Teleporter Puzzle · 4 hits per cycle</span>
-        <h2>Wisp Cycles</h2>
-        <p>
-          Shoot all six teleporter prongs with the base Wrath of the Ancients until they glow orange/gold. Use an
-          upgraded bow to shoot the active wisp object.
-        </p>
-        <Link className="de-text-link de-trip-slip" to={{ pathname, search, hash: secondTrip ? '#second-lab-visit' : '#first-lab-visit' }}>
-          {secondTrip ? 'Second trip · Keeper Stone' : 'First trip · canister, fuses and safe symbols'} ↓
-        </Link>
-      </header>
-      <section className="de-wisp-atlas" aria-labelledby="de-wisp-objects">
-        <h3 id="de-wisp-objects">8 Possible Wisp Objects</h3>
-        <div className="de-wisp-reference">
-          <div className="de-wisp-choices" role="group" aria-label="Wisp location">
-            {locations.map(({ area }, index) => <button type="button" key={area} aria-pressed={index === selected}
-              onClick={() => setSelected(index)}><span>{String(index + 1).padStart(2, '0')}</span>{area}</button>)}
-          </div>
-          <label className="de-wisp-select">Location
-            <select value={selected} onChange={event => setSelected(Number(event.target.value))}>
-              {locations.map(({ area }, index) => <option key={area} value={index}>{index + 1} · {area}</option>)}
-            </select>
-          </label>
+    <div className="de-wisp-page">
+      <div className="de-wisp-hunt">
+        <header className="de-wisp-cue de-section-head">
+          <span className="de-caption">Teleporter Puzzle · 4 hits per cycle</span>
+          <h2>Wisp Cycles</h2>
+          <p className="de-wisp-action"><strong>Look for sparks.</strong> Use an upgraded bow to shoot the active wisp object.</p>
+          <p>Each hit resets the roughly two-minute timer. An object cannot repeat within one cycle.</p>
+          <aside className="de-wisp-warning" aria-label="Cycle recovery">
+            <strong>Missed the cycle?</strong>
+            <p>Listen for the growl next round to retry. A wrong hit, a nearby Widow’s Wine grenade or ending the round can break the cycle.</p>
+          </aside>
+        </header>
+        <section className="de-wisp-atlas" aria-labelledby="de-wisp-objects">
+          <h3 id="de-wisp-objects"><label htmlFor="de-wisp-location">8 Possible Wisp Objects</label></h3>
+          <select id="de-wisp-location" value={selected} onChange={event => setSelected(Number(event.target.value))}>
+            {locations.map(({ area, target }, index) => (
+              <option key={area} value={index}>{target} · {area}</option>
+            ))}
+          </select>
           <div className="de-wisp-plate" aria-live="polite">
-            <ZoomImage src={spot.photo} alt={spot.photo === wheel ? 'Rear tire circled in green on the wrecked car beside the Double Tap stairs' : `Wisp location marked in ${spot.area}`}
-              width={spot.width ?? 540} height={spot.height ?? 304} caption={<><strong>{spot.area}</strong>{spot.object}</>} />
+            <ZoomImage src={spot.photo} width={spot.width} height={spot.height}
+              alt={spot.photo === wheel ? 'Rear tire circled in green on the wrecked car beside the Double Tap stairs' : `${spot.target} circled in green at ${spot.area}`}
+              caption={<><strong>{spot.area}</strong><span>{spot.object}</span></>} />
           </div>
-        </div>
-      </section>
-      <section className="de-cycle-notes">
-        <h3>How the Cycle Works</h3>
-        <p>
-          The wisp moves after every hit. Find four total before the timer expires. Each hit resets the roughly
-          two-minute timer. An object cannot repeat within one cycle. After the fourth hit, the teleporter turns
-          purple. Send the team through together.
-        </p>
-        <p className="de-wisp-warning">
-          Shoot only the sparking object. A wrong hit, a nearby Widow’s Wine grenade or ending the round can break
-          the cycle. Listen for the growl next round to retry.
-        </p>
-      </section>
+          <div className="de-wisp-sources">
+            <a href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">Photo · COD Zombies Guides</a>
+            <a href="https://www.youtube.com/watch?v=YiHpYaKzxjg&t=48s" target="_blank" rel="noreferrer">All eight locations · SBZ vSylent</a>
+          </div>
+        </section>
+        <section className="de-wisp-sequence" aria-labelledby="de-cycle-title">
+          <h3 id="de-cycle-title">How the Cycle Works</h3>
+          <ol>
+            <li><strong>Prime the teleporter.</strong> Shoot all six teleporter prongs with the base Wrath of the Ancients until they glow orange/gold.</li>
+            <li><strong>Follow the growl.</strong> The wisp moves after every hit. Find four total before the timer expires.</li>
+            <li><strong>Travel together.</strong> After the fourth hit, the teleporter turns purple. Send the team through together.</li>
+          </ol>
+          <Link className="de-text-link de-trip-slip" to={{ pathname, search, hash: secondTrip ? '#second-lab-visit' : '#first-lab-visit' }}>
+            {secondTrip ? 'Second trip · Keeper Stone' : 'First trip · canister, fuses and safe symbols'} ↓
+          </Link>
+        </section>
+      </div>
       <div className="de-wisp-trips">
         <section id="first-lab-visit" tabIndex={-1}>
           <h3>First Trip</h3>
@@ -100,6 +111,7 @@ export default function Wisp() {
             <li>Memorize the three safe symbols top-to-bottom.</li>
           </ul>
           <SafeCodeNote />
+          <p className="de-safe-deadline">Open the safe in the present during this same round.</p>
         </section>
         <section id="second-lab-visit" tabIndex={-1}>
           <h3>Second Trip</h3>

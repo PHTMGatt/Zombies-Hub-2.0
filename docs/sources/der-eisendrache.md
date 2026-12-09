@@ -33,6 +33,7 @@ Void = Kreegakaleet lu Gosata'ahm [S3 §The Upgraded Bows].
 | S17 | side-ee | SBZ vSylent, "Der Eisendrache - Every Easter Egg Fast Guide (2026 Updated)" (18:47) | https://www.youtube.com/watch?v=FxpIlV5dN1g | 2026-12-07 |
 | S18 | side-ee | GregFPS, "All Der Eisendrache Side Easter Eggs" (10:16; mostly live gameplay, few facts) | https://www.youtube.com/watch?v=BfBoWcDIg7s | 2026-12-07 |
 | S19 | main-ee | COD Zombies Guides, Der Eisendrache, Travel Back in Time — marked car photograph | https://www.codzombiesguides.com/content/der-eisendrache/de-double-tap-car-wisp.webp | 2026-12-09 |
+| S20 | main-ee | SBZ vSylent, “Der Eisendrache - All Wisp Locations Fast Guide”; creator chapter for the first location starts at 0:48 | https://www.youtube.com/watch?v=YiHpYaKzxjg&t=48s | 2026-12-09 |
 
 YouTube returned HTTP 429 on the first pass for S11; the retry fetched its auto-caption track (`en-orig`).
 The raw folder also holds `wiki-keeper-protector.txt`, fetched by mistake (a Revelations article); it is not cited.
