@@ -65,6 +65,27 @@ export const crewStages = [
   },
 ];
 
+export function readRun(params) {
+  const crew = params.get('crew') === '4';
+  const stages = crew ? crewStages : soloStages;
+  const split = Number(params.get('split'));
+  const current = Number.isInteger(split) && split >= 1 && split <= stages.length ? split - 1 : 0;
+  const query = new URLSearchParams();
+  if (crew) query.set('crew', '4');
+  if (current > 0) query.set('split', String(current + 1));
+  return { crew, stages, current, query };
+}
+
+export function returnToRun(search) {
+  const params = new URLSearchParams(search);
+  if (params.get('from') !== 'speed-run') return null;
+  const { crew, current, query } = readRun(params);
+  return {
+    to: { pathname: '/maps/shadows-of-evil/speed-run', search: query.toString(), hash: '#soe-route-title' },
+    label: 'Back to ' + (crew ? 'four-player' : 'solo') + ' split ' + (current + 1),
+  };
+}
+
 // Times are leaderboard entries, not route targets. Record IDs link to their verification pages.
 export const boards = [
   { label: 'Easter Egg · Megas', rule: 'Power Vacuum, Round Robbin’ and Flavour Hexed are banned in this category.', records: [

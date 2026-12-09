@@ -129,6 +129,9 @@ try {
     await page.waitForURL(url => url.searchParams.get('q') === 'Origins');
     assert.equal(await page.locator('.map-card').count(), 2);
     assert((await page.locator('.map-card').allTextContents()).every(text => text.includes('Origins')));
+    await page.getByRole('searchbox').fill('asylum');
+    await page.waitForURL(url => url.searchParams.get('q') === 'asylum');
+    assert.equal(await page.locator('.map-card').count(), 3, 'Asylum finds all three releases of the map');
     await page.getByRole('searchbox').fill('no-map-can-match-this');
     await page.getByText(/No maps matched/).waitFor();
 

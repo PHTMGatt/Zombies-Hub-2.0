@@ -43,7 +43,7 @@ function RefText({ ref_ }) {
   );
 }
 
-export default function StepDetails({ steps, guidePath, title = 'Step details' }) {
+export default function StepDetails({ steps, guidePath, returnLink, title = 'Step details' }) {
   useHashFocus();
   return (
     <div className="step-details">
@@ -64,7 +64,7 @@ export default function StepDetails({ steps, guidePath, title = 'Step details' }
           {step.video?.url && (
             <p className="step-details__video"><a href={step.video.url} target="_blank" rel="noreferrer">{step.video.label} ↗</a></p>
           )}
-          {guidePath && <p className="step-details__back"><Link to={`${guidePath}#${step.id}`}>← Back to step {i + 1}</Link></p>}
+          {(returnLink || guidePath) && <p className="step-details__back"><Link to={returnLink?.to ?? `${guidePath}#${step.id}`}>← {returnLink?.label ?? `Back to step ${i + 1}`}</Link></p>}
         </section>
         );
       })}

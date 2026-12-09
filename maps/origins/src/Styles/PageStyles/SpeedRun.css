@@ -93,6 +93,8 @@
   min-height: 52px; padding-inline: clamp(1rem, 2.6vw, 2.55rem); border-inline-start: 1px solid #475159;
   color: #d3dadc; font: 700 1.15rem/1.05 var(--sr-face);
 }
+.origins-module .speedrun-tab__copy { display: grid; gap: .12rem; }
+.origins-module .speedrun-tab__detail { color: var(--sr-muted); font-size: 1rem; font-weight: 500; }
 .origins-module .speedrun-tab__short { display: none; }
 .origins-module .speedrun-tab:last-child { border-inline-end: 1px solid #475159; }
 .origins-module .speedrun-tab svg { width: 1.03em; height: 1.03em; opacity: .84; }
@@ -256,6 +258,7 @@
   .origins-module .speedrun-rules > div { grid-template-columns: 4.4rem minmax(0,1fr); gap: .45rem; }
 }
 @media (max-width: 650px), (max-height: 500px) and (max-width: 950px) {
+  .origins-module .speedrun-tab__detail { display: none; }
   .origins-module .speedrun-route__grid { grid-template-columns: minmax(0, 1fr); }
   .origins-module .speedrun-rail, .origins-module .speedrun-panel__position { display: none; }
   .origins-module .speedrun-mobile-index { display: flex; align-items: center; gap: .4rem; min-width: 0; }

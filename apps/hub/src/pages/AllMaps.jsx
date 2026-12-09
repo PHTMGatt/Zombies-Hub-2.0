@@ -3,7 +3,7 @@ import { useLocation, useNavigationType, useSearchParams } from 'react-router-do
 import { IoSearchOutline } from 'react-icons/io5';
 import mapData from '../data/mapData';
 import { mapArtwork } from '../data/mapArtwork';
-import { MAP_ALIASES, normalize } from '../../../../shared/search/searchIndex';
+import { MAP_ALIASES, MAP_NAMES, normalize, normalizeQuery } from '../../../../shared/search/searchIndex';
 import MapCard from '../components/MapCard';
 import { getDedicatedGuideRoute } from '../data/dedicatedGuides';
 import MapFilter, { useMapFilter } from '../components/MapFilter';
@@ -21,14 +21,15 @@ const editions = [
 });
 const games = editions.map(edition => edition.game);
 const gameTerms = Object.fromEntries(editions.map(edition => [edition.game, edition.code]));
+// Catalog slugs and search keys differ for some releases, including Nacht der Untoten.
+const aliasesByName = new Map(Object.entries(MAP_NAMES).map(([key, name]) => [normalize(name), MAP_ALIASES[key]]));
 const shortNames = new Set(Object.values(MAP_ALIASES).flat().filter(alias => alias.length <= 2));
 
 function searchMaps(query) {
-  const normalized = normalize(query).replace(/\b(?:black ops|bo)\s*(iii|ii|i|[123])\b/g, (_, edition) =>
-    'bo' + ({ i: 1, ii: 2, iii: 3 }[edition] ?? edition));
+  const normalized = normalizeQuery(query);
   const terms = normalized.split(' ').filter(Boolean);
   return mapData.filter(map => {
-    const aliases = MAP_ALIASES[map.slug] ?? [];
+    const aliases = MAP_ALIASES[map.slug] ?? aliasesByName.get(normalize(map.name)) ?? [];
     const fields = normalize([map.name, map.dlc, map.game, gameTerms[map.game], ...aliases].join(' ')).split(' ');
     return terms.every(term => fields.some(word => shortNames.has(term) ? word === term : word.startsWith(term)));
   });

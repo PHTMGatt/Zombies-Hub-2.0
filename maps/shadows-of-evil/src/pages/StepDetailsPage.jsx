@@ -1,21 +1,22 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import StepDetails from '../../../../shared/guide/StepDetails';
 import soeStepDetails from '../data/stepDetails';
-
-const DETAILS = '/maps/shadows-of-evil/step-details';
+import { returnToRun } from '../data/speedRun';
 
 export default function SoeStepDetails() {
+  const { search } = useLocation();
+  const resume = returnToRun(search);
   return (
     <div className="soe-shell soe-step-details">
       <p>Solo can defeat the Shadowman. The final train sequence and full ending require four players.</p>
       <nav className="soe-detail-index" aria-label="Jump to a quest reference">
-        <Link to={DETAILS + '#step-1'}>Rituals &amp; symbols</Link>
-        <Link to={DETAILS + '#step-4'}>Character Keeper</Link>
-        <Link to={DETAILS + '#step-5'}>Flag placements</Link>
-        <Link to={DETAILS + '#step-7'}>Tram assignments</Link>
+        <Link to={{ search, hash: '#step-1' }}>Rituals &amp; symbols</Link>
+        <Link to={{ search, hash: '#step-4' }}>Character Keeper</Link>
+        <Link to={{ search, hash: '#step-5' }}>Flag placements</Link>
+        <Link to={{ search, hash: '#step-7' }}>Tram assignments</Link>
       </nav>
-      <StepDetails steps={soeStepDetails} title="Step details" guidePath="/maps/shadows-of-evil" />
+      <StepDetails steps={soeStepDetails} returnLink={resume} title="Step details" guidePath="/maps/shadows-of-evil" />
     </div>
   );
 }

@@ -30,6 +30,13 @@ test('search results for a guide step link straight to that step (#step-id), not
   }
 });
 
+test('Zetsubou equipment searches open the corresponding photographed parts list', () => {
+  for (const [term, anchor] of [['gas mask', 'gas-mask'], ['shield', 'shield'], ['KT-4 parts', 'kt4'], ['masamune', 'masamune']]) {
+    assert.equal(search('zns ' + term)[0]?.to, '/maps/zetsubou-no-shima/buildables#' + anchor);
+  }
+  assert.equal(search('zns pack a punch')[0]?.to, '/maps/zetsubou-no-shima#bunker');
+});
+
 test('the Lightning switch-board search result opens the board itself', () => {
   const entry = SEARCH_ENTRIES.find((item) => item.title.startsWith('Lightning switch board'));
   assert.equal(entry.to, '/maps/origins/lightning-staff#switches');
@@ -49,7 +56,7 @@ test('player-language queries land on the right reference first', () => {
     ['soe speedrun', 'shadows-of-evil', 'Shadows of Evil Speed Run'],
     ['origins speedrun', 'origins', 'Speedrun route'],
     ['gk trophies', 'gorod-krovi', 'Six trophies'],
-    ['zetsubou gas mask', 'zetsubou-no-shima', 'Shield + Gas Mask parts'],
+    ['zetsubou gas mask', 'zetsubou-no-shima', 'Gas Mask parts'],
     ['revelations bones', 'revelations', 'Six bones'],
     ['mob codes', 'mob-of-the-dead', 'Afterlife codes 101 · 386 · 872 · 481'],
     ['where are the dog heads', 'mob-of-the-dead', 'Cerberus heads + Hell’s Retriever'],
@@ -77,6 +84,18 @@ test('new entries, empty maps, World at War and Step details tabs are found', ()
   for (const [query, expected] of cases) assert.match(top(query) ?? '', expected, `"${query}"`);
   const everything = search('world at war').map((entry) => entry.title).join('|');
   for (const name of ['Nacht der Untoten', 'Verrückt', 'Shi No Numa', 'Der Riese']) assert(everything.includes(`${name} · World at War`), `world at war lists ${name}`);
+});
+
+test('edition searches find the correct guide or release page', () => {
+  for (const [query, target] of [
+    ['kino BO1', '/info/kino-der-toten?game=Black%20Ops%201'],
+    ['kino Black Ops III', '/info/kino-der-toten-chronicles'],
+    ['ascension BO III', '/easter-eggs/ascension?game=Black%20Ops%203'],
+    ['mob Black Ops II', '/maps/mob-of-the-dead'],
+    ['shadows bo3', '/maps/shadows-of-evil'], ['der eisendrache bo3', '/maps/der-eisendrache'],
+    ['zetsubou bo3', '/maps/zetsubou-no-shima'], ['gorod bo3', '/maps/gorod-krovi'],
+    ['revelations bo3', '/maps/revelations'],
+  ]) assert.equal(search(query)[0]?.to, target, query);
 });
 
 test('a map name alone lists that map, guide first among its results', () => {

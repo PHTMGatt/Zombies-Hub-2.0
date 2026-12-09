@@ -5,7 +5,7 @@ import Landmark from '../components/Landmark';
 import junctionPowerbox from '../assets/junction-powerbox.webp';
 import stationBox from '../assets/station-box.webp';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
-import { soloStages, crewStages, boards, speedSources } from '../data/speedRun';
+import { readRun, boards, speedSources } from '../data/speedRun';
 import '../styles/SpeedRun.css';
 
 const BASE = '/maps/shadows-of-evil';
@@ -52,7 +52,7 @@ function TimingBoard() {
   );
 }
 
-function RunKit({ crew, search }) {
+function RunKit({ crew, search, detailsSearch }) {
   const [open, setOpen] = useState(() => window.matchMedia('(min-width: 741px)').matches);
   return (
     <aside className="soe-sidepanel soe-kit" aria-label={crew ? 'Team positions' : 'Solo setup'}>
@@ -73,7 +73,7 @@ function RunKit({ crew, search }) {
             <div><dt>Weapon</dt><dd>Bring the KRM without its laser sight. Wall Power gives you an upgraded wall buy for the flag defenses.</dd></div>
           </dl>
         )}
-        <Link className="soe-text-link" to={crew ? BASE + '/step-details#step-7' : { pathname: RUN, search, hash: '#shortcuts' }}>{crew ? 'Full finale instructions' : 'Symbol reads & shortcuts'} <span aria-hidden="true">→</span></Link>
+        <Link className="soe-text-link" to={crew ? { pathname: BASE + '/step-details', search: detailsSearch, hash: '#step-7' } : { pathname: RUN, search, hash: '#shortcuts' }}>{crew ? 'Full finale instructions' : 'Symbol reads & shortcuts'} <span aria-hidden="true">→</span></Link>
       </details>
     </aside>
   );
@@ -110,10 +110,9 @@ function SplitBoard({ crew, stages, current, select }) {
 export default function SpeedRunPage() {
   useHashFocus();
   const [params, setParams] = useSearchParams();
-  const crew = params.get('crew') === '4';
-  const stages = crew ? crewStages : soloStages;
-  const splitNumber = Number(params.get('split'));
-  const current = Number.isInteger(splitNumber) && splitNumber >= 1 && splitNumber <= stages.length ? splitNumber - 1 : 0;
+  const { crew, stages, current, query } = readRun(params);
+  query.set('from', 'speed-run');
+  const detailsSearch = query.toString();
   const selectSplit = (index) => {
     const next = new URLSearchParams(params);
     if (index === 0) next.delete('split');
@@ -140,14 +139,14 @@ export default function SpeedRunPage() {
       </div>
       <div className="soe-columns">
         <SplitBoard crew={crew} stages={stages} current={current} select={selectSplit} />
-        <RunKit crew={crew} search={params.toString()} />
+        <RunKit crew={crew} search={params.toString()} detailsSearch={detailsSearch} />
       </div>
       <section className="soe-shortcuts" id="shortcuts" aria-labelledby="soe-shortcuts-title">
         <h2 id="soe-shortcuts-title">Symbol reads &amp; shortcuts</h2>
         <div className="soe-shortcuts__grid">
           <div><h3>Skip a tram ride</h3><p>Read Canals from the ledge, Footlight from the roof and Waterfront from the roof or stone ledge. If a symbol is unclear, ride Waterfront → Footlight, then Footlight → Canals. A wrong wall set costs a round.</p><a href={speedSources.canals}>Canals symbol photographs ↗</a></div>
           <div><h3>Keep the egg close</h3><p>At Footlight, face the wall beside the statue to funnel returning zombies through the nearby barrier. At Waterfront use the window near the statue. The trick redirects enemies that have already despawned.</p><a href={speedSources.tutorial}>Watch Freckleston’s tutorial ↗</a></div>
-          <div><h3>Travel through the Rift</h3><p>Smash each portal door as the Beast, then activate it as a human. If Anywhere But Here sends you to the wrong district, take the nearest open portal and continue the route.</p><Link to={BASE + '/step-details#step-1'}>District openings &amp; train notes →</Link></div>
+          <div><h3>Travel through the Rift</h3><p>Smash each portal door as the Beast, then activate it as a human. If Anywhere But Here sends you to the wrong district, take the nearest open portal and continue the route.</p><Link to={{ pathname: BASE + '/step-details', search: detailsSearch, hash: '#step-1' }}>District openings &amp; train notes →</Link></div>
         </div>
       </section>
       <TimingBoard />

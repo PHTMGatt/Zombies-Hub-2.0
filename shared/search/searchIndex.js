@@ -77,7 +77,7 @@ export const SEARCH_ENTRIES = [
   { map: 'origins', kind: 'page', title: 'Speedrun route', to: '/maps/origins/speed-run', keywords: ['speedrun', 'speed run', 'fast', 'route'] },
 
   // Mob of the Dead
-  { map: 'mob-of-the-dead', kind: 'guide', title: 'Pop Goes the Weasel — tracked guide', to: '/maps/mob-of-the-dead', keywords: ['main easter egg', 'main quest', 'ee', 'walkthrough', 'steps'] },
+  { map: 'mob-of-the-dead', kind: 'guide', title: 'Pop Goes the Weasel — tracked guide', to: '/maps/mob-of-the-dead', keywords: ['bo2', 'main easter egg', 'main quest', 'ee', 'walkthrough', 'steps'] },
   { map: 'mob-of-the-dead', kind: 'ref', title: 'Plane parts', stepId: 'plane', to: ref('mob-of-the-dead', 'plane'), keywords: ['plane parts', 'plane', 'icarus', 'parts', 'build plane', 'uniforms', 'rigging', 'tanks', 'engine', 'control valve'] },
   { map: 'mob-of-the-dead', kind: 'tool', title: 'Fuel for trip two', to: '/maps/mob-of-the-dead/plane?from=trip-2#trip-2', keywords: ['gas cans', 'fuel locations', 'trip 2 fuel', 'second flight fuel'] },
   { map: 'mob-of-the-dead', kind: 'tool', title: 'Fuel for trip three', to: '/maps/mob-of-the-dead/plane?from=trip-3#trip-3', keywords: ['gas cans', 'fuel locations', 'trip 3 fuel', 'third flight fuel'] },
@@ -89,7 +89,7 @@ export const SEARCH_ENTRIES = [
 
   // Shadows of Evil
   { map: 'shadows-of-evil', kind: 'page', title: 'Shadows of Evil Speed Run', to: '/maps/shadows-of-evil/speed-run', keywords: ['speedrun', 'speed run', 'solo', 'four player', 'route', 'megas', 'classics'] },
-  { map: 'shadows-of-evil', kind: 'guide', title: 'Shadows of Evil — tracked guide', to: '/maps/shadows-of-evil', keywords: ['main easter egg', 'main quest', 'ee', 'walkthrough', 'steps'] },
+  { map: 'shadows-of-evil', kind: 'guide', title: 'Shadows of Evil — tracked guide', to: '/maps/shadows-of-evil', keywords: ['bo3', 'main easter egg', 'main quest', 'ee', 'walkthrough', 'steps'] },
   { map: 'shadows-of-evil', kind: 'tool', title: 'Train symbols notepad + rituals', stepId: 'rituals', to: ref('shadows-of-evil', 'rituals'), keywords: ['train symbols', 'symbols', 'train', 'rituals', 'gateworms', 'beast mode'] },
   { map: 'shadows-of-evil', kind: 'ref', title: 'Apothicon Sword egg + statues', stepId: 'sword', to: ref('shadows-of-evil', 'sword'), keywords: ['sword', 'apothicon sword', 'egg', 'statues', 'sword egg'] },
   { map: 'shadows-of-evil', kind: 'tool', title: 'Your Keeper + Margwa challenges', stepId: 'upgrade', to: ref('shadows-of-evil', 'upgrade'), keywords: ['keeper', 'arch ovum', 'archovum', 'margwa', 'upgrade sword', 'character', 'nero', 'jackie', 'floyd', 'jessica'] },
@@ -97,7 +97,7 @@ export const SEARCH_ENTRIES = [
   { map: 'shadows-of-evil', kind: 'ref', title: 'Four-player train finale', stepId: 'finale', to: ref('shadows-of-evil', 'finale'), keywords: ['finale', 'four player', '4 player', 'team setup', 'train', 'ending'] },
 
   // Der Eisendrache
-  { map: 'der-eisendrache', kind: 'guide', title: 'My Brother’s Keeper — tracked guide', to: '/maps/der-eisendrache', keywords: ['main easter egg', 'main quest', 'ee', 'walkthrough', 'steps'] },
+  { map: 'der-eisendrache', kind: 'guide', title: 'My Brother’s Keeper — tracked guide', to: '/maps/der-eisendrache', keywords: ['bo3', 'main easter egg', 'main quest', 'ee', 'walkthrough', 'steps'] },
   { map: 'der-eisendrache', kind: 'ref', title: 'Bow upgrades (Storm · Fire · Wolf · Void)', stepId: 'upgrade-bow', to: ref('der-eisendrache', 'upgrade-bow'), keywords: ['bows', 'bow', 'bow upgrades', 'storm bow', 'lightning bow', 'fire bow', 'wolf bow', 'void bow', 'wrath of the ancients'] },
   { map: 'der-eisendrache', kind: 'ref', title: 'Wrath of the Ancients (dragons)', stepId: 'base-bow', to: ref('der-eisendrache', 'base-bow'), keywords: ['dragons', 'feed dragons', 'base bow', 'wrath'] },
   { map: 'der-eisendrache', kind: 'ref', title: 'Wisps', stepId: 'first-wisps', to: ref('der-eisendrache', 'first-wisps'), keywords: ['wisps', 'wisp', 'wisp cycle'] },
@@ -107,17 +107,19 @@ export const SEARCH_ENTRIES = [
   { map: 'der-eisendrache', kind: 'page', title: 'Boss fight', to: '/maps/der-eisendrache/boss', keywords: ['boss', 'boss fight', 'keeper boss'] },
 
   // Zetsubou No Shima
-  { map: 'zetsubou-no-shima', kind: 'guide', title: 'Seeds of Doubt — tracked guide', to: '/maps/zetsubou-no-shima', keywords: ['main easter egg', 'main quest', 'ee', 'walkthrough', 'steps'] },
-  { map: 'zetsubou-no-shima', kind: 'ref', title: 'Shield + Gas Mask parts', stepId: 'bunker', to: ref('zetsubou-no-shima', 'bunker'), keywords: ['shield', 'shield parts', 'gas mask', 'mask', 'parts', 'bunker', 'pack a punch', 'pap'] },
-  { map: 'zetsubou-no-shima', kind: 'ref', title: 'KT-4 parts', stepId: 'kt4', to: ref('zetsubou-no-shima', 'kt4'), keywords: ['kt4', 'kt-4', 'wonder weapon', 'spider', 'venom', 'vial'] },
-  { map: 'zetsubou-no-shima', kind: 'ref', title: 'Masamune ingredients', stepId: 'masamune', to: ref('zetsubou-no-shima', 'masamune'), keywords: ['masamune', 'upgrade kt4', 'fang', 'rainbow water', 'divinium'] },
+  { map: 'zetsubou-no-shima', kind: 'guide', title: 'Seeds of Doubt — tracked guide', to: '/maps/zetsubou-no-shima', keywords: ['bo3', 'main easter egg', 'main quest', 'ee', 'walkthrough', 'steps'] },
+  { map: 'zetsubou-no-shima', kind: 'ref', title: 'Bunker + Pack-a-Punch', stepId: 'bunker', to: ref('zetsubou-no-shima', 'bunker'), keywords: ['bunker', 'pack a punch', 'pap'] },
+  { map: 'zetsubou-no-shima', kind: 'ref', title: 'Zombie Shield parts', to: '/maps/zetsubou-no-shima/buildables#shield', keywords: ['shield', 'shield parts', 'zombie shield'] },
+  { map: 'zetsubou-no-shima', kind: 'ref', title: 'Gas Mask parts', to: '/maps/zetsubou-no-shima/buildables#gas-mask', keywords: ['gas mask', 'gas mask parts', 'respirator', 'mask'] },
+  { map: 'zetsubou-no-shima', kind: 'ref', title: 'KT-4 parts', to: '/maps/zetsubou-no-shima/buildables#kt4', keywords: ['kt4', 'kt-4', 'wonder weapon', 'spider', 'venom', 'vial'] },
+  { map: 'zetsubou-no-shima', kind: 'ref', title: 'Masamune ingredients', to: '/maps/zetsubou-no-shima/buildables#masamune', keywords: ['masamune', 'upgrade kt4', 'fang', 'rainbow water', 'divinium'] },
   { map: 'zetsubou-no-shima', kind: 'ref', title: 'Four skulls', stepId: 'skulls', to: ref('zetsubou-no-shima', 'skulls'), keywords: ['skulls', 'skull', 'pedestals', 'skull of nan sapwe'] },
   { map: 'zetsubou-no-shima', kind: 'ref', title: 'Cog 2 — AA cannon plant cycle', stepId: 'cog-2', to: ref('zetsubou-no-shima', 'cog-2'), keywords: ['cogs', 'cog', 'plane', 'aa cannon', 'artillery shell', 'plant', 'blue water'] },
   { map: 'zetsubou-no-shima', kind: 'ref', title: 'Cog 3 — zipline', stepId: 'cog-3', to: ref('zetsubou-no-shima', 'cog-3'), keywords: ['cogs', 'cog', 'zipline', 'trials'] },
   { map: 'zetsubou-no-shima', kind: 'ref', title: 'Three Trials', stepId: 'trials', to: ref('zetsubou-no-shima', 'trials'), keywords: ['trials', 'challenges', 'tablets'] },
 
   // Gorod Krovi
-  { map: 'gorod-krovi', kind: 'guide', title: 'Love and War — tracked guide', to: '/maps/gorod-krovi', keywords: ['main easter egg', 'main quest', 'ee', 'walkthrough', 'steps'] },
+  { map: 'gorod-krovi', kind: 'guide', title: 'Love and War — tracked guide', to: '/maps/gorod-krovi', keywords: ['bo3', 'main easter egg', 'main quest', 'ee', 'walkthrough', 'steps'] },
   { map: 'gorod-krovi', kind: 'tool', title: 'Valve Solver', stepId: 'valves', to: ref('gorod-krovi', 'valves'), keywords: ['valves', 'valve', 'valve solver', 'pipes', 'green light', 'cylinder', 'master code cylinder'] },
   { map: 'gorod-krovi', kind: 'ref', title: 'Six trophies', stepId: 'trophies', to: ref('gorod-krovi', 'trophies'), keywords: ['trophies', 'trophy', 'trophy locations', 'silver trophies'] },
   { map: 'gorod-krovi', kind: 'ref', title: 'S.O.P.H.I.A. challenges', stepId: 'challenges', to: ref('gorod-krovi', 'challenges'), keywords: ['challenges', 'sophia', 'sophia challenges', 'gersh', 'bombs', 'mangler', 'valkyrie'] },
@@ -128,7 +130,7 @@ export const SEARCH_ENTRIES = [
 
   // Revelations
   { map: 'revelations', kind: 'page', title: 'Hats and helmets', to: '/maps/revelations/helmets', keywords: ['mask', 'masks', 'helmets', 'hats', 'siegfried', 'dire wolf', 'margwa', 'fury', 'keeper skull', 'king', 'apothicon mask', 'god mask', 'al’s hat'] },
-  { map: 'revelations', kind: 'guide', title: 'For The Good Of All — Main Guide', to: '/maps/revelations', keywords: ['main easter egg', 'main quest', 'ee', 'walkthrough', 'steps', 'step details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
+  { map: 'revelations', kind: 'guide', title: 'For The Good Of All — Main Guide', to: '/maps/revelations', keywords: ['bo3', 'main easter egg', 'main quest', 'ee', 'walkthrough', 'steps', 'step details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
   { map: 'revelations', kind: 'ref', title: 'Apothicon Servant blue rocks', stepId: 'servant', to: ref('revelations', 'servant'), keywords: ['servant', 'apothicon servant', 'rocks', 'blue rocks', 'upgrade servant', 'wonder weapon'] },
   { map: 'revelations', kind: 'ref', title: 'Six bones', stepId: 'reel-3', to: ref('revelations', 'reel-3'), keywords: ['bones', 'bone', 'reel 3'] },
   { map: 'revelations', kind: 'tool', title: 'Kronorium symbol order notepad', stepId: 'symbols', to: ref('revelations', 'symbols'), keywords: ['symbols', 'kronorium', 'symbol room', 'arena'] },
@@ -158,7 +160,10 @@ export const SEARCH_ENTRIES = [
   { map: 'gorod-krovi', kind: 'page', title: 'Step details — Love and War', to: '/maps/gorod-krovi/step-details', keywords: ['step details', 'details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
 
   // Maps without a dedicated step guide: video guide, small card, Coming Soon page or info page (one entry per game)
+  { map: 'kino', kind: 'page', title: 'Kino der Toten · Black Ops 1', to: '/info/kino-der-toten?game=Black%20Ops%201', keywords: ['bo1', 'theater'] },
+  { map: 'kino', kind: 'page', title: 'Kino der Toten · Black Ops 3 (Zombies Chronicles)', to: '/info/kino-der-toten-chronicles', keywords: ['bo3', 'chronicles', 'theater'] },
   { map: 'ascension', kind: 'page', title: 'Ascension · Black Ops 1 — video guide', to: '/easter-eggs/ascension', keywords: ['video guide', 'bo1', 'first strike', 'casimir', 'space monkey', 'lunar lander'] },
+  { map: 'ascension', kind: 'page', title: 'Ascension · Black Ops 3 (Zombies Chronicles) — video guide', to: '/easter-eggs/ascension?game=Black%20Ops%203', keywords: ['bo3', 'chronicles', 'video guide'] },
   { map: 'call-of-the-dead', kind: 'page', title: 'Call of the Dead · Black Ops 1 — video guide', to: '/easter-eggs/call-of-the-dead', keywords: ['video guide', 'bo1', 'escalation', 'golden rod', 'george romero', 'ensemble cast'] },
   { map: 'moon', kind: 'page', title: 'Moon · Black Ops 1 — video guide', to: '/easter-eggs/moon', keywords: ['video guide', 'bo1', 'rezurrection', 'vril device', 'maxis', 'rocket'] },
   { map: 'moon', kind: 'page', title: 'Moon · Black Ops 3 (Zombies Chronicles)', to: '/info/moon-chronicles', keywords: ['bo3', 'chronicles', 'zombies chronicles'] },
@@ -201,12 +206,15 @@ export const normalize = (text) => text
   .replace(/[^a-z0-9]+/g, ' ')
   .trim();
 
+export const normalizeQuery = (text) => normalize(text).replace(/\b(?:black ops|bo)\s*(iii|ii|i|[123])\b/g, (_, edition) =>
+  'bo' + ({ i: 1, ii: 2, iii: 3 }[edition] ?? edition));
+
 const words = (text) => normalize(text).split(' ').filter(Boolean);
 const STOP = new Set(['the', 'a', 'an', 'of', 'on', 'in', 'for', 'to', 'where', 'how', 'do', 'i', 'is', 'are', 'what', 'find', 'get', 'locations', 'location']);
 
 // Pull map aliases out of the query first ("gorod valves" → map gorod-krovi + "valves").
 function splitQuery(query) {
-  let rest = ` ${normalize(query)} `;
+  let rest = ` ${normalizeQuery(query)} `;
   const maps = new Set();
   const aliases = Object.entries(MAP_ALIASES)
     .flatMap(([map, list]) => list.map((alias) => [map, normalize(alias)]))

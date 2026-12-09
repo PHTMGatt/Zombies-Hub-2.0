@@ -8,9 +8,9 @@ import '../../Styles/PageStyles/SpeedRun.css';
 
 const BASE = '/maps/origins/speed-run';
 const sections = [
-  { to: BASE, label: 'Route', icon: IoFlagOutline, end: true },
-  { to: BASE + '/prep', label: 'Prep & Rules', icon: IoOptionsOutline },
-  { to: BASE + '/lightning', label: 'Lightning Switches', shortLabel: 'Lightning', icon: IoFlashOutline },
+  { to: BASE, label: 'Route', detail: `${originsSpeedRun.route.length} checkpoints`, icon: IoFlagOutline, end: true },
+  { to: BASE + '/prep', label: 'Prep & Rules', detail: 'Before you start', icon: IoOptionsOutline },
+  { to: BASE + '/lightning', label: 'Lightning Switches', shortLabel: 'Lightning', detail: 'Dials + skips', icon: IoFlashOutline },
 ];
 
 export default function SpeedRunLayout() {
@@ -43,10 +43,15 @@ export default function SpeedRunLayout() {
       {unlocked ? <>
         <nav className="speedrun-tabs" aria-label="Speed run sections">
           <div className="speedrun-shell">
-            {sections.map(({ to, label, shortLabel, icon: Icon, end }) => (
-              <NavLink key={to} to={{ pathname: to, search: checkpointSearch }} end={end} aria-label={label} className="speedrun-tab">
-                <Icon aria-hidden="true" /><span className={shortLabel ? 'speedrun-tab__wide' : undefined}>{label}</span>
-                {shortLabel && <span className="speedrun-tab__short">{shortLabel}</span>}
+            {sections.map(({ to, label, shortLabel, detail, icon: Icon, end }, index) => (
+              <NavLink key={to} to={{ pathname: to, search: checkpointSearch }} end={end} aria-label={label}
+                aria-describedby={`speedrun-tab-detail-${index}`} className="speedrun-tab">
+                <Icon aria-hidden="true" />
+                <span className="speedrun-tab__copy">
+                  <span className={shortLabel ? 'speedrun-tab__wide' : undefined}>{label}</span>
+                  {shortLabel && <span className="speedrun-tab__short">{shortLabel}</span>}
+                  <small id={`speedrun-tab-detail-${index}`} className="speedrun-tab__detail">{detail}</small>
+                </span>
               </NavLink>
             ))}
           </div>
