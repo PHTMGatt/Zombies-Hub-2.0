@@ -20,17 +20,19 @@ const BossFight: React.FC = () => (
     <div className="de-keeper-body">
       <section className="de-window" aria-labelledby="de-window-title">
         <h3 id="de-window-title">Keeper damage loop</h3>
+        <ol className="de-damage-order" aria-label="Keeper damage sequence">
+          <li><h4>Watch for the orb</h4><p>Look on the arena floor between the blue pillars, directly beneath the Keeper.</p></li>
+          <li><h4>Plant a charged Ragnarok</h4><p>Place the DG-4 on the ground orb to stun the Keeper.</p></li>
+          <li><h4>Fire into the open chest</h4><p>After the stun, use your strongest weapon before it closes.</p></li>
+        </ol>
         <div className="de-damage-cues">
           <div className="de-orb-cue">
-            <FieldPhoto src={orb} width={720} height={424} alt="A bright electrical orb forms directly beneath the Keeper" />
-            <h4>Watch for the orb</h4><p>Look beneath the Keeper in the center of the arena.</p>
-            <h4>Plant a charged Ragnarok</h4><p>Place it in the electrical orb directly beneath the Keeper to stun it.</p>
+            <FieldPhoto src={orb} width={720} height={424}
+              alt="The lower violet light between the blue pillars is the ground orb beneath the Keeper" />
+            <span className="de-ground-orb-label" aria-hidden="true">Ground orb</span>
           </div>
-          <div className="de-chest-cue">
-            <FieldPhoto src={chest} width={720} height={424} focus={[51, 43.5, 1.5]}
-              alt="The stunned Keeper exposes its glowing orange chest" />
-            <h4>Fire into the open chest</h4><p>Use your strongest weapon before it closes.</p>
-          </div>
+          <FieldPhoto className="de-chest-cue" src={chest} width={720} height={424} focus={[51, 43.5, 1.5]}
+            alt="The stunned Keeper exposes its glowing orange chest" />
         </div>
         <a className="de-photo-credit" href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">Gameplay photos · COD Zombies Guides</a>
       </section>
