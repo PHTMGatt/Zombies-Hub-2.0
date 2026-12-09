@@ -205,6 +205,22 @@
 .de-step-details > .step-details:first-child {
   margin-bottom: 1.25rem;
 }
+.de-reference-picker {
+  display: grid;
+  gap: .35rem;
+  max-width: 76ch;
+  margin: 0 auto 1rem;
+  color: var(--de-paper);
+}
+.de-reference-picker select {
+  width: 100%;
+  min-height: 44px;
+  padding: .4rem;
+  border: 1px solid #66747c;
+  background: #19242a;
+  color: #eef2f4;
+  font: inherit;
+}
 .de-step-details .step-details__title {
   color: var(--de-paper);
   font-family: var(--de-display);

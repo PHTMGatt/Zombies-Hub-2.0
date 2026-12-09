@@ -71,9 +71,13 @@ try {
     assert.match(await page.locator('#death-ray-safe :is(h2, h3)').innerText(), /Death Ray/);
     // Flat main guide: the how-to and the per-game safe-code note live on the Step details tab.
     const pastLab = await stepDetails(page, base, '/maps/der-eisendrache', 'past-lab-1');
+    assert.equal(await page.locator('.step-details__step').count(), 1, 'Only the requested instruction is open');
+    assert.equal(await page.getByLabel('Quest step').inputValue(), 'step-5');
     assert.equal(await pastLab.locator('.step-details__how').count(), 1, 'Step details shows the how-to');
     await pastLab.getByLabel('Safe symbol 1').fill('Test');
-    await stepDetails(page, base, '/maps/der-eisendrache', 'death-ray-safe');
+    await page.getByLabel('Quest step').selectOption('step-6');
+    await page.waitForURL(url => url.hash === '#step-6');
+    await page.locator('#step-6').getByLabel('Safe symbol 1').waitFor();
     // The second copy (the Death Ray step's) updates on the next render; wait for it rather than reading once.
     await page.waitForFunction(() => [...document.querySelectorAll('section.step-details__step input[aria-label="Safe symbol 1"]')].every((input) => input.value === 'Test'), null, { timeout: 15000 })
       .catch(() => assert.fail('Safe code note carries to the terminal step'));

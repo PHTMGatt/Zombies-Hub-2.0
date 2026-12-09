@@ -48,7 +48,10 @@ export default function StepDetails({ steps, guidePath, title = 'Step details' }
   return (
     <div className="step-details">
       <h2 className="step-details__title">{title}</h2>
-      {steps.map((step, i) => (
+      {steps.map((step, position) => {
+        // An individual reference retains its number in the full quest.
+        const i = step.number == null ? position : step.number - 1;
+        return (
         <section className="step-details__step" id={stepAnchor(i)} data-step={step.id} key={step.id} aria-labelledby={`${stepAnchor(i)}-h`}>
           <h3 id={`${stepAnchor(i)}-h`}><span className="step-details__num">{String(i + 1).padStart(2, '0')}</span>{step.title}</h3>
           {step.goal && <p className="step-details__goal">{step.goal}</p>}
@@ -63,7 +66,8 @@ export default function StepDetails({ steps, guidePath, title = 'Step details' }
           )}
           {guidePath && <p className="step-details__back"><Link to={`${guidePath}#${step.id}`}>← Back to step {i + 1}</Link></p>}
         </section>
-      ))}
+        );
+      })}
     </div>
   );
 }
