@@ -1,55 +1,106 @@
 .de-home-page {
   width: 100%;
 }
-.de-armory {
-  border: 1px solid #64717a;
-  border-top: 2px solid var(--de-gold);
+.de-dragon-opening {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.35fr);
+  align-items: stretch;
+  border: 1px solid var(--de-line);
+  border-top: 2px solid #a28b62;
+  background: #101b23;
 }
-.de-armory__intro {
-  isolation: isolate;
-  position: relative;
-  padding: clamp(1.2rem, 3.1vw, 2.8rem);
-  background: #142630 url('../../../../../apps/hub/src/assets/images/Featured/Griffin-Castle.webp') center
-    55% / cover no-repeat;
+.de-opening-brief {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(18px, 3.4vw, 52px);
+  background: linear-gradient(130deg, #202f37, #101b23 75%);
 }
-.de-armory__intro::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(90deg, #071725f0 1%, #102533d4 25%, #10283b69 48%, #142e3e06 82%),
-    linear-gradient(0deg, #0b192e75, transparent 55%);
+.de-home-page .de-opening-brief h2 {
+  max-width: 12ch;
+  margin: .6rem 0 1rem;
+  color: #f6ead2;
+  font: 600 clamp(2.05rem, 3.55vw, 3.6rem)/1.03 var(--de-carved);
+  letter-spacing: -.035em;
+  text-wrap: balance;
 }
-.de-armory__intro .de-caption {
-  color: #e4cb9e;
-}
-.de-home-page .de-armory__intro h2 {
-  color: #fff2d4;
-  font: 600 clamp(2.65rem, 5.1vw, 5rem) / 0.99 var(--de-carved);
-  margin: 0.58rem 0 0.5rem;
-  letter-spacing: -0.035em;
-  text-shadow: 0 2px 6px #111a21a6;
-}
-.de-armory__intro p {
-  max-width: 43ch;
-  color: #e9f0f3;
-  line-height: 1.48;
-  font-size: 1rem;
-}
-.de-armory__intro a.de-text-link {
-  margin: 0.65rem 0 0;
-  padding: 0 0.9rem;
+.de-opening-task, .de-opening-finish { max-width: 38ch; color: var(--de-text); line-height: 1.5; }
+.de-opening-task strong { color: #f3f0e8; }
+.de-opening-brief .de-opening-finish { border-top: 1px solid #52616a; margin-top: .9rem; padding-top: .85rem; }
+.de-opening-brief .de-text-link { margin-top: .35rem; color: #efd6a3; }
+.de-opening-atlas { min-width: 0; background: #101921; border-inline-start: 1px solid #42515a; }
+.de-dragon-rooms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.de-dragon-rooms button, .de-dragon-zoom {
   min-height: 44px;
-  border: 1px solid #c5ac7e;
-  background: #1d282ad6;
-  color: #fff0ca;
-  text-decoration: none;
-  font-size: 0.94rem;
+  border: 0;
+  font-size: .95rem;
+  line-height: 1.15;
+  font-family: inherit;
+  font-weight: 600;
+  color: #d2dce0;
+  cursor: pointer;
 }
-.de-armory__intro a:hover {
-  background: #344245;
+.de-dragon-rooms button {
+  background: transparent;
+  padding: .35rem .25rem;
+  border-bottom: 2px solid #3c4a54;
 }
+.de-dragon-rooms button[aria-pressed="true"] {
+  background: #27333b;
+  border-bottom-color: #d4b67d;
+  color: #ffe9b8;
+}
+.de-dragon-rooms button:focus-visible { outline-offset: -4px; }
+.de-dragon-photo { position: relative; overflow: hidden; }
+.de-dragon-frame { position: relative; }
+.de-dragon-frame img { display: block; width: 100%; height: auto; aspect-ratio: 920/540; object-fit: cover; }
+.de-dragon-sight {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  --corner: #ffe7ac;
+  background:
+    linear-gradient(var(--corner),var(--corner)) left top / 9px 2px,
+    linear-gradient(var(--corner),var(--corner)) left top / 2px 9px,
+    linear-gradient(var(--corner),var(--corner)) right top / 9px 2px,
+    linear-gradient(var(--corner),var(--corner)) right top / 2px 9px,
+    linear-gradient(var(--corner),var(--corner)) left bottom / 9px 2px,
+    linear-gradient(var(--corner),var(--corner)) left bottom / 2px 9px,
+    linear-gradient(var(--corner),var(--corner)) right bottom / 9px 2px,
+    linear-gradient(var(--corner),var(--corner)) right bottom / 2px 9px;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 1px 2px #091218);
+  pointer-events: none;
+}
+.de-dragon-zoom {
+  position: absolute;
+  right: .5rem;
+  bottom: .5rem;
+  padding-inline: .8rem;
+  background: #0c151de8;
+  border: 1px solid #778188;
+}
+.de-dragon-zoom[aria-pressed="true"] { color: #ffe9b8; border-color: #d4b67d; }
+.de-opening-atlas figcaption {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem .65rem;
+  padding: .65rem .85rem;
+  color: #c7d1d6;
+  font-size: .9rem;
+  line-height: 1.45;
+}
+.de-opening-atlas figcaption strong { color: #f6e6c9; margin-right: .25rem; }
+.de-opening-atlas figcaption a { color: #c5d1d8; font-size: .8rem; text-underline-offset: .15em; }
+.de-bow-issue { grid-column: 1/-1; min-width: 0; }
+@media (max-width: 760px) {
+  .de-dragon-opening { grid-template-columns: minmax(0, 1fr); }
+  .de-opening-atlas { border: 0; border-top: 1px solid var(--de-line); }
+  .de-home-page .de-opening-brief h2 { max-width: none; margin: .4rem 0 .55rem; }
+}
+
 .de-mission {
   margin: clamp(1.25rem, 2.3vw, 2rem) auto 0;
 }
@@ -211,25 +262,6 @@
     border-top: 1px solid #40515d;
   }
 }
-@media (max-width: 540px) {
-  .de-armory__intro {
-    padding: 0.95rem 1rem;
-    background-position: 56% center;
-  }
-  .de-armory__intro::before {
-    background:
-      linear-gradient(90deg, #0c1c2ce8, #0d2533a6 57%, #1425362a),
-      linear-gradient(0deg, #0b192bd9, transparent 72%);
-  }
-  .de-home-page .de-armory__intro h2 {
-    margin: 0.45rem 0;
-  }
-  .de-armory__intro p {
-    max-width: 35ch;
-    font-size: 0.94rem;
-  }
-}
-
 .de-bow-issue > p { margin: 0; padding: .55rem 1rem; background: #14212b; border-block: 1px solid #637481; color: #d8e2e6; font: .88rem/1.35 system-ui,sans-serif; }
 .de-bow-issue > p strong { margin-right: .6rem; color: #ffdfa8; }
 .de-bow-issue > p span { margin-inline: .25rem; color: #a19c8e; }

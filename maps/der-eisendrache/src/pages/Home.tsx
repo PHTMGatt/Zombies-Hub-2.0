@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import FlatGuide from '../../../../shared/guide/FlatGuide';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
 import BowRack from '../components/BowRack';
+import DragonOpening from '../components/DragonOpening';
 import SafeCodeNote from '../components/SafeCodeNote';
 import deGuideSteps from '../data/deGuideSteps';
 import references from '../data/stepDetails';
@@ -23,20 +24,7 @@ const phases = [
 export default function Home() {
   return (
     <div className="de-home-page">
-      <section className="de-armory" aria-labelledby="de-armory-title">
-        <div className="de-armory__intro">
-          <span className="de-caption">Griffin Castle · Austrian Alps</span>
-          <h2 id="de-armory-title">My Brother’s<br />Keeper</h2>
-          <p>Feed the three dragons beneath the battlements. Claim the Wrath of the Ancients and forge an elemental bow.</p>
-          <Link className="de-text-link" to={`${BASE}/bows/base?from=base-bow`}>
-            Get the base bow <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-        <div className="de-bow-issue">
-          <p><strong>Upgraded bows</strong> Ranked online · one per player <span> / </span> Local, offline or unranked · all four</p>
-          <BowRack from="upgrade-bow" />
-        </div>
-      </section>
+      <DragonOpening />
       <section className="de-mission" aria-labelledby="de-quest-title">
         <div className="de-section-head"><h2 id="de-quest-title">Quest route</h2></div>
         {phases.map(phase => (
@@ -61,6 +49,12 @@ export default function Home() {
             }
           />
             </div>
+            {phase.key === 'weapons' && (
+              <div className="de-bow-issue">
+                <p><strong>Upgraded bows</strong> Ranked online · one per player <span> / </span> Local, offline or unranked · all four</p>
+                <BowRack from="upgrade-bow" />
+              </div>
+            )}
             {phase.key === 'past' && <aside className="de-field-notes" aria-label="Time travel references">
           <section className="de-field-card">
             <Link className="de-photo-link" to={`${BASE}/wisps?from=first-wisps`}>

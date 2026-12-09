@@ -1,0 +1,49 @@
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { dragons } from '../data/ritualScenes';
+
+export default function DragonOpening() {
+  const [dragon, setDragon] = useState(dragons[0]);
+  const [closeUp, setCloseUp] = useState(false);
+  const frame = dragon.frame;
+
+  return (
+    <section className="de-dragon-opening" aria-labelledby="de-opening-title">
+      <div className="de-opening-brief">
+        <p className="de-caption">My Brother’s Keeper · Step 01</p>
+        <h2 id="de-opening-title">Feed the three dragons</h2>
+        <p className="de-opening-task"><strong>Kill eight zombies beneath each head.</strong> Wait for the dragon to finish eating before the next kill.</p>
+        <p className="de-opening-finish">When all three heads crumble, take the Wrath of the Ancients from the Family Crypt above the Undercroft.</p>
+        <Link className="de-text-link" to="/maps/der-eisendrache/bows/base?from=base-bow">Base bow guide <span aria-hidden="true">→</span></Link>
+      </div>
+      <div className="de-opening-atlas">
+        <div className="de-dragon-rooms" role="group" aria-label="Dragon location">
+          {dragons.map((item) => (
+            <button type="button" key={item.name} aria-pressed={dragon === item}
+              onClick={() => setDragon(item)}>{item.name}</button>
+          ))}
+        </div>
+        <figure>
+          <div className="de-dragon-photo">
+            <div className="de-dragon-frame" style={{
+              transform: closeUp ? 'scale(1.85)' : undefined,
+              transformOrigin: `${frame.x}% ${frame.y}%`,
+            }}>
+              <img src={dragon.image} width="920" height="540"
+                alt={`Stone dragon head in ${dragon.name}. ${dragon.clue}`} />
+              <span className="de-dragon-sight" aria-hidden="true" style={{
+                left: `${frame.x}%`, top: `${frame.y}%`, width: `${frame.width}%`, height: `${frame.height}%`,
+              }} />
+            </div>
+            <button className="de-dragon-zoom" type="button" aria-pressed={closeUp}
+              onClick={() => setCloseUp(!closeUp)}>Close-up</button>
+          </div>
+          <figcaption aria-live="polite">
+            <span><strong>{dragon.name}</strong> {dragon.clue}</span>
+            <a href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">COD Zombies Guides</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}

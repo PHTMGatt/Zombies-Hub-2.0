@@ -22,10 +22,11 @@ import sink from '../assets/armory/void-bow-teleporter-room-skull.webp';
 import truck from '../assets/armory/void-bow-rocket-test-site-skull.webp';
 import { fireCircles, wolfPaintings } from './bowReferences';
 
+// Center and extent of each carving, in percentages of its original room frame.
 export const dragons = [
-  { image: courtyardDragon, name: 'Courtyard', clue: 'Above the tunnel past Double Tap.' },
-  { image: churchDragon, name: 'Mission Control', clue: 'Over the church fireplace near Speed Cola.' },
-  { image: pyramidDragon, name: 'Undercroft', clue: 'Across from the workbench in the pyramid room.' },
+  { image: courtyardDragon, name: 'Courtyard', clue: 'Above the tunnel past Double Tap.', frame: { x: 50.4, y: 38.5, width: 9.3, height: 18.2 } },
+  { image: churchDragon, name: 'Mission Control', clue: 'Over the church fireplace near Speed Cola.', frame: { x: 52.4, y: 43.3, width: 10.5, height: 21.7 } },
+  { image: pyramidDragon, name: 'Undercroft', clue: 'Across from the workbench in the pyramid room.', frame: { x: 53.1, y: 43.2, width: 8.6, height: 23.6 } },
 ];
 
 export const bonfires = [
