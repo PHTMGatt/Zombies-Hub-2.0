@@ -55,6 +55,16 @@ const locations = [
   },
 ];
 
+// A lab jump lands keyboard focus on its section too, so the next Tab continues from there. The
+// shared hash landing still owns the scroll; preventScroll keeps this from moving the page itself.
+// Modified or non-primary clicks open elsewhere and leave focus alone.
+function focusLabVisit(id: string) {
+  return (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (event.button !== 0 || event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return;
+    document.getElementById(id)?.focus({ preventScroll: true });
+  };
+}
+
 export default function Wisp() {
   const { pathname, search, hash, state } = useLocation();
   const navigate = useNavigate();
@@ -75,8 +85,8 @@ export default function Wisp() {
           <span className="de-caption">Teleporter Puzzle · 4 hits per cycle</span>
           <h2>Wisp Cycles</h2>
           <div className="de-wisp-trip-links" role="group" aria-label="Lab visits">
-            <Link to={{ pathname, search, hash: '#first-lab-visit' }}>First trip · safe code</Link>
-            <Link to={{ pathname, search, hash: '#second-lab-visit' }}>Second trip · Keeper Stone</Link>
+            <Link to={{ pathname, search, hash: '#first-lab-visit' }} onClick={focusLabVisit('first-lab-visit')}>First trip · safe code</Link>
+            <Link to={{ pathname, search, hash: '#second-lab-visit' }} onClick={focusLabVisit('second-lab-visit')}>Second trip · Keeper Stone</Link>
           </div>
           <p className="de-wisp-action"><strong>Look for sparks.</strong> Use an upgraded bow to shoot the active wisp object.</p>
           <p>Each hit resets the roughly two-minute timer. An object cannot repeat within one cycle.</p>
@@ -110,7 +120,8 @@ export default function Wisp() {
             <li><strong>Follow the growl.</strong> The wisp moves after every hit. Find four total before the timer expires.</li>
             <li><strong>Travel together.</strong> After the fourth hit, the teleporter turns purple. Send the team through together.</li>
           </ol>
-          <Link className="de-text-link de-trip-slip" to={{ pathname, search, hash: secondTrip ? '#second-lab-visit' : '#first-lab-visit' }}>
+          <Link className="de-text-link de-trip-slip" to={{ pathname, search, hash: secondTrip ? '#second-lab-visit' : '#first-lab-visit' }}
+            onClick={focusLabVisit(secondTrip ? 'second-lab-visit' : 'first-lab-visit')}>
             {secondTrip ? 'Second trip · Keeper Stone' : 'First trip · canister, fuses and safe symbols'} ↓
           </Link>
         </section>
