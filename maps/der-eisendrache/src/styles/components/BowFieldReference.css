@@ -75,7 +75,9 @@
 @media (max-width:660px) {
   .bow-field__choices { gap: 0; }
   .bow-field__choices button { padding-inline: .5rem; font-size: .94rem; }
-  .bow-painting-book { grid-template-columns: 1fr; gap: 0; }
+}
+@media (max-width: 895px) {
+  .bow-painting-book { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .85rem; }
   .bow-painting-book li {
     grid-template-columns: 68px minmax(0, 1fr); grid-template-rows: auto; gap: .85rem;
     align-items: center; border-top: 1px solid var(--bow-line); padding-block: .4rem;
@@ -83,7 +85,11 @@
   .bow-painting-book .zoom-image__open img { height: 80px; }
   .bow-painting-book__entry { align-content: center; grid-template-rows: auto auto; }
   .bow-painting-book__entry strong { font-size: 1rem; }
-  .bow-painting-book select { grid-column: 2; border-top: 0; }
+  .bow-painting-book select { grid-column: 1 / -1; border-top: 0; }
+}
+@media (max-width: 660px) {
+  .bow-painting-book { grid-template-columns: 1fr; }
+  .bow-painting-book select { grid-column: 2; }
 }
 
 @media (max-width: 360px) {
