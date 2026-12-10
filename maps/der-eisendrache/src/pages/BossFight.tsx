@@ -1,9 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { deGuide } from '../data/deGuide';
-import orb from '../assets/armory/boss-electrical-ball.webp';
-import chest from '../assets/armory/boss-fight-damage-phase.webp';
-import ritual from '../assets/armory/double-tap-bridge-keeper-location.webp';
+import orb from '../assets/images/keeper-ground-orb.webp';
+import chest from '../assets/images/keeper-open-chest.webp';
+import ritual from '../assets/images/double-tap-bridge-ritual.webp';
 import FieldPhoto from '../components/FieldPhoto';
 import '../styles/pages/BossFight.css';
 
@@ -27,14 +27,14 @@ const BossFight: React.FC = () => (
         </ol>
         <div className="de-damage-cues">
           <div className="de-orb-cue">
-            <FieldPhoto src={orb} width={720} height={424}
-              alt="The lower violet light between the blue pillars is the ground orb beneath the Keeper" />
+            <FieldPhoto src={orb} width={1672} height={941}
+              alt="A violet orb glows on the arena floor beneath the Keeper, between two blue pillars" />
             <span className="de-ground-orb-label" aria-hidden="true">Ground orb</span>
           </div>
-          <FieldPhoto className="de-chest-cue" src={chest} width={720} height={424} focus={[51, 43.5, 1.5]}
-            alt="The stunned Keeper exposes its glowing orange chest" />
+          <FieldPhoto className="de-chest-cue" src={chest} width={1672} height={941} focus={[53, 29, 1.1]}
+            alt="The stunned Keeper raises its arms, exposing an amber glow in its open chest" />
         </div>
-        <a className="de-photo-credit" href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">Gameplay photos · COD Zombies Guides</a>
+        <div>Original illustrations · <a className="de-photo-credit" href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">Gameplay reference · COD Zombies Guides</a></div>
       </section>
 
       <div className="de-boss-columns">
@@ -71,8 +71,8 @@ const BossFight: React.FC = () => (
       </div>
 
       <aside className="de-ritual-reference">
-        <FieldPhoto src={ritual} focus={[56, 49, 1.45]} alt="The Keeper beside the Double Tap bridge in Theatre mode"
-          caption="Double Tap bridge · Theatre location reference" />
+        <FieldPhoto src={ritual} width={1672} height={941} alt="Illustration of the Ghost Keeper above a cyan light on the snowy Double Tap bridge, with a lit arch beyond the railing"
+          caption="Double Tap bridge · Original illustration" />
         <div>
           <h3>Ghost Keeper ritual</h3>
           <p>At Double Tap, insert the Keeper Stone before filling the circle. Blue asks for Storm, teal for Wolf, orange for Fire and purple for Void.</p>

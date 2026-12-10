@@ -9,7 +9,6 @@ import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg
 import soeGuideSteps from '../data/soeGuideSteps';
 import references from '../data/stepDetails';
 import station from '../assets/station-box.webp';
-import cast from '../../../../apps/hub/src/assets/images/BO3/Shadows_Of_Evil.webp';
 import { districts } from '../data/districts';
 import '../styles/MainGuideFlat.css';
 
@@ -24,10 +23,9 @@ const stationPhoto = { src: station, alt: 'The station electrical box for the fi
 function Playbill() {
   return (
     <aside className="soe-playbill">
-      <img className="soe-playbill-cast" src={cast} alt="" width="760" height="428" />
       <p className="soe-eyebrow">Main Easter Egg</p>
       <h2>Apocalypse Averted</h2>
-      <p>One to three players can capture the Shadowman. Bring four for the tram finale and the Summoning Key icon.</p>
+      <p>Four players for the tram finale and Summoning Key icon.</p>
       <nav aria-label="Jump to a quest phase">
         {acts.map(([number, title, shortTitle, id]) => (
           <Link to={'#' + id} key={id}><i aria-hidden="true">{number}</i><span className="soe-phase-title">{title}</span><span className="soe-phase-short">{shortTitle}</span><FiArrowRight aria-hidden="true" /></Link>
@@ -58,8 +56,8 @@ function DistrictReference() {
         {lookupFlags && <Link className="soe-inline-jump" to="#flag">Return to flag defense ↓</Link>}
       </div>
       <div className="soe-district-picker" aria-label="Choose a district" role="group">
-        {districts.map(({ name, character, photo }, index) => (
-          <button key={name} style={{ '--district-preview': `url("${photo}")` }} onClick={() => selectDistrict(index)} type="button" aria-label={name} aria-pressed={selected === index}>
+        {districts.map(({ name, character }, index) => (
+          <button key={name} onClick={() => selectDistrict(index)} type="button" aria-label={name} aria-pressed={selected === index}>
             {name}<small>{character}</small>
           </button>
         ))}

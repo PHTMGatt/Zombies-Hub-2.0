@@ -79,9 +79,9 @@
 .de-orb-cue { position: relative; }
 .de-ground-orb-label {
   position: absolute;
-  /* The orb's centre is at (53%, 72%) in the uncropped 720 × 424 frame. */
-  right: calc(47% + 1.5rem);
-  top: 72%;
+  /* The orb is centered at 56% × 66%. End the leader just outside its left rim. */
+  right: calc(46.5% + 1.15rem);
+  top: 66%;
   transform: translateY(-50%);
   padding: .16rem .5rem;
   background: #171721;

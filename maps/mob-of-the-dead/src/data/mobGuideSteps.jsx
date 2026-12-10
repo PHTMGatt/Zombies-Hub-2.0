@@ -4,7 +4,7 @@ const mobGuideSteps = [
   {
     id: 'key',
     title: 'Warden’s Key',
-    goal: 'From spawn, look above the Cafeteria entrance. No key? Try outside the Warden’s Office. Shock the generator in Afterlife, revive, take it.',
+    goal: 'Cafeteria entrance or outside the Warden’s Office. Shock the generator in Afterlife, then collect the key.',
   },
   {
     id: 'plane',
@@ -15,7 +15,7 @@ const mobGuideSteps = [
   {
     id: 'trip-1',
     title: 'First bridge trip',
-    goal: 'Fly to the Golden Gate Bridge. Use Pack-a-Punch if needed, then take an electric chair back. Fuel appears next round.',
+    goal: 'Return by electric chair. Fuel appears next round.',
   },
   {
     id: 'retriever',
@@ -57,16 +57,19 @@ const mobGuideSteps = [
     id: 'audio',
     title: 'Audio trail',
     goal: 'Take each headset after the last tape ends: Citadel stairs → Double Tap → Cell Block walkway → Infirmary → roof stairs.',
+    links: [{ to: BASE + '/codes', section: 'audio', label: 'Five headphone locations' }],
   },
   {
     id: 'flight',
     title: 'Final Afterlife flight',
     goal: 'In Afterlife, one player presses Use on the rooftop plane. No fuel or prompt. Everyone boards. Revive yourselves in the bridge chairs.',
+    links: [{ to: BASE + '/final-step', section: 'flight', label: 'Boarding without a prompt' }],
   },
   {
     id: 'showdown',
     title: 'Break or continue the cycle',
     goal: 'Weasel kills the other mobsters to break the cycle. The mobsters kill Weasel to continue it. Either ending completes the quest.',
+    links: [{ to: BASE + '/final-step', section: 'showdown', label: 'Bridge showdown' }],
   },
 ];
 

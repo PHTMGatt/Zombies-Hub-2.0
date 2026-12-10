@@ -9,7 +9,7 @@ const read = path => readFileSync(resolve(root, path), 'utf8');
 test('Der uses the ranked lobby requirement on all six guide surfaces', () => {
   const pages = {
     'pages/bows/BowLanding.tsx': '<strong>Quest rule:</strong> {bowLobbyRule}',
-    'pages/Home.tsx': '<strong>Upgraded bows</strong> {bowLobbyRule}',
+    'pages/Home.tsx': 'goal: bowLobbyRule',
     'pages/StepDetailsPage.jsx': '<p>{bowLobbyRule}</p>',
     'data/deGuideSteps.jsx': 'goal: bowLobbyRule',
     'data/stepDetails.js': 'goal: bowLobbyRule',

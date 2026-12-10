@@ -12,10 +12,9 @@ const crops = [
     action: 'Log rainbow water', harvest: 'Return to the hidden underwater planter and collect the grown ingredient.', done: 'Ingredient harvested. Take it with the spider fang and Divinium vial to the second workbench.', link: '/buildables#masamune', guide: 'Masamune parts' },
 ];
 
-export default function PlantCycles({ initialCrop = 0 }) {
-  const { rounds, record } = useIslandRun();
+export default function PlantCycles({ initialCrop = 0, compact = false }) {
+  const { rounds, record, shellBed, selectBed } = useIslandRun();
   const [cropIndex, selectCrop] = useState(initialCrop);
-  const [shellBed, selectBed] = useState(0);
   const crop = crops[cropIndex];
   const plot = cropIndex === 0 ? shellBed : 3;
   const count = rounds[plot];
@@ -28,10 +27,10 @@ export default function PlantCycles({ initialCrop = 0 }) {
           <span className={`island-water island-water--${i ? 'rainbow' : 'blue'}`} aria-hidden="true" />{plant.name}
         </button>)}
       </div>
-      <div className="growth-body">
-        <figure><FieldImage file={crop.file} alt={crop.alt} /><figcaption>{crop.location}</figcaption></figure>
+      <div className={compact ? "growth-body growth-body--compact" : "growth-body"}>
+        {!compact && <figure><FieldImage file={crop.file} alt={crop.alt} /><figcaption>{crop.location}</figcaption></figure>}
         <div className="growth-notes">
-          <div className="growth-recipe"><h3>{crop.water}</h3>
+          <div className="growth-recipe"><h3>{compact ? crop.location : crop.water}</h3>
             {cropIndex === 0 && <select value={shellBed} onChange={event => selectBed(Number(event.target.value))} aria-label="Shell plant plot">
               {[0, 1, 2].map(i => <option key={i} value={i}>Plot {i + 1}{rounds[i] ? ` · ${rounds[i] === 4 ? 'harvested' : Math.min(3, rounds[i]) + '/3'}` : ''}</option>)}
             </select>}

@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 
 const RunContext = createContext(null);
 const key = 'zombies-hub:zetsubou:field-log:v1';
-const empty = () => ({ rounds: [0, 0, 0, 0], cogs: [false, false, false] });
+const empty = () => ({ rounds: [0, 0, 0, 0], cogs: [false, false, false], shellBed: 0 });
 
 function readRun() {
   try {
@@ -10,7 +10,8 @@ function readRun() {
     if (Array.isArray(saved?.rounds) && saved.rounds.length === 4 &&
         saved.rounds.every(r => Number.isInteger(r) && r >= 0 && r <= 4) &&
         Array.isArray(saved.cogs) && saved.cogs.length === 3 && saved.cogs.every(c => typeof c === 'boolean')) {
-      return saved;
+      const { shellBed } = saved;
+      return { ...saved, shellBed: Number.isInteger(shellBed) && shellBed >= 0 && shellBed < 3 ? shellBed : 0 };
     }
   } catch { /* The field log also works when storage is unavailable. */ }
   return empty();
@@ -30,7 +31,11 @@ export function IslandRun({ children }) {
     setRun(previous => ({ ...previous, cogs: previous.cogs.map((current, i) => i === index ? !current : current) }));
   }
 
-  return <RunContext.Provider value={{ ...run, record, toggleCog }}>{children}</RunContext.Provider>;
+  function selectBed(shellBed) {
+    setRun(previous => ({ ...previous, shellBed }));
+  }
+
+  return <RunContext.Provider value={{ ...run, record, toggleCog, selectBed }}>{children}</RunContext.Provider>;
 }
 
 export const useIslandRun = () => useContext(RunContext);

@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { stepLinkHref } from '../../../../shared/guide/stepLinks';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
-import { FieldImage } from '../components/IslandField';
 import PlantCycles from '../components/PlantCycles';
 import CogRack from '../components/CogRack';
 import QuestReferenceLink from '../../../../shared/guide/QuestReferenceLink';
@@ -15,9 +14,9 @@ import trial from '../assets/field/trial-of-the-ancients.webp';
 import zetsGuideSteps from '../data/zetsGuideSteps';
 
 const phases = [
-  { title: 'Island setup', start: 0, end: 6, file: 'trial-of-the-ancients', caption: 'Trials of the Ancients' },
-  { title: 'Recover the three cogs', start: 6, end: 9, file: 'elevator-wall', caption: 'Bunker elevator wall' },
-  { title: 'Elevator descent', start: 9, end: 11, file: 'boss-fight', caption: 'Giant Thrasher chamber' },
+  { title: 'Island setup', start: 0, end: 6 },
+  { title: 'Recover the three cogs', start: 6, end: 9 },
+  { title: 'Elevator descent', start: 9, end: 11 },
 ];
 
 const photos = {
@@ -49,21 +48,20 @@ export default function MainGuide() {
     <div className="zets-main-guide island-frame">
       <header className="island-brief">
         <h2 className="zh-guide-title">Seeds of Doubt</h2>
-        <p>Equip <strong>Anywhere But Here!</strong> before the match. Pick up a bucket and at least two seeds during setup.</p>
+        <p>Equip <strong>Anywhere But Here!</strong> before the match. Bring a bucket and at least two seeds.</p>
         <div className="island-jumps"><Link to="#elevator-cogs">Cogs <span aria-hidden="true">↓</span></Link><Link to="#plant-cycles">Plant cycles <span aria-hidden="true">↓</span></Link></div>
       </header>
       <div className="island-sequence">
-        {phases.map(({ title, start, end, file, caption }) => (
+        {phases.map(({ title, start, end }) => (
           <section key={title} className="island-chapter">
             <div className="chapter-plate">
-              <figure><FieldImage file={file} alt={caption} /></figure>
               <div><span className="island-label">Steps {String(start + 1).padStart(2, '0')}–{String(end).padStart(2, '0')}</span><h2>{title}</h2></div>
             </div>
             <div className="flat-guide">
               <ol start={start + 1} aria-label={title}>
                 {zetsGuideSteps.slice(start, end).map((step, i) => <QuestStep key={step.id} step={step} number={start + i + 1} />)}
               </ol>
-              {start === 0 && <PlantCycles />}
+              {start === 0 && <PlantCycles compact />}
               {start === 6 && <CogRack />}
               {end === zetsGuideSteps.length && <CompleteEasterEgg mapId="zetsubou-no-shima" />}
             </div>

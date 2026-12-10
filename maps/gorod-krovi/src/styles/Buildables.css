@@ -1,5 +1,6 @@
 .gorod-module .gorod-buildables-grid { display: grid; margin-top: 1.15rem; }
 .gorod-module .gk-workbench { display: grid; grid-template-columns: minmax(0,.93fr) minmax(0,1.07fr); gap: clamp(1.2rem,3.4vw,3.3rem); align-items: start; padding: 1.4rem 0; border-top: 1px solid var(--gk-rule); }
+.gorod-module .gk-assembly { scroll-margin-top: calc(var(--hub-pin-height) + 1rem); }
 .gorod-module .gk-workbench:last-child { padding-bottom: 0; }
 .gorod-module .gk-assembly h3 { margin: .23rem 0 .55rem; font: 900 clamp(1.65rem,2.7vw,2.6rem)/1.05 var(--gk-display); text-transform: uppercase; }
 .gorod-module .gk-assembly-count { display: flex; align-items: center; gap: .6rem; }

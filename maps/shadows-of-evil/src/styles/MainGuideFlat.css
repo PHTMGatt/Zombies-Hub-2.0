@@ -15,7 +15,6 @@
 .soe-playbill nav i { width: 1.7rem; font: italic 1.12rem/1 var(--soe-serif); color: #e8b38e; }
 .soe-playbill nav svg { margin-inline-start: auto; color: #cd9a7d; }
 .soe-playbill nav a:hover { color: white; }
-.soe-playbill-cast { display: block; width: calc(100% + 2.3rem); max-width: none; margin: .4rem -1.15rem 0; height: auto; aspect-ratio: 1.95; object-fit: cover; mask-image: linear-gradient(transparent,#000 27%); }
 .soe-route { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .95rem; padding: 0; margin: 0; list-style: none; }
 .shadows-module .soe-route .soe-step {
   display: block; min-width: 0; grid-column: 1/-1; padding: clamp(1rem,1.6vw,1.4rem);
@@ -96,7 +95,7 @@
 @media(max-width:960px) {
   .shadows-module .soe-main { grid-template-columns: minmax(0,1fr); }
   .soe-playbill { position: relative; top: auto; padding: 0; border: 0; background: none; }
-  .soe-playbill::before, .soe-playbill::after, .soe-playbill-cast { display: none; }
+  .soe-playbill::before, .soe-playbill::after { display: none; }
   .shadows-module .soe-playbill h2 { margin-block: .2rem .25rem; font-size: 2.35rem; }
   .soe-playbill > p:not(.soe-eyebrow) { margin-bottom: .7rem; }
   .soe-playbill nav { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border-width: 1px 0; background: #2d2428; }
@@ -133,9 +132,6 @@
 }
 .shadows-module .soe-main-route { width: 100%; max-width: none; margin: 0; }
 .soe-playbill { padding-bottom: .8rem; }
-.soe-playbill-cast { margin: -1.35rem -1.15rem .4rem; aspect-ratio: 2; mask-image: linear-gradient(#000 66%,transparent); }
-.soe-district-picker button { background: linear-gradient(0deg,#1f1820ed,#321e2baa), var(--district-preview) center 59% / cover; }
-.soe-district-picker button[aria-pressed="true"] { background: linear-gradient(0deg,#5a2c39ef,#632b398f),var(--district-preview) center 59% / cover; }
 @media(max-width:960px) { .soe-playbill { padding-bottom: 0; } }
 .soe-phase-short { display: none; }
 .soe-photo-picker { border-bottom: 1px solid #7e6156; border-top: 0; }

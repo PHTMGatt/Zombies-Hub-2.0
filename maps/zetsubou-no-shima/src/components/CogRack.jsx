@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { BASE, cogRoutes, FieldImage } from './IslandField';
+import { BASE, cogRoutes } from './IslandField';
 import { useIslandRun } from './IslandRun';
 
 export function CollectCog({ index }) {
@@ -19,7 +19,6 @@ export default function CogRack() {
     <div className="cog-rack-heading"><h2 id="elevator-cogs">Elevator cogs</h2><span>Any order</span></div>
     <div className="cog-rack-list">{cogRoutes.map((cog, i) => <div className="cog-rack-row" key={cog.name}>
       <Link to={`${BASE}/cogs/${i + 1}`} aria-label={`${cog.name} cog guide`}>
-        <FieldImage file={cog.file} alt="" loading="eager" />
         <span><small>{cog.place}</small><strong>{cog.name}</strong><em>{requirements[i]}</em></span>
       </Link>
       <CollectCog index={i} />

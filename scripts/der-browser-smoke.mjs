@@ -1,6 +1,6 @@
 import './smoke-ready.mjs'; // first: waits for the app to render after each navigation
 import { chromium } from 'playwright';
-import { stepDetails } from './smoke-helpers.mjs';
+
 import assert from 'node:assert/strict';
 import { mainSteps } from './smoke-contract.mjs';
 import fs from 'node:fs/promises';
@@ -67,18 +67,23 @@ try {
     assert.equal(await mainSteps(page).count(), 12, 'Der guide keeps all 12 steps');
     assert.match(await page.locator('#past-lab-1 :is(h2, h3)').innerText(), /Past lab/);
     assert.match(await page.locator('#death-ray-safe :is(h2, h3)').innerText(), /Death Ray/);
-    // Flat main guide: the how-to and the per-game safe-code note live on the Step details tab.
-    const pastLab = await stepDetails(page, base, '/maps/der-eisendrache', 'past-lab-1');
+    const top = page.getByRole('button', { name: 'Top: Empty', exact: true });
+    await top.focus();
+    await top.press('Enter');
+    const options = page.getByRole('group', { name: 'Top symbol choices' });
+    await options.getByRole('button', { name: 'Circle', exact: true }).press('Enter');
+    await page.getByRole('button', { name: 'Top: Circle', exact: true }).waitFor();
+    await page.goto(base + mainRoute + '/step-details#step-5', { waitUntil: 'domcontentloaded' });
+    const pastLab = page.locator('#step-5');
+    await pastLab.getByRole('button', { name: 'Top: Circle', exact: true }).waitFor();
     assert.equal(await page.locator('.step-details__step').count(), 1, 'Only the requested instruction is open');
     assert.equal(await page.getByLabel('Quest step').inputValue(), 'step-5');
     assert.equal(await pastLab.locator('.step-details__how').count(), 1, 'Step details shows the how-to');
-    await pastLab.getByLabel('Safe symbol 1').fill('Test');
     await page.getByLabel('Quest step').selectOption('step-6');
     await page.waitForURL(url => url.hash === '#step-6');
-    await page.locator('#step-6').getByLabel('Safe symbol 1').waitFor();
-    // The second copy (the Death Ray step's) updates on the next render; wait for it rather than reading once.
-    await page.waitForFunction(() => [...document.querySelectorAll('section.step-details__step input[aria-label="Safe symbol 1"]')].every((input) => input.value === 'Test'), null, { timeout: 15000 })
-      .catch(() => assert.fail('Safe code note carries to the terminal step'));
+    await page.locator('#step-6').getByRole('button', { name: 'Top: Circle', exact: true }).waitFor();
+    await page.goto(base + mainRoute + '/wisps#first-lab-visit', { waitUntil: 'domcontentloaded' });
+    await page.locator('#first-lab-visit').getByRole('button', { name: 'Top: Circle', exact: true }).waitFor();
     await page.evaluate(() => window.localStorage.clear());
     results.push({ width, route: mainRoute, passed: true });
 

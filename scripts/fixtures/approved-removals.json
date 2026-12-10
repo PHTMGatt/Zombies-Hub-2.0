@@ -4181,5 +4181,74 @@
     "layer": "data",
     "reason": "The guide identifies the same target by its staff and temple stairs. The source evidence does not establish blue as a reliable aiming cue.",
     "spec": "Revelations December 8 lore audit, Focusing Stone"
+  },
+  {
+    "layer": "data",
+    "text": "Gear + Buildables",
+    "reason": "Two quest links formerly shared a page-level label. Each now names its checklist, and the egg step links directly to the Gauntlet.",
+    "spec": "December 9 Gorod main-quest reference review, steps 1, 2 and 4"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi"
+    ],
+    "replacedBy": [
+      "Shield part checklist",
+      "Controller module checklist",
+      "Gauntlet checklist"
+    ],
+    "text": "Gear + Buildables",
+    "reason": "Two quest links formerly shared a page-level label. Each now names its checklist, and the egg step links directly to the Gauntlet.",
+    "spec": "December 9 Gorod main-quest reference review, steps 1, 2 and 4"
+  },
+  {
+    "layer": "data",
+    "text": "Truck box: Summoning Key + pen",
+    "reason": "Only the key is in the truck. The pen comes from the crane crate outside Easy Street.",
+    "spec": "Dec 9 local guide-correction candidate; docs/sources/shadows-of-evil.md, Rituals (S3, S5, S7, S9)."
+  },
+  {
+    "layer": "data",
+    "text": "Junction / Nero: open the truck box, collect the Summoning Key and pen, then complete the ritual in Nero’s room.",
+    "reason": "Identify the two different pickup containers and the Beast and human actions.",
+    "spec": "Dec 9 local guide-correction candidate; docs/sources/shadows-of-evil.md, Rituals (S3, S5, S7, S9)."
+  },
+  {
+    "layer": "data",
+    "text": "Kill the Margwa that spawns",
+    "reason": "Footlight requires the toupee at the club altar. Margwas depend on ritual completion order.",
+    "spec": "Dec 9 local guide-correction candidate; docs/sources/shadows-of-evil.md, Rituals (S3, S5, S7, S9)."
+  },
+  {
+    "layer": "data",
+    "text": "Footlight / Black Lace: expose the ritual item and room, complete the fourth ritual, collect the Gateworm, and kill the Margwa that spawns.",
+    "reason": "Name the Footlight item and keep the second and fourth ritual spawn rule independent of district.",
+    "spec": "Dec 9 local guide-correction candidate; docs/sources/shadows-of-evil.md, Rituals (S3, S5, S7, S9)."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/shadows-of-evil"
+    ],
+    "text": "Truck box: Summoning Key + pen",
+    "replacedBy": [
+      "Break the truck crate as the Beast and collect the Summoning Key as a human.",
+      "Shock the meter to swing in the crane crate outside Easy Street."
+    ],
+    "reason": "Only the key is in the truck. The pen comes from the crane crate outside Easy Street.",
+    "spec": "Dec 9 local guide-correction candidate; docs/sources/shadows-of-evil.md, Rituals (S3, S5, S7, S9)."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/shadows-of-evil"
+    ],
+    "text": "Kill the Margwa that spawns",
+    "replacedBy": [
+      "Take each district item to its altar."
+    ],
+    "reason": "Footlight requires the toupee at the club altar. Margwas depend on ritual completion order.",
+    "spec": "Dec 9 local guide-correction candidate; docs/sources/shadows-of-evil.md, Rituals (S3, S5, S7, S9)."
   }
 ]

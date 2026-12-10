@@ -81,8 +81,8 @@ function ChallengeBoard({ requested }) {
   const location = useLocation();
   const navigate = useNavigate();
   const [saved, setSaved] = useState(() => {
-    try { return Math.max(0, challengeNames.indexOf(window.sessionStorage.getItem('zh-gorod-lit-challenge'))); }
-    catch { return 0; }
+    try { return challengeNames.indexOf(window.sessionStorage.getItem('zh-gorod-lit-challenge')); }
+    catch { return -1; }
   });
   const current = requested >= 0 ? requested : saved;
   useEffect(() => {
@@ -100,18 +100,19 @@ function ChallengeBoard({ requested }) {
   }
   const [done, save] = useRunList('zh-gorod-challenges', challengeNames);
   const item = gorodChallenges[current];
-  const [image, alt] = challengePhotos[current];
-  const complete = done.includes(item.title);
+  const [image, alt] = challengePhotos[current] ?? [];
+  const complete = done.includes(item?.title);
   return <>
     <div className="gk-board-intro"><p>The first five tasks appear in random order. The Group 935 keycard lockdown always comes last. Press the button under the monitor to start each task.</p>
       <div className="gk-count"><strong aria-live="polite">{done.length} / 6 complete</strong><div className="gk-meter" aria-hidden="true">{challengeNames.map(name => <span className={done.includes(name) ? 'is-on' : ''} key={name} />)}</div></div>
     </div>
-    <div className="gk-task-monitor">
+    <div className={item ? 'gk-task-monitor' : 'gk-task-picker'}>
+      {!item && <h3 className="gk-label">Which trophy is lit?</h3>}
       <div className="gk-task-selector" role="group" aria-label="Choose the lit challenge">
         {gorodChallenges.map((task,i) => <button type="button" key={task.title} aria-pressed={i === current} onClick={() => selectChallenge(i)}>
           <i aria-hidden="true" /><span>{task.title}</span>{done.includes(task.title) && <FiCheck aria-label="Complete" />}</button>)}
       </div>
-      <article className="gk-task-readout"><p className="gk-label">{current === 5 ? 'Final lockdown' : 'Active challenge'}</p><h3>{item.title}</h3>
+      {item && <article className="gk-task-readout"><p className="gk-label">{current === 5 ? 'Final lockdown' : 'Selected challenge'}</p><h3>{item.title}</h3>
         <p>{item.objective}</p>
         {current === 1 && <BombRecorder />}
         <ZoomImage key={item.title} className="gk-figure" src={image} alt={alt} width={850} height={500} />
@@ -119,7 +120,7 @@ function ChallengeBoard({ requested }) {
         {current < 5 && current !== 1 && <p className="gk-task-tip">{item.tip}</p>}
         <button type="button" className="gk-action" aria-pressed={complete} onClick={() => save(complete ? done.filter(name => name !== item.title) : [...done,item.title])}>
           {complete && <FiCheck aria-hidden="true" />}{complete ? 'Challenge complete' : 'Mark challenge complete'}</button>
-      </article>
+      </article>}
     </div>
   </>;
 }

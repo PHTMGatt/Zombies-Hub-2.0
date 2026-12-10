@@ -10,7 +10,7 @@ const soeGuideSteps = [
   {
     id: 'rituals',
     title: 'Four district rituals',
-    goal: 'Open each district’s item crate and ritual room as the Beast. Take a Gateworm from each altar and record the three tram symbols.',
+    goal: 'Break the truck crate as the Beast and collect the Summoning Key as a human. Take each district item to its altar. Keep four Gateworms.',
     links: [{ to: DETAILS, section: 'step-1', label: 'Ritual items & train symbols' }],
   },
   {

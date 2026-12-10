@@ -10,14 +10,14 @@ const gorodGuideSteps = [
   {
     id: 'shield',
     title: 'Guard of Fafnir',
-    goal: 'Build the Dragon Shield and keep it all run — the egg and a trophy need it.',
-    links: [{ to: `${BASE}/buildables`, label: 'Gear + Buildables' }, { to: DETAILS, section: 'step-1', label: 'Step details' }],
+    goal: 'Build the Dragon Shield. Keep it for the egg and trophy.',
+    links: [{ to: `${BASE}/buildables`, section: 'shield-parts', label: 'Shield part checklist' }, { to: DETAILS, section: 'step-1', label: 'Step details' }],
   },
   {
     id: 'dragon-network',
     title: 'Power + Dragon Network',
     goal: 'Power on, three Groph Module defenses, parts into the Mule Kick generator.',
-    links: [{ to: `${BASE}/buildables`, label: 'Gear + Buildables' }, { to: DETAILS, section: 'step-2', label: 'Step details' }],
+    links: [{ to: `${BASE}/buildables`, section: 'dragon-controller', label: 'Controller module checklist' }, { to: DETAILS, section: 'step-2', label: 'Step details' }],
   },
   {
     id: 'dragon-strike',
@@ -29,7 +29,7 @@ const gorodGuideSteps = [
     id: 'egg',
     title: 'Dragon Egg → Gauntlet',
     goal: 'Warm the egg, wait one round, finish three trials, incubate it, cash it in at spawn.',
-    links: [{ to: DETAILS, section: 'step-4', label: 'Step details' }],
+    links: [{ to: `${BASE}/buildables`, section: 'gauntlet', label: 'Gauntlet checklist' }, { to: DETAILS, section: 'step-4', label: 'Step details' }],
   },
   {
     id: 'valves',

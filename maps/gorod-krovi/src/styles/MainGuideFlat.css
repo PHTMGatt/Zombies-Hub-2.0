@@ -24,12 +24,6 @@
 .gorod-module .gk-quest-end a { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--gk-fire); font-weight: 600; }
 .gorod-module .gk-command { border-top: 3px solid #a46d4e; }
 .gorod-module .gk-command > h2 { font-size: clamp(1.65rem, 2.45vw, 2.45rem); min-height: 5.08rem; display: flex; align-items: center; }
-.gorod-module .gk-desk-link { position: relative; isolation: isolate; display: flex; align-items: flex-end; padding: 1rem 1.35rem; gap: 1rem; justify-content: space-between; min-height: clamp(7rem,9vw,10rem); color: #fff1da; border-top: 1px solid #674d3d; overflow: hidden; }
-.gorod-module .gk-desk-link::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, #160f0bf0, #160f0b48 80%),linear-gradient(90deg,#21181177,transparent 70%); }
-.gorod-module .gk-desk-link img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 48%; z-index: -2; }
-.gorod-module .gk-desk-link strong { display: block; font: 900 clamp(1.7rem,2.7vw,2.5rem)/1.06 var(--gk-display); text-transform: uppercase; }
-.gorod-module .gk-desk-link svg { flex: none; width: 2.35rem; height: 2.35rem; border: 1px solid #ce9871; color: #ffe0b9; padding: .47rem; background: #281a11b0; }
-.gorod-module .gk-desk-link:hover svg { color: #261b13; background: #ffb07c; }
 .gorod-module .gk-quick-codes { padding: .95rem 1.35rem 1.1rem; border-top: 1px solid var(--gk-rule); }
 .gorod-module .gk-quick-codes h3 { margin: .45rem 0 .5rem; font: 700 1.15rem var(--gk-label); }
 .gorod-module .gk-quick-codes dl { margin: 0 0 1rem; }
@@ -43,7 +37,6 @@
 @media(max-width:800px) {
   .gorod-module .gk-mission-layout { grid-template-columns: 1fr; }
   .gorod-module .gk-command > h2 { min-height: auto; }
-  .gorod-module .gk-desk-link { min-height: 8rem; }
 }
 @media(max-width:440px) {
   .gorod-module .gk-order-head { gap: .4rem; }

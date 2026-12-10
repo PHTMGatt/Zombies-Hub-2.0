@@ -1,12 +1,25 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink, useMatch } from 'react-router-dom';
+import { dedicatedGuideSet } from '../data/dedicatedGuides';
 import '../styles/hub-header.css';
 
 const navClass = ({ isActive }) => (isActive ? 'active' : undefined);
 
+function SectionLink({ to, related, children }) {
+  if (related) return <Link to={to} className="active" aria-current="location">{children}</Link>;
+  return <NavLink to={to} className={navClass}>{children}</NavLink>;
+}
+
 export default function HubHeader() {
+  const home = useMatch('/');
+  const map = useMatch('/maps/:slug/*');
+  const info = useMatch('/info/:slug');
+  const slug = map?.params.slug.toLowerCase();
+  const dedicated = dedicatedGuideSet.has(slug);
+  const sideRun = (slug === 'origins' || slug === 'shadows-of-evil')
+    && map.params['*'].split('/')[0].toLowerCase() === 'speed-run';
   return (
-    <header className="hub-header">
+    <header className={home ? "hub-header hub-header--home" : "hub-header"}>
       <NavLink to="/" className="hub-header__brand" aria-label="Zombies Hub 2.0 home">
         <span className="hub-header__mark" aria-hidden="true">ZH</span>
         <span className="hub-header__brand-copy">
@@ -17,9 +30,9 @@ export default function HubHeader() {
 
       <nav className="hub-header__nav" aria-label="Zombies Hub navigation">
         <NavLink to="/" end className={navClass}>Home</NavLink>
-        <NavLink to="/allmaps" className={navClass}>Maps</NavLink>
-        <NavLink to="/easter-eggs" className={navClass}>Main EEs</NavLink>
-        <NavLink to="/side-easter-eggs" className={navClass}>Side EEs</NavLink>
+        <SectionLink to="/allmaps" related={info || (map && !dedicated)}>{home ? 'Browse maps' : 'Maps'}</SectionLink>
+        <SectionLink to="/easter-eggs" related={dedicated && !sideRun}>Main EEs</SectionLink>
+        <SectionLink to="/side-easter-eggs" related={sideRun}>Side EEs</SectionLink>
         <NavLink to="/search" className={({ isActive }) => `hub-header__icon${isActive ? ' active' : ''}`} aria-label="Search" title="Search">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
             <circle cx="10.5" cy="10.5" r="6.5" />

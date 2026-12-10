@@ -19,3 +19,11 @@ test('Shadows finale separates the train caller from the central Keeper player',
   assert.doesNotMatch(source, /use the oxygen bubbles/i);
   assert.doesNotMatch(source, /fourth player starts the train[^\n]*That player[^\n]*three Keepers/is);
 });
+
+test('Shadows opening identifies both pickups and counts Margwas by completed ritual', () => {
+  const details = readFileSync(resolve(root, 'maps/shadows-of-evil/src/data/stepDetails.js'), 'utf8');
+  assert.match(source, /Summoning Key from the truck and the pen from the crane crate/);
+  assert.match(source, /Margwa spawns after the second and fourth completed rituals/);
+  assert.match(details, /Truck crate: Summoning Key\. Crane crate outside Easy Street: Lawyer’s Pen/);
+  assert.match(details, /Footlight — Black Lace', v: 'Take the producer’s toupee to the club altar/);
+});

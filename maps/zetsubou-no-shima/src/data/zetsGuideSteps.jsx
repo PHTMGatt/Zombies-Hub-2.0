@@ -5,13 +5,13 @@ const zetsGuideSteps = [
   {
     id: 'trials',
     title: 'Three Trials each',
-    goal: 'Every player completes all three of their own Trials from the challenge tablets near spawn.',
+    goal: 'Every player finishes all three Trials at the spawn tablets.',
     links: [{ to: DETAILS, section: 'step-1', label: 'Trial requirements' }],
   },
   {
     id: 'skulls',
     title: 'Clean the four skulls',
-    goal: 'Match each skull to its symbol pedestal, defend it until clean, return it. Repeat four times.',
+    goal: 'Match the four skulls to their pedestals. Return each clean skull.',
     links: [{ to: `${BASE}/skull`, section: 'skulls', label: 'Skull guide' }, { to: DETAILS, section: 'step-2', label: 'Ritual sequence' }],
   },
   {
@@ -23,7 +23,7 @@ const zetsGuideSteps = [
   {
     id: 'kt4',
     title: 'Build the KT-4',
-    goal: 'Collect the three parts, then build the KT-4 at its workbench.',
+    goal: 'Scientist vial, Lab A spider venom, underwater plant.',
     links: [{ to: `${BASE}/buildables`, section: 'kt4', label: 'Buildables' }, { to: DETAILS, section: 'step-4', label: 'KT-4 ingredients' }],
   },
   {
@@ -35,7 +35,7 @@ const zetsGuideSteps = [
   {
     id: 'masamune',
     title: 'Upgrade to the Masamune',
-    goal: 'Gather the upgrade ingredients, then upgrade at the second bench beside the KT-4 bench.',
+    goal: 'Bring the spider fang, Divinium vial and rainbow-water plant to the second bench beside the KT-4 bench.',
     links: [{ to: `${BASE}/buildables`, section: 'masamune', label: 'Buildables' }, { to: DETAILS, section: 'step-6', label: 'Rainbow water and cage' }],
   },
   {
@@ -60,7 +60,7 @@ const zetsGuideSteps = [
     id: 'elevator',
     title: 'Open the elevator',
     goal: 'Install all three cogs, put on a fresh gas mask, then descend to the boss arena.',
-    links: [{ to: DETAILS, section: 'step-10', label: 'Descent loadout' }],
+    links: [{ to: `${BASE}/elevator-battle`, label: 'Gas Mask + Masamune' }, { to: DETAILS, section: 'step-10', label: 'Descent loadout' }],
   },
   {
     id: 'thrasher',

@@ -6,7 +6,6 @@ import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg
 import gorodGuideSteps from '../data/gorodGuideSteps';
 import steps from '../data/stepDetails';
 import controller from '../assets/gk-dragon-network-controller.webp';
-import valve from '../assets/gk-dragon-command-valve.webp';
 import mech from '../assets/gk-nikolai-weak-points.webp';
 import monitor from '../assets/gk-main-monitor.webp';
 import shield from '../assets/gk-shield-maw-first-spawn.webp';
@@ -37,14 +36,6 @@ const photos = {
 function CommandReferences() {
   return <aside className="gk-command" aria-label="Dragon Command references">
     <h2>Dragon Command</h2>
-    <Link className="gk-desk-link" to={base + '/valves?from=valves'}>
-      <img src={valve} alt="" width="850" height="500" />
-      <div><span className="gk-label">Valve network</span><strong>Valve solver</strong></div><FiArrowUpRight aria-hidden="true" />
-    </Link>
-    <Link className="gk-desk-link" to={base + '/trophies?from=trophies#trophy-list'}>
-      <img src={monitor} alt="" width="850" height="500" loading="lazy" />
-      <div><span className="gk-label">S.O.P.H.I.A.</span><strong>Trophy board</strong></div><FiArrowUpRight aria-hidden="true" />
-    </Link>
     <section className="gk-quick-codes" id="command-codes" tabIndex={-1}>
       <h3>Code cylinder terminals</h3>
       <dl>{terminals.map(item => <div key={item.k}><dt><i style={{ backgroundColor: item.tone }} />{item.k}</dt><dd>{item.v}</dd></div>)}</dl>

@@ -3,12 +3,12 @@ const soeGuide = [
     title: 'Complete the Four District Rituals',
     summary: 'Use Beast Mode to open each ritual room and item box, complete the ritual, and collect its Gateworm. Use the train between districts to record the three sword symbols along the way.',
     notes: [
-      'Junction / Nero: open the truck box, collect the Summoning Key and pen, then complete the ritual in Nero’s room.',
+      'Junction / Nero: as the Beast, break the truck crate and shock the crane meter outside Easy Street. As a human, take the Summoning Key from the truck and the pen from the crane crate. Start the ritual in Nero’s room.',
       'Canals / Ruby Rabbit: expose the police badge, open the ritual room, complete the ritual, and collect the Gateworm.',
       'Ride Waterfront → Footlight and record the first two train symbols; they change every game.',
       'Waterfront / Boxing Gym: expose the championship belt, open the gym, complete the ritual, and collect the Gateworm.',
       'Ride Footlight → Canals and record the remaining third symbol.',
-      'Footlight / Black Lace: expose the ritual item and room, complete the fourth ritual, collect the Gateworm, and kill the Margwa that spawns.',
+      'Footlight / Black Lace: knock down the toupee crate, open the club and complete the ritual. Take its Gateworm. A Margwa spawns after the second and fourth completed rituals, whichever districts you chose.',
     ],
   },
   {
