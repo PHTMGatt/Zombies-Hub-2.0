@@ -1,5 +1,6 @@
 import React from 'react';
 import FieldPhoto from '../components/FieldPhoto';
+import useQuestRun, { ragnarokParts } from '../data/questRun';
 import part from '../assets/armory/panzer-ragnarok-part.webp';
 import '../styles/pages/Parts.css';
 
@@ -18,44 +19,63 @@ const shieldZones = [
   },
 ];
 
-const ragnarokSteps = [
-  ['Panzer Part', 'Kill the first Panzersoldat and collect the dropped Ragnarok part. If it disappears, the next Panzersoldat drops it again.'],
-  ['Death Ray Part', 'When the Death Ray stops, look up for the floating part. Use the Wundersphere outside the church in the courtyard or the one above Double Tap to intercept it.'],
-  ['Rocket Test Part', 'During a Rocket Test, pull the stair lever when it turns green, survive in the bunker, then pull the switch beside the teleporter when all three lights turn green. Collect the part inside the teleporter.'],
-  ['Build It', 'Take all three pieces to a workbench. Make sure every player has Ragnaroks before the boss-entry tiles.'],
-];
+const pickupNotes: Record<string, string> = {
+  Panzer: 'Take the drop from the first Panzersoldat. If it vanishes, the next Panzer drops it again.',
+  'Death Ray': 'Fire the Death Ray. Look above the Bastion for the floating part. Catch it in flight from the Upper Courtyard Wundersphere outside the church or the sphere above Double Tap.',
+  'Rocket Test': 'At the test warning, pull the green lever at the foot of the left stairs behind the rocket. Shelter in the tunnel. When all three lights turn green, use the switch beside the teleporter and take the part inside.',
+};
 
-const Parts: React.FC = () => (
-  <div className="de-parts-page de-reference">
-    <header className="de-reference-banner"><div className="de-section-head">
-      <span className="de-caption">Gear &amp; Buildables</span><h2>Shield + Ragnarok DG-4</h2>
-      <p>Grab the setup you need and get back to the Easter Egg. The Ragnaroks are required for boss entry; the Shield is worth building early.</p>
-    </div><nav className="de-build-index" aria-label="Jump to a build">
-      <a href="#ragnarok-build">Ragnarok DG-4 <span>Boss entry</span></a>
-      <a href="#shield-build">Rocket Shield <span>Three part zones</span></a>
-    </nav></header>
+function RagnarokBuild() {
+  const { run, setRagnarokPart } = useQuestRun();
+  const missing = ragnarokParts.filter(name => !run.ragnarokParts.includes(name));
+  let next = 'Collect the pieces in any order.';
+  if (missing.length === 0) next = 'Build at the Church, Gatehouse above Double Tap, or Undercroft workbench. Each player needs a DG-4 before the boss-entry tiles.';
+  else if (missing.length < ragnarokParts.length) next = 'Still needed · ' + missing.join(' + ');
 
+  return (
     <section className="de-gear-section de-dg-build" id="ragnarok-build" tabIndex={-1}>
       <div className="de-gear-section__title">
         <h3>Ragnarok DG-4</h3>
         <span>Required for boss entry</span>
       </div>
-      <div className="de-dg-evidence">
-        <div>
-          <FieldPhoto src={part} alt="A downed Panzersoldat in the snow" width={640} height={376}
-            caption="Panzersoldat encounter · downed in the snow" />
-          <a className="de-photo-credit" href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">Photo · COD Zombies Guides</a>
-        </div>
-        <div className="de-ragnarok-grid">
-          {ragnarokSteps.map(([title, body], index) => (
-            <article key={title} className="de-ragnarok-step">
-              <span>{index + 1}</span>
-              <div><h4>{title}</h4><p>{body}</p></div>
-            </article>
-          ))}
-        </div>
-      </div>
+      <p className="de-parts-progress" role="status" aria-live="polite">
+        <strong>{run.ragnarokParts.length}/3 collected</strong> {next}
+      </p>
+      <ul className="de-pickups" aria-label="Ragnarok parts">
+        {ragnarokParts.map(name => (
+          <li key={name}>
+            <h4><label>
+              <input type="checkbox" aria-label={name + ' part collected'} checked={run.ragnarokParts.includes(name)}
+                onChange={event => setRagnarokPart(name, event.currentTarget.checked)} />
+              {name} Part
+            </label></h4>
+            <p>{pickupNotes[name]}</p>
+            {name === 'Panzer' && (
+              <details className="de-panzer-photo">
+                <summary>Panzer encounter photo</summary>
+                <FieldPhoto src={part} alt="A downed Panzersoldat in the snow" width={640} height={376}
+                  caption="Panzersoldat encounter · downed in the snow" />
+                <a className="de-photo-credit" href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">Photo · COD Zombies Guides</a>
+              </details>
+            )}
+          </li>
+        ))}
+      </ul>
     </section>
+  );
+}
+
+const Parts: React.FC = () => (
+  <div className="de-parts-page de-reference">
+    <header className="de-reference-banner"><div className="de-section-head">
+      <span className="de-caption">Gear &amp; Buildables</span><h2>Shield + Ragnarok DG-4</h2>
+      <p>Build the Shield early. Every player needs a Ragnarok DG-4 before entering the Keeper fight.</p>
+    </div><nav className="de-build-index" aria-label="Jump to a build">
+      <a href="#ragnarok-build">Ragnarok DG-4 <span>Boss entry</span></a>
+      <a href="#shield-build">Rocket Shield <span>Three part zones</span></a>
+    </nav></header>
+
+    <RagnarokBuild />
 
     <section className="de-gear-section" id="shield-build" tabIndex={-1}>
       <div className="de-gear-section__title">

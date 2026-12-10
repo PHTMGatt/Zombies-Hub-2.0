@@ -33,7 +33,7 @@ export const bowRoutes = {
     ],
   },
   electric: {
-    prerequisite: 'Carry Wrath of the Ancients. This route visits the Bastion, the pyramid and the Rocket Test Site.',
+    prerequisite: 'Bring Wrath of the Ancients.',
     stages: [
       {
         id: 'vane', title: 'Break the weather vane',
@@ -46,7 +46,7 @@ export const bowRoutes = {
       },
       {
         id: 'wall-run', title: 'Cross five wind panels',
-        instruction: 'Stand on each of the four floor tiles around the pyramid until it stays blue. During low gravity, wall-run across all five wind carvings in one pass.',
+        instruction: 'Stand on each of the four floor tiles around the pyramid until it stays blue. During low gravity, wall-run across all five long, hexagonal wind carvings without touching the floor.',
         recovery: 'Touched the floor? Start the five again during this low-gravity cycle or the next.',
       },
       {
@@ -56,7 +56,7 @@ export const bowRoutes = {
       },
       {
         id: 'electrify', title: 'Electrify the bonfires',
-        instruction: 'At a full urn, draw until the arrow sparks. Keep it drawn until you have the matching bonfire in sight.',
+        instruction: 'At a full urn, draw until the arrow sparks. Hold the draw as you move to the sightline, then shoot the bonfire.',
         locations: ['Clock Tower urn → castle turret.', 'Workbench urn → far ridge.', 'Rocket tunnel urn → cliff.'],
         success: 'Lightning circles the flames after a hit.',
         recovery: 'Return to the full urn and draw a fresh charged arrow after a miss.',
@@ -83,13 +83,13 @@ export const bowRoutes = {
       },
       {
         id: 'airborne-rings', title: 'Hit three rings in flight',
-        instruction: 'Launch from a Wundersphere and land a bow shot in the ring while airborne. A hit leaves the ring burning.',
-        locations: ['Upper Courtyard sphere → Death Ray ring.', 'Sphere above Double Tap → ring outside the Clock Tower.', 'Rocket Test sphere → bridge ring above spawn near Double Tap.'],
+        instruction: 'Draw before launching. Shoot early enough for the arrow to hit the ring before you land. A successful hit leaves the ring burning.',
+        locations: ['Upper Courtyard sphere → Death Ray ring.', 'Sphere above Double Tap → ring outside the Clock Tower.', 'Rocket Test or Bastion sphere → bridge ring above spawn near Double Tap.'],
         recovery: 'If a sphere is inactive, switch on its destination pad first. Repeat the flight for any unlit ring.',
       },
       {
         id: 'feed-rings', title: 'Fill each ring',
-        instruction: 'Stand inside a burning ring until your screen edges glow red. Get about ten nearby kills from inside. Repeat at the other two.',
+        instruction: 'Stand inside a burning ring until your screen edges glow. Get about ten kills with any weapon while you stay inside. The zombies can be anywhere. Repeat at the other two rings.',
         success: 'A full ring stops drawing souls.',
       },
       {
@@ -126,7 +126,7 @@ export const bowRoutes = {
       },
       {
         id: 'flag', title: 'Retrieve the wolf skull',
-        instruction: 'Outside the Rocket Test bunker, face the red flag high above the blast doors. Aim at the foot of its pole. Pick up the glowing skull that rolls downhill.',
+        instruction: 'Outside the Rocket Test bunker, shoot the base of the red flagpole high above the blast doors. Pick up the glowing skull that rolls downhill.',
       },
       {
         id: 'summon', title: 'Wake the wolf',
@@ -134,7 +134,7 @@ export const bowRoutes = {
       },
       {
         id: 'dig-sites', title: 'Recover three sets of bones',
-        instruction: 'When the wolf stops, make about ten nearby kills. Let it scratch the earth, then use the dig site to take the bones before moving on.',
+        instruction: 'When the wolf stops, make about ten nearby kills. Once it digs up the bones, hold Use at the mound even if no pickup prompt appears. Follow it to the next site.',
         locations: ['1. Middle of the Upper Courtyard.', '2. Slope outside spawn near Double Tap, before the Gate Trap.', '3. Undercroft beside the Pack-a-Punch location.'],
         recovery: 'Lost the wolf on the move? Return to the skeleton and use it again. If it stays dormant, try next round.',
       },
@@ -160,7 +160,7 @@ export const bowRoutes = {
       {
         id: 'skulls', title: 'Return six skulls',
         instruction: 'Use each skull where it sits. It glows purple and returns to the Trophy Room.',
-        locations: ['Mule Kick passage, in the broken wall past the L-CAR.', 'Upper Courtyard, on the windowsill up the Vesper stairs before the church.', 'Samantha’s room, inside the toy chest beside the bed.', 'Double Tap, on the broken wall to the right of the machine.', 'Teleporter room, in the sink on the right.', 'Rocket Test Site, in the truck bed left of the Trip Mines wall buy.'],
+        locations: ['Mule Kick passage, at the broken wall past the L-CAR and before the perk room. Look beneath the lantern.', 'Upper Courtyard, on the windowsill up the Vesper stairs before the church.', 'Samantha’s room, inside the toy chest beside the bed.', 'Double Tap, on the broken wall to the right of the machine.', 'Teleporter room, in the sink on the right.', 'Rocket Test Site, in the truck bed left of the Trip Mines wall buy.'],
       },
       {
         id: 'crawlers', title: 'Feed six crawlers',

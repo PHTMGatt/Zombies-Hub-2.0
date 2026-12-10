@@ -68,7 +68,7 @@ export const paintings = wolfPaintings.map((clue, i) => ({ clue, title: chapters
 export const paintingRooms = ['Trophy Room', 'Clock Tower', 'Church balcony', 'Hall by Samantha’s room'];
 
 export const skulls = [
-  { image: mule, x: 56, y: 48, name: 'Mule Kick', clue: 'Look on the broken wall beside the perk machine.' },
+  { image: mule, x: 56, y: 48, name: 'Mule Kick', clue: 'From spawn, pass the L-CAR wall buy. Before the perk room, look beneath the lantern to the left of the body on the broken wall.' },
   { image: tap, x: 58, y: 49, name: 'Double Tap', clue: 'Check the wall immediately right of Double Tap.' },
   { image: chest, x: 60, y: 50, name: 'Samantha’s room', clue: 'Look inside the open toy chest.' },
   {

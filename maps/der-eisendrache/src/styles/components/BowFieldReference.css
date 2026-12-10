@@ -1,154 +1,41 @@
-.bow-field {
-  color: #19232a;
-  min-width: 0;
-  margin-block: .6rem .2rem;
-  font: inherit;
-}
-.bow-field button, .bow-field select { font: inherit; }
-.bow-field :is(button, input, select):focus-visible {
-  outline: 3px solid #185679;
-  outline-offset: 2px;
-}
+.bow-field { min-width: 0; }
 .bow-field__choices {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .1rem .35rem;
-  margin: 0 0 .5rem;
+  display: flex; flex-wrap: wrap; gap: 0 .3rem;
+  margin-bottom: .65rem; border-bottom: 1px solid #4a5c66;
 }
-.bow-field__choices button,
-.bow-field__paintings button {
-  color: #26343c;
-  background: transparent;
-  border: 0;
-  border-block-end: 2px solid transparent;
-  border-radius: 0;
-  cursor: pointer;
+.bow-field__choices button, .bow-field__paintings button {
+  cursor: pointer; color: #cbd5d7; background: transparent; border: 0;
+  border-bottom: 2px solid transparent; font: inherit;
 }
-.bow-field__choices button {
-  min-height: 44px;
-  padding: .36rem .55rem;
-  font-size: .91rem;
-  line-height: 1.25;
+.bow-field__choices button { min-height: 44px; padding: .3rem .55rem; }
+.bow-field__choices button[aria-pressed=true], .bow-field__paintings button[aria-pressed=true] {
+  border-color: currentColor; color: var(--bow-accent); font-weight: 650;
 }
-.bow-field__choices button[aria-pressed="true"],
-.bow-field__paintings button[aria-pressed="true"] {
-  color: #13232d;
-  border-block-end-color: currentColor;
-  font-weight: 700;
-}
-.bow-field__choices button:hover,
-.bow-field__paintings button:hover { background-color: #182a3510; }
-.bow-field__view {
-  display: grid;
-  grid-template-columns: minmax(7rem, 13.5rem) minmax(0, 1fr);
-  align-items: center;
-  gap: .85rem;
-}
+.bow-field__choices button:hover, .bow-field__paintings button:hover { background-color: #ffffff09; }
+.bow-field__view { display: grid; gap: .55rem; }
 .bow-field .zoom-image { margin: 0; }
+.bow-field__view .zoom-image__open { width: 100%; }
 .bow-field__view .zoom-image__open img {
-  width: 100%;
-  aspect-ratio: 1.7;
-  height: auto;
-  object-fit: contain;
-  background: #19232a;
+  display: block; width: 100%; height: auto; aspect-ratio: 1.7; object-fit: contain; background: #071319;
 }
-.bow-field__view .zoom-image__hint {
-  font-size: .66rem;
-  line-height: 1.1;
-  padding: .15rem .3rem;
-  right: .2rem;
-  bottom: .2rem;
-}
-.bow-field .bow-field__clue { min-width: 0; }
-.bow-field__clue > strong, .bow-field__dragons strong { color: #172229; }
-.bow-field .bow-field__clue p,
-.bow-field .bow-field__dragons small {
-  color: #354047;
-  font-size: .92rem;
-  line-height: 1.4;
-  margin: .16rem 0;
-}
-.bow-field__mark, .bow-field__dragons label {
-  display: flex;
-  gap: .5rem;
-  align-items: center;
-  min-height: 44px;
-  cursor: pointer;
-}
-.bow-field input[type="checkbox"] {
-  flex: none;
-  width: 1.1rem;
-  height: 1.1rem;
-  margin: 0;
-  accent-color: #243f4e;
-}
-.bow-field__dragons {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
-  gap: .2rem .85rem;
-}
-.bow-field__dragons small, .bow-field__dragons strong { display: block; }
-.bow-field__paintings {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(.2rem, 1vw, .65rem);
-  max-width: 38rem;
-}
-.bow-field__paintings button {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  padding: 0 0 .35rem;
-  text-align: left;
-}
-.bow-field__paintings img {
-  width: 100%;
-  height: clamp(5.25rem, 10vw, 8.75rem);
-  object-fit: contain;
-  background: #252a2b;
-}
-.bow-field__paintings button span {
-  margin-block-start: .3rem;
-  font-size: .88rem;
-  line-height: 1.2;
-}
-.bow-field__paintings b { font-variant-numeric: tabular-nums; }
-.bow-field__room, .bow-field__room label {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: .25rem .6rem;
-}
-.bow-field__room {
-  margin-block-start: .5rem;
-  font-size: .88rem;
-}
-.bow-field__room select {
-  color-scheme: light;
-  color: #19232a;
-  background: #f2f1e9;
-  border: 1px solid #747c79;
-  border-radius: .2rem;
-  min-height: 44px;
-  max-width: 100%;
-  padding-inline: .35rem;
-}
-.bow-field__room .zoom-image__text {
-  min-height: 44px;
-  padding: .15rem .25rem;
-  color: #233e4e;
-  background: none;
-  border: 0;
-  text-decoration: underline;
-  text-underline-offset: .2em;
-  cursor: zoom-in;
-}
-@media (max-width: 560px) {
-  .bow-field__choices { gap: .1rem .12rem; }
-  .bow-field__choices button { padding-inline: .38rem; }
-  .bow-field__view { grid-template-columns: minmax(6.5rem, 38%) minmax(0, 1fr); gap: .6rem; }
-  .bow-field__paintings button span { font-size: .81rem; }
-  .bow-field__room { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.3rem; align-items:end; }
-  .bow-field__room label { display:grid; gap:.12rem; align-content:end; }
-  .bow-field__room select { width:100%; }
+.bow-field__clue strong { color: var(--bow-accent); font-size: 1.06rem; }
+.bow-field__clue p { line-height: 1.4; }
+.bow-field__clue p + p { padding-top: .28rem; }
+.bow-field__mark, .bow-field__dragons label { display: flex; align-items: center; gap: .55rem; min-height: 44px; cursor: pointer; }
+.bow-field input[type=checkbox] { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--bow-accent); }
+.bow-field__tally { margin-left: auto; color: var(--bow-muted); font-size: .87rem; font-variant-numeric: tabular-nums; }
+.bow-field__dragons small { display: block; }
+.bow-field__paintings { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .35rem; }
+.bow-field__paintings button { display: flex; flex-direction: column; align-items: stretch; padding: 0 0 .4rem; text-align: left; }
+.bow-field__paintings img { width: 100%; height: clamp(93px, 12vw, 152px); object-fit: contain; background: #171f21; }
+.bow-field__paintings span { padding-top: .3rem; line-height: 1.22; font-size: .93rem; }
+.bow-field__paintings small { padding-top: .18rem; font-size: .78rem; color: #c4cdd0; font-weight: 400; }
+.bow-field__room { display: flex; flex-wrap: wrap; align-items: end; gap: .25rem .8rem; margin-top: .6rem; }
+.bow-field__room label { display: grid; gap: .18rem; }
+.bow-field__room select { min-height: 44px; font: inherit; color: white; background: #16262f; padding: .4rem; border: 1px solid #75848b; max-width: 100%; }
+.bow-field__room .zoom-image__text { min-height: 44px; padding: .35rem 0; border: 0; color: var(--bow-accent); background: none; text-decoration: underline; cursor: zoom-in; }
+@media (max-width:660px) {
+  .bow-field__choices { gap: 0; }
+  .bow-field__choices button { padding-inline: .5rem; font-size: .94rem; }
+  .bow-field__paintings span { font-size: .84rem; }
 }

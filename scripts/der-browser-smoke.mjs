@@ -50,29 +50,57 @@ try {
     const mainRoute = '/maps/der-eisendrache';
     let response = await page.goto(`${base}${mainRoute}`, { waitUntil: 'domcontentloaded' });
     assert(response?.ok(), `${mainRoute} returned ${response?.status()}`);
-    // Flat main guide: no Easter Egg heading on the list; the name stays in the map header.
     await mainSteps(page).first().waitFor();
     assert.match(await page.locator('body').innerText(), /My Brother’s Keeper/, 'the Easter Egg name is still on the page');
     assert.equal(errors.length, 0, `${mainRoute} page errors: ${errors.join('; ')}`);
-    const mainText = await page.locator('.de-home-page').innerText();
-    assert.ok(mainText.includes('Ranked games: one upgraded bow per player (solo: one). Local/offline and unranked games: all four.'));
     await assertHeaderArtLoaded(page, mainRoute);
     assert.equal(await page.locator('.de-nav').count(), 1, 'Der Eisendrache keeps one map-level navigation row');
     assert.equal(await page.locator('.de-quick-links').count(), 0, 'Der Eisendrache duplicate bottom navigation stays removed');
     await assertNoHorizontalOverflow(page, mainRoute);
 
-    // One sequence: 12 steps, how-to under "More", and the safe-code note shared by the two steps that need it.
+    const routeSteps = [
+      ['base-bow', 'Wrath of the Ancients'], ['upgrade-bow', 'Upgrade the bow'], ['gear', 'Prime the Death Ray'],
+      ['first-wisps', 'First wisp cycle'], ['past-lab-1', 'Past lab · Groph’s code'], ['death-ray-safe', 'Death Ray · open the safe'],
+      ['simon-vril', 'Simon Says terminals'], ['second-wisps', 'Second wisp cycle · Keeper Stone'],
+      ['keeper-ritual', 'Charge the Keeper circles'], ['mpd-prep', 'Enter the MPD'],
+      ['keeper-boss', 'Break the Keeper’s shield'], ['ending', 'Deliver the Summoning Key'],
+    ];
     await page.evaluate(() => window.localStorage.clear());
-    await page.reload({ waitUntil: 'networkidle' });
-    assert.equal(await mainSteps(page).count(), 12, 'Der guide keeps all 12 steps');
-    assert.match(await page.locator('#past-lab-1 :is(h2, h3)').innerText(), /Past lab/);
-    assert.match(await page.locator('#death-ray-safe :is(h2, h3)').innerText(), /Death Ray/);
+    await page.goto(base + mainRoute + '#base-bow');
+    const jump = page.getByRole('combobox', { name: 'Jump to step', exact: true });
+    assert.deepEqual(await jump.locator('option:not([disabled])').evaluateAll(options => options.map(option => option.value)),
+      routeSteps.map(([id]) => id), 'All twelve quest destinations are selectable in order');
+    for (const [i, [id, title]] of routeSteps.entries()) {
+      if (i) await jump.selectOption(id);
+      await page.waitForURL(url => url.hash === '#' + id);
+      await page.locator('#' + id).getByRole('heading', { name: 'Step ' + (i + 1) + ': ' + title, exact: true }).waitFor();
+      assert.equal(await mainSteps(page).count(), 1, 'The selected step owns the working surface');
+      assert(await page.getByRole('checkbox', { name: 'Step ' + (i + 1) + ' complete', exact: true }).isVisible());
+    }
+    await jump.selectOption('upgrade-bow');
+    const upgrades = page.getByRole('navigation', { name: 'Bow upgrade guides', exact: true });
+    assert.deepEqual(await upgrades.getByRole('link').evaluateAll(links => links.map(a => a.pathname + a.search)),
+      ['electric', 'fire', 'wolf', 'void'].map(slug => mainRoute + '/bows/' + slug + '?from=upgrade-bow'));
+    assert((await page.locator('.de-home-page').innerText()).includes('Ranked games: one upgraded bow per player (solo: one). Local/offline and unranked games: all four.'));
+    await upgrades.getByRole('link', { name: 'Wolf Bow', exact: true }).click();
+    await page.getByRole('link', { name: /Back to step 2:/i }).click();
+    await page.waitForURL(base + mainRoute + '#upgrade-bow');
+    await page.waitForFunction(() => document.activeElement?.id === 'upgrade-bow');
+
+    await page.goto(base + mainRoute + '#past-lab-1');
+    assert.match(await page.locator('#past-lab-1 h3').first().innerText(), /Past lab/);
     const top = page.getByRole('button', { name: 'Top: Empty', exact: true });
     await top.focus();
     await top.press('Enter');
     const options = page.getByRole('group', { name: 'Top symbol choices' });
     await options.getByRole('button', { name: 'Circle', exact: true }).press('Enter');
     await page.getByRole('button', { name: 'Top: Circle', exact: true }).waitFor();
+    await jump.selectOption('death-ray-safe');
+    assert.match(await page.locator('#death-ray-safe h3').first().innerText(), /Death Ray/);
+    await page.locator('#death-ray-safe').getByLabel('Top: Circle', { exact: true }).waitFor();
+    await page.getByRole('checkbox', { name: 'Step 6 complete', exact: true }).check();
+    await page.goto(base + mainRoute);
+    assert(await page.getByRole('checkbox', { name: 'Step 6 complete', exact: true }).isChecked(), 'A plain quest visit resumes the saved step and preserves its mark');
     await page.goto(base + mainRoute + '/step-details#step-5', { waitUntil: 'domcontentloaded' });
     const pastLab = page.locator('#step-5');
     await pastLab.getByRole('button', { name: 'Top: Circle', exact: true }).waitFor();
@@ -89,28 +117,84 @@ try {
 
     errors.length = 0;
     const bowsRoute = '/maps/der-eisendrache/bows';
-    response = await page.goto(`${base}${bowsRoute}`, { waitUntil: 'domcontentloaded' });
+    const originQuery = '?from=upgrade-bow';
+    const stageIds = {
+      base: ['courtyard', 'church', 'pyramid', 'tomb'],
+      electric: ['vane', 'bonfires', 'wall-run', 'urns', 'electrify', 'forge', 'altar'],
+      fire: ['clock', 'rock', 'airborne-rings', 'feed-rings', 'fireplace', 'mounds', 'sun', 'altar'],
+      wolf: ['paintings', 'broken-arrow', 'flag', 'summon', 'dig-sites', 'tomb-wall', 'altar'],
+      void: ['gate', 'urn', 'skulls', 'crawlers', 'crests', 'glyphs', 'name', 'altar'],
+    };
+    response = await page.goto(base + bowsRoute + originQuery, { waitUntil: 'domcontentloaded' });
     assert(response?.ok(), `${bowsRoute} returned ${response?.status()}`);
+    const armory = page.getByRole('navigation', { name: 'Bow selection', exact: true });
     await page.getByRole('heading', { name: 'Bow upgrades', level: 2 }).waitFor();
-    assert.equal(await page.getByRole('navigation', { name: 'Bow selection' }).getByRole('link').count(), 5);
-    const bowLandingText = await page.locator('.armory-head').innerText();
-    assert.ok(bowLandingText.includes('Ranked games: one upgraded bow per player (solo: one). Local/offline and unranked games: all four.'));
+    assert.equal(await armory.getByRole('link').count(), bowGuides.length);
+    for (const guide of bowGuides) {
+      const choice = armory.getByRole('link', { name: guide.heading, exact: true });
+      const destination = new URL(await choice.getAttribute('href'), base);
+      assert.equal(destination.pathname + destination.search, guide.route + originQuery);
+      if (destination.hash) assert(stageIds[guide.route.split('/').at(-1)].some(id => destination.hash === '#bow-' + id));
+    }
+    assert.ok((await page.locator('.armory-head').innerText()).includes('Ranked games: one upgraded bow per player (solo: one). Local/offline and unranked games: all four.'));
     assert.equal(errors.length, 0, `${bowsRoute} page errors: ${errors.join('; ')}`);
     await assertNoHorizontalOverflow(page, bowsRoute);
     results.push({ width, route: bowsRoute, passed: true });
 
     for (const guide of bowGuides) {
       errors.length = 0;
-      response = await page.goto(`${base}${guide.route}`, { waitUntil: 'domcontentloaded' });
-      assert(response?.ok(), `${guide.route} returned ${response?.status()}`);
-      await page.locator('.zh-guide-title', { hasText: guide.heading }).first().waitFor();
+      const ids = stageIds[guide.route.split('/').at(-1)];
+      const href = id => guide.route + originQuery + '#bow-' + id;
+      const choice = armory.getByRole('link', { name: guide.heading, exact: true });
+      await choice.click();
+      await page.getByRole('heading', { name: guide.heading, level: 2, exact: true }).waitFor();
+      const route = page.locator('.de-bow-guide');
+      const stages = route.getByRole('navigation', { name: guide.heading + ' steps', exact: true });
+      const stageLinks = stages.getByRole('link');
+      const turns = route.getByRole('navigation', { name: 'Continue the bow route', exact: true });
+      const paths = await stageLinks.evaluateAll(links => links.map(link => link.getAttribute('href')));
+      assert.deepEqual(paths, ids.map(href), guide.heading + ' has a distinct, ordered link for every stage');
+      const visitedText = [];
+      for (const [index, id] of ids.entries()) {
+        const link = stageLinks.nth(index);
+        const label = await link.getAttribute('aria-label');
+        assert.ok(label?.startsWith('Step ' + (index + 1) + ': '));
+        await link.click();
+        await route.locator(`.castle-task[data-stage="${id}"]`).waitFor();
+        const location = new URL(page.url());
+        assert.equal(location.pathname + location.search + location.hash, href(id));
+        assert.equal(await route.getAttribute('id'), 'bow-' + id, 'the hash lands on the mounted article');
+        assert.equal(await route.locator('.castle-task').count(), 1);
+        assert.equal(await stages.locator('[aria-current="step"]').count(), 1);
+        assert.equal(await link.getAttribute('aria-current'), 'step');
+        assert.equal(await route.locator('#bow-current-step').innerText(), label.slice(label.indexOf(': ') + 2));
+        if (index > 0) assert.equal(await turns.getByRole('link', { name: /^Previous:/ }).getAttribute('href'), href(ids[index - 1]));
+        if (index < ids.length - 1) assert.equal(await turns.locator('a[rel="next"]').getAttribute('href'), href(ids[index + 1]));
+        if (id === 'paintings') await route.getByRole('combobox', { name: /^Room for / }).selectOption({ label: 'Trophy Room' });
+        if (id === 'bonfires') await route.getByRole('checkbox', { name: 'Clock Tower bonfire lit' }).check();
+        if (id === 'electrify') {
+          const charged = route.getByRole('checkbox', { name: 'Clock Tower bonfire electrified' });
+          assert.equal(await charged.isChecked(), false, 'Lighting the bonfire does not electrify it');
+          await charged.check();
+          await page.reload();
+          await charged.waitFor();
+          assert.equal(await charged.isChecked(), true, 'Charged shots survive a reload');
+        }
+        visitedText.push(await route.innerText());
+        await assertNoHorizontalOverflow(page, href(id));
+      }
+      for (const required of guide.required) assert.match(visitedText.join('\n'), required, `${guide.route} is missing ${required}`);
+      assert.equal(await turns.getByRole('link', { name: /Return to quest/ }).getAttribute('href'), mainRoute + '#upgrade-bow');
+      const allBows = route.getByRole('link', { name: /All bows$/ });
+      await allBows.click();
+      await choice.click();
+      await route.locator(`.castle-task[data-stage="${ids.at(-1)}"]`).waitFor();
+      await allBows.click();
+      await armory.waitFor();
       assert.equal(errors.length, 0, `${guide.route} page errors: ${errors.join('; ')}`);
-      const text = await page.locator('.de-bow-guide').innerText();
-      for (const required of guide.required) assert.match(text, required, `${guide.route} is missing ${required}`);
-      assert.equal(await page.locator('.armory-rail [aria-current="page"]').count(), 1, `${guide.route} has one active bow`);
-      await assertNoHorizontalOverflow(page, guide.route);
       results.push({ width, route: guide.route, passed: true });
     }
+
 
     const focusedRoutes = [
       { route: '/maps/der-eisendrache/wisps', selector: '.de-wisp-page', required: [/8 Possible Wisp Objects/i, /4 hits per cycle/i, /Second Trip/i] },

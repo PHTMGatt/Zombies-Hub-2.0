@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
 import { stepLinkHref } from '../../../../shared/guide/stepLinks';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
@@ -7,6 +7,7 @@ import SafeCodeNote from '../components/SafeCodeNote';
 import TerminalMemory from '../components/TerminalMemory';
 import { TintKey, WispHits } from '../components/QuestTools';
 import { bowLobbyRule } from '../data/bowReferences';
+import { upgrades } from '../data/armory';
 import deGuideSteps from '../data/deGuideSteps';
 import useQuestRun from '../data/questRun';
 import '../styles/pages/HomeFlat.css';
@@ -36,80 +37,114 @@ const cues: Record<string, Cue> = {
 };
 const steps = deGuideSteps.map(({ id }) => ({ id, ...cues[id] }));
 const number = (index: number) => String(index + 1).padStart(2, '0');
+const places: Record<string, string> = {
+  'base-bow': 'Courtyard · Mission Control · Undercroft',
+  'upgrade-bow': 'Family Crypt · Elemental altars',
+  gear: 'Bastion · Death Ray',
+  'first-wisps': 'Teleporter · Castle grounds',
+  'past-lab-1': 'First visit · Groph’s laboratory',
+  'death-ray-safe': 'Clock Tower · Teleporter room',
+  'simon-vril': 'Clock Tower · Rocket Platform',
+  'second-wisps': 'Second visit · Groph’s laboratory',
+  'keeper-ritual': 'Family Crypt · Four ritual sites',
+  'mpd-prep': 'Undercroft · Pyramid',
+  'keeper-boss': 'Keeper arena',
+  ending: 'Undercroft · Clock Tower',
+};
+const inPlace = { inPlaceSelection: true };
 
 export default function Home() {
   const { run, toggleStep, markVisit, recordHit, undoHit, retryHunt, selectTint, selectTerminal, changeLayout, resetRun } = useQuestRun();
-  const { hash } = useLocation();
+  const { hash, search, state } = useLocation();
   const navigate = useNavigate();
+  const navigationType = useNavigationType();
   const resetDialog = useRef<HTMLDialogElement>(null);
-  useHashFocus();
+  // Preserve the step associated with the unfragmented entry when Back returns to it.
+  const entryStep = useRef(run.last);
   const anchor = hash.slice(1);
-  useEffect(() => {
-    if (steps.some(step => step.id === anchor)) markVisit(anchor);
-  }, [anchor, markVisit]);
+  const current = steps.find(step => step.id === anchor) ?? steps.find(step => step.id === entryStep.current) ?? steps[0];
+  const index = steps.indexOf(current);
+  const { id, title, goal, link } = current;
+  const previous = steps[index - 1];
+  const next = steps[index + 1];
+  const done = run.done.includes(id);
+  const target = (stepId: string) => ({ pathname: base, search, hash: '#' + stepId });
+  useHashFocus(navigationType === 'POP' || state?.questStepPicker !== true);
+  useEffect(() => { markVisit(id); }, [id, markVisit]);
 
-  function jump(id: string) {
-    if (id !== anchor) navigate('#' + id);
-    else {
-      const step = document.getElementById(id);
-      step?.scrollIntoView({ block: 'start' });
-      step?.focus({ preventScroll: true });
-    }
-  }
+  const hunt = id === 'first-wisps' || id === 'second-wisps';
+  const tool = hunt ? <WispHits visit={id === 'first-wisps' ? 'first' : 'second'} {...{run, recordHit, undoHit, retryHunt}} />
+    : id === 'past-lab-1' ? <SafeCodeNote />
+    : id === 'death-ray-safe' ? <SafeCodeNote readOnly />
+    : id === 'simon-vril' ? <TerminalMemory {...{run, selectTerminal, changeLayout}} />
+    : id === 'keeper-ritual' ? <TintKey {...{run, selectTint}} /> : null;
+  const full = { to: base + '/step-details', section: 'step-' + (index + 1) };
+  const showFull = link?.to !== full.to || link.section !== full.section;
+
   return <section className="de-home-page dq-sheet" id="quest-route" aria-labelledby="de-quest-title">
-    <header className="dq-head">
-      <h2 id="de-quest-title">Main quest</h2>
-      <div className="dq-run">
-        <span className="dq-count" role="status"><strong>{run.done.length}</strong> / 12 complete</span>
-        <select aria-label="Jump to step" value="" onChange={event => jump(event.target.value)}>
-          <option value="" disabled>Jump to step</option>
-          {(run.done.length > 0 || run.last !== steps[0].id) && <option value={run.last}>Resume · {cues[run.last].title}</option>}
-          {steps.map((step, i) => <option key={step.id} value={step.id}>{number(i)} · {step.title}</option>)}
+    <article id={id} tabIndex={-1} className="dq-current" aria-labelledby="dq-current-title">
+      <header className="dq-head">
+        <h2 id="de-quest-title">Main quest</h2>
+        <select aria-label="Jump to step" value="" onChange={event => {
+          const stepId = event.target.value;
+          if (stepId !== id) navigate(target(stepId), { state: { ...inPlace, questStepPicker: true }, preventScrollReset: true });
+        }}>
+          <option value="" disabled>All 12 steps</option>
+          {steps.map((step, i) => <option key={step.id} value={step.id}>
+            {number(i)} · {step.title}{step.id === id ? ' · current' : ''}{run.done.includes(step.id) ? ' · complete' : ''}
+          </option>)}
         </select>
+      </header>
+      <nav className="dq-turn" aria-label="Adjacent quest steps">
+        {previous && <Link rel="prev" to={target(previous.id)} state={inPlace} preventScrollReset aria-label={'Previous step: ' + previous.title}>← Previous</Link>}
+        {next && <Link rel="next" to={target(next.id)} state={inPlace} preventScrollReset><span>Next</span> {next.title} →</Link>}
+      </nav>
+      <div className="dq-brief" data-tool={Boolean(tool)}>
+        <div className="dq-instruction">
+          <div className="dq-position"><span>{number(index)} / 12</span><span>{places[id]}</span></div>
+          <h3 id="dq-current-title" aria-live="polite"><span className="dq-sr">Step {index + 1}: </span>{title}</h3>
+          <p className="dq-goal">{goal}</p>
+          {id === 'base-bow' && <p className="dq-qualification">One kill wakes a dragon. Wait for each bite before the next kill, until its head crumbles.</p>}
+          {id === 'past-lab-1' && <p className="dq-qualification">Repeating the hunt? Read Groph’s new code on this visit.</p>}
+          {id === 'keeper-ritual' && <p className="dq-qualification">The Keeper turns solid after the fourth site and returns to the pyramid.</p>}
+          {id === 'mpd-prep' && <p className="dq-qualification">Refill ammo and repair shields first. Planting the Ragnaroks starts the boss fight.</p>}
+          {id === 'upgrade-bow' && <nav className="dq-bows" aria-label="Bow upgrade guides">
+            {upgrades.map(({ path, art, guide }) => <Link key={path}
+              to={stepLinkHref({ to: base + '/bows/' + path }, id)} data-step-link="">
+              <img src={art} alt="" width="100" height="62" /><span>{guide.shortName}</span>
+            </Link>)}
+          </nav>}
+          <div className="dq-references">
+            {link && <Link className="dq-link" data-step-link={link.section ?? ''} to={stepLinkHref(link, id)}
+              aria-label={link.label + ', step ' + (index + 1) + ': ' + title}>{link.label}</Link>}
+            {showFull && <Link className="dq-link" to={stepLinkHref(full, id)} data-step-link={full.section}
+              aria-label={'Full instructions for ' + title}>Full instructions</Link>}
+          </div>
+        </div>
+        {tool && <div key={id} className="dq-tool">{tool}</div>}
+        {id === 'simon-vril' && <div className="dq-after-terminal">
+          <p><strong>Both coils glowing?</strong> Press the green Death Ray button. Take the Vril Generator from the snow beside the crashed pod.</p>
+          <p>Missed the second terminal? Replay both this round. You can collect Vril and the Keeper Stone in either order.</p>
+        </div>}
       </div>
-    </header>
-    <ol className="dq-list" aria-label="My Brother’s Keeper">
-      {steps.map(({ id, title, goal, link }, i) => {
-        const done = run.done.includes(id);
-        const hunt = id === 'first-wisps' || id === 'second-wisps';
-        const tool = hunt
-          ? <WispHits visit={id === 'first-wisps' ? 'first' : 'second'} {...{run, recordHit, undoHit, retryHunt}} />
-          : id === 'past-lab-1' ? <SafeCodeNote />
-          : id === 'death-ray-safe' ? <SafeCodeNote readOnly />
-          : id === 'simon-vril' ? <TerminalMemory {...{run, selectTerminal, changeLayout}} />
-          : id === 'keeper-ritual' ? <TintKey {...{run, selectTint}} /> : null;
-        return <li key={id} id={id} tabIndex={-1} className="dq-step" data-done={done} data-tool={Boolean(tool)}
-          onFocusCapture={event => { if (event.target !== event.currentTarget) markVisit(id); }}>
-          <div className="dq-folio">
-            <a href={'#' + id} aria-label={'Jump to step ' + (i + 1)}>{number(i)}</a>
-            <label title={'Step ' + (i + 1) + ' complete'}>
-              <input type="checkbox" checked={done} aria-label={'Step ' + (i + 1) + ' complete'} onChange={() => toggleStep(id)} />
-            </label>
-          </div>
-          <div className="dq-copy">
-            <h3><span className="dq-sr">Step {i + 1}: </span>{title}</h3>
-            <p>{goal}</p>
-            {link && <Link to={stepLinkHref(link, id)} className="dq-link" data-step-link={link.section ?? ''}
-              aria-label={link.label + ', step ' + (i + 1) + ': ' + title}>{link.label}<span aria-hidden="true"> ↗</span></Link>}
-          </div>
-          {tool && <div className="dq-tool">{tool}</div>}
-          {id === 'simon-vril' && <div className="dq-terminal-outcome">
-            <p><strong>Both coils glowing?</strong> Press the green Death Ray button. Take the Vril Generator from the snow beside the crashed pod.</p>
-            <p>Missed the second terminal? Replay both this round. You can collect Vril and the Keeper Stone in either order.</p>
-          </div>}
-        </li>;
-      })}
-    </ol>
+      <div className="dq-progress">
+        <label><input type="checkbox" checked={done} onChange={() => toggleStep(id)}
+          aria-label={'Step ' + (index + 1) + ' complete'} />Step complete</label>
+        <span className="dq-count" role="status">{run.done.length} / 12 complete</span>
+      </div>
+    </article>
     <footer className="dq-foot">
-      <CompleteEasterEgg mapId="der-eisendrache" />
+      <Link to="/side-easter-eggs/de">Der side Easter eggs</Link>
+      {id === 'ending' && <CompleteEasterEgg mapId="der-eisendrache" />}
       <button type="button" onClick={() => resetDialog.current?.showModal()}>New run</button>
     </footer>
     <dialog className="dq-reset" ref={resetDialog} aria-labelledby="dq-reset-title">
       <h3 id="dq-reset-title">Start a new run?</h3>
-      <p>Clear this run’s steps, bow notes and lookups, Wisp hits, safe code, terminal layouts and ritual tint. Earned achievements stay saved.</p>
+      <p>Clear this run’s steps, bow notes and lookups, Ragnarok parts, Wisp hits, safe code, terminal layouts and ritual tint. Earned achievements stay saved.</p>
       <form method="dialog"><button autoFocus>Keep this run</button><button onClick={() => {
         resetRun();
-        navigate('#' + steps[0].id, { replace: true });
+        entryStep.current = steps[0].id;
+        navigate(target(steps[0].id), { replace: true });
       }}>Start new run</button></form>
     </dialog>
   </section>;

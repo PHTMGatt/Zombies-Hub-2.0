@@ -12,6 +12,7 @@ const CHANGE = 'zh-de-companion-run-change';
 const steps = deGuideSteps.map(step => step.id);
 const objects = wispLocations.map(spot => spot.id);
 export const terminalSites = { tower: 'Clock Tower', rocket: 'Rocket Platform' };
+export const ragnarokParts = ['Panzer', 'Death Ray', 'Rocket Test'];
 const symbolIds = symbols.map(mark => mark.id);
 export const keeperTints = stepDetails.find(step => step.id === 'keeper-ritual')
   .refs.find(ref => ref.label === 'Screen tint → bow').items;
@@ -44,6 +45,8 @@ function readRun() {
     ...saved,
     last: steps.includes(saved.last) ? saved.last : steps[0],
     done: Array.isArray(saved.done) ? uniqueKnown(saved.done, steps) : legacyDone(saved, first),
+    ragnarokParts: saved.ragnarokParts === undefined && Array.isArray(saved.flags) && saved.flags.includes('Ragnaroks ready')
+      ? [...ragnarokParts] : uniqueKnown(saved.ragnarokParts, ragnarokParts),
     first, second: uniqueKnown(saved.second, objects).slice(0, 4),
     tint: keeperTints.some(tint => tint.k === saved.tint) ? saved.tint : '',
     terminalSite: saved.terminalSite === 'rocket' ? 'rocket' : 'tower',
@@ -70,6 +73,15 @@ function toggleStep(id) {
 
 function markVisit(id) {
   if (steps.includes(id)) update(run => run.last === id ? run : { ...run, last: id });
+}
+
+function setRagnarokPart(part, collected) {
+  if (!ragnarokParts.includes(part)) return;
+  update(run => {
+    if (run.ragnarokParts.includes(part) === collected) return run;
+    const parts = collected ? [...run.ragnarokParts, part] : run.ragnarokParts.filter(item => item !== part);
+    return { ...run, ragnarokParts: parts };
+  });
 }
 
 function changeHunt(visit, change) {
@@ -147,5 +159,5 @@ export default function useQuestRun() {
       window.removeEventListener(PROGRESS_RESET_EVENT, reset);
     };
   }, []);
-  return { run, toggleStep, markVisit, recordHit, undoHit, retryHunt, selectTint, selectTerminal, changeLayout, resetRun };
+  return { run, toggleStep, markVisit, setRagnarokPart, recordHit, undoHit, retryHunt, selectTint, selectTerminal, changeLayout, resetRun };
 }

@@ -37,6 +37,7 @@ try {
       await page.goto(`${base}${route}`, { waitUntil: 'networkidle' });
       const picks = page.locator('[data-step-tabs] [role="tab"]');
       const rendered = [];
+      let expectedTitles = steps.map(step => step.title);
       let guideText = '';
       if (guide === 'revelations') {
         for (const [index, step] of steps.entries()) {
@@ -50,6 +51,42 @@ try {
           assert.deepEqual(expected.filter(fact => !text.includes(fact)), [],
             `#${step.id}: goal, actions and warnings are readable in the Main Guide`);
           guideText += ' ' + text;
+        }
+      } else if (guide === 'der-eisendrache') {
+        // Der's working titles and mid-round instructions are shorter than its step-detail titles.
+        const stages = [
+          ['base-bow', 'Wrath of the Ancients', /three dragons.*Family Crypt/i],
+          ['upgrade-bow', 'Upgrade the bow', /ranked games.*one upgraded bow per player.*unranked games.*all four/i],
+          ['gear', 'Prime the Death Ray', /activate the Death Ray once.*Ragnarok DG-4 for each player/i],
+          ['first-wisps', 'First wisp cycle', /uncharged base-bow shots.*six prongs.*four sparks.*upgraded bow.*purple teleporter/i],
+          ['past-lab-1', 'Past lab · Groph’s code', /blue canister.*small fuses.*safe symbols from top to bottom/i],
+          ['death-ray-safe', 'Death Ray · open the safe', /Protect.*enter the code at Clock Tower.*key card.*both coils.*Destroy/i],
+          ['simon-vril', 'Simon Says terminals', /Death Ray to Destroy.*top symbol.*lower screen.*console shuts down/i],
+          ['second-wisps', 'Second wisp cycle · Keeper Stone', /next-round growl.*four sparks.*teleport together.*key card.*stone/i],
+          ['keeper-ritual', 'Charge the Keeper circles', /Vril beneath the crypt knight.*bow matching the screen tint.*stone at Double Tap/i],
+          ['mpd-prep', 'Enter the MPD', /canister.*empty MPD corner.*Ragnaroks together on separate tiles/i],
+          ['keeper-boss', 'Break the Keeper’s shield', /Ragnarok in the ground orb.*open chest.*recharge on Panzers.*three damage phases/i],
+          ['ending', 'Deliver the Summoning Key', /blue MPD interface twice.*key to the Clock Tower terminal/i],
+        ];
+        expectedTitles = stages.map(([, title]) => title);
+        const jump = page.getByRole('combobox', { name: 'Jump to step', exact: true });
+        assert.deepEqual(await jump.locator('option:not([disabled])').evaluateAll(options => options.map(option =>
+          [option.value, option.textContent.trim().replace(/(?: · (?:current|complete))+$/, '')])),
+          stages.map(([id, title], i) => [id, String(i + 1).padStart(2, '0') + ' · ' + title]),
+          'Der offers all twelve named destinations in quest order');
+        await page.goto(base + route + '#' + stages[0][0]);
+        for (const [i, [id, title, instruction]] of stages.entries()) {
+          if (i) await jump.selectOption(id);
+          await page.waitForURL(url => url.hash === '#' + id);
+          const step = page.locator('main article#' + id);
+          const heading = step.getByRole('heading', { name: 'Step ' + (i + 1) + ': ' + title, exact: true });
+          await heading.waitFor({ state: 'visible' });
+          const goal = step.locator('.dq-goal');
+          assert(await goal.isVisible(), id + ' shows its task');
+          assert.match(await goal.innerText(), instruction, id + ' includes its gameplay instruction');
+          assert(await step.getByRole('checkbox', { name: 'Step ' + (i + 1) + ' complete', exact: true }).isVisible());
+          rendered.push({ id: await step.getAttribute('id'), title: (await heading.textContent()).replace(/^Step \d+:\s*/, '') });
+          guideText += ' ' + (await step.innerText()).replace(/\s+/g, ' ');
         }
       } else if (guide === 'kino-side') {
         for (const step of steps) {
@@ -76,7 +113,7 @@ try {
         guideText = await readText();
       }
       assert.deepEqual(rendered.map((item) => item.id), steps.map((step) => step.id), `${route}: every step renders in data order with its anchor`);
-      assert.deepEqual(rendered.map((item) => item.title), steps.map((step) => step.title), `${route}: step titles match the guide data`);
+      assert.deepEqual(rendered.map((item) => item.title), expectedTitles, `${route}: step titles match the guide's sequence`);
 
       // A flat guide shows only number, title and one line; its tasks moved to the tabs (content smoke checks them).
       const flat = await page.locator('.flat-guide').count() > 0;

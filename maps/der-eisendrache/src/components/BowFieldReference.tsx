@@ -5,7 +5,7 @@ import { bonfires, dragons, firePaths, paintingRooms, paintings, skulls } from '
 import '../styles/components/BowFieldReference.css';
 
 type Bow = 'base' | 'storm' | 'fire' | 'wolf' | 'void';
-type Mode = 'hearth';
+type Mode = 'hearth' | 'charged';
 const noteChanged = 'zh-de-bow-note-change';
 
 // Two references can share a value on the same route (the circle and its hearth).
@@ -53,14 +53,15 @@ type ChoicesProps = {
   selected: number;
   onSelect: (index: number) => void;
   marked?: boolean[];
+  markedLabel?: string;
 };
 
-function Choices({ label, options, selected, onSelect, marked }: ChoicesProps) {
+function Choices({ label, options, selected, onSelect, marked, markedLabel = 'collected' }: ChoicesProps) {
   return (
     <div className="bow-field__choices" role="group" aria-label={label}>
       {options.map((option, index) => (
         <button key={option} type="button" aria-pressed={selected === index} onClick={() => onSelect(index)}>
-          {option}{marked?.[index] && <span aria-label="collected"> ✓</span>}
+          {option}{marked?.[index] && <span aria-label={markedLabel}> ✓</span>}
         </button>
       ))}
     </div>
@@ -94,19 +95,29 @@ function Dragons({ dragonIndex }: { dragonIndex?: number }) {
   );
 }
 
-function Storm() {
+function Storm({ mode }: { mode?: Mode }) {
   const [i, select] = useLookup('storm', bonfires.length);
+  const charged = mode === 'charged';
+  const result = charged ? 'electrified' : 'lit';
+  const [marks, mark] = useMarks(charged ? 'zh-de-storm-charged' : 'zh-de-storm-lit', bonfires.length);
   const shot = bonfires[i];
   return (
     <div className="bow-field">
-      <Choices label="Shooting position" options={bonfires.map(spot => spot.post)} selected={i} onSelect={select} />
+      <Choices label="Shooting position" options={bonfires.map(spot => spot.post)} selected={i} onSelect={select}
+        marked={marks} markedLabel={result} />
       <div className="bow-field__view">
         <ZoomImage src={shot.image} alt={shot.target + ' circled from ' + shot.post} width={920} height={shot.height} />
         <div className="bow-field__clue">
           <strong>{shot.target}</strong>
           <p>{shot.line}</p>
-          <p><b>Urn</b> {shot.urn}</p>
+          {mode === 'charged' && <p><b>Charge here</b> {shot.urn}</p>}
         </div>
+        <label className="bow-field__mark bow-field__fire-mark">
+          <input type="checkbox" checked={marks[i]} aria-label={shot.post + ' bonfire ' + result}
+            onChange={event => mark(i, event.target.checked)} />
+          {charged ? 'Lightning around the fire' : 'Fire lit'}
+          <span className="bow-field__tally" role="status">{marks.filter(Boolean).length}/3 {result}</span>
+        </label>
       </div>
     </div>
   );
@@ -123,6 +134,7 @@ function Fire({ mode }: { mode?: Mode }) {
         <ZoomImage src={hearth ? path.hearth : path.ring} alt={hearth ? path.fireplace : path.circle} width={920} height={540} />
         <div className="bow-field__clue">
           <strong>{hearth ? path.fireplace : 'Launch from the ' + path.sphere}</strong>
+          {!hearth && path.alternateSphere && <p>Also reachable from the {path.alternateSphere}.</p>}
           <p>{hearth ? 'Use the fireplace that matches the Clock Tower symbol.' : 'Shoot the floor ring during the flight.'}</p>
         </div>
       </div>
@@ -149,6 +161,7 @@ function Wolf() {
             onClick={() => select(slot)}>
             <img src={painting.image} alt="" width={slot === 3 ? 300 : slot === 2 ? 217 : 232} height={slot === 3 ? 300 : 375} />
             <span><b>{slot + 1}</b> {painting.title}</span>
+            {rooms[slot] && <small>{rooms[slot]}</small>}
           </button>
         ))}
       </div>

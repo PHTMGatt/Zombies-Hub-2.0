@@ -33,7 +33,7 @@ export function saveGlyph(crest, clue) {
 
 export function clearBowRun() {
   ['zh-de-last-bow', 'zh-de-void-name', 'zh-de-dragons-fed', 'zh-de-void-skulls',
-    'zh-de-wolf-painting-rooms'].forEach(remove);
+    'zh-de-wolf-painting-rooms', 'zh-de-storm-lit', 'zh-de-storm-charged'].forEach(remove);
   for (const bow of elements) {
     remove('zh-de-bow-place-' + bow);
     remove('zh-de-bow-lookup-' + bow);
