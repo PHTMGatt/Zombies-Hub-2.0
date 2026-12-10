@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { read, remove, write } from '../../../../shared/storage';
 import { PROGRESS_RESET_EVENT } from '../../../../shared/achievements/achievements';
 
@@ -46,7 +46,16 @@ function Mark({ symbol }) {
     strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{symbol.mark}</svg>;
 }
 
-export default function SafeCodeNote() {
+// Keep an already visible control in place. On a short screen, reveal a choice
+// only when the player would otherwise be typing into an off-screen picker.
+function focusControl(node) {
+  if (!node) return;
+  node.focus({ preventScroll: true });
+  const rect = node.getBoundingClientRect();
+  if (rect.bottom > window.innerHeight || rect.top < 0) node.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+}
+
+export default function SafeCodeNote({ readOnly = false } = {}) {
   const [slots, setSlots] = useState(loadSlots);
   const [editing, setEditing] = useState(null);
   const slotRefs = useRef([]);
@@ -74,9 +83,15 @@ export default function SafeCodeNote() {
     };
   }, []);
 
+  useLayoutEffect(() => {
+    if (editing === null) return;
+    const selected = choiceRefs.current.find(node => node?.getAttribute('aria-pressed') === 'true');
+    focusControl(selected ?? choiceRefs.current[0]);
+  }, [editing]);
+
   function close(position = editing) {
     setEditing(null);
-    slotRefs.current[position]?.focus();
+    focusControl(slotRefs.current[position]);
   }
 
   function choose(value) {
@@ -92,10 +107,23 @@ export default function SafeCodeNote() {
       ArrowLeft: (index + last) % symbols.length, Home: 0, End: last }[event.key];
     if (next === undefined) return;
     event.preventDefault();
-    choiceRefs.current[next]?.focus();
+    focusControl(choiceRefs.current[next]);
   }
 
   const current = editing === null ? null : symbolFor(slots[editing]);
+  if (readOnly) return <div className="dq-code">
+    <span>Clock Tower entry</span>
+    <ol aria-label="Clock Tower code">
+      {slots.map((value, index) => {
+        const symbol = symbolFor(value);
+        const name = symbol?.name ?? (value || 'Empty');
+        return <li key={positions[index]} aria-label={positions[index] + ': ' + name}>
+          <small>{positions[index]}</small>
+          {symbol ? <Mark symbol={symbol} /> : <span title={name}>{value || '—'}</span>}
+        </li>;
+      })}
+    </ol>
+  </div>;
   return (
     <div className="de-safe-note" role="group" aria-labelledby={id + '-title'}
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setEditing(null); }}
@@ -122,11 +150,11 @@ export default function SafeCodeNote() {
           </li>;
         })}
       </ol>
-      <div id={id + '-choices'} hidden={editing === null}>
+      <div className="de-safe-note__choices" id={id + '-choices'} hidden={editing === null}>
         {editing !== null && <div key={editing} className="de-safe-picker" role="group" aria-label={positions[editing] + ' symbol choices'}>
           {symbols.map((symbol, index) => <button key={symbol.id} type="button" className="de-safe-choice"
             ref={node => { choiceRefs.current[index] = node; }} aria-pressed={symbol === current}
-            autoFocus={symbol === (current ?? symbols[0])} onKeyDown={event => moveChoice(event, index)}
+            onKeyDown={event => moveChoice(event, index)}
             onClick={() => choose({ symbol: symbol.id })}><Mark symbol={symbol} />{symbol.name}</button>)}
           <button type="button" className="de-safe-note__clear" disabled={!slots[editing]}
             onClick={() => choose(null)}>Clear {positions[editing].toLowerCase()} slot</button>
