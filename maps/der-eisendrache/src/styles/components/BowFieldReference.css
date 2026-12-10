@@ -85,3 +85,8 @@
   .bow-painting-book__entry strong { font-size: 1rem; }
   .bow-painting-book select { grid-column: 2; border-top: 0; }
 }
+
+@media (max-width: 360px) {
+  .bow-painting-book li { grid-template-columns: 54px minmax(0, 1fr); gap: .55rem; }
+  .bow-painting-book select { grid-column: 1 / -1; }
+}

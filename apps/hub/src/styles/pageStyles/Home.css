@@ -171,6 +171,11 @@
   text-transform: uppercase;
 }
 
+/* Keep the section label and title visible when opening the Featured link. */
+#featured-routes-title {
+  scroll-margin-block-start: calc(var(--hub-pin-height) + 2rem);
+}
+
 .home-featured {
   margin-top: 4.25rem;
 }
