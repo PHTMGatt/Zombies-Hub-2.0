@@ -172,6 +172,22 @@ try {
         if (index < ids.length - 1) assert.equal(await turns.locator('a[rel="next"]').getAttribute('href'), href(ids[index + 1]));
         if (id === 'paintings') await route.getByRole('combobox', { name: /^Room for / }).selectOption({ label: 'Trophy Room' });
         if (id === 'bonfires') await route.getByRole('checkbox', { name: 'Clock Tower bonfire lit' }).check();
+        if (id === 'airborne-rings') {
+          await route.getByRole('button', { name: 'Double Tap', exact: true }).click();
+          await route.getByRole('checkbox', { name: 'Double Tap ring lit' }).check();
+        }
+        if (id === 'feed-rings') await route.getByRole('checkbox', { name: 'Double Tap ring filled' }).check();
+        if (id === 'fireplace') {
+          assert.equal(await route.locator('input[type=radio]:checked').count(), 0, 'Looking up a launch never identifies the active fireplace');
+          await route.getByRole('radio', { name: 'Clock Tower is still burning' }).check();
+        }
+        if (id === 'mounds') {
+          await page.reload();
+          const observedRing = route.getByRole('radio', { name: 'Clock Tower is still burning' });
+          await observedRing.waitFor();
+          assert(await observedRing.isChecked(), 'The observed ring survives moving stages and reloading');
+          await route.getByRole('button', { name: /^See fireplace: Supply Room/ }).waitFor();
+        }
         if (id === 'electrify') {
           const charged = route.getByRole('checkbox', { name: 'Clock Tower bonfire electrified' });
           assert.equal(await charged.isChecked(), false, 'Lighting the bonfire does not electrify it');

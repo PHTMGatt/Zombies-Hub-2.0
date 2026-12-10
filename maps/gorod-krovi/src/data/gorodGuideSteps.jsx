@@ -64,13 +64,13 @@ const gorodGuideSteps = [
   {
     id: 'dragon-boss',
     title: 'Kill the dragon',
-    goal: 'Hit each weak point Nikolai exposes as the dragon lands, with the Ray Gun Mark 3.',
+    goal: 'Wait for Nikolai’s harpoon at each landing. Shoot the glowing wound on the right wing, then the belly, then the neck.',
     links: [{ to: `${BASE}/boss`, section: 'dragon-phase', label: 'Boss Fight' }, { to: DETAILS, section: 'step-10', label: 'Step details' }],
   },
   {
     id: 'nikolai',
     title: 'Defeat Nikolai',
-    goal: 'In Plain Sight, break the mech weak points, then finish the center.',
+    goal: 'Break the two yellow torso lights and both shoulder cores. The shoulders open during R.A.P.S. deployment. Finish the exposed center core.',
     links: [{ to: `${BASE}/boss`, section: 'nikolai-phase', label: 'Boss Fight' }, { to: DETAILS, section: 'step-11', label: 'Step details' }],
   },
 ];

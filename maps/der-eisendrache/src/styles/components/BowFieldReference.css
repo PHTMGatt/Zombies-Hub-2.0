@@ -25,6 +25,24 @@
 .bow-field input[type=checkbox] { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--bow-accent); }
 .bow-field__tally { margin-left: auto; color: var(--bow-muted); font-size: .87rem; font-variant-numeric: tabular-nums; }
 .bow-field__dragons small { display: block; }
+.bow-hearth fieldset, .bow-souls { border: 0; min-width: 0; margin: 0; padding: 0; }
+.bow-hearth legend, .bow-souls legend { padding: 0 0 .45rem; color: var(--bow-accent); font-weight: 650; }
+.bow-hearth label, .bow-souls label {
+  display: grid; align-items: center; gap: .6rem; min-height: 48px; margin: 0;
+  border-top: 1px solid var(--bow-line); cursor: pointer;
+}
+.bow-hearth label { grid-template-columns: 1.1rem minmax(0,.85fr) auto minmax(0,1fr); }
+.bow-hearth label strong { font-weight: 600; }
+.bow-hearth label:has(:checked) { color: var(--bow-accent); }
+.bow-hearth label span[aria-hidden] { color: var(--bow-muted); }
+.bow-hearth input, .bow-souls input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--bow-accent); }
+.bow-hearth__result { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 .75rem; min-height: 5rem; padding: .35rem 0; border-top: 1px solid var(--bow-line); color: var(--bow-muted); }
+.bow-hearth__result .zoom-image { margin: 0; }
+.bow-hearth__result .zoom-image__text { min-height: 44px; padding: 0; border: 0; color: var(--bow-accent); background: none; font: inherit; text-decoration: underline; cursor: zoom-in; }
+.bow-souls label { grid-template-columns: 1.1rem 1fr; }
+.bow-souls legend span { margin-left: .5rem; color: var(--bow-muted); font-variant-numeric: tabular-nums; }
+.bow-field__lineup summary, .bow-field__lineup a { align-content: center; min-height: 44px; color: var(--bow-accent); cursor: pointer; }
+.bow-field__lineup a { display: inline-block; }
 .bow-field__paintings { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .35rem; }
 .bow-field__paintings button { display: flex; flex-direction: column; align-items: stretch; padding: 0 0 .4rem; text-align: left; }
 .bow-field__paintings img { width: 100%; height: clamp(93px, 12vw, 152px); object-fit: contain; background: #171f21; }

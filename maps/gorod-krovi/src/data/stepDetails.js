@@ -155,7 +155,7 @@ const gorodGuideSteps = [
     goal: 'Take the Power Core, send it to Nikolai with the Gauntlet Whelp at spawn, then enter the boss route.',
     refs: [
       { type: 'sequence', items: ['Take the Power Core', 'Gauntlet Whelp at spawn', 'Back to S.O.P.H.I.A.', 'Enter the boss route'] },
-      { type: 'chips', label: 'Bring', items: ['Strong perks', 'PaP Ray Gun Mark 3', 'Fresh shield', 'In Plain Sight'] },
+      { type: 'chips', label: 'Suggested loadout', items: ['Strong perks', 'PaP Ray Gun Mark 3', 'Fresh shield', 'In Plain Sight'] },
       { type: 'facts', items: [{ k: 'Entry', v: 'Floor grate opens at S.O.P.H.I.A. · everyone stands on it · press the button in the pillar ring' }] },
       // 2026-12-07, docs/sources/gorod-krovi.md (Missing from the guide)
       { type: 'facts', items: [
@@ -168,10 +168,10 @@ const gorodGuideSteps = [
   {
     id: 'dragon-boss',
     title: 'Kill the dragon',
-    goal: 'Hit each weak point Nikolai exposes as the dragon lands, with the Ray Gun Mark 3.',
+    goal: 'Wait for Nikolai’s harpoon at each landing. Shoot the glowing wound on the right wing, then the belly, then the neck.',
     critical: [shieldTip],
     refs: [
-      { type: 'sequence', label: 'Repeat each landing', items: ['Dragon lands', 'Nikolai exposes a weak point', 'Ray Gun Mark 3 on the wound'] },
+      { type: 'sequence', label: 'Repeat each landing', items: ['Dragon lands', 'Nikolai exposes a weak point', 'Shoot the glowing wound'] },
       { type: 'sequence', label: 'Weak-point order', items: ['Right wing', 'Belly', 'Neck'] },
       { type: 'facts', items: [{ k: 'Fire breath', v: 'Stay at the edges or in the trenches' }] },
     ],
@@ -180,9 +180,9 @@ const gorodGuideSteps = [
   {
     id: 'nikolai',
     title: 'Defeat Nikolai',
-    goal: 'In Plain Sight, break the mech weak points, then finish the center.',
+    goal: 'Break the two yellow torso lights and both shoulder cores. The shoulders open during R.A.P.S. deployment. Finish the exposed center core.',
     refs: [
-      { type: 'sequence', items: ['In Plain Sight', 'Lit sections + upper left / right', 'Center opens', 'Finish it'] },
+      { type: 'sequence', items: ['Destroy all four outer targets', 'Center opens', 'Finish it'] },
       { type: 'chips', label: 'Targets before the center', items: ['2 torso lights', '2 shoulder cores'] },
       // 2026-12-07, docs/sources/gorod-krovi.md (Missing from the guide)
       { type: 'facts', items: [{ k: 'Shoulder cores', v: 'Only open while he deploys R.A.P.S.' }] },

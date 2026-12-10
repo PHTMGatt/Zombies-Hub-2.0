@@ -22,3 +22,11 @@ test('matching a knight preserves its spoken position and previously typed clue'
   }
   assert.equal(read(key, null), null);
 });
+
+test('starting a new Der run clears ring observations and every bow pickup', () => {
+  const keys = ['zh-de-bow-lookup-fire', 'zh-de-fire-ring-progress', 'zh-de-fire-burning-ring',
+    ...['base', 'storm', 'fire', 'wolf', 'void'].map(bow => 'zh-de-bow-claimed-' + bow)];
+  for (const key of keys) write(key, true);
+  clearBowRun();
+  for (const key of keys) assert.equal(read(key, null), null, key);
+});

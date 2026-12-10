@@ -40,10 +40,10 @@ export const fireBow = {
     // Fireplace Mapping
     { time: "01:28", label: "Death Ray Circle → Church Fireplace" },
     { time: "01:30", label: "Clock Tower Circle → Supply Room fireplace (near Wunderfizz)" },
-    { time: "01:34", label: "Double Tap Circle → Inside Samantha's Room Fireplace" },
+    { time: "01:34", label: "Double Tap circle → fireplace by Samantha’s room" },
 
     // Shot Tips
-    { time: "01:37", label: "You have 4–5 shots max to reach fireplace" },
+    { time: "01:37", label: "Reach the fireplace in four shots or fewer" },
     { time: "01:39", label: "Missed shots drop energy on the ground" },
     { time: "01:48", label: "Land shot inside fireplace, then interact" },
 

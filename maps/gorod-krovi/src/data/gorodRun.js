@@ -78,7 +78,7 @@ export const gorodRun = [
   },
   {
     title: 'Kill the Dragon',
-    summary: 'In the first boss phase, let Nikolai expose each dragon weak point as it lands, then damage the wounded areas with the Ray Gun Mark 3.',
+    summary: 'Fire into the glowing wound that Nikolai’s harpoon exposes. A Pack-a-Punched Ray Gun Mark 3 works well if you have one.',
     details: [
       'Use the shield to protect yourself from the dragon’s fire.',
       'Repeat the weak-point cycle across the dragon’s landing positions until the dragon dies.',
@@ -86,7 +86,7 @@ export const gorodRun = [
   },
   {
     title: 'Defeat Nikolai',
-    summary: 'Trigger In Plain Sight, destroy Nikolai’s exposed mech weak points with the Ray Gun Mark 3, then finish the center once it opens.',
+    summary: 'Take cover from the minigun and move when the screen edge glows to avoid his harpoons. In Plain Sight can give you time to line up the exposed targets.',
     details: [
       'Focus the lit mech sections and upper left/right weak points first.',
       'Once those are destroyed, the middle opens for the finishing damage.',
@@ -182,7 +182,7 @@ export const gorodChallenges = [
 export const gorodBossPhases = [
   {
     title: 'Dragon Phase',
-    summary: 'Activate the arena and survive until Nikolai fires on the dragon. When a wounded weak point opens, focus the Ray Gun Mark 3 on that exposed area.',
+    summary: 'Press the button in the pillar ring to start. Wait for Nikolai’s harpoon, then shoot the glowing wound.',
     details: [
       'Keep the shield between you and incoming dragon fire when repositioning.',
       'Repeat the exposed-weak-point cycle as the dragon lands at its different positions.',
@@ -191,7 +191,7 @@ export const gorodBossPhases = [
   },
   {
     title: 'Nikolai Phase',
-    summary: 'Use In Plain Sight as the phase begins, destroy the exposed mech weak points, then shoot the center when it opens.',
+    summary: 'Break both yellow torso lights and both shoulder cores, then shoot the center when it opens.',
     details: [
       'Focus the lit mech sections and the upper left/right weak points first.',
       'Once those are destroyed, the middle opens for the finishing damage.',

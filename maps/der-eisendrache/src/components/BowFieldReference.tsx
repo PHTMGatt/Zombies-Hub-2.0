@@ -1,45 +1,19 @@
-import React, { useEffect, useReducer } from 'react';
+import React from 'react';
 import ZoomImage from '../../../../shared/ui/ZoomImage';
-import { read, write } from '../../../../shared/storage';
+import useBowNote from '../data/useBowNote';
 import { bonfires, dragons, firePaths, paintingRooms, paintings, skulls } from '../data/ritualScenes';
 import '../styles/components/BowFieldReference.css';
 
 type Bow = 'base' | 'storm' | 'fire' | 'wolf' | 'void';
-type Mode = 'hearth' | 'charged';
-const noteChanged = 'zh-de-bow-note-change';
-
-// Two references can share a value on the same route (the circle and its hearth).
-function useNote(key: string) {
-  const [, refresh] = useReducer((revision: number) => revision + 1, 0);
-  useEffect(() => {
-    const local = (event: Event) => {
-      if ((event as CustomEvent<string>).detail === key) refresh();
-    };
-    const external = (event: StorageEvent) => {
-      if (event.key === key || event.key === null) refresh();
-    };
-    window.addEventListener(noteChanged, local);
-    window.addEventListener('storage', external);
-    return () => {
-      window.removeEventListener(noteChanged, local);
-      window.removeEventListener('storage', external);
-    };
-  }, [key]);
-  const save = (value: unknown) => {
-    write(key, value);
-    window.dispatchEvent(new CustomEvent(noteChanged, { detail: key }));
-  };
-  return [read(key, null), save] as const;
-}
-
+type Mode = 'hearth' | 'souls' | 'charged' | 'claim';
 function useLookup(bow: Bow, size: number) {
-  const [stored, save] = useNote('zh-de-bow-lookup-' + bow);
+  const [stored, save] = useBowNote('zh-de-bow-lookup-' + bow);
   const index = Number.isInteger(stored) && stored >= 0 && stored < size ? stored : 0;
   return [index as number, save] as const;
 }
 
 function useMarks(key: string, size: number) {
-  const [stored, save] = useNote(key);
+  const [stored, save] = useBowNote(key);
   const marks = Array.from({ length: size }, (_, i) => Array.isArray(stored) && stored[i] === true);
   const mark = (index: number, checked: boolean) => {
     save(marks.map((previous, i) => i === index ? checked : previous));
@@ -123,28 +97,95 @@ function Storm({ mode }: { mode?: Mode }) {
   );
 }
 
-function Fire({ mode }: { mode?: Mode }) {
-  const [i, select] = useLookup('fire', firePaths.length);
-  const path = firePaths[i];
-  const hearth = mode === 'hearth';
+const circleNames = firePaths.map(path => path.circle.replace(' circle', ''));
+
+function FireHearth() {
+  const [recorded, record] = useBowNote('zh-de-fire-burning-ring');
+  const selected = firePaths.find(path => path.circle === recorded);
   return (
-    <div className="bow-field">
-      <Choices label="Ritual circle" options={firePaths.map(spot => spot.circle.replace(' circle', ''))} selected={i} onSelect={select} />
-      <div className="bow-field__view">
-        <ZoomImage src={hearth ? path.hearth : path.ring} alt={hearth ? path.fireplace : path.circle} width={920} height={540} />
-        <div className="bow-field__clue">
-          <strong>{hearth ? path.fireplace : 'Launch from the ' + path.sphere}</strong>
-          {!hearth && path.alternateSphere && <p>Also reachable from the {path.alternateSphere}.</p>}
-          <p>{hearth ? 'Use the fireplace that matches the Clock Tower symbol.' : 'Shoot the floor ring during the flight.'}</p>
-        </div>
+    <div className="bow-hearth">
+      <fieldset>
+        <legend>Which ring is still burning?</legend>
+        {firePaths.map((path, i) => (
+          <label key={path.circle}>
+            <input type="radio" name="burning-ring" checked={selected === path}
+              onChange={() => record(path.circle)} aria-label={circleNames[i] + ' is still burning'} />
+            <span>{circleNames[i]}</span><span aria-hidden="true">→</span><strong>{path.room}</strong>
+          </label>
+        ))}
+      </fieldset>
+      <div className="bow-hearth__result" aria-live="polite">
+        {selected ? <>
+          <span>{selected.landmark}</span>
+          <ZoomImage key={selected.circle} src={selected.hearth} alt={selected.fireplace} triggerLabel="See fireplace" />
+        </> : <span>Choose the lit ring to save this run’s route.</span>}
       </div>
     </div>
   );
 }
 
+function FireRings({ feeding }: { feeding: boolean }) {
+  const [i, select] = useLookup('fire', firePaths.length);
+  const [stored, save] = useBowNote('zh-de-fire-ring-progress');
+  // A filled ring has also been hit in flight. Players can start recording at either step.
+  const phases = firePaths.map((_, slot) => {
+    const value = Array.isArray(stored) ? stored[slot] : 0;
+    return value === 1 || value === 2 ? value : 0;
+  });
+  const setPhase = (slot: number, value: number) => save(phases.map((previous, j) => j === slot ? value : previous));
+  if (feeding) return (
+    <fieldset className="bow-souls">
+      <legend>Rings filled <span>{phases.filter(phase => phase === 2).length} / 3</span></legend>
+      {circleNames.map((place, slot) => <label key={place}>
+        <input type="checkbox" aria-label={place + ' ring filled'} checked={phases[slot] === 2}
+          onChange={e => setPhase(slot, e.target.checked ? 2 : 1)} />
+        {place}
+      </label>)}
+    </fieldset>
+  );
+  const path = firePaths[i];
+  return (
+    <div className="bow-field">
+      <Choices label="Ritual circle" options={circleNames} selected={i} onSelect={select}
+        marked={phases.map(phase => phase > 0)} markedLabel="lit" />
+      <div className="bow-field__view">
+        <ZoomImage src={path.ring} alt={path.circle} width={920} height={540} />
+        <div className="bow-field__clue">
+          <strong>{'Launch from the ' + path.sphere}</strong>
+          <p>{path.launchTip}</p>
+          {path.alternateSphere && <p>Also reachable from the {path.alternateSphere}.</p>}
+          {path.lineup && <details className="bow-field__lineup" key={path.circle}>
+            <summary>From above Double Tap</summary>
+            <p>{path.lineup.cue}</p>
+            <a href={'https://www.codzombiesguides.com/content/der-eisendrache/de-fire-bow-' + path.lineup.photo + '-circle-lineup.webp'}
+              target="_blank" rel="noreferrer" aria-label={'See ' + circleNames[i] + ' aiming photo (opens in a new tab)'}>See aiming photo ↗</a>
+          </details>}
+        </div>
+        <label className="bow-field__mark bow-field__fire-mark">
+          <input type="checkbox" aria-label={circleNames[i] + ' ring lit'} checked={phases[i] > 0}
+            onChange={e => setPhase(i, e.target.checked ? 1 : 0)} />
+          Ring burning <span className="bow-field__tally" role="status">{phases.filter(phase => phase > 0).length}/3 lit</span>
+        </label>
+      </div>
+    </div>
+  );
+}
+
+function Fire({ mode }: { mode?: Mode }) {
+  return mode === 'hearth' ? <FireHearth /> : <FireRings feeding={mode === 'souls'} />;
+}
+
+function BowClaim({ bow }: { bow: Bow }) {
+  const [claimed, save] = useBowNote('zh-de-bow-claimed-' + bow);
+  return <label className="bow-field bow-field__mark">
+    <input type="checkbox" checked={claimed === true} onChange={e => save(e.target.checked)} />
+    Bow collected
+  </label>;
+}
+
 function Wolf() {
   const [i, select] = useLookup('wolf', paintings.length);
-  const [stored, save] = useNote('zh-de-wolf-painting-rooms');
+  const [stored, save] = useBowNote('zh-de-wolf-painting-rooms');
   const rooms = paintings.map((_, slot) =>
     Array.isArray(stored) && paintingRooms.includes(stored[slot]) ? stored[slot] : ''
   );
@@ -203,6 +244,7 @@ function Void() {
 const references = { base: Dragons, storm: Storm, fire: Fire, wolf: Wolf, void: Void };
 
 export default function BowFieldReference({ bow, mode, dragonIndex }: { bow: Bow; mode?: Mode; dragonIndex?: number }) {
+  if (mode === 'claim') return <BowClaim bow={bow} />;
   const Reference = references[bow];
   return <Reference mode={mode} dragonIndex={dragonIndex} />;
 }

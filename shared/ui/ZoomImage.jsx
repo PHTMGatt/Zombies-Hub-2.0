@@ -36,7 +36,7 @@ export default function ZoomImage({ src, alt, width, height, caption, triggerLab
 
   return (
     <figure className={`zoom-image ${className}`.trim()}>
-      <button type="button" className={triggerLabel ? "zoom-image__text" : "zoom-image__open"} onClick={() => dialog.current?.showModal()} aria-label={`Enlarge: ${alt}`}>
+      <button type="button" className={triggerLabel ? "zoom-image__text" : "zoom-image__open"} onClick={() => dialog.current?.showModal()} aria-label={`${triggerLabel || 'Enlarge'}: ${alt}`}>
         {triggerLabel || <>
           <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
           <span className="zoom-image__hint" aria-hidden="true">Tap to enlarge</span>

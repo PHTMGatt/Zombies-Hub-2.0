@@ -16,7 +16,7 @@ const entry = steps.find(step => step.id === 'power-core');
 const dragon = steps.find(step => step.id === 'dragon-boss');
 const nikolai = steps.find(step => step.id === 'nikolai');
 const facts = step => step.refs.filter(ref => ref.type === 'facts').flatMap(ref => ref.items);
-const loadout = entry.refs.find(ref => ref.label === 'Bring').items;
+const loadout = entry.refs.find(ref => ref.label === 'Suggested loadout').items;
 const wounds = dragon.refs.find(ref => ref.label === 'Weak-point order').items;
 
 function ArenaEntry() {
@@ -53,7 +53,7 @@ function NikolaiEncounter() {
     </div>
     <div className="gk-engagement"><p className="gk-label"><FiCrosshair aria-hidden="true" />Mech weak points</p><h3>Defeat Nikolai</h3>
       <ol className="gk-targets"><li><b>1</b>2 torso lights + 2 shoulder cores</li><li><b>2</b>Center core</li></ol>
-      <p>{gorodBossPhases[1].summary}</p><p>Use the Pack-a-Punched Ray Gun Mark 3 on the lit sections. The shoulders are vulnerable during R.A.P.S. deployment.</p>
+      <p>{gorodBossPhases[1].summary}</p><p>Watch for R.A.P.S. deployment to hit the shoulders. If you brought In Plain Sight, use it to buy time in the open.</p>
       <p className="gk-reward"><strong>Reward</strong>{facts(nikolai).find(fact => fact.k === 'Reward').v}</p>
     </div>
   </div>;
@@ -64,7 +64,7 @@ export default function BossFight() {
   const fallback = new URLSearchParams(search).get('from') === 'nikolai' ? 1 : 0;
   return <div className="gorod-boss-page gk-paper">
     <header className="gk-sheet-head"><p className="gk-label">Final battle · Steps 10–11</p><h2>Dragon + Nikolai</h2></header>
-    <p className="gk-loadout"><strong>Before entry</strong>{loadout.join(' · ')}</p>
+    <p className="gk-loadout"><strong>Suggested loadout</strong>{loadout.join(' · ')}</p>
     <RouteTabs tabs={encounterTabs} label="Boss encounter" fallback={fallback}><DragonEncounter /><NikolaiEncounter /></RouteTabs>
     <ArenaEntry />
   </div>;

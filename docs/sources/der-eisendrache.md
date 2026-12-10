@@ -1,6 +1,6 @@
 ---
 map: der-eisendrache
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 # Der Eisendrache: source facts
 
@@ -37,6 +37,7 @@ Void = Kreegakaleet lu Gosata'ahm [S3 §The Upgraded Bows].
 | S21 | main-ee | COD Zombies Guides, Der Eisendrache Main Quest | https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache | 2026-12-09 |
 | S22 | main-ee | MargwaNetwork, Der Eisendrache | https://margwa.net/der-eisendrache | 2026-12-09 |
 | S23 | side-ee | COD Zombies Guides, Plunger Melee Weapon | https://www.codzombiesguides.com/side-quests/black-ops-3/der-eisendrache/plunger-melee-weapon/ | 2026-12-09 |
+| S24 | main-ee | mmmrkennedy, Der Eisendrache guide, Fire Bow | https://mmmrkennedy.com/games/BO3/der_eisendrache/der_eisendrache_guide | 2026-12-10 |
 
 YouTube returned HTTP 429 on the first pass for S11; the retry fetched its auto-caption track (`en-orig`).
 The raw folder also holds `wiki-keeper-protector.txt`, fetched by mistake (a Revelations article); it is not cited.
@@ -150,6 +151,8 @@ The raw folder also holds `wiki-keeper-protector.txt`, fetched by mistake (a Rev
 - Rofl advises the host does the ring shots. [S13 01:24]
 - Stand in each lit ring and kill about 10 zombies (any weapon, anywhere). [S5 §How to Obtain] [S13 03:33] [S17 07:42]
 - Turn the exposed clockwork at the top of the Clock Tower to get a symbol; it names one of three fireplaces. [S5 §How to Obtain] [S13 03:38]
+- Identify the ring that stays lit after turning the gear. Death Ray leads to the church hearth, Clock Tower to the upstairs supply room near Wunderfizz, and the Double Tap bridge to the living-quarters hearth by Samantha's room. The launch chosen for an earlier shot tells you nothing about which ring is now lit. [S21 §Fire Bow] [S22 §Fire Bow] [S24 §Fire Bow]
+- From above Double Tap, release just before landing at the Clock Tower. For the bridge and Death Ray alternatives the guide photographs the starting sightlines. Both use an uncharged shot from the pad; launch immediately for Death Ray and after about two seconds for the bridge. [S21 §Fire Bow]
 - From the one ring still lit, chain shots (each from the mound the last one made) and land in the fireplace in four shots or fewer; three or fewer gives a Max Ammo; a fail can be retried next round. [S5 §How to Obtain] [S13 05:20]
 - Use the lit fireplace, then hold Use under the floating sun by the Death Ray to get the arrow. [S5 §How to Obtain] [S13 05:56]
 - Box with volcanic rocks by the pyramid, 20 kills, insert the bow. Only your own kills count. [S5 §How to Obtain] [S13 06:38]

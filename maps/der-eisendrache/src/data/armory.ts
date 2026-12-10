@@ -11,6 +11,6 @@ export const armory = {
   fire: { path: 'fire', ritual: 'Wundersphere circles', art: fire, guide: bowGuides.fire },
   wolf: { path: 'wolf', ritual: 'The king’s paintings', art: wolf, guide: bowGuides.wolf },
   void: { path: 'void', ritual: 'Six lost skulls', art: voidBow, guide: bowGuides.void },
-};
+} as const;
 
 export const upgrades = [armory.storm, armory.fire, armory.wolf, armory.void];

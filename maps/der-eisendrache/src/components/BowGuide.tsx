@@ -24,6 +24,7 @@ function fieldReference(bow: Bow, stage: string) {
   }
   if (stage === firstReference[bow]) return <BowFieldReference bow={bow} />;
   if (bow === 'fire' && ['fireplace', 'mounds'].includes(stage)) return <BowFieldReference bow="fire" mode="hearth" />;
+  if (bow === 'fire' && stage === 'feed-rings') return <BowFieldReference bow="fire" mode="souls" />;
   if (bow === 'storm' && stage === 'electrify') return <BowFieldReference bow="storm" mode="charged" />;
   return null;
 }
@@ -85,6 +86,7 @@ function BowRoute({ guide }: { guide: Guide }) {
           {stage.locations && !field && !personalName && <ol className="castle-task__locations">{stage.locations.map(location =>
             <li key={location}>{location.replace(/^\d+\. /, '')}</li>)}</ol>}
           {stage.success && <p className="castle-task__success">{stage.success}</p>}
+          {(stage.id === 'altar' || (bow === 'base' && stage.id === 'tomb')) && <BowFieldReference bow={bow} mode="claim" />}
         </div>
         {(field || personalName) && <div className="castle-task__tool">
           {field}

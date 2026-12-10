@@ -95,7 +95,7 @@ export const bowRoutes = {
       {
         id: 'fireplace', title: 'Find your fireplace',
         instruction: 'Turn the exposed clockwork where you found the arrow. Its symbol identifies a hearth. Only the matching starting ring stays lit.',
-        locations: ['Death Ray ring → church fireplace.', 'Clock Tower ring → Supply Room fireplace above the lower courtyard.', 'Double Tap bridge ring → Samantha’s room fireplace.'],
+        locations: ['Death Ray ring → church fireplace.', 'Clock Tower ring → Supply Room fireplace above the lower courtyard.', 'Double Tap bridge ring → bedroom hearth by Samantha’s room.'],
       },
       {
         id: 'mounds', title: 'Carry fire to the hearth',
@@ -151,11 +151,11 @@ export const bowRoutes = {
     stages: [
       {
         id: 'gate', title: 'Claim the Void arrow',
-        instruction: 'Between the Gate Trap doors near Double Tap, shoot the mark on the sloping ceiling. Take the broken arrow from the wall.',
+        instruction: 'Between the Gate Trap doors near Double Tap, shoot the purple mark on the sloping ceiling. Take the broken arrow from the wall.',
       },
       {
         id: 'urn', title: 'Raise the urn',
-        instruction: 'In the Trophy Room beneath the Clock Tower, melee a zombie over the glowing purple floor tile. Use the exposed urn to raise it and open the circle.',
+        instruction: 'In the Trophy Room beneath the Clock Tower, equip the bow. Kill a zombie with the bow’s melee attack on the glowing purple tile. Use the exposed urn to raise it.',
       },
       {
         id: 'skulls', title: 'Return six skulls',
@@ -165,7 +165,7 @@ export const bowRoutes = {
       {
         id: 'crawlers', title: 'Feed six crawlers',
         instruction: 'Bring six live crawlers into the Trophy Room circle. When the skulls finish feeding, tap the three crest names as the urn speaks.',
-        recovery: 'Missed a word? Shoot the floating urn with the bow to hear the names again.',
+        recovery: 'Missed a word? Shoot the floating urn with the bow to hear the names again. Subtitles show the spoken names.',
       },
       {
         id: 'crests', title: 'Translate the name',

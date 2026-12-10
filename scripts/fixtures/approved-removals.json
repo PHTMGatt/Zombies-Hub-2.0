@@ -3718,6 +3718,78 @@
     "spec": "December 7 map-atmospheres recovery and gameplay preservation check"
   },
   {
+    "layer": "data",
+    "text": "Bring",
+    "reason": "Steps 9–11 separate loadout recommendations from required boss damage windows. Both encounters retain the equipment options in the step details.",
+    "spec": "docs/sources/gorod-krovi.md, Steps 6–7 [S1] [S7] [S8] [S10]"
+  },
+  {
+    "layer": "data",
+    "text": "Hit each weak point Nikolai exposes as the dragon lands, with the Ray Gun Mark 3.",
+    "reason": "Steps 9–11 separate loadout recommendations from required boss damage windows. Both encounters retain the equipment options in the step details.",
+    "spec": "docs/sources/gorod-krovi.md, Steps 6–7 [S1] [S7] [S8] [S10]"
+  },
+  {
+    "layer": "data",
+    "text": "Ray Gun Mark 3 on the wound",
+    "reason": "Steps 9–11 separate loadout recommendations from required boss damage windows. Both encounters retain the equipment options in the step details.",
+    "spec": "docs/sources/gorod-krovi.md, Steps 6–7 [S1] [S7] [S8] [S10]"
+  },
+  {
+    "layer": "data",
+    "text": "In the first boss phase, let Nikolai expose each dragon weak point as it lands, then damage the wounded areas with the Ray Gun Mark 3.",
+    "reason": "Steps 9–11 separate loadout recommendations from required boss damage windows. Both encounters retain the equipment options in the step details.",
+    "spec": "docs/sources/gorod-krovi.md, Steps 6–7 [S1] [S7] [S8] [S10]"
+  },
+  {
+    "layer": "data",
+    "text": "In Plain Sight, break the mech weak points, then finish the center.",
+    "reason": "Steps 9–11 separate loadout recommendations from required boss damage windows. Both encounters retain the equipment options in the step details.",
+    "spec": "docs/sources/gorod-krovi.md, Steps 6–7 [S1] [S7] [S8] [S10]"
+  },
+  {
+    "layer": "data",
+    "text": "Lit sections + upper left / right",
+    "reason": "Steps 9–11 separate loadout recommendations from required boss damage windows. Both encounters retain the equipment options in the step details.",
+    "spec": "docs/sources/gorod-krovi.md, Steps 6–7 [S1] [S7] [S8] [S10]"
+  },
+  {
+    "layer": "data",
+    "text": "Trigger In Plain Sight, destroy Nikolai’s exposed mech weak points with the Ray Gun Mark 3, then finish the center once it opens.",
+    "reason": "Steps 9–11 separate loadout recommendations from required boss damage windows. Both encounters retain the equipment options in the step details.",
+    "spec": "docs/sources/gorod-krovi.md, Steps 6–7 [S1] [S7] [S8] [S10]"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/boss"
+    ],
+    "texts": [
+      "Activate the arena and survive until Nikolai fires on the dragon. When a wounded weak point opens, focus the Ray Gun Mark 3 on that exposed area."
+    ],
+    "replacedBy": [
+      "Press the button in the pillar ring to start.",
+      "Wait for Nikolai’s harpoon, then shoot the glowing wound."
+    ],
+    "reason": "The boss reference names the trigger, weak points and damage window. The loadout stays optional.",
+    "spec": "docs/sources/gorod-krovi.md, Steps 6–7 [S1] [S7] [S8] [S10]"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/boss"
+    ],
+    "texts": [
+      "Use In Plain Sight as the phase begins, destroy the exposed mech weak points, then shoot the center when it opens."
+    ],
+    "replacedBy": [
+      "Break both yellow torso lights and both shoulder cores, then shoot the center when it opens.",
+      "If you brought In Plain Sight, use it to buy time in the open."
+    ],
+    "reason": "The boss reference names the trigger, weak points and damage window. The loadout stays optional.",
+    "spec": "docs/sources/gorod-krovi.md, Steps 6–7 [S1] [S7] [S8] [S10]"
+  },
+  {
     "layer": "rendered",
     "routes": [
       "/maps/gorod-krovi/boss"
@@ -3727,7 +3799,7 @@
     ],
     "replacedBy": [
       "2 torso lights + 2 shoulder cores",
-      "Use the Pack-a-Punched Ray Gun Mark 3 on the lit sections.",
+      "Watch for R.A.P.S. deployment to hit the shoulders.",
       "then shoot the center when it opens."
     ],
     "reason": "The marked mech reference distinguishes the four lit outer targets from the subsequent center target.",
@@ -4258,5 +4330,12 @@
     ],
     "reason": "Footlight requires the toupee at the club altar. Margwas depend on ritual completion order.",
     "spec": "Dec 9 local guide-correction candidate; docs/sources/shadows-of-evil.md, Rituals (S3, S5, S7, S9)."
+  },
+  {
+    "layer": "data",
+    "text": "Inside Samantha’s room",
+    "replacedBy": ["Fireplace by Samantha’s room"],
+    "reason": "The Double Tap ring points to the living-quarters fireplace by Samantha’s room. The previous label directs players inside her room.",
+    "spec": "Private V2 factual correction, docs/sources/der-eisendrache.md, Fire Bow (S21, S22, S24)."
   }
 ]

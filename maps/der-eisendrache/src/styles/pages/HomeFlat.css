@@ -83,6 +83,8 @@
   color: var(--de-paper); text-decoration: none; font-size: .93rem; font-weight: 650;
 }
 .dq-bows img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.dq-bows a > span { align-self: start; text-align: center; }
+.dq-bows small { display: block; color: #c4cfd0; font-size: .78rem; line-height: 1.25; font-weight: 400; }
 .de-module .dq-bows a:hover { border-color: var(--de-ice); color: var(--de-ice); }
 .dq-tool { grid-area: tool; align-self: start; min-width: 0; }
 .dq-after-terminal { grid-area: after; }

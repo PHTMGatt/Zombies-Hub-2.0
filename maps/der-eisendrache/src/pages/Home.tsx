@@ -8,6 +8,8 @@ import TerminalMemory from '../components/TerminalMemory';
 import { TintKey, WispHits } from '../components/QuestTools';
 import { bowLobbyRule } from '../data/bowReferences';
 import { upgrades } from '../data/armory';
+import BowEntry from '../components/BowEntry';
+import { useBowStage } from '../data/useBowNote';
 import deGuideSteps from '../data/deGuideSteps';
 import useQuestRun from '../data/questRun';
 import '../styles/pages/HomeFlat.css';
@@ -65,6 +67,8 @@ export default function Home() {
   const current = steps.find(step => step.id === anchor) ?? steps.find(step => step.id === entryStep.current) ?? steps[0];
   const index = steps.indexOf(current);
   const { id, title, goal, link } = current;
+  const baseBowStage = useBowStage('base', 'base');
+  const reference = link && id === 'base-bow' && baseBowStage ? { ...link, section: 'bow-' + baseBowStage } : link;
   const previous = steps[index - 1];
   const next = steps[index + 1];
   const done = run.done.includes(id);
@@ -109,14 +113,12 @@ export default function Home() {
           {id === 'keeper-ritual' && <p className="dq-qualification">The Keeper turns solid after the fourth site and returns to the pyramid.</p>}
           {id === 'mpd-prep' && <p className="dq-qualification">Refill ammo and repair shields first. Planting the Ragnaroks starts the boss fight.</p>}
           {id === 'upgrade-bow' && <nav className="dq-bows" aria-label="Bow upgrade guides">
-            {upgrades.map(({ path, art, guide }) => <Link key={path}
-              to={stepLinkHref({ to: base + '/bows/' + path }, id)} data-step-link="">
-              <img src={art} alt="" width="100" height="62" /><span>{guide.shortName}</span>
-            </Link>)}
+            {upgrades.map(item => <BowEntry key={item.path} item={item} compact
+              to={stepLinkHref({ to: base + '/bows/' + item.path }, id)} />)}
           </nav>}
           <div className="dq-references">
-            {link && <Link className="dq-link" data-step-link={link.section ?? ''} to={stepLinkHref(link, id)}
-              aria-label={link.label + ', step ' + (index + 1) + ': ' + title}>{link.label}</Link>}
+            {reference && <Link className="dq-link" data-step-link={reference.section ?? ''} to={stepLinkHref(reference, id)}
+              aria-label={reference.label + ', step ' + (index + 1) + ': ' + title}>{reference.label}</Link>}
             {showFull && <Link className="dq-link" to={stepLinkHref(full, id)} data-step-link={full.section}
               aria-label={'Full instructions for ' + title}>Full instructions</Link>}
           </div>
