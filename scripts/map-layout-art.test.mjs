@@ -34,23 +34,26 @@ test('Origins editions keep distinct covers and hover scenes', () => {
   assert.equal(new Set(scenes).size, scenes.length);
 });
 
-test('Mob of the Dead opens on the Alcatraz docks and reveals the sketchbook on hover', () => {
+test('Mob of the Dead opens in the BO2 cellblock and reveals the sketchbook on hover', () => {
   const map = find('mob-of-the-dead', 'Black Ops 2');
   const art = mapArtwork(map);
-  assert.match(art.src, /\/Featured\/Alcatraz-docks\.webp$/);
+  assert.match(art.src, /\/Catalog\/early\/bo2-mob-of-the-dead\.webp$/);
   assert.equal(art.alternate, map.layoutImage);
 });
 
-test('every release exposes its map scene before its loading art', () => {
+test('each active release has its own cover and a distinct second view', () => {
+  const covers = new Set();
   for (const map of mapData) {
     const art = mapArtwork(map);
     const description = map.game + ' / ' + map.name;
     assert.ok(art.src && art.alternate, description);
     assert.notEqual(art.src, art.alternate, description);
-    assert.equal(art.alternate, map.layoutImage, description);
+    assert.ok(!covers.has(art.src), `Repeated cover: ${description}`);
+    covers.add(art.src);
     assert.doesNotMatch(art.src + art.alternate, /speedrun-storm/, description);
-    if (['kino-der-toten', 'shi-no-numa', 'verrückt'].includes(map.slug)) {
-      assert.equal(art.src, map.coverImage, description);
+    if (map.game === 'Black Ops 3' && map.dlc === 'Zombies Chronicles') {
+      assert.match(art.src, /\/Catalog\/bo3\//, description);
+      assert.match(art.alternate, /\/Catalog\/bo3\//, description);
     }
   }
   const castle = mapArtwork(find('der-eisendrache', 'Black Ops 3'));

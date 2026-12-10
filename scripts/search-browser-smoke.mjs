@@ -95,7 +95,7 @@ try {
     await assertStepInView('codes');
     results.push(`${viewport.name}: legacy ?ref=codes redirects to #codes`);
 
-    // Step details tabs and the hub-only maps (video cards, Coming Soon, World at War) are findable:
+    // Step details tabs and the hub-only maps (video cards, Coming Soon, Black Ops editions) are findable:
     // the first result is the right page, and it opens (no 404).
     const decoded = (href) => decodeURIComponent(new URL(href, base).pathname + new URL(href, base).search);
     for (const [query, expected] of [
@@ -104,7 +104,7 @@ try {
       ['die rise', '/easter-eggs/die-rise'],
       ['the giant', '/easter-eggs/the-giant'],
       ['der riese', '/info/der-riese?game=Black Ops 1'],
-      ['waw nacht', '/info/nacht-der-untoten?game=World at War'],
+      ['bo1 nacht', '/info/nacht-der-untoten?game=Black Ops 1'],
       ['shangri la bo3', '/easter-eggs/shangri-la-chronicles'],
       ['shangri la', '/easter-eggs/shangri-la'],
       ['gorod step details', '/maps/gorod-krovi/step-details'],
@@ -120,10 +120,8 @@ try {
       results.push(`${viewport.name}: "${query}" → ${expected}`);
     }
     await page.goto(`${base}/search?q=${encodeURIComponent('world at war')}`, { waitUntil: 'networkidle' });
-    await page.locator('.zh-search__results a').first().waitFor();
-    const wawHrefs = (await page.locator('.zh-search__results a').evaluateAll((links) => links.map((link) => link.getAttribute('href'))))
-      .map(decoded).filter((href) => href.includes('game=World at War'));
-    assert(new Set(wawHrefs).size >= 4, `"world at war" lists the four World at War entries (got ${wawHrefs.join(', ')})`);
+    assert.match(await page.locator('.zh-search__empty').innerText(), /Nothing matches/);
+    assert.equal(await page.locator('.zh-search__results a').count(), 0);
 
     // Unknown words say so instead of showing junk.
     await page.goto(`${base}/search?q=zzqx`, { waitUntil: 'networkidle' });

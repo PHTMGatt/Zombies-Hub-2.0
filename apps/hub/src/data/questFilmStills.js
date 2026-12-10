@@ -8,9 +8,9 @@ import theGiant from '../assets/images/Secrets/the-giant-balcony-teddy-bear.webp
 import shangriLaChronicles from '../assets/images/Secrets/shangri-la-focusing-stone.webp';
 
 export default {
-  'ascension': { src: ascension, label: 'Gersh’s orb' },
+  'ascension': { src: ascension, label: 'Gersh’s orb', game: 'Black Ops 3' },
   'call-of-the-dead': { src: callOfTheDead, label: 'The lighthouse beam' },
-  'moon': { src: moon, label: 'The illuminated wall panels' },
+  'moon': { src: moon, label: 'The illuminated wall panels', game: 'Black Ops 3' },
   'tranzit': { src: tranzit, label: 'The Avogadro beneath the pylon' },
   'die-rise': { src: dieRise, label: 'The sphere beneath the lion’s paw' },
   'buried': { src: buried, label: 'The floating lantern' },

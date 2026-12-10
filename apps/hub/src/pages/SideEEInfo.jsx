@@ -1,6 +1,6 @@
 import React from 'react';
 import { useParams, useLocation, useNavigate, Link, Navigate } from 'react-router-dom';
-import sideEEArtwork from '../data/sideEEArtwork';
+import sideEEArtwork, { kinoArtwork } from '../data/sideEEArtwork';
 import sideEEs from '../data/sideEE';
 import SecretFilm from '../components/SecretFilm';
 import SideEECard from '../components/SideEECard';
@@ -69,10 +69,11 @@ export default function SideEEInfo() {
     return <Navigate to="/coming-soon" replace />;
   }
 
+  const headerArt = mapKey === 'kino' ? kinoArtwork(game) : meta.artwork;
   return (
     <div className="side-ee-info-page">
       <div className={`side-ee-info${reference ? ' side-reference' : ''}`} data-map={mapKey}>
-        <div className="side-ee-info__header" style={{ backgroundImage: `url(${meta.artwork.src})`, backgroundPosition: meta.artwork.bannerFocus ?? meta.artwork.focus }}>
+        <div className="side-ee-info__header" style={{ backgroundImage: `url(${headerArt.src})`, backgroundPosition: headerArt.bannerFocus ?? headerArt.focus }}>
           <h1 className="side-ee-info__title">{meta.label}</h1>
         </div>
 

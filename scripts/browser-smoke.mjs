@@ -103,6 +103,10 @@ try {
     art = await cardArt();
     const missingArt = art.filter((value) => !value.startsWith('url(')).length;
     assert.equal(missingArt, 0, `${missingArt} map cards never loaded their art`);
+    const collapsedPictures = await page.locator('.allmaps-art-grid .map-card').evaluateAll(cards => cards
+      .filter(card => card.querySelector('.map-card__picture').clientHeight < card.clientHeight - 2)
+      .map(card => [card.dataset.game, card.dataset.map]));
+    assert.deepEqual(collapsedPictures, [], 'each archive picture fills its frame, including on phones');
     const brokenArt = await page.evaluate(async (urls) => (await Promise.all(urls.map((url) => new Promise((done) => {
       const image = new Image();
       image.onload = () => done(null);
@@ -112,8 +116,8 @@ try {
     assert.deepEqual(brokenArt, [], `map card art fails to load: ${brokenArt.join(', ')}`);
 
     await page.goto(`${base}/allmaps`);
-    const browse = page.getByRole('group', { name: 'Browse by game' });
-    await browse.getByRole('button', { name: 'Black Ops 2', exact: true }).click();
+    assert.deepEqual(await page.locator('.game-section .game-title').allTextContents(), ['Black Ops 1', 'Black Ops 2', 'Black Ops 3']);
+    await page.getByRole('searchbox').fill('Black Ops 2');
     await page.waitForURL(url => url.searchParams.get('q') === 'Black Ops 2');
     assert((await page.locator('.map-card').evaluateAll(items => items.map(item => item.dataset.game))).every(game => game === 'Black Ops 2'));
     await page.getByRole('searchbox').fill('');
@@ -131,7 +135,7 @@ try {
     assert((await page.locator('.map-card').allTextContents()).every(text => text.includes('Origins')));
     await page.getByRole('searchbox').fill('asylum');
     await page.waitForURL(url => url.searchParams.get('q') === 'asylum');
-    assert.equal(await page.locator('.map-card').count(), 3, 'Asylum finds all three releases of the map');
+    assert.equal(await page.locator('.map-card').count(), 2, 'Asylum finds its BO1 and Chronicles releases');
     await page.getByRole('searchbox').fill('no-map-can-match-this');
     await page.getByText(/No maps matched/).waitFor();
 
@@ -190,7 +194,7 @@ try {
     await page.goto(`${base}/side-easter-eggs`, { waitUntil: 'networkidle' });
     await page.getByRole('heading', { name: 'Side Easter Eggs' }).waitFor();
     const sideCards = page.locator('.side-ee-card');
-    assert.equal(await sideCards.count(), 7, 'Side Easter Eggs keeps all seven guide cards');
+    assert.equal(await sideCards.count(), 8, 'Side Easter Eggs includes the Alcatraz side quests');
     const sideArtwork = await sideCards.evaluateAll(cards => Promise.all(cards.map(async card => {
       const image = card.querySelector('.side-ee-card__art');
       if (!image?.currentSrc) throw new Error('Side Easter Egg card has no rendered artwork source');

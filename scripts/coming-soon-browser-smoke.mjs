@@ -61,13 +61,15 @@ try {
     await page.goto(`${base}/easter-eggs/ascension`, { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: /^Play .* video guide$/ }).click();
     assert.equal(await page.locator('iframe').count(), 1, `${name}: Ascension keeps its video`);
-    // World at War originals are their own entries, and a map in two games links its other versions.
+    // Black Ops editions link to one another. Old World at War bookmarks offer the map index.
     await page.goto(`${base}/allmaps`, { waitUntil: 'networkidle' });
-    const wawSection = page.locator('.game-section', { has: page.locator('.game-title', { hasText: 'World at War' }) });
-    assert.equal(await wawSection.locator('a.map-card[data-game="World at War"]').count(), 4, `${name}: four World at War entries on /allmaps`);
+    assert.equal(await page.locator('a.map-card[data-game="World at War"]').count(), 0);
+    await page.goto(`${base}/info/nacht-der-untoten?game=World%20at%20War`, { waitUntil: 'networkidle' });
+    assert.equal(await page.locator('[data-page-not-found] a[href="/allmaps"]').count(), 1);
     await page.goto(`${base}/info/der-riese`, { waitUntil: 'networkidle' });
     const same = await page.locator('.same-map').innerText();
-    assert(/The Giant · Black Ops 3/.test(same) && /World at War/.test(same), `${name}: Der Riese links The Giant and its World at War entry`);
+    assert.match(same, /The Giant · Black Ops 3/);
+    assert.doesNotMatch(same, /World at War/);
     await page.goto(`${base}/info/the-giant`, { waitUntil: 'networkidle' });
     assert.match(await page.locator('.same-map').innerText(), /Der Riese/, `${name}: The Giant links Der Riese`);
     assert.deepEqual(errors, [], `${name}: no page errors`);

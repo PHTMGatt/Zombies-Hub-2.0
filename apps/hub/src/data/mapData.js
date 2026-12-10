@@ -429,4 +429,5 @@ const mapData = [
   },
 ];
 
-export default mapData;
+export const catalogGames = ['Black Ops 1', 'Black Ops 2', 'Black Ops 3'];
+export default mapData.filter(map => catalogGames.includes(map.game));

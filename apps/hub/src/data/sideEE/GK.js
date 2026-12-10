@@ -24,7 +24,7 @@ import gkMeleeWeapons from '../../assets/images/Secrets/gk-melee-weapons.webp';
 export const gkSteps = [
   {
     id: 'gauntlet',
-    film: { artwork: gkGauntletOfSiegfried, videoId: 'Z72BrqyOSbA', start: '04:29', label: 'Heating the dragon egg' },
+    film: { artwork: gkGauntletOfSiegfried, videoId: 'Z72BrqyOSbA', start: '04:29', label: 'Heating the dragon egg', caption: 'Heating the egg · Gauntlet reward shown at spawn' },
     title: 'Gauntlet of Siegfried (dragon egg)',
     goal: 'Egg down, heated, three trials, incubated, then claim it at your spawn grave.',
     refs: [{

@@ -88,7 +88,8 @@ export default function EasterEggGuide() {
   }
 
   const art = mapArtwork(variant);
-  const still = questFilmStills[guide.slug];
+  const capture = questFilmStills[guide.slug];
+  const still = !capture?.game || capture.game === variant.game ? capture : undefined;
   return (
     <article className="egg-card guide-page egg-screening" data-map={requestedSlug} style={{ '--screening-scene': `url(${art.src})` }}>
       <header className="egg-guide__header">
@@ -97,7 +98,7 @@ export default function EasterEggGuide() {
       </header>
 
       <div className="egg-guide__layout">
-        <GuideFilm key={requestedSlug} title={guide.title} author={guide.author} watchUrl={guide.videoUrl} artwork={still?.src ?? art.src}
+        <GuideFilm key={requestedSlug} title={guide.title} author={guide.author} watchUrl={guide.videoUrl} artwork={still?.src ?? art.alternate ?? art.src}
           referenceLabel={still?.label} caption={still?.label} embedUrl={embedUrl} />
         <aside className="egg-guide__sidebar">
           <p className="egg-screening__brief">{variant.game && variant.game !== guide.game

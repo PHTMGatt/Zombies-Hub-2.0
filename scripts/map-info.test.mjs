@@ -9,8 +9,7 @@ const [{ default: mapData }, { default: mapInfo }, { mapVariant }] = await loadM
 ]);
 
 // Every catalog card links to /info/<slug>?game=<game> (MapCard); that page must describe that card's own map
-// and game, never another listing of the same map (Nacht der Untoten is listed for World at War, Black Ops 1
-// and Black Ops 3).
+// and game, including maps that returned in Zombies Chronicles.
 test('each map info page describes its own map and game', () => {
   for (const map of mapData) {
     const shown = mapVariant(mapData, map.slug, map.game, mapInfo[map.slug]?.name);
@@ -34,4 +33,13 @@ test('Zombies Chronicles lists all eight of its remastered maps', async () => {
   const chronicles = mapData.filter((map) => map.dlc === 'Zombies Chronicles').map((map) => map.slug).sort();
   assert.deepEqual(chronicles, ['ascension', 'kino-der-toten', 'moon', 'nacht-der-untoten', 'origins', 'shangri-la', 'shi-no-numa', 'verrückt']);
   for (const map of mapData.filter((entry) => entry.dlc === 'Zombies Chronicles')) assert(map.layoutImage, `${map.slug} has BO3 art`);
+});
+
+test('only Black Ops releases are active and retired edition bookmarks do not resolve to another game', () => {
+  assert.deepEqual([...new Set(mapData.map(map => map.game))].sort(), ['Black Ops 1', 'Black Ops 2', 'Black Ops 3']);
+  for (const slug of ['nacht-der-untoten', 'verrückt', 'shi-no-numa', 'der-riese']) {
+    assert.equal(mapVariant(mapData, slug, 'World at War').slug, undefined);
+    assert.equal(mapVariant(mapData, slug, 'WaW').slug, undefined);
+    assert.equal(mapVariant(mapData, slug, 'Black Ops 1').slug, slug);
+  }
 });

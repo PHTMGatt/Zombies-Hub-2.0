@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { IoArrowForward, IoMapOutline, IoSparklesOutline } from 'react-icons/io5';
 import featuredMaps from '../data/featuredMaps';
-import mapData from '../data/mapData';
+import mapData, { catalogGames } from '../data/mapData';
 import { useLastGuide } from '../app/lastGuide';
 import SearchBox from '../../../../shared/search/SearchBox';
 import '../styles/pageStyles/Home.css';
@@ -11,8 +11,6 @@ export default function Home() {
   const resume = useLastGuide();
   const [allMapsEntry, ...featuredRoutes] = featuredMaps;
   const easterEggCount = mapData.filter(map => map.isEasterEgg).length;
-  // "Black Ops eras": the World at War originals are indexed too but are not a Black Ops era.
-  const gameCount = new Set(mapData.map(map => map.game).filter(game => game.startsWith('Black Ops'))).size;
 
   return (
     <section className="home">
@@ -52,14 +50,14 @@ export default function Home() {
           <div className="home-stats" aria-label="Zombies Hub coverage summary">
             <div>
               <strong>{mapData.length}</strong>
-              <span>maps indexed</span>
+              <span>map releases</span>
             </div>
             <div>
               <strong>{easterEggCount}</strong>
-              <span>main EE maps</span>
+              <span>main EE releases</span>
             </div>
             <div>
-              <strong>{gameCount}</strong>
+              <strong>{catalogGames.length}</strong>
               <span>Black Ops eras</span>
             </div>
           </div>
@@ -77,12 +75,12 @@ export default function Home() {
           </div>
 
           <div className="home-grid">
-            {featuredRoutes.map(({ name, route, image }) => (
+            {featuredRoutes.map(({ name, route, image, focus }) => (
               <Link
                 key={name}
                 to={route}
                 className="home-card"
-                style={{ backgroundImage: `url(${image})` }}
+                style={{ backgroundImage: `url(${image})`, backgroundPosition: focus }}
               >
                 <div className="home-card-overlay" />
                 <div className="home-card-content">

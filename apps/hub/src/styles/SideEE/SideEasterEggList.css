@@ -106,6 +106,10 @@
   filter: saturate(0.95);
 }
 
+.side-ee-card[href$="/kino"] .side-ee-card__art {
+  filter: brightness(1.22);
+}
+
 .side-ee-card:hover .side-ee-card__art,
 .side-ee-card:focus-visible .side-ee-card__art {
   transform: scale(1.045);
@@ -216,9 +220,6 @@
     grid-column: auto;
   }
 
-  .side-ee-card__media {
-    aspect-ratio: 16 / 8;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

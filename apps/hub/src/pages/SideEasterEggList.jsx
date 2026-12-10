@@ -10,12 +10,12 @@ import '../styles/SideEE/SideEasterEggList.css';
 const MAPS = [
   { key: 'origins-speedrun', label: 'Origins Speed Run', to: '/maps/origins/speed-run' },
   { key: 'kino', label: 'Kino der Toten', count: 2 },
-  { key: 'gk', label: 'Gorod Krovi', count: 8 },
-  { key: 'de', label: 'Der Eisendrache', count: 11 },
-  { key: 'soe', label: 'Shadows of Evil', count: 11 },
-  // Mob of the Dead's page is live (search + /side-easter-eggs/mob); its card waits for a 16:9 cover crop (design).
-  { key: 'zns', label: 'Zetsubou No Shima', count: 7 },
-  { key: 'rev', label: 'Revelations', count: 14 },
+  { key: 'gk', label: 'Gorod Krovi', count: 9 },
+  { key: 'de', label: 'Der Eisendrache', count: 12 },
+  { key: 'soe', label: 'Shadows of Evil', count: 16 },
+  { key: 'mob', label: 'Mob of the Dead', count: 10 },
+  { key: 'zns', label: 'Zetsubou No Shima', count: 8 },
+  { key: 'rev', label: 'Revelations', count: 7 },
 ].map((entry) => ({ ...entry, cover: sideEEArtwork[entry.key].src, focus: sideEEArtwork[entry.key].focus }));
 
 export default function SideEasterEggList() {
@@ -48,7 +48,7 @@ export default function SideEasterEggList() {
             </div>
             <div className="side-ee-card__body">
               <span className="side-ee-card__title">{label}</span>
-              {count != null && <span className="side-ee-card__detail">{count} side Easter eggs</span>}
+              {count != null && <span className="side-ee-card__detail">{count} side quest topics</span>}
               {key === 'origins-speedrun' && !unlocked && (
                 <span className="side-ee-card__detail"><SpeedRunLock /></span>
               )}

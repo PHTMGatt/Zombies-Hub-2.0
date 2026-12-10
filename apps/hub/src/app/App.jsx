@@ -4,6 +4,8 @@ import AppRoutes from './AppRoutes';
 import HubHeader from '../components/HubHeader';
 import HubFooter from '../components/HubFooter';
 import { isDedicatedMapPath } from '../data/dedicatedGuides';
+import { isRetiredGame } from '../data/mapVariant';
+import NotFound from '../../../../shared/ui/NotFound';
 import { routeDescription, routeTitle } from './routeMetadata';
 import { rememberGuide } from './lastGuide';
 import RouteBoundary from '../../../../shared/ui/RouteBoundary';
@@ -58,6 +60,8 @@ function RootLayout() {
   const { pathname, hash, search, state, key } = useLocation();
   const navigate = useNavigate();
   const isDedicatedMapRoute = isDedicatedMapPath(pathname);
+  const retiredEdition = /^\/(maps|info|easter-eggs|side-easter-eggs)\//.test(pathname)
+    && isRetiredGame(new URLSearchParams(search).get('game'));
   const mainRef = useRef(null);
   const cardVisits = useRef(new Map());
   const navigationType = useNavigationType();
@@ -81,8 +85,8 @@ function RootLayout() {
   // Links from before step anchors (/maps/<map>?ref=<stepId>) land on the same step.
   useLayoutEffect(() => {
     const legacyRef = pathname.startsWith('/maps/') ? new URLSearchParams(search).get('ref') : null;
-    if (legacyRef) navigate(`${pathname}#${encodeURIComponent(legacyRef)}`, { replace: true });
-  }, [pathname, search, navigate]);
+    if (legacyRef && !retiredEdition) navigate(`${pathname}#${encodeURIComponent(legacyRef)}`, { replace: true });
+  }, [pathname, search, navigate, retiredEdition]);
 
   useLayoutEffect(() => {
     // A local picker shares its fragment with external deep links. Only the in-page interaction
@@ -137,8 +141,8 @@ function RootLayout() {
         <div className={isDedicatedMapRoute ? 'map-route-host' : 'hub-content'}>
           <RouteBoundary key={pathname}>
             <Suspense fallback={<RouteLoading onShow={setRouteLoading} />}>
-              <Outlet />
-              {isDedicatedMapRoute && <GuideVisit />}
+              {retiredEdition ? <NotFound /> : <Outlet />}
+              {isDedicatedMapRoute && !retiredEdition && <GuideVisit />}
             </Suspense>
           </RouteBoundary>
         </div>

@@ -31,8 +31,10 @@
   content: ''; position: absolute; inset: -12px; background: var(--cover) center / cover;
   filter: blur(12px) brightness(.34);
 }
-.map-card .bg-main, .map-card__alternate { background-size: contain; }
-.map-card__alternate { background-color: #101418; }
+.map-card__alternate { background-color: #101418; background-size: contain; }
+.map-card[data-game="Black Ops 1"]:is([data-map="kino-der-toten"], [data-map="five"]) .bg-main {
+  filter: brightness(1.22);
+}
 .map-card__alternate {
   opacity: 0;
   transition: opacity .25s ease-out;

@@ -204,14 +204,10 @@ export const SEARCH_ENTRIES = [
   { map: 'buried', kind: 'page', title: 'Buried — video guide', to: '/easter-eggs/buried', keywords: ['bo2', 'vengeance', 'resolution 1295', 'paralyzer', 'arthur', 'haunted mansion'] },
   { map: 'the-giant', kind: 'page', title: 'The Giant · Black Ops 3 — video guide', to: '/easter-eggs/the-giant', keywords: ['bo3', 'giant', 'remake', 'annihilator', 'wunderwaffe dg-2', 'primis'] },
   { map: 'der-riese', kind: 'page', title: 'Der Riese · Black Ops 1', to: '/info/der-riese?game=Black%20Ops%201', keywords: ['bo1', 'rezurrection', 'original', 'the giant'] },
-  { map: 'der-riese', kind: 'page', title: 'Der Riese · World at War', to: '/info/der-riese?game=World%20at%20War', keywords: ['world at war', 'waw', 'map pack 3', 'original'] },
-  { map: 'nacht', kind: 'page', title: 'Nacht der Untoten · World at War', to: '/info/nacht-der-untoten?game=World%20at%20War', keywords: ['world at war', 'waw', 'original', 'bunker'] },
   { map: 'nacht', kind: 'page', title: 'Nacht der Untoten · Black Ops 1', to: '/info/nacht-der-untoten?game=Black%20Ops%201', keywords: ['bo1', 'rezurrection', 'bunker'] },
   { map: 'nacht', kind: 'page', title: 'Nacht der Untoten · Black Ops 3 (Zombies Chronicles)', to: '/info/nacht-der-untoten-chronicles', keywords: ['bo3', 'chronicles', 'bunker'] },
-  { map: 'verruckt', kind: 'page', title: 'Verrückt · World at War', to: '/info/verr%C3%BCckt?game=World%20at%20War', keywords: ['world at war', 'waw', 'map pack 1', 'asylum'] },
   { map: 'verruckt', kind: 'page', title: 'Verrückt · Black Ops 1', to: '/info/verr%C3%BCckt?game=Black%20Ops%201', keywords: ['bo1', 'rezurrection', 'asylum'] },
   { map: 'verruckt', kind: 'page', title: 'Verrückt · Black Ops 3 (Zombies Chronicles)', to: '/info/verr%C3%BCckt-chronicles', keywords: ['bo3', 'chronicles', 'asylum'] },
-  { map: 'shi-no-numa', kind: 'page', title: 'Shi No Numa · World at War', to: '/info/shi-no-numa?game=World%20at%20War', keywords: ['world at war', 'waw', 'map pack 2', 'swamp'] },
   { map: 'shi-no-numa', kind: 'page', title: 'Shi No Numa · Black Ops 1', to: '/info/shi-no-numa?game=Black%20Ops%201', keywords: ['bo1', 'rezurrection', 'swamp'] },
   { map: 'shi-no-numa', kind: 'page', title: 'Shi No Numa · Black Ops 3 (Zombies Chronicles)', to: '/info/shi-no-numa-chronicles', keywords: ['bo3', 'chronicles', 'swamp'] },
   { map: 'five', kind: 'page', title: 'Five', to: '/info/five', keywords: ['bo1', 'pentagon', 'kennedy', 'nixon', 'mcnamara', 'castro'] },
@@ -270,6 +266,8 @@ function termScore(term, phrases, tokens) {
 }
 
 export function search(query, entries = SEARCH_ENTRIES) {
+  // A retired game's name should not fall through to partial matches such as "Love and War".
+  if (/\b(world at war|waw)\b/.test(normalizeQuery(query))) return [];
   const { maps, terms } = splitQuery(query);
   if (!maps.size && !terms.length) return [];
   const scored = entries.map((entry) => {

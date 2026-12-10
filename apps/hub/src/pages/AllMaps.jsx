@@ -1,21 +1,20 @@
 import React, { useMemo } from 'react';
+import { useLocation } from 'react-router-dom';
 import useSearchQuery from '../../../../shared/search/useSearchQuery';
 import { MAP_ALIASES, MAP_NAMES, normalize, normalizeQuery } from '../../../../shared/search/searchIndex';
 import { IoSearchOutline } from 'react-icons/io5';
 import useHashLanding from '../../../../shared/guide/useHashLanding';
-import mapData from '../data/mapData';
+import mapData, { catalogGames as games } from '../data/mapData';
 import MapCard from '../components/MapCard';
 import { getDedicatedGuideRoute } from '../data/dedicatedGuides';
 import MapFilter, { useMapFilter } from '../components/MapFilter';
 import { applyFilter, displayEditions, filterCounts, guideInventoryLabel, MAP_FILTERS, DEFAULT_FILTER, FILTER_PARAM } from '../data/mapFilters';
 import '../styles/pageStyles/AllMaps.css';
 
-const games = ['World at War', 'Black Ops 1', 'Black Ops 2', 'Black Ops 3'];
-
 const eraId = game => game.toLowerCase().replaceAll(' ', '-');
 const eraIds = games.map(eraId);
 
-const gameTerms = { 'World at War': 'waw', 'Black Ops 1': 'bo1', 'Black Ops 2': 'bo2', 'Black Ops 3': 'bo3' };
+const gameTerms = { 'Black Ops 1': 'bo1', 'Black Ops 2': 'bo2', 'Black Ops 3': 'bo3' };
 // Catalog slugs and search keys differ for some releases, including Nacht der Untoten.
 const aliasesByName = new Map(Object.entries(MAP_NAMES).map(([key, name]) => [normalize(name), MAP_ALIASES[key]]));
 const shortNames = new Set(Object.values(MAP_ALIASES).flat().filter(alias => alias.length <= 2));
@@ -34,12 +33,13 @@ export default function AllMaps() {
   useHashLanding(eraIds);
   const [query, setQuery] = useSearchQuery();
   const [show, setShow] = useMapFilter('allmaps');
+  const { search } = useLocation();
   const searchedMaps = useMemo(() => searchMaps(query), [query]);
   const counts = useMemo(() => filterCounts('allmaps', searchedMaps), [searchedMaps]);
   const filteredMaps = useMemo(() => applyFilter('allmaps', show, searchedMaps), [searchedMaps, show]);
   const catalogParams = new URLSearchParams();
   if (query) catalogParams.set('q', query);
-  if (show !== DEFAULT_FILTER) catalogParams.set(FILTER_PARAM, show);
+  if (show !== DEFAULT_FILTER || new URLSearchParams(search).has(FILTER_PARAM)) catalogParams.set(FILTER_PARAM, show);
   const catalogState = catalogParams.size ? { catalogSearch: catalogParams.toString() } : undefined;
   const showLabel = MAP_FILTERS.allmaps.find(option => option.id === show)?.label;
 
@@ -49,7 +49,7 @@ export default function AllMaps() {
         <span className="maps-kicker">Map archive</span>
         <h1 className="page-title">All Zombies Maps</h1>
         <p className="page-subtitle">
-          Browse the map catalog from World at War to Black Ops 3, DLC releases, and Easter Egg coverage.
+          Browse Black Ops 1–3 maps by game, DLC or Easter Egg coverage.
         </p>
 
         <label className="map-search" htmlFor="map-search-input">
@@ -94,7 +94,9 @@ export default function AllMaps() {
 
               <div className="maps-grid allmaps-art-grid">
                 {displayEditions(section).map(map => (
-                  <MapCard artworkOnly catalogState={catalogState} key={`${map.game}-${map.slug}`} map={map} to={getDedicatedGuideRoute(map.slug, map.game) ?? undefined} />
+                  <MapCard artworkOnly catalogState={catalogState} key={`${map.game}-${map.slug}`} map={map}
+                    editionLabel={show === 'full-guides' && map.slug === 'origins' ? map.game : undefined}
+                    to={getDedicatedGuideRoute(map.slug, map.game) ?? undefined} />
                 ))}
               </div>
             </section>
