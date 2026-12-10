@@ -47,11 +47,11 @@ export const bowRoutes = {
       {
         id: 'wall-run', title: 'Cross five wind panels',
         instruction: 'Stand on each of the four floor tiles around the pyramid until it stays blue. During low gravity, wall-run across all five long, hexagonal wind carvings without touching the floor.',
-        recovery: 'Touched the floor? Start the five again during this low-gravity cycle or the next.',
+        recovery: 'Start the wall run before the room fills with zombies. Touched the floor? Start the five again during this low-gravity cycle or the next.',
       },
       {
         id: 'urns', title: 'Fill three sparking urns',
-        instruction: 'Kill zombies beside each urn until it stops pulling in souls. A full urn charges an arrow held at full draw beside it.',
+        instruction: 'Feed five souls to each urn. When it stops pulling in souls, hold an arrow at full draw beside it to charge the shot.',
         locations: ['Under the Clock Tower spiral stairs.', 'Beside the workbench above Double Tap.', 'In the Rocket Test tunnel across from the teleporter.'],
       },
       {
@@ -83,9 +83,9 @@ export const bowRoutes = {
       },
       {
         id: 'airborne-rings', title: 'Hit three rings in flight',
-        instruction: 'Draw before launching. Shoot early enough for the arrow to hit the ring before you land. A successful hit leaves the ring burning.',
+        instruction: 'The arrow must hit the ring while you are airborne. Use the timing for that launch point. A successful hit leaves the ring burning.',
         locations: ['Upper Courtyard sphere → Death Ray ring.', 'Sphere above Double Tap → ring outside the Clock Tower.', 'Rocket Test or Bastion sphere → bridge ring above spawn near Double Tap.'],
-        recovery: 'If a sphere is inactive, switch on its destination pad first. Repeat the flight for any unlit ring.',
+        recovery: 'Practice the three launch angles before a timed run. If a sphere is inactive, switch on its destination pad first. Repeat the flight for any unlit ring.',
       },
       {
         id: 'feed-rings', title: 'Fill each ring',
@@ -111,10 +111,10 @@ export const bowRoutes = {
     ],
   },
   wolf: {
-    prerequisite: 'Bring Wrath of the Ancients. The paintings change rooms each game.',
+    prerequisite: 'Bring Wrath of the Ancients. The paintings shuffle each game.',
     stages: [
       {
-        id: 'paintings', title: 'Activate the paintings in order',
+        id: 'paintings', title: 'Activate the paintings in story order',
         instruction: 'Find the four scenes in the Trophy Room, Clock Tower, church balcony and hall by Samantha’s room.',
         locations: ['Trophy Room opposite GobbleGum.', 'Clock Tower near the spiral stairs.', 'Church balcony.', 'Hallway leading to Samantha’s room.'],
         success: 'A guitar note and a lasting wolf mark confirm a correct painting.',
@@ -129,7 +129,7 @@ export const bowRoutes = {
         instruction: 'Outside the Rocket Test bunker, shoot the base of the red flagpole high above the blast doors. Pick up the glowing skull that rolls downhill.',
       },
       {
-        id: 'summon', title: 'Wake the wolf',
+        id: 'summon', title: 'Summon the ghost wolf',
         instruction: 'Place the skull on the headless skeleton beside the wolf-marked box at the pyramid. Follow the spectral wolf.',
       },
       {
@@ -140,8 +140,8 @@ export const bowRoutes = {
       },
       {
         id: 'tomb-wall', title: 'Reach the king’s tomb',
-        instruction: 'Wait for low gravity at the opening above the seated wolf. Wall-run toward the twin wolf heads. Shoot at the mark when it lights, land on the ledge and use the coffin. Take the arrow from the skeleton.',
-        recovery: 'For low gravity, stand on all four pyramid floor tiles until each stays blue. If the ledge vanishes, repeat the wall-run and shot.',
+        instruction: 'In low gravity, wall-run toward the twin wolf heads above the seated wolf. Shoot the lit mark while airborne. It may take more than one hit to form the ledge. Land on it, use the coffin and take the arrow from the skeleton.',
+        recovery: 'For low gravity, stand on all four pyramid floor tiles until each stays blue. Keep the last zombie controlled before the anti-gravity wall shot. If the ledge vanishes, repeat the wall-run and shot.',
       },
       altar('wolf-marked', 'Wolf'),
     ],
@@ -165,11 +165,11 @@ export const bowRoutes = {
       {
         id: 'crawlers', title: 'Feed six crawlers',
         instruction: 'Bring six live crawlers into the Trophy Room circle. When the skulls finish feeding, tap the three crest names as the urn speaks.',
-        recovery: 'Missed a word? Shoot the floating urn with the bow to hear the names again. Subtitles show the spoken names.',
+        recovery: 'Missed a word? Equip the bow. Shoot the urn to hear the name again. Subtitles show the spoken names.',
       },
       {
         id: 'crests', title: 'Translate the name',
-        instruction: 'Between power and Samantha’s room, use each named knight. Tap its crest below, then the glyph it shows.',
+        instruction: 'Interact with the knight statues between power and Samantha’s room. At each named knight, tap its crest below, then the glyph it shows.',
         locations: ['The six crests are Griffin, Heart, Door, Stag, Crown and Horn.'],
       },
       {
@@ -179,7 +179,7 @@ export const bowRoutes = {
       },
       {
         id: 'name', title: 'Speak the name with the bow',
-        instruction: 'Shoot the three floor glyphs in the order the urn spoke their crests. When the voice accepts the name, use the pillar of flame and collect the reforged arrow.',
+        instruction: 'Shoot the three floor glyphs in the order the urn spoke their crests. Listen for “That is my name.” Use the pillar of flame and collect the reforged arrow.',
         recovery: 'A rejected name sends the skulls after you. Leave the room until they settle, then retry the sequence.',
       },
       altar('skull-marked', 'Void'),

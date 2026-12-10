@@ -31,12 +31,18 @@
 .castle-armory__item small { display: block; color: #c4cfd0; font-size: .95rem; }
 .castle-arrow { color: var(--bow-accent); font-size: 1.5rem; }
 .de-module .castle-armory__item:hover { background: #ffffff08; }
+.castle-armory__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(11rem, .44fr); align-items: center; gap: 1.35rem; border-bottom: 1px solid var(--bow-line); }
+.castle-armory__row .castle-armory__item { border: 0; }
+.castle-armory__lookups { display: flex; flex-wrap: wrap; gap: 0 .85rem; }
+.castle-armory__lookups a { display: inline-flex; align-items: center; min-height: 44px; color: #c8d8db; font-size: .95rem; text-decoration: underline; text-decoration-color: #788c92; text-underline-offset: .22em; }
+.castle-armory__lookups a:is(:hover,:focus-visible) { color: white; text-decoration-color: currentColor; }
 .de-module .castle-armory__base { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .2rem .5rem; min-height: 52px; }
 .castle-armory__base span:first-child { color: #e7e7df; }
 .castle-bow__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 0 1rem; }
 .castle-bow__head > div { min-width: 0; }
 .de-module .castle-bow__change { display: inline-flex; align-items: center; min-height: 44px; color: var(--bow-accent); text-decoration: none; font-weight: 600; }
 .de-module .castle-bow__head h2 { color: var(--bow-accent); }
+.castle-bow__identity small { display: block; margin-top: .2rem; font-size: .82rem; line-height: 1.25; color: #bbc8cb; }
 .de-module .castle-bow__head p { margin: .45rem 0 0; max-width: 62ch; color: #c5d1d3; font-size: .96rem; }
 .castle-bow__weapon { flex: 0 1 23%; width: 23%; max-width: 230px; height: clamp(74px,11vw,138px); object-fit: contain; }
 .castle-stages { display: flex; flex-wrap: wrap; align-content: start; gap: 0 .25rem; border-block: 1px solid var(--bow-line); }
@@ -121,6 +127,10 @@
 .void-note input { min-height: 44px; width: 100%; color: white; background: #13232c; font: inherit; }
 .void-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 660px) {
+  .castle-armory__row { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .castle-armory__row .castle-armory__item { min-height: 55px; padding: .2rem 0 0; }
+  .castle-armory__row .castle-armory__item img { height: 57px; }
+  .castle-armory__lookups { margin-inline-start: calc(25% + clamp(.6rem, 3vw, 2rem)); }
   .castle-bow, .castle-armory { padding-inline: clamp(12px, 3.5vw, 22px); }
   .castle-bow__head {
     display: grid; grid-template-columns: minmax(0,1fr) auto auto;
@@ -128,7 +138,7 @@
     gap: .1rem .5rem; padding: .5rem 0 .75rem;
   }
   .castle-bow__head > div { display: contents; }
-  .castle-bow__head h2 { grid-area: title; }
+  .castle-bow__identity { grid-area: title; }
   .castle-bow__head .castle-bow__change { grid-area: change; }
   .castle-bow__head p { grid-area: prereq; }
   .castle-bow__weapon { grid-area: art; height: 49px; width: clamp(40px,13vw,68px); }

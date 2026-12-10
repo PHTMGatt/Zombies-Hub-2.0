@@ -201,7 +201,7 @@ function Wolf() {
             aria-label={`Painting ${slot + 1}. ${painting.clue}${rooms[slot] ? '. ' + rooms[slot] : ''}`}
             onClick={() => select(slot)}>
             <img src={painting.image} alt="" width={slot === 3 ? 300 : slot === 2 ? 217 : 232} height={slot === 3 ? 300 : 375} />
-            <span><b>{slot + 1}</b> {painting.title}</span>
+            <span><b>{slot + 1}</b> {painting.clue}</span>
             {rooms[slot] && <small>{rooms[slot]}</small>}
           </button>
         ))}

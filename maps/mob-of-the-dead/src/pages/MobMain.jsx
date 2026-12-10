@@ -6,6 +6,7 @@ import { useRepeatHashLanding } from '../../../../shared/guide/useHashLanding';
 import mobGuideSteps from '../data/mobGuideSteps';
 import { prisonerNumbers } from '../data/mobGuide';
 import FlightChecklist from '../components/FlightChecklist';
+import AudioTrail from '../components/AudioTrail';
 import '../styles/MobMainFlat.css';
 
 const oldCrossings = { 1: 'key', 2: 'retriever', 3: 'skulls', 4: 'codes' };
@@ -28,9 +29,10 @@ function arrival(step) {
   </>;
 }
 
-function refuelAfterReturn(step) {
+function runTools(step) {
   if (step.id === 'retriever') return <FlightChecklist crossing="trip-2" inline />;
   if (step.id === 'skulls') return <FlightChecklist crossing="trip-3" inline />;
+  if (step.id === 'audio') return <AudioTrail compact />;
   return null;
 }
 
@@ -51,7 +53,7 @@ export default function MobMain() {
         <p className="mob-quest-setup"><strong>Original difficulty.</strong> Three bridge trips. Solo through the recordings. Finish with 2–4 players, including Weasel.</p>
         <Link className="mob-resume" to="#skulls" onClick={event => repeatJump('skulls', event)}>Back from trip two? <strong>Skulls &amp; spoon ↓</strong></Link>
       </header>
-      <FlatGuide label="Pop Goes the Weasel, full quest in order" steps={mobGuideSteps} renderStepLead={arrival} renderStepTools={refuelAfterReturn}
+      <FlatGuide label="Pop Goes the Weasel, full quest in order" steps={mobGuideSteps} renderStepLead={arrival} renderStepTools={runTools}
         footer={<CompleteEasterEgg mapId="mob-of-the-dead" />} />
     </section>
   );

@@ -35,7 +35,7 @@ const bowGuides = [
   { route: '/maps/der-eisendrache/bows/base', heading: 'Base Bow', required: [/three dragon heads/i, /Wrath of the Ancients/i] },
   { route: '/maps/der-eisendrache/bows/electric', heading: 'Storm Bow', required: [/five wind panels/i, /three sparking urns/i] },
   { route: '/maps/der-eisendrache/bows/fire', heading: 'Fire Bow', required: [/four shots total/i, /fireplace/i] },
-  { route: '/maps/der-eisendrache/bows/wolf', heading: 'Wolf Bow', required: [/Trophy Room/i, /fallen king/i] },
+  { route: '/maps/der-eisendrache/bows/wolf', heading: 'Wolf Bow', required: [/Trophy Room/i, /Slain king, servant mourning/i] },
   { route: '/maps/der-eisendrache/bows/void', heading: 'Void Bow', required: [/six skulls/i, /Your firing order/i] },
 ];
 
@@ -129,7 +129,8 @@ try {
     assert(response?.ok(), `${bowsRoute} returned ${response?.status()}`);
     const armory = page.getByRole('navigation', { name: 'Bow selection', exact: true });
     await page.getByRole('heading', { name: 'Bow upgrades', level: 2 }).waitFor();
-    assert.equal(await armory.getByRole('link').count(), bowGuides.length);
+    assert.equal(await armory.locator('.castle-armory__item, .castle-armory__base').count(), bowGuides.length);
+    assert.equal(await armory.locator('.castle-armory__lookups a').count(), 8);
     for (const guide of bowGuides) {
       const choice = armory.getByRole('link', { name: guide.heading, exact: true });
       const destination = new URL(await choice.getAttribute('href'), base);
@@ -211,6 +212,51 @@ try {
       results.push({ width, route: guide.route, passed: true });
     }
 
+
+    // The route loop above left a real saved stage for every bow. Looking up a landmark
+    // can change its tool marks, but only choosing a route stage should move the run.
+    if (viewportName === 'phone') {
+      const places = () => page.evaluate(() => Object.fromEntries([
+        ...['base', 'storm', 'fire', 'wolf', 'void'].map(bow => [bow, JSON.parse(localStorage.getItem('zh-de-bow-place-' + bow))]),
+        ['active', JSON.parse(localStorage.getItem('zh-de-last-bow'))],
+      ]));
+      const initial = await places();
+      assert.deepEqual(initial, { base: 'tomb', storm: 'altar', fire: 'altar', wolf: 'altar', void: 'altar', active: 'void' });
+      const quick = armory.locator('.castle-armory__lookups a');
+      const bonfires = armory.getByRole('link', { name: 'Bonfires for Storm Bow', exact: true });
+      const mark = page.getByRole('checkbox', { name: 'Clock Tower bonfire lit', exact: true });
+      let marked;
+      for (const link of await quick.all()) {
+        const target = new URL(await link.getAttribute('href'), base);
+        assert.equal(target.searchParams.get('lookup'), '1');
+        assert.equal(target.searchParams.get('from'), 'upgrade-bow');
+        await link.click();
+        await page.locator('.castle-task' + target.hash).waitFor();
+        if (target.hash === '#bow-bonfires') {
+          marked = !(await mark.isChecked());
+          await mark.setChecked(marked);
+          await page.reload();
+          await mark.waitFor();
+          assert.equal(await mark.isChecked(), marked);
+        }
+        assert.deepEqual(await places(), initial, 'Lookup moved the run at ' + target.hash);
+        await page.getByRole('link', { name: /All bows$/ }).click();
+        await armory.waitFor();
+      }
+      await bonfires.click();
+      await page.getByRole('link', { name: 'View all Storm Bow steps' }).click();
+      await page.locator('.castle-task#bow-bonfires').waitFor();
+      assert.deepEqual(await places(), initial);
+      await page.locator('.castle-turn a[rel="next"]').click();
+      await page.locator('.castle-task#bow-wall-run').waitFor();
+      assert.equal(new URL(page.url()).search, originQuery);
+      assert.deepEqual(await places(), { ...initial, active: 'storm', storm: 'wall-run' });
+      await page.getByRole('link', { name: /All bows$/ }).click();
+      await bonfires.click();
+      assert.equal(await mark.isChecked(), marked, 'The lookup mark survives an explicit stage change');
+      assert.equal(await page.getByRole('link', { name: 'Resume · Wind panels' }).getAttribute('href'),
+        bowsRoute + '/electric' + originQuery + '#bow-wall-run');
+    }
 
     const focusedRoutes = [
       { route: '/maps/der-eisendrache/wisps', selector: '.de-wisp-page', required: [/8 Possible Wisp Objects/i, /4 hits per cycle/i, /Second Trip/i] },

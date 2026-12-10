@@ -106,11 +106,43 @@ export async function captureSegments(page, route) {
   } else {
     await visitTabs();
   }
+  // Der's quest and bow guides show one stage at a time.
+  if (route === '/maps/der-eisendrache') {
+    const picker = page.getByRole('combobox', { name: 'Jump to step' });
+    for (const id of await picker.locator('option').evaluateAll(options => options.map(option => option.value).filter(Boolean))) {
+      await picker.selectOption(id);
+      await page.locator('.dq-current[id="' + id + '"]').waitFor();
+      await collect();
+    }
+  }
+  if (route.startsWith('/maps/der-eisendrache/bows/')) {
+    const stages = page.locator('main nav.castle-stages a');
+    for (const stage of await stages.all()) {
+      await stage.click();
+      await stage.and(page.locator('[aria-current="step"]')).waitFor();
+      await collect();
+      const field = page.locator('main .bow-field__choices button');
+      for (const choice of await field.all()) {
+        await choice.click();
+        await collect();
+      }
+    }
+  }
+  if (route === '/maps/gorod-krovi/valves') {
+    await page.getByRole('combobox', { name: 'Green light starts at' }).selectOption('Dragon Command');
+    await page.getByRole('combobox', { name: 'Master Cylinder is at' }).selectOption('Armory');
+    await page.getByText('Five settings ready.', { exact: true }).waitFor();
+    await collect();
+  }
   const wispLocations = page.getByRole('combobox', { name: '8 Possible Wisp Objects', exact: true });
   if (await wispLocations.count()) {
-    for (const value of await wispLocations.locator('option').evaluateAll(options => options.map(option => option.value))) {
-      await wispLocations.selectOption(value);
-      await collect();
+    const hunt = page.getByRole('combobox', { name: 'Active Wisp hunt' });
+    for (const pass of ['first', 'second']) {
+      await hunt.selectOption(pass);
+      for (const value of await wispLocations.locator('option').evaluateAll(options => options.map(option => option.value))) {
+        await wispLocations.selectOption(value);
+        await collect();
+      }
     }
   }
   const secrets = page.getByRole('combobox', { name: 'Map secret', exact: true });

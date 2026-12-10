@@ -11,6 +11,7 @@ import soeGuideSteps from '../data/soeGuideSteps';
 import references from '../data/stepDetails';
 import station from '../assets/station-box.webp';
 import { districts } from '../data/districts';
+import FlagDefense from '../components/FlagDefense';
 import '../styles/MainGuideFlat.css';
 
 const acts = [
@@ -50,6 +51,7 @@ function DistrictReference() {
   const [view, setView] = useState('item');
   const district = districts[selected];
   const itemView = view === 'item';
+  const flagRoute = district.flagSpots.join(' → ') + ' → ' + district.room;
   return (
     <section className="soe-district" id="districts" aria-labelledby="soe-districts-title">
       <div id="district-flags" className="soe-reference-head">
@@ -63,7 +65,7 @@ function DistrictReference() {
           </button>
         ))}
       </div>
-      {lookupFlags && <p className="soe-flag-address"><strong>{district.name}</strong>{district.flag}</p>}
+      {lookupFlags && <p className="soe-flag-address"><strong>{district.name}</strong>{flagRoute}</p>}
       <div className="soe-district-scene" aria-live="polite">
         <div className="soe-district-evidence">
           <ZoomImage className="soe-landmark" src={itemView ? district.itemPhoto : district.photo}
@@ -80,7 +82,7 @@ function DistrictReference() {
           <dl className="soe-fields">
             <div><dt>{district.item}</dt><dd>{district.pickup}</dd></div>
             <div><dt>Arch-Ovum circle</dt><dd>{district.circle}</dd></div>
-            {!lookupFlags && <div><dt>Flag placements</dt><dd>{district.flag}</dd></div>}
+            {!lookupFlags && <div><dt>Flag placements</dt><dd>{flagRoute}</dd></div>}
           </dl>
         </div>
       </div>
@@ -149,7 +151,7 @@ export default function MainGuide() {
             <div className="soe-gate-count"><strong>4</strong><span>Gateworms</span><strong>~30 s</strong><span>Ritual</span></div>
           </Step>
           <Step index={3}>{references[3].refs.find(ref => ref.key === 'keeper').render()}</Step>
-          <Step index={4}><Link className="soe-inline-jump" to="#district-flags" onClick={event => repeatJump('district-flags', event)}>Look up district flag placements ↑</Link></Step>
+          <Step index={4}><FlagDefense /><Link className="soe-inline-jump" to="#district-flags" onClick={event => repeatJump('district-flags', event)}>Look up district flag placements ↑</Link></Step>
           <Step index={5}><div className="soe-boss-players"><span>Solo <b>1 Keeper</b></span><span>Co-op <b>4 Keepers</b></span></div></Step>
           <Step index={6}><TramPosts /></Step>
         </ol>

@@ -22,7 +22,7 @@ export default function CogGuidePage({ number, title, description, note, steps }
         <div>
           <div className="island-callout"><strong>{note.label}</strong><p>{note.body}</p></div>
           <ol className="island-procedure">
-            {steps.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.summary}</p>{step.details && <ul>{step.details.map(detail => <li key={detail}>{detail}</li>)}</ul>}</li>)}
+            {steps.map(step => <li key={step.title}><h3>{step.title}</h3>{step.summary && <p>{step.summary}</p>}{step.details && <ul>{step.details.map(detail => <li key={detail}>{detail}</li>)}</ul>}</li>)}
           </ol>
           <div className="cog-detail-recovery"><CollectCog index={Number(number) - 1} /></div>
         </div>

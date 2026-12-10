@@ -12,7 +12,7 @@ function bowEntry(slug, title, keywords, stage) {
   const from = slug === 'base' ? 'base-bow' : 'upgrade-bow';
   return {
     map: 'der-eisendrache', kind: stage ? 'tool' : 'page', title, keywords,
-    to: `/maps/der-eisendrache/bows/${slug}?from=${from}${stage ? '#bow-' + stage : ''}`,
+    to: `/maps/der-eisendrache/bows/${slug}?from=${from}${stage ? '&lookup=1#bow-' + stage : ''}`,
   };
 }
 
@@ -117,6 +117,10 @@ export const SEARCH_ENTRIES = [
   bowEntry('void', 'Void Bow', []),
   bowEntry('electric', 'Storm Bow bonfire sightlines', ['storm bonfires', 'lightning bow bonfires'], 'bonfires'),
   bowEntry('fire', 'Fire Bow fireplace', ['fire fireplace', 'fire bow hearth'], 'fireplace'),
+  bowEntry('fire', 'Fire Bow air shots', ['fire bow rings', 'circle shots', 'wundersphere lineups'], 'airborne-rings'),
+  bowEntry('electric', 'Storm Bow charged shots', ['charged bonfires', 'urn shots', 'electrify fires'], 'electrify'),
+  bowEntry('wolf', 'Wolf Bow dig sites', ['wolf bones', 'wolf digs'], 'dig-sites'),
+  bowEntry('void', 'Void Bow knight symbols', ['knight crests', 'knight statues', 'void symbols'], 'crests'),
   bowEntry('wolf', 'Wolf Bow paintings', ['wolf paintings', 'painting order'], 'paintings'),
   bowEntry('void', 'Void Bow skull locations', ['void skulls', 'void bow skulls'], 'skulls'),
   bowEntry('void', 'Void Bow name sequence', ['void name', 'keeper name', 'void glyph order'], 'name'),

@@ -9,6 +9,7 @@ import mainSteps from '../data/mobGuideSteps';
 import useMobChecklist from './useMobChecklist';
 import FlightChecklist from './FlightChecklist';
 import PrisonerCodes from './PrisonerCodes';
+import AudioTrail from './AudioTrail';
 import MobPhoto from './MobPhoto';
 import keySpawn from '../assets/images/motd-warden-s-key-cafeteria-spawn.webp';
 import schematic from '../../../../apps/hub/src/assets/images/BO2/Mob_Of_The_Dead.webp';
@@ -65,7 +66,6 @@ function Entry({ step, back, showKeyPhoto }) {
   const extra = name && reference.refs?.find((item) => item.label === name || item.items?.some((line) => line.k === name));
   const notes = ['spoon', 'skulls', 'codes'].includes(step.id)
     ? reference.problems?.filter((line) => !step.details.includes(line)) : [];
-  const Lines = step.id === 'audio' ? 'ol' : 'ul';
   const titleId = earlierAnchors[step.id] || `mob-entry-${step.id}`;
 
   return (
@@ -82,9 +82,9 @@ function Entry({ step, back, showKeyPhoto }) {
       {step.id === 'plane' ? <>
         <FlightChecklist crossing="plane" />
         <p><LocationLine text={roofAccess} /></p>
-      </> : step.id === 'skulls' ? <SkullChecklist /> : <Lines className="mob-sheet-step__lines">
+      </> : step.id === 'skulls' ? <SkullChecklist /> : step.id === 'audio' ? <AudioTrail /> : <ul className="mob-sheet-step__lines">
         {step.details.map((detail) => <li key={detail}><LocationLine text={detail} /></li>)}
-      </Lines>}
+      </ul>}
       {(step.id === 'trip-2' || step.id === 'trip-3') && <FlightChecklist crossing={step.id} />}
       {(extra || notes?.length > 0) && (
         <details className="mob-notes">

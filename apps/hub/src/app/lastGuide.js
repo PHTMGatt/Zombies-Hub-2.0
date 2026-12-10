@@ -15,6 +15,7 @@ const guideParams = {
 
 function validParam(path, name, value) {
   if (name === 'from') return slug.test(value);
+  if (path.startsWith('/maps/der-eisendrache/bows/') && name === 'lookup') return value === '1';
   if (path.startsWith('/maps/origins/speed-run') && name === 'checkpoint') return slug.test(value);
   if (path.startsWith('/maps/shadows-of-evil')) {
     if (name === 'crew') return value === '4';

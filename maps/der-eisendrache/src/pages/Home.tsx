@@ -108,7 +108,7 @@ export default function Home() {
           <div className="dq-position"><span>{number(index)} / 12</span><span>{places[id]}</span></div>
           <h3 id="dq-current-title" aria-live="polite"><span className="dq-sr">Step {index + 1}: </span>{title}</h3>
           <p className="dq-goal">{goal}</p>
-          {id === 'base-bow' && <p className="dq-qualification">One kill wakes a dragon. Wait for each bite before the next kill, until its head crumbles.</p>}
+          {id === 'base-bow' && <p className="dq-qualification">One kill wakes each dragon. Feed it seven zombies, waiting for each bite. Its head crumbles when it’s full.</p>}
           {id === 'past-lab-1' && <p className="dq-qualification">Repeating the hunt? Read Groph’s new code on this visit.</p>}
           {id === 'keeper-ritual' && <p className="dq-qualification">The Keeper turns solid after the fourth site and returns to the pyramid.</p>}
           {id === 'mpd-prep' && <p className="dq-qualification">Refill ammo and repair shields first. Planting the Ragnaroks starts the boss fight.</p>}

@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
 import ZoomImage from '../components/ZoomImage';
 import useRunList from '../components/useRunList';
+import EggCooling from '../components/EggCooling';
 import buildables from '../data/buildables';
 import part from '../assets/gk-shield-maw-first-spawn.webp';
 import generator from '../assets/gk-dragon-network-controller.webp';
@@ -34,6 +35,7 @@ export default function Buildables({ back }) {
           <ul>{item.steps.map(step => <li key={step}><label><input type="checkbox" checked={done.includes(step)}
             onChange={event => save(event.target.checked ? [...done,step] : done.filter(value => value !== step))} /><span>{step}</span></label></li>)}</ul>
           <p>{item.note}</p>
+          {item.id === 'gauntlet' && <EggCooling />}
           {selected === item && back}
         </section>
       </section>;

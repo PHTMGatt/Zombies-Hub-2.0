@@ -5,6 +5,7 @@
  */
 import React from 'react';
 import ArchOvumCircles from '../components/ArchOvumCircles';
+import FlagDefense from '../components/FlagDefense';
 import RunNote from '../../../../shared/guide/RunNote';
 import soeGuide from './soeGuide';
 
@@ -179,6 +180,7 @@ const soeGuideSteps = [
     goal: 'Raise the book in Nero’s room, take the flag underground, defend it at each district’s placements, deliver it to that ritual table.',
     critical: [line(FLAG, /flag takes too much damage/)],
     refs: [
+      { type: 'custom', key: 'flag-defense', render: () => React.createElement(FlagDefense) },
       { type: 'sequence', label: 'District order', items: ['Canals', 'Waterfront', 'Footlight', 'Junction'] },
       { type: 'facts', label: 'The flag', items: [
         { k: 'Route choice', v: 'The sequence above follows the walkthrough. A speed run can start at Junction and save Waterfront for last.' },

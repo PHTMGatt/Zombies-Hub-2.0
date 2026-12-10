@@ -1,6 +1,974 @@
 [
   {
     "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/wolf"
+    ],
+    "texts": [
+      "Bow Path",
+      "Overview",
+      "Medium",
+      "Start:",
+      "Upgrade Route",
+      "Quick Notes"
+    ],
+    "replacedBy": [
+      "Wolf Bow",
+      "Bring Wrath of the Ancients.",
+      "Activate the paintings in story order",
+      "Keep the last zombie controlled before the anti-gravity wall shot."
+    ],
+    "reason": "The named stage guide replaces section labels and the subjective difficulty rating. Its first stage identifies the required bow and its tomb stage carries the preparation note.",
+    "spec": "maps/der-eisendrache/src/data/bowGuides.ts, Wolf route"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/wolf"
+    ],
+    "texts": [
+      "A route-heavy upgrade with a fixed painting story order, a ghost-wolf escort, and one anti-gravity wall shot."
+    ],
+    "replacedBy": [
+      "Activate the paintings in story order",
+      "Follow the spectral wolf.",
+      "Shoot the lit mark while airborne."
+    ],
+    "reason": "The fixed order, escort and low-gravity shot are shown where each action is performed.",
+    "spec": "docs/sources/der-eisendrache.md, Wolf Bow [S6] [S14] 01:01, 02:45, 05:14"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/wolf"
+    ],
+    "texts": [
+      "Four story paintings around the castle",
+      "The painting positions can vary; the story order does not."
+    ],
+    "replacedBy": [
+      "The paintings shuffle each game.",
+      "Trophy Room, Clock Tower, church balcony and hall by Samantha’s room.",
+      "King on throne with wolves",
+      "King on horseback with flag",
+      "Castle struck by lightning",
+      "Slain king, servant mourning"
+    ],
+    "reason": "The room directions identify the search area. The numbered photograph buttons show the four recognition cues in story order.",
+    "spec": "docs/sources/der-eisendrache.md, Wolf Bow [S6] [S14] 01:01–01:36"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/wolf"
+    ],
+    "texts": [
+      "The wall / crypt in the Undercroft opens after the painting sequence. Collect the broken Wolf arrow inside."
+    ],
+    "replacedBy": [
+      "Go down from the Family Crypt into the Undercroft.",
+      "Collect the arrow where the marked wall crumbles at the foot of the stairs."
+    ],
+    "reason": "The arrow step names the route and pickup wall after the paintings.",
+    "spec": "docs/sources/der-eisendrache.md, Wolf Bow [S6] [S14] 02:16"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/wolf"
+    ],
+    "texts": [
+      "Drop the wolf skull"
+    ],
+    "replacedBy": [
+      "Outside the Rocket Test bunker, shoot the base of the red flagpole high above the blast doors.",
+      "Pick up the glowing skull that rolls downhill."
+    ],
+    "reason": "The flagpole target and retrieval cue identify both ends of the skull drop.",
+    "spec": "docs/sources/der-eisendrache.md, Wolf Bow [S6] [S14] 02:29"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/wolf"
+    ],
+    "texts": [
+      "Place the skull on the wolf skeleton near the Pyramid. Follow the ghost wolf when it begins moving."
+    ],
+    "replacedBy": [
+      "Place the skull on the headless skeleton beside the wolf-marked box at the pyramid.",
+      "Follow the spectral wolf."
+    ],
+    "reason": "The summon stage identifies the correct skeleton and whom to follow.",
+    "spec": "docs/sources/der-eisendrache.md, Wolf Bow [S6] [S14] 02:45"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/wolf"
+    ],
+    "texts": [
+      "Complete all three dig sites",
+      "At each dig location, kill zombies to feed the wolf’s soul meter, then interact with the completed site to collect the bones before following it onward."
+    ],
+    "replacedBy": [
+      "Recover three sets of bones",
+      "make about ten nearby kills",
+      "hold Use at the mound even if no pickup prompt appears.",
+      "Middle of the Upper Courtyard.",
+      "Slope outside spawn near Double Tap, before the Gate Trap.",
+      "Undercroft beside the Pack-a-Punch location."
+    ],
+    "reason": "The dig stage names all three sites, the souls needed and the unprompted pickup before the wolf moves.",
+    "spec": "docs/sources/der-eisendrache.md, Wolf Bow [S6] [S14] 03:20"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/wolf"
+    ],
+    "texts": [
+      "Shoot the wall symbol",
+      "At the final Undercroft stop, activate anti-gravity, wall-run, and shoot the glowing wolf symbol while airborne.",
+      "Take the reforged arrow",
+      "A platform appears. Reach it and interact with the skeleton to receive the reforged Wolf arrow."
+    ],
+    "replacedBy": [
+      "For low gravity, stand on all four pyramid floor tiles until each stays blue.",
+      "wall-run toward the twin wolf heads",
+      "Shoot the lit mark while airborne.",
+      "It may take more than one hit to form the ledge.",
+      "Land on it, use the coffin and take the arrow from the skeleton."
+    ],
+    "reason": "The tomb stage connects the airborne shot and ledge to the arrow, including the repeat-hit recovery.",
+    "spec": "docs/sources/der-eisendrache.md, Wolf Bow [S6] [S14] 05:14; [S16 03:19]"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/wolf"
+    ],
+    "texts": [
+      "Finish at the Pyramid",
+      "Place the arrow into the Wolf altar, feed zombie souls, insert the base bow, and take the upgraded Wolf Bow."
+    ],
+    "replacedBy": [
+      "Set the reforged arrow in the wolf-marked box beside the pyramid.",
+      "Get 20 kills yourself on the pyramid floor or its steps.",
+      "When souls stop flowing in, place the base bow in the box. Take the Wolf Bow when it rises."
+    ],
+    "reason": "The named altar keeps the arrow, soul charge, base-bow deposit and collection in order.",
+    "spec": "docs/sources/der-eisendrache.md, Wolf Bow [S6] [S14]; [S16 03:38]"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/wolf"
+    ],
+    "texts": [
+      "Need to see the shot? Open video reference",
+      "Video reference by"
+    ],
+    "replacedBy": [
+      "walkthrough",
+      "Video by",
+      "MrTLexify"
+    ],
+    "reason": "The route footer contains the expandable Wolf walkthrough and its original creator credit.",
+    "spec": "maps/der-eisendrache/src/data/bowGuides.ts, Wolf route video"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/void"
+    ],
+    "texts": [
+      "Bow Path",
+      "Overview",
+      "Medium / Memory",
+      "Start:",
+      "Upgrade Route",
+      "Quick Notes"
+    ],
+    "replacedBy": [
+      "Void Bow",
+      "Carry Wrath of the Ancients.",
+      "Words from the urn",
+      "Your firing order"
+    ],
+    "reason": "The route title, actual prerequisite and recording controls replace generic headings and a subjective memory rating.",
+    "spec": "maps/der-eisendrache/src/data/bowGuides.ts, Void route"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/void"
+    ],
+    "texts": [
+      "The puzzle-heavy path. Most of the difficulty is remembering the Keeper name and translating it into the correct rune order.",
+      "Translate the Keeper name",
+      "Write the Keeper’s three-word name down immediately."
+    ],
+    "replacedBy": [
+      "tap the three crest names as the urn speaks.",
+      "Words from the urn",
+      "At each named knight, tap its crest below, then the glyph it shows.",
+      "Your firing order"
+    ],
+    "reason": "The player can record the three spoken words in order and keep each matching knight glyph for this run.",
+    "spec": "docs/sources/der-eisendrache.md, Void Bow [S7] [S15] 02:59–04:42"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/void"
+    ],
+    "texts": [
+      "Purple glyph above the Gate Trap / Double Tap side",
+      "Start the Void quest",
+      "Shoot the purple glyph above the Gate Trap / Double Tap side with the base bow and collect the broken arrow."
+    ],
+    "replacedBy": [
+      "Carry Wrath of the Ancients.",
+      "Between the Gate Trap doors near Double Tap, shoot the purple mark on the sloping ceiling.",
+      "Take the broken arrow from the wall."
+    ],
+    "reason": "The opening stage specifies the required bow, target location and arrow pickup.",
+    "spec": "docs/sources/der-eisendrache.md, Void Bow [S7] [S15] 00:19"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/void"
+    ],
+    "texts": [
+      "Open the ritual tile",
+      "In the Trophy Room / tunnel area, get a melee kill on the glowing purple tile while holding the bow, then activate the Keeper urn that opens."
+    ],
+    "replacedBy": [
+      "In the Trophy Room beneath the Clock Tower, equip the bow.",
+      "Kill a zombie with the bow’s melee attack on the glowing purple tile.",
+      "Use the exposed urn to raise it."
+    ],
+    "reason": "The urn stage identifies the tile, weapon, melee kill and interaction.",
+    "spec": "docs/sources/der-eisendrache.md, Void Bow [S7] [S15] 00:29"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/void"
+    ],
+    "texts": [
+      "Collect all six skulls"
+    ],
+    "replacedBy": [
+      "Return six skulls",
+      "Use each skull where it sits.",
+      "Mule Kick",
+      "Double Tap",
+      "Samantha’s room",
+      "Church windowsill",
+      "Teleporter",
+      "Rocket Test"
+    ],
+    "reason": "The six selectable pickup references supplement the return cue at the skull stage.",
+    "spec": "docs/sources/der-eisendrache.md, Void Bow [S7] [S15] 01:20"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/void"
+    ],
+    "texts": [
+      "Return to the ritual urn, make six crawlers, and feed them into it. Listen carefully when the Keeper speaks its three-word name."
+    ],
+    "replacedBy": [
+      "Bring six live crawlers into the Trophy Room circle.",
+      "When the skulls finish feeding, tap the three crest names as the urn speaks.",
+      "Shoot the urn to hear the name again."
+    ],
+    "reason": "The circle, crawler count and replay cue let the player start and capture the three-word name.",
+    "spec": "docs/sources/der-eisendrache.md, Void Bow [S7] [S15] 02:29–02:59"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/void"
+    ],
+    "texts": [
+      "Collect the matching runes",
+      "Kill zombies until the correct three rune/glyph drops appear for the symbols you memorized."
+    ],
+    "replacedBy": [
+      "Get your own kills anywhere and grab purple glyph drops before they vanish.",
+      "Check the Trophy Room floor for the three glyphs your statues revealed."
+    ],
+    "reason": "The glyph stage describes the personal drops, collection deadline and which three are required.",
+    "spec": "docs/sources/der-eisendrache.md, Void Bow [S7] [S15] 05:03"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/void"
+    ],
+    "texts": [
+      "Shoot the rune order",
+      "Place / view the three symbols on the floor and shoot them in the translated order. The success cue is the Keeper saying, “That is my name.”",
+      "Do not guess the rune order — a mistake wastes more time than checking the translation."
+    ],
+    "replacedBy": [
+      "Your firing order",
+      "Shoot the three floor glyphs in the order the urn spoke their crests.",
+      "Listen for “That is my name.”",
+      "Use the pillar of flame and collect the reforged arrow.",
+      "A rejected name sends the skulls after you."
+    ],
+    "reason": "The firing sequence, exact spoken success cue and rejection cue distinguish confirmation from a retry.",
+    "spec": "docs/sources/der-eisendrache.md, Void Bow [S7] [S15] 06:17–08:11; maps/der-eisendrache/src/data/bowData/VoidBow.ts 05:24"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/void"
+    ],
+    "texts": [
+      "Finish at the Pyramid",
+      "Take the reforged Void arrow, place it into the Void altar, feed zombie souls, insert the base bow, and collect the upgraded Void Bow."
+    ],
+    "replacedBy": [
+      "Set the reforged arrow in the skull-marked box beside the pyramid.",
+      "Get 20 kills yourself on the pyramid floor or its steps.",
+      "When souls stop flowing in, place the base bow in the box. Take the Void Bow when it rises."
+    ],
+    "reason": "The final altar retains the correct box, soul charge, base-bow deposit and upgraded bow pickup.",
+    "spec": "docs/sources/der-eisendrache.md, Void Bow [S7] [S15] 08:11; maps/der-eisendrache/src/data/bowGuides.ts, Void route"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/void"
+    ],
+    "texts": [
+      "Need to see the shot? Open video reference",
+      "Video reference by"
+    ],
+    "replacedBy": [
+      "walkthrough",
+      "Video by",
+      "MrTLexify"
+    ],
+    "reason": "The route footer contains the expandable Void walkthrough and its original creator credit.",
+    "spec": "maps/der-eisendrache/src/data/bowGuides.ts, Void route video"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache"
+    ],
+    "texts": [
+      "Dragons · 8 single kills each",
+      "The old guide was wrong: you do NOT collect arrows from the dragon throats and you do NOT place three arrows into the Pyramid."
+    ],
+    "replacedBy": [
+      "One kill wakes each dragon. Feed it seven zombies, waiting for each bite. Its head crumbles when it’s full.",
+      "Feed the three dragons. Collect the bow in the Family Crypt."
+    ],
+    "reason": "The eight kills are one wake-up and seven feeds. Reaching the crypt replaces the old warning about imaginary arrow pickups.",
+    "spec": "docs/sources/der-eisendrache.md, Main Quest step 1 and Wrath of the Ancients [S3] [S16 00:04] [S17 05:04]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache"
+    ],
+    "texts": [
+      "Base bow guide"
+    ],
+    "replacedBy": [
+      "Dragon locations",
+      "Wrath of the Ancients"
+    ],
+    "reason": "The base-bow link identifies its three dragon locations.",
+    "spec": "docs/sources/der-eisendrache.md, Main Quest step 1 and Wrath of the Ancients [S3] [S16 00:04] [S17 05:04]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/parts"
+    ],
+    "texts": [
+      "Grab the setup you need and get back to the Easter Egg. The Ragnaroks are required for boss entry; the Shield is worth building early."
+    ],
+    "replacedBy": [
+      "Build the Shield early. Every player needs a Ragnarok DG-4 before entering the Keeper fight."
+    ],
+    "reason": "The equipment introduction keeps both the recommended shield and the mandatory boss loadout.",
+    "spec": "docs/sources/der-eisendrache.md, Ragnarok DG-4 / Boss prep and entry [S8] [S17 00:40]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/parts"
+    ],
+    "texts": [
+      "Kill the first Panzersoldat and collect the dropped Ragnarok part."
+    ],
+    "replacedBy": [
+      "Take the drop from the first Panzersoldat. If it vanishes, the next Panzer drops it again."
+    ],
+    "reason": "The Panzer pickup adds the recovery if its drop disappears.",
+    "spec": "docs/sources/der-eisendrache.md, Ragnarok DG-4 / Boss prep and entry [S8] [S17 00:40]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/parts"
+    ],
+    "texts": [
+      "Activate the Death Ray, then use the correct Wundersphere route to catch the floating part above the Bastion."
+    ],
+    "replacedBy": [
+      "Fire the Death Ray. Look above the Bastion for the floating part. Catch it in flight from the Upper Courtyard Wundersphere outside the church or the sphere above Double Tap."
+    ],
+    "reason": "The Death Ray part names both Wundersphere launch points.",
+    "spec": "docs/sources/der-eisendrache.md, Ragnarok DG-4 / Boss prep and entry [S8] [S17 00:40]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/parts"
+    ],
+    "texts": [
+      "Build It",
+      "Take all three pieces to a workbench. Make sure every player has Ragnaroks before the boss-entry tiles."
+    ],
+    "replacedBy": [
+      "Build at the Church, Gatehouse above Double Tap, or Undercroft workbench. Each player needs a DG-4 before the boss-entry tiles."
+    ],
+    "reason": "The assembly location and per-player requirement are visible before any pickup is checked.",
+    "spec": "docs/sources/der-eisendrache.md, Ragnarok DG-4 / Boss prep and entry [S8] [S17 00:40]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows"
+    ],
+    "texts": [
+      "Bow Path",
+      "Overview",
+      "Choose Your Bow",
+      "Electric"
+    ],
+    "replacedBy": [
+      "Bow upgrades",
+      "Ranked games: one upgraded bow per player (solo: one). Local/offline and unranked games: all four.",
+      "Storm Bow",
+      "Fire Bow",
+      "Wolf Bow",
+      "Void Bow",
+      "Three dragon locations"
+    ],
+    "reason": "The chooser uses the in-game Storm Bow name, links to each upgrade and keeps the base-bow reference and lobby prerequisite.",
+    "spec": "docs/sources/der-eisendrache.md, Prerequisites [S1] and the four named upgrade routes [S4–S7]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/base"
+    ],
+    "texts": [
+      "Bow Path",
+      "Overview",
+      "Easy",
+      "Start:",
+      "Important",
+      "Upgrade Route",
+      "Quick Notes"
+    ],
+    "replacedBy": [
+      "Base Bow",
+      "Wrath of the Ancients",
+      "Open the castle as you go. Feed the three dragon heads in any order, one zombie at a time.",
+      "Courtyard dragon",
+      "Mission Control dragon",
+      "Undercroft dragon",
+      "Claim Wrath of the Ancients"
+    ],
+    "reason": "The concrete route and its four distinct stages replace generic section names and a subjective difficulty rating.",
+    "spec": "docs/sources/der-eisendrache.md, Wrath of the Ancients [S3] [S16 00:04] [S17 05:04]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/base"
+    ],
+    "texts": [
+      "Every elemental bow starts here. Feed all three dragons, then claim the Wrath of the Ancients from the Family Crypt.",
+      "Three dragon heads around the castle",
+      "The old guide was wrong: you do NOT collect arrows from the dragon throats and you do NOT place three arrows into the Pyramid."
+    ],
+    "replacedBy": [
+      "From the pyramid, climb toward the church. In the Family Crypt, take the bow behind the resting knight.",
+      "An empty tomb means a dragon still needs feeding. If you already earned the bow and lost it, collect it here again.",
+      "Feed the three dragon heads in any order"
+    ],
+    "reason": "The collection stage locates the real bow behind the resting knight; a missing bow sends the player back to unfinished dragons.",
+    "spec": "docs/sources/der-eisendrache.md, Wrath of the Ancients [S3] [S16 00:04] [S17 05:04]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/base"
+    ],
+    "texts": [
+      "Kill eight zombies one at a time beneath the dragon above the tunnel near Double Tap. Wait for each eating animation before making the next kill."
+    ],
+    "replacedBy": [
+      "Above the courtyard door to the Undercroft past Double Tap, use one nearby kill to wake the dragon. Feed it one corpse at a time, waiting for each bite.",
+      "After seven feeds, the head crumbles."
+    ],
+    "reason": "The first kill wakes the courtyard head. Seven timed feeds finish it.",
+    "spec": "docs/sources/der-eisendrache.md, Wrath of the Ancients [S3] [S16 00:04] [S17 05:04]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/base"
+    ],
+    "texts": [
+      "Repeat the eight single-feed kills at the dragon in the fireplace / Mission Control area by Speed Cola."
+    ],
+    "replacedBy": [
+      "Wake the head over the church fireplace by Speed Cola. Feed it one nearby zombie at a time until the stone breaks.",
+      "After seven feeds, the head crumbles."
+    ],
+    "reason": "A wake-up and seven feeds replace the imprecise eight-feed wording.",
+    "spec": "docs/sources/der-eisendrache.md, Wrath of the Ancients [S3] [S16 00:04] [S17 05:04]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/base"
+    ],
+    "texts": [
+      "Need to see the shot? Open video reference",
+      "Video reference by"
+    ],
+    "replacedBy": [
+      "Base Bow walkthrough",
+      "Video by",
+      "SBZ vSylent"
+    ],
+    "reason": "The same walkthrough is available in an expandable player with a named creator.",
+    "spec": "docs/sources/der-eisendrache.md, Wrath of the Ancients [S3] [S16 00:04] [S17 05:04]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/electric"
+    ],
+    "texts": [
+      "Bow Path",
+      "Overview",
+      "The fastest and most forgiving upgrade path. Excellent for the main quest and crowd control.",
+      "Easy / Fast",
+      "Start:",
+      "Upgrade Route",
+      "Quick Notes"
+    ],
+    "replacedBy": [
+      "Storm Bow",
+      "Kreema",
+      "Bring Wrath of the Ancients.",
+      "Break the weather vane",
+      "Light the three bonfires",
+      "Cross five wind panels",
+      "Charge the Storm altar"
+    ],
+    "reason": "Practical prerequisites and route anchors replace subjective difficulty and overview headings.",
+    "spec": "docs/sources/der-eisendrache.md, Storm Bow [S4] [S12] [S16 01:16]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/electric"
+    ],
+    "texts": [
+      "Weather vane at the Bastion / Death Ray",
+      "Shoot the weather vane near the Death Ray with the base bow. Pick up the broken arrow that drops."
+    ],
+    "replacedBy": [
+      "From the Death Ray platform, shoot the vane on the small tower facing the Clock Tower. Take the broken arrow from the fallen brickwork."
+    ],
+    "reason": "The first stage identifies the exact vane, shooting platform and broken-arrow pickup.",
+    "spec": "docs/sources/der-eisendrache.md, Storm Bow [S4] [S12] [S16 01:16]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/electric"
+    ],
+    "texts": [
+      "Ignite three distant bonfires"
+    ],
+    "replacedBy": [
+      "Light the three bonfires",
+      "Use charged bow shots. Each distant woodpile must visibly burn. Any order works.",
+      "Look left from outside the Clock Tower toward the turret.",
+      "Stand at the KRM wall buy. Aim over the parapet at the distant ridge.",
+      "From the rocket platform, look to the right of the rocket at the snowy cliff."
+    ],
+    "reason": "All three bonfires have individual aiming references.",
+    "spec": "docs/sources/der-eisendrache.md, Storm Bow [S4] [S12] [S16 01:16]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/electric"
+    ],
+    "texts": [
+      "Run all five wall symbols",
+      "Activate low gravity in the Undercroft and wall-run across all five glowing wind symbols without touching the floor.",
+      "Do the low-gravity wall run before the room gets crowded."
+    ],
+    "replacedBy": [
+      "Stand on each of the four floor tiles around the pyramid until it stays blue. During low gravity, wall-run across all five long, hexagonal wind carvings without touching the floor.",
+      "Start the wall run before the room fills with zombies. Touched the floor? Start the five again during this low-gravity cycle or the next."
+    ],
+    "reason": "The wall run includes low-gravity activation, all five panels, the floor rule, crowd timing and a retry.",
+    "spec": "docs/sources/der-eisendrache.md, Storm Bow [S4] [S12] [S16 01:16]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/electric"
+    ],
+    "texts": [
+      "Charge the three urns",
+      "Feed zombie souls into the urns under the Clock Tower stairs, in the room above Double Tap near the workbench, and in the Rocket tunnel."
+    ],
+    "replacedBy": [
+      "Fill three sparking urns",
+      "Feed five souls to each urn. When it stops pulling in souls, hold an arrow at full draw beside it to charge the shot.",
+      "Under the Clock Tower spiral stairs.",
+      "Beside the workbench above Double Tap.",
+      "In the Rocket Test tunnel across from the teleporter."
+    ],
+    "reason": "All three urns keep their locations, soul requirement and charged-shot cue.",
+    "spec": "docs/sources/der-eisendrache.md, Storm Bow [S4] [S12] [S16 01:16]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/electric"
+    ],
+    "texts": [
+      "Electrify and re-shoot the bonfires",
+      "Draw a charged shot beside each filled urn to electrify the arrow, then use that charged arrow on one bonfire. Each urn powers one shot.",
+      "A missed bonfire shot normally means recharging from the matching urn."
+    ],
+    "replacedBy": [
+      "At a full urn, draw until the arrow sparks. Hold the draw as you move to the sightline, then shoot the bonfire.",
+      "Lightning circles the flames after a hit.",
+      "Return to the full urn and draw a fresh charged arrow after a miss.",
+      "Under the Clock Tower stairs.",
+      "At the workbench above Double Tap.",
+      "In the tunnel leading to the rocket."
+    ],
+    "reason": "The charged shot connects each urn to its bonfire, gives the hit cue and tells players how to recover after a miss.",
+    "spec": "docs/sources/der-eisendrache.md, Storm Bow [S4] [S12] [S16 01:16]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/electric"
+    ],
+    "texts": [
+      "Forge the arrow",
+      "Return to the weather vane / electrical cloud and interact to receive the reforged Storm arrow."
+    ],
+    "replacedBy": [
+      "Return to the Death Ray. Use the blue mist below the vane, then collect the arrow after the lightning clears."
+    ],
+    "reason": "The Death Ray mist and the reforged-arrow pickup stay together.",
+    "spec": "docs/sources/der-eisendrache.md, Storm Bow [S4] [S12] [S16 01:16]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/electric"
+    ],
+    "texts": [
+      "Finish at the Pyramid",
+      "Place the arrow into the blue Storm altar around the Pyramid, feed it zombie souls, then insert the Wrath of the Ancients and collect the upgraded Storm Bow."
+    ],
+    "replacedBy": [
+      "Set the reforged arrow in the lightning-marked box beside the pyramid. Get 20 kills yourself on the pyramid floor or its steps.",
+      "When souls stop flowing in, place the base bow in the box. Take the Storm Bow when it rises."
+    ],
+    "reason": "The marked altar, personal souls, base-bow exchange and finished Storm Bow are required by this check.",
+    "spec": "docs/sources/der-eisendrache.md, Storm Bow [S4] [S12] [S16 01:16]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/electric"
+    ],
+    "texts": [
+      "Need to see the shot? Open video reference",
+      "Video reference by"
+    ],
+    "replacedBy": [
+      "Storm Bow walkthrough",
+      "Video by",
+      "CodenamePizza"
+    ],
+    "reason": "The embedded walkthrough names its bow and creator.",
+    "spec": "docs/sources/der-eisendrache.md, Storm Bow [S4] [S12] [S16 01:16]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/fire"
+    ],
+    "texts": [
+      "Bow Path",
+      "Overview",
+      "The precision path. The airborne circle shots and fireplace route are the parts most runs lose time on.",
+      "Hard",
+      "Start:",
+      "Upgrade Route",
+      "Quick Notes"
+    ],
+    "replacedBy": [
+      "Fire Bow",
+      "Kreeaho",
+      "Carry Wrath of the Ancients.",
+      "Hit three rings in flight",
+      "Carry fire to the hearth",
+      "Charge the Fire altar"
+    ],
+    "reason": "Specific shooting and fireplace stages replace generic difficulty and overview wording.",
+    "spec": "docs/sources/der-eisendrache.md, Fire Bow [S5] [S13] [S21] [S22] [S24]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/fire"
+    ],
+    "texts": [
+      "Red symbol at the top of the Clock Tower spiral stairs",
+      "Start the quest",
+      "Shoot the glowing red symbol near the top of the Clock Tower spiral stairs with the base bow and collect the broken arrow."
+    ],
+    "replacedBy": [
+      "Open the Clock Tower wall",
+      "Go to the top of the spiral stairs. Shoot the red mark and take the broken arrow where the clockwork is exposed."
+    ],
+    "reason": "The Clock Tower stage names the stairs, red mark and arrow.",
+    "spec": "docs/sources/der-eisendrache.md, Fire Bow [S5] [S13] [S21] [S22] [S24]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/fire"
+    ],
+    "texts": [
+      "Shoot the heated rock",
+      "After the Rocket Test finishes, quickly shoot the glowing heated rock on the building at the Rocket Platform. This activates the ritual circles."
+    ],
+    "replacedBy": [
+      "Wait inside the Rocket Test bunker during ignition. When the doors reopen, go outside, turn right and shoot the orange spot on the rock above the VMP wall buy.",
+      "A fireball streaks toward the castle.",
+      "If the rock cools, wait for the next test."
+    ],
+    "reason": "The rocket test stage names the target, timing, success cue and next attempt.",
+    "spec": "docs/sources/der-eisendrache.md, Fire Bow [S5] [S13] [S21] [S22] [S24]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/fire"
+    ],
+    "texts": [
+      "Hit three circles while airborne",
+      "Use the Wunderspheres and shoot each faded ritual circle while you are in the air: Clock Tower area, Death Ray area, and the route between spawn and Double Tap.",
+      "Practice the Wundersphere circle shots before attempting a speed run."
+    ],
+    "replacedBy": [
+      "Hit three rings in flight",
+      "The arrow must hit the ring while you are airborne. Use the timing for that launch point. A successful hit leaves the ring burning.",
+      "Practice the three launch angles before a timed run. If a sphere is inactive, switch on its destination pad first. Repeat the flight for any unlit ring.",
+      "Launch from the Courtyard sphere",
+      "Launch from the Wundersphere above Double Tap",
+      "Launch from the Rocket Test sphere",
+      "Match the sightline, tap fire, then launch immediately.",
+      "Aim left of the landing pad. Release just before you land.",
+      "Align with the metal fitting, look straight up and tap fire. Launch about two seconds later."
+    ],
+    "reason": "The airborne shots include a practice cue for timed attempts and individual flight paths for all three target rings.",
+    "spec": "docs/sources/der-eisendrache.md, Fire Bow [S5] [S13] [S21] [S22] [S24]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/fire"
+    ],
+    "texts": [
+      "Charge every ritual circle",
+      "Stand inside each lit circle and kill zombies until that circle erupts and finishes charging."
+    ],
+    "replacedBy": [
+      "Stand inside a burning ring until your screen edges glow. Get about ten kills with any weapon while you stay inside. The zombies can be anywhere. Repeat at the other two rings.",
+      "A full ring stops drawing souls."
+    ],
+    "reason": "The player stands inside the ring, kills with any weapon and checks when souls stop.",
+    "spec": "docs/sources/der-eisendrache.md, Fire Bow [S5] [S13] [S21] [S22] [S24]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/fire"
+    ],
+    "texts": [
+      "Read the fireplace symbol",
+      "Return to the Clock Tower clockwork and interact to reveal the symbol that identifies the fireplace you must hit."
+    ],
+    "replacedBy": [
+      "Find your fireplace",
+      "Turn the exposed clockwork where you found the arrow. Its symbol identifies a hearth. Only the matching starting ring stays lit.",
+      "Church",
+      "Supply Room",
+      "Living quarters"
+    ],
+    "reason": "The symbol and the one still-burning ring identify the hearth.",
+    "spec": "docs/sources/der-eisendrache.md, Fire Bow [S5] [S13] [S21] [S22] [S24]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/fire"
+    ],
+    "texts": [
+      "Route the flame to the fireplace",
+      "From the active ritual circle, you have four total shots to move the volcanic rock to the matching fireplace. The first shot spawns the rock; make each later shot from the red-aura landing point and put the final shot into the fireplace. Interact with the fireplace when it lights.",
+      "The fireplace route allows four total shots — plan the landing points before firing."
+    ],
+    "replacedBy": [
+      "Shoot from the lit ring toward the hearth. Stand by the mound your arrow leaves until the screen edges glow, then shoot again. Land a shot inside the fireplace within four shots total.",
+      "Use the burning fireplace to set the arrow in it. Reach the hearth in three shots or fewer for a Max Ammo.",
+      "Out of shots? Start again next round from the same lit ring."
+    ],
+    "reason": "The route retains the four-shot limit, each mound, final hearth use, three-shot reward and next-round retry.",
+    "spec": "docs/sources/der-eisendrache.md, Fire Bow [S5] [S13] [S21] [S22] [S24]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/fire"
+    ],
+    "texts": [
+      "Return to the Death Ray / floating fire interaction and complete the final fire step to receive the reforged arrow."
+    ],
+    "replacedBy": [
+      "At the Death Ray, stand under the floating sun and hold Use. Pick up the arrow after it bursts."
+    ],
+    "reason": "The Death Ray interaction specifies where to stand and when to pick up the arrow.",
+    "spec": "docs/sources/der-eisendrache.md, Fire Bow [S5] [S13] [S21] [S22] [S24]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/fire"
+    ],
+    "texts": [
+      "Finish at the Pyramid",
+      "Place the forged arrow into the Fire altar, feed zombie souls, insert the base bow, and collect the upgraded Fire Bow."
+    ],
+    "replacedBy": [
+      "Set the reforged arrow in the volcanic-rock box beside the pyramid. Get 20 kills yourself on the pyramid floor or its steps.",
+      "When souls stop flowing in, place the base bow in the box. Take the Fire Bow when it rises."
+    ],
+    "reason": "The volcanic-rock altar, personal kills, base-bow exchange and Fire Bow are checked.",
+    "spec": "docs/sources/der-eisendrache.md, Fire Bow [S5] [S13] [S21] [S22] [S24]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/bows/fire"
+    ],
+    "texts": [
+      "Need to see the shot? Open video reference",
+      "Video reference by"
+    ],
+    "replacedBy": [
+      "Fire Bow walkthrough",
+      "Video by",
+      "SBZ vSylent"
+    ],
+    "reason": "The embedded walkthrough keeps its subject and credit.",
+    "spec": "docs/sources/der-eisendrache.md, Fire Bow [S5] [S13] [S21] [S22] [S24]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/revelations",
+      "/maps/revelations/apothicon-upgrade",
+      "/maps/revelations/egg-locations",
+      "/maps/revelations/summoning-key",
+      "/maps/revelations/sound-step"
+    ],
+    "texts": [
+      "Revelations Guide · Built from the Shadows"
+    ],
+    "replacedBy": [
+      "Revelations Guide",
+      "Built from the Shadows",
+      "Location photos",
+      "Film by CodeNamePizza"
+    ],
+    "reason": "The footer separates the existing identity and attribution into individual text elements. Both identity phrases and both source links must remain.",
+    "spec": "Existing Revelations footer and guide attribution in maps/revelations/src/components/Footer.jsx"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/"
+    ],
+    "texts": [
+      "Zombies Hub 2.0",
+      "Every map. Every hunt. One hub.",
+      "A unified Call of Duty Zombies companion for map guides, Easter eggs, side quests, and the details you actually need mid-run.",
+      "Browse every map",
+      "Main Easter eggs",
+      "36",
+      "maps indexed",
+      "19",
+      "main EE maps",
+      "3",
+      "Black Ops eras",
+      "Featured routes",
+      "Pick your next run.",
+      "Full map index",
+      "Quick access",
+      "Know what you need?",
+      "Map index",
+      "Main quest guides",
+      "Side Easter eggs"
+    ],
+    "replacedBy": [
+      "Zombies field guide",
+      "Main quests",
+      "Featured guides",
+      "Shadows of Evil",
+      "Zetsubou No Shima",
+      "Side Easter Eggs"
+    ],
+    "reason": "All seven main quests are direct links on Home. The catalog link shows the active edition count. The original home artwork and six featured links remain available.",
+    "spec": "Private V2 mobile gameplay pass, December 10."
+  },
+  {
+    "layer": "rendered",
     "routes": ["/maps/mob-of-the-dead/codes"],
     "texts": ["After the third bridge trip, enter all four prisoner numbers in Afterlife and follow the black-and-white audio trail back through Alcatraz."],
     "replacedBy": ["At the bottom of the Citadel spiral, the dials cycle once you’ve returned from three bridge trips, taken the free Blundergat and collected the Cafeteria spoon.", "In Afterlife, enter all four prisoner numbers", "the screen turns black and white"],
@@ -408,7 +1376,9 @@
       "Solo can defeat the Shadowman; the final train sequence and full ending require four players."
     ],
     "replacedBy": [
-      "One to three players can capture the Shadowman. Bring four for the tram finale"
+      "shoot the Shadowman over the ritual table and use it to trap him.",
+      "Solo, duo and trio runs finish here.",
+      "Four players for the tram finale and Summoning Key icon."
     ],
     "reason": "The player counts and separate finish conditions are explicit at the top of the quest.",
     "spec": "Dec 7 creative pass; corresponding map quest and source sheet"
@@ -696,6 +1666,53 @@
     "spec": "Dec 7 creative pass; corresponding map quest and source sheet"
   },
   {
+    "layer": "data",
+    "text": "Charge the shield with the challenge lightning, electrify the zipline panel, drop onto the hidden dock.",
+    "reason": "Separate the solo pre-boarding shield strike from the co-op release over the pier.",
+    "spec": "docs/sources/zetsubou-no-shima.md, Cog 3 [S1] [S6 08:36–09:21] [S9 16:31–17:12]"
+  },
+  {
+    "layer": "data",
+    "text": "Ride the zipline, melee at the drop point",
+    "reason": "Separate the solo pre-boarding shield strike from the co-op release over the pier.",
+    "spec": "docs/sources/zetsubou-no-shima.md, Cog 3 [S1] [S6 08:36–09:21] [S9 16:31–17:12]"
+  },
+  {
+    "layer": "data",
+    "text": "A teammate electrifies the panel for the rider",
+    "reason": "Separate the solo pre-boarding shield strike from the co-op release over the pier.",
+    "spec": "docs/sources/zetsubou-no-shima.md, Cog 3 [S1] [S6 08:36–09:21] [S9 16:31–17:12]"
+  },
+  {
+    "layer": "data",
+    "text": "After every player completes all three of their Trials, charge the Zombie Shield with the challenge lightning, electrify the zipline panel, and drop onto the hidden dock to collect the third cog.",
+    "reason": "Separate the solo pre-boarding shield strike from the co-op release over the pier.",
+    "spec": "docs/sources/zetsubou-no-shima.md, Cog 3 [S1] [S6 08:36–09:21] [S9 16:31–17:12]"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/zetsubou-no-shima/cogs/3"
+    ],
+    "texts": [
+      "After every player completes all three Trials, charge the Zombie Shield with the challenge lightning, electrify the zipline setup, and drop onto the hidden dock for the third cog.",
+      "Failure point",
+      "The dangerous part is the drop timing. Missing the hidden dock can down or kill you, so clear the area and set the attempt up before riding.",
+      "Once every player has completed all three of their Trials, use the challenge lightning/electric reward to charge the Zombie Shield for this step.",
+      "Set the zipline",
+      "Go to the Lab A / Docks zipline and use the electrified-shield setup on the zipline control panel.",
+      "Ride from the Docks side toward Lab A and trigger the drop when you are over the hidden pier.",
+      "Solo: use the electrified setup, ride the zipline, then melee at the correct point to release onto the dock."
+    ],
+    "replacedBy": [
+      "Strike the fare box with the electrified shield before boarding.",
+      "Melee again when directly over the pier.",
+      "strikes the panel only when the rider is directly over the pier."
+    ],
+    "reason": "Separate the solo pre-boarding shield strike from the co-op release over the pier.",
+    "spec": "docs/sources/zetsubou-no-shima.md, Cog 3 [S1] [S6 08:36–09:21] [S9 16:31–17:12]"
+  },
+  {
     "layer": "rendered",
     "routes": [
       "/maps/zetsubou-no-shima/cogs/3"
@@ -847,7 +1864,7 @@
     "replacedBy": [
       "Six Trophies",
       "S.O.P.H.I.A. Challenges",
-      "first five challenge types can appear in a different order",
+      "The first five tasks appear in random order.",
       "keycard lockdown always comes last"
     ],
     "reason": "The challenge board retains all six trophies and challenge types, the randomized five and the final keycard lockdown.",
@@ -3620,8 +4637,8 @@
       "Tip:"
     ],
     "replacedBy": [
-      "six silver trophies",
-      "Dragon Command challenge board",
+      "Six Trophies",
+      "After KRONOS, place all six on the Dragon Command board and press the button below the monitor.",
       "/ 6 collected",
       "/ 6 complete",
       "Bomb Sequence",
@@ -3654,13 +4671,16 @@
       "/maps/gorod-krovi/valves"
     ],
     "texts": [
-      "Choose where the green light starts and where the Master Code Cylinder is located. The solver returns the five valve settings for that game."
+      "Choose where the green light starts and where the Master Code Cylinder is located. The solver returns the five valve settings for that game.",
+      "Your five valve settings appear here."
     ],
     "replacedBy": [
       "Green light starts at",
       "Master Cylinder is at",
-      "Your five valve settings appear here.",
-      "It holds the Master Code Cylinder."
+      "Select both locations.",
+      "Five settings ready.",
+      "Leave the whistling valve untouched.",
+      "Take the pink cylinder to S.O.P.H.I.A. when it releases."
     ],
     "reason": "The two labeled controls and result instructions retain both inputs and the five-valve result.",
     "spec": "December 7 map-atmospheres recovery and gameplay preservation check"
@@ -4217,7 +5237,8 @@
       "If the cycle fails, wait for the next round and prime the teleporter again."
     ],
     "replacedBy": [
-      "Listen for the growl next round to retry."
+      "At the next-round growl, start a fresh four-hit hunt.",
+      "Start the next four-wisp hunt with an upgraded bow."
     ],
     "reason": "Retry on the growl, without re-priming the prongs.",
     "spec": "docs/sources/der-eisendrache.md, December 9 independent footage check"

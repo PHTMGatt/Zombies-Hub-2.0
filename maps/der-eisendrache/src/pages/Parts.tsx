@@ -29,7 +29,7 @@ function RagnarokBuild() {
   const { run, setRagnarokPart } = useQuestRun();
   const missing = ragnarokParts.filter(name => !run.ragnarokParts.includes(name));
   let next = 'Collect the pieces in any order.';
-  if (missing.length === 0) next = 'Build at the Church, Gatehouse above Double Tap, or Undercroft workbench. Each player needs a DG-4 before the boss-entry tiles.';
+  if (missing.length === 0) next = 'Ready to build.';
   else if (missing.length < ragnarokParts.length) next = 'Still needed · ' + missing.join(' + ');
 
   return (
@@ -61,6 +61,7 @@ function RagnarokBuild() {
           </li>
         ))}
       </ul>
+      <p>Build at the Church, Gatehouse above Double Tap, or Undercroft workbench. Each player needs a DG-4 before the boss-entry tiles.</p>
     </section>
   );
 }

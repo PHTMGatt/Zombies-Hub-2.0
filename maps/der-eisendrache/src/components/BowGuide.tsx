@@ -38,31 +38,41 @@ function BowRoute({ guide }: { guide: Guide }) {
   const item = armory[bow];
   const { prerequisite, stages } = bowRoutes[item.path as keyof typeof bowRoutes] as { prerequisite: string; stages: Stage[] };
   const { pathname, search, hash, state } = useLocation();
+  const params = new URLSearchParams(search);
+  const lookup = params.get('lookup') === '1';
+  params.delete('lookup');
+  const routeSearch = params.toString();
   const key = 'zh-de-bow-place-' + bow;
   const [name, setName] = useState(readVoidName);
   const [showVideo, setShowVideo] = useState(false);
-  const requested = hash === '#bow-ritual' ? firstReference[bow] : hash.startsWith('#bow-') ? hash.slice(5) : '';
+  const reference = hash === '#bow-route' ? state?.bowStage : hash.slice(5);
+  const requested = hash === '#bow-ritual' ? firstReference[bow] : hash.startsWith('#bow-') ? reference : '';
   const saved = read(key, '');
   const stage = stages.find(s => s.id === requested)
     ?? stages.find(s => s.id === saved) ?? stages[0];
   const index = stages.indexOf(stage);
-  const origin = deGuideSteps.find(s => s.id === new URLSearchParams(search).get('from')) ?? deGuideSteps[bow === 'base' ? 0 : 1];
+  const origin = deGuideSteps.find(s => s.id === params.get('from')) ?? deGuideSteps[bow === 'base' ? 0 : 1];
+  const returnStage = lookup ? stages.find(s => s.id === saved && s.id !== stage.id) : undefined;
   const field = fieldReference(bow, stage.id);
   const personalName = bow === 'void' && ['crawlers', 'crests', 'glyphs', 'name'].includes(stage.id);
-  const stageUrl = (target: Stage) => ({ pathname, search, hash: '#bow-' + target.id });
+  const stageUrl = (target: Stage) => ({ pathname, search: routeSearch, hash: '#bow-' + target.id });
   const inPlace = { inPlaceSelection: true };
   useHashFocus(!state?.inPlaceSelection);
   useEffect(() => {
+    if (lookup) return;
     write('zh-de-last-bow', bow);
     write(key, stage.id);
-  }, [bow, key, stage.id]);
+  }, [bow, key, stage.id, lookup]);
 
   return <div className="castle-bow" data-element={bow}>
     <article className="castle-bow__route de-bow-guide" aria-labelledby="bow-title">
       <header className="castle-bow__head" id="bow-route">
         <div>
-          <Link className="castle-bow__change" to={{ pathname: '/maps/der-eisendrache/bows', search }}>‹ All bows</Link>
-          <h2 className="zh-guide-title" id="bow-title">{guide.shortName}</h2>
+          <Link className="castle-bow__change" to={{ pathname: '/maps/der-eisendrache/bows', search: routeSearch }}>‹ All bows</Link>
+          <div className="castle-bow__identity">
+            <h2 className="zh-guide-title" id="bow-title">{guide.shortName}</h2>
+            <small>{guide.name}</small>
+          </div>
           <p>{prerequisite}</p>
         </div>
         <img className="castle-bow__weapon" src={item.art} alt="" width="280" height="140" />
@@ -76,10 +86,11 @@ function BowRoute({ guide }: { guide: Guide }) {
         data-stage={stage.id} aria-labelledby="bow-current-step">
         <div className="castle-task__copy" id={stage.id === firstReference[bow] ? 'bow-ritual' : undefined}>
           <p className="castle-task__place">
-            {hash === '#bow-' + stage.id && <Link to={{ pathname, search, hash: '#bow-route' }} replace aria-label={'View all ' + guide.shortName + ' steps'}>
+            {hash === '#bow-' + stage.id && <Link to={{ pathname, search, hash: '#bow-route' }} state={{ bowStage: stage.id }} replace aria-label={'View all ' + guide.shortName + ' steps'}>
               {guide.shortName} <span aria-hidden="true">↑</span>
             </Link>}
             <span>Step {index + 1} of {stages.length}</span>
+            {returnStage && <Link to={stageUrl(returnStage)} replace>Resume · {bowLandmarks[returnStage.id]}</Link>}
           </p>
           <h3 id="bow-current-step" aria-live="polite">{stage.title}</h3>
           <p className="castle-task__instruction">{stage.instruction}</p>

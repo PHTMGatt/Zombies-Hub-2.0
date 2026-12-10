@@ -3,6 +3,8 @@
  * (gorodGuideSteps.jsx) no longer shows: the fuller goal, warnings, how-to lines, task lines (now a plain checklist), tips and
  * reference lists. Same step ids and order. Moved here 2026-11-16 (Bryen flat main-guide spec); no fact was dropped.
  */
+import React from 'react';
+import EggCooling from '../components/EggCooling';
 import buildables from './buildables';
 import { gorodBossPhases, gorodChallenges, gorodRun, gorodTrophies } from './gorodRun';
 
@@ -88,6 +90,7 @@ const gorodGuideSteps = [
     title: 'Dragon Egg → Gauntlet',
     goal: 'Warm the egg, wait one round, finish three trials, incubate it, cash it in at spawn.',
     refs: [
+      { type: 'custom', key: 'nest-cooling', render: () => React.createElement(EggCooling) },
       { type: 'sequence', items: ['Shoot the egg down (Hatchery)', 'Warm it in the Dragon Command nest', 'Wait one round', '3 trials', 'Incubator (Hatchery basement)', 'Spawn tombstone'] },
       { type: 'chips', label: 'Three trials', items: ['Napalm / dragon-fire kills', 'Single-shot penetration multi-kills', 'Melee kills'] },
       // 2026-12-07, docs/sources/gorod-krovi.md (Missing from the guide)

@@ -4,7 +4,7 @@
  * reference lists. Same step ids and order. Moved here 2026-11-16 (Bryen flat main-guide spec); no fact was dropped.
  */
 import { zetsGear } from './zetsGear';
-import { zetsRun } from './zetsRun';
+import { zetsRun, ziplineDrop } from './zetsRun';
 
 /*
  * Seeds of Doubt as guide steps. Facts come only from zetsRun.js (the repaired, test-guarded walkthrough)
@@ -148,14 +148,14 @@ const zetsGuideSteps = [
   {
     id: 'cog-3',
     title: 'Cog 3 — Zipline',
-    goal: 'Charge the shield with the challenge lightning, electrify the zipline panel, drop onto the hidden dock.',
+    goal: ziplineDrop.goal,
     critical: ['Every player must finish all three of their Trials first.'],
     refs: [
       { type: 'facts', items: [
-        { k: 'Solo', v: 'Ride the zipline, melee at the drop point' },
-        { k: 'Co-op', v: 'A teammate electrifies the panel for the rider' },
+        { k: 'Solo', v: ziplineDrop.solo },
+        { k: 'Co-op', v: ziplineDrop.team },
         { k: 'Shield', v: 'Stand on the ritual platform with the shield out when the lightning hits' },
-        { k: 'Zipline', v: 'Lab A ↔ Docks; melee to drop onto the small dock under it (start from the Docks side)' },
+        { k: 'Zipline', v: ziplineDrop.approach },
         // 2026-12-07, docs/sources/zetsubou-no-shima.md (Missing from the guide)
         { k: 'Co-op timing', v: 'Shock the panel only once the rider is over the dock: too early drops them in the water and kills them' },
       ] },

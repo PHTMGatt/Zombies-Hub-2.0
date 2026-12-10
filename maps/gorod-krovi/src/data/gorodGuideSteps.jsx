@@ -28,7 +28,7 @@ const gorodGuideSteps = [
   {
     id: 'egg',
     title: 'Dragon Egg → Gauntlet',
-    goal: 'Warm the egg, wait one round, finish three trials, incubate it, cash it in at spawn.',
+    goal: 'Let dragon breath heat the egg. Finish that round and one full round, then collect it for the three trials and Hatchery incubation.',
     links: [{ to: `${BASE}/buildables`, section: 'gauntlet', label: 'Gauntlet checklist' }, { to: DETAILS, section: 'step-4', label: 'Step details' }],
   },
   {

@@ -1,3 +1,5 @@
+import { ziplineDrop } from './zetsRun';
+
 const BASE = '/maps/zetsubou-no-shima';
 const DETAILS = `${BASE}/step-details`;
 
@@ -53,7 +55,7 @@ const zetsGuideSteps = [
   {
     id: 'cog-3',
     title: 'Cog 3 — Zipline',
-    goal: 'Charge the shield with the challenge lightning, electrify the zipline panel, drop onto the hidden dock.',
+    goal: ziplineDrop.goal,
     links: [{ to: `${BASE}/cogs/3`, label: 'Cog 3 details' }, { to: DETAILS, section: 'step-9', label: 'Solo and co-op timing' }],
   },
   {

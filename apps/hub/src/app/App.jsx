@@ -48,7 +48,7 @@ function RouteLoading({ onShow }) {
 }
 
 const catalogues = new Set(['/', '/search', '/allmaps', '/easter-eggs', '/side-easter-eggs']);
-const cardSelector = 'a.map-card, a.home-card, a.home-resume, a.side-ee-card, a.side-runs__link, .zh-search__results a';
+const cardSelector = 'a.map-card, a[data-home-entry], a.home-card, a.home-resume, a.side-ee-card, a.side-runs__link, .zh-search__results a';
 
 function GuideVisit() {
   const { pathname, search, hash } = useLocation();
@@ -74,7 +74,7 @@ function RootLayout() {
     if (!card) return;
     const visits = cardVisits.current;
     if (visits.size >= 30 && !visits.has(key)) visits.delete(visits.keys().next().value);
-    visits.set(key, { href: card.getAttribute('href'), top: card.getBoundingClientRect().top });
+    visits.set(key, { href: card.getAttribute('href'), entry: card.getAttribute('data-home-entry'), top: card.getBoundingClientRect().top });
   }
 
   const previousPathRef = useRef(pathname);
@@ -113,7 +113,7 @@ function RootLayout() {
   useLayoutEffect(() => {
     if (!returningCard || routeLoading) return;
     const card = Array.from(mainRef.current.querySelectorAll(cardSelector)).find(link =>
-      link.getAttribute('href') === returningCard.href);
+      link.getAttribute('href') === returningCard.href && link.getAttribute('data-home-entry') === returningCard.entry);
     if (!card) return;
     window.scrollBy({ top: card.getBoundingClientRect().top - returningCard.top, behavior: 'instant' });
     card.focus({ preventScroll: true });

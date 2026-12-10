@@ -11,10 +11,9 @@ export const bowLandmarks: Record<string, string> = {
   crests: 'Knights', glyphs: 'Glyph drops', name: 'Firing order',
 };
 
-export const bowSignatures = {
-  base: 'Feed the three dragons',
-  storm: 'Bonfires, wind panels and charged shots',
-  fire: 'Wundersphere shots and the fireplace trail',
-  wolf: 'Paintings, dig sites and the king’s tomb',
-  void: 'Six skulls and the three-word name',
+export const bowLookups = {
+  electric: ['bonfires', 'electrify'],
+  fire: ['airborne-rings', 'fireplace'],
+  wolf: ['paintings', 'dig-sites'],
+  void: ['skulls', 'crests'],
 };
