@@ -21,7 +21,7 @@ import docks from '../assets/images/Featured/Alcatraz-docks.webp';
 import city from '../assets/images/Featured/Ruby-Rabbit.webp';
 import dragon from '../assets/images/Featured/GK.webp';
 import islands from '../assets/images/Featured/Rev.webp';
-import facility from '../assets/images/BO3/Zetsubou_No_Shima.webp';
+import facility from '../assets/images/Maps/Zetsubou_No_Shima.webp';
 
 const banners = { de: castle, mob: docks, soe: city, gk: dragon, rev: islands, zns: facility };
 

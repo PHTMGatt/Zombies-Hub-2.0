@@ -692,7 +692,8 @@ export function createFootStage(canvas, onImpact) {
       moving = step(dt);
       remaining -= dt;
     }
-    if (awake) {
+    if (awake && !moving) {
+      // Reuse the cached sky during the drop. Give the contact frame the GPU budget.
       cloudWait += Math.min(0.2, gap);
       if (cloudWait >= CLOUD_GAP) { skyTime += cloudWait; cloudWait = 0; skyOld = true; }
     }

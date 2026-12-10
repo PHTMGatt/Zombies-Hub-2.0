@@ -292,7 +292,15 @@
 .origins-module .speedrun-page[data-struck] .speedrun-content::before {
   content: ''; position: absolute; pointer-events: none; z-index: 1;
   top: 0; left: 0; right: 0; height: clamp(3rem, 8vw, 6rem);
-  background: url('../../assets/images/speedrun_crack.svg') 72% top / min(52%, 36rem) auto no-repeat;
+  --fracture-width: min(72%, 42rem);
+  background: url('../../assets/images/speedrun_crack.svg') calc(72% + .22 * var(--fracture-width)) top / var(--fracture-width) auto no-repeat;
+  filter: drop-shadow(0 1px 0 #96a9b088);
+}
+@media (max-width: 600px) {
+  .origins-module .speedrun-page[data-struck] .speedrun-content::before {
+    --fracture-width: 95%;
+    background-position: 35vw top;
+  }
 }
 .origins-module .speedrun-page[data-struck="now"] .speedrun-content::before {
   animation: sr-surface-fracture .3s ease-out both;

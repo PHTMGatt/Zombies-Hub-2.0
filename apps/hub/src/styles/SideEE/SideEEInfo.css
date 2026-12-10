@@ -261,10 +261,11 @@
 .side-ee-info__header > img {
   position: absolute;
   inset: 0 0 0 auto;
-  width: 68%;
+  width: min(70%, 39rem);
   height: 100%;
   object-fit: cover;
-  mask-image: linear-gradient(to right, transparent, black 28%);
+  object-position: var(--banner-focus, center);
+  mask-image: linear-gradient(to right, transparent, black 22%);
 }
 .side-ee-info__header::after { display: none; }
 .side-ee-info__header .side-ee-info__title { max-width: 50%; text-wrap: balance; }
@@ -285,4 +286,15 @@
   .side-reference .side-ee-info__body:has(.egg-film) {
     grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
   }
+}
+
+.side-ee-info[data-map="de"] { --banner-focus: 38% 42%; }
+.side-ee-info[data-map="mob"] { --banner-focus: 76% 36%; }
+.side-ee-info[data-map="soe"] { --banner-focus: 48% 37%; }
+.side-ee-info[data-map="gk"] { --banner-focus: 48% 32%; }
+.side-ee-info[data-map="rev"] { --banner-focus: 54% 43%; }
+.side-ee-info[data-map="zns"] { --banner-focus: 52% 46%; }
+@media (max-width: 560px) {
+  .side-reference .side-ee-info__header { height: clamp(8rem, 34vw, 10rem); }
+  .side-reference .side-ee-info__title { max-width: 47%; font-size: clamp(1.45rem, 6vw, 2rem); }
 }
