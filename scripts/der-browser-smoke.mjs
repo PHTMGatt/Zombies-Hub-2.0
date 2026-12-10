@@ -67,17 +67,24 @@ try {
     ];
     await page.evaluate(() => window.localStorage.clear());
     await page.goto(base + mainRoute + '#base-bow');
-    const jump = page.getByRole('combobox', { name: 'Jump to step', exact: true });
-    assert.deepEqual(await jump.locator('option:not([disabled])').evaluateAll(options => options.map(option => option.value)),
-      routeSteps.map(([id]) => id), 'All twelve quest destinations are selectable in order');
+    const indexButton = page.getByRole('button', { name: 'Quest steps', exact: true });
+    const questIndex = page.getByRole('navigation', { name: 'Quest steps', exact: true });
+    const jump = async id => {
+      await indexButton.click();
+      await questIndex.locator('a[href$="#' + id + '"]').click();
+    };
+    await indexButton.click();
+    assert.deepEqual(await questIndex.getByRole('link').evaluateAll(links => links.map(link => link.hash.slice(1))),
+      routeSteps.map(([id]) => id), 'All twelve quest destinations are linked in order');
+    await indexButton.click();
     for (const [i, [id, title]] of routeSteps.entries()) {
-      if (i) await jump.selectOption(id);
+      if (i) await jump(id);
       await page.waitForURL(url => url.hash === '#' + id);
       await page.locator('#' + id).getByRole('heading', { name: 'Step ' + (i + 1) + ': ' + title, exact: true }).waitFor();
       assert.equal(await mainSteps(page).count(), 1, 'The selected step owns the working surface');
       assert(await page.getByRole('checkbox', { name: 'Step ' + (i + 1) + ' complete', exact: true }).isVisible());
     }
-    await jump.selectOption('upgrade-bow');
+    await jump('upgrade-bow');
     const upgrades = page.getByRole('navigation', { name: 'Bow upgrade guides', exact: true });
     assert.deepEqual(await upgrades.getByRole('link').evaluateAll(links => links.map(a => a.pathname + a.search)),
       ['electric', 'fire', 'wolf', 'void'].map(slug => mainRoute + '/bows/' + slug + '?from=upgrade-bow'));
@@ -95,7 +102,7 @@ try {
     const options = page.getByRole('group', { name: 'Top symbol choices' });
     await options.getByRole('button', { name: 'Circle', exact: true }).press('Enter');
     await page.getByRole('button', { name: 'Top: Circle', exact: true }).waitFor();
-    await jump.selectOption('death-ray-safe');
+    await jump('death-ray-safe');
     assert.match(await page.locator('#death-ray-safe h3').first().innerText(), /Death Ray/);
     await page.locator('#death-ray-safe').getByLabel('Top: Circle', { exact: true }).waitFor();
     await page.getByRole('checkbox', { name: 'Step 6 complete', exact: true }).check();
@@ -130,7 +137,7 @@ try {
     const armory = page.getByRole('navigation', { name: 'Bow selection', exact: true });
     await page.getByRole('heading', { name: 'Bow upgrades', level: 2 }).waitFor();
     assert.equal(await armory.locator('.castle-armory__item, .castle-armory__base').count(), bowGuides.length);
-    assert.equal(await armory.locator('.castle-armory__lookups a').count(), 8);
+    assert.equal(await armory.getByRole('link').count(), 5);
     for (const guide of bowGuides) {
       const choice = armory.getByRole('link', { name: guide.heading, exact: true });
       const destination = new URL(await choice.getAttribute('href'), base);
@@ -222,36 +229,28 @@ try {
       ]));
       const initial = await places();
       assert.deepEqual(initial, { base: 'tomb', storm: 'altar', fire: 'altar', wolf: 'altar', void: 'altar', active: 'void' });
-      const quick = armory.locator('.castle-armory__lookups a');
-      const bonfires = armory.getByRole('link', { name: 'Bonfires for Storm Bow', exact: true });
+      await armory.getByRole('link', { name: 'Storm Bow', exact: true }).click();
+      const bonfires = page.getByRole('link', { name: 'Bonfires for Storm Bow', exact: true });
       const mark = page.getByRole('checkbox', { name: 'Clock Tower bonfire lit', exact: true });
-      let marked;
-      for (const link of await quick.all()) {
-        const target = new URL(await link.getAttribute('href'), base);
-        assert.equal(target.searchParams.get('lookup'), '1');
-        assert.equal(target.searchParams.get('from'), 'upgrade-bow');
-        await link.click();
-        await page.locator('.castle-task' + target.hash).waitFor();
-        if (target.hash === '#bow-bonfires') {
-          marked = !(await mark.isChecked());
-          await mark.setChecked(marked);
-          await page.reload();
-          await mark.waitFor();
-          assert.equal(await mark.isChecked(), marked);
-        }
-        assert.deepEqual(await places(), initial, 'Lookup moved the run at ' + target.hash);
-        await page.getByRole('link', { name: /All bows$/ }).click();
-        await armory.waitFor();
-      }
+      const landmark = new URL(await bonfires.getAttribute('href'), base);
+      assert.equal(landmark.searchParams.get('lookup'), '1');
+      assert.equal(landmark.searchParams.get('from'), 'upgrade-bow');
       await bonfires.click();
+      const marked = !(await mark.isChecked());
+      await mark.setChecked(marked);
+      await page.reload();
+      await mark.waitFor();
+      assert.equal(await mark.isChecked(), marked);
+      assert.deepEqual(await places(), { ...initial, active: 'storm' });
       await page.getByRole('link', { name: 'View all Storm Bow steps' }).click();
       await page.locator('.castle-task#bow-bonfires').waitFor();
-      assert.deepEqual(await places(), initial);
+      assert.deepEqual(await places(), { ...initial, active: 'storm' });
       await page.locator('.castle-turn a[rel="next"]').click();
       await page.locator('.castle-task#bow-wall-run').waitFor();
       assert.equal(new URL(page.url()).search, originQuery);
       assert.deepEqual(await places(), { ...initial, active: 'storm', storm: 'wall-run' });
       await page.getByRole('link', { name: /All bows$/ }).click();
+      await armory.getByRole('link', { name: 'Storm Bow', exact: true }).click();
       await bonfires.click();
       assert.equal(await mark.isChecked(), marked, 'The lookup mark survives an explicit stage change');
       assert.equal(await page.getByRole('link', { name: 'Resume · Wind panels' }).getAttribute('href'),

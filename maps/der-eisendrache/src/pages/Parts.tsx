@@ -1,7 +1,5 @@
 import React from 'react';
-import FieldPhoto from '../components/FieldPhoto';
 import useQuestRun, { ragnarokParts } from '../data/questRun';
-import part from '../assets/armory/panzer-ragnarok-part.webp';
 import '../styles/pages/Parts.css';
 
 const shieldZones = [
@@ -20,9 +18,9 @@ const shieldZones = [
 ];
 
 const pickupNotes: Record<string, string> = {
-  Panzer: 'Take the drop from the first Panzersoldat. If it vanishes, the next Panzer drops it again.',
-  'Death Ray': 'Fire the Death Ray. Look above the Bastion for the floating part. Catch it in flight from the Upper Courtyard Wundersphere outside the church or the sphere above Double Tap.',
-  'Rocket Test': 'At the test warning, pull the green lever at the foot of the left stairs behind the rocket. Shelter in the tunnel. When all three lights turn green, use the switch beside the teleporter and take the part inside.',
+  Panzer: 'Kill the first Panzer. Grab the drop.',
+  'Death Ray': 'Fire the Death Ray. Spot the part above the Bastion, then catch it using the church or above-Double-Tap Wundersphere.',
+  'Rocket Test': 'At the test warning, pull the green lever behind the rocket and take shelter. At three green lights, flip the teleporter switch. Collect the part on the pad.',
 };
 
 function RagnarokBuild() {
@@ -50,18 +48,10 @@ function RagnarokBuild() {
               {name} Part
             </label></h4>
             <p>{pickupNotes[name]}</p>
-            {name === 'Panzer' && (
-              <details className="de-panzer-photo">
-                <summary>Panzer encounter photo</summary>
-                <FieldPhoto src={part} alt="A downed Panzersoldat in the snow" width={640} height={376}
-                  caption="Panzersoldat encounter · downed in the snow" />
-                <a className="de-photo-credit" href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">Photo · COD Zombies Guides</a>
-              </details>
-            )}
           </li>
         ))}
       </ul>
-      <p>Build at the Church, Gatehouse above Double Tap, or Undercroft workbench. Each player needs a DG-4 before the boss-entry tiles.</p>
+      <p>Build at the Church, Gatehouse above Double Tap, or Undercroft workbench.</p>
     </section>
   );
 }
@@ -98,8 +88,8 @@ const Parts: React.FC = () => (
     </section>
 
     <section className="de-gear-section de-setup-strip">
-      <div><strong>Low Gravity</strong><span>Stand on all four Pyramid floor plates so anti-gravity cycles become available.</span></div>
-      <div><strong>Pack-a-Punch</strong><span>Move the three teleporter pieces into position early so weapon upgrades are ready before the boss.</span></div>
+      <div><strong>Low Gravity</strong><span>Stand on the four Pyramid plates.</span></div>
+      <div><strong>Pack-a-Punch</strong><span>Teleport the scattered machine pieces to assemble it.</span></div>
       <a href="https://www.youtube.com/watch?v=jGSTfe_yc0M" target="_blank" rel="noopener noreferrer">Panzer Helmet ↗</a>
       <a href="https://www.youtube.com/watch?v=00sYn4Bj1hM" target="_blank" rel="noopener noreferrer">Golden Plunger ↗</a>
     </section>

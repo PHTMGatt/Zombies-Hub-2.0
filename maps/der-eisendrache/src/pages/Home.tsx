@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
 import { stepLinkHref } from '../../../../shared/guide/stepLinks';
@@ -61,6 +61,8 @@ export default function Home() {
   const { hash, search, state } = useLocation();
   const navigate = useNavigate();
   const navigationType = useNavigationType();
+  const [showIndex, setShowIndex] = useState(false);
+  const indexButton = useRef<HTMLButtonElement>(null);
   const resetDialog = useRef<HTMLDialogElement>(null);
   // Preserve the step associated with the unfragmented entry when Back returns to it.
   const entryStep = useRef(run.last);
@@ -90,19 +92,25 @@ export default function Home() {
     <article id={id} tabIndex={-1} className="dq-current" aria-labelledby="dq-current-title">
       <header className="dq-head">
         <h2 id="de-quest-title">Main quest</h2>
-        <select aria-label="Jump to step" value="" onChange={event => {
-          const stepId = event.target.value;
-          if (stepId !== id) navigate(target(stepId), { state: { ...inPlace, questStepPicker: true }, preventScrollReset: true });
-        }}>
-          <option value="" disabled>All 12 steps</option>
-          {steps.map((step, i) => <option key={step.id} value={step.id}>
-            {number(i)} · {step.title}{step.id === id ? ' · current' : ''}{run.done.includes(step.id) ? ' · complete' : ''}
-          </option>)}
-        </select>
+        <button type="button" className="dq-index-toggle" ref={indexButton} aria-expanded={showIndex}
+          aria-controls="dq-step-index" onClick={() => setShowIndex(!showIndex)}>Quest steps</button>
       </header>
       <nav className="dq-turn" aria-label="Adjacent quest steps">
         {previous && <Link rel="prev" to={target(previous.id)} state={inPlace} preventScrollReset aria-label={'Previous step: ' + previous.title}>← Previous</Link>}
         {next && <Link rel="next" to={target(next.id)} state={inPlace} preventScrollReset><span>Next</span> {next.title} →</Link>}
+      </nav>
+      <nav id="dq-step-index" className="dq-step-index" aria-label="Quest steps" hidden={!showIndex}>
+        {steps.map((step, i) => <Link key={step.id} to={target(step.id)}
+          state={{ ...inPlace, questStepPicker: true }} preventScrollReset
+          aria-current={step.id === id ? 'step' : undefined}
+          onClick={event => {
+            if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            setShowIndex(false);
+            indexButton.current?.focus({ preventScroll: true });
+          }}>
+          <span aria-hidden="true">{number(i)}</span>{step.title}
+          {run.done.includes(step.id) && <small aria-label="Complete">✓</small>}
+        </Link>)}
       </nav>
       <div className="dq-brief" data-tool={Boolean(tool)}>
         <div className="dq-instruction">

@@ -51,6 +51,7 @@
 .de-wisp-log button:disabled { color: #adbac0; text-decoration: none; cursor: default; }
 .de-wisp-log .de-wisp-log-hit[aria-disabled="true"] { background: #293c45; color: #d1dcde; cursor: default; }
 .de-wisp-log button:focus-visible { outline: 2px solid #ffedbc; outline-offset: 2px; }
+.de-wisp-plate > p { margin: .5rem 0; line-height: 1.4; }
 .de-wisp-plate .zoom-image__open img { width: 100%; height: auto; }
 .de-wisp-plate figcaption { display: grid; gap: .12rem; padding-block: .65rem; }
 .de-wisp-plate figcaption strong { color: #f4e5c6; font: 600 1.1rem/1.3 var(--de-carved); }

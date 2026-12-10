@@ -6,7 +6,7 @@ import { armory } from '../data/armory';
 import deGuideSteps from '../data/deGuideSteps';
 import { bowGuides } from '../data/bowGuides';
 import { bowRoutes } from '../data/bowRoutes';
-import { bowLandmarks } from '../data/bowLandmarks';
+import { bowLandmarks, bowLookups } from '../data/bowLandmarks';
 import { readVoidName } from '../data/bowRun';
 import BowFieldReference from './BowFieldReference';
 import VoidName from './VoidName';
@@ -42,6 +42,9 @@ function BowRoute({ guide }: { guide: Guide }) {
   const lookup = params.get('lookup') === '1';
   params.delete('lookup');
   const routeSearch = params.toString();
+  const lookupSearch = new URLSearchParams(params);
+  lookupSearch.set('lookup', '1');
+  const landmarks = bowLookups[item.path as keyof typeof bowLookups];
   const key = 'zh-de-bow-place-' + bow;
   const [name, setName] = useState(readVoidName);
   const [showVideo, setShowVideo] = useState(false);
@@ -116,6 +119,10 @@ function BowRoute({ guide }: { guide: Guide }) {
     </article>
     <footer id="bow-notes" className="castle-foot">
       <Link to={'/maps/der-eisendrache#' + origin.id}>Return to quest · {origin.title}</Link>
+      {landmarks && <nav className="castle-lookup" aria-label="Puzzle lookups">
+        {landmarks.map(id => <Link key={id} to={{ pathname, search: lookupSearch.toString(), hash: '#bow-' + id }}
+          aria-label={bowLandmarks[id] + ' for ' + guide.shortName}>{bowLandmarks[id]}</Link>)}
+      </nav>}
       <details onToggle={e => setShowVideo(e.currentTarget.open)}>
         <summary>{guide.shortName} walkthrough</summary>
         {showVideo && <iframe src={'https://www.youtube.com/embed/' + guide.video.id + '?start=' + guide.video.start + '&rel=0'}

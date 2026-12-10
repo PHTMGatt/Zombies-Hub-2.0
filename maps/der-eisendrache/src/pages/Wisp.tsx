@@ -80,9 +80,10 @@ export default function Wisp() {
             })}
           </select>
           <div className="de-wisp-plate" aria-live="polite">
-            <FieldPhoto focus={spot.focus} src={spot.photo} width={spot.width} height={spot.height}
+            <p><strong>{spot.target}</strong> · {spot.object}</p>
+            <FieldPhoto src={spot.photo} width={spot.width} height={spot.height}
               alt={spot.id === 'rear-tire' ? 'Rear tire circled in green on the wrecked car beside the Double Tap stairs' : `${spot.target} circled in green at ${spot.area}`}
-              caption={<><strong>{spot.area}</strong><span>{spot.object}</span></>} />
+              caption={spot.area} />
           </div>
           <div className="de-wisp-log" role="group" aria-label={secondTrip ? 'Second hunt actions' : 'First hunt actions'}>
             <button type="button" className="de-wisp-log-hit" aria-disabled={hitNumber > 0 || hits.length === 4}

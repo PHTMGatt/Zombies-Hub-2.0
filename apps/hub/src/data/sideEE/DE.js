@@ -1,6 +1,5 @@
 import dePanzerClawHelmetTunnelClawReady from '../../assets/images/Secrets/de-panzer-claw-helmet-tunnel-claw-ready.webp';
 import dePlungerMeleeWeapon935Clock from '../../assets/images/Secrets/de-plunger-melee-weapon-935-clock.webp';
-import ragnarok from '../../../../../maps/der-eisendrache/src/assets/armory/panzer-ragnarok-part.webp';
 // src/data/sideEE/de.js
 // Der Eisendrache side Easter eggs. Checked 2026-12-06 (Zombies dept): every line has two or more independent
 // guides behind it. Details the guides disagree on (left vs right gondola, the Plunger pickup spot, how much the
@@ -19,19 +18,15 @@ import ragnarok from '../../../../../maps/der-eisendrache/src/assets/armory/panz
 export const deSteps = [
   {
     id: 'ragnarok',
-    film: { artwork: ragnarok, videoId: 'FxpIlV5dN1g', start: '00:40', end: '01:08' },
+    film: { videoId: 'FxpIlV5dN1g', start: '00:40', end: '01:08' },
     title: 'Ragnarok DG-4',
     goal: 'Three parts, built at any workbench.',
-    refs: [{
-      type: 'facts',
-      label: 'Parts',
-      items: [
-        { k: '1', v: 'Dropped by the first Panzersoldat you kill' },
-        { k: '2', v: 'Turn on the Death Ray: the part glows in the sky above the Bastion, in one of two spots. Grab it mid-air from the Upper Courtyard or Lower Courtyard (above Double Tap) Wundersphere' },
-        { k: '3', v: 'During a rocket test, flip the lever at the rocket when it turns green, then the lever beside the teleporter once all 3 lights are green. The part appears in the teleporter' },
-      ],
-    }],
-    problems: ['Part 1 vanished? The next Panzersoldat drops it again.'],
+    tasks: [
+      { id: 'panzer', label: 'Panzer', hint: 'Kill the first Panzer. Grab the drop.' },
+      { id: 'death-ray', label: 'Death Ray', hint: 'Fire the trap. Spot the part above the Bastion, then catch it from the church or above-Double-Tap Wundersphere.' },
+      { id: 'rocket-test', label: 'Rocket test', hint: 'Pull the green lever behind the rocket and take shelter. At three green lights, flip the teleporter switch. Grab the part on the pad.' },
+    ],
+    problems: ['Panzer drop vanished? The next Panzersoldat drops it again.'],
   },
   {
     id: 'panzer-helmet',

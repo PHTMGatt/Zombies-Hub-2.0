@@ -8,14 +8,12 @@ import TerminalMemory from '../components/TerminalMemory';
 import useQuestRun from '../data/questRun';
 import crypt from '../assets/armory/wrath-of-the-ancients.webp';
 import ritual from '../assets/armory/double-tap-bridge-keeper-location.webp';
-import panzer from '../assets/armory/panzer-ragnarok-part.webp';
 import phone from '../assets/armory/quick-revive-phone-wisp.webp';
 import tire from '../assets/armory/double-tap-car-wisp.webp';
 import chest from '../assets/armory/boss-fight-damage-phase.webp';
 
 const evidence = {
   'base-bow': { src: crypt, alt: 'The Family Crypt between Mission Control and the Undercroft' },
-  gear: { src: panzer, alt: 'Encounter reference · a downed Panzersoldat in the snow' },
   'first-wisps': { src: phone, alt: 'Possible wisp object · phone on the table beside Quick Revive' },
   'second-wisps': { src: tire, alt: 'Possible wisp object · rear tire beside the Double Tap stairs' },
   'keeper-ritual': { src: ritual, alt: 'The Keeper beside the Double Tap bridge · Theatre location reference' },

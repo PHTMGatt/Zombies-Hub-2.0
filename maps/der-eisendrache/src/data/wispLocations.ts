@@ -10,42 +10,42 @@ import bridge from '../assets/armory/bridge-clock-wisp.webp';
 export const wispLocations = [
   {
     id: 'quick-revive-phone', area: 'Spawn / Quick Revive', target: 'Phone',
-    object: 'Look on the red table to the left of Quick Revive. The green ring marks the phone.',
-    photo: quickRevive, focus: [38.7, 58, 1.8], width: 540, height: 317,
+    object: 'On the red table left of Quick Revive.',
+    photo: quickRevive, width: 540, height: 317,
   },
   {
     id: 'rear-tire', area: 'Spawn → Double Tap', target: 'Back tire',
-    object: 'The back tire of the wrecked car on the way to Double Tap.',
-    photo: wheel, focus: [54.1, 50, 1.65], width: 1837, height: 1080,
+    object: 'Follow the uphill road from spawn to Double Tap. Check the wrecked car’s rear tire.',
+    photo: wheel, width: 1837, height: 1080,
   },
   {
     id: 'cabinet', area: 'Above Double Tap', target: 'Cabinet',
-    object: 'Cabinet / box in the room above Double Tap.',
-    photo: box, focus: [51.2, 44.3, 1.65], width: 540, height: 316,
+    object: 'Beside the workbench in the room directly above Double Tap.',
+    photo: box, width: 540, height: 316,
   },
   {
     id: 'globe', area: 'Samantha / Richtofen Rooms', target: 'Globe',
-    object: 'Globe in the bedroom / study area past Samantha’s room.',
-    photo: globe, focus: [50.4, 49.4, 1.75], width: 540, height: 318,
+    object: 'In the small room next to Samantha’s bedroom.',
+    photo: globe, width: 540, height: 318,
   },
   {
     id: 'power-phone', area: 'Power Room', target: 'Phone',
-    object: 'Phone in the Power Switch room.',
-    photo: power, focus: [53.7, 50, 1.75], width: 540, height: 317,
+    object: 'On the pillar by the power switch, toward the Death Ray exit.',
+    photo: power, width: 540, height: 317,
   },
   {
     id: 'church-clock', area: 'Mission Control', target: 'Clock',
-    object: 'Clock above / near the dragon in Mission Control.',
-    photo: clock, focus: [52.5, 36.5, 1.6], width: 640, height: 377,
+    object: 'Above the fireplace in the church.',
+    photo: clock, width: 640, height: 377,
   },
   {
     id: 'radio', area: 'Lower Mission Control', target: 'Radio',
-    object: 'Radio / machinery object on the lower floor of Mission Control.',
-    photo: radio, focus: [53, 49, 1.75], width: 540, height: 317,
+    object: 'Beside Speed Cola on the lower church floor.',
+    photo: radio, width: 540, height: 317,
   },
   {
     id: 'bridge-clock', area: 'Courtyard / Clock Tower Route', target: 'Clock',
-    object: 'Clock on the upstairs route out of the courtyard toward the Clock Tower.',
-    photo: bridge, focus: [53.9, 46.8, 1.65], width: 540, height: 318,
+    object: 'Inside the barracks between the Clock Tower and the church.',
+    photo: bridge, width: 540, height: 318,
   },
 ];

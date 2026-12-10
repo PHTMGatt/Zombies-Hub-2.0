@@ -174,23 +174,10 @@
   color: var(--de-text);
 }
 
-.de-panzer-photo {
-  grid-column: 2;
-  max-width: 34rem;
-}
-
-.de-panzer-photo summary {
-  width: fit-content;
-  min-height: 44px;
-  padding-block: .65rem;
-  color: var(--de-ice);
-  cursor: pointer;
-}
 
 @media (max-width: 620px) {
   .de-pickups > li { display: block; }
   .de-pickups p { margin: 0 0 .4rem 1.75rem; }
-  .de-panzer-photo { margin-inline-start: 1.75rem; }
 }
 
 .de-setup-strip {

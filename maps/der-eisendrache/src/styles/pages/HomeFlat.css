@@ -10,7 +10,7 @@
 .dq-current {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  grid-template-areas: "head turn" "brief brief" "progress progress";
+  grid-template-areas: "head turn" "index index" "brief brief" "progress progress";
   min-width: 0;
   scroll-margin-top: var(--de-header-clearance);
 }
@@ -35,7 +35,16 @@
   padding: .3rem .45rem; border: 1px solid #65767c; border-radius: 2px;
   color: var(--de-paper); background: #162730; font: inherit;
 }
-.dq-head select { width: 8.5rem; }
+.dq-index-toggle {
+  min-height: 44px; color: var(--de-ice); font: inherit; cursor: pointer;
+  background: none; border: 0; text-decoration: underline; text-underline-offset: .2em;
+}
+.dq-step-index { grid-area: index; }
+.dq-step-index:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0 1rem; padding-block: .4rem; border-bottom: 1px solid #48565d; }
+.dq-step-index a { display: flex; align-items: center; gap: .55rem; min-height: 44px; color: var(--de-paper); text-decoration: none; }
+.dq-step-index a > span { color: var(--de-gold); font-variant-numeric: tabular-nums; }
+.dq-step-index a[aria-current=step] { font-weight: 700; text-decoration: underline; }
+.dq-step-index small { margin-inline-start: auto; }
 .dq-brief {
   grid-area: brief;
   display: grid; grid-template-areas: "copy" "after";
@@ -147,7 +156,7 @@
 .dq-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (max-width: 680px) {
-  .dq-current { grid-template-columns: 1fr; grid-template-areas: "head" "turn" "brief" "progress"; }
+  .dq-current { grid-template-columns: 1fr; grid-template-areas: "head" "turn" "index" "brief" "progress"; }
   .dq-head { padding: .35rem 0; border: 0; }
   .dq-brief[data-tool="true"] { grid-template-columns: 1fr; grid-template-areas: "copy" "tool" "after"; }
   .dq-tool { margin-block: .15rem .35rem; width: min(100%, 27rem); }
