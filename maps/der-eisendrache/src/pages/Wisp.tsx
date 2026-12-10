@@ -31,6 +31,7 @@ function focusLabVisit(id: string) {
 export default function Wisp() {
   const { pathname, search, hash, state } = useLocation();
   const navigate = useNavigate();
+  const [showVideo, setShowVideo] = React.useState(false);
   const { run, recordHit, undoHit, retryHunt } = useQuestRun();
   const params = new URLSearchParams(search);
   const spot = locations.find(location => location.id === params.get('spot')) ?? locations[0];
@@ -144,9 +145,9 @@ export default function Wisp() {
           </ul>
         </section>
       </div>
-      <details className="de-wisp-video-reference">
+      <details className="de-wisp-video-reference" onToggle={event => setShowVideo(event.currentTarget.open)}>
         <summary>Watch the 1:49–2:30 wisp clip</summary>
-        <div className="de-wisp-video">
+        {showVideo && <div className="de-wisp-video">
           <iframe
             loading="lazy"
             src="https://www.youtube.com/embed/NhDv6R5YPEs?start=109&end=150&rel=0&modestbranding=1"
@@ -154,7 +155,7 @@ export default function Wisp() {
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
           />
-        </div>
+        </div>}
         <a
           className="de-text-link"
           href="https://www.youtube.com/watch?v=NhDv6R5YPEs&t=109s"
