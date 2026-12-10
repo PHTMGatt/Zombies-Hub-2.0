@@ -89,6 +89,8 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+.side-ee-card[href="/side-easter-eggs/mob"] .side-ee-card__art { scale: 1.2; }
+
 .side-ee-card__media::after {
   content: '';
   position: absolute;

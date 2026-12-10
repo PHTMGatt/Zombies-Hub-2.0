@@ -11,7 +11,6 @@ function SectionLink({ to, related, children }) {
 }
 
 export default function HubHeader() {
-  const home = useMatch('/');
   const map = useMatch('/maps/:slug/*');
   const info = useMatch('/info/:slug');
   const slug = map?.params.slug.toLowerCase();
@@ -19,7 +18,7 @@ export default function HubHeader() {
   const sideRun = (slug === 'origins' || slug === 'shadows-of-evil')
     && map.params['*'].split('/')[0].toLowerCase() === 'speed-run';
   return (
-    <header className={home ? "hub-header hub-header--home" : "hub-header"}>
+    <header className="hub-header">
       <NavLink to="/" className="hub-header__brand" aria-label="Zombies Hub 2.0 home">
         <span className="hub-header__mark" aria-hidden="true">ZH</span>
         <span className="hub-header__brand-copy">
@@ -30,7 +29,7 @@ export default function HubHeader() {
 
       <nav className="hub-header__nav" aria-label="Zombies Hub navigation">
         <NavLink to="/" end className={navClass}>Home</NavLink>
-        <SectionLink to="/allmaps" related={info || (map && !dedicated)}>{home ? 'Browse maps' : 'Maps'}</SectionLink>
+        <SectionLink to="/allmaps" related={info || (map && !dedicated)}>Maps</SectionLink>
         <SectionLink to="/easter-eggs" related={dedicated && !sideRun}>Main EEs</SectionLink>
         <SectionLink to="/side-easter-eggs" related={sideRun}>Side EEs</SectionLink>
         <NavLink to="/search" className={({ isActive }) => `hub-header__icon${isActive ? ' active' : ''}`} aria-label="Search" title="Search">

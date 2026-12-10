@@ -140,7 +140,7 @@
 
 .maps-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
   gap: 1rem;
 }
 
@@ -170,7 +170,7 @@
 
 .allmaps-art-grid .map-card .bg-main,
 .allmaps-art-grid .map-card__alternate {
-  background-size: contain;
+  background-size: cover;
   background-color: transparent;
 }
 

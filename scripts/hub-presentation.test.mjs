@@ -110,7 +110,7 @@ test('All Maps keeps a title over the entire illustration and its blurred backdr
   }
 });
 
-test('All Maps contains the sharp illustration over a blurred copy and keeps the original columns', () => {
+test('All Maps fills compact responsive cards with map artwork', () => {
   assert.match(catalog, /class="maps-grid allmaps-art-grid"/);
   const css = postcss.parse(readFileSync(hubFile('styles/pageStyles/AllMaps.css'), 'utf8'));
   const styles = new Map();
@@ -125,11 +125,11 @@ test('All Maps contains the sharp illustration over a blurred copy and keeps the
       });
     }
   });
-  assert.equal(styles.get('.allmaps-art-grid .map-card .bg-main / background-size'), 'contain');
+  assert.equal(styles.get('.allmaps-art-grid .map-card .bg-main / background-size'), 'cover');
   assert.match(styles.get('.map-card__art-backdrop / filter') ?? '', /blur\([1-9]/);
   assert.equal(styles.get('.map-card__art-title / text-align'), 'center');
   assert.deepEqual(columns, [
-    ['default', 'repeat(4, minmax(0, 1fr))'],
+    ['default', 'repeat(auto-fill, minmax(min(100%, 14rem), 1fr))'],
     ['(max-width: 1100px)', 'repeat(3, minmax(0, 1fr))'],
     ['(max-width: 800px)', 'repeat(2, minmax(0, 1fr))'],
     ['(max-width: 560px)', '1fr'],

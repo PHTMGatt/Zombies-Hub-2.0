@@ -1,48 +1,33 @@
-import { mapArtwork } from './mapArtwork';
-import five from '../assets/images/Maps/Five.jpg';
-import arcadeCabinet from '../assets/images/BO1/Dead_Ops_Arcade.webp';
-import arcadeGameplay from '../assets/images/Catalog/early/bo1-dead-ops-arcade.webp';
-import lighthouse from '../assets/images/Catalog/approved/Call_Of_The_Dead.webp';
-import shangriComic from '../assets/images/BO1/Shangri_La.webp';
-import moonComic from '../assets/images/BO1/Moon.webp';
-import swampComic from '../assets/images/BO1/Shi_No_Numa.webp';
-import prison from '../assets/images/Featured/MOTD.webp';
-import cavern from '../assets/images/Catalog/approved/Buried.webp';
-import originsPainting from '../assets/images/BO2/Origins.webp';
-import originsPortraits from '../assets/images/Maps/Origins.webp';
-import city from '../assets/images/Maps/Shadows_Of_Evil.webp';
-import factory from '../assets/images/Catalog/approved/The_Giant.webp';
-import fortress from '../assets/images/Maps/Der_Eisendrache.webp';
-import house from '../assets/images/Maps/Revelations.webp';
-import chroniclesPainting from '../assets/images/BO3/Origins.webp';
+import ascension from '../assets/images/Catalog/original/Ascension.webp';
+import buried from '../assets/images/Catalog/approved/Buried.webp';
+import callOfTheDead from '../assets/images/Catalog/approved/Call_Of_The_Dead.webp';
+import dieRise from '../assets/images/Catalog/original/Die_Rise.webp';
+import kinoDerToten from '../assets/images/Catalog/original/Kino_Der_Toten.webp';
+import moon from '../assets/images/Catalog/original/Moon.webp';
+import nachtDerUntoten from '../assets/images/Catalog/original/Nacht_Der_Untoten.webp';
+import shangriLa from '../assets/images/Catalog/original/Shangri_La.webp';
+import shiNoNuma from '../assets/images/Catalog/original/Shi_No_Numa.webp';
+import theGiant from '../assets/images/Catalog/approved/The_Giant.webp';
+import tranzit from '../assets/images/Catalog/original/Tranzit.avif';
+import verruckt from '../assets/images/Catalog/original/Verrückt.webp';
 
-// The catalog has its own approved opening and hover art. Guide banners use mapArtwork.
-const catalogChoices = {
-  'Black Ops 1': {
-    five: { src: five },
-    'dead-ops-arcade': { src: arcadeCabinet, alternate: arcadeGameplay, fit: 'contain' },
-    'call-of-the-dead': { src: lighthouse },
-    'shangri-la': { alternate: shangriComic },
-    moon: { alternate: moonComic },
-    'shi-no-numa': { alternate: swampComic },
-  },
-  'Black Ops 2': {
-    'mob-of-the-dead': { src: prison },
-    buried: { src: cavern },
-    origins: { src: originsPainting, alternate: originsPortraits, fit: 'contain' },
-  },
-  'Black Ops 3': {
-    'shadows-of-evil': { src: city },
-    'the-giant': { src: factory },
-    'der-eisendrache': { src: fortress },
-    revelations: { src: house },
-    origins: { src: originsPortraits, alternate: chroniclesPainting, fit: 'contain' },
-  },
+// Map-select covers recovered from the pre-curation catalog. Hover uses each edition’s loading screen.
+const originalCovers = {
+  'ascension': ascension,
+  'buried': buried,
+  'call-of-the-dead': callOfTheDead,
+  'die-rise': dieRise,
+  'kino-der-toten': kinoDerToten,
+  'moon': moon,
+  'nacht-der-untoten': nachtDerUntoten,
+  'shangri-la': shangriLa,
+  'shi-no-numa': shiNoNuma,
+  'the-giant': theGiant,
+  'tranzit': tranzit,
+  'verrückt': verruckt,
 };
 
 export function catalogCardArtwork(map) {
-  const art = mapArtwork(map);
-  const choice = catalogChoices[map?.game]?.[map?.slug];
-  if (!choice) return art;
-  return { ...art, ...(choice.src && { focus: '50% 50%' }), ...choice };
+  const src = originalCovers[map.slug] ?? map.coverImage;
+  return { src, alternate: map.layoutImage === src ? null : map.layoutImage, fit: 'cover', focus: 'center' };
 }

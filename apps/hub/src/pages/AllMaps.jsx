@@ -79,8 +79,8 @@ export default function AllMaps() {
       </header>
 
       <div className="maps-content" aria-live="polite">
-        {(show === 'full-guides' ? ['Full guides'] : games).map(game => {
-          const section = show === 'full-guides' ? filteredMaps : filteredMaps.filter(map => map.game === game);
+        {games.map(game => {
+          const section = displayEditions(filteredMaps).filter(map => map.game === game);
           if (!section.length) return null;
 
           return (
@@ -88,12 +88,12 @@ export default function AllMaps() {
               <div className="game-header">
                 <div>
                   <span className="game-title">{game}</span>
-                  <span className="game-count">{show === 'full-guides' ? guideInventoryLabel(section) : section.length + ' releases'}</span>
+                  <span className="game-count">{section.length + (section.length === 1 ? ' release' : ' releases')}</span>
                 </div>
               </div>
 
               <div className="maps-grid allmaps-art-grid">
-                {displayEditions(section).map(map => (
+                {section.map(map => (
                   <MapCard artworkOnly catalogState={catalogState} key={`${map.game}-${map.slug}`} map={map}
                     editionLabel={show === 'full-guides' && map.slug === 'origins' ? map.game : undefined}
                     to={getDedicatedGuideRoute(map.slug, map.game) ?? undefined} />
