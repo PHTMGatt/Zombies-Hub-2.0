@@ -8,6 +8,13 @@ import { challengeDirectory } from '../../maps/gorod-krovi/src/data/challengeDir
  * scripts/search-index.test.mjs, so a renamed step fails the tests instead of silently breaking search.
  */
 const ref = (map, stepId) => `/maps/${map}#${stepId}`;
+function bowEntry(slug, title, keywords, stage) {
+  const from = slug === 'base' ? 'base-bow' : 'upgrade-bow';
+  return {
+    map: 'der-eisendrache', kind: stage ? 'tool' : 'page', title, keywords,
+    to: `/maps/der-eisendrache/bows/${slug}?from=${from}${stage ? '#bow-' + stage : ''}`,
+  };
+}
 
 export const MAP_ALIASES = {
   origins: ['origins', 'ori', 'staffs', 'little lost girl'],
@@ -101,8 +108,18 @@ export const SEARCH_ENTRIES = [
 
   // Der Eisendrache
   { map: 'der-eisendrache', kind: 'guide', title: 'My Brother’s Keeper — tracked guide', to: '/maps/der-eisendrache', keywords: ['bo3', 'main easter egg', 'main quest', 'ee', 'walkthrough', 'steps'] },
-  { map: 'der-eisendrache', kind: 'ref', title: 'Bow upgrades (Storm · Fire · Wolf · Void)', stepId: 'upgrade-bow', to: ref('der-eisendrache', 'upgrade-bow'), keywords: ['bows', 'bow', 'bow upgrades', 'storm bow', 'lightning bow', 'fire bow', 'wolf bow', 'void bow', 'wrath of the ancients'] },
-  { map: 'der-eisendrache', kind: 'ref', title: 'Wrath of the Ancients (dragons)', stepId: 'base-bow', to: ref('der-eisendrache', 'base-bow'), keywords: ['dragons', 'feed dragons', 'base bow', 'wrath'] },
+  { map: 'der-eisendrache', kind: 'ref', title: 'Bow upgrades', stepId: 'upgrade-bow', to: ref('der-eisendrache', 'upgrade-bow'), keywords: ['bows', 'bow', 'upgrade bow', 'elemental bows'] },
+  { map: 'der-eisendrache', kind: 'ref', title: 'Feed the three dragons', stepId: 'base-bow', to: ref('der-eisendrache', 'base-bow'), keywords: ['dragons', 'feed dragons'] },
+  bowEntry('base', 'Base Bow', ['wrath of the ancients']),
+  bowEntry('electric', 'Storm Bow', ['lightning bow', 'electric bow']),
+  bowEntry('fire', 'Fire Bow', []),
+  bowEntry('wolf', 'Wolf Bow', []),
+  bowEntry('void', 'Void Bow', []),
+  bowEntry('electric', 'Storm Bow bonfire sightlines', ['storm bonfires', 'lightning bow bonfires'], 'bonfires'),
+  bowEntry('fire', 'Fire Bow fireplace', ['fire fireplace', 'fire bow hearth'], 'fireplace'),
+  bowEntry('wolf', 'Wolf Bow paintings', ['wolf paintings', 'painting order'], 'paintings'),
+  bowEntry('void', 'Void Bow skull locations', ['void skulls', 'void bow skulls'], 'skulls'),
+  bowEntry('void', 'Void Bow name sequence', ['void name', 'keeper name', 'void glyph order'], 'name'),
   { map: 'der-eisendrache', kind: 'ref', title: 'Wisps', stepId: 'first-wisps', to: ref('der-eisendrache', 'first-wisps'), keywords: ['wisps', 'wisp', 'wisp cycle'] },
   { map: 'der-eisendrache', kind: 'tool', title: 'Record the safe code', stepId: 'past-lab-1', to: ref('der-eisendrache', 'past-lab-1'), keywords: ['safe code', 'safe symbols', 'past', 'lab symbols', 'safe code notepad'] },
   { map: 'der-eisendrache', kind: 'ref', title: 'Open the safe at the Death Ray', stepId: 'death-ray-safe', to: ref('der-eisendrache', 'death-ray-safe'), keywords: ['open safe', 'enter safe code', 'death ray', 'clock tower'] },

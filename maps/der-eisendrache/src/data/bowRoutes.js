@@ -1,0 +1,188 @@
+// Keys match the existing /bows/:slug routes. See docs/sources/der-eisendrache.md.
+function altar(mark, bow) {
+  return {
+    id: 'altar',
+    title: 'Charge the ' + bow + ' altar',
+    instruction: 'Set the reforged arrow in the ' + mark + ' box beside the pyramid. Get 20 kills yourself on the pyramid floor or its steps.',
+    success: 'When souls stop flowing in, place the base bow in the box. Take the ' + bow + ' Bow when it rises.',
+  };
+}
+
+export const bowRoutes = {
+  base: {
+    prerequisite: 'Open the castle as you go. Feed the three dragon heads in any order, one zombie at a time.',
+    stages: [
+      {
+        id: 'courtyard', title: 'Courtyard dragon',
+        instruction: 'Above the courtyard door to the Undercroft past Double Tap, use one nearby kill to wake the dragon. Feed it one corpse at a time, waiting for each bite.',
+        success: 'After seven feeds, the head crumbles.',
+      },
+      {
+        id: 'church', title: 'Mission Control dragon',
+        instruction: 'Wake the head over the church fireplace by Speed Cola. Feed it one nearby zombie at a time until the stone breaks.',
+      },
+      {
+        id: 'pyramid', title: 'Undercroft dragon',
+        instruction: 'Find the head across from the workbench beside the pyramid. Feed it between bites until it crumbles.',
+      },
+      {
+        id: 'tomb', title: 'Claim Wrath of the Ancients',
+        instruction: 'From the pyramid, climb toward the church. In the Family Crypt, take the bow behind the resting knight.',
+        recovery: 'An empty tomb means a dragon still needs feeding. If you already earned the bow and lost it, collect it here again.',
+      },
+    ],
+  },
+  electric: {
+    prerequisite: 'Carry Wrath of the Ancients. This route visits the Bastion, the pyramid and the Rocket Test Site.',
+    stages: [
+      {
+        id: 'vane', title: 'Break the weather vane',
+        instruction: 'From the Death Ray platform, shoot the vane on the small tower facing the Clock Tower. Take the broken arrow from the fallen brickwork.',
+      },
+      {
+        id: 'bonfires', title: 'Light the three bonfires',
+        instruction: 'Use charged bow shots. Each distant woodpile must visibly burn. Any order works.',
+        locations: ['Outside the Clock Tower, look across to the castle turret.', 'At the outdoor KRM wall buy near Double Tap, look over the wall to the far ridge above the Rocket Test Site.', 'Exit the Rocket Test tunnel and look right, high on the cliff toward the castle.'],
+      },
+      {
+        id: 'wall-run', title: 'Cross five wind panels',
+        instruction: 'Stand on each of the four floor tiles around the pyramid until it stays blue. During low gravity, wall-run across all five wind carvings in one pass.',
+        recovery: 'Touched the floor? Start the five again during this low-gravity cycle or the next.',
+      },
+      {
+        id: 'urns', title: 'Fill three sparking urns',
+        instruction: 'Kill zombies beside each urn until it stops pulling in souls. A full urn charges an arrow held at full draw beside it.',
+        locations: ['Under the Clock Tower spiral stairs.', 'Beside the workbench above Double Tap.', 'In the Rocket Test tunnel across from the teleporter.'],
+      },
+      {
+        id: 'electrify', title: 'Electrify the bonfires',
+        instruction: 'At a full urn, draw until the arrow sparks. Keep it drawn until you have the matching bonfire in sight.',
+        locations: ['Clock Tower urn → castle turret.', 'Workbench urn → far ridge.', 'Rocket tunnel urn → cliff.'],
+        success: 'Lightning circles the flames after a hit.',
+        recovery: 'Return to the full urn and draw a fresh charged arrow after a miss.',
+      },
+      {
+        id: 'forge', title: 'Reforge at the vane',
+        instruction: 'Return to the Death Ray. Use the blue mist below the vane, then collect the arrow after the lightning clears.',
+      },
+      altar('lightning-marked', 'Storm'),
+    ],
+  },
+  fire: {
+    prerequisite: 'Carry Wrath of the Ancients. Use the Undercroft teleporter for your first trip to the Rocket Test Site. Activate landing pads as you pass them.',
+    stages: [
+      {
+        id: 'clock', title: 'Open the Clock Tower wall',
+        instruction: 'Go to the top of the spiral stairs. Shoot the red mark and take the broken arrow where the clockwork is exposed.',
+      },
+      {
+        id: 'rock', title: 'Catch the hot rock',
+        instruction: 'Wait inside the Rocket Test bunker during ignition. When the doors reopen, go outside, turn right and shoot the orange spot on the rock above the VMP wall buy.',
+        success: 'A fireball streaks toward the castle.',
+        recovery: 'If the rock cools, wait for the next test.',
+      },
+      {
+        id: 'airborne-rings', title: 'Hit three rings in flight',
+        instruction: 'Launch from a Wundersphere and land a bow shot in the ring while airborne. A hit leaves the ring burning.',
+        locations: ['Upper Courtyard sphere → Death Ray ring.', 'Sphere above Double Tap → ring outside the Clock Tower.', 'Rocket Test sphere → bridge ring above spawn near Double Tap.'],
+        recovery: 'If a sphere is inactive, switch on its destination pad first. Repeat the flight for any unlit ring.',
+      },
+      {
+        id: 'feed-rings', title: 'Fill each ring',
+        instruction: 'Stand inside a burning ring until your screen edges glow red. Get about ten nearby kills from inside. Repeat at the other two.',
+        success: 'A full ring stops drawing souls.',
+      },
+      {
+        id: 'fireplace', title: 'Find your fireplace',
+        instruction: 'Turn the exposed clockwork where you found the arrow. Its symbol identifies a hearth. Only the matching starting ring stays lit.',
+        locations: ['Death Ray ring → church fireplace.', 'Clock Tower ring → Supply Room fireplace above the lower courtyard.', 'Double Tap bridge ring → Samantha’s room fireplace.'],
+      },
+      {
+        id: 'mounds', title: 'Carry fire to the hearth',
+        instruction: 'Shoot from the lit ring toward the hearth. Stand by the mound your arrow leaves until the screen edges glow, then shoot again. Land a shot inside the fireplace within four shots total.',
+        success: 'Use the burning fireplace to set the arrow in it. Reach the hearth in three shots or fewer for a Max Ammo.',
+        recovery: 'Out of shots? Start again next round from the same lit ring.',
+      },
+      {
+        id: 'sun', title: 'Collect the reforged arrow',
+        instruction: 'At the Death Ray, stand under the floating sun and hold Use. Pick up the arrow after it bursts.',
+      },
+      altar('volcanic-rock', 'Fire'),
+    ],
+  },
+  wolf: {
+    prerequisite: 'Bring Wrath of the Ancients. The paintings change rooms each game.',
+    stages: [
+      {
+        id: 'paintings', title: 'Activate the paintings in order',
+        instruction: 'Find the four scenes in the Trophy Room, Clock Tower, church balcony and hall by Samantha’s room.',
+        locations: ['Trophy Room opposite GobbleGum.', 'Clock Tower near the spiral stairs.', 'Church balcony.', 'Hallway leading to Samantha’s room.'],
+        success: 'A guitar note and a lasting wolf mark confirm a correct painting.',
+        recovery: 'If the marks disappear, restart with the throne.',
+      },
+      {
+        id: 'broken-arrow', title: 'Claim the broken arrow',
+        instruction: 'Go down from the Family Crypt into the Undercroft. Collect the arrow where the marked wall crumbles at the foot of the stairs.',
+      },
+      {
+        id: 'flag', title: 'Retrieve the wolf skull',
+        instruction: 'Outside the Rocket Test bunker, face the red flag high above the blast doors. Aim at the foot of its pole. Pick up the glowing skull that rolls downhill.',
+      },
+      {
+        id: 'summon', title: 'Wake the wolf',
+        instruction: 'Place the skull on the headless skeleton beside the wolf-marked box at the pyramid. Follow the spectral wolf.',
+      },
+      {
+        id: 'dig-sites', title: 'Recover three sets of bones',
+        instruction: 'When the wolf stops, make about ten nearby kills. Let it scratch the earth, then use the dig site to take the bones before moving on.',
+        locations: ['1. Middle of the Upper Courtyard.', '2. Slope outside spawn near Double Tap, before the Gate Trap.', '3. Undercroft beside the Pack-a-Punch location.'],
+        recovery: 'Lost the wolf on the move? Return to the skeleton and use it again. If it stays dormant, try next round.',
+      },
+      {
+        id: 'tomb-wall', title: 'Reach the king’s tomb',
+        instruction: 'Wait for low gravity at the opening above the seated wolf. Wall-run toward the twin wolf heads. Shoot at the mark when it lights, land on the ledge and use the coffin. Take the arrow from the skeleton.',
+        recovery: 'For low gravity, stand on all four pyramid floor tiles until each stays blue. If the ledge vanishes, repeat the wall-run and shot.',
+      },
+      altar('wolf-marked', 'Wolf'),
+    ],
+  },
+  void: {
+    prerequisite: 'Carry Wrath of the Ancients. This run has its own three-word name and crest-to-glyph matches.',
+    stages: [
+      {
+        id: 'gate', title: 'Claim the Void arrow',
+        instruction: 'Between the Gate Trap doors near Double Tap, shoot the mark on the sloping ceiling. Take the broken arrow from the wall.',
+      },
+      {
+        id: 'urn', title: 'Raise the urn',
+        instruction: 'In the Trophy Room beneath the Clock Tower, melee a zombie over the glowing purple floor tile. Use the exposed urn to raise it and open the circle.',
+      },
+      {
+        id: 'skulls', title: 'Return six skulls',
+        instruction: 'Use each skull where it sits. It glows purple and returns to the Trophy Room.',
+        locations: ['Mule Kick passage, in the broken wall past the L-CAR.', 'Upper Courtyard, on the windowsill up the Vesper stairs before the church.', 'Samantha’s room, inside the toy chest beside the bed.', 'Double Tap, on the broken wall to the right of the machine.', 'Teleporter room, in the sink on the right.', 'Rocket Test Site, in the truck bed left of the Trip Mines wall buy.'],
+      },
+      {
+        id: 'crawlers', title: 'Feed six crawlers',
+        instruction: 'Bring six living crawlers into the Trophy Room circle. Let the skulls consume them. Listen for three crest names and keep their order.',
+        recovery: 'Missed a word? Shoot the floating urn with the bow to hear the names again.',
+      },
+      {
+        id: 'crests', title: 'Translate the name',
+        instruction: 'In the knight hall between power and Samantha’s room, use the statue bearing each named crest. Record the glowing glyph it reveals beside that crest.',
+        locations: ['The six crests are Griffin, Heart, Door, Stag, Crown and Horn.'],
+      },
+      {
+        id: 'glyphs', title: 'Collect the three glyphs',
+        instruction: 'Get your own kills anywhere and grab purple glyph drops before they vanish. Check the Trophy Room floor for the three glyphs your statues revealed.',
+        recovery: 'Missing a glyph? Keep collecting drops over subsequent rounds.',
+      },
+      {
+        id: 'name', title: 'Speak the name with the bow',
+        instruction: 'Shoot the three floor glyphs in the order the urn spoke their crests. When the voice accepts the name, use the pillar of flame and collect the reforged arrow.',
+        recovery: 'A rejected name sends the skulls after you. Leave the room until they settle, then retry the sequence.',
+      },
+      altar('skull-marked', 'Void'),
+    ],
+  },
+};

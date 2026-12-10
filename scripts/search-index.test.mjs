@@ -60,7 +60,7 @@ test('player-language queries land on the right reference first', () => {
     ['revelations bones', 'revelations', 'Six bones'],
     ['mob codes', 'mob-of-the-dead', 'Afterlife codes 101 · 386 · 872 · 481'],
     ['where are the dog heads', 'mob-of-the-dead', 'Cerberus heads + Hell’s Retriever'],
-    ['void bow', 'der-eisendrache', 'Bow upgrades (Storm · Fire · Wolf · Void)'],
+    ['void bow', 'der-eisendrache', 'Void Bow'],
     ['kino reels', 'kino', 'Film reels + radios'],
     ['verrückt servant', 'revelations', 'Apothicon Servant blue rocks'],
   ];
@@ -125,4 +125,25 @@ test('a mid-run lookup lands on the corresponding tool or room reference in all 
     ['rev rune locations', '/maps/revelations/sound-step?from=runes#rune-spots'],
   ];
   for (const [query, target] of targets) assert.equal(search(query)[0]?.to, target, query);
+});
+
+test('Der bow and puzzle searches open the matching bow with its quest return', () => {
+  const base = '/maps/der-eisendrache';
+  for (const query of ['bows', 'DE bow upgrades', 'upgrade bow']) {
+    assert.equal(search(query)[0]?.to, base + '#upgrade-bow', query);
+  }
+  assert.equal(search('DE feed dragons')[0]?.to, base + '#base-bow');
+  for (const [query, path] of [
+    ['base bow', 'base?from=base-bow'], ['Wrath of the Ancients', 'base?from=base-bow'],
+    ['storm bow', 'electric?from=upgrade-bow'], ['lightning bow', 'electric?from=upgrade-bow'],
+    ['electric bow', 'electric?from=upgrade-bow'], ['fire bow', 'fire?from=upgrade-bow'],
+    ['wolf bow', 'wolf?from=upgrade-bow'], ['void bow', 'void?from=upgrade-bow'],
+    ['storm bonfires', 'electric?from=upgrade-bow#bow-bonfires'],
+    ['fire fireplace', 'fire?from=upgrade-bow#bow-fireplace'],
+    ['Wolf paintings', 'wolf?from=upgrade-bow#bow-paintings'],
+    ['void skulls', 'void?from=upgrade-bow#bow-skulls'],
+    ['void name', 'void?from=upgrade-bow#bow-name'],
+  ]) {
+    assert.equal(search(query)[0]?.to, base + '/bows/' + path, query);
+  }
 });

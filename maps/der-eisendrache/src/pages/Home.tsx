@@ -13,7 +13,8 @@ import '../styles/pages/HomeFlat.css';
 const base = '/maps/der-eisendrache';
 type Cue = { title: string; goal: string; link?: { to: string; label: string; section?: string } };
 const cues: Record<string, Cue> = {
-  'base-bow': { title: 'Wrath of the Ancients', goal: 'Feed the three dragons. Collect the bow in the Family Crypt.' },
+  'base-bow': { title: 'Wrath of the Ancients', goal: 'Feed the three dragons. Collect the bow in the Family Crypt.',
+    link: { to: base + '/bows/base', label: 'Dragon locations' } },
   'upgrade-bow': { title: 'Upgrade the bow', goal: bowLobbyRule,
     link: { to: base + '/bows', label: 'Bow upgrades' } },
   gear: { title: 'Prime the Death Ray', goal: 'Activate the Death Ray once. Build a Ragnarok DG-4 for each player before the boss.',
@@ -100,7 +101,7 @@ export default function Home() {
     </footer>
     <dialog className="dq-reset" ref={resetDialog} aria-labelledby="dq-reset-title">
       <h3 id="dq-reset-title">Start a new run?</h3>
-      <p>Clear this run’s steps, Wisp hits, safe code and ritual tint. Earned achievements stay saved.</p>
+      <p>Clear this run’s steps, bow notes and lookups, Wisp hits, safe code and ritual tint. Earned achievements stay saved.</p>
       <form method="dialog"><button autoFocus>Keep this run</button><button onClick={() => {
         resetRun();
         navigate('#' + steps[0].id, { replace: true });

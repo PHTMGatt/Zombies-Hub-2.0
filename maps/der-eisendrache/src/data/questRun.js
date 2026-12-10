@@ -4,6 +4,7 @@ import { PROGRESS_RESET_EVENT } from '../../../../shared/achievements/achievemen
 import deGuideSteps from './deGuideSteps';
 import { wispLocations } from './wispLocations';
 import stepDetails from './stepDetails';
+import { clearBowRun } from './bowRun';
 
 export const RUN_KEY = 'zh-de-companion-run';
 const CHANGE = 'zh-de-companion-run-change';
@@ -93,6 +94,7 @@ function selectTint(tint) {
 }
 
 function resetRun() {
+  clearBowRun();
   remove(RUN_KEY);
   remove('zh-de-safe-code');
   window.dispatchEvent(new Event('zh-de-safe-code-change'));

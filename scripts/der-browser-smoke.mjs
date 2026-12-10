@@ -32,11 +32,11 @@ const assertHeaderArtLoaded = async (page, route) => {
 };
 
 const bowGuides = [
-  { route: '/maps/der-eisendrache/bows/base', heading: 'Base Bow', required: [/three dragons/i, /Wrath of the Ancients/i] },
-  { route: '/maps/der-eisendrache/bows/electric', heading: 'Storm Bow', required: [/five wall symbols/i, /three urns/i] },
-  { route: '/maps/der-eisendrache/bows/fire', heading: 'Fire Bow', required: [/four total shots/i, /fireplace/i] },
-  { route: '/maps/der-eisendrache/bows/wolf', heading: 'Wolf Bow', required: [/mountain castle struck by lightning/i, /slain king/i] },
-  { route: '/maps/der-eisendrache/bows/void', heading: 'Void Bow', required: [/six skulls/i, /Keeper name/i] },
+  { route: '/maps/der-eisendrache/bows/base', heading: 'Base Bow', required: [/three dragon heads/i, /Wrath of the Ancients/i] },
+  { route: '/maps/der-eisendrache/bows/electric', heading: 'Storm Bow', required: [/five wind panels/i, /three sparking urns/i] },
+  { route: '/maps/der-eisendrache/bows/fire', heading: 'Fire Bow', required: [/four shots total/i, /fireplace/i] },
+  { route: '/maps/der-eisendrache/bows/wolf', heading: 'Wolf Bow', required: [/Trophy Room/i, /fallen king/i] },
+  { route: '/maps/der-eisendrache/bows/void', heading: 'Void Bow', required: [/six skulls/i, /Your firing order/i] },
 ];
 
 const browser = await chromium.launch({ headless: true });
@@ -91,9 +91,9 @@ try {
     const bowsRoute = '/maps/der-eisendrache/bows';
     response = await page.goto(`${base}${bowsRoute}`, { waitUntil: 'domcontentloaded' });
     assert(response?.ok(), `${bowsRoute} returned ${response?.status()}`);
-    await page.getByRole('heading', { name: 'Choose Your Bow', level: 2 }).waitFor();
-    assert.equal(await page.locator('.bow-choice-card').count(), 5, 'Der bow landing keeps base + four upgrade cards');
-    const bowLandingText = await page.locator('.bow-landing').innerText();
+    await page.getByRole('heading', { name: 'Bow upgrades', level: 2 }).waitFor();
+    assert.equal(await page.getByRole('navigation', { name: 'Bow selection' }).getByRole('link').count(), 5);
+    const bowLandingText = await page.locator('.armory-head').innerText();
     assert.ok(bowLandingText.includes('Ranked games: one upgraded bow per player (solo: one). Local/offline and unranked games: all four.'));
     assert.equal(errors.length, 0, `${bowsRoute} page errors: ${errors.join('; ')}`);
     await assertNoHorizontalOverflow(page, bowsRoute);
@@ -107,7 +107,7 @@ try {
       assert.equal(errors.length, 0, `${guide.route} page errors: ${errors.join('; ')}`);
       const text = await page.locator('.de-bow-guide').innerText();
       for (const required of guide.required) assert.match(text, required, `${guide.route} is missing ${required}`);
-      assert.equal(await page.locator('.de-bow-nav__link.is-active').count(), 1, `${guide.route} has one active bow tab`);
+      assert.equal(await page.locator('.armory-rail [aria-current="page"]').count(), 1, `${guide.route} has one active bow`);
       await assertNoHorizontalOverflow(page, guide.route);
       results.push({ width, route: guide.route, passed: true });
     }
