@@ -9,9 +9,10 @@ export const inventoryRunes = [
 export const symbolNoteKey = 'zh-rev-kronorium-symbols';
 
 export function readSymbolSlots(saved) {
+  const values = Array.isArray(saved) ? saved : saved?.slots;
   const seen = new Set();
   return inventoryRunes.map((_, index) => {
-    const value = Array.isArray(saved) ? saved[index] : '';
+    const value = Array.isArray(values) ? values[index] : '';
     if (typeof value !== 'string' && typeof value !== 'number') return '';
     const text = String(value).trim();
     const key = text.toLowerCase();
@@ -23,6 +24,16 @@ export function readSymbolSlots(saved) {
     seen.add(rune.number);
     return rune.number;
   });
+}
+
+export function readRuneNote(saved) {
+  const slots = readSymbolSlots(saved);
+  const filled = slots.map((_, i) => i).filter(i => slots[i]);
+  const history = Array.isArray(saved?.history)
+    ? [...new Set(saved.history.filter(i => filled.includes(i)))] : [];
+  // Older notes only have the four slots. Keep their left-to-right fallback
+  // while giving subsequent corrections their actual tap order.
+  return { slots, history: [...filled.filter(i => !history.includes(i)), ...history] };
 }
 
 export function enterRune(slots, number) {

@@ -36,7 +36,7 @@ try {
       }, id, { timeout: 15000 }).catch(() => assert.fail(`#${id} is not in view after search`));
     };
 
-    // Header icon → search page → "gorod valves" + Enter → the valve step, with its solver. Start on a page
+    // Header icon → search page → "gorod valves" + Enter → the live solver. Start on a page
     // without its own search box (Home has one), so typing can only reach the search page's box.
     await page.goto(`${base}/maps/gorod-krovi`, { waitUntil: 'networkidle' });
     await page.getByRole('link', { name: 'Search' }).click();
@@ -45,19 +45,18 @@ try {
     await page.getByRole('searchbox').fill('gorod valves');
     assert.match(await page.locator('.zh-search__results li').first().innerText(), /Valve Solver/);
     await page.getByRole('searchbox').press('Enter');
-    await page.waitForURL('**/maps/gorod-krovi#valves');
-    await assertStepInView('valves');
-    // Flat main guide: the valve step links to the Valve Solver tab, where the solver lives.
-    await page.locator('#valves a[data-step-link][href*="/maps/gorod-krovi/valves"]').first().click();
-    await page.waitForURL('**/maps/gorod-krovi/valves**');
+    await page.waitForURL('**/maps/gorod-krovi/valves?from=valves#valve-network');
+    await assertStepInView('valve-network');
     await page.locator('.gorod-valve-fields select').first().waitFor();
     assert.equal(await page.locator('.gorod-valve-fields select').count(), 2, 'the valve step links to its solver');
-    results.push(`${viewport.name}: "gorod valves" lands on the valve step, one tap from its solver`);
+    await page.goBack();
+    assert.equal(await page.getByRole('searchbox').inputValue(), 'gorod valves');
+    results.push(`${viewport.name}: the valve solver opens directly and Back restores the query`);
 
     // Home search box: other maps, player phrasing.
     for (const [query, map, id, title] of [
       ['staff upgrades', '/maps/origins#upgrade-staffs', 'upgrade-staffs', 'Secure the Keys'],
-      ['mob plane parts', '/maps/mob-of-the-dead#plane', 'plane', 'Build the Plane'],
+      ['mob plane parts', '/maps/mob-of-the-dead/plane?from=plane#plane', 'plane', 'Build the Plane'],
       ['DE wisps', '/maps/der-eisendrache#first-wisps', 'first-wisps', 'First wisp cycle'],
     ]) {
       await page.goto(base, { waitUntil: 'networkidle' });
@@ -70,17 +69,17 @@ try {
       results.push(`${viewport.name}: "${query}" → ${title}`);
     }
 
-    // Searching for the step you are already anchored to brings it back into view.
-    await page.goto(`${base}/maps/mob-of-the-dead#plane`, { waitUntil: 'networkidle' });
-    await assertStepInView('plane');
+    // Searching for the same main-guide step again brings it back into view.
+    await page.goto(`${base}/maps/mob-of-the-dead#skulls`, { waitUntil: 'networkidle' });
+    await assertStepInView('skulls');
     await page.evaluate(() => document.getElementById('codes').scrollIntoView({ block: 'start', behavior: 'instant' }));
     await page.getByRole('link', { name: 'Search' }).click();
     await page.waitForURL('**/search');
     await page.waitForFunction(() => document.querySelectorAll('input[type="search"]').length === 1);
-    await page.getByRole('searchbox').fill('mob plane parts');
+    await page.getByRole('searchbox').fill('mob skulls');
     await page.locator('.zh-search__results a').first().click();
-    await page.waitForURL('**/maps/mob-of-the-dead#plane');
-    await assertStepInView('plane');
+    await page.waitForURL('**/maps/mob-of-the-dead#skulls');
+    await assertStepInView('skulls');
     results.push(`${viewport.name}: searching the current step again brings it back into view`);
 
     // Old ?ref= links (bookmarks, shared links) land on the same step.

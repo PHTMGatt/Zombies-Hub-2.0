@@ -1,5 +1,5 @@
-import React, { useLayoutEffect, useMemo, useState } from 'react';
-import { useLocation, useNavigationType, useSearchParams } from 'react-router-dom';
+import React, { useMemo } from 'react';
+import useSearchQuery from '../../../../shared/search/useSearchQuery';
 import { MAP_ALIASES, MAP_NAMES, normalize, normalizeQuery } from '../../../../shared/search/searchIndex';
 import { IoSearchOutline } from 'react-icons/io5';
 import useHashLanding from '../../../../shared/guide/useHashLanding';
@@ -32,25 +32,8 @@ function searchMaps(query) {
 
 export default function AllMaps() {
   useHashLanding(eraIds);
-  const [params, setParams] = useSearchParams();
-  const urlQuery = params.get('q') ?? '';
-  const [query, setDraft] = useState(urlQuery);
-  const location = useLocation();
-  const action = useNavigationType();
-  // Typing must paint immediately. A slower URL transition must never overwrite the next keystroke.
-  useLayoutEffect(() => {
-    if (action !== 'REPLACE' || !location.state?.archiveSearch) setDraft(urlQuery);
-  }, [action, location.key, location.state, urlQuery]);
+  const [query, setQuery] = useSearchQuery();
   const [show, setShow] = useMapFilter('allmaps');
-  function setQuery(value) {
-    setDraft(value);
-    setParams(previous => {
-      const next = new URLSearchParams(previous);
-      if (value) next.set('q', value);
-      else next.delete('q');
-      return next;
-    }, { replace: true, preventScrollReset: true, state: { archiveSearch: true } });
-  }
   const searchedMaps = useMemo(() => searchMaps(query), [query]);
   const counts = useMemo(() => filterCounts('allmaps', searchedMaps), [searchedMaps]);
   const filteredMaps = useMemo(() => applyFilter('allmaps', show, searchedMaps), [searchedMaps, show]);

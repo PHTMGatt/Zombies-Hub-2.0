@@ -1,7 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { PROGRESS_RESET_EVENT } from '../../../../shared/achievements/achievements';
 import { read, remove as removeStored, write } from '../../../../shared/storage';
-import { enterRune, inventoryRunes, readSymbolSlots, symbolNoteKey } from '../data/kronoriumOrder';
+import { enterRune, inventoryRunes, readRuneNote, symbolNoteKey } from '../data/kronoriumOrder';
 import first from '../assets/rev-ref/tab-rune-1.png';
 import second from '../assets/rev-ref/tab-rune-2.png';
 import third from '../assets/rev-ref/tab-rune-3.png';
@@ -9,16 +9,15 @@ import fourth from '../assets/rev-ref/tab-rune-4.png';
 
 const images = new Map([['1', first], ['2', second], ['3', third], ['4', fourth]]);
 const changeEvent = 'zh-run-note-change';
-const load = () => readSymbolSlots(read(symbolNoteKey, null));
+const load = () => readRuneNote(read(symbolNoteKey, null));
 
 export default function KronoriumOrder() {
   const id = useId();
-  const [slots, setSlots] = useState(load);
-  const taps = useRef([]);
+  const [slots, setSlots] = useState(() => load().slots);
   const firstChoice = useRef(null);
 
   useEffect(() => {
-    const refresh = () => { taps.current = []; setSlots(load()); };
+    const refresh = () => setSlots(load().slots);
     const sync = ({ detail }) => {
       if (detail?.key === symbolNoteKey && detail.source !== id) refresh();
     };
@@ -41,35 +40,31 @@ export default function KronoriumOrder() {
 
   function save(next) {
     write(symbolNoteKey, next);
-    setSlots(next);
+    setSlots(next.slots);
     window.dispatchEvent(new CustomEvent(changeEvent, { detail: { key: symbolNoteKey, source: id } }));
   }
 
   function choose(number) {
-    const current = load();
-    const next = enterRune(current, number);
-    if (current === next) return;
-    taps.current.push(current.indexOf(''));
-    save(next);
+    const { slots, history } = load();
+    const next = enterRune(slots, number);
+    if (slots === next) return;
+    save({ slots: next, history: [...history, slots.indexOf('')] });
   }
 
-  function remove(index) {
-    const current = load();
-    if (!current[index]) return;
-    taps.current = taps.current.filter(slot => slot !== index);
-    save(current.map((value, slot) => slot === index ? '' : value));
-    const releasedRune = document.getElementById(id + '-rune-' + current[index]);
+  function remove(index, { slots, history } = load()) {
+    if (!slots[index]) return;
+    save({ slots: slots.map((value, i) => i === index ? '' : value), history: history.filter(i => i !== index) });
+    const releasedRune = document.getElementById(id + '-rune-' + slots[index]);
     (releasedRune || firstChoice.current)?.focus();
   }
 
   function undo() {
     const current = load();
-    remove(taps.current.at(-1) ?? current.findLastIndex(Boolean));
+    remove(current.history.at(-1), current);
   }
 
   function clear() {
-    taps.current = [];
-    save(readSymbolSlots(null));
+    save(readRuneNote(null));
     firstChoice.current?.focus();
   }
 

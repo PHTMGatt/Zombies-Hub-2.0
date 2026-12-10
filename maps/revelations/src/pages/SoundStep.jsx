@@ -31,7 +31,7 @@ export default function SoundStep() {
           title="Sound Step"
           intro="Carry a Gateworm to the three possible spots in each region. Listen for the beep to find its rune."
         />
-        <RevReferenceDesk media={
+        <RevReferenceDesk panelId="rune-spots" media={
           <GuideVideoPlayer
             ref={videoRef}
             title="Revelations Rune of Creation sound-step locations"

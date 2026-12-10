@@ -1,6 +1,14 @@
 [
   {
     "layer": "rendered",
+    "routes": ["/maps/mob-of-the-dead/codes"],
+    "texts": ["After the third bridge trip, enter all four prisoner numbers in Afterlife and follow the black-and-white audio trail back through Alcatraz."],
+    "replacedBy": ["At the bottom of the Citadel spiral, the dials cycle once you’ve returned from three bridge trips, taken the free Blundergat and collected the Cafeteria spoon.", "In Afterlife, enter all four prisoner numbers", "the screen turns black and white"],
+    "reason": "Players arriving at the code tracker need every panel prerequisite before spending an Afterlife.",
+    "spec": "Mob local V2 candidate. docs/sources/mob-of-the-dead.md, Overview and Codes, audio trail and ending."
+  },
+  {
+    "layer": "rendered",
     "routes": [
       "/maps/mob-of-the-dead",
       "/maps/mob-of-the-dead/plane",
@@ -30,7 +38,7 @@
       "Run note"
     ],
     "replacedBy": [
-      "Fit the five parts to Icarus. After the first flight, each return trip needs five fuel cans.",
+      "Fit five parts for the first flight. Trips two and three each need five fuel cans. The final Afterlife flight needs no fuel.",
       "Carrying parts in co-op",
       "In co-op, each player can carry only one plane part at a time."
     ],

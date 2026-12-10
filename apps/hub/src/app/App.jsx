@@ -44,8 +44,8 @@ function RouteLoading({ onShow }) {
   return <div className="zh-status-page" role="status" aria-live="polite">Loading your guide…</div>;
 }
 
-const catalogues = new Set(['/', '/allmaps', '/easter-eggs', '/side-easter-eggs']);
-const cardSelector = 'a.map-card, a.side-ee-card, a.side-runs__link';
+const catalogues = new Set(['/', '/search', '/allmaps', '/easter-eggs', '/side-easter-eggs']);
+const cardSelector = 'a.map-card, a.home-card, a.side-ee-card, a.side-runs__link, .zh-search__results a';
 
 function RootLayout() {
   const { pathname, hash, search, state, key } = useLocation();

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { stepLinkHref } from '../../../../shared/guide/stepLinks';
 import { BASE, FieldImage } from './IslandField';
 import { useIslandRun } from './IslandRun';
 
@@ -14,6 +15,7 @@ const crops = [
 ];
 
 export default function PlantCycles({ initialCrop = 0, compact = false }) {
+  const { search } = useLocation();
   const { rounds, record, shellBed, selectBed } = useIslandRun();
   const [cropIndex, selectCrop] = useState(initialCrop);
   const crop = crops[cropIndex];
@@ -52,7 +54,9 @@ export default function PlantCycles({ initialCrop = 0, compact = false }) {
           </button>
         </div>
       </div>
-      <Link className="growth-link" to={BASE + crop.link}>{crop.guide} <span aria-hidden="true">→</span></Link>
+      <Link className="growth-link" to={stepLinkHref({ to: BASE + crop.link }, new URLSearchParams(search).get('from'))}>
+        {crop.guide} <span aria-hidden="true">→</span>
+      </Link>
     </section>
   );
 }

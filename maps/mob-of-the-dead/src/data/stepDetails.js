@@ -3,7 +3,7 @@
  * (mobGuideSteps.jsx) no longer shows: the fuller goal, warnings, how-to lines, task lines (now a plain checklist), tips and
  * reference lists. Same step ids and order. Moved here 2026-11-16 (Bryen flat main-guide spec); no fact was dropped.
  */
-import { mobRun, prisonerNumbers } from './mobGuide';
+import { blueSkulls, mobRun, prisonerNumbers } from './mobGuide';
 
 /*
  * Pop Goes the Weasel as guide steps. Facts come only from mobRun in mobGuide.js (the repaired,
@@ -118,6 +118,7 @@ const mobGuideSteps = [
     // 2026-12-07, docs/sources/mob-of-the-dead.md (Missing from the guide)
     refs: [
       { type: 'facts', label: 'Throw tips', items: [
+        ...blueSkulls.filter(skull => skull.aim).map(skull => ({ k: skull.name, v: skull.aim })),
         { k: 'Juggernog lamp', v: 'Also reachable from the moving gondola' },
         { k: 'Roof skull', v: 'Also reachable from the catwalk outside the Cafeteria' },
         { k: 'No gun on the desk?', v: 'Usually the Juggernog lamp skull was missed' },

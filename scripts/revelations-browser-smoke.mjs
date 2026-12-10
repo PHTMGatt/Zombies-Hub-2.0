@@ -162,7 +162,7 @@ try {
       .filter(link => !link.closest('header nav') && !link.hasAttribute('data-step-link'))
       .map(link => link.pathname));
     assert.deepEqual(extraSectionLinks, [mainRoute + '/helmets'], 'Main Guide adds one headgear link outside its banner');
-    assert.equal(await page.getByRole('link', { name: /hats & helmets/i }).getAttribute('href'), mainRoute + '/helmets');
+    assert.equal(await page.getByRole('link', { name: /masks & helmets/i }).getAttribute('href'), mainRoute + '/helmets');
     const headgearCover = await page.locator('.rev-headgear-link img').getAttribute('src');
     await assertCssImageLoaded(page, mainRoute, '.rev-header');
     await assertCssImageLoaded(page, mainRoute, '.rev-backdrop');
@@ -213,16 +213,34 @@ try {
       }
     }
     await selectQuestStep(page, 'symbols');
-    const note = page.getByRole('group', { name: /Kronorium order/ });
-    assert.equal(await note.getByRole('textbox').count(), 4);
-    const order = ['star', 'moon', 'sun', 'ring'];
-    for (const [i, value] of order.entries()) await note.getByRole('textbox').nth(i).fill(value);
+    const note = page.getByRole('group', { name: 'Kronorium order', exact: true });
+    const choices = note.getByRole('button', { name: /^Rune [1-4], / });
+    const status = note.getByRole('status');
+    const undo = note.getByRole('button', { name: 'Undo last', exact: true });
+    const clear = note.getByRole('button', { name: 'Clear for a new game', exact: true });
+    assert.equal(await choices.count(), 4);
+    assert.equal(await status.textContent(), 'Order empty');
+    for (const number of [3, 1, 4, 2]) {
+      const rune = note.getByRole('button', { name: new RegExp('^Rune ' + number + ', ') });
+      await rune.click();
+      assert(await rune.isDisabled());
+    }
+    assert.equal(await status.textContent(), 'Your order: 3, 1, 4, 2');
+    // Correct an earlier position so Undo after return must remember the last tap.
+    await note.getByRole('button', { name: 'Remove 1 from position 2', exact: true }).click();
+    assert.equal(await status.textContent(), 'Your order: 3, blank, 4, 2');
+    await note.getByRole('button', { name: /^Rune 1, / }).click();
     await selectQuestStep(page, 'boss');
     await page.goBack();
+    await page.waitForURL(base + mainRoute + '#symbols');
     await page.reload();
-    assert.deepEqual(await note.getByRole('textbox').evaluateAll(slots => slots.map(slot => slot.value)), order);
-    await note.getByRole('button', { name: 'Clear for a new game' }).click();
-    assert.deepEqual(await note.getByRole('textbox').evaluateAll(slots => slots.map(slot => slot.value)), ['', '', '', '']);
+    assert.equal(await status.textContent(), 'Your order: 3, 1, 4, 2');
+    await undo.click();
+    assert.equal(await status.textContent(), 'Your order: 3, blank, 4, 2');
+    await clear.click();
+    assert.equal(await status.textContent(), 'Order empty');
+    assert(await undo.isDisabled());
+    assert(await clear.isDisabled());
     if (viewportName === 'desktop') {
       for (const [i, id] of stepIds.entries()) {
         await page.goto(base + mainRoute + '/step-details#step-' + (i + 1), { waitUntil: 'domcontentloaded' });

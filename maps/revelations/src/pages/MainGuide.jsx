@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
 import stepReferences from '../data/stepDetails';
 import { stepLinkHref } from '../../../../shared/guide/stepLinks';
+import useHashFocus from '../../../../shared/guide/useHashFocus';
 import steps from '../data/revGuideSteps';
 import godMaskPortrait from '../assets/mannequins/apothicon.webp';
 import '../styles/MainGuide.css';
@@ -14,7 +15,10 @@ const number = index => String(index + 1).padStart(2, '0');
 const tombstones = stepReferences.find(step => step.id === 'engines').refs.find(ref => ref.type === 'sequence');
 
 export default function MainGuide() {
-  const { hash } = useLocation();
+  const { hash, key, state } = useLocation();
+  const arrivalKey = useRef(key);
+  // Returning from a reference focuses the article. The index and picker keep focus during local selection.
+  useHashFocus(key === arrivalKey.current || !state?.inPlaceSelection);
   const navigate = useNavigate();
   const guideRef = useRef(null);
   const index = Math.max(0, steps.findIndex(step => '#' + step.id === hash));

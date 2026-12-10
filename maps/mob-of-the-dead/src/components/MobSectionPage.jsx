@@ -45,10 +45,10 @@ function SkullChecklist() {
     <fieldset className="mob-flight-check">
       <legend>Blue skulls collected</legend>
       <div className="mob-flight-check__count" aria-live="polite">{checked.size} / {blueSkulls.length}</div>
-      {blueSkulls.map(({ name, detail }) => (
+      {blueSkulls.map(({ name, detail, aim }) => (
         <label key={name}>
           <input type="checkbox" checked={checked.has(name)} onChange={() => toggle(name)} />
-          <span><strong>{name}:</strong> {detail}</span>
+          <span><strong>{name}:</strong> {detail}{aim && ' ' + aim}</span>
         </label>
       ))}
       {checked.size > 0 && <button type="button" onClick={clear}>Clear skulls</button>}

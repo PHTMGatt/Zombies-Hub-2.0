@@ -1,9 +1,10 @@
-import React, { useId, useMemo, useState } from 'react';
+import React, { useId, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { SWITCHES_PATH, useSpeedrunUnlock } from '../../maps/origins/src/components/speedrunUnlock';
 import SpeedRunLock from '../ui/SpeedRunLock';
 import { MAPS } from '../achievements/achievements';
 import { MAP_NAMES, search } from './searchIndex';
+import useSearchQuery from './useSearchQuery';
 import './search.css';
 
 const KIND_LABEL = { guide: 'Tracked guide', ref: 'Reference', tool: 'Tool', page: 'Page' };
@@ -13,8 +14,8 @@ const EXAMPLES = ['ice staff code', 'gorod valves', 'mob plane parts', 'DE wisps
  * Type what you'd say out loud ("gorod valves") and jump straight to it. Enter opens the top result.
  * Results that point into a guide open its reference sheet without moving your run.
  */
-export default function SearchBox({ autoFocus = false, initialQuery = '', compact = false }) {
-  const [query, setQuery] = useState(initialQuery);
+export default function SearchBox({ autoFocus = false, compact = false }) {
+  const [query, setQuery] = useSearchQuery();
   const { unlocked } = useSpeedrunUnlock();
   const results = useMemo(() => search(query).slice(0, compact ? 5 : 10).map(entry =>
     entry.to === '/maps/origins/speed-run' && !unlocked

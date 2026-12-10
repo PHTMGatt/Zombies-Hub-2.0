@@ -14,7 +14,7 @@ export const MAP_ALIASES = {
   'mob-of-the-dead': ['mob', 'motd', 'mob of the dead', 'alcatraz', 'pop goes the weasel'],
   'shadows-of-evil': ['shadows', 'soe', 'shadows of evil', 'morg', 'morg city'],
   'der-eisendrache': ['de', 'der eisendrache', 'eisendrache', 'castle', 'my brothers keeper'],
-  'zetsubou-no-shima': ['zetsubou', 'zns', 'zetsubou no shima', 'island', 'seeds of doubt'],
+  'zetsubou-no-shima': ['zetsubou', 'zets', 'zns', 'zetsubou no shima', 'island', 'seeds of doubt'],
   'gorod-krovi': ['gorod', 'gk', 'gorod krovi', 'stalingrad', 'love and war'],
   revelations: ['revelations', 'rev', 'for the good of all'],
   kino: ['kino', 'kino der toten'],
@@ -70,7 +70,8 @@ export const SEARCH_ENTRIES = [
   // Staff codes, parts and upgrades live on the staff pages; the Main Guide steps only say "build" / "upgrade all four".
   { map: 'origins', kind: 'ref', title: 'Build the Staffs', stepId: 'build-staffs', to: ref('origins', 'build-staffs'), keywords: ['build staffs', 'build the staffs', 'elemental staffs'] },
   { map: 'origins', kind: 'ref', title: 'Secure the Keys (upgrade the staffs)', stepId: 'upgrade-staffs', to: ref('origins', 'upgrade-staffs'), keywords: ['secure the keys', 'upgrade staffs', 'staff upgrades'] },
-  { map: 'origins', kind: 'tool', title: 'Lightning switch board + Electrical Panel', to: '/maps/origins/lightning-staff#switches', keywords: ['switches', 'switch board', 'electrical panel', 'lightning code', 'dials', 'piano', 'chords'] },
+  { map: 'origins', kind: 'tool', title: 'Lightning switch board + Electrical Panel', to: '/maps/origins/lightning-staff#switches', keywords: ['switches', 'switch board', 'electrical panel', 'dials'] },
+  { map: 'origins', kind: 'tool', title: 'Lightning Staff piano chords', to: '/maps/origins/lightning-staff?from=upgrade-staffs#puzzle', keywords: ['lightning code', 'piano', 'piano code', 'chords', 'keyboard'] },
   { map: 'origins', kind: 'page', title: 'Ice Staff', to: '/maps/origins/ice-staff', keywords: ['ice staff', 'ice staff code', 'ice code', 'ice puzzle', 'ice upgrade', 'gravestones', 'blue record', 'tablets', 'freya'] },
   { map: 'origins', kind: 'page', title: 'Fire Staff', to: '/maps/origins/fire-staff', keywords: ['fire staff', 'fire staff code', 'fire code', 'fire upgrade', 'cauldrons', 'red record', 'torches', 'mound'] },
   { map: 'origins', kind: 'page', title: 'Wind Staff', to: '/maps/origins/wind-staff', keywords: ['wind staff', 'wind staff code', 'wind code', 'wind upgrade', 'chimneys', 'yellow record', 'smoke', 'odin'] },
@@ -79,7 +80,7 @@ export const SEARCH_ENTRIES = [
 
   // Mob of the Dead
   { map: 'mob-of-the-dead', kind: 'guide', title: 'Pop Goes the Weasel — tracked guide', to: '/maps/mob-of-the-dead', keywords: ['bo2', 'main easter egg', 'main quest', 'ee', 'walkthrough', 'steps'] },
-  { map: 'mob-of-the-dead', kind: 'ref', title: 'Plane parts', stepId: 'plane', to: ref('mob-of-the-dead', 'plane'), keywords: ['plane parts', 'plane', 'icarus', 'parts', 'build plane', 'uniforms', 'rigging', 'tanks', 'engine', 'control valve'] },
+  { map: 'mob-of-the-dead', kind: 'ref', title: 'Plane parts', to: '/maps/mob-of-the-dead/plane?from=plane#plane', keywords: ['plane parts', 'plane', 'icarus', 'parts', 'build plane', 'uniforms', 'rigging', 'tanks', 'engine', 'control valve'] },
   { map: 'mob-of-the-dead', kind: 'tool', title: 'Fuel for trip two', to: '/maps/mob-of-the-dead/plane?from=trip-2#trip-2', keywords: ['gas cans', 'fuel locations', 'trip 2 fuel', 'second flight fuel'] },
   { map: 'mob-of-the-dead', kind: 'tool', title: 'Fuel for trip three', to: '/maps/mob-of-the-dead/plane?from=trip-3#trip-3', keywords: ['gas cans', 'fuel locations', 'trip 3 fuel', 'third flight fuel'] },
   { map: 'mob-of-the-dead', kind: 'ref', title: 'Cerberus heads + Hell’s Retriever', stepId: 'retriever', to: ref('mob-of-the-dead', 'retriever'), keywords: ['dogs', 'dog heads', 'hellhounds', 'cerberus', 'retriever', 'tomahawk', 'feed'] },
@@ -91,7 +92,8 @@ export const SEARCH_ENTRIES = [
   // Shadows of Evil
   { map: 'shadows-of-evil', kind: 'page', title: 'Shadows of Evil Speed Run', to: '/maps/shadows-of-evil/speed-run', keywords: ['speedrun', 'speed run', 'solo', 'four player', 'route', 'megas', 'classics'] },
   { map: 'shadows-of-evil', kind: 'guide', title: 'Shadows of Evil — tracked guide', to: '/maps/shadows-of-evil', keywords: ['bo3', 'main easter egg', 'main quest', 'ee', 'walkthrough', 'steps'] },
-  { map: 'shadows-of-evil', kind: 'tool', title: 'Train symbols notepad + rituals', stepId: 'rituals', to: ref('shadows-of-evil', 'rituals'), keywords: ['train symbols', 'symbols', 'train', 'rituals', 'gateworms', 'beast mode'] },
+  { map: 'shadows-of-evil', kind: 'tool', title: 'Train symbol notepad', stepId: 'sword', to: ref('shadows-of-evil', 'sword'), keywords: ['train symbols', 'symbols', 'train', 'tram symbols'] },
+  { map: 'shadows-of-evil', kind: 'ref', title: 'Four district rituals', stepId: 'rituals', to: ref('shadows-of-evil', 'rituals'), keywords: ['rituals', 'gateworms', 'beast mode', 'ritual items'] },
   { map: 'shadows-of-evil', kind: 'ref', title: 'Apothicon Sword egg + statues', stepId: 'sword', to: ref('shadows-of-evil', 'sword'), keywords: ['sword', 'apothicon sword', 'egg', 'statues', 'sword egg'] },
   { map: 'shadows-of-evil', kind: 'tool', title: 'Your Keeper + Margwa challenges', stepId: 'upgrade', to: ref('shadows-of-evil', 'upgrade'), keywords: ['keeper', 'arch ovum', 'archovum', 'margwa', 'upgrade sword', 'character', 'nero', 'jackie', 'floyd', 'jessica'] },
   { map: 'shadows-of-evil', kind: 'ref', title: 'Flag step', stepId: 'flag', to: ref('shadows-of-evil', 'flag'), keywords: ['flag', 'flag step', 'book'] },
@@ -102,12 +104,14 @@ export const SEARCH_ENTRIES = [
   { map: 'der-eisendrache', kind: 'ref', title: 'Bow upgrades (Storm · Fire · Wolf · Void)', stepId: 'upgrade-bow', to: ref('der-eisendrache', 'upgrade-bow'), keywords: ['bows', 'bow', 'bow upgrades', 'storm bow', 'lightning bow', 'fire bow', 'wolf bow', 'void bow', 'wrath of the ancients'] },
   { map: 'der-eisendrache', kind: 'ref', title: 'Wrath of the Ancients (dragons)', stepId: 'base-bow', to: ref('der-eisendrache', 'base-bow'), keywords: ['dragons', 'feed dragons', 'base bow', 'wrath'] },
   { map: 'der-eisendrache', kind: 'ref', title: 'Wisps', stepId: 'first-wisps', to: ref('der-eisendrache', 'first-wisps'), keywords: ['wisps', 'wisp', 'wisp cycle'] },
-  { map: 'der-eisendrache', kind: 'tool', title: 'Safe code notepad', stepId: 'death-ray-safe', to: ref('der-eisendrache', 'death-ray-safe'), keywords: ['safe', 'safe code', 'death ray', 'past', 'symbols'] },
+  { map: 'der-eisendrache', kind: 'tool', title: 'Record the safe code', stepId: 'past-lab-1', to: ref('der-eisendrache', 'past-lab-1'), keywords: ['safe code', 'safe symbols', 'past', 'lab symbols', 'safe code notepad'] },
+  { map: 'der-eisendrache', kind: 'ref', title: 'Open the safe at the Death Ray', stepId: 'death-ray-safe', to: ref('der-eisendrache', 'death-ray-safe'), keywords: ['open safe', 'enter safe code', 'death ray', 'clock tower'] },
   { map: 'der-eisendrache', kind: 'ref', title: 'Shield + Ragnarok parts', stepId: 'gear', to: ref('der-eisendrache', 'gear'), keywords: ['shield', 'shield parts', 'ragnarok', 'ragnaroks', 'dg4', 'gear'] },
   { map: 'der-eisendrache', kind: 'ref', title: 'Keeper ritual', stepId: 'keeper-ritual', to: ref('der-eisendrache', 'keeper-ritual'), keywords: ['keeper', 'ritual', 'ghost keeper'] },
   { map: 'der-eisendrache', kind: 'page', title: 'Boss fight', to: '/maps/der-eisendrache/boss', keywords: ['boss', 'boss fight', 'keeper boss'] },
 
   // Zetsubou No Shima
+  { map: 'zetsubou-no-shima', kind: 'tool', title: 'Plant cycles', to: '/maps/zetsubou-no-shima#plant-cycles', keywords: ['plant cycles', 'water tracker', 'shell plant', 'blue water plant', 'watering rounds'] },
   { map: 'zetsubou-no-shima', kind: 'guide', title: 'Seeds of Doubt — tracked guide', to: '/maps/zetsubou-no-shima', keywords: ['bo3', 'main easter egg', 'main quest', 'ee', 'walkthrough', 'steps'] },
   { map: 'zetsubou-no-shima', kind: 'ref', title: 'Bunker + Pack-a-Punch', stepId: 'bunker', to: ref('zetsubou-no-shima', 'bunker'), keywords: ['bunker', 'pack a punch', 'pap'] },
   { map: 'zetsubou-no-shima', kind: 'ref', title: 'Zombie Shield parts', to: '/maps/zetsubou-no-shima/buildables#shield', keywords: ['shield', 'shield parts', 'zombie shield'] },
@@ -121,7 +125,7 @@ export const SEARCH_ENTRIES = [
 
   // Gorod Krovi
   { map: 'gorod-krovi', kind: 'guide', title: 'Love and War — tracked guide', to: '/maps/gorod-krovi', keywords: ['bo3', 'main easter egg', 'main quest', 'ee', 'walkthrough', 'steps'] },
-  { map: 'gorod-krovi', kind: 'tool', title: 'Valve Solver', stepId: 'valves', to: ref('gorod-krovi', 'valves'), keywords: ['valves', 'valve', 'valve solver', 'pipes', 'green light', 'cylinder', 'master code cylinder'] },
+  { map: 'gorod-krovi', kind: 'tool', title: 'Valve Solver', to: '/maps/gorod-krovi/valves?from=valves#valve-network', keywords: ['valves', 'valve', 'valve solver', 'pipes', 'green light', 'cylinder', 'master code cylinder'] },
   { map: 'gorod-krovi', kind: 'ref', title: 'Six trophies', stepId: 'trophies', to: ref('gorod-krovi', 'trophies'), keywords: ['trophies', 'trophy', 'trophy locations', 'silver trophies'] },
   { map: 'gorod-krovi', kind: 'ref', title: 'S.O.P.H.I.A. challenges', stepId: 'challenges', to: ref('gorod-krovi', 'challenges'), keywords: ['challenges', 'sophia', 'sophia challenges'] },
   ...challengeDirectory.map(({ id, title, keywords }) => ({
@@ -134,6 +138,7 @@ export const SEARCH_ENTRIES = [
   { map: 'gorod-krovi', kind: 'ref', title: 'KRONOS', stepId: 'kronos', to: ref('gorod-krovi', 'kronos'), keywords: ['kronos', 'letters', 'letter wheels'] },
 
   // Revelations
+  { map: 'revelations', kind: 'tool', title: 'Rune locations by region', to: '/maps/revelations/sound-step?from=runes#rune-spots', keywords: ['runes', 'rune locations', 'sound step', 'runes of creation', 'gateworm beeps'] },
   { map: 'revelations', kind: 'page', title: 'Hats and helmets', to: '/maps/revelations/helmets', keywords: ['mask', 'masks', 'helmets', 'hats', 'siegfried', 'dire wolf', 'margwa', 'fury', 'keeper skull', 'king', 'apothicon mask', 'god mask', 'al’s hat'] },
   { map: 'revelations', kind: 'guide', title: 'For The Good Of All — Main Guide', to: '/maps/revelations', keywords: ['bo3', 'main easter egg', 'main quest', 'ee', 'walkthrough', 'steps', 'step details', 'warnings', 'how to', 'tips', 'troubleshooting', 'not working'] },
   { map: 'revelations', kind: 'ref', title: 'Apothicon Servant blue rocks', stepId: 'servant', to: ref('revelations', 'servant'), keywords: ['servant', 'apothicon servant', 'rocks', 'blue rocks', 'upgrade servant', 'wonder weapon'] },

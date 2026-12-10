@@ -20,17 +20,34 @@ const SWITCHES = [
 
 // Every switch starts where the game starts it, so each needs exactly the game's presses; Reset goes back there.
 const startAngles = () => SWITCHES.map(gameStartAngle);
+const sessionKey = 'zh-origins-lightning-panel';
+
+function readPanel() {
+  const fresh = { angles: startAngles(), sound: true };
+  try {
+    const saved = JSON.parse(window.sessionStorage.getItem(sessionKey));
+    if (!Array.isArray(saved?.angles) || saved.angles.length !== SWITCHES.length ||
+        !saved.angles.every(angle => Number.isSafeInteger(angle) && angle % 90 === 0)) return fresh;
+    return { angles: saved.angles, sound: saved.sound !== false };
+  } catch { return fresh; }
+}
 
 export default function LightningSwitchBoard({ id }) {
   const { unlocked, unlock } = useSpeedrunUnlock();
-  const [angles, setAngles] = useState(startAngles);
-  const [sound, setSound] = useState(true);
+  const [panel, setPanel] = useState(readPanel);
+  const { angles, sound } = panel;
   const setCount = SWITCHES.filter((item, index) => isSet(item, angles[index])).length;
+
+  function remember(next) {
+    setPanel(next);
+    try { window.sessionStorage.setItem(sessionKey, JSON.stringify(next)); }
+    catch { /* Controls still work for this visit when storage is unavailable. */ }
+  }
 
   const turn = (index) => {
     const next = angles.map((angle, i) => (i === index ? angle + 90 : angle));
-    setAngles(next);
-    if (!unlocked && SWITCHES.every((item, i) => isSet(item, next[i]))) unlock();
+    remember({ angles: next, sound });
+    if (SWITCHES.every((item, i) => isSet(item, next[i]))) unlock();
     if (!sound) return;
     if (isSet(SWITCHES[index], next[index])) playSet();
     else playTurn();
@@ -75,8 +92,8 @@ export default function LightningSwitchBoard({ id }) {
       <div className="lightning-switches__foot">
         <p className="lightning-switches__note">Turn the red pointer clockwise to each target. Any order, from round 1. Skip the Workshop panel.</p>
         <div className="lightning-switches__controls">
-          <button type="button" onClick={() => setAngles(startAngles())}><IoRefreshOutline aria-hidden="true" />Reset</button>
-          <button type="button" aria-pressed={sound} onClick={() => setSound(!sound)}>
+          <button type="button" onClick={() => remember({ angles: startAngles(), sound })}><IoRefreshOutline aria-hidden="true" />Reset</button>
+          <button type="button" aria-pressed={sound} onClick={() => remember({ angles, sound: !sound })}>
             {sound ? <IoVolumeMediumOutline aria-hidden="true" /> : <IoVolumeMuteOutline aria-hidden="true" />}
             {sound ? 'Sound on' : 'Sound off'}
           </button>

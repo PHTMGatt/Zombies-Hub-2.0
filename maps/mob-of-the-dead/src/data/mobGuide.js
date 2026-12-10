@@ -18,9 +18,9 @@ export const roofAccess = "Roof access: from the Infirmary, enter Afterlife, tak
 
 export const blueSkulls = [
   { name: "Cell Block / Library", detail: "inside the toilet of the open cell." },
-  { name: "Docks", detail: "on the third wooden pier pillar." },
+  { name: "Docks", detail: "on the third wooden pier pillar.", aim: "Count from the left on the opposite dock." },
   { name: "Juggernog", detail: "on the lamp post outside the perk area." },
-  { name: "Rooftop", detail: "on the far edge behind the plane." },
+  { name: "Rooftop", detail: "on the far edge behind the plane.", aim: "Throw from the back-left corner to the next building’s ledge." },
   { name: "Outside the Warden's Office", detail: "on the power-line pole visible from the office window." },
 ];
 
