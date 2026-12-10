@@ -17,7 +17,7 @@ export default function VoidName({ stage, name, onChange }: Props) {
   const firstWord = name.order.indexOf('');
   const firstShape = name.order.findIndex((word: string) => word && !name.shapes[word]);
   const [slot, setSlot] = useState(firstWord >= 0 ? firstWord : Math.max(0, firstShape));
-  const [mode, setMode] = useState<Mode>(lookup ? 'read' : wordsOnly || firstWord >= 0 ? 'word' : 'shape');
+  const [mode, setMode] = useState<Mode>(lookup || (!wordsOnly && firstWord === -1 && firstShape === -1) ? 'read' : wordsOnly || firstWord >= 0 ? 'word' : 'shape');
   const [wordsSaved, setWordsSaved] = useState(wordsOnly && firstWord === -1);
   const [notice, setNotice] = useState('');
   const slots = useRef<(HTMLButtonElement | null)[]>([]);
@@ -57,8 +57,9 @@ export default function VoidName({ stage, name, onChange }: Props) {
     setNotice(crest + ' saved as ' + shape + '.');
     const missing = next.order.findIndex((word: string) => word && !next.shapes[word]);
     if (missing >= 0) setSlot(missing);
-    else if (lookup) {
+    else {
       setMode('read');
+      setNotice('All three glyphs saved in firing order.');
       slots.current[slot]?.focus({ preventScroll: true });
     }
   }
