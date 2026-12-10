@@ -129,7 +129,8 @@ const zetsGuideSteps = [
     title: 'Cog 2 — AA Cannon',
     goal: 'Grow an artillery shell, fire the AA cannon at the cargo plane, find the cog where it lands.',
     refs: [
-      { type: 'sequence', label: 'Each round, three rounds', items: ['Plant a seed', 'Blue Water', 'Shoot it once (KT-4 / Masamune)'] },
+      { type: 'facts', items: [{ k: 'Once per plot', v: 'Plant a seed' }] },
+      { type: 'sequence', label: 'Each round, three rounds', items: ['Blue Water', 'Shoot it once (KT-4 / Masamune)'] },
       { type: 'sequence', label: 'Then', items: ['Shell into the AA cannon', 'Shoot down the plane', 'Collect the cog'] },
       { type: 'facts', items: [
         { k: 'Plant', v: 'The pod may hold a flak shell: grow 3 at once' },

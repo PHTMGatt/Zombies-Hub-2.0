@@ -8,7 +8,8 @@ const crops = [
     instruction: 'Give a planted seed blue water and one KT-4 or Masamune shot each round for a chance at a flak shell.',
     action: 'Log water + shot', harvest: 'Open the mature pod. If it holds a shell, take it to the AA cannon.', done: 'Shell harvested. Load it at the rear of the bunker’s AA cannon.', link: '/cogs/2', guide: 'AA cannon guide' },
   { name: 'Masamune plant', water: 'Rainbow water', file: 'sewer-pipe-fast-travel', alt: 'The sewer pipe for the rainbow-water pickup', location: 'Sewer pipe · Bunker to Lab B',
-    instruction: 'Water the seed in the hidden underwater planter with rainbow water once each round. Collect water in the sewer pipe after the second blue section.',
+    setup: 'With the Skull, Mesmerize the torn Living Quarters blueprint, then the wall to the right of the original underwater KT-4 plant. Plant one seed there.',
+    instruction: 'Collect rainbow water just after the second blue section of the sewer pipe. Water the same seed on three consecutive rounds.',
     action: 'Log rainbow water', harvest: 'Return to the hidden underwater planter and collect the grown ingredient.', done: 'Ingredient harvested. Take it with the spider fang and Divinium vial to the second workbench.', link: '/buildables#masamune', guide: 'Masamune parts' },
 ];
 
@@ -35,7 +36,7 @@ export default function PlantCycles({ initialCrop = 0, compact = false }) {
               {[0, 1, 2].map(i => <option key={i} value={i}>Plot {i + 1}{rounds[i] ? ` · ${rounds[i] === 4 ? 'harvested' : Math.min(3, rounds[i]) + '/3'}` : ''}</option>)}
             </select>}
           </div>
-          <p>{count === 4 ? crop.done : count === 3 ? crop.harvest : crop.instruction}</p>
+          <p>{count === 0 && crop.setup && crop.setup + ' '}{count === 4 ? crop.done : count === 3 ? crop.harvest : crop.instruction}</p>
         </div>
       </div>
       <div className="growth-record">
