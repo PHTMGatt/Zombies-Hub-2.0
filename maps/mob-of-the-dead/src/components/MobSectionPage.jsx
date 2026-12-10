@@ -10,6 +10,7 @@ import useMobChecklist from './useMobChecklist';
 import FlightChecklist from './FlightChecklist';
 import PrisonerCodes from './PrisonerCodes';
 import MobPhoto from './MobPhoto';
+import keySpawn from '../assets/images/motd-warden-s-key-cafeteria-spawn.webp';
 import schematic from '../../../../apps/hub/src/assets/images/BO2/Mob_Of_The_Dead.webp';
 import cerberus from '../assets/images/alcatraz-cerberus-cellblock.webp';
 import chairs from '../assets/images/motd-electric-chairs.webp';
@@ -57,7 +58,7 @@ function SkullChecklist() {
 
 const earlierAnchors = { plane: 'parts', 'trip-1': 'trips', retriever: 'heads' };
 
-function Entry({ step, back }) {
+function Entry({ step, back, showKeyPhoto }) {
   const index = mobRun.findIndex(({ id }) => id === step.id);
   const reference = detailedSteps.find(({ id }) => id === step.id);
   const name = fieldNotes[step.id];
@@ -74,6 +75,8 @@ function Entry({ step, back }) {
         <h3 id={titleId}>{step.title}</h3>
       </header>
       {back}
+      {showKeyPhoto && <MobPhoto src={keySpawn} width={850} height={426}
+        alt="The hanging key circled above the Cafeteria entrance" />}
       {step.id === 'codes' && <PrisonerCodes />}
       <p>{step.summary}</p>
       {step.id === 'plane' ? <>
@@ -98,7 +101,7 @@ function Entry({ step, back }) {
 
 export default function MobSectionPage({ title, description, chips = [], note, steps }) {
   useHashFocus();
-  const { search } = useLocation();
+  const { search, hash } = useLocation();
   const origin = stepOrigin(search, mainSteps)?.step.id;
   const photo = sectionPhotos[steps[0].id];
   const back = origin && <BackToStep guidePath="/maps/mob-of-the-dead" steps={mainSteps} />;
@@ -121,7 +124,8 @@ export default function MobSectionPage({ title, description, chips = [], note, s
           </div>
         </header>
         <div className="mob-sheet">
-          {steps.map((step) => <Entry step={step} back={origin === step.id ? back : null} key={step.id} />)}
+          {steps.map((step) => <Entry key={step.id} step={step} back={origin === step.id ? back : null}
+            showKeyPhoto={step.id === 'key' && hash === '#key'} />)}
         </div>
       </div>
     </>

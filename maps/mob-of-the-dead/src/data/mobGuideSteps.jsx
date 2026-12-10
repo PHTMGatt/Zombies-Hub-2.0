@@ -5,6 +5,7 @@ const mobGuideSteps = [
     id: 'key',
     title: 'Warden’s Key',
     goal: 'Cafeteria entrance or outside the Warden’s Office. Shock the generator in Afterlife, then collect the key.',
+    links: [{ to: BASE + '/plane', section: 'key', label: 'Cafeteria key photo' }],
   },
   {
     id: 'plane',
