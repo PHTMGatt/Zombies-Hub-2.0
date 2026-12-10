@@ -60,7 +60,7 @@ function TrophyBoard() {
   const [collected, save] = useRunList('zh-gorod-trophy-collection', trophyNames);
   return <>
     <div className="gk-board-intro">
-      <p>After KRONOS, collect all six silver trophies and place them into the Dragon Command challenge board.</p>
+      <p>Collect trophies as you go. After KRONOS, place all six on the Dragon Command board and press the button below the monitor.</p>
       <div className="gk-count"><strong aria-live="polite">{collected.length} / 6 collected</strong><div className="gk-meter" aria-hidden="true">{trophyNames.map(name => <span className={collected.includes(name) ? 'is-on' : ''} key={name} />)}</div></div>
     </div>
     <ul className="gk-specimens">{gorodTrophies.map((item,i) => {

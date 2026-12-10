@@ -2,13 +2,16 @@ import React, { useLayoutEffect, useRef, useState } from 'react';
 import '../../../../shared/ui/ZoomImage.css';
 import './ZoomImage.css';
 
-export default function ZoomImage({ src, alt, width, height, caption, triggerLabel, className = '' }) {
-  const dialog = useRef(null);
+export function PhotoDialog({ dialog, src, alt, width, height, children, className = '', onDismiss, openOnMount = false }) {
   const viewport = useRef(null);
   const photo = useRef(null);
   const focalPoint = useRef([0.5, 0.5]);
   const [detailWidth, setDetailWidth] = useState(0);
   const close = () => dialog.current?.close();
+
+  useLayoutEffect(() => {
+    if (openOnMount && dialog.current && !dialog.current.open) dialog.current.showModal();
+  }, [openOnMount, dialog]);
 
   function toggleZoom(event) {
     if (detailWidth) {
@@ -36,6 +39,25 @@ export default function ZoomImage({ src, alt, width, height, caption, triggerLab
   }, [detailWidth]);
 
   return (
+    <dialog ref={dialog} className={`zoom-image__dialog ${className}`.trim()} aria-label={alt}
+      onClose={() => { setDetailWidth(0); onDismiss?.(); }}>
+      <div ref={viewport} className="zoom-image__viewport" data-detail={Boolean(detailWidth)}
+        onClick={event => { if (event.target === event.currentTarget) close(); }}>
+        <img ref={photo} src={src} alt={alt} width={width} height={height} loading={openOnMount ? 'eager' : 'lazy'} decoding="async"
+          onClick={toggleZoom} style={detailWidth ? { width: detailWidth } : undefined} />
+      </div>
+      {children}
+      <div className="zoom-image__tools">
+        <button type="button" onClick={toggleZoom} aria-pressed={Boolean(detailWidth)}>{detailWidth ? 'Fit image' : 'Zoom in'}</button>
+        <button type="button" className="zoom-image__close" onClick={close} autoFocus>Close</button>
+      </div>
+    </dialog>
+  );
+}
+
+export default function ZoomImage({ src, alt, width, height, caption, triggerLabel, className = '' }) {
+  const dialog = useRef(null);
+  return (
     <figure className={`zoom-image ${className}`.trim()}>
       <button type="button" className={triggerLabel ? "zoom-image__text" : "zoom-image__open"} onClick={() => dialog.current?.showModal()} aria-label={`Enlarge: ${alt}`}>
         {triggerLabel || <>
@@ -44,17 +66,7 @@ export default function ZoomImage({ src, alt, width, height, caption, triggerLab
         </>}
       </button>
       {caption && <figcaption>{caption}</figcaption>}
-      <dialog ref={dialog} className="zoom-image__dialog" aria-label={alt} onClose={() => setDetailWidth(0)}>
-        <div ref={viewport} className="zoom-image__viewport" data-detail={Boolean(detailWidth)}
-          onClick={event => { if (event.target === event.currentTarget) close(); }}>
-          <img ref={photo} src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async"
-            onClick={toggleZoom} style={detailWidth ? { width: detailWidth } : undefined} />
-        </div>
-        <div className="zoom-image__tools">
-          <button type="button" onClick={toggleZoom} aria-pressed={Boolean(detailWidth)}>{detailWidth ? 'Fit image' : 'Zoom in'}</button>
-          <button type="button" className="zoom-image__close" onClick={close} autoFocus>Close</button>
-        </div>
-      </dialog>
+      <PhotoDialog {...{ dialog, src, alt, width, height }} />
     </figure>
   );
 }

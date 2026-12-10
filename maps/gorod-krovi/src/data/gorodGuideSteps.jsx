@@ -34,8 +34,8 @@ const gorodGuideSteps = [
   {
     id: 'valves',
     title: 'Valve network',
-    goal: 'Find the green-lit valve and the Master Code Cylinder, set the other five valves, cylinder to S.O.P.H.I.A.',
-    links: [{ to: `${BASE}/valves`, label: 'Valve Solver' }, { to: DETAILS, section: 'step-5', label: 'Step details' }],
+    goal: 'Destroy a Valkyrie by the Hatchery generator. Match green light and cylinder, set five dials, then bring the cylinder to S.O.P.H.I.A.',
+    links: [{ to: `${BASE}/valves`, section: 'valve-network', label: 'Valve Solver' }, { to: DETAILS, section: 'step-5', label: 'Step details' }],
   },
   {
     id: 'kronos',

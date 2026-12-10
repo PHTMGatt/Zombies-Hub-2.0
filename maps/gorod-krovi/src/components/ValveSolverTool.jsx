@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
-import { FiCheck, FiRotateCcw } from 'react-icons/fi';
-import ZoomImage from './ZoomImage';
+import { FiMaximize2 } from 'react-icons/fi';
+import ZoomImage, { PhotoDialog } from './ZoomImage';
 import valveSolutions from '../data/valveSolutions';
 import map from '../assets/GK_Map.webp';
 import command from '../assets/gk-dragon-command-valve.webp';
@@ -22,86 +22,111 @@ const stations = [
 export const VALVE_LOCATIONS = stations.map(station => station.name);
 export const VALVE_HINTS = Object.fromEntries(stations.map(station => [station.name, station.hint]));
 const sessionKey = 'zh-gorod-valve-pair';
-const blankPair = { green: '', cylinder: '' };
+const empty = { green: '', cylinder: '', station: '' };
 
-function readPair() {
+function readRun() {
   try {
-    const pair = JSON.parse(window.sessionStorage.getItem(sessionKey));
-    const green = VALVE_LOCATIONS.includes(pair?.green) ? pair.green : '';
-    const cylinder = VALVE_LOCATIONS.includes(pair?.cylinder) && pair.cylinder !== green ? pair.cylinder : '';
-    return { green, cylinder };
-  } catch { return blankPair; }
+    const saved = JSON.parse(window.sessionStorage.getItem(sessionKey));
+    const known = location => VALVE_LOCATIONS.includes(location) ? location : '';
+    const green = known(saved?.green);
+    const cylinder = saved?.cylinder === green ? '' : known(saved?.cylinder);
+    return { green, cylinder, station: known(saved?.station) };
+  } catch { return empty; }
+}
+
+function dialLabel(value, endpoint) {
+  if (endpoint) return 'Cylinder · leave untouched';
+  return value ? 'Dial ' + value : 'Setting pending';
 }
 
 export default function ValveSolverTool() {
-  const [{ green, cylinder }, setPair] = useState(readPair);
-  const [stationName, setStation] = useState(green || cylinder || stations[0].name);
-  const reportHeading = useRef(null);
-  function inspectSetting(location) {
-    setStation(location);
-    reportHeading.current?.focus({ preventScroll: true });
-    reportHeading.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
-  }
-  const station = stations.find(item => item.name === stationName);
+  const [run, setRun] = useState(readRun);
+  const [roomOpen, setRoomOpen] = useState(false);
+  const dialog = useRef(null);
+  const { green, cylinder } = run;
   const solution = valveSolutions.find(entry => entry.start === green && entry.end === cylinder);
-  function selectPair(green, cylinder) {
-    const next = { green, cylinder: cylinder === green ? '' : cylinder };
-    setPair(next);
+  const selected = stations.find(station => station.name === run.station);
+  function save(next) {
+    setRun(next);
     try {
-      if (next.green || next.cylinder) window.sessionStorage.setItem(sessionKey, JSON.stringify(next));
+      if (next.green || next.cylinder || next.station) window.sessionStorage.setItem(sessionKey, JSON.stringify(next));
       else window.sessionStorage.removeItem(sessionKey);
-    } catch { /* Inputs remain usable without storage. */ }
+    } catch { /* Keep this visit usable if browser storage is unavailable. */ }
   }
+  function observe(start, end) {
+    save({ ...run, green: start, cylinder: start === end ? '' : end });
+  }
+  function inspect(station) {
+    save({ ...run, station: station.name });
+    setRoomOpen(true);
+  }
+  const message = solution ? 'Five settings ready.' : 'Select both locations.';
   return <div className="gorod-valve-tool">
-    <div className="gk-valve-inputs">
+    <div className="gk-observations">
       <div className="gorod-valve-fields">
-        <label><span><i className="gk-lamp" />Green light starts at</span>
-          <select className="gk-select" value={green} onChange={event => { selectPair(event.target.value, cylinder); if (event.target.value) setStation(event.target.value); }}>
-            <option value="">Choose location</option>{VALVE_LOCATIONS.map(loc => <option key={loc}>{loc}</option>)}
+        <label><span><i className="gk-observation-light" />Green light starts at</span>
+          <select className="gk-select" value={green} onChange={event => observe(event.target.value, cylinder)}>
+            <option value="">Choose location</option>{VALVE_LOCATIONS.map(name => <option key={name}>{name}</option>)}
           </select>
         </label>
-        <label><span><i className="gk-lamp is-cylinder" />Master Cylinder is at</span>
-          <select className="gk-select" value={cylinder} onChange={event => { selectPair(green, event.target.value); if (event.target.value) setStation(event.target.value); }}>
-            <option value="">Choose location</option>{VALVE_LOCATIONS.map(loc => <option key={loc} disabled={loc === green}>{loc}</option>)}
+        <label><span><i className="gk-observation-cylinder" />Master Cylinder is at</span>
+          <select className="gk-select" value={cylinder} onChange={event => observe(green, event.target.value)}>
+            <option value="">Choose location</option>{VALVE_LOCATIONS.map(name => <option key={name} disabled={name === green}>{name}</option>)}
           </select>
         </label>
       </div>
-      <button type="button" className="gk-action" disabled={!green && !cylinder} onClick={() => selectPair('', '')}><FiRotateCcw aria-hidden="true" />Reset</button>
+      <button className="gk-reset-valves" type="button" disabled={!green && !cylinder && !selected} onClick={() => save(empty)}>Reset</button>
     </div>
-    <section className="gk-setting-bank" aria-label="Valve settings" aria-live="polite" aria-atomic="true">
-      <header><h3>Valve settings</h3><span>{solution ? '5 settings' : 'Awaiting locations'}</span></header>
-      {solution ? <div className="gk-dials">{Object.entries(solution.valves).map(([location, value]) =>
-        <button type="button" className="gorod-valve-setting" key={location}
-          aria-label={location + ', setting ' + value + '. Show valve location'} aria-pressed={location === stationName}
-          onClick={() => inspectSetting(location)}>
-          <span className="gk-dial" style={{ '--turn': (value - 2) * 48 + 'deg' }}><strong>{value}</strong></span><span>{location}</span>
-        </button>)}</div>
-        : <p>Select both locations. Your five valve settings appear here.</p>}
-      <p className="gk-cylinder-rule">Leave the whistling valve untouched. It holds the Master Code Cylinder.</p>
-    </section>
-    <div className="gk-station-layout">
-      <section className="gk-station-atlas">
-        <header><h3>Valve locations</h3><span>Select a station</span></header>
-        <div className="gk-city-plan" aria-label="Stalingrad valve stations" role="group">
-          {stations.map((item,i) => <button type="button" key={item.name} className="gk-plan-pin"
-            style={{ left: item.x + '%', top: item.y + '%' }} aria-label={'Inspect ' + item.name}
-            title={item.name} aria-pressed={station === item} onClick={() => setStation(item.name)}><span aria-hidden="true">{i + 1}</span></button>)}
-        </div>
-        <ZoomImage className="gk-full-map" src={map} alt="Gorod Krovi map with the six valve locations marked" width={1600} height={1040} />
+    <div className="gk-valve-spread">
+      <section className="gk-valve-register" aria-label="Valve settings">
+        <header><h3>Valve settings</h3><span role="status">{message}</span></header>
+        <ul aria-label="Station settings and marked photos">{stations.map(station => {
+          const value = solution?.valves[station.name];
+          const endpoint = cylinder === station.name;
+          return <li key={station.name}>
+            <button type="button" className={'gk-valve-line' + (value ? ' gorod-valve-setting' : '')}
+              aria-label={station.name + ', ' + dialLabel(value, endpoint) + '. Show marked photo'}
+              aria-haspopup="dialog" data-last={run.station === station.name} onClick={() => inspect(station)}>
+              <span className="gk-station-name">{station.name}<small>{station.hint}</small></span>
+              <span className="gk-line-value" data-end={endpoint}>
+                {endpoint ? 'Cylinder' : value || '—'}
+              </span>
+              <FiMaximize2 aria-hidden="true" />
+            </button>
+          </li>;
+        })}</ul>
+        <p className="gk-cylinder-cue">{cylinder ? <>Leave <strong>{cylinder}</strong> untouched.</> : 'Leave the whistling valve untouched.'} Take the pink cylinder to S.O.P.H.I.A. when it releases.</p>
       </section>
-      <section className="gk-station-report" aria-label="Selected valve location">
-        <header><span className="gk-label">Valve {String(stations.indexOf(station)+1).padStart(2,'0')} / 06</span><h3 ref={reportHeading} tabIndex={-1}>{station.name}</h3></header>
-        <ZoomImage key={station.name} className="gk-figure" src={station.image} alt={'Marked valve at ' + station.name} width={850} height={500} />
-        <p>{station.hint}</p>
-        <div className="gk-station-actions">
-          <button className="gk-action" type="button" aria-pressed={green === station.name} onClick={() => selectPair(station.name, cylinder)}>
-            {green === station.name && <FiCheck aria-hidden="true" />}Green light here
-          </button>
-          <button className="gk-action" type="button" aria-pressed={cylinder === station.name} disabled={green === station.name} onClick={() => selectPair(green, station.name)}>
-            {cylinder === station.name && <FiCheck aria-hidden="true" />}Cylinder here
-          </button>
+      <section className="gk-valve-atlas" aria-label="Valve location map">
+        <div className="gk-city-plan" role="group" aria-label="Stalingrad valve stations">
+          {stations.map(station => {
+            const value = solution?.valves[station.name];
+            const endpoint = cylinder === station.name;
+            return <button type="button" className="gk-map-pin" key={station.name}
+              data-end={endpoint} data-start={green === station.name} data-last={run.station === station.name}
+              style={{ left: station.x + '%', top: station.y + '%' }}
+              aria-label={'Inspect ' + station.name + ', ' + dialLabel(value, endpoint)}
+              aria-haspopup="dialog" title={station.name + ' · ' + dialLabel(value, endpoint)} onClick={() => inspect(station)}>
+              <span aria-hidden="true">{endpoint ? 'C' : value || '·'}</span>
+            </button>;
+          })}
+        </div>
+        <div className="gk-map-key"><span><b>C</b> Cylinder</span>
+          <ZoomImage triggerLabel="Enlarge full map" src={map} alt="Gorod Krovi map with the six valve locations marked" width={1600} height={1040} />
         </div>
       </section>
     </div>
+    {roomOpen && selected && <PhotoDialog className="gk-room-photo" dialog={dialog} openOnMount
+      onDismiss={() => setRoomOpen(false)} src={selected.image} alt={'Marked valve at ' + selected.name} width={850} height={500}>
+      <div className="gk-room-caption">
+        <div><h3>{selected.name}</h3><p>{selected.hint}</p></div>
+        <strong role="status">{dialLabel(solution?.valves[selected.name], selected.name === cylinder)}</strong>
+      </div>
+      <div className="gk-room-actions">
+        <button type="button" className="gk-action" aria-pressed={green === selected.name} onClick={() => observe(selected.name, cylinder)}>Green light here</button>
+        <button type="button" className="gk-action" aria-pressed={cylinder === selected.name} disabled={green === selected.name}
+          onClick={() => observe(green, selected.name)}>Cylinder here</button>
+      </div>
+    </PhotoDialog>}
   </div>;
 }
