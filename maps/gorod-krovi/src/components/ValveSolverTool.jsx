@@ -60,7 +60,10 @@ export default function ValveSolverTool() {
     save({ ...run, station: station.name });
     setRoomOpen(true);
   }
-  const message = solution ? 'Five settings ready.' : 'Select both locations.';
+  let message = 'Find the green light and the whistling cylinder.';
+  if (solution) message = 'Five settings ready.';
+  else if (green) message = 'Find the whistling cylinder and select its room.';
+  else if (cylinder) message = 'Find the green light and select its room.';
   return <div className="gorod-valve-tool">
     <div className="gk-observations">
       <div className="gorod-valve-fields">

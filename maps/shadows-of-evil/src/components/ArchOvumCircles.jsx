@@ -64,7 +64,7 @@ export default function ArchOvumCircles(picker) {
       <PickTool {...picker} />
       <fieldset className="soe-circle-record">
         <legend>Red circles</legend>
-        <p>Mark a circle after its Margwas fall. If you go down during the challenge, place the egg again.</p>
+        <p>Each player can clear one circle per round. Mark it after its Margwas fall. If you go down, place the egg again.</p>
         <div className="soe-circle-record__locations">
           {districts.map(({ name, circle }, i) => (
             <label key={name}>
@@ -78,7 +78,7 @@ export default function ArchOvumCircles(picker) {
           <p role="status">{character
             ? count === districts.length
               ? 'All four cleared. Return to ' + character.answer + ' and exchange your egg and sword with your Keeper.'
-              : count + ' of 4 cleared for ' + character.label + '.'
+              : count + ' of 4 cleared for ' + character.label + (count ? '. On a new round, use an unmarked circle.' : '. Place your egg at any circle.')
             : 'Choose your character above to record clears.'}</p>
           {character && <button type="button" aria-disabled={count === 0} aria-label={'Clear circles for ' + character.label} onClick={clear}>Clear marks</button>}
         </div>
