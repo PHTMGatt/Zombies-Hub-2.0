@@ -54,6 +54,12 @@ try {
     assert.equal(await page.getByRole('searchbox').inputValue(), 'gorod valves');
     results.push(`${viewport.name}: the valve solver opens directly and Back restores the query`);
 
+    await page.getByRole('searchbox').fill('zets rainbow water plant');
+    await page.getByRole('searchbox').press('Enter');
+    await page.waitForURL('**/buildables?from=masamune#plant-cycles');
+    await page.locator('details[open] #plant-cycles').waitFor({ state: 'visible' });
+    assert.equal(await page.getByRole('button', { name: 'Masamune plant' }).getAttribute('aria-pressed'), 'true');
+
     // Home search box: other maps, player phrasing.
     for (const [query, map, id, title] of [
       ['staff upgrades', '/maps/origins#upgrade-staffs', 'upgrade-staffs', 'Secure the Keys'],

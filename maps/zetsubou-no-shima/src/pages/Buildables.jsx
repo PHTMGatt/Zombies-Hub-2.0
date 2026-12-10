@@ -30,13 +30,14 @@ const gearPhotos = {
 
 export default function Buildables() {
   const { hash } = useLocation();
+  const section = hash === '#plant-cycles' ? '#masamune' : hash;
   useHashFocus();
   return (
     <div className="zets-buildables-page island-support island-frame">
       <FieldTitle label="Equipment reference" title="Buildables + Wonder Weapon">Each build takes three parts. The shield and gas mask photographs show one possible spawn for each piece.</FieldTitle>
       <div className="island-builds">
         {zetsGear.map((item, index) => (
-          <details className="island-build" key={item.id} id={item.id} open={hash ? hash === `#${item.id}` : index === 0}>
+          <details className="island-build" key={item.id} id={item.id} open={section ? section === `#${item.id}` : index === 0}>
             <summary>
               <span><small>{item.type}</small><strong>{item.name}</strong></span>
               <span className="island-build-toggle" aria-hidden="true">+</span>
