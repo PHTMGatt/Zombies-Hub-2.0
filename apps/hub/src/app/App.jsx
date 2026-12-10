@@ -117,11 +117,24 @@ function RootLayout() {
   // A lazy catalogue has to mount before its original card can be lined up under the cursor.
   useLayoutEffect(() => {
     if (!returningCard || routeLoading) return;
-    const card = Array.from(mainRef.current.querySelectorAll(cardSelector)).find(link =>
-      link.getAttribute('href') === returningCard.href && link.getAttribute('data-home-entry') === returningCard.entry);
-    if (!card) return;
-    window.scrollBy({ top: card.getBoundingClientRect().top - returningCard.top, behavior: 'instant' });
-    card.focus({ preventScroll: true });
+    const main = mainRef.current;
+    let observer;
+    function restore() {
+      const card = Array.from(main.querySelectorAll(cardSelector)).find(link =>
+        link.getAttribute('href') === returningCard.href && link.getAttribute('data-home-entry') === returningCard.entry);
+      if (!card) return false;
+      window.scrollBy({ top: card.getBoundingClientRect().top - returningCard.top, behavior: 'instant' });
+      card.focus({ preventScroll: true });
+      return true;
+    }
+    // The browser can apply its fragment scroll after React commits a POP.
+    // Wait a frame, and wait for the card itself when the outlet is still loading.
+    const frame = requestAnimationFrame(() => {
+      if (restore()) return;
+      observer = new MutationObserver(() => { if (restore()) observer.disconnect(); });
+      observer.observe(main, { childList: true, subtree: true });
+    });
+    return () => { cancelAnimationFrame(frame); observer?.disconnect(); };
   }, [returningCard, routeLoading]);
 
   // Runs finished under the old step tracker are credited once, silently.

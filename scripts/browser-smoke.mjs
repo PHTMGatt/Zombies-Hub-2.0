@@ -109,6 +109,19 @@ try {
       results.push({ width, route, passed: true });
     }
 
+    await page.goto(`${base}/#featured-routes-title`, { waitUntil: 'networkidle' });
+    const derCard = page.getByRole('link', { name: 'Open guide Der Eisendrache' });
+    await derCard.scrollIntoViewIfNeeded();
+    const cardTop = await derCard.evaluate(card => card.getBoundingClientRect().top);
+    await derCard.click();
+    await page.getByRole('heading', { name: 'Main quest', exact: true }).waitFor();
+    await page.goBack();
+    await page.waitForFunction(() => document.activeElement?.matches('.home-card[href="/maps/der-eisendrache"]'));
+    await settled(page);
+    assert(await derCard.evaluate(card => document.activeElement === card), 'Featured card retains focus after Back');
+    assert(Math.abs(await derCard.evaluate(card => card.getBoundingClientRect().top) - cardTop) < 2,
+      'Back restores the selected Featured card at its original height');
+
     // Card art loads as cards near the screen, not all 30 covers up front; every card's art still loads.
     await page.goto(`${base}/allmaps`, { waitUntil: 'networkidle' });
     const cardArt = () => page.locator('.map-card .bg-main').evaluateAll((layers) => layers.map((layer) => layer.style.backgroundImage));
