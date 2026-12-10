@@ -235,6 +235,15 @@ try {
     await page.waitForURL(base + mainRoute + '#symbols');
     await page.reload();
     assert.equal(await status.textContent(), 'Your order: 3, 1, 4, 2');
+    await page.getByRole('link', { name: 'Main EEs', exact: true }).click();
+    await page.locator('a[data-map="revelations"][href="/maps/revelations"]').click();
+    await page.waitForURL(base + mainRoute);
+    assert(await page.locator('article#symbols').isVisible(), 'The catalogue restores the last quest step');
+    assert.equal(await status.textContent(), 'Your order: 3, 1, 4, 2');
+    await selectQuestStep(page, 'keeper');
+    await page.goBack();
+    await page.waitForURL(base + mainRoute);
+    assert(await page.locator('article#symbols').isVisible(), 'Back restores this plain history entry');
     await undo.click();
     assert.equal(await status.textContent(), 'Your order: 3, blank, 4, 2');
     await clear.click();
@@ -248,7 +257,7 @@ try {
         assert(await page.locator('.rev-current-step#' + id).isVisible());
       }
     }
-    await page.goto(base + mainRoute);
+    await page.goto(base + mainRoute + '#engines');
     await page.evaluate(() => {
       document.activeElement?.blur();
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });

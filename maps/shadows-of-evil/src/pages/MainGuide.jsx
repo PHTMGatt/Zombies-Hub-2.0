@@ -5,6 +5,7 @@ import ZoomImage from '../../../../shared/ui/ZoomImage';
 import QuestReferenceLink from '../../../../shared/guide/QuestReferenceLink';
 import { stepLinkHref } from '../../../../shared/guide/stepLinks';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
+import { useRepeatHashLanding } from '../../../../shared/guide/useHashLanding';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
 import soeGuideSteps from '../data/soeGuideSteps';
 import references from '../data/stepDetails';
@@ -20,7 +21,7 @@ const acts = [
 ];
 const stationPhoto = { src: station, alt: 'The station electrical box for the final tram sequence' };
 
-function Playbill() {
+function Playbill({ repeatJump }) {
   return (
     <aside className="soe-playbill">
       <p className="soe-eyebrow">Main Easter Egg</p>
@@ -28,7 +29,7 @@ function Playbill() {
       <p>Four players for the tram finale and Summoning Key icon.</p>
       <nav aria-label="Jump to a quest phase">
         {acts.map(([number, title, shortTitle, id]) => (
-          <Link to={'#' + id} key={id}><i aria-hidden="true">{number}</i><span className="soe-phase-title">{title}</span><span className="soe-phase-short">{shortTitle}</span><FiArrowRight aria-hidden="true" /></Link>
+          <Link to={'#' + id} key={id} onClick={event => repeatJump(id, event)}><i aria-hidden="true">{number}</i><span className="soe-phase-title">{title}</span><span className="soe-phase-short">{shortTitle}</span><FiArrowRight aria-hidden="true" /></Link>
         ))}
       </nav>
     </aside>
@@ -129,9 +130,10 @@ function TramPosts() {
 
 export default function MainGuide() {
   useHashFocus();
+  const repeatJump = useRepeatHashLanding();
   return (
     <div className="soe-shell soe-main">
-      <Playbill />
+      <Playbill repeatJump={repeatJump} />
       <div className="soe-main-route flat-guide">
         <ol className="soe-route" aria-label="Shadows of Evil">
           <Step index={0}><DistrictReference /></Step>
@@ -147,7 +149,7 @@ export default function MainGuide() {
             <div className="soe-gate-count"><strong>4</strong><span>Gateworms</span><strong>~30 s</strong><span>Ritual</span></div>
           </Step>
           <Step index={3}>{references[3].refs.find(ref => ref.key === 'keeper').render()}</Step>
-          <Step index={4}><Link className="soe-inline-jump" to="#district-flags">Look up district flag placements ↑</Link></Step>
+          <Step index={4}><Link className="soe-inline-jump" to="#district-flags" onClick={event => repeatJump('district-flags', event)}>Look up district flag placements ↑</Link></Step>
           <Step index={5}><div className="soe-boss-players"><span>Solo <b>1 Keeper</b></span><span>Co-op <b>4 Keepers</b></span></div></Step>
           <Step index={6}><TramPosts /></Step>
         </ol>

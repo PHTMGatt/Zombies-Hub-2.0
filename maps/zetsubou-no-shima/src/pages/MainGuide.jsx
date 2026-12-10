@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { stepLinkHref } from '../../../../shared/guide/stepLinks';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
+import { useRepeatHashLanding } from '../../../../shared/guide/useHashLanding';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
 import PlantCycles from '../components/PlantCycles';
 import CogRack from '../components/CogRack';
@@ -44,12 +45,16 @@ function QuestStep({ step, number }) {
 
 export default function MainGuide() {
   useHashFocus();
+  const repeatJump = useRepeatHashLanding();
   return (
     <div className="zets-main-guide island-frame">
       <header className="island-brief">
         <h2 className="zh-guide-title">Seeds of Doubt</h2>
         <p>Equip <strong>Anywhere But Here!</strong> before the match. Bring a bucket and at least two seeds.</p>
-        <div className="island-jumps"><Link to="#elevator-cogs">Cogs <span aria-hidden="true">↓</span></Link><Link to="#plant-cycles">Plant cycles <span aria-hidden="true">↓</span></Link></div>
+        <div className="island-jumps">
+          <Link to="#elevator-cogs" onClick={event => repeatJump('elevator-cogs', event)}>Cogs <span aria-hidden="true">↓</span></Link>
+          <Link to="#plant-cycles" onClick={event => repeatJump('plant-cycles', event)}>Plant cycles <span aria-hidden="true">↓</span></Link>
+        </div>
       </header>
       <div className="island-sequence">
         {phases.map(({ title, start, end }) => (

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
+import { read, write } from '../../../../shared/storage';
 import stepReferences from '../data/stepDetails';
 import { stepLinkHref } from '../../../../shared/guide/stepLinks';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
@@ -9,23 +10,37 @@ import godMaskPortrait from '../assets/mannequins/apothicon.webp';
 import '../styles/MainGuide.css';
 
 const base = '/maps/revelations';
+const resumeKey = 'zh-rev-quest-step';
 const stepUrl = step => base + '#' + step.id;
 const selectionState = { inPlaceSelection: true };
 const number = index => String(index + 1).padStart(2, '0');
 const tombstones = stepReferences.find(step => step.id === 'engines').refs.find(ref => ref.type === 'sequence');
 
 export default function MainGuide() {
-  const { hash, key, state } = useLocation();
+  const { hash, key, pathname, search, state } = useLocation();
   const arrivalKey = useRef(key);
   // Returning from a reference focuses the article. The index and picker keep focus during local selection.
   useHashFocus(key === arrivalKey.current || !state?.inPlaceSelection);
   const navigate = useNavigate();
   const guideRef = useRef(null);
-  const index = Math.max(0, steps.findIndex(step => '#' + step.id === hash));
+  const legacyRef = new URLSearchParams(search).get('ref');
+  const requested = hash.slice(1) || legacyRef || state?.revQuestStep || read(resumeKey, null);
+  const matchedIndex = steps.findIndex(item => item.id === requested);
+  const index = Math.max(0, matchedIndex);
   const step = steps[index];
   const refs = stepReferences.find(item => item.id === step.id)?.refs ?? [];
   const sequence = step.id === 'engines' && tombstones;
   const note = refs.find(ref => ref.type === 'custom');
+
+  useEffect(() => {
+    if (legacyRef) return; // The app converts the old ?ref link to an explicit step fragment.
+    if (!hash && state?.revQuestStep !== step.id) {
+      // Remember what this bare URL showed so Back restores it even after another step was saved.
+      navigate({ pathname, search }, { replace: true, state: { ...state, revQuestStep: step.id } });
+    } else if (matchedIndex !== -1) {
+      write(resumeKey, step.id);
+    }
+  }, [hash, legacyRef, matchedIndex, navigate, pathname, search, state, step.id]);
 
   useEffect(() => {
     const guide = guideRef.current;

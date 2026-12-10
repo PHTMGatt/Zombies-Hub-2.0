@@ -23,6 +23,8 @@
 }
 .quest-sequence h3 {margin:0;color:#eacb9e;font:700 1.12rem/1.15 var(--o-font);}
 .quest-sequence p,.quest-sequence dl {margin:0;font-size:var(--guide-copy);line-height:1.29;}
+.origins-staff-links {display:flex;flex-wrap:wrap;gap:0 .9rem;}
+.origins-staff-links a {display:inline-flex;align-items:center;min-height:28px;color:var(--o-link);text-underline-offset:.15em;}
 .quest-sequence summary {min-height:44px;width:fit-content;align-content:center;cursor:pointer;color:#b1d8dd;}
 .quest-sequence dl {border-left:2px solid #57717c;padding-left:.7rem;}
 .quest-sequence dl div {margin-block:.3rem;}
@@ -63,6 +65,7 @@
 @media(max-width:760px){
   .origins-guide__inner {grid-template-columns:minmax(0,1fr);}
   .origins-field-notes__photo {min-height:9rem;}
+  .origins-staff-links a {min-height:44px;min-width:44px;}
 }
 
 .quest-sequence .origins-horde-count { margin-top: .15rem; color: #dfc49f; font-weight: 650; }

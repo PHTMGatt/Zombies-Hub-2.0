@@ -16,6 +16,29 @@ const pinnedBottom = () => Math.max(0, ...[...document.querySelectorAll('.hub-he
   .filter((element) => ['fixed', 'sticky'].includes(getComputedStyle(element).position))
   .map((element) => element.getBoundingClientRect().bottom));
 
+function scrollToTarget(target) {
+  target.scrollIntoView({ block: 'start', behavior: 'instant' });
+  const overlap = pinnedBottom() + 12 - target.getBoundingClientRect().top;
+  if (overlap > 0) window.scrollBy({ top: -overlap, behavior: 'instant' });
+}
+
+// A deliberate second jump can happen after the reader has scrolled away.
+// Leave ordinary navigation, modified clicks and in-place pickers to their existing handlers.
+export function useRepeatHashLanding() {
+  const { hash } = useLocation();
+  return (id, event) => {
+    if (fragmentId(hash) !== id) return false;
+    if (event && (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)) return false;
+    const target = document.getElementById(id);
+    if (!target) return false;
+    event?.preventDefault();
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    scrollToTarget(target);
+    return true;
+  };
+}
+
 // Lands on #id: waits (up to 8s) for a lazily rendered target, jumps without animating, nudges it clear of
 // anything pinned, lands again once web fonts settle, and stands down once the reader scrolls or taps.
 function landOn(id) {
@@ -24,9 +47,7 @@ function landOn(id) {
   const land = () => {
     const target = document.getElementById(id);
     if (cancelled || !target) return Boolean(target);
-    target.scrollIntoView({ block: 'start', behavior: 'instant' });
-    const overlap = pinnedBottom() + 12 - target.getBoundingClientRect().top;
-    if (overlap > 0) window.scrollBy({ top: -overlap, behavior: 'instant' });
+    scrollToTarget(target);
     return true;
   };
   const settle = () => (document.fonts?.ready ?? Promise.resolve()).then(() => requestAnimationFrame(land));

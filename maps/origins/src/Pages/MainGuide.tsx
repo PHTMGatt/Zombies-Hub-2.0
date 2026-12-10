@@ -1,7 +1,9 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import PlateHeading from '../components/PlateHeading';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
+import { stepLinkHref } from '../../../../shared/guide/stepLinks';
 import originsGuide, { originsTips } from '../data/originsGuide';
 import originsStepDetails from '../data/stepDetails';
 import Audio1 from '../assets/audio/origins_robot.mp3';
@@ -23,6 +25,10 @@ export default function MainGuide() {
               <span className="quest-index" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
               <h3 aria-label={`Step ${i + 1}: ${step.title}`}>{step.title}</h3>
               <div><p>{step.goal}</p>
+                {step.id === 'upgrade-staffs' && <p className="origins-staff-links">
+                  {detail.links.map(link => <Link key={link.to} to={stepLinkHref(link, step.id)}
+                    aria-label={link.label}>{link.label.split(' ')[0]}</Link>)}
+                </p>}
                 {horde && <p className="origins-horde-count">{horde.v}.</p>}
                 {timing && <details><summary>Solo timing &amp; retries</summary>
                   <dl>{timing.items.map(item => <div key={item.k}><dt>{item.k}</dt><dd>{item.v}</dd></div>)}</dl>

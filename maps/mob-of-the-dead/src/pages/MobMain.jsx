@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
 import FlatGuide from '../../../../shared/guide/FlatGuide';
+import { useRepeatHashLanding } from '../../../../shared/guide/useHashLanding';
 import mobGuideSteps from '../data/mobGuideSteps';
 import { prisonerNumbers } from '../data/mobGuide';
 import FlightChecklist from '../components/FlightChecklist';
@@ -35,6 +36,7 @@ function refuelAfterReturn(step) {
 
 export default function MobMain() {
   const { pathname, search, hash } = useLocation();
+  const repeatJump = useRepeatHashLanding();
   const params = new URLSearchParams(search);
   if (params.has('crossing')) {
     const step = oldCrossings[params.get('crossing')];
@@ -47,7 +49,7 @@ export default function MobMain() {
       <header className="mob-quest-intro">
         <h2 id="mob-quest-title">Pop Goes the Weasel</h2>
         <p className="mob-quest-setup"><strong>Original difficulty.</strong> Three bridge trips. Solo through the recordings. Finish with 2–4 players, including Weasel.</p>
-        <Link className="mob-resume" to="#skulls">Back from trip two? <strong>Skulls &amp; spoon ↓</strong></Link>
+        <Link className="mob-resume" to="#skulls" onClick={event => repeatJump('skulls', event)}>Back from trip two? <strong>Skulls &amp; spoon ↓</strong></Link>
       </header>
       <FlatGuide label="Pop Goes the Weasel, full quest in order" steps={mobGuideSteps} renderStepLead={arrival} renderStepTools={refuelAfterReturn}
         footer={<CompleteEasterEgg mapId="mob-of-the-dead" />} />
