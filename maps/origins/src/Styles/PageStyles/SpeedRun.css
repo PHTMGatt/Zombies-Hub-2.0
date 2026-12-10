@@ -286,3 +286,21 @@
 .origins-module .speedrun-dial-reading strong { color: var(--sr-ink); }
 .origins-module .speedrun-dial-reading b { color: var(--sr-amber); }
 .origins-module .speedrun-dial-reading b[data-set="true"] { color: #b1e4c8; }
+
+/* The fracture belongs to the guide surface and is revealed by the foot's contact frame. */
+.origins-module .speedrun-content { position: relative; isolation: isolate; }
+.origins-module .speedrun-page[data-struck] .speedrun-content::before {
+  content: ''; position: absolute; pointer-events: none; z-index: 1;
+  top: 0; left: 0; right: 0; height: clamp(3rem, 8vw, 6rem);
+  background: url('../../assets/images/speedrun_crack.svg') 72% top / min(52%, 36rem) auto no-repeat;
+}
+.origins-module .speedrun-page[data-struck="now"] .speedrun-content::before {
+  animation: sr-surface-fracture .3s ease-out both;
+}
+@keyframes sr-surface-fracture {
+  from { clip-path: inset(0 0 100%); }
+  to { clip-path: inset(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .origins-module .speedrun-page .speedrun-content::before { animation: none; }
+}

@@ -1,7 +1,8 @@
 import React from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import BackToStep from '../../../../shared/guide/BackToStep';
 import { stepOrigin } from '../../../../shared/guide/stepLinks';
+import { useRepeatHashLanding } from '../../../../shared/guide/useHashLanding';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
 import detailedSteps from '../data/stepDetails';
 import { mobRun, roofAccess, blueSkulls, skullThrowRule } from '../data/mobGuide';
@@ -98,9 +99,10 @@ function Entry({ step, back, showKeyPhoto }) {
   );
 }
 
-export default function MobSectionPage({ title, description, chips = [], note, steps }) {
+export default function MobSectionPage({ title, description, chips = [], stepLinks, note, steps }) {
   useHashFocus();
-  const { search, hash } = useLocation();
+  const repeatJump = useRepeatHashLanding();
+  const { pathname, search, hash } = useLocation();
   const origin = stepOrigin(search, mainSteps)?.step.id;
   const photo = sectionPhotos[steps[0].id];
   const back = origin && <BackToStep guidePath="/maps/mob-of-the-dead" steps={mainSteps} />;
@@ -112,7 +114,9 @@ export default function MobSectionPage({ title, description, chips = [], note, s
           {photo && <MobPhoto className="mob-sheet-photo" {...photo} />}
           <div className="mob-sheet-intro">
             <h2>{title}</h2>
-            <ul className="mob-sheet-chips">{chips.map((chip) => <li key={chip}>{chip}</li>)}</ul>
+            {stepLinks ? <nav className="mob-sheet-jumps" aria-label="Jump to a pickup">
+              {steps.map(({ id }, i) => <Link key={id} to={{ pathname, search, hash: '#' + id }} onClick={event => repeatJump(id, event)}>{stepLinks[i]}</Link>)}
+            </nav> : <ul className="mob-sheet-chips">{chips.map((chip) => <li key={chip}>{chip}</li>)}</ul>}
             <p>{description}</p>
             {note && (
               <details className="mob-intro-note">

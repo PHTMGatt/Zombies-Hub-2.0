@@ -51,7 +51,19 @@ export default function MobMain() {
       <header className="mob-quest-intro">
         <h2 id="mob-quest-title">Pop Goes the Weasel</h2>
         <p className="mob-quest-setup"><strong>Original difficulty.</strong> Three bridge trips. Solo through the recordings. Finish with 2–4 players, including Weasel.</p>
-        <Link className="mob-resume" to="#skulls" onClick={event => repeatJump('skulls', event)}>Back from trip two? <strong>Skulls &amp; spoon ↓</strong></Link>
+        <nav className="mob-bridge-returns" aria-label="Resume after a bridge trip">
+          <span>Back from the bridge?</span>
+          {[
+            ['one', 'retriever', 'Retriever'],
+            ['two', 'skulls', 'Skulls & spoon'],
+            ['three', 'codes', 'Citadel codes'],
+          ].map(([trip, id, label], index) => (
+            <Link key={id} to={'#' + id} onClick={event => repeatJump(id, event)}
+              aria-label={'Back from trip ' + trip + ': ' + label}>
+              <small>Trip {index + 1}</small>{label}
+            </Link>
+          ))}
+        </nav>
       </header>
       <FlatGuide label="Pop Goes the Weasel, full quest in order" steps={mobGuideSteps} renderStepLead={arrival} renderStepTools={runTools}
         footer={<CompleteEasterEgg mapId="mob-of-the-dead" />} />

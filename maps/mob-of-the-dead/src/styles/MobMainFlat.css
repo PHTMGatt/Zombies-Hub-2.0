@@ -24,8 +24,15 @@
 .mob-quest-intro h2 { margin: 0; color: #fff0db; font: 900 clamp(2.15rem,4.4vw,4rem)/.98 var(--mob-display); }
 .mob-quest-setup { max-width: 60%; margin: .45rem 0 0; color: #e5d2c8; font-size: .95rem; line-height: 1.4; }
 .mob-quest-setup strong { color: #ffc0a8; }
-.mob-resume { display: inline-flex; align-items: center; gap: .35em; min-height: 44px; color: #eed0c5; font-size: .84rem; text-decoration: none; }
-.mob-resume strong { color: #ffe3cc; text-decoration: underline; text-underline-offset: .19em; }
+.mob-bridge-returns { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem 1.2rem; margin-top: .6rem; }
+.mob-bridge-returns > span { color: #e5d2c8; font-weight: 650; }
+.mob-bridge-returns a { display: grid; align-content: center; min-height: 44px; color: #ffe3cc; text-underline-offset: .18em; }
+.mob-bridge-returns small { color: #eeab95; font-size: .72rem; }
+@media (max-width: 570px) {
+  .mob-bridge-returns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .1rem .4rem; }
+  .mob-bridge-returns > span { grid-column: 1 / -1; }
+  .mob-bridge-returns a { font-size: .86rem; }
+}
 .mob-main-quest .flat-guide { width: 100%; margin: 0; }
 .mob-main-quest .flat-guide__step {
   display: grid; grid-template-columns: 2.1rem minmax(0,1fr);

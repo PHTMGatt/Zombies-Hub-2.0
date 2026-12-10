@@ -89,3 +89,6 @@
   .mob-sheet-intro { padding: .8rem; }
   .mob-sheet-chips { padding-block: .3rem; }
 }
+
+.mob-sheet-jumps { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
+.mob-sheet-jumps a { display: inline-flex; align-items: center; min-height: 44px; color: #ffe1ca; text-underline-offset: .19em; }

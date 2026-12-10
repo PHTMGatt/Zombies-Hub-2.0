@@ -63,9 +63,18 @@
 .soe-charge { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .65rem; padding: .6rem 0 0; }
 .soe-charge strong { color: var(--soe-mint); }
 .soe-charge p { margin: 0; color: #dcdfd8; }
-.shadows-module .soe-route :is(.soe-pap,.soe-upgrade,.soe-flag,.soe-shadowman) { display: flex; flex-direction: column; grid-column: auto; }
-.soe-route :is(.soe-pap,.soe-upgrade,.soe-flag,.soe-shadowman) .soe-step-links { margin-top: auto; }
-.soe-route :is(.soe-pap,.soe-upgrade,.soe-flag,.soe-shadowman) .flat-guide__title { font-size: clamp(1.48rem,2vw,1.85rem); }
+/* The ritual note is short; character and district tools each use their own row. */
+.shadows-module .soe-route :is(.soe-pap,.soe-upgrade,.soe-flag,.soe-shadowman) {
+  grid-column: 1 / -1;
+}
+.shadows-module .soe-route :is(.soe-pap,.soe-shadowman) {
+  background: transparent; border-inline: 0;
+}
+@media(min-width: 760px) {
+  .soe-route :is(.soe-upgrade,.soe-flag) { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.3fr); gap: 0 1.4rem; align-content: start; }
+  .soe-route :is(.soe-upgrade,.soe-flag) > :is(.soe-step-head,.soe-step-goal,.soe-inline-jump,.soe-step-links) { grid-column: 1; }
+  .soe-route :is(.soe-upgrade,.soe-flag) > :nth-child(3) { grid-column: 2; grid-row: 1 / span 4; align-self: start; }
+}
 .soe-gate-count { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: .25rem .75rem; padding: .65rem 0; }
 .soe-gate-count strong { font: 500 1.55rem/1.2 var(--soe-serif); color: var(--soe-gold); }
 .soe-gate-count span { color: #e2d4c9; }

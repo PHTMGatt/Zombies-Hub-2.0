@@ -21,7 +21,8 @@ export default function SpeedRunScene() {
       if (id !== generation) return;
 
       const canvas = document.createElement('canvas');
-      const stage = createFootStage(canvas);
+      const page = scene.closest('.speedrun-page');
+      const stage = createFootStage(canvas, () => { page.dataset.struck = 'now'; });
       if (!stage) return;
       scene.append(canvas);
       let visible = false;
@@ -58,6 +59,8 @@ export default function SpeedRunScene() {
         if (!initial && landed === down && (landed || progress === next)) return;
         progress = next;
         down = landed;
+        if (!down) delete page.dataset.struck;
+        else if (initial) page.dataset.struck = 'rest';
         stage.move(progress, landed, initial);
         wake();
       };
@@ -89,6 +92,7 @@ export default function SpeedRunScene() {
       document.addEventListener('visibilitychange', visibility);
       stop = () => {
         clearTimeout(timer);
+        delete page.dataset.struck;
         sizes.disconnect();
         observer.disconnect();
         delete scene.dataset.awake;

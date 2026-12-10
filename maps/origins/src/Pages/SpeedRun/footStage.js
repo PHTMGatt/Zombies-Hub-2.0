@@ -13,11 +13,6 @@ import { buildFoot, buildGround, FLOATS, LAMPS, SOLE, SOLE_LAMPS } from './footM
 const HIGH = 3.5; // how far up the foot waits at the top of the page
 const LOW = 2.3; // how far down scrolling brings it before it drops
 const GRAVITY = 135;
-// The stomp has three beats, like the real one in Bryen's footage (video-ref/INDEX.md): it rears up and over,
-// hangs for a breath, then slams. Much shorter than the real thing, because it must never keep a reader waiting.
-const RISE = 0.24; // seconds rearing up
-const HANG = 0.14; // seconds held at the top
-const REAR = 0.6; // how far up it rears
 const MUD = [0.105, 0.078, 0.056];
 const TURN = -0.82; // the toes point toward you
 const STRIDE = 0.075; // how far the toes tip up for each unit off the ground
@@ -313,7 +308,7 @@ const LIGHT_CLIP = multiply(new Float32Array([2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0
 const SPECK_FLOATS = 10;
 const MAX_SPECKS = 300;
 
-export function createFootStage(canvas) {
+export function createFootStage(canvas, onImpact) {
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: true, powerPreference: 'low-power' });
   if (!gl) return null;
 
@@ -387,12 +382,12 @@ export function createFootStage(canvas) {
   // Where things are, in page pixels: the canvas size, the ground line (floor), the foot's middle (x), one unit's
   // size. Set by place().
   let room = null;
-  // lift: the foot's height off the ground. speed: of that. want: where scrolling wants it. down: told to drop.
+  // lift: the foot's height off the ground. want: where scrolling wants it. down: told to drop.
   // lean: the mouse, eased. heat: 1 at the moment it lands, then fades.
   // beat: seconds into the stomp (-1: not stomping). from: its height when the stomp began. landed: it is down.
   // charge: the hatch brightening before the slam. sink: how far the landing presses it into the snow, a spring.
   const state = {
-    lift: HIGH, speed: 0, want: HIGH, down: false, lean: 0, leanTo: 0, heat: 0,
+    lift: HIGH, want: HIGH, down: false, lean: 0, leanTo: 0, heat: 0,
     beat: -1, from: 0, landed: false, charge: 0, sink: 0, sinkSpeed: 0,
   };
   let bits = [];
@@ -494,29 +489,21 @@ export function createFootStage(canvas) {
       if (state.landed) { state.landed = false; shed(); }
       state.beat = -1;
       const gap = state.want - state.lift;
-      state.speed = 0;
       if (Math.abs(gap) > 0.004) { state.lift += gap * Math.min(1, dt * 11); moving = true; } else state.lift = state.want;
     } else if (!state.landed) {
       moving = true;
-      if (state.beat < 0) { state.beat = 0; state.from = state.lift; state.speed = 0; }
+      if (state.beat < 0) { state.beat = 0; state.from = state.lift; }
       state.beat += dt;
-      if (state.beat < RISE) {
-        const u = 1 - state.beat / RISE;
-        state.lift = state.from + REAR * (1 - u * u);
-      } else if (state.beat < RISE + HANG) {
-        state.lift = state.from + REAR;
-      } else {
-        state.speed -= GRAVITY * dt;
-        state.lift += state.speed * dt;
-        if (state.lift <= 0) {
-          state.lift = 0;
-          state.speed = 0;
-          state.heat = 1;
-          state.landed = true;
-          state.beat = -1;
-          state.sinkSpeed = -1.7;
-          burst();
-        }
+      // Follow one continuous drop, independent of the display refresh rate.
+      state.lift = state.from - 0.5 * GRAVITY * state.beat * state.beat;
+      if (state.lift <= 0) {
+        state.lift = 0;
+        state.heat = 1;
+        state.landed = true;
+        onImpact?.();
+        state.beat = -1;
+        state.sinkSpeed = -1.7;
+        burst();
       }
     }
     // The hatch burns brighter while the foot hangs over you.
@@ -698,7 +685,13 @@ export function createFootStage(canvas) {
     frame = 0;
     if (gone || !room || gl.isContextLost()) return;
     const gap = last ? (time - last) / 1000 : 1 / 60;
-    const moving = step(Math.min(0.033, gap));
+    let remaining = Math.min(.125, Math.max(0, gap));
+    let moving = false;
+    while (remaining > 0) {
+      const dt = Math.min(remaining, 1 / 60);
+      moving = step(dt);
+      remaining -= dt;
+    }
     if (awake) {
       cloudWait += Math.min(0.2, gap);
       if (cloudWait >= CLOUD_GAP) { skyTime += cloudWait; cloudWait = 0; skyOld = true; }
@@ -721,7 +714,7 @@ export function createFootStage(canvas) {
       state.want = HIGH + (LOW - HIGH) * progress * progress;
       state.down = down;
       if (now) {
-        Object.assign(state, { lift: down ? 0 : state.want, speed: 0, heat: 0, beat: -1, landed: down, charge: 0, sink: 0, sinkSpeed: 0 });
+        Object.assign(state, { lift: down ? 0 : state.want, heat: 0, beat: -1, landed: down, charge: 0, sink: 0, sinkSpeed: 0 });
         bits = [];
       }
       ask();
