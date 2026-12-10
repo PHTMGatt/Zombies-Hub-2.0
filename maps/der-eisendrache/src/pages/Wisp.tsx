@@ -70,7 +70,9 @@ export default function Wisp() {
   const navigate = useNavigate();
   const params = new URLSearchParams(search);
   const spot = locations.find(location => location.id === params.get('spot')) ?? locations[0];
-  const secondTrip = params.get('from') === 'second-wisps';
+  // Lab links select the visit. The originating quest step stays in the query for the return.
+  const secondTrip = hash === '#second-lab-visit'
+    || (hash !== '#first-lab-visit' && params.get('from') === 'second-wisps');
   function selectSpot(id: string) {
     const next = new URLSearchParams(search);
     next.set('spot', id);
@@ -85,8 +87,8 @@ export default function Wisp() {
           <span className="de-caption">Teleporter Puzzle · 4 hits per cycle</span>
           <h2>Wisp Cycles</h2>
           <div className="de-wisp-trip-links" role="group" aria-label="Lab visits">
-            <Link to={{ pathname, search, hash: '#first-lab-visit' }} onClick={focusLabVisit('first-lab-visit')}>First trip · safe code</Link>
-            <Link to={{ pathname, search, hash: '#second-lab-visit' }} onClick={focusLabVisit('second-lab-visit')}>Second trip · Keeper Stone</Link>
+            <Link to={{ pathname, search, hash: '#first-lab-visit' }} aria-current={!secondTrip ? 'location' : undefined} onClick={focusLabVisit('first-lab-visit')}>First trip · safe code</Link>
+            <Link to={{ pathname, search, hash: '#second-lab-visit' }} aria-current={secondTrip ? 'location' : undefined} onClick={focusLabVisit('second-lab-visit')}>Second trip · Keeper Stone</Link>
           </div>
           <p className="de-wisp-action"><strong>Look for sparks.</strong> Use an upgraded bow to shoot the active wisp object.</p>
           <p>Each hit resets the roughly two-minute timer. An object cannot repeat within one cycle.</p>

@@ -25,7 +25,10 @@ const cues: Record<string, RunCue> = {
   'past-lab-1': { goal: 'Take the canister and fuses. Record Groph’s symbols for this visit.' },
   'death-ray-safe': { goal: 'Fit fuses. Set Protect and enter the code at Clock Tower the same round as the trip. Take the key card, install both coils, set Destroy.' },
   'simon-vril': { goal: 'Solve Clock Tower and Rocket Platform. Press the green button. Take the Vril Generator from the snow beside the pod.' },
-  'second-wisps': { goal: 'At the next-round growl, hit 4 wisps. Use the key card beside the Kronorium for the Keeper Stone.' },
+  'second-wisps': {
+    goal: 'At the next-round growl, hit 4 wisps. Use the key card beside the Kronorium for the Keeper Stone.',
+    links: [{ to: base + '/wisps', section: 'de-wisp-objects', label: 'Second-trip wisps' }],
+  },
   'keeper-ritual': {
     goal: 'Put the Vril Generator beneath the crypt knight. Match the bow to the screen tint at each circle. Slot the stone at Double Tap.',
     links: [{ to: base + '/step-details', section: 'step-9', label: 'Ritual sites' }],
