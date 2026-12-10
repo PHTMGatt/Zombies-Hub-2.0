@@ -116,7 +116,10 @@ function RootLayout() {
   useEffect(() => {
     const pathChanged = previousPathRef.current !== pathname;
     previousPathRef.current = pathname;
-    if (pathChanged && !hash && !returningCard) mainRef.current?.focus({ preventScroll: true });
+    // Search focuses its input on mount so a player can type immediately.
+    if (pathChanged && pathname !== '/search' && !hash && !returningCard) {
+      mainRef.current?.focus({ preventScroll: true });
+    }
   }, [pathname, hash, returningCard]);
 
   return (

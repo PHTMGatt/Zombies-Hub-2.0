@@ -111,7 +111,9 @@ export const SEARCH_ENTRIES = [
   { map: 'der-eisendrache', kind: 'page', title: 'Boss fight', to: '/maps/der-eisendrache/boss', keywords: ['boss', 'boss fight', 'keeper boss'] },
 
   // Zetsubou No Shima
-  { map: 'zetsubou-no-shima', kind: 'tool', title: 'Plant cycles', to: '/maps/zetsubou-no-shima#plant-cycles', keywords: ['plant cycles', 'water tracker', 'shell plant', 'blue water plant', 'watering rounds'] },
+  { map: 'zetsubou-no-shima', kind: 'tool', title: 'Plant cycles', to: '/maps/zetsubou-no-shima#plant-cycles', keywords: ['plant cycles', 'water tracker', 'watering rounds'] },
+  { map: 'zetsubou-no-shima', kind: 'tool', title: 'Flak shell plant', to: '/maps/zetsubou-no-shima/cogs/2?from=cog-2#plant-cycles', keywords: ['shell plant', 'blue water plant', 'flak shell recipe'] },
+  { map: 'zetsubou-no-shima', kind: 'tool', title: 'Rainbow water planter', to: '/maps/zetsubou-no-shima/buildables?from=masamune#plant-cycles', keywords: ['rainbow water plant', 'underwater planter', 'rainbow plant recipe'] },
   { map: 'zetsubou-no-shima', kind: 'guide', title: 'Seeds of Doubt — tracked guide', to: '/maps/zetsubou-no-shima', keywords: ['bo3', 'main easter egg', 'main quest', 'ee', 'walkthrough', 'steps'] },
   { map: 'zetsubou-no-shima', kind: 'ref', title: 'Bunker + Pack-a-Punch', stepId: 'bunker', to: ref('zetsubou-no-shima', 'bunker'), keywords: ['bunker', 'pack a punch', 'pap'] },
   { map: 'zetsubou-no-shima', kind: 'ref', title: 'Zombie Shield parts', to: '/maps/zetsubou-no-shima/buildables#shield', keywords: ['shield', 'shield parts', 'zombie shield'] },

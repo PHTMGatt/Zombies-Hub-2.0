@@ -1,7 +1,7 @@
 import React from 'react';
 import '@fontsource/rajdhani/latin-700.css';
 import NotFound from '../../../shared/ui/NotFound';
-import { Route, Routes } from 'react-router-dom';
+import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import { IslandRun } from '../src/components/IslandRun';
 import Header from '../src/components/Header';
 import Footer from '../src/components/Footer';
@@ -21,13 +21,18 @@ import '../src/styles/Global.css';
 import '../src/styles/DetailCompact.css';
 import BackToStep from '../../../shared/guide/BackToStep';
 import zetsGuideSteps from '../src/data/zetsGuideSteps';
+import { BASE } from '../src/components/IslandField';
 
 export default function ZetsubouRoutes() {
+  const { pathname, search } = useLocation();
+  const fromPlants = pathname.replace(/\/$/, '') !== BASE && new URLSearchParams(search).get('from') === 'plant-cycles';
   return (
     <section className="map-module zets-module">
       <IslandRun>
         <Header />
-        <BackToStep guidePath="/maps/zetsubou-no-shima" steps={zetsGuideSteps} />
+        {fromPlants
+          ? <Link className="guide-back-to-step" to={BASE + '#plant-cycles'}><span aria-hidden="true">←</span> Back to plant cycles</Link>
+          : <BackToStep guidePath={BASE} steps={zetsGuideSteps} />}
         <Routes>
           <Route index element={<MainGuide />} />
           <Route path="prerequisites" element={<Prerequisites />} />

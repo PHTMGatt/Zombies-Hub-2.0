@@ -42,6 +42,7 @@ try {
     await page.getByRole('link', { name: 'Search' }).click();
     await page.waitForURL('**/search');
     await page.waitForFunction(() => document.querySelectorAll('input[type="search"]').length === 1);
+    await page.waitForFunction(() => document.activeElement?.matches('input[type="search"]'));
     await page.getByRole('searchbox').fill('gorod valves');
     assert.match(await page.locator('.zh-search__results li').first().innerText(), /Valve Solver/);
     await page.getByRole('searchbox').press('Enter');

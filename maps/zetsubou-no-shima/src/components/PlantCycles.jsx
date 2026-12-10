@@ -16,8 +16,11 @@ const crops = [
 
 export default function PlantCycles({ initialCrop = 0, compact = false }) {
   const { search } = useLocation();
-  const { rounds, record, shellBed, selectBed } = useIslandRun();
-  const [cropIndex, selectCrop] = useState(initialCrop);
+  const { rounds, record, shellBed, selectBed, mainCrop, selectMainCrop } = useIslandRun();
+  const [referenceCrop, selectReferenceCrop] = useState(initialCrop);
+  const cropIndex = compact ? mainCrop : referenceCrop;
+  const selectCrop = compact ? selectMainCrop : selectReferenceCrop;
+  const origin = compact ? 'plant-cycles' : new URLSearchParams(search).get('from');
   const crop = crops[cropIndex];
   const plot = cropIndex === 0 ? shellBed : 3;
   const count = rounds[plot];
@@ -54,7 +57,7 @@ export default function PlantCycles({ initialCrop = 0, compact = false }) {
           </button>
         </div>
       </div>
-      <Link className="growth-link" to={stepLinkHref({ to: BASE + crop.link }, new URLSearchParams(search).get('from'))}>
+      <Link className="growth-link" to={stepLinkHref({ to: BASE + crop.link }, origin)}>
         {crop.guide} <span aria-hidden="true">→</span>
       </Link>
     </section>
