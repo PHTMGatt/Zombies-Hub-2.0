@@ -90,7 +90,7 @@ function SplitBoard({ crew, stages, current, select }) {
       <div className="soe-split-selector" role="group" aria-label="Choose a run split">
         {stages.map((split, index) => (
           <button key={split.title} type="button" aria-pressed={current === index}
-            aria-label={split.marker + ', ' + split.title} onClick={() => select(index)}>{split.marker}</button>
+            aria-label={split.marker + ', ' + split.title} onClick={() => select(index)}>{split.label}</button>
         ))}
       </div>
       <div className="soe-split-controls">
@@ -130,7 +130,7 @@ export default function SpeedRunPage() {
   return (
     <div className="soe-shell soe-speed">
       <div className="soe-intro">
-        <div><h2>Speed Run</h2><p>Start at fade-in. Solo ends at the Shadowman. Four players continue to the tram.</p></div>
+        <div><h2>Speed Run</h2><p>From fade-in to the Shadowman solo or the tram finale with four.</p></div>
         <Link className="soe-jump" to={{ search: params.toString(), hash: '#timing' }}><FiClock aria-hidden="true" /> Timing &amp; records</Link>
       </div>
       <div className="soe-route-picker" role="group" aria-label="Choose a run route">

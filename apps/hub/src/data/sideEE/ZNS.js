@@ -1,7 +1,6 @@
 import znsFriendlyThrasherSpore from '../../assets/images/Secrets/zns-friendly-thrasher-spore.webp';
 import znsGoldenBucket from '../../assets/images/Secrets/zns-golden-bucket.webp';
 import znsSpiderBaitRedSmokeSpider from '../../assets/images/Secrets/zns-spider-bait-red-smoke-spider.webp';
-import znsDeadFlowersLabAMonkey from '../../assets/images/Secrets/zns-dead-flowers-lab-a-monkey.webp';
 import chargedShield from '../../../../../maps/zetsubou-no-shima/src/assets/field/cog-3-shield.webp';
 import trials from '../../../../../maps/zetsubou-no-shima/src/assets/field/trial-of-the-ancients.webp';
 import water from '../../../../../maps/zetsubou-no-shima/src/assets/field/blue-water.webp';
@@ -90,7 +89,6 @@ export const znsSteps = [
   },
   {
     id: 'song',
-    artwork: znsDeadFlowersLabAMonkey,
     title: 'Song: “Dead Flowers”',
     goal: 'Hold Use on three stuffed monkeys: Lab A, near the blue-water pool · Lab B, top floor, on a table · the bunker, on a table.',
   },

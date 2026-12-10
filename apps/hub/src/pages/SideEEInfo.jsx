@@ -16,6 +16,15 @@ import { znsSteps, znsSources } from '../data/sideEE/ZNS';
 import { revSteps, revSources } from '../data/sideEE/REV';
 import '../styles/SideEE/SideEEInfo.css';
 
+import castle from '../assets/images/Featured/DE.webp';
+import docks from '../assets/images/Featured/Alcatraz-docks.webp';
+import city from '../assets/images/Featured/Ruby-Rabbit.webp';
+import dragon from '../assets/images/Featured/GK.webp';
+import islands from '../assets/images/Featured/Rev.webp';
+import facility from '../assets/images/BO3/Zetsubou_No_Shima.webp';
+
+const banners = { de: castle, mob: docks, soe: city, gk: dragon, rev: islands, zns: facility };
+
 // Maps whose side eggs are also a checked step list above the video (each item confirmed by two or more guides).
 const SIDE_EE_STEPS = {
   gk: { steps: gkSteps, sources: gkSources },
@@ -73,7 +82,8 @@ export default function SideEEInfo() {
   return (
     <div className="side-ee-info-page">
       <div className={`side-ee-info${reference ? ' side-reference' : ''}`} data-map={mapKey}>
-        <div className="side-ee-info__header" style={{ backgroundImage: `url(${headerArt.src})`, backgroundPosition: headerArt.bannerFocus ?? headerArt.focus }}>
+        <div className="side-ee-info__header">
+          <img src={banners[mapKey] ?? headerArt.src} alt="" />
           <h1 className="side-ee-info__title">{meta.label}</h1>
         </div>
 
@@ -87,8 +97,6 @@ export default function SideEEInfo() {
             <KinoProjection key={game} game={game} />
           ) : (
             <>
-            <SecretFilm key={mapKey + '/' + (selected?.id ?? '')} step={selected} artwork={meta.artwork.src}
-              walkthrough={entries.find(entry => entry.videoUrl)} />
             {reference && (
               <div className="side-ee-info__guide">
                 <GuideSteps label={`${meta.label} side Easter Eggs`} steps={reference.steps} activeStepId={selected.id} />
@@ -104,6 +112,8 @@ export default function SideEEInfo() {
                 </details>
               </div>
             )}
+            <SecretFilm key={mapKey + '/' + (selected?.id ?? '')} step={selected} artwork={meta.artwork.src}
+              walkthrough={entries.find(entry => entry.videoUrl)} />
             {entries.filter(entry => !entry.videoUrl).map(entry => (
               <SideEECard key={entry.id} title={entry.title} description={entry.description} />
             ))}

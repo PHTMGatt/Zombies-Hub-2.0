@@ -255,3 +255,34 @@
 .kino-program nav { display: flex; gap: 1rem; }
 .kino-program nav a { display: inline-flex; min-height: 44px; align-items: center; color: #eee3cc; text-underline-offset: .2em; }
 .kino-desk :is(#reels,#radios):target { outline: 1px solid #b89b68; outline-offset: 5px; }
+
+/* Keep the landmark visible beside the title, even in a shallow banner. */
+.side-ee-info__header { background: #0b151d; }
+.side-ee-info__header > img {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 68%;
+  height: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(to right, transparent, black 28%);
+}
+.side-ee-info__header::after { display: none; }
+.side-ee-info__header .side-ee-info__title { max-width: 50%; text-wrap: balance; }
+.side-reference .gref-facts { display: block; }
+.side-reference .gref-facts > div {
+  display: grid;
+  grid-template-columns: minmax(5.2rem, 23%) 1fr;
+  gap: .8rem;
+  padding: .65rem 0;
+  border: 0;
+  border-top: 1px solid var(--guide-line);
+  border-radius: 0;
+  background: transparent;
+}
+.side-reference .gref-facts dt { margin: 0; color: var(--secret-ink); }
+.side-reference .gref-facts dd { margin: 0; line-height: 1.45; }
+@media (min-width: 780px) {
+  .side-reference .side-ee-info__body:has(.egg-film) {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  }
+}

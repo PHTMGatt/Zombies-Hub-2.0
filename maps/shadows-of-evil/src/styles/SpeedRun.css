@@ -91,3 +91,13 @@
   .soe-speed .soe-intro p { grid-column: 1/-1; margin: 0; font-size: .95rem; }
   .soe-speed .soe-section-head p { font-size: .89rem; line-height: 1.4; }
 }
+
+.soe-speed .soe-intro {
+  padding: clamp(1rem, 3vw, 2rem);
+  background: linear-gradient(90deg, #171019 14%, rgb(23 16 25 / 80%) 48%, rgb(23 16 25 / 35%)),
+    url('../../../../apps/hub/src/assets/images/Featured/Ruby-Rabbit.webp') center 44% / cover;
+}
+.soe-speed .soe-intro p { max-width: 34ch; color: #f5e9df; }
+@media (max-width: 540px) {
+  .soe-speed .soe-split-selector { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

@@ -54,21 +54,14 @@ export const revSteps = [
     id: 'hats',
     film: { artwork: apothicon, videoId: 'BA87HyIVmvw', start: '00:06' },
     title: 'Masks & Helmets',
-    goal: 'Seven unlockable heads appear on the Kino stage. Pick up Al’s Hat directly from an upstairs Mob cell.',
+    goal: 'Collect unlocked heads on the Kino stage.',
     refs: [{
       type: 'facts',
       label: 'Challenges',
       items: [
-        { k: 'Wolf', v: 'Der Eisendrache low gravity on: grenade the high wall hole by the Kuda wall-buy, then kill zombies near the skull that drops' },
-        { k: 'Keeper', v: 'Let your summoned Keeper Protector kill zombies' },
+        { k: 'Wolf', v: 'During low gravity in Der Eisendrache, grenade the hole above the Kuda. Kill 15 zombies near the fallen skull.' },
+        { k: 'Keeper', v: 'Earn the Wolf head, then let the Keeper Protector kill zombies until the chime.' },
         { k: 'Viking', v: 'Shoot the Der Eisendrache clock 9-3-5, then get headshot kills next to the 4 urns: Der Eisendrache, Kino projector room, Verrückt kitchen, Origins' },
-      ],
-    }, {
-      type: 'facts',
-      label: 'More detail',
-      items: [
-        { k: 'Wolf kills', v: '15 near the floating skull' },
-        { k: 'Keeper, step 2', v: 'Earn the Dire Wolf Head and let the Keeper Protector kill zombies until its chime. Some guides also report a turret route.' },
         { k: 'Margwa head', v: 'Use an upgraded sniper on all three mouths of one Margwa. Defeat a fire and a void Margwa and listen for the unlock chime.' },
         { k: 'Fury head', v: 'Finish the four engines, then kill Furies with a bullet weapon until the chime. Guides report about 15 headshots. The PC script counts 40 bullet kills.' },
         { k: 'Helmet of the King', v: 'Get trap kills until the cue and shoot off a Panzer’s faceplate. For the other cue, guides target the chest core. The PC script tracks gun detachment.' },
