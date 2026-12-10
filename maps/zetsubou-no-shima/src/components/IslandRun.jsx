@@ -6,7 +6,9 @@ const empty = () => ({ rounds: [0, 0, 0, 0], cogs: [false, false, false], shellB
 
 function readRun() {
   try {
-    const saved = JSON.parse(sessionStorage.getItem(key));
+    let tabLog;
+    try { tabLog = window.sessionStorage.getItem(key); } catch { /* Try the device copy. */ }
+    const saved = JSON.parse(tabLog ?? window.localStorage.getItem(key));
     if (Array.isArray(saved?.rounds) && saved.rounds.length === 4 &&
         saved.rounds.every(r => Number.isInteger(r) && r >= 0 && r <= 4) &&
         Array.isArray(saved.cogs) && saved.cogs.length === 3 && saved.cogs.every(c => typeof c === 'boolean')) {
@@ -21,7 +23,9 @@ function readRun() {
 export function IslandRun({ children }) {
   const [run, setRun] = useState(readRun);
   useEffect(() => {
-    try { sessionStorage.setItem(key, JSON.stringify(run)); } catch { /* Keep this visit's record in memory. */ }
+    const snapshot = JSON.stringify(run);
+    try { window.localStorage.setItem(key, snapshot); } catch { /* A tab can still retain its own log. */ }
+    try { sessionStorage.setItem(key, snapshot); } catch { /* Keep this visit's record in memory. */ }
   }, [run]);
 
   function record(plot, value) {
