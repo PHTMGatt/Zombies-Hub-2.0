@@ -1,8 +1,7 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import PlantCycles from './PlantCycles';
 import { CollectCog } from './CogRack';
-import { BASE, cogRoutes, FieldPhoto, FieldTitle } from './IslandField';
+import { BASE, IslandReferenceLink, cogRoutes, FieldPhoto, FieldTitle } from './IslandField';
 
 const photos = {
   1: [['cog-1', 'Pick up the cog on the floor above Lab A.']],
@@ -33,7 +32,7 @@ export default function CogGuidePage({ number, title, description, note, steps }
       </div>
       {number === '2' && <PlantCycles />}
       {number === '2' && <section className="island-landings"><h3>Three smoke trails</h3><div className="island-photo-row">{smokeSites.map(([file, caption]) => <FieldPhoto key={file} file={file} caption={caption} />)}</div></section>}
-      <Link className="island-text-link" to={`${BASE}/cogs`}>← Back to all three cogs</Link>
+      <IslandReferenceLink className="island-text-link" to={`${BASE}/cogs`}>← Back to all three cogs</IslandReferenceLink>
     </div>
   );
 }

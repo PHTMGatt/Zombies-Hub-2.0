@@ -1,6 +1,18 @@
 import React, { useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { stepLinkHref, stepOrigin } from '../../../../shared/guide/stepLinks';
+import zetsGuideSteps from '../data/zetsGuideSteps';
 
 export const BASE = '/maps/zetsubou-no-shima';
+export const fieldTools = new Map([['plant-cycles', 'plant cycles'], ['elevator-cogs', 'elevator cogs']]);
+
+export function IslandReferenceLink({ to, fallbackOrigin, ...props }) {
+  const { search } = useLocation();
+  const from = new URLSearchParams(search).get('from');
+  const origin = fieldTools.has(from) ? from : stepOrigin(search, zetsGuideSteps)?.step.id ?? fallbackOrigin;
+  return <Link {...props} to={stepLinkHref({ to }, origin)} />;
+}
+
 const captures = import.meta.glob('../assets/field/*.webp', { eager: true, query: '?url', import: 'default' });
 
 export function FieldImage({ file, alt = '', ...props }) {

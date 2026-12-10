@@ -123,6 +123,7 @@ export const SEARCH_ENTRIES = [
   { map: 'der-eisendrache', kind: 'ref', title: 'Wisps', stepId: 'first-wisps', to: ref('der-eisendrache', 'first-wisps'), keywords: ['wisps', 'wisp', 'wisp cycle'] },
   { map: 'der-eisendrache', kind: 'tool', title: 'Record the safe code', stepId: 'past-lab-1', to: ref('der-eisendrache', 'past-lab-1'), keywords: ['safe code', 'safe symbols', 'past', 'lab symbols', 'safe code notepad'] },
   { map: 'der-eisendrache', kind: 'ref', title: 'Open the safe at the Death Ray', stepId: 'death-ray-safe', to: ref('der-eisendrache', 'death-ray-safe'), keywords: ['open safe', 'enter safe code', 'death ray', 'clock tower'] },
+  { map: 'der-eisendrache', kind: 'tool', title: 'Simon Says terminal screens', stepId: 'simon-vril', to: ref('der-eisendrache', 'simon-vril'), keywords: ['simon says', 'samantha says', 'memory game', 'terminal symbols', 'lower screens', 'rocket platform terminal', 'vril generator'] },
   { map: 'der-eisendrache', kind: 'ref', title: 'Shield + Ragnarok parts', stepId: 'gear', to: ref('der-eisendrache', 'gear'), keywords: ['shield', 'shield parts', 'ragnarok', 'ragnaroks', 'dg4', 'gear'] },
   { map: 'der-eisendrache', kind: 'ref', title: 'Keeper ritual', stepId: 'keeper-ritual', to: ref('der-eisendrache', 'keeper-ritual'), keywords: ['keeper', 'ritual', 'ghost keeper'] },
   { map: 'der-eisendrache', kind: 'page', title: 'Boss fight', to: '/maps/der-eisendrache/boss', keywords: ['boss', 'boss fight', 'keeper boss'] },

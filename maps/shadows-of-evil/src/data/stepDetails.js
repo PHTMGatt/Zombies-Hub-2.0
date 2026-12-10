@@ -4,7 +4,7 @@
  * reference lists. Same step ids and order. Moved here 2026-11-16 (Bryen flat main-guide spec); no fact was dropped.
  */
 import React from 'react';
-import PickTool from '../../../../shared/guide/PickTool';
+import ArchOvumCircles from '../components/ArchOvumCircles';
 import RunNote from '../../../../shared/guide/RunNote';
 import soeGuide from './soeGuide';
 
@@ -49,7 +49,7 @@ const trainNote = () => React.createElement(RunNote, {
 });
 
 // From the Arch-Ovum note: "Nero: Nero’s room. Jackie Vincent: Ruby Rabbit. Floyd: Boxing Gym. Jessica: Black Lace."
-const keeperPicker = () => React.createElement(PickTool, {
+const keeperPicker = () => React.createElement(ArchOvumCircles, {
   storageKey: CHARACTER_KEY,
   mapId: MAP,
   prompt: 'Who are you playing?',
@@ -158,9 +158,8 @@ const soeGuideSteps = [
     critical: [line(UPGRADE, /one of these locations can be completed per round/)],
     refs: [
       { type: 'custom', key: 'keeper', render: keeperPicker },
-      { type: 'chips', label: 'Red circles', items: ['Black Lace front', 'Canals, between the workbench and Ruby Rabbit', 'Anvil front', 'Easy Street entrance (Junction)'] },
       { type: 'facts', label: 'Your circle', items: [
-        { k: 'Margwas', v: '2 solo, up to 4 in co-op' },
+        { k: 'Margwas', v: 'Up to 2 solo, up to 4 in co-op' },
         // added 2026-12-07
         { k: 'Target', v: 'The ones from your circle only chase you' },
         { k: 'Video tip', v: 'With the Pop Shocks gum, one knife kills a Margwa' },

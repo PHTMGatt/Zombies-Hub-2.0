@@ -44,6 +44,19 @@
 .mob-main-quest .flat-guide__step:target { background: #58282055; outline: 1px solid #a96956; outline-offset: 3px; }
 .mob-main-quest :is(#codes,#audio,#flight,#showdown) .flat-guide__num { color: #a2cfe2; }
 .mob-main-quest .zh-complete { margin-top: 1.2rem; }
+.mob-fuel-return { grid-column: 2; min-width: 0; margin-top: .25rem; }
+.mob-fuel-return summary {
+  align-content: center; min-height: 44px; color: var(--flat-ink);
+  font-weight: 700; cursor: pointer;
+}
+.mob-fuel-return summary span {
+  margin-inline-start: .45em; color: var(--flat-accent); white-space: nowrap;
+  font: 600 .84rem/1.4 var(--mob-mono); font-variant-numeric: tabular-nums;
+}
+.mob-fuel-return summary:focus-visible { outline: 2px solid var(--flat-accent); outline-offset: 2px; }
+.mob-fuel-return .mob-flight-check { margin: 0; }
+.mob-fuel-return .mob-flight-check__fuel { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+.mob-fuel-cue { margin: .35rem 0 .65rem; }
 @media(max-width: 700px) {
   .mob-quest-intro::after {
     background-image: linear-gradient(90deg,#1a1011 8%,#1a1011ef 40%,#1a10116b 68%,transparent 86%),

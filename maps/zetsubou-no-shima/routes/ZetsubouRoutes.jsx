@@ -21,17 +21,18 @@ import '../src/styles/Global.css';
 import '../src/styles/DetailCompact.css';
 import BackToStep from '../../../shared/guide/BackToStep';
 import zetsGuideSteps from '../src/data/zetsGuideSteps';
-import { BASE } from '../src/components/IslandField';
+import { BASE, fieldTools } from '../src/components/IslandField';
 
 export default function ZetsubouRoutes() {
   const { pathname, search } = useLocation();
-  const fromPlants = pathname.replace(/\/$/, '') !== BASE && new URLSearchParams(search).get('from') === 'plant-cycles';
+  const from = new URLSearchParams(search).get('from');
+  const tool = pathname.replace(/\/$/, '') !== BASE && fieldTools.get(from);
   return (
     <section className="map-module zets-module">
       <IslandRun>
         <Header />
-        {fromPlants
-          ? <Link className="guide-back-to-step" to={BASE + '#plant-cycles'}><span aria-hidden="true">←</span> Back to plant cycles</Link>
+        {tool
+          ? <Link className="guide-back-to-step" to={BASE + '#' + from}><span aria-hidden="true">←</span> Back to {tool}</Link>
           : <BackToStep guidePath={BASE} steps={zetsGuideSteps} />}
         <Routes>
           <Route index element={<MainGuide />} />

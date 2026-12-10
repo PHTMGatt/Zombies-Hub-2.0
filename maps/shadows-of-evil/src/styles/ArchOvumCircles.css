@@ -1,0 +1,64 @@
+.soe-circle-record {
+  min-width: 0;
+  margin: .75rem 0 .55rem;
+  padding: 0;
+  border: 0;
+}
+.soe-circle-record legend {
+  padding: 0;
+  color: var(--soe-gold, #edc498);
+  font-weight: 700;
+}
+.soe-circle-record > p,
+.soe-circle-record__foot p {
+  margin: .15rem 0;
+  color: #e5d7ce;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+.soe-circle-record__locations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: .15rem .65rem;
+  margin-block: .3rem;
+}
+.soe-circle-record__locations label {
+  display: flex;
+  align-items: flex-start;
+  gap: .4rem;
+  min-height: 44px;
+  padding-block: .25rem;
+  cursor: pointer;
+}
+.soe-circle-record input {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin: .15rem 0 0;
+  accent-color: #efb5a6;
+}
+.soe-circle-record strong, .soe-circle-record small { display: block; }
+.soe-circle-record strong { color: #f4e7db; }
+.soe-circle-record small { color: #dbcbc4; font-size: .82rem; line-height: 1.35; }
+.soe-circle-record__foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 .7rem;
+}
+.soe-circle-record__foot p { flex: 1 1 10rem; }
+.soe-circle-record button {
+  min-height: 44px;
+  padding: 0 .2rem;
+  border: 0;
+  background: transparent;
+  color: #edc498;
+  font: inherit;
+  font-size: .85rem;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  cursor: pointer;
+}
+.soe-circle-record button[aria-disabled="true"] { color: #c5b4ab; text-decoration: none; cursor: default; }
+.soe-circle-record :is(button,input):focus-visible { outline: 2px solid #ffe3bc; outline-offset: 2px; }

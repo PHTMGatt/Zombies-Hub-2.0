@@ -4,6 +4,7 @@ import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg
 import { stepLinkHref } from '../../../../shared/guide/stepLinks';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
 import SafeCodeNote from '../components/SafeCodeNote';
+import TerminalMemory from '../components/TerminalMemory';
 import { TintKey, WispHits } from '../components/QuestTools';
 import { bowLobbyRule } from '../data/bowReferences';
 import deGuideSteps from '../data/deGuideSteps';
@@ -23,7 +24,7 @@ const cues: Record<string, Cue> = {
     link: { to: base + '/wisps', section: 'de-wisp-objects', label: '8 wisp locations' } },
   'past-lab-1': { title: 'Past lab · Groph’s code', goal: 'Take the blue canister and small fuses. Record the safe symbols from top to bottom.' },
   'death-ray-safe': { title: 'Death Ray · open the safe', goal: 'Fit the fuses. Set Protect and enter the code at Clock Tower this round. Take the key card, fit both coils and set Destroy.' },
-  'simon-vril': { title: 'Recover the Vril Generator', goal: 'Match the symbols at Clock Tower and Rocket Platform. Press the green Death Ray button. Take Vril from the snow beside the pod.' },
+  'simon-vril': { title: 'Simon Says terminals', goal: 'Set the Death Ray to Destroy. Match each top symbol to the lower screen that first showed it. Keep going until the console shuts down.' },
   'second-wisps': { title: 'Second wisp cycle · Keeper Stone', goal: 'On the next-round growl, hit four sparks and teleport together. Use the key card beside the Kronorium, then take the stone.',
     link: { to: base + '/wisps', section: 'de-wisp-objects', label: 'Second-trip wisps' } },
   'keeper-ritual': { title: 'Charge the Keeper circles', goal: 'Place Vril beneath the crypt knight. Stand in each circle and use the bow matching the screen tint. Slot the stone at Double Tap.',
@@ -37,7 +38,7 @@ const steps = deGuideSteps.map(({ id }) => ({ id, ...cues[id] }));
 const number = (index: number) => String(index + 1).padStart(2, '0');
 
 export default function Home() {
-  const { run, toggleStep, markVisit, recordHit, undoHit, retryHunt, selectTint, resetRun } = useQuestRun();
+  const { run, toggleStep, markVisit, recordHit, undoHit, retryHunt, selectTint, selectTerminal, changeLayout, resetRun } = useQuestRun();
   const { hash } = useLocation();
   const navigate = useNavigate();
   const resetDialog = useRef<HTMLDialogElement>(null);
@@ -75,6 +76,7 @@ export default function Home() {
           ? <WispHits visit={id === 'first-wisps' ? 'first' : 'second'} {...{run, recordHit, undoHit, retryHunt}} />
           : id === 'past-lab-1' ? <SafeCodeNote />
           : id === 'death-ray-safe' ? <SafeCodeNote readOnly />
+          : id === 'simon-vril' ? <TerminalMemory {...{run, selectTerminal, changeLayout}} />
           : id === 'keeper-ritual' ? <TintKey {...{run, selectTint}} /> : null;
         return <li key={id} id={id} tabIndex={-1} className="dq-step" data-done={done} data-tool={Boolean(tool)}
           onFocusCapture={event => { if (event.target !== event.currentTarget) markVisit(id); }}>
@@ -87,11 +89,14 @@ export default function Home() {
           <div className="dq-copy">
             <h3><span className="dq-sr">Step {i + 1}: </span>{title}</h3>
             <p>{goal}</p>
-            {id === 'simon-vril' && <p className="dq-fork">Vril and the Keeper Stone can be collected in either order.</p>}
             {link && <Link to={stepLinkHref(link, id)} className="dq-link" data-step-link={link.section ?? ''}
               aria-label={link.label + ', step ' + (i + 1) + ': ' + title}>{link.label}<span aria-hidden="true"> ↗</span></Link>}
           </div>
           {tool && <div className="dq-tool">{tool}</div>}
+          {id === 'simon-vril' && <div className="dq-terminal-outcome">
+            <p><strong>Both coils glowing?</strong> Press the green Death Ray button. Take the Vril Generator from the snow beside the crashed pod.</p>
+            <p>Missed the second terminal? Replay both this round. You can collect Vril and the Keeper Stone in either order.</p>
+          </div>}
         </li>;
       })}
     </ol>
@@ -101,7 +106,7 @@ export default function Home() {
     </footer>
     <dialog className="dq-reset" ref={resetDialog} aria-labelledby="dq-reset-title">
       <h3 id="dq-reset-title">Start a new run?</h3>
-      <p>Clear this run’s steps, bow notes and lookups, Wisp hits, safe code and ritual tint. Earned achievements stay saved.</p>
+      <p>Clear this run’s steps, bow notes and lookups, Wisp hits, safe code, terminal layouts and ritual tint. Earned achievements stay saved.</p>
       <form method="dialog"><button autoFocus>Keep this run</button><button onClick={() => {
         resetRun();
         navigate('#' + steps[0].id, { replace: true });

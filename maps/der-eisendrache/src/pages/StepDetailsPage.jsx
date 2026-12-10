@@ -4,6 +4,8 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import StepDetails, { stepAnchor } from '../../../../shared/guide/StepDetails';
 import deStepDetails from '../data/stepDetails';
 import FieldPhoto from '../components/FieldPhoto';
+import TerminalMemory from '../components/TerminalMemory';
+import useQuestRun from '../data/questRun';
 import crypt from '../assets/armory/wrath-of-the-ancients.webp';
 import ritual from '../assets/armory/double-tap-bridge-keeper-location.webp';
 import panzer from '../assets/armory/panzer-ragnarok-part.webp';
@@ -20,12 +22,20 @@ const evidence = {
   'keeper-boss': { src: chest, alt: 'The orange damage window in the stunned Keeper’s chest', focus: [51, 43.5, 1.6] },
 };
 
+function TerminalReference() {
+  const { run, selectTerminal, changeLayout } = useQuestRun();
+  return <TerminalMemory {...{run, selectTerminal, changeLayout}} />;
+}
+
 // Each quest title opens its numbered anchor here. Keep those anchors and the return paths stable.
 export default function DeStepDetails() {
   const location = useLocation();
   const navigate = useNavigate();
   const index = Math.max(0, deStepDetails.findIndex((_, i) => location.hash === '#' + stepAnchor(i)));
   const step = { ...deStepDetails[index], number: index + 1 };
+  if (step.id === 'simon-vril') {
+    step.refs = [{ type: 'custom', key: 'terminal-layout', render: () => <TerminalReference /> }, ...step.refs];
+  }
   const photo = evidence[step.id];
   function choose(event) {
     navigate({ pathname: location.pathname, search: location.search, hash: event.target.value },

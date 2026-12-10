@@ -5,11 +5,14 @@ import deGuideSteps from './deGuideSteps';
 import { wispLocations } from './wispLocations';
 import stepDetails from './stepDetails';
 import { clearBowRun } from './bowRun';
+import { symbols } from './terminalMarks';
 
 export const RUN_KEY = 'zh-de-companion-run';
 const CHANGE = 'zh-de-companion-run-change';
 const steps = deGuideSteps.map(step => step.id);
 const objects = wispLocations.map(spot => spot.id);
+export const terminalSites = { tower: 'Clock Tower', rocket: 'Rocket Platform' };
+const symbolIds = symbols.map(mark => mark.id);
 export const keeperTints = stepDetails.find(step => step.id === 'keeper-ritual')
   .refs.find(ref => ref.label === 'Screen tint → bow').items;
 
@@ -43,6 +46,9 @@ function readRun() {
     done: Array.isArray(saved.done) ? uniqueKnown(saved.done, steps) : legacyDone(saved, first),
     first, second: uniqueKnown(saved.second, objects).slice(0, 4),
     tint: keeperTints.some(tint => tint.k === saved.tint) ? saved.tint : '',
+    terminalSite: saved.terminalSite === 'rocket' ? 'rocket' : 'tower',
+    terminalLayouts: Object.fromEntries(Object.keys(terminalSites).map(site =>
+      [site, uniqueKnown(saved.terminalLayouts?.[site], symbolIds).slice(0, 3)])),
   };
 }
 
@@ -93,6 +99,28 @@ function selectTint(tint) {
   }
 }
 
+function selectTerminal(site) {
+  if (Object.hasOwn(terminalSites, site)) update(run => ({
+    ...run, terminalSite: site, last: 'simon-vril',
+  }));
+}
+
+function changeLayout(site, action, symbol) {
+  if (!Object.hasOwn(terminalSites, site)) return;
+  update(run => {
+    const current = run.terminalLayouts[site];
+    let next;
+    if (action === 'record' && symbolIds.includes(symbol) && !current.includes(symbol) && current.length < 3) {
+      next = [...current, symbol];
+    } else if (action === 'undo' && current.length) {
+      next = current.slice(0, -1);
+    } else if (action === 'clear' && current.length) {
+      next = [];
+    } else return run;
+    return { ...run, last: 'simon-vril', terminalSite: site, terminalLayouts: { ...run.terminalLayouts, [site]: next } };
+  });
+}
+
 function resetRun() {
   clearBowRun();
   remove(RUN_KEY);
@@ -119,5 +147,5 @@ export default function useQuestRun() {
       window.removeEventListener(PROGRESS_RESET_EVENT, reset);
     };
   }, []);
-  return { run, toggleStep, markVisit, recordHit, undoHit, retryHunt, selectTint, resetRun };
+  return { run, toggleStep, markVisit, recordHit, undoHit, retryHunt, selectTint, selectTerminal, changeLayout, resetRun };
 }

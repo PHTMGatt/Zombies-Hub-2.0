@@ -1,6 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { BASE, cogRoutes } from './IslandField';
+import { BASE, IslandReferenceLink, cogRoutes } from './IslandField';
 import { useIslandRun } from './IslandRun';
 
 export function CollectCog({ index }) {
@@ -18,13 +17,13 @@ export default function CogRack() {
   return <section className="cog-rack" aria-labelledby="elevator-cogs">
     <div className="cog-rack-heading"><h2 id="elevator-cogs">Elevator cogs</h2><span>Any order</span></div>
     <div className="cog-rack-list">{cogRoutes.map((cog, i) => <div className="cog-rack-row" key={cog.name}>
-      <Link to={`${BASE}/cogs/${i + 1}`} aria-label={`${cog.name} cog guide`}>
+      <IslandReferenceLink fallbackOrigin="elevator-cogs" to={`${BASE}/cogs/${i + 1}`} aria-label={`${cog.name} cog guide`}>
         <span><small>{cog.place}</small><strong>{cog.name}</strong><em>{requirements[i]}</em></span>
-      </Link>
+      </IslandReferenceLink>
       <CollectCog index={i} />
     </div>)}</div>
     <div className="cog-inventory"><strong aria-live="polite">{found}/3 recovered</strong>
-      <Link to={BASE + (found === 3 ? '/elevator-battle' : '/reveal-blueprint')}>{found === 3 ? 'Elevator descent' : 'Reveal the machinery'} <span aria-hidden="true">→</span></Link>
+      <IslandReferenceLink fallbackOrigin="elevator-cogs" to={BASE + (found === 3 ? '/elevator-battle' : '/reveal-blueprint')}>{found === 3 ? 'Elevator descent' : 'Reveal the machinery'} <span aria-hidden="true">→</span></IslandReferenceLink>
     </div>
   </section>;
 }
