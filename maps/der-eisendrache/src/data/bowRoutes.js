@@ -77,7 +77,7 @@ export const bowRoutes = {
       },
       {
         id: 'rock', title: 'Catch the hot rock',
-        instruction: 'Wait inside the Rocket Test bunker during ignition. When the doors reopen, go outside, turn right and shoot the orange spot on the rock above the VMP wall buy.',
+        instruction: 'Wait just inside the blast doors during the rocket test. When they open, run straight across the tracks, turn right and shoot the glowing orange tip of the rock above the VMP wall buy.',
         success: 'A fireball streaks toward the castle.',
         recovery: 'If the rock cools, wait for the next test.',
       },
