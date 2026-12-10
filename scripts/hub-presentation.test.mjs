@@ -1,0 +1,137 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import test from 'node:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import postcss from 'postcss';
+import { createServer } from 'vite';
+
+// The six handpicked files and masthead are the originals from 6a2edd41.
+const featured = [
+  ['Origins', '/maps/origins', 'Origins.webp', '2990f5764a630d32ff9cd0327e82a2395cd0819756e0ebea4c2ba4031ca70fa6'],
+  ['Revelations', '/maps/revelations', 'Rev.webp', 'bbb15d2954714fe5d080ff53f5fd554e8830559494ed28de796a8ba134b064d6'],
+  ['Mob of the Dead', '/maps/mob-of-the-dead', 'MOTD.webp', 'a8e7868a01eb4f4303c33767d1a48d0722be65bab1a9d0f9c65ca47b3875e587'],
+  ['Der Eisendrache', '/maps/der-eisendrache', 'DE.webp', 'b18b45d9328c4025a7c884ca7c82108b9671f43f79dbf61ac27d2d43c1c0be6e'],
+  ['Gorod Krovi', '/maps/gorod-krovi', 'GK.webp', '440e1958c994471a4a3ac621611d0a1d1299e6f0aed88a1a22767ca21731e7f5'],
+  ['Side Easter Eggs', '/side-easter-eggs', 'SideEE.webp', '850cf9101e18720c7d0bee8e8695e5dfba314496b30824cdce339b920aa8eda8'],
+];
+// Load the router and its consumers in one SSR graph so their contexts match.
+const cacheDir = mkdtempSync(join(tmpdir(), 'hub-presentation-'));
+const server = await createServer({
+  root: resolve(import.meta.dirname, '..'), configFile: false, logLevel: 'error', cacheDir,
+  appType: 'custom', server: { middlewareMode: true, hmr: false },
+  optimizeDeps: { noDiscovery: true, include: [] },
+  ssr: {
+    noExternal: ['react-router-dom', 'react-router', 'react-icons'],
+    resolve: { conditions: ['node', 'module-sync', 'module', 'development'] },
+  },
+});
+let home, catalog;
+try {
+  const { MemoryRouter } = await server.ssrLoadModule('react-router-dom');
+  const render = async (file, route) => {
+    const { default: Page } = await server.ssrLoadModule('/apps/hub/src/pages/' + file + '.jsx');
+    return renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [route] }, createElement(Page)));
+  };
+  home = await render('Home', '/');
+  catalog = await render('AllMaps', '/allmaps');
+} finally {
+  await server.close();
+  rmSync(cacheDir, { recursive: true, force: true });
+}
+const links = (html) => [...html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map(([link]) => link);
+const hubFile = path => new URL('../apps/hub/src/' + path, import.meta.url);
+
+function checkArt(markup, name, digest) {
+  assert.ok(markup.includes('/Featured/' + name + ')'), `Rendered art should be ${name}`);
+  const bytes = readFileSync(hubFile('assets/images/Featured/' + name));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), digest, name + ' was replaced');
+}
+
+test('Home keeps search, the original hero, Featured and quick access in that order', () => {
+  // A saved-run shortcut is an optional link before search.
+  const sections = [...home.matchAll(/<section\b[^>]*\bclass="([^"]+)"/g)].map(([, cls]) => cls);
+  assert.deepEqual(sections, ['home', 'home-search', 'home-hero-panel', 'home-featured', 'home-utility-strip']);
+  assert.match(home, /<h1[^>]*>Every map\. Every hunt\. One hub\.<\/h1>/);
+  assert.match(home, /<h2[^>]*>Pick your next run\.<\/h2>/);
+  assert.match(home, /<h2[^>]*>Know what you need\?<\/h2>/);
+  assert.doesNotMatch(home, /<h[1-6][^>]*>\s*Main quests\s*<\/h[1-6]>|class="home-quests"/i);
+  const hero = home.match(/<section\b[^>]*class="home-hero-panel"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(hero, 'Hero section is missing');
+  checkArt(hero, 'AllMaps.webp', 'c2b1b21036c1d4472d936f8a5b9fdc2f7767e3b363dee7a9c81bbbbfcafb9406');
+  assert.deepEqual(links(hero).map(link => link.match(/href="([^"]+)"/)[1]), ['/allmaps', '/easter-eggs']);
+});
+
+test('Featured destinations use their original full-bleed art in owner-selected order', () => {
+  const cards = links(home).filter(link => /class="home-card"/.test(link));
+  assert.equal(cards.length, featured.length);
+  featured.forEach(([name, href, image, digest], index) => {
+    const card = cards[index];
+    assert.ok(card.includes(`href="${href}"`), name);
+    assert.ok(card.includes(`<h3>${name}</h3>`), name);
+    assert.ok(card.includes('home-card-overlay') && card.includes('home-card-content'), name);
+    checkArt(card, image, digest);
+  });
+});
+
+test('Featured stays three, two and one columns with stationary cover artwork', () => {
+  const css = postcss.parse(readFileSync(hubFile('styles/pageStyles/Home.css'), 'utf8'));
+  const layouts = [];
+  const art = new Map();
+  css.walkRules(rule => {
+    if (rule.selectors.includes('.home-grid')) {
+      rule.walkDecls('grid-template-columns', d => layouts.push([rule.parent.params ?? 'default', d.value]));
+    }
+    if (rule.selectors.includes('.home-card')) rule.walkDecls(d => art.set(d.prop, d.value));
+    if (rule.selectors.some(selector => selector.includes('.home-card') && selector.includes(':hover'))) {
+      assert.fail('Featured hover must preserve the displayed artwork and copy: ' + rule.selector);
+    }
+  });
+  assert.deepEqual(layouts, [
+    ['default', 'repeat(3, minmax(0, 1fr))'],
+    ['(max-width: 900px)', 'repeat(2, minmax(0, 1fr))'],
+    ['(max-width: 640px)', '1fr'],
+  ]);
+  assert.equal(art.get('background-size'), 'cover');
+  assert.equal(art.get('background-position'), 'center');
+});
+
+test('All Maps keeps a title over the entire illustration and its blurred backdrop', () => {
+  const cards = links(catalog).filter(link => /class="map-card\b/.test(link));
+  assert.ok(cards.length > 0);
+  for (const card of cards) {
+    assert.match(card, /class="map-card__art-backdrop"/);
+    assert.match(card, /class="bg-main"/);
+    assert.match(card, /<h2 class="map-card__art-title">/);
+    assert.doesNotMatch(card, /class="(?:map-info|map-card__meta)"/);
+  }
+});
+
+test('All Maps contains the sharp illustration over a blurred copy and keeps the original columns', () => {
+  assert.match(catalog, /class="maps-grid allmaps-art-grid"/);
+  const css = postcss.parse(readFileSync(hubFile('styles/pageStyles/AllMaps.css'), 'utf8'));
+  const styles = new Map();
+  const columns = [];
+  css.walkRules(rule => {
+    for (const selector of rule.selectors) {
+      rule.walkDecls(decl => {
+        styles.set(selector + ' / ' + decl.prop, decl.value);
+        if (decl.prop === 'grid-template-columns' && /\.(?:maps-grid|allmaps-art-grid)\b/.test(selector)) {
+          columns.push([rule.parent.params ?? 'default', decl.value]);
+        }
+      });
+    }
+  });
+  assert.equal(styles.get('.allmaps-art-grid .map-card .bg-main / background-size'), 'contain');
+  assert.match(styles.get('.map-card__art-backdrop / filter') ?? '', /blur\([1-9]/);
+  assert.equal(styles.get('.map-card__art-title / text-align'), 'center');
+  assert.deepEqual(columns, [
+    ['default', 'repeat(4, minmax(0, 1fr))'],
+    ['(max-width: 1100px)', 'repeat(3, minmax(0, 1fr))'],
+    ['(max-width: 800px)', 'repeat(2, minmax(0, 1fr))'],
+    ['(max-width: 560px)', '1fr'],
+  ]);
+});

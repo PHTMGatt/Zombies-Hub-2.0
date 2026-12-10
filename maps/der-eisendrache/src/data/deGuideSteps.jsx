@@ -4,6 +4,7 @@
  * (stepDetails.js, section #step-N). Facts come from deGuide.ts, bowGuides.ts and the bow, wisp, gear and boss pages. Per-game state (the safe code note), the bow routes and the video links live on the Step details tab.
  */
 import { bowLobbyRule } from './bowReferences';
+import { mpdPrepGoal } from './deGuide';
 const BASE = '/maps/der-eisendrache';
 const DETAILS = `${BASE}/step-details`;
 
@@ -65,7 +66,7 @@ const deGuideSteps = [
   {
     id: 'mpd-prep',
     title: 'MPD + boss prep',
-    goal: 'Soul Canister into the MPD, every player ready, then plant Ragnaroks together.',
+    goal: mpdPrepGoal,
     links: [{ to: DETAILS, section: 'step-10', label: 'Step details' }],
   },
   {

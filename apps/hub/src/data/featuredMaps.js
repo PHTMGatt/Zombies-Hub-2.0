@@ -4,7 +4,7 @@ import RevelationsImg    from '../assets/images/Featured/Rev.webp';
 import MobOfTheDeadImg   from '../assets/images/Featured/MOTD.webp';
 import DerEisendracheImg from '../assets/images/Featured/DE.webp';
 import GorodKroviImg     from '../assets/images/Featured/GK.webp';
-import SideEEImg         from '../../../../maps/revelations/src/assets/mannequins/apothicon.webp';
+import SideEEImg         from '../assets/images/Featured/SideEE.webp';
 import { getDedicatedGuideRoute } from './dedicatedGuides';
 
 const featuredMaps = [
@@ -14,7 +14,7 @@ const featuredMaps = [
   { name: 'Mob of the Dead', route: getDedicatedGuideRoute('mob-of-the-dead'), image: MobOfTheDeadImg },
   { name: 'Der Eisendrache', route: getDedicatedGuideRoute('der-eisendrache'), image: DerEisendracheImg },
   { name: 'Gorod Krovi', route: getDedicatedGuideRoute('gorod-krovi'), image: GorodKroviImg },
-  { name: 'Side Easter Eggs', route: '/side-easter-eggs', image: SideEEImg, focus: '50% 28%' },
+  { name: 'Side Easter Eggs', route: '/side-easter-eggs', image: SideEEImg },
 ];
 
 export default featuredMaps;

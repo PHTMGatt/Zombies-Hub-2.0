@@ -5,7 +5,7 @@
  */
 import React from 'react';
 import SafeCodeNote from '../components/SafeCodeNote';
-import { deGuide } from './deGuide';
+import { deGuide, mpdPrepGoal } from './deGuide';
 import { bowGuides } from './bowGuides';
 import { altarRule, bowLobbyRule, fireCircles, wolfPaintings } from './bowReferences';
 
@@ -263,7 +263,7 @@ const deGuideSteps = [
   {
     id: 'mpd-prep',
     title: 'MPD + boss prep',
-    goal: 'Soul Canister into the MPD, every player ready, then plant Ragnaroks together.',
+    goal: mpdPrepGoal,
     critical: ['No return: planting the Ragnaroks on the pyramid tiles starts the boss fight.'],
     refs: [
       { type: 'chips', label: 'Before you plant', items: ['Soul Canister in the MPD', 'Ragnarok for every player', 'Perks + ammo', 'Shield repaired', 'Upgraded bow ready'] },

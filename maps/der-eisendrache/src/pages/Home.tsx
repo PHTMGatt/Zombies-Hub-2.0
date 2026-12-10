@@ -11,6 +11,7 @@ import { upgrades } from '../data/armory';
 import BowEntry from '../components/BowEntry';
 import { useBowStage } from '../data/useBowNote';
 import deGuideSteps from '../data/deGuideSteps';
+import { pyramidTileRule } from '../data/deGuide';
 import useQuestRun from '../data/questRun';
 import '../styles/pages/HomeFlat.css';
 
@@ -32,7 +33,7 @@ const cues: Record<string, Cue> = {
     link: { to: base + '/wisps', section: 'de-wisp-objects', label: 'Second-trip wisps' } },
   'keeper-ritual': { title: 'Charge the Keeper circles', goal: 'Place Vril beneath the crypt knight. Stand in each circle and use the bow matching the screen tint. Slot the stone at Double Tap.',
     link: { to: base + '/step-details', section: 'step-9', label: 'Ritual sites' } },
-  'mpd-prep': { title: 'Enter the MPD', goal: 'Fit the canister in the empty MPD corner. Plant Ragnaroks together on separate tiles.' },
+  'mpd-prep': { title: 'Enter the MPD', goal: 'Fit the canister in the empty MPD corner. ' + pyramidTileRule },
   'keeper-boss': { title: 'Break the Keeper’s shield', goal: 'Plant a Ragnarok in the ground orb. Hit the open chest, retrieve the Ragnarok and recharge on Panzers. Repeat for three damage phases.',
     link: { to: base + '/boss', section: 'de-window-title', label: 'Keeper damage loop' } },
   ending: { title: 'Deliver the Summoning Key', goal: 'Use the blue MPD interface twice. Carry the key to the Clock Tower terminal.' },
@@ -125,7 +126,7 @@ export default function Home() {
         </div>
         {tool && <div key={id} className="dq-tool">{tool}</div>}
         {id === 'simon-vril' && <div className="dq-after-terminal">
-          <p><strong>Both coils glowing?</strong> Press the green Death Ray button. Take the Vril Generator from the snow beside the crashed pod.</p>
+          <p><strong>Both coils glowing?</strong> Press the green Death Ray button. Pick up the Vril Generator in the snow beside the rocket debris. There’s no pickup prompt.</p>
           <p>Missed the second terminal? Replay both this round. You can collect Vril and the Keeper Stone in either order.</p>
         </div>}
       </div>

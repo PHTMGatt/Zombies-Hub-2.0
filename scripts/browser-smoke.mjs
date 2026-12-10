@@ -71,6 +71,24 @@ try {
       assert.equal(head.ogTitle, head.title, `${route} og:title matches the page title`);
       assert.equal(head.ogDescription, head.descriptions[0], `${route} og:description matches the description`);
       assert.equal(head.canonical, new URL(route, base).href, `${route} canonical is its own URL`);
+      if (route === '/') {
+        const cards = page.locator('.home-grid > a.home-card');
+        const firstRow = await cards.evaluateAll(items => items.filter(item => item.offsetTop === items[0].offsetTop).length);
+        assert.equal(firstRow, { desktop: 3, landscape: 2, phone: 1 }[viewportName], 'Featured columns');
+        if (viewportName === 'desktop') {
+          const first = cards.first();
+          await first.scrollIntoViewIfNeeded();
+          const appearance = () => first.evaluate(card => {
+            const style = getComputedStyle(card);
+            const box = card.getBoundingClientRect();
+            return [style.backgroundImage, style.backgroundSize, style.transform, box.width, box.height, card.innerText];
+          });
+          const before = await appearance();
+          await first.hover();
+          await first.evaluate(card => Promise.all(card.getAnimations({ subtree: true }).map(animation => animation.finished)));
+          assert.deepEqual(await appearance(), before, 'Featured art and copy stay steady on hover');
+        }
+      }
       if (route.startsWith('/maps/')) {
         // Short guides must still pin the map footer to the bottom edge, with no dead band beneath it.
         const gapBelowFooter = await page.evaluate(() => {
@@ -107,6 +125,16 @@ try {
       .filter(card => card.querySelector('.map-card__picture').clientHeight < card.clientHeight - 2)
       .map(card => [card.dataset.game, card.dataset.map]));
     assert.deepEqual(collapsedPictures, [], 'each archive picture fills its frame, including on phones');
+    const catalogPresentation = await page.locator('.allmaps-art-grid').first().evaluate(grid => {
+      const card = grid.querySelector('.map-card');
+      const sharp = getComputedStyle(card.querySelector('.bg-main'));
+      const backdrop = getComputedStyle(card.querySelector('.map-card__art-backdrop'));
+      return [getComputedStyle(grid).gridTemplateColumns.split(' ').length, sharp.backgroundSize,
+        backdrop.backgroundImage === sharp.backgroundImage, backdrop.filter.includes('blur('),
+        getComputedStyle(card.querySelector('.map-card__art-title')).textAlign];
+    });
+    assert.deepEqual(catalogPresentation, [{ desktop: 4, landscape: 3, phone: 1 }[viewportName],
+      'contain', true, true, 'center'], 'catalog columns and full-art framing');
     const brokenArt = await page.evaluate(async (urls) => (await Promise.all(urls.map((url) => new Promise((done) => {
       const image = new Image();
       image.onload = () => done(null);

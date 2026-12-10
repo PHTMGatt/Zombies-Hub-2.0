@@ -144,7 +144,7 @@
   gap: 1rem;
 }
 
-/* Establishing shots fill the archive frame. Its title stays in the lower edge of the image. */
+/* The original catalog framed the whole illustration over a blurred copy, with the title on the art. */
 .allmaps-art-grid .map-card {
   display: block;
   aspect-ratio: 260 / 160;
@@ -154,8 +154,24 @@
 .allmaps-art-grid .map-card__picture {
   position: absolute;
   inset: 0;
-  aspect-ratio: auto;
   height: 100%;
+  border: 0;
+  aspect-ratio: auto;
+  filter: none;
+}
+
+.map-card__art-backdrop {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat;
+  filter: blur(15px);
+  transform: scale(1.2);
+}
+
+.allmaps-art-grid .map-card .bg-main,
+.allmaps-art-grid .map-card__alternate {
+  background-size: contain;
+  background-color: transparent;
 }
 
 .allmaps-art-grid .map-card::after {
@@ -178,6 +194,7 @@
   text-align: center;
   text-shadow: 0 1px 3px #000;
 }
+
 .map-card__art-title small { display: block; font-size: .78rem; line-height: 1.5; font-weight: 500; }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -271,17 +288,6 @@
 
   .maps-grid {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (min-width: 360px) and (max-width: 560px) {
-  .allmaps-art-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.6rem;
-  }
-  .map-card__art-title {
-    inset: auto .35rem .5rem;
-    font-size: 1rem;
   }
 }
 

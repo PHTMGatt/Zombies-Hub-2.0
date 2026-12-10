@@ -27,7 +27,7 @@
   inset: 0;
   background: center / cover no-repeat;
 }
-.map-card__picture::before {
+.map-card:not(.map-card--art) .map-card__picture::before {
   content: ''; position: absolute; inset: -12px; background: var(--cover) center / cover;
   filter: blur(12px) brightness(.34);
 }

@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { IoArrowForward } from 'react-icons/io5';
 import { mainEggStatus } from '../data/guideStatus';
-import { mapArtwork } from '../data/mapArtwork';
+import { catalogCardArtwork } from '../data/catalogCardArtwork';
 import '../styles/compStyles/MapCard.css';
 
 function OriginalStamp() {
@@ -31,10 +31,12 @@ export default function MapCard({ map, isPreview = true, disableLink = false, to
   const [hover, setHover] = useState(false);
   const [decoded, setDecoded] = useState(null);
   const isOriginal = map.slug === 'origins' && map.game === 'Black Ops 2';
-  const { src, alternate, focus, fit } = mapArtwork(map);
+  const { src, alternate, focus, fit } = catalogCardArtwork(map);
   const game = map.videoEditions ? map.videoEditions.map(edition => edition.game.replace('Black Ops ', '')).join(' / ') : null;
   const gameLabel = game ? 'Black Ops ' + game : map.game;
   const dlcLabel = game ? map.dlc + ' · Chronicles' : map.dlc;
+  const imageStyle = near && src ? { backgroundImage: `url(${src})` } : undefined;
+  const coverStyle = artworkOnly || !imageStyle ? imageStyle : { ...imageStyle, backgroundPosition: focus, backgroundSize: fit };
   const activeArt = hover && alternate;
   useEffect(() => {
     if (!activeArt) return;
@@ -57,7 +59,8 @@ export default function MapCard({ map, isPreview = true, disableLink = false, to
       onPointerLeave={() => setHover(false)}
       onFocus={event => setHover(event.target.matches(':focus-visible'))} onBlur={() => setHover(false)}>
       <div className="map-card__picture" aria-hidden="true" style={near && src ? { '--cover': `url(${src})` } : undefined}>
-        <div className="bg-main" style={near && src ? { backgroundImage: `url(${src})`, backgroundPosition: focus, backgroundSize: fit } : undefined} />
+        {artworkOnly && <div className="map-card__art-backdrop" style={imageStyle} />}
+        <div className="bg-main" style={coverStyle} />
         <div className={`map-card__alternate${activeArt && decoded === activeArt ? ' is-visible' : ''}`}
           style={decoded ? { backgroundImage: `url(${decoded})` } : undefined} />
       </div>

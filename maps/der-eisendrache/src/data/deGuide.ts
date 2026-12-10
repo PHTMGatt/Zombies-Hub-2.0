@@ -1,4 +1,8 @@
 import { bowLobbyRule } from './bowReferences';
+
+export const mpdPrepGoal = 'Fit the blue Soul Canister in the empty MPD corner and gear up before entering the Keeper arena.';
+export const pyramidTileRule = 'Use the DG-4’s trap mode. In solo, plant on one blue pyramid tile. In co-op, plant together on separate tiles.';
+
 export const deGuide = {
   videoId: 'NhDv6R5YPEs',
   credit: {
@@ -173,11 +177,11 @@ export const deGuide = {
         },
         {
           title: 'Gear up before entry',
-          detail: 'Buy perks, refill ammo, repair shields, and make sure your upgraded bow is ready. Once everyone plants Ragnaroks on the pyramid tiles, the fight begins.',
+          detail: 'Buy perks, refill ammo, repair shields, and make sure your upgraded bow is ready.',
         },
         {
-          title: 'Plant the Ragnaroks together',
-          detail: 'Each player places a Ragnarok on a separate anti-gravity / pyramid tile to trigger the teleport into the Keeper boss arena.',
+          title: 'Enter the Keeper arena',
+          detail: pyramidTileRule,
         },
       ],
     },

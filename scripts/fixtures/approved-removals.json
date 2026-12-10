@@ -936,36 +936,17 @@
       "/"
     ],
     "texts": [
-      "Zombies Hub 2.0",
-      "Every map. Every hunt. One hub.",
-      "A unified Call of Duty Zombies companion for map guides, Easter eggs, side quests, and the details you actually need mid-run.",
-      "Browse every map",
-      "Main Easter eggs",
       "36",
       "maps indexed",
-      "19",
-      "main EE maps",
-      "3",
-      "Black Ops eras",
-      "Featured routes",
-      "Pick your next run.",
-      "Full map index",
-      "Quick access",
-      "Know what you need?",
-      "Map index",
-      "Main quest guides",
-      "Side Easter eggs"
+      "main EE maps"
     ],
     "replacedBy": [
-      "Zombies field guide",
-      "Main quests",
-      "Featured guides",
-      "Shadows of Evil",
-      "Zetsubou No Shima",
-      "Side Easter Eggs"
+      "32",
+      "map releases",
+      "main EE releases"
     ],
-    "reason": "All seven main quests are direct links on Home. The catalog link shows the active edition count. The original home artwork and six featured links remain available.",
-    "spec": "Private V2 mobile gameplay pass, December 10."
+    "reason": "WaW is retired from the active catalog. Home reports active Black Ops releases.",
+    "spec": "Bryen’s approved Hub restoration and active catalog direction, December 10."
   },
   {
     "layer": "rendered",
@@ -5358,5 +5339,26 @@
     "replacedBy": ["Fireplace by Samantha’s room"],
     "reason": "The Double Tap ring points to the living-quarters fireplace by Samantha’s room. The previous label directs players inside her room.",
     "spec": "Private V2 factual correction, docs/sources/der-eisendrache.md, Fire Bow (S21, S22, S24)."
+  },
+  {
+    "layer": "data",
+    "text": "Soul Canister into the MPD, every player ready, then plant Ragnaroks together.",
+    "replacedBy": ["Fit the blue Soul Canister in the empty MPD corner and gear up before entering the Keeper arena."],
+    "reason": "The step goal covers the shared preparation. Its how-to gives the different tile counts for solo and co-op.",
+    "spec": "docs/sources/der-eisendrache.md, Boss prep and entry (S1, S9 14:49, S17 17:20)."
+  },
+  {
+    "layer": "data",
+    "text": "Gear up before entry: Buy perks, refill ammo, repair shields, and make sure your upgraded bow is ready. Once everyone plants Ragnaroks on the pyramid tiles, the fight begins.",
+    "replacedBy": ["Gear up before entry: Buy perks, refill ammo, repair shields, and make sure your upgraded bow is ready.", "No return: planting the Ragnaroks on the pyramid tiles starts the boss fight."],
+    "reason": "The loadout and no-return warning remain in this step. The following placement instruction distinguishes solo from co-op.",
+    "spec": "docs/sources/der-eisendrache.md, Boss prep and entry (S1, S9 14:49, S17 17:20)."
+  },
+  {
+    "layer": "data",
+    "text": "Plant the Ragnaroks together: Each player places a Ragnarok on a separate anti-gravity / pyramid tile to trigger the teleport into the Keeper boss arena.",
+    "replacedBy": ["Enter the Keeper arena: Use the DG-4’s trap mode. In solo, plant on one blue pyramid tile. In co-op, plant together on separate tiles."],
+    "reason": "The preceding instruction implied multiple simultaneous placements in solo. One player plants one DG-4. A co-op team plants one per player.",
+    "spec": "docs/sources/der-eisendrache.md, Boss prep and entry (S1, S9 14:49, S17 17:20)."
   }
 ]

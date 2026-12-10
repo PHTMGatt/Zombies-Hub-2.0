@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadModules } from './guide-content.mjs';
 
-const [{ default: mapData }, { mapArtwork }] = await loadModules(['apps/hub/src/data/mapData.js', 'apps/hub/src/data/mapArtwork.js']);
+const [{ default: mapData }, { catalogCardArtwork }] = await loadModules(['apps/hub/src/data/mapData.js', 'apps/hub/src/data/catalogCardArtwork.js']);
 
 // Remasters and original releases retain their own loading art.
 const FOLDER = { 'World at War': 'WaW', 'Black Ops 1': 'BO1', 'Black Ops 2': 'BO2', 'Black Ops 3': 'BO3' };
@@ -26,37 +26,63 @@ test('every map takes its layout art from its own game folder', () => {
   }
 });
 
-test('Origins editions keep distinct covers and hover scenes', () => {
-  const original = mapArtwork(find('origins', 'Black Ops 2'));
-  const chronicles = mapArtwork(find('origins', 'Black Ops 3'));
-  const scenes = [original.src, original.alternate, chronicles.src, chronicles.alternate];
-  assert(scenes.every(Boolean));
-  assert.equal(new Set(scenes).size, scenes.length);
+test('Origins opens with the original painting in BO2 and the Primis profiles in Chronicles', () => {
+  const bo2 = find('origins', 'Black Ops 2');
+  const bo3 = find('origins', 'Black Ops 3');
+  const original = catalogCardArtwork(bo2);
+  const remaster = catalogCardArtwork(bo3);
+  assert.equal(original.src, bo2.layoutImage);
+  assert.match(original.src, /\/BO2\/Origins\.webp$/);
+  assert.match(original.alternate, /\/Maps\/Origins\.webp$/);
+  assert.equal(remaster.src, original.alternate);
+  assert.equal(remaster.alternate, bo3.layoutImage);
+  assert.match(remaster.alternate, /\/BO3\/Origins\.webp$/);
+  assert.equal(original.fit, 'contain');
+  assert.equal(remaster.fit, 'contain');
 });
 
-test('Mob of the Dead opens in the BO2 cellblock and reveals the sketchbook on hover', () => {
+test('Mob opens on the Alcatraz searchlight in the catalog and on the side shelf', async () => {
   const map = find('mob-of-the-dead', 'Black Ops 2');
-  const art = mapArtwork(map);
-  assert.match(art.src, /\/Catalog\/early\/bo2-mob-of-the-dead\.webp$/);
+  const art = catalogCardArtwork(map);
+  assert.match(art.src, /\/Featured\/MOTD\.webp$/);
   assert.equal(art.alternate, map.layoutImage);
+  const [{ default: shelf }] = await loadModules(['apps/hub/src/data/sideShelfArtwork.js']);
+  assert.match(shelf.mob.src, /\/Featured\/MOTD-side\.webp$/);
+  assert.equal(shelf.mob.focus, 'center 45%');
+  assert.match(shelf.kino.src, /\/BO1\/Kino_Der_Toten\.webp$/);
 });
 
-test('each active release has its own cover and a distinct second view', () => {
+test('active releases retain separate covers and the appropriate secondary image', () => {
   const covers = new Set();
   for (const map of mapData) {
-    const art = mapArtwork(map);
+    const art = catalogCardArtwork(map);
     const description = map.game + ' / ' + map.name;
     assert.ok(art.src && art.alternate, description);
     assert.notEqual(art.src, art.alternate, description);
     assert.ok(!covers.has(art.src), `Repeated cover: ${description}`);
     covers.add(art.src);
     assert.doesNotMatch(art.src + art.alternate, /speedrun-storm/, description);
-    if (map.game === 'Black Ops 3' && map.dlc === 'Zombies Chronicles') {
-      assert.match(art.src, /\/Catalog\/bo3\//, description);
-      assert.match(art.alternate, /\/Catalog\/bo3\//, description);
+    if (map.game === 'Black Ops 3' && map.dlc === 'Zombies Chronicles' && map.slug !== 'origins') {
+      assert.match(art.src, /\/Catalog\/bo3\/chronicles-/, description);
+      assert.match(art.alternate, /\/Catalog\/bo3\/chronicles-/, description);
     }
   }
-  const castle = mapArtwork(find('der-eisendrache', 'Black Ops 3'));
-  assert.match(castle.src, /Griffin-Castle/);
-  assert.match(castle.alternate, /BO3\/Der_Eisendrache/);
+});
+
+test('the catalog keeps its approved locations while the guide art remains independent', async () => {
+  const [{ mapArtwork }] = await loadModules(['apps/hub/src/data/mapArtwork.js']);
+  for (const [game, slug, ending] of [
+    ['Black Ops 1', 'call-of-the-dead', '/Catalog/approved/Call_Of_The_Dead.webp'],
+    ['Black Ops 2', 'buried', '/Catalog/approved/Buried.webp'],
+    ['Black Ops 3', 'the-giant', '/Catalog/approved/The_Giant.webp'],
+    ['Black Ops 3', 'der-eisendrache', '/Maps/Der_Eisendrache.webp'],
+    ['Black Ops 3', 'shadows-of-evil', '/Maps/Shadows_Of_Evil.webp'],
+    ['Black Ops 3', 'revelations', '/Maps/Revelations.webp'],
+  ]) {
+    const map = find(slug, game);
+    const art = catalogCardArtwork(map);
+    assert.ok(art.src.endsWith(ending), game + ' ' + slug);
+    assert.equal(art.alternate, map.layoutImage);
+    assert.notEqual(art.src, mapArtwork(map).src);
+  }
 });
