@@ -65,8 +65,8 @@ function RootLayout() {
   const mainRef = useRef(null);
   const cardVisits = useRef(new Map());
   const navigationType = useNavigationType();
-  const returningCard = navigationType === 'POP' && catalogues.has(pathname) && !hash
-    ? cardVisits.current.get(key) : null;
+  const returningCard = navigationType === 'POP' && catalogues.has(pathname)
+    ? cardVisits.current.get(key) ?? window.history?.state?.zhReturningCard : null;
 
   function rememberCard(event) {
     if (!catalogues.has(pathname) || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -74,7 +74,11 @@ function RootLayout() {
     if (!card) return;
     const visits = cardVisits.current;
     if (visits.size >= 30 && !visits.has(key)) visits.delete(visits.keys().next().value);
-    visits.set(key, { href: card.getAttribute('href'), entry: card.getAttribute('data-home-entry'), top: card.getBoundingClientRect().top });
+    const visit = { href: card.getAttribute('href'), entry: card.getAttribute('data-home-entry'), top: card.getBoundingClientRect().top };
+    visits.set(key, visit);
+    // Keep the destination with this history entry if the browser recreates the document on Back.
+    try { window.history.replaceState({ ...window.history.state, zhReturningCard: visit }, ''); }
+    catch { /* The in-memory record still handles same-document navigation. */ }
   }
 
   const previousPathRef = useRef(pathname);
@@ -100,6 +104,7 @@ function RootLayout() {
     }
     if (scrollEntry.current.inPlace || (previous?.pathname === pathname && previous.hash === hash)) return;
     syncHead(pathname);
+    if (returningCard) return;
     if (hash) {
       const target = document.getElementById(hash.slice(1));
       if (target) target.scrollIntoView({ block: 'start' });
@@ -107,7 +112,7 @@ function RootLayout() {
     }
 
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-  }, [pathname, hash, state, key]);
+  }, [pathname, hash, state, key, returningCard]);
 
   // A lazy catalogue has to mount before its original card can be lined up under the cursor.
   useLayoutEffect(() => {
