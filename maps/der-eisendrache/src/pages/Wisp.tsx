@@ -91,10 +91,21 @@ export default function Wisp() {
             <button type="button" disabled={!hits.length} onClick={() => undoHit(visit)}>Undo hit</button>
             <button type="button" disabled={!hits.length} onClick={() => retryHunt(visit)}>Retry hunt</button>
           </div>
-          <aside className="de-wisp-warning" aria-label="Cycle recovery">
-            <strong>Missed the cycle?</strong>
-            <p>A wrong hit, a nearby Widow’s Wine grenade or ending the round can break the cycle. At the next-round growl, start a fresh four-hit hunt.</p>
-          </aside>
+          {hits.length === 4 ? (
+            <aside className="de-wisp-warning" aria-label="After the fourth hit">
+              <strong>Check the teleporter for a purple glow.</strong>
+              <p>Gather everyone on the pad before activating it.</p>
+              <Link className="de-text-link" to={{ pathname, search, hash: secondTrip ? '#second-lab-visit' : '#first-lab-visit' }}
+                onClick={focusLabVisit(secondTrip ? 'second-lab-visit' : 'first-lab-visit')}>
+                {secondTrip ? 'Second trip · find the Keeper Stone' : 'First trip · pickups and safe symbols'}
+              </Link>
+            </aside>
+          ) : (
+            <aside className="de-wisp-warning" aria-label="Cycle recovery">
+              <strong>Missed the cycle?</strong>
+              <p>A wrong hit, a nearby Widow’s Wine grenade or ending the round can break the cycle. At the next-round growl, start a fresh four-hit hunt.</p>
+            </aside>
+          )}
           <div className="de-wisp-sources">
             <a href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">Photo · COD Zombies Guides</a>
             <a href="https://www.youtube.com/watch?v=YiHpYaKzxjg&t=48s" target="_blank" rel="noreferrer">All eight locations · SBZ vSylent</a>
