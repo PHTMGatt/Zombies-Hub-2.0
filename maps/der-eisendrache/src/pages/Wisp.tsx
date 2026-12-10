@@ -2,8 +2,21 @@ import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import FieldPhoto from '../components/FieldPhoto';
 import SafeCodeNote from '../components/SafeCodeNote';
+import deGuideSteps from '../data/deGuideSteps';
+import useQuestRun from '../data/questRun';
 import { wispLocations as locations } from '../data/wispLocations';
 import '../styles/pages/Wisp.css';
+
+const secondHuntSteps = deGuideSteps.slice(deGuideSteps.findIndex(step => step.id === 'second-wisps')).map(step => step.id);
+
+function activeVisit(hash: string, params: URLSearchParams, lastStep: string) {
+  if (hash === '#first-lab-visit') return 'first';
+  if (hash === '#second-lab-visit') return 'second';
+  const choice = params.get('hunt');
+  if (choice === 'first' || choice === 'second') return choice;
+  const origin = deGuideSteps.find(step => step.id === params.get('from'))?.id ?? lastStep;
+  return secondHuntSteps.includes(origin) ? 'second' : 'first';
+}
 
 // A lab jump lands keyboard focus on its section too, so the next Tab continues from there. The
 // shared hash landing still owns the scroll; preventScroll keeps this from moving the page itself.
@@ -18,15 +31,21 @@ function focusLabVisit(id: string) {
 export default function Wisp() {
   const { pathname, search, hash, state } = useLocation();
   const navigate = useNavigate();
+  const { run, recordHit, undoHit, retryHunt } = useQuestRun();
   const params = new URLSearchParams(search);
   const spot = locations.find(location => location.id === params.get('spot')) ?? locations[0];
-  // Lab links select the visit. The originating quest step stays in the query for the return.
-  const secondTrip = hash === '#second-lab-visit'
-    || (hash !== '#first-lab-visit' && params.get('from') === 'second-wisps');
-  function selectSpot(id: string) {
+  const labVisit = hash === '#first-lab-visit' || hash === '#second-lab-visit';
+  const visit = activeVisit(hash, params, run.last);
+  const secondTrip = visit === 'second';
+  const hits = run[visit];
+  const hitNumber = hits.indexOf(spot.id) + 1;
+
+  function selectReference(field: 'spot' | 'hunt', value: string) {
     const next = new URLSearchParams(search);
-    next.set('spot', id);
-    navigate({ pathname, search: next.toString(), hash }, {
+    next.set(field, value);
+    // Keep the quest origin for Back to step. An explicit hunt switch leaves any previous lab anchor.
+    const targetHash = field === 'hunt' && labVisit ? '#de-wisp-objects' : hash;
+    navigate({ pathname, search: next.toString(), hash: targetHash }, {
       replace: true, preventScrollReset: true, state: { ...state, inPlaceSelection: true },
     });
   }
@@ -46,19 +65,35 @@ export default function Wisp() {
         </header>
         <section className="de-wisp-atlas" aria-labelledby="de-wisp-objects">
           <h3 id="de-wisp-objects"><label htmlFor="de-wisp-location">8 Possible Wisp Objects</label></h3>
-          <select id="de-wisp-location" value={spot.id} onChange={event => selectSpot(event.target.value)}>
-            {locations.map(({ id, area, target }) => (
-              <option key={id} value={id}>{target} · {area}</option>
-            ))}
+          <div className="de-hunt-position">
+            <select aria-label="Active Wisp hunt" value={visit} onChange={event => selectReference('hunt', event.target.value)}>
+              <option value="first">First hunt</option>
+              <option value="second">Second hunt</option>
+            </select>
+            <span role="status" aria-atomic="true">{hits.length} of 4 hits</span>
+          </div>
+          <select id="de-wisp-location" value={spot.id} onChange={event => selectReference('spot', event.target.value)}>
+            {locations.map(({ id, area, target }) => {
+              const position = hits.indexOf(id);
+              return <option key={id} value={id}>{position >= 0 ? 'Hit ' + (position + 1) + ' · ' : ''}{target} · {area}</option>;
+            })}
           </select>
           <div className="de-wisp-plate" aria-live="polite">
             <FieldPhoto focus={spot.focus} src={spot.photo} width={spot.width} height={spot.height}
               alt={spot.id === 'rear-tire' ? 'Rear tire circled in green on the wrecked car beside the Double Tap stairs' : `${spot.target} circled in green at ${spot.area}`}
               caption={<><strong>{spot.area}</strong><span>{spot.object}</span></>} />
           </div>
+          <div className="de-wisp-log" role="group" aria-label={secondTrip ? 'Second hunt actions' : 'First hunt actions'}>
+            <button type="button" className="de-wisp-log-hit" aria-disabled={hitNumber > 0 || hits.length === 4}
+              onClick={() => recordHit(visit, spot.id)}>
+              {hitNumber ? 'Hit ' + hitNumber + ' logged' : hits.length === 4 ? 'Four hits logged' : 'Log this hit'}
+            </button>
+            <button type="button" disabled={!hits.length} onClick={() => undoHit(visit)}>Undo hit</button>
+            <button type="button" disabled={!hits.length} onClick={() => retryHunt(visit)}>Retry hunt</button>
+          </div>
           <aside className="de-wisp-warning" aria-label="Cycle recovery">
             <strong>Missed the cycle?</strong>
-            <p>Listen for the growl next round to retry. A wrong hit, a nearby Widow’s Wine grenade or ending the round can break the cycle.</p>
+            <p>A wrong hit, a nearby Widow’s Wine grenade or ending the round can break the cycle. At the next-round growl, start a fresh four-hit hunt.</p>
           </aside>
           <div className="de-wisp-sources">
             <a href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">Photo · COD Zombies Guides</a>

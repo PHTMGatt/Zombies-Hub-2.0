@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { FiCheck, FiRotateCcw } from 'react-icons/fi';
 import ZoomImage from '../components/ZoomImage';
 import RouteTabs from '../components/RouteTabs';
 import useRunList from '../components/useRunList';
+import { read, write } from '../../../../shared/storage';
 import { gorodChallenges, gorodTrophies } from '../data/gorodRun';
 import valkyrie from '../assets/gk-valkryie-drone-trophy.webp';
 import gersh from '../assets/gk-gersh-trophy.webp';
@@ -38,21 +39,113 @@ const challengePhotos = [
 ];
 const trophyNames = specimens.map(item => item.name);
 const challengeNames = gorodChallenges.map(item => item.title);
-const bombStations = ['Dragon Command', 'Infirmary', 'Armory', 'Tank Factory', 'Supply Depot', 'Department Store'];
+const bombLandmarks = {
+  'Dragon Command': 'Left side of the balcony.',
+  Infirmary: 'On the brick column.',
+  Armory: 'Bottom floor, by the Wunderfizz.',
+  'Tank Factory': 'Top room, by the GobbleGum machine.',
+  'Supply Depot': 'Beside the wall map.',
+  'Department Store': 'First floor, behind the stairs.',
+};
+const bombStations = Object.keys(bombLandmarks);
+const attemptKey = 'zh-gorod-bomb-attempt';
+
+function validAttempt(saved) {
+  const list = Array.isArray(saved?.order) ? saved.order : [];
+  const order = [...new Set(list.filter(station => bombStations.includes(station)))];
+  const complete = order.length === bombStations.length && list.length === order.length;
+  const defused = complete && Number.isInteger(saved.defused) && saved.defused >= 0 && saved.defused <= order.length
+    ? saved.defused : 0;
+  return { order, defused };
+}
+
+function readLegacyItem(key) {
+  try { return JSON.parse(window.sessionStorage.getItem(key)); } catch { return null; }
+}
+
+function readAttempt() {
+  const saved = read(attemptKey, undefined);
+  if (saved !== undefined) return validAttempt(saved);
+  const order = readLegacyItem('zh-gorod-bomb-order');
+  const cursor = readLegacyItem('zh-gorod-bomb-defuses');
+  const matching = Array.isArray(order) && cursor?.sequence === order.join('|');
+  return validAttempt({ order, defused: matching ? cursor.count : 0 });
+}
 
 function BombRecorder() {
-  const [order, save] = useRunList('zh-gorod-bomb-order', bombStations);
-  return <section className="gk-bomb-recorder">
-    <h4>Record the slow flash order</h4>
-    <div className="gk-bomb-options">{bombStations.map(name => <button type="button" className="gk-action" key={name}
-      disabled={order.includes(name)} onClick={() => save([...order, name])}>{name}</button>)}</div>
-    <ol aria-label="Recorded terminal sequence" aria-live="polite">
-      {Array.from({length: 6},(_,i) => <li key={i}><b>{i+1}</b>{order[i] || '—'}</li>)}
+  const [attempt, setAttempt] = useState(readAttempt);
+  const [clearedAttempt, setClearedAttempt] = useState(null);
+  const { order, defused } = attempt;
+  const next = order[defused];
+  const ready = order.length === bombStations.length;
+  const heading = useRef(null);
+  const focusHeading = useRef(false);
+  useEffect(() => {
+    // Import an older open tab on first visit. Even an explicitly cleared durable attempt wins.
+    const current = readAttempt();
+    if (current.order.length && read(attemptKey, undefined) === undefined) write(attemptKey, current);
+    setAttempt(current);
+    const sync = event => {
+      if (event.key === null || event.key === attemptKey) {
+        setClearedAttempt(null);
+        setAttempt(readAttempt());
+      }
+    };
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
+  }, []);
+  useEffect(() => {
+    if (focusHeading.current) {
+      heading.current?.focus({ preventScroll: true });
+      focusHeading.current = false;
+    }
+  }, [order.length, defused]);
+
+  function saveAttempt(nextOrder, nextCount, rememberClear = false) {
+    const latest = readAttempt();
+    // A tap still showing the old terminal must not advance another tab’s newer route.
+    if (latest.defused !== defused || latest.order.join('|') !== order.join('|')) {
+      setClearedAttempt(null);
+      setAttempt(latest);
+      return;
+    }
+    if (ready !== (nextOrder.length === bombStations.length) || nextCount === bombStations.length) focusHeading.current = true;
+    const updated = { order: nextOrder, defused: nextCount };
+    write(attemptKey, updated);
+    setClearedAttempt(rememberClear ? latest : null);
+    setAttempt(updated);
+  }
+  function changeOrder(newOrder) {
+    saveAttempt(newOrder, 0);
+  }
+
+  return <section className="gk-bomb-recorder" aria-label="Bomb sequence field notes">
+    <div className="gk-bomb-callout" aria-live="polite" aria-atomic="true">
+      <h4 ref={heading} tabIndex={-1}>{ready ? (next ? next : 'All six terminals defused') : 'Record the slow flash order'}</h4>
+      {ready && next && <p><strong>Terminal {defused + 1} of 6</strong> · {bombLandmarks[next]}</p>}
+      {ready && !next && <p>Return to the Dragon Command board for the next challenge.</p>}
+    </div>
+    {ready && next && <button type="button" className="gk-action gk-bomb-mark"
+      aria-label={`Mark ${next} defused`} onClick={() => saveAttempt(order, defused + 1)}>Mark defused</button>}
+    {!ready && <div className="gk-bomb-options gk-bomb-stations" role="group" aria-label="Slow flash locations">{bombStations.map(name =>
+      <button type="button" className="gk-action" key={name} disabled={order.includes(name)}
+        onClick={() => changeOrder([...order, name])}>{name}</button>)}</div>}
+    <ol aria-label="Recorded terminal sequence" aria-live={ready ? 'off' : 'polite'}>
+      {bombStations.map((_, i) => <li key={i} aria-current={ready && defused === i ? 'step' : undefined}>
+        <b>{i + 1}</b><span>{order[i] || '—'}</span>{i < defused && <FiCheck role="img" aria-label="Defused" />}
+      </li>)}
     </ol>
     <div className="gk-bomb-options">
-      <button type="button" disabled={!order.length} className="gk-action" onClick={() => save(order.slice(0,-1))}>Undo last</button>
-      <button type="button" disabled={!order.length} className="gk-action" onClick={() => save([])}>Clear sequence</button>
+      {clearedAttempt
+        ? <button type="button" className="gk-action" onClick={() => saveAttempt(clearedAttempt.order, clearedAttempt.defused)}>Undo clear</button>
+        : defused > 0
+        ? <button type="button" className="gk-action" onClick={() => saveAttempt(order, defused - 1)}>Undo defuse</button>
+        : <button type="button" disabled={!order.length} className="gk-action" onClick={() => changeOrder(order.slice(0,-1))}>Undo last flash</button>}
+      <button type="button" disabled={!order.length} className="gk-action" onClick={() => saveAttempt([], 0, true)}>Clear sequence</button>
     </div>
+    <details className="gk-bomb-photo"><summary>Armory terminal photo</summary>
+      <ZoomImage className="gk-figure" src={terminal} alt={challengePhotos[1][1]} width={850} height={500} />
+    </details>
   </section>;
 }
 
@@ -114,8 +207,8 @@ function ChallengeBoard({ requested }) {
       </div>
       {item && <article className="gk-task-readout"><p className="gk-label">{current === 5 ? 'Final lockdown' : 'Selected challenge'}</p><h3>{item.title}</h3>
         <p>{item.objective}</p>
-        {current === 1 && <BombRecorder />}
-        <ZoomImage key={item.title} className="gk-figure" src={image} alt={alt} width={850} height={500} />
+        {current === 1 ? <BombRecorder />
+          : <ZoomImage key={item.title} className="gk-figure" src={image} alt={alt} width={850} height={500} />}
         <ul>{item.rules.map(rule => <li key={rule}>{rule}</li>)}</ul>
         {current < 5 && current !== 1 && <p className="gk-task-tip">{item.tip}</p>}
         <button type="button" className="gk-action" aria-pressed={complete} onClick={() => save(complete ? done.filter(name => name !== item.title) : [...done,item.title])}>

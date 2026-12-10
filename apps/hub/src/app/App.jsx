@@ -5,6 +5,7 @@ import HubHeader from '../components/HubHeader';
 import HubFooter from '../components/HubFooter';
 import { isDedicatedMapPath } from '../data/dedicatedGuides';
 import { routeDescription, routeTitle } from './routeMetadata';
+import { rememberGuide } from './lastGuide';
 import RouteBoundary from '../../../../shared/ui/RouteBoundary';
 import AchievementToast from '../../../../shared/achievements/AchievementToast';
 import { backfillLegacyMainAchievements } from '../../../../shared/achievements/achievements';
@@ -45,7 +46,13 @@ function RouteLoading({ onShow }) {
 }
 
 const catalogues = new Set(['/', '/search', '/allmaps', '/easter-eggs', '/side-easter-eggs']);
-const cardSelector = 'a.map-card, a.home-card, a.side-ee-card, a.side-runs__link, .zh-search__results a';
+const cardSelector = 'a.map-card, a.home-card, a.home-resume, a.side-ee-card, a.side-runs__link, .zh-search__results a';
+
+function GuideVisit() {
+  const { pathname, search, hash } = useLocation();
+  useEffect(() => { rememberGuide({ pathname, search, hash }); }, [pathname, search, hash]);
+  return null;
+}
 
 function RootLayout() {
   const { pathname, hash, search, state, key } = useLocation();
@@ -131,6 +138,7 @@ function RootLayout() {
           <RouteBoundary key={pathname}>
             <Suspense fallback={<RouteLoading onShow={setRouteLoading} />}>
               <Outlet />
+              {isDedicatedMapRoute && <GuideVisit />}
             </Suspense>
           </RouteBoundary>
         </div>

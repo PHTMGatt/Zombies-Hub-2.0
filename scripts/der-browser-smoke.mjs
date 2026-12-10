@@ -163,7 +163,7 @@ try {
         await route.locator(`.castle-task[data-stage="${id}"]`).waitFor();
         const location = new URL(page.url());
         assert.equal(location.pathname + location.search + location.hash, href(id));
-        assert.equal(await route.getAttribute('id'), 'bow-' + id, 'the hash lands on the mounted article');
+        assert.equal(await route.locator('.castle-task').getAttribute('id'), 'bow-' + id, 'the hash lands on the current task');
         assert.equal(await route.locator('.castle-task').count(), 1);
         assert.equal(await stages.locator('[aria-current="step"]').count(), 1);
         assert.equal(await link.getAttribute('aria-current'), 'step');

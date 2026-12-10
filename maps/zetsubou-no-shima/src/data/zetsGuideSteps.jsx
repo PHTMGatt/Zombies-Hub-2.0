@@ -17,7 +17,7 @@ const zetsGuideSteps = [
   {
     id: 'bunker',
     title: 'Bunker + Pack-a-Punch',
-    goal: 'Power both labs with green and blue water, open the bunker, survive the lockdown, take the three parts.',
+    goal: 'Use any 115 water at both labs. Open the bunker while both run. Survive the underwater lockdown and get all three Pack-a-Punch parts.',
     links: [{ to: `${BASE}/buildables`, section: 'shield', label: 'Buildables' }, { to: DETAILS, section: 'step-3', label: 'Power and valves' }],
   },
   {

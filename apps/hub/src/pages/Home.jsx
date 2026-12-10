@@ -3,10 +3,12 @@ import { Link } from 'react-router-dom';
 import { IoArrowForward, IoMapOutline, IoSparklesOutline } from 'react-icons/io5';
 import featuredMaps from '../data/featuredMaps';
 import mapData from '../data/mapData';
+import { useLastGuide } from '../app/lastGuide';
 import SearchBox from '../../../../shared/search/SearchBox';
 import '../styles/pageStyles/Home.css';
 
 export default function Home() {
+  const resume = useLastGuide();
   const [allMapsEntry, ...featuredRoutes] = featuredMaps;
   const easterEggCount = mapData.filter(map => map.isEasterEgg).length;
   // "Black Ops eras": the World at War originals are indexed too but are not a Black Ops era.
@@ -15,6 +17,9 @@ export default function Home() {
   return (
     <section className="home">
       <div className="home-shell">
+        {resume && <Link to={resume.to} className="home-text-link home-resume">
+          Resume {resume.title}<IoArrowForward aria-hidden="true" />
+        </Link>}
         <section className="home-search" aria-label="Search the guides">
           <SearchBox compact />
         </section>

@@ -19,7 +19,7 @@ export const zetsRun = [
     title: 'Open the Bunker + Pack-a-Punch',
     summary: 'Power both lab sides, open the bunker, complete the underwater power lockdown, and collect the three Pack-a-Punch parts.',
     details: [
-      'Use green and blue water to power the two exterior laboratory generators.',
+      'Fill your bucket at any Element 115 pool. Pour water into the generator funnels at Lab A and Lab B, then open the bunker while both have power.',
       'The bunker contains the underwater power sequence and the remaining Pack-a-Punch setup.',
       'Build the gas mask and Zombie Shield during this setup so later quest steps are ready.',
     ],

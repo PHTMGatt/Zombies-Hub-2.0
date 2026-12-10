@@ -164,12 +164,12 @@ export const bowRoutes = {
       },
       {
         id: 'crawlers', title: 'Feed six crawlers',
-        instruction: 'Bring six living crawlers into the Trophy Room circle. Let the skulls consume them. Listen for three crest names and keep their order.',
+        instruction: 'Bring six live crawlers into the Trophy Room circle. When the skulls finish feeding, tap the three crest names as the urn speaks.',
         recovery: 'Missed a word? Shoot the floating urn with the bow to hear the names again.',
       },
       {
         id: 'crests', title: 'Translate the name',
-        instruction: 'In the knight hall between power and Samantha’s room, use the statue bearing each named crest. Record the glowing glyph it reveals beside that crest.',
+        instruction: 'Between power and Samantha’s room, use each named knight. Tap its crest below, then the glyph it shows.',
         locations: ['The six crests are Griffin, Heart, Door, Stag, Crown and Horn.'],
       },
       {

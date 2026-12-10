@@ -66,10 +66,11 @@ const zetsGuideSteps = [
   {
     id: 'bunker',
     title: 'Bunker + Pack-a-Punch',
-    goal: 'Power both labs with green and blue water, open the bunker, survive the underwater lockdown, take the three parts.',
-    checklist: [{ k: 'Both labs powered', v: 'Green and blue water on the generators' }, 'Underwater power lockdown', 'Pack-a-Punch parts (3)', { k: 'Zombie Shield built', v: 'Under Lab A · Lab B tree · bunker AA room' }, { k: 'Gas Mask built', v: 'Crashed plane · Lab B green water · lower docks' }],
+    goal: 'Open the bunker while both labs have power. Survive the underwater lockdown, flip the main switch and collect the three Pack-a-Punch parts.',
+    checklist: [{ k: 'Both labs powered', v: 'Any 115 water in both generator funnels' }, 'Underwater power lockdown', 'Pack-a-Punch parts (3)', { k: 'Zombie Shield built', v: 'Under Lab A · Lab B tree · bunker AA room' }, { k: 'Gas Mask built', v: 'Crashed plane · Lab B green water · lower docks' }],
     // 2026-12-07, docs/sources/zetsubou-no-shima.md (Missing from the guide)
     refs: [{ type: 'facts', items: [
+      { k: 'Bunker door', v: 'Any 115 water works in either lab. If a generator times out, refill its funnel and open the door while both are running.' },
       { k: 'Orange zombie', v: 'Kill the glowing one inside the Bunker door fast, or it turns into a Thrasher' },
       { k: 'Left door part', v: 'Tear the webs underwater, survive the lockdown, flip the power: a fan pushes the part out' },
       { k: 'Right door part', v: 'Knife the hanging cocoons' },

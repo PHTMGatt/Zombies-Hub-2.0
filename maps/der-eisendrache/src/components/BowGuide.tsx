@@ -57,7 +57,7 @@ function BowRoute({ guide }: { guide: Guide }) {
   }, [bow, key, stage.id]);
 
   return <div className="castle-bow" data-element={bow}>
-    <article className="castle-bow__route de-bow-guide" id={'bow-' + stage.id} aria-labelledby="bow-title">
+    <article className="castle-bow__route de-bow-guide" aria-labelledby="bow-title">
       <header className="castle-bow__head" id="bow-route">
         <div>
           <Link className="castle-bow__change" to={{ pathname: '/maps/der-eisendrache/bows', search }}>‹ All bows</Link>
@@ -71,10 +71,15 @@ function BowRoute({ guide }: { guide: Guide }) {
           aria-label={'Step ' + (i + 1) + ': ' + s.title} aria-current={s === stage ? 'step' : undefined}>
           {bowLandmarks[s.id]}</Link>)}
       </nav>
-      <section className="castle-task" id={stage.id === firstReference[bow] ? 'bow-ritual' : undefined} data-with-reference={Boolean(field || personalName)}
+      <section className="castle-task" id={'bow-' + stage.id} data-with-reference={Boolean(field || personalName)}
         data-stage={stage.id} aria-labelledby="bow-current-step">
-        <div className="castle-task__copy">
-          <p className="castle-task__place">Step {index + 1} of {stages.length}</p>
+        <div className="castle-task__copy" id={stage.id === firstReference[bow] ? 'bow-ritual' : undefined}>
+          <p className="castle-task__place">
+            {hash === '#bow-' + stage.id && <Link to={{ pathname, search, hash: '#bow-route' }} replace aria-label={'View all ' + guide.shortName + ' steps'}>
+              {guide.shortName} <span aria-hidden="true">↑</span>
+            </Link>}
+            <span>Step {index + 1} of {stages.length}</span>
+          </p>
           <h3 id="bow-current-step" aria-live="polite">{stage.title}</h3>
           <p className="castle-task__instruction">{stage.instruction}</p>
           {stage.locations && !field && !personalName && <ol className="castle-task__locations">{stage.locations.map(location =>
@@ -83,7 +88,7 @@ function BowRoute({ guide }: { guide: Guide }) {
         </div>
         {(field || personalName) && <div className="castle-task__tool">
           {field}
-          {personalName && <VoidName stage={stage.id} name={name} onChange={setName} />}
+          {personalName && <VoidName key={stage.id} stage={stage.id} name={name} onChange={setName} />}
         </div>}
         {stage.recovery && <p className="castle-task__retry">{stage.recovery}</p>}
       </section>

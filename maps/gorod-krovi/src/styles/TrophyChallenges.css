@@ -32,6 +32,16 @@
 .gorod-module .gk-bomb-recorder ol { padding: 0; list-style: none; margin: .8rem 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .3rem; }
 .gorod-module .gk-bomb-recorder li { display: flex; gap: .45rem; min-height: 1.6rem; align-items: center; font-size: .94rem; }
 .gorod-module .gk-bomb-recorder li b { color: var(--gk-fire); font: 700 1rem var(--gk-label); }
+.gorod-module .gk-bomb-callout p { margin: -.3rem 0 .65rem; line-height: 1.4; color: var(--gk-muted); }
+.gorod-module .gk-bomb-callout strong { color: var(--gk-fire); }
+.gorod-module .gk-bomb-mark { border-color: var(--gk-fire); }
+.gorod-module .gk-bomb-recorder li[aria-current="step"] { color: var(--gk-fire); font-weight: 700; }
+.gorod-module .gk-bomb-recorder li svg { flex: none; color: #d4d893; }
+.gorod-module .gk-bomb-photo summary { width: fit-content; min-height: 44px; padding-top: .65rem; color: var(--gk-fire); cursor: pointer; }
+@media (max-width: 640px) {
+  .gorod-module .gk-bomb-stations { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .gorod-module .gk-bomb-recorder button { min-height: 44px; }
+}
 @media(max-width:890px) { .gorod-module .gk-specimens { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(max-width:640px) {
   .gorod-module .gk-board-intro, .gorod-module .gk-task-monitor, .gorod-module .gk-specimens { grid-template-columns: 1fr; gap: .85rem; }

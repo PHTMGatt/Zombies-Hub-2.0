@@ -414,7 +414,13 @@
   }
 }
 
-/* Search sits right under "Continue run": the two fastest ways back into the game. */
+/* The saved guide sits immediately above search on return visits. */
+.home-text-link.home-resume {
+  min-height: 44px;
+  margin-bottom: .25rem;
+  white-space: normal;
+}
+.home-resume svg { flex-shrink: 0; }
 .home-search {
   margin-bottom: 1.25rem;
 }

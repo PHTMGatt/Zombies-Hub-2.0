@@ -165,6 +165,8 @@ The raw folder also holds `wiki-keeper-protector.txt`, fetched by mistake (a Rev
 - Wolf box, 20 kills, insert the bow. [S6 §How to Obtain] [S16 03:38]
 
 ### Void Bow
+
+The private V2 symbol picker uses two independent sets of crops from [MrRoflWaffles’ original reference chart, hosted in mmmrkennedy’s walkthrough](https://mmmrkennedy.com/games/BO3/der_eisendrache/pictures/wrath_of_the_ancients/void_bow/symbol_cheat_sheet.webp). The six glowing marks are Ribbon, Claw, Spikes, Arms, Tears and Moon. The chart rows do not specify knight-to-mark pairings. Read the three knights in the current game and fire in the order the urn spoke. See [S15 at 4:08](https://www.youtube.com/watch?v=XxslPcDQXv4&t=248s). Original reference retained intact for V2. Public assets and rights need separate V3 review.
 - Shoot the Demon Gate glyph on the Gate Trap ceiling by Double Tap; take the arrow. [S7 §How to Obtain] [S15 00:19]
 - Melee-kill a zombie on the glowing purple tile in the Trophy Room (above Mule Kick); use the urn that rises. [S7 §How to Obtain] [S15 00:29]
 - Six skulls: past the L-CAR on the way to Mule Kick; Upper Courtyard windowsill before the church; Samantha's toy chest; beside Double Tap on the ruined wall; teleporter-room sink; truck bed at the Rocket Platform. [S7 §How to Obtain] [S15 01:20] [S17 09:05]

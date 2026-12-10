@@ -4,7 +4,7 @@ import useMobFuel from './useMobFuel';
 import { icarusParts } from '../data/mobGuide';
 
 function PlaneParts() {
-  const { checked, toggle, clear } = useMobChecklist('zh-mob-icarus-plane', icarusParts.map(part => part.name));
+  const { checked, save, clear } = useMobChecklist('zh-mob-icarus-plane', icarusParts);
   return (
     <fieldset className="mob-flight-check">
       <legend>Parts fitted to Icarus</legend>
@@ -12,7 +12,7 @@ function PlaneParts() {
       <div className="mob-flight-check__parts">
         {icarusParts.map(part => (
           <label key={part.name}>
-            <input type="checkbox" checked={checked.has(part.name)} onChange={() => toggle(part.name)} />
+            <input type="checkbox" checked={checked.has(part.name)} onChange={event => save(part.name, event.target.checked)} />
             <span>
               <strong>{part.name}</strong> <span className="mob-part-location">{part.location}</span>
               <span className="mob-part-task">{part.instruction[0].toUpperCase() + part.instruction.slice(1)}</span>

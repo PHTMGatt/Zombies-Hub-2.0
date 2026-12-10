@@ -39,7 +39,7 @@ function LocationLine({ text }) {
 }
 
 function SkullChecklist() {
-  const { checked, toggle, clear } = useMobChecklist('zh-mob-blue-skulls', blueSkulls.map(skull => skull.name));
+  const { checked, save, clear } = useMobChecklist('zh-mob-blue-skulls', blueSkulls);
   return <>
     <p>{skullThrowRule}</p>
     <fieldset className="mob-flight-check">
@@ -47,7 +47,7 @@ function SkullChecklist() {
       <div className="mob-flight-check__count" aria-live="polite">{checked.size} / {blueSkulls.length}</div>
       {blueSkulls.map(({ name, detail, aim }) => (
         <label key={name}>
-          <input type="checkbox" checked={checked.has(name)} onChange={() => toggle(name)} />
+          <input type="checkbox" checked={checked.has(name)} onChange={event => save(name, event.target.checked)} />
           <span><strong>{name}:</strong> {detail}{aim && ' ' + aim}</span>
         </label>
       ))}
