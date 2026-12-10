@@ -1,13 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { read, remove, write } from '../../../../shared/storage';
-import prisoners from '../../../../apps/hub/src/assets/images/Featured/Mob-prisoners.webp';
 import { prisonerNumbers } from '../data/mobGuide';
 
 // Separate records keep simultaneous checks in different tabs from overwriting each other.
 const codeKey = (number) => `zh-mob-accepted-code-${number}`;
 const loadCodes = () => prisonerNumbers.filter((number) => read(codeKey(number), false) === true);
 
-export default function PrisonerCodes({ compact = false }) {
+export default function PrisonerCodes() {
   const [accepted, setAccepted] = useState(loadCodes);
   const firstInput = useRef(null);
   useEffect(() => {
@@ -29,11 +28,9 @@ export default function PrisonerCodes({ compact = false }) {
   };
 
   return (
-    <div className={compact ? "mob-afterlife-codes" : "mob-prison-record"}>
-      {!compact && <img src={prisoners} width="1280" height="720" alt="The four Mob of the Dead inmates in the Alcatraz cellblock" />}
-      <fieldset className="mob-codeboard">
-      <legend>Check each accepted number</legend>
-      <div>
+    <fieldset className="mob-codeboard">
+      <legend>In Afterlife, enter these in any order. Mark each accepted code.</legend>
+      <div className="mob-code-digits">
         {prisonerNumbers.map((number, index) => (
           <label className="mob-code" key={number}>
             <input
@@ -48,8 +45,7 @@ export default function PrisonerCodes({ compact = false }) {
         ))}
       </div>
       <div className="mob-code-actions"><output aria-live="polite">{accepted.length} / {prisonerNumbers.length} accepted</output>
-        <button type="button" className="mob-code-clear" disabled={!accepted.length} onClick={clear}>Clear codes for a new run</button></div>
-      </fieldset>
-    </div>
+        <button type="button" className="mob-code-clear" disabled={!accepted.length} onClick={clear}>Clear marks</button></div>
+    </fieldset>
   );
 }

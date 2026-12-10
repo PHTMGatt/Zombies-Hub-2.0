@@ -62,9 +62,12 @@ export const firePaths = fireCircles.map((path, i) => ({
   hearth: hearthImages[i],
 }));
 
-const chapters = ['The throne', 'The rider', 'The siege', 'The fallen king'];
-const canvases = [throne, horse, castle, king];
-export const paintings = wolfPaintings.map((clue, i) => ({ clue, title: chapters[i], image: canvases[i] }));
+export const paintings = [
+  { title: 'The throne', image: throne, width: 232, height: 375 },
+  { title: 'The rider', image: horse, width: 232, height: 375 },
+  { title: 'The siege', image: castle, width: 217, height: 375 },
+  { title: 'The fallen king', image: king, width: 300, height: 300 },
+].map((painting, i) => ({ ...painting, clue: wolfPaintings[i] }));
 export const paintingRooms = ['Trophy Room', 'Clock Tower', 'Church balcony', 'Hall by Samantha’s room'];
 
 export const skulls = [

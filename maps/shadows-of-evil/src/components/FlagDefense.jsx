@@ -70,7 +70,7 @@ export default function FlagDefense() {
       <small>{count} / 4 districts delivered</small>
     </div>
     <div className="soe-flag-run__actions">
-      {!delivered && <button type="button" onClick={() => change('advance')}>{actions[run.chimes]}</button>}
+      {!delivered && <button type="button" className="soe-flag-run__advance" onClick={() => change('advance')}>{actions[run.chimes]}</button>}
       {(run.chimes > 0 || delivered) && <button type="button" onClick={() => change('undo')}>{delivered ? 'Undo delivery' : 'Undo chime'}</button>}
       {run.chimes > 0 && <button type="button" onClick={() => change('retry')}>Broken flag · retry</button>}
     </div>

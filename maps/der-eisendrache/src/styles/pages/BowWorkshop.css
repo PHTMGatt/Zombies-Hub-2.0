@@ -169,3 +169,21 @@
   .castle-task__instruction { font-size: 1rem; }
   .de-module .castle-task h3 { font-size: 1.5rem; }
 }
+
+/* Give the story sequence the width of the page so the recorded rooms stay legible. */
+@media (min-width: 661px) {
+  .castle-task[data-with-reference=true]:has(.bow-painting-book) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .castle-task:has(.bow-painting-book) .castle-task__copy {
+    max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    column-gap: 2rem; align-items: baseline;
+  }
+  .castle-task:has(.bow-painting-book) .castle-task__place { grid-column: 1/-1; }
+  .castle-task:has(.bow-painting-book) h3 { grid-row: span 2; }
+  .castle-task:has(.bow-painting-book) .castle-task__success { grid-column: 2; margin-top: .35rem; }
+  .bow-painting-book { gap: clamp(.75rem, 2vw, 1.6rem); }
+}
+@media (min-width: 661px) and (max-height: 500px) {
+  .bow-painting-book .zoom-image__open img { height: 90px; }
+}

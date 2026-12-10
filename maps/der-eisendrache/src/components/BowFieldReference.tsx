@@ -35,7 +35,9 @@ function Choices({ label, options, selected, onSelect, marked, markedLabel = 'co
     <div className="bow-field__choices" role="group" aria-label={label}>
       {options.map((option, index) => (
         <button key={option} type="button" aria-pressed={selected === index} onClick={() => onSelect(index)}>
-          {option}{marked?.[index] && <span aria-label={markedLabel}> ✓</span>}
+          {option}
+          {marked && <span className="bow-field__choice-mark" aria-hidden={!marked[index]}
+            aria-label={marked[index] ? markedLabel : undefined}>{marked[index] ? '✓' : ''}</span>}
         </button>
       ))}
     </div>
@@ -189,33 +191,28 @@ function Wolf() {
   const rooms = paintings.map((_, slot) =>
     Array.isArray(stored) && paintingRooms.includes(stored[slot]) ? stored[slot] : ''
   );
-  const selected = paintings[i];
-  function assign(room: string) {
-    save(rooms.map((previous, slot) => slot === i ? room : previous === room ? '' : previous));
+  function assign(slot: number, room: string) {
+    // The same painting room can only belong to one scene in this match.
+    save(rooms.map((previous, index) => index === slot ? room : previous === room ? '' : previous));
+    select(slot);
   }
   return (
-    <div className="bow-field">
-      <div className="bow-field__paintings" role="group" aria-label="Paintings in story order">
-        {paintings.map((painting, slot) => (
-          <button key={painting.title} type="button" aria-pressed={i === slot}
-            aria-label={`Painting ${slot + 1}. ${painting.clue}${rooms[slot] ? '. ' + rooms[slot] : ''}`}
-            onClick={() => select(slot)}>
-            <img src={painting.image} alt="" width={slot === 3 ? 300 : slot === 2 ? 217 : 232} height={slot === 3 ? 300 : 375} />
-            <span><b>{slot + 1}</b> {painting.clue}</span>
-            {rooms[slot] && <small>{rooms[slot]}</small>}
-          </button>
-        ))}
-      </div>
-      <div className="bow-field__room">
-        <label>Room for {selected.title.toLowerCase()}
-          <select aria-label={'Room for ' + selected.title} value={rooms[i]} onChange={event => assign(event.target.value)}>
-            <option value="">Unrecorded</option>
-            {paintingRooms.map(room => <option key={room} value={room}>{room}</option>)}
-          </select>
-        </label>
-        <ZoomImage src={selected.image} alt={selected.clue} triggerLabel="Inspect painting" />
-      </div>
-    </div>
+    <ol className="bow-painting-book" aria-label="Paintings in story order">
+      {paintings.map((painting, slot) => (
+        <li key={painting.title} data-current={i === slot}>
+          <ZoomImage src={painting.image} alt={painting.clue} width={painting.width} height={painting.height} />
+          <div className="bow-painting-book__entry">
+            <span className="bow-painting-book__number" aria-hidden="true">0{slot + 1}</span>
+            <strong>{painting.clue}</strong>
+            <select aria-label={'Room for ' + painting.title} value={rooms[slot]}
+              onChange={event => assign(slot, event.target.value)}>
+              <option value="">Record room</option>
+              {paintingRooms.map(room => <option key={room} value={room}>{room}</option>)}
+            </select>
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -233,7 +230,7 @@ function Void() {
           <label className="bow-field__mark">
             <input type="checkbox" aria-label={skull.name + ' skull collected'} checked={marks[i]}
               onChange={event => mark(i, event.target.checked)} />
-            Collected here
+            Collected here <span className="bow-field__tally" role="status">{marks.filter(Boolean).length}/6 skulls</span>
           </label>
         </div>
       </div>

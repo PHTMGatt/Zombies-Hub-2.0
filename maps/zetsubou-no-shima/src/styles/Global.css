@@ -60,17 +60,26 @@
 .zets-module .growth-recipe { display: flex; align-items: center; justify-content: space-between; gap: .35rem; flex-wrap: wrap; }
 .zets-module .growth-log .growth-notes h3 { margin: 0; color: var(--plant-ink); font: italic 1.5rem/1.1 var(--is-serif); }
 .zets-module .growth-notes p { margin: .4rem 0 0; color: var(--plant-ink); font-size: .96rem; line-height: 1.48; }
-.zets-module .growth-recipe select {
-  min-height: 44px; max-width: 100%; border: 1px solid #88957b; border-radius: 2px; background: #e3e6d2; color: var(--plant-ink);
-  padding: .2rem .3rem; font: 650 .77rem/1.1 var(--is-mono); cursor: pointer;
+.zets-module .growth-plots { border: 0; margin: .65rem 0 0; padding: 0; min-width: 0; }
+.zets-module .growth-plots legend { padding: 0; margin-bottom: .3rem; font: 650 .85rem/1.3 system-ui,sans-serif; }
+.zets-module .growth-plots > div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-block: 1px solid var(--plant-line); }
+.zets-module .growth-plots label {
+  display: grid; grid-template-columns: auto auto; align-content: center; justify-content: center;
+  align-items: center; gap: .15rem .28rem; min-height: 48px; color: var(--plant-ink); cursor: pointer;
 }
-.zets-module .growth-record { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem; padding: .7rem 0 .1rem; margin-top: .8rem; border-top: 1px solid var(--plant-line); }
+.zets-module .growth-plots label + label { border-inline-start: 1px solid var(--plant-line); }
+.zets-module .growth-plots input { width: .85rem; height: .85rem; margin: 0; accent-color: #355d3d; }
+.zets-module .growth-plots label:has(:checked) { background: #d8e1cb; box-shadow: inset 0 -2px #426343; }
+.zets-module .growth-plots label:focus-within { outline: 2px solid #5b4913; outline-offset: -2px; }
+.zets-module .growth-plots span { font: 650 .9rem/1.2 system-ui,sans-serif; }
+.zets-module .growth-plots small { grid-column: 1 / -1; text-align: center; color: #394d3c; font: 600 .75rem/1.2 var(--is-mono); }
+.zets-module .growth-record { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .7rem; padding: .7rem 0 .1rem; margin-top: .8rem; border-top: 1px solid var(--plant-line); }
 .zets-module .growth-meter > span { font: 650 .71rem/1.3 var(--is-mono); color: var(--plant-muted); }
 .zets-module .growth-meter > div { display: flex; gap: .27rem; margin-top: .26rem; }
 .zets-module .growth-meter i { width: 1.7rem; height: .33rem; background: #adb89a; }
 .zets-module .growth-meter .filled { background: #426343; }
-.zets-module .growth-actions { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
-.zets-module .growth-actions button { min-height: 44px; cursor: pointer; border: 0; border-radius: 2px; font: 650 .88rem/1.2 system-ui,sans-serif; }
+.zets-module .growth-actions { grid-column: 1 / -1; justify-content: flex-end; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.zets-module .growth-record button { min-height: 44px; cursor: pointer; border: 0; border-radius: 2px; font: 650 .88rem/1.2 system-ui,sans-serif; }
 .zets-module .growth-log-action { padding: .6rem .95rem; color: #f0f2df; background: #2e4935; }
 .zets-module .growth-log-action:hover { background: #213c29; }
 .zets-module .growth-undo, .zets-module .growth-link { color: var(--plant-muted); text-decoration: underline; text-underline-offset: 3px; }
@@ -167,7 +176,6 @@
   .zets-module .growth-body img { aspect-ratio: 1.14; }
   .zets-module .growth-recipe { gap: .3rem; }
   .zets-module .growth-recipe h3 { font-size: 1.22rem; }
-  .zets-module .growth-recipe select { font-size: .68rem; }
   .zets-module .growth-tabs { margin-block: .4rem .65rem; }
   .zets-module .island-chapter ol { display: block; }
   .zets-module .island-step { padding-block: .65rem .15rem; }

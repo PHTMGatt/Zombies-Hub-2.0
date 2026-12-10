@@ -37,25 +37,32 @@ export default function PlantCycles({ initialCrop = 0, compact = false }) {
         {!compact && <figure><FieldImage file={crop.file} alt={crop.alt} /><figcaption>{crop.location}</figcaption></figure>}
         <div className="growth-notes">
           <div className="growth-recipe"><h3>{compact ? crop.location : crop.water}</h3>
-            {cropIndex === 0 && <select value={shellBed} onChange={event => selectBed(Number(event.target.value))} aria-label="Shell plant plot">
-              {[0, 1, 2].map(i => <option key={i} value={i}>Plot {i + 1}{rounds[i] ? ` · ${rounds[i] === 4 ? 'harvested' : Math.min(3, rounds[i]) + '/3'}` : ''}</option>)}
-            </select>}
           </div>
           <p>{count === 0 && crop.setup && crop.setup + ' '}{count === 4 ? crop.done : count === 3 ? crop.harvest : crop.instruction}</p>
         </div>
       </div>
+      {cropIndex === 0 && <fieldset className="growth-plots">
+        <legend>Shell plant plots</legend>
+        <div>
+          {rounds.slice(0, 3).map((round, i) => <label key={i}>
+            <input type="radio" name="shell-plot" checked={plot === i} onChange={() => selectBed(i)} />
+            <span>Plot {i + 1}</span>
+            <small>{round === 4 ? 'Harvested' : round === 3 ? 'Check pod' : round + ' / 3'}</small>
+          </label>)}
+        </div>
+      </fieldset>}
       <div className="growth-record">
         <div className="growth-meter" aria-live="polite">
           <span>{count === 4 ? 'Harvested' : `${watered} of 3 rounds logged`}</span>
           <div aria-hidden="true">{[1, 2, 3].map(n => <i key={n} className={n <= watered ? 'filled' : ''} />)}</div>
         </div>
-        <div className="growth-actions">
-          {count > 0 && <button type="button" className="growth-undo" onClick={() => record(plot, count - 1)}>Undo</button>}
+        <button type="button" className="growth-log-action" onClick={() => record(plot, count === 4 ? 0 : count + 1)}>
+          {count === 4 ? 'Start new plant' : count === 3 ? (cropIndex === 0 ? 'Shell found' : 'Mark harvested') : crop.action}
+        </button>
+        {count > 0 && <div className="growth-actions">
+          <button type="button" className="growth-undo" onClick={() => record(plot, count - 1)}>Undo</button>
           {count === 3 && cropIndex === 0 && <button type="button" className="growth-undo" onClick={() => record(plot, 0)}>No shell · replant</button>}
-          <button type="button" className="growth-log-action" onClick={() => record(plot, count === 4 ? 0 : count + 1)}>
-            {count === 4 ? 'Start new plant' : count === 3 ? (cropIndex === 0 ? 'Shell found' : 'Mark harvested') : crop.action}
-          </button>
-        </div>
+        </div>}
       </div>
       <Link className="growth-link" to={stepLinkHref({ to: BASE + crop.link }, origin)}>
         {crop.guide} <span aria-hidden="true">→</span>

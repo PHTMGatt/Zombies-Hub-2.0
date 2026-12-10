@@ -77,8 +77,7 @@ function Entry({ step, back, showKeyPhoto }) {
       {back}
       {showKeyPhoto && <MobPhoto src={keySpawn} width={850} height={426}
         alt="The hanging key circled above the Cafeteria entrance" />}
-      {step.id === 'codes' && <PrisonerCodes />}
-      <p>{step.summary}</p>
+      {step.id === 'codes' ? <PrisonerCodes /> : <p>{step.summary}</p>}
       {step.id === 'plane' ? <>
         <FlightChecklist crossing="plane" />
         <p><LocationLine text={roofAccess} /></p>

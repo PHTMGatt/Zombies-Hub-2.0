@@ -171,7 +171,7 @@ try {
         assert.equal(await route.locator('#bow-current-step').innerText(), label.slice(label.indexOf(': ') + 2));
         if (index > 0) assert.equal(await turns.getByRole('link', { name: /^Previous:/ }).getAttribute('href'), href(ids[index - 1]));
         if (index < ids.length - 1) assert.equal(await turns.locator('a[rel="next"]').getAttribute('href'), href(ids[index + 1]));
-        if (id === 'paintings') await route.getByRole('combobox', { name: /^Room for / }).selectOption({ label: 'Trophy Room' });
+        if (id === 'paintings') await route.getByRole('combobox', { name: 'Room for The throne', exact: true }).selectOption({ label: 'Trophy Room' });
         if (id === 'bonfires') await route.getByRole('checkbox', { name: 'Clock Tower bonfire lit' }).check();
         if (id === 'airborne-rings') {
           await route.getByRole('button', { name: 'Double Tap', exact: true }).click();
