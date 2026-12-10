@@ -52,10 +52,12 @@ function BowRoute({ guide }: { guide: Guide }) {
     ?? stages.find(s => s.id === saved) ?? stages[0];
   const index = stages.indexOf(stage);
   const origin = deGuideSteps.find(s => s.id === params.get('from')) ?? deGuideSteps[bow === 'base' ? 0 : 1];
-  const returnStage = lookup ? stages.find(s => s.id === saved && s.id !== stage.id) : undefined;
+  const returnStage = lookup ? stages.find(s => s.id === saved) : undefined;
   const field = fieldReference(bow, stage.id);
   const personalName = bow === 'void' && ['crawlers', 'crests', 'glyphs', 'name'].includes(stage.id);
-  const stageUrl = (target: Stage) => ({ pathname, search: routeSearch, hash: '#bow-' + target.id });
+  const stageUrl = (target: Stage, keepLookup = false) => ({
+    pathname, search: keepLookup && returnStage ? search : routeSearch, hash: '#bow-' + target.id,
+  });
   const inPlace = { inPlaceSelection: true };
   useHashFocus(!state?.inPlaceSelection);
   useEffect(() => {
@@ -106,9 +108,9 @@ function BowRoute({ guide }: { guide: Guide }) {
         {stage.recovery && <p className="castle-task__retry">{stage.recovery}</p>}
       </section>
       <nav className="castle-turn" aria-label="Continue the bow route">
-        {index > 0 && <Link to={stageUrl(stages[index-1])} replace aria-label={'Previous: ' + stages[index-1].title}>‹ {bowLandmarks[stages[index-1].id]}</Link>}
+        {index > 0 && <Link to={stageUrl(stages[index-1], true)} replace aria-label={'Previous: ' + stages[index-1].title}>‹ {bowLandmarks[stages[index-1].id]}</Link>}
         {index + 1 < stages.length
-          ? <Link to={stageUrl(stages[index+1])} replace rel="next">Next · {bowLandmarks[stages[index+1].id]} <span aria-hidden="true">→</span></Link>
+          ? <Link to={stageUrl(stages[index+1], true)} replace rel="next">Next · {bowLandmarks[stages[index+1].id]} <span aria-hidden="true">→</span></Link>
           : <Link to={'/maps/der-eisendrache#' + origin.id}>Return to quest <span aria-hidden="true">→</span></Link>}
       </nav>
     </article>
