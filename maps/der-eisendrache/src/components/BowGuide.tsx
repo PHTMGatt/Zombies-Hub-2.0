@@ -92,7 +92,7 @@ function BowRoute({ guide }: { guide: Guide }) {
               {guide.shortName} <span aria-hidden="true">↑</span>
             </Link>}
             <span>Step {index + 1} of {stages.length}</span>
-            {returnStage && <Link to={stageUrl(returnStage)} replace>Resume · {bowLandmarks[returnStage.id]}</Link>}
+            {returnStage && <Link to={stageUrl(returnStage)} replace>{returnStage.id === stage.id ? "Continue route from here" : "Resume · " + bowLandmarks[returnStage.id]}</Link>}
           </p>
           <h3 id="bow-current-step" aria-live="polite">{stage.title}</h3>
           <p className="castle-task__instruction">{stage.instruction}</p>

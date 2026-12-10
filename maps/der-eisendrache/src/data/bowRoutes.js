@@ -83,7 +83,7 @@ export const bowRoutes = {
       },
       {
         id: 'airborne-rings', title: 'Hit three rings in flight',
-        instruction: 'The arrow must hit the ring while you are airborne. Use the timing for that launch point. A successful hit leaves the ring burning.',
+        instruction: 'Choose a ring below for its launch point. The arrow must hit while you are airborne. A burning ring confirms the hit.',
         locations: ['Upper Courtyard sphere → Death Ray ring.', 'Sphere above Double Tap → ring outside the Clock Tower.', 'Rocket Test or Bastion sphere → bridge ring above spawn near Double Tap.'],
         recovery: 'Practice the three launch angles before a timed run. If a sphere is inactive, switch on its destination pad first. Repeat the flight for any unlit ring.',
       },

@@ -155,7 +155,7 @@ function FireRings({ feeding }: { feeding: boolean }) {
           <p>{path.launchTip}</p>
           {path.alternateSphere && <p>Also reachable from the {path.alternateSphere}.</p>}
           {path.lineup && <details className="bow-field__lineup" key={path.circle}>
-            <summary>From above Double Tap</summary>
+            <summary>Alternate shot from above Double Tap</summary>
             <p>{path.lineup.cue}</p>
             <a href={'https://www.codzombiesguides.com/content/der-eisendrache/de-fire-bow-' + path.lineup.photo + '-circle-lineup.webp'}
               target="_blank" rel="noreferrer" aria-label={'See ' + circleNames[i] + ' aiming photo (opens in a new tab)'}>See aiming photo ↗</a>
