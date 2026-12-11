@@ -77,19 +77,28 @@ test('Featured destinations use their original full-bleed art in owner-selected 
   });
 });
 
-test('Featured stays three, two and one columns with stationary cover artwork', () => {
+test('Featured keeps its responsive grid and lifts the whole card on fine-pointer hover', () => {
   const css = postcss.parse(readFileSync(hubFile('styles/pageStyles/Home.css'), 'utf8'));
   const layouts = [];
   const art = new Map();
+  const hoverRules = [];
   css.walkRules(rule => {
     if (rule.selectors.includes('.home-grid')) {
       rule.walkDecls('grid-template-columns', d => layouts.push([rule.parent.params ?? 'default', d.value]));
     }
     if (rule.selectors.includes('.home-card')) rule.walkDecls(d => art.set(d.prop, d.value));
     if (rule.selectors.some(selector => selector.includes('.home-card') && selector.includes(':hover'))) {
-      assert.fail('Featured hover must preserve the displayed artwork and copy: ' + rule.selector);
+      assert.deepEqual(rule.selectors, ['.home-card:hover']);
+      assert.match(rule.parent.params, /hover: hover/);
+      assert.match(rule.parent.params, /pointer: fine/);
+      rule.walkDecls(d => {
+        if (d.prop === 'transform') assert.match(rule.parent.params, /prefers-reduced-motion: no-preference/);
+        assert.ok(['transform', 'border-color', 'box-shadow', 'z-index'].includes(d.prop));
+        hoverRules.push(d.prop);
+      });
     }
   });
+  assert.ok(hoverRules.includes('z-index') && hoverRules.includes('transform'));
   assert.deepEqual(layouts, [
     ['default', 'repeat(3, minmax(0, 1fr))'],
     ['(max-width: 900px)', 'repeat(2, minmax(0, 1fr))'],

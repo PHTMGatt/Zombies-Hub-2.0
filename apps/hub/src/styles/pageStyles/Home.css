@@ -229,6 +229,28 @@
   isolation: isolate;
 }
 
+/* Keep the artwork and title together as the active tile rises above the grid. */
+.home-grid { isolation: isolate; }
+
+.home-card:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--zh-accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-card:hover {
+    z-index: 1;
+    border-color: var(--zh-accent);
+    box-shadow: 0 18px 32px rgba(0, 0, 0, .46);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .home-card { transition: transform .16s ease-out, box-shadow .16s ease-out, border-color .16s ease-out; }
+  .home-card:hover { transform: translateY(-3px) scale(1.015); }
+}
+
 .home-card[href="/maps/mob-of-the-dead"]::before {
   content: ''; position: absolute; inset: -11%; z-index: -2;
   background-image: inherit; background-size: cover; background-position: center;
