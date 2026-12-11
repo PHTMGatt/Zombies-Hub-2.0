@@ -40,6 +40,13 @@ for (const p in dlcModules) {
   dlcArt[getKey(p)] = dlcModules[p].default;
 }
 
+// The BO3 map offers and season-pass packs have different artwork.
+// Pack banners come from the publisher's Steam season-pass listing (app 366843).
+const packBanners = import.meta.glob('../assets/images/DLC/packs/*.avif', { eager: true, import: 'default' });
+for (const [path, banner] of Object.entries(packBanners)) {
+  dlcArt[getKey(path)] = banner;
+}
+
 const covers = {};
 for (const p in coverModules) {
   covers[getKey(p)] = coverModules[p].default;

@@ -159,7 +159,7 @@
 .allmaps-art-grid .map-card {
   display: block;
   container-type: inline-size;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .allmaps-art-grid .map-card__picture {
@@ -231,7 +231,7 @@
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .allmaps-art-grid .map-card:hover {
-    transform: translateY(-4px);
+    z-index: 1;
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
   }
 }
