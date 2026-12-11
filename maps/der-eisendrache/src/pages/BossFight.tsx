@@ -30,12 +30,12 @@ const BossFight: React.FC = () => (
         <div className="de-damage-cues">
           <FieldPhoto src={orb} fullSrc={orbFull} width={960} height={540}
             caption="Plant the DG-4 on the floor orb."
-            alt="White-violet electricity rises from the carved floor ring between the blue pillars" />
+            alt="The Keeper hovers between the blue-veined pillars, directly above a violet orb on the center floor ring" />
           <FieldPhoto src={chest} fullSrc={chestFull} width={960} height={540}
             caption="Shoot the exposed gold symbol."
-            alt="The Keeper spreads its arms, revealing a bright gold symbol in the center of its chest" />
+            alt="Above the same floor ring, the stunned Keeper spreads its arms and exposes the gold chest symbol" />
         </div>
-        <div>AI remasters from gameplay references · <a className="de-photo-credit" href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">Gameplay reference · COD Zombies Guides</a></div>
+        <div>AI illustrations based on gameplay references · <a className="de-photo-credit" href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">Gameplay reference · COD Zombies Guides</a></div>
       </section>
 
       <div className="de-boss-columns">
