@@ -112,6 +112,7 @@ test('All Maps keeps a title over the entire illustration and its blurred backdr
 
 test('All Maps fills compact responsive cards with map artwork', () => {
   assert.match(catalog, /class="maps-grid allmaps-art-grid"/);
+  assert.match(catalog, /<input[^>]*aria-label="Search maps, games, or DLC"/);
   const css = postcss.parse(readFileSync(hubFile('styles/pageStyles/AllMaps.css'), 'utf8'));
   const styles = new Map();
   const columns = [];

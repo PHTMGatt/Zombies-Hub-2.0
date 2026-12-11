@@ -52,10 +52,11 @@ export default function AllMaps() {
           Browse Black Ops 1–3 maps by game, DLC or Easter Egg coverage.
         </p>
 
-        <label className="map-search" htmlFor="map-search-input">
+        <div className="map-search">
           <IoSearchOutline aria-hidden="true" />
           <input
             id="map-search-input"
+            aria-label="Search maps, games, or DLC"
             type="search"
             value={query}
             onChange={event => setQuery(event.target.value)}
@@ -73,7 +74,7 @@ export default function AllMaps() {
               ×
             </button>
           )}
-        </label>
+        </div>
 
         <MapFilter page="allmaps" value={show} onChange={setShow} counts={counts} />
       </header>

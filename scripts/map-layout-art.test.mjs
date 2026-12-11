@@ -30,10 +30,16 @@ test('catalog cards pair a map-select image with the loading screen for the chos
   for (const map of mapData) {
     const art = catalogCardArtwork(map);
     assert.ok(art.src, map.name);
-    assert.equal(art.alternate, map.layoutImage === art.src ? null : map.layoutImage);
+    if (map.slug === 'origins' && map.game === 'Black Ops 2') {
+      assert.equal(art.src, map.layoutImage);
+      assert.equal(art.alternate, map.coverImage);
+    } else {
+      assert.equal(art.alternate, map.layoutImage === art.src ? null : map.layoutImage);
+    }
   }
   const original = find('origins', 'Black Ops 2');
   const chronicles = find('origins', 'Black Ops 3');
+  assert.notEqual(catalogCardArtwork(original).src, catalogCardArtwork(chronicles).src);
   assert.notEqual(catalogCardArtwork(original).alternate, catalogCardArtwork(chronicles).alternate);
   const giant = catalogCardArtwork(find('the-giant', 'Black Ops 3'));
   assert.match(giant.src, /approved\/The_Giant\.webp$/);

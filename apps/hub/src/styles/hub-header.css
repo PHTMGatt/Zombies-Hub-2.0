@@ -15,6 +15,10 @@
   backdrop-filter: blur(18px) saturate(125%);
 }
 
+@media (min-width: 701px) and (min-height: 501px) {
+  .hub-header { background: rgba(6, 10, 15, 0.62); }
+}
+
 .hub-header__brand {
   flex: 0 0 auto;
   display: inline-flex;

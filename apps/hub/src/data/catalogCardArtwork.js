@@ -28,6 +28,10 @@ const originalCovers = {
 };
 
 export function catalogCardArtwork(map) {
+  // The approved BO2 Origins card leads with the illustrated Apocalypse artwork.
+  if (map.slug === 'origins' && map.game === 'Black Ops 2') {
+    return { src: map.layoutImage, alternate: map.coverImage, fit: 'cover', focus: 'center' };
+  }
   const src = originalCovers[map.slug] ?? map.coverImage;
   return { src, alternate: map.layoutImage === src ? null : map.layoutImage, fit: 'cover', focus: 'center' };
 }
