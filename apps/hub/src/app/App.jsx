@@ -11,7 +11,7 @@ import { rememberGuide } from './lastGuide';
 import RouteBoundary from '../../../../shared/ui/RouteBoundary';
 import AchievementToast from '../../../../shared/achievements/AchievementToast';
 import { backfillLegacyMainAchievements } from '../../../../shared/achievements/achievements';
-import { useTabSectionLanding } from '../../../../shared/guide/useHashLanding';
+import useHashLanding, { useTabSectionLanding } from '../../../../shared/guide/useHashLanding';
 
 // Keeps the head in step with the route: search engines that run JS and in-app link previews read these.
 function setHeadTag(tag, key, value, attribute = 'content') {
@@ -48,7 +48,7 @@ function RouteLoading({ onShow }) {
 }
 
 const catalogues = new Set(['/', '/search', '/allmaps', '/easter-eggs', '/side-easter-eggs']);
-const cardSelector = 'a.map-card, a[data-home-entry], a.home-card, a.home-resume, a.side-ee-card, a.side-runs__link, .zh-search__results a';
+const cardSelector = '.maps-eras a, a.map-card, a[data-home-entry], a.home-card, a.home-resume, a.side-ee-card, a.side-runs__link, .zh-search__results a';
 
 function GuideVisit() {
   const { pathname, search, hash } = useLocation();
@@ -67,6 +67,9 @@ function RootLayout() {
   const navigationType = useNavigationType();
   const returningCard = navigationType === 'POP' && catalogues.has(pathname)
     ? cardVisits.current.get(key) ?? window.history?.state?.zhReturningCard : null;
+
+  // On Back, restore the actual tile. A fresh Featured link lands after display fonts settle.
+  useHashLanding(pathname === '/' && !returningCard ? ['featured-routes-title'] : []);
 
   function rememberCard(event) {
     if (!catalogues.has(pathname) || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

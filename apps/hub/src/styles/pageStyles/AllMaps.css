@@ -11,34 +11,39 @@
 }
 
 .maps-hero {
-  width: min(980px, calc(100% - 2rem));
+  width: min(1240px, calc(100% - 2rem));
   margin: 0 auto;
-  padding: 3.75rem 0 2.25rem;
-  text-align: center;
+  display: grid;
+  align-items: end;
+  gap: 1rem 2rem;
+  padding: clamp(1.8rem, 4vw, 3.5rem) 0 1.25rem;
+  border-bottom: 1px solid #4a585a;
 }
-
-.maps-kicker {
-  color: var(--zh-accent);
-  font-size: 0.72rem;
-  font-weight: 900;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
 .maps-wrapper .page-title {
-  margin: 0.55rem 0 0;
-  font-size: clamp(2.75rem, 6vw, 4.8rem);
-  line-height: 0.98;
-  font-weight: 900;
-  letter-spacing: -0.055em;
+  margin: 0;
+  color: var(--hub-paper);
+  font: 900 clamp(2.8rem, 5.9vw, 5.25rem)/.92 var(--hub-display);
+  text-transform: uppercase;
+  letter-spacing: -.018em;
 }
-
-.maps-wrapper .page-subtitle {
-  max-width: 700px;
-  margin: 1rem auto 0;
-  color: var(--zh-muted);
-  font-size: 1rem;
-  line-height: 1.65;
+.maps-eras { display: flex; flex-wrap: wrap; column-gap: 1.2rem; margin-top: .5rem; }
+.maps-eras a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #a7d4e8;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.maps-eras a:hover { color: white; }
+.maps-hero .map-filter { margin: .75rem 0 0; }
+.maps-hero .map-filter__legend { margin-left: 0; }
+.maps-hero .map-filter__options { justify-content: flex-start; }
+.maps-hero .map-filter__option { border-radius: 4px; padding-inline: .65rem; }
+.maps-hero .map-filter__count { border-radius: 3px; }
+@media (min-width: 980px) {
+  .maps-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .quest-hero .map-filter { margin: 0; }
 }
 
 .maps-summary-pill {
@@ -61,11 +66,11 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.75rem;
-  margin: 1.7rem auto 0;
+  margin: 0;
   padding: 0.6rem 0.75rem 0.6rem 0.9rem;
   color: var(--zh-muted);
   border: 1px solid var(--zh-border);
-  border-radius: 14px;
+  border-radius: 5px;
   background: rgba(7, 19, 29, 0.78);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
   backdrop-filter: blur(14px);
@@ -112,7 +117,8 @@
 }
 
 .game-section {
-  margin-top: 2.7rem;
+  scroll-margin-top: calc(var(--hub-pin-height) + 1rem);
+  margin-top: 1.75rem;
 }
 
 .game-header {
@@ -131,9 +137,12 @@
 }
 
 .game-title {
-  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-family: var(--hub-display);
+  text-transform: uppercase;
+  margin: 0;
+  font-size: clamp(1.65rem, 2.45vw, 2.2rem);
   line-height: 1;
-  font-weight: 850;
+  font-weight: 900;
   letter-spacing: -0.025em;
 }
 

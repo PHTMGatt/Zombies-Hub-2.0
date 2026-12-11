@@ -1,12 +1,13 @@
 .side-ee-list-page {
-  width: min(1120px, calc(100% - 2rem));
+  width: min(1240px, calc(100% - 2rem));
   margin: 0 auto;
   padding: clamp(2.5rem, 6vw, 4.5rem) 0 4rem;
   box-sizing: border-box;
 }
 
 .side-ee-list-heading {
-  max-width: 760px;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #4a585a;
   margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
 }
 
@@ -21,9 +22,9 @@
 
 .side-ee-list-heading h1 {
   margin: 0;
-  color: #f3f7fb;
-  font-size: clamp(1.9rem, 4vw, 2.75rem);
-  line-height: 1.08;
+  color: var(--hub-paper);
+  font: 900 clamp(2.8rem, 5.9vw, 5.25rem)/.92 var(--hub-display);
+  text-transform: uppercase;
 }
 
 .side-ee-list-heading p {
@@ -55,7 +56,7 @@
   text-decoration: none;
   background: rgba(11, 24, 36, 0.82);
   border: 1px solid rgba(109, 194, 255, 0.16);
-  border-radius: 0.8rem;
+  border-radius: 5px;
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
   isolation: isolate;
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
@@ -130,9 +131,7 @@
 
 .side-ee-card__title {
   color: #f7fbff;
-  font-size: 1rem;
-  font-weight: 750;
-  line-height: 1.25;
+  font: 900 clamp(1.35rem, 2vw, 1.8rem)/1.05 var(--hub-display);
 }
 
 .side-ee-card__detail {
@@ -207,7 +206,7 @@
   }
 
   .side-ee-card__title {
-    font-size: 0.96rem;
+    font-size: 1.35rem;
   }
 }
 

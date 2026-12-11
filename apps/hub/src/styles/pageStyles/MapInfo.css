@@ -20,7 +20,15 @@
 .release-copy { min-width:0; align-self:center; padding:clamp(1.15rem, 3vw, 2.5rem); }
 .release-edition { display:flex; align-items:center; gap:.55rem; margin:0; font-size:.85rem; letter-spacing:.06em; font-weight:700; color:#d6bb90; }
 .release-edition span { border-left:1px solid #675c50; padding-left:.55rem; color:#bfbdba; font-variant-numeric:tabular-nums; }
-.release-copy h1 { display:flex; align-items:center; gap:.5rem; margin:.4rem 0 .1rem; font-size:clamp(2.1rem,4.3vw,3.5rem); line-height:1.03; letter-spacing:-.045em; }
+.release-copy h1 {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: .4rem 0 .1rem;
+  color: var(--hub-paper);
+  font: 900 clamp(2.4rem, 4.3vw, 3.8rem)/.98 var(--hub-display);
+  text-transform: uppercase;
+}
 .release-dlc { margin:.4rem 0 0; color:#b8cbd2; font-weight:600; }
 .release-description { margin:1rem 0 0; color:#e0e4e6; font-size:1rem; line-height:1.52; }
 .release-actions, .release-editions { display:flex; align-items:center; flex-wrap:wrap; gap:.25rem 1.15rem; }

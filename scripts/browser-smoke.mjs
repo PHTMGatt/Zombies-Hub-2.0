@@ -74,14 +74,13 @@ try {
       if (route === '/') {
         const cards = page.locator('.home-grid > a.home-card');
         const firstRow = await cards.evaluateAll(items => items.filter(item => item.offsetTop === items[0].offsetTop).length);
-        assert.equal(firstRow, { desktop: 3, landscape: 2, phone: 1 }[viewportName], 'Featured columns');
+        assert.equal(firstRow, { desktop: 2, landscape: 2, phone: 1 }[viewportName], 'Featured columns');
         if (viewportName === 'desktop') {
           const first = cards.first();
           await first.scrollIntoViewIfNeeded();
           const appearance = () => first.evaluate(card => {
             const style = getComputedStyle(card);
-            const box = card.getBoundingClientRect();
-            return [style.backgroundImage, style.backgroundSize, style.transform, box.width, box.height, card.innerText];
+            return [style.backgroundImage, style.backgroundSize, card.offsetWidth, card.offsetHeight, card.innerText];
           });
           const before = await appearance();
           await first.hover();
@@ -110,7 +109,7 @@ try {
     }
 
     await page.goto(`${base}/#featured-routes-title`, { waitUntil: 'networkidle' });
-    const derCard = page.getByRole('link', { name: 'Open guide Der Eisendrache' });
+    const derCard = page.getByRole('link', { name: 'Awakening Der Eisendrache' });
     await derCard.scrollIntoViewIfNeeded();
     const cardTop = await derCard.evaluate(card => card.getBoundingClientRect().top);
     await derCard.click();

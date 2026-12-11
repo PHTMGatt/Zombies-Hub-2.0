@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import useSearchQuery from '../../../../shared/search/useSearchQuery';
 import { MAP_ALIASES, MAP_NAMES, normalize, normalizeQuery } from '../../../../shared/search/searchIndex';
 import { IoSearchOutline } from 'react-icons/io5';
@@ -37,6 +37,9 @@ export default function AllMaps() {
   const searchedMaps = useMemo(() => searchMaps(query), [query]);
   const counts = useMemo(() => filterCounts('allmaps', searchedMaps), [searchedMaps]);
   const filteredMaps = useMemo(() => applyFilter('allmaps', show, searchedMaps), [searchedMaps, show]);
+  const editions = displayEditions(filteredMaps);
+  const groups = games.map(game => ({ game, releases: editions.filter(map => map.game === game) }))
+    .filter(group => group.releases.length);
   const catalogParams = new URLSearchParams();
   if (query) catalogParams.set('q', query);
   if (show !== DEFAULT_FILTER || new URLSearchParams(search).has(FILTER_PARAM)) catalogParams.set(FILTER_PARAM, show);
@@ -46,62 +49,63 @@ export default function AllMaps() {
   return (
     <div className="maps-wrapper">
       <header className="maps-hero">
-        <span className="maps-kicker">Map archive</span>
-        <h1 className="page-title">All Zombies Maps</h1>
-        <p className="page-subtitle">
-          Browse Black Ops 1–3 maps by game, DLC or Easter Egg coverage.
-        </p>
-
-        <div className="map-search">
-          <IoSearchOutline aria-hidden="true" />
-          <input
-            id="map-search-input"
-            aria-label="Search maps, games, or DLC"
-            type="search"
-            value={query}
-            onChange={event => setQuery(event.target.value)}
-            placeholder="Search maps, games, or DLC..."
-            autoComplete="off"
-          />
-          <span>{show === 'full-guides' ? guideInventoryLabel(filteredMaps) : filteredMaps.length + (filteredMaps.length === 1 ? ' release' : ' releases')}</span>
-          {query && (
-            <button
-              type="button"
-              className="map-search__clear"
-              aria-label="Clear search"
-              onClick={(event) => { event.preventDefault(); setQuery(''); document.getElementById('map-search-input')?.focus(); }}
-            >
-              ×
-            </button>
+        <div className="maps-intro">
+          <h1 className="page-title">All Zombies Maps</h1>
+          {groups.length > 1 && (
+            <nav className="maps-eras" aria-label="Jump to a game">
+              {groups.map(({ game }) => (
+                <Link key={game} to={{ pathname: '/allmaps', search, hash: '#' + eraId(game) }}>{game}</Link>
+              ))}
+            </nav>
           )}
         </div>
+        <div className="maps-controls">
+          <div className="map-search">
+            <IoSearchOutline aria-hidden="true" />
+            <input
+              id="map-search-input"
+              aria-label="Search maps, games, or DLC"
+              type="search"
+              value={query}
+              onChange={event => setQuery(event.target.value)}
+              placeholder="Search maps, games, or DLC..."
+              autoComplete="off"
+            />
+            <span>{show === 'full-guides' ? guideInventoryLabel(filteredMaps) : filteredMaps.length + (filteredMaps.length === 1 ? ' release' : ' releases')}</span>
+            {query && (
+              <button
+                type="button"
+                className="map-search__clear"
+                aria-label="Clear search"
+                onClick={(event) => { event.preventDefault(); setQuery(''); document.getElementById('map-search-input')?.focus(); }}
+              >
+                ×
+              </button>
+            )}
+          </div>
 
-        <MapFilter page="allmaps" value={show} onChange={setShow} counts={counts} />
+          <MapFilter page="allmaps" value={show} onChange={setShow} counts={counts} />
+        </div>
       </header>
 
       <div className="maps-content" aria-live="polite">
-        {games.map(game => {
-          const section = displayEditions(filteredMaps).filter(map => map.game === game);
-          if (!section.length) return null;
-
-          return (
-            <section className="game-section" id={eraId(game)} key={game}>
-              <div className="game-header">
-                <div>
-                  <span className="game-title">{game}</span>
-                  <span className="game-count">{section.length + (section.length === 1 ? ' release' : ' releases')}</span>
-                </div>
+        {groups.map(({ game, releases: section }) => (
+          <section className="game-section" id={eraId(game)} key={game}>
+            <div className="game-header">
+              <div>
+                <h2 className="game-title">{game}</h2>
+                <span className="game-count">{section.length + (section.length === 1 ? ' release' : ' releases')}</span>
               </div>
+            </div>
 
-              <div className="maps-grid allmaps-art-grid">
-                {section.map(map => (
-                  <MapCard artworkOnly catalogState={catalogState} key={`${map.game}-${map.slug}`} map={map}
-                    to={getDedicatedGuideRoute(map.slug, map.game) ?? undefined} />
-                ))}
-              </div>
-            </section>
-          );
-        })}
+            <div className="maps-grid allmaps-art-grid">
+              {section.map(map => (
+                <MapCard artworkOnly catalogState={catalogState} key={`${map.game}-${map.slug}`} map={map}
+                  to={getDedicatedGuideRoute(map.slug, map.game) ?? undefined} />
+              ))}
+            </div>
+          </section>
+        ))}
 
         {filteredMaps.length === 0 && (
           <div className="maps-empty-state">

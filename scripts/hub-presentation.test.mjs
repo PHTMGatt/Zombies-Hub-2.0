@@ -9,11 +9,11 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import postcss from 'postcss';
 import { createServer } from 'vite';
 
-// The six handpicked files and masthead are the originals from 6a2edd41.
+// Curated rest faces, including the new Alcatraz feature and five original illustrations.
 const featured = [
+  ['Mob of the Dead', '/maps/mob-of-the-dead', 'alcatraz-cerberus-cellblock.webp', '28f5f93375ec0c1e4a3c3c2c5fb08cc92748158b27a07347cbda8b9d5038b43b'],
   ['Origins', '/maps/origins', 'Origins.webp', '2990f5764a630d32ff9cd0327e82a2395cd0819756e0ebea4c2ba4031ca70fa6'],
   ['Revelations', '/maps/revelations', 'Rev.webp', 'bbb15d2954714fe5d080ff53f5fd554e8830559494ed28de796a8ba134b064d6'],
-  ['Mob of the Dead', '/maps/mob-of-the-dead', 'MOTD.webp', 'a8e7868a01eb4f4303c33767d1a48d0722be65bab1a9d0f9c65ca47b3875e587'],
   ['Der Eisendrache', '/maps/der-eisendrache', 'DE.webp', 'b18b45d9328c4025a7c884ca7c82108b9671f43f79dbf61ac27d2d43c1c0be6e'],
   ['Gorod Krovi', '/maps/gorod-krovi', 'GK.webp', '440e1958c994471a4a3ac621611d0a1d1299e6f0aed88a1a22767ca21731e7f5'],
   ['Side Easter Eggs', '/side-easter-eggs', 'SideEE.webp', '850cf9101e18720c7d0bee8e8695e5dfba314496b30824cdce339b920aa8eda8'],
@@ -46,8 +46,11 @@ const links = (html) => [...html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map(([lin
 const hubFile = path => new URL('../apps/hub/src/' + path, import.meta.url);
 
 function checkArt(markup, name, digest) {
-  assert.ok(markup.includes('/Featured/' + name + ')'), `Rendered art should be ${name}`);
-  const bytes = readFileSync(hubFile('assets/images/Featured/' + name));
+  const directory = name === 'alcatraz-cerberus-cellblock.webp'
+    ? 'maps/mob-of-the-dead/src/assets/images/'
+    : 'apps/hub/src/assets/images/Featured/';
+  assert.ok(markup.includes('/' + directory + name + ')'), `Rendered art should be ${name}`);
+  const bytes = readFileSync(new URL('../' + directory + name, import.meta.url));
   assert.equal(createHash('sha256').update(bytes).digest('hex'), digest, name + ' was replaced');
 }
 
@@ -65,7 +68,7 @@ test('Home keeps search, the original hero, Featured and quick access in that or
   assert.deepEqual(links(hero).map(link => link.match(/href="([^"]+)"/)[1]), ['/allmaps', '/easter-eggs']);
 });
 
-test('Featured destinations use their original full-bleed art in owner-selected order', () => {
+test('Featured leads with Alcatraz and routes each illustration to its guide', () => {
   const cards = links(home).filter(link => /class="home-card"/.test(link));
   assert.equal(cards.length, featured.length);
   featured.forEach(([name, href, image, digest], index) => {
@@ -100,7 +103,7 @@ test('Featured keeps its responsive grid and lifts the whole card on fine-pointe
   });
   assert.ok(hoverRules.includes('z-index') && hoverRules.includes('transform'));
   assert.deepEqual(layouts, [
-    ['default', 'repeat(3, minmax(0, 1fr))'],
+    ['default', 'repeat(12, minmax(0, 1fr))'],
     ['(max-width: 900px)', 'repeat(2, minmax(0, 1fr))'],
     ['(max-width: 640px)', '1fr'],
   ]);

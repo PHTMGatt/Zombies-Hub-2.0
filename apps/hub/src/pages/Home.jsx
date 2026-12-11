@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { IoArrowForward, IoMapOutline, IoSparklesOutline } from 'react-icons/io5';
+import { IoArrowForward, IoMapOutline } from 'react-icons/io5';
 import featuredMaps from '../data/featuredMaps';
 import mapData, { catalogGames } from '../data/mapData';
 import { useLastGuide } from '../app/lastGuide';
@@ -25,13 +25,12 @@ export default function Home() {
           className="home-hero-panel"
           style={{ '--home-hero-image': `url(${allMapsEntry?.image})` }}
         >
-          <div className="home-hero-overlay" />
+          <div className="home-hero-overlay" aria-hidden="true" />
           <div className="home-hero-copy">
-            <span className="home-kicker">Zombies Hub 2.0</span>
+            <span className="home-kicker">Call of Duty Zombies</span>
             <h1 className="home-title">Every map. Every hunt. One hub.</h1>
             <p className="home-subtitle">
-              A unified Call of Duty Zombies companion for map guides, Easter eggs,
-              side quests, and the details you actually need mid-run.
+              Main quests, side eggs and puzzle references.
             </p>
 
             <div className="home-actions">
@@ -41,7 +40,6 @@ export default function Home() {
                 <IoArrowForward aria-hidden="true" />
               </Link>
               <Link to="/easter-eggs" className="home-cta home-cta-secondary" data-home-entry="hero-eggs">
-                <IoSparklesOutline aria-hidden="true" />
                 Main Easter eggs
               </Link>
             </div>
@@ -70,12 +68,12 @@ export default function Home() {
               <h2 id="featured-routes-title">Pick your next run.</h2>
             </div>
             <Link to="/allmaps" className="home-text-link" data-home-entry="featured-catalog">
-              Full map index <IoArrowForward aria-hidden="true" />
+              All maps <IoArrowForward aria-hidden="true" />
             </Link>
           </div>
 
           <div className="home-grid">
-            {featuredRoutes.map(({ name, route, image }) => (
+            {featuredRoutes.map(({ name, route, image, context }) => (
               <Link
                 key={name}
                 to={route}
@@ -84,7 +82,7 @@ export default function Home() {
               >
                 <div className="home-card-overlay" />
                 <div className="home-card-content">
-                  <span>Open guide</span>
+                  <span>{context}</span>
                   <h3>{name}</h3>
                   <IoArrowForward aria-hidden="true" />
                 </div>
