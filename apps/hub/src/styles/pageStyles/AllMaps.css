@@ -151,6 +151,10 @@
   gap: 1rem;
 }
 
+.maps-grid.allmaps-art-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+}
+
 /* The original catalog framed the whole illustration over a blurred copy, with the title on the art. */
 .allmaps-art-grid .map-card {
   display: block;
@@ -282,6 +286,8 @@
 }
 
 @media (max-width: 560px) {
+  .allmaps-art-grid .map-card:not([data-nameplate]) .map-card__picture { aspect-ratio: 16 / 9; }
+
   .maps-hero,
   .maps-content {
     width: min(100% - 1rem, 1240px);

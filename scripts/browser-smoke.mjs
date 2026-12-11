@@ -146,7 +146,7 @@ try {
         backdrop.backgroundImage === sharp.backgroundImage, backdrop.filter.includes('blur('),
         card.querySelector('.map-card__release .map-dlc').textContent.length > 0];
     });
-    assert.deepEqual(catalogPresentation, [{ desktop: 5, landscape: 3, phone: 1 }[viewportName],
+    assert.deepEqual(catalogPresentation, [{ desktop: 4, landscape: 2, phone: 1 }[viewportName],
       'contain', true, true, true], 'catalog columns and full-art framing');
     const brokenArt = await page.evaluate(async (urls) => (await Promise.all(urls.map((url) => new Promise((done) => {
       const image = new Image();

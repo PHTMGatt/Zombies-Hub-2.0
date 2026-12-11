@@ -142,6 +142,7 @@ test('All Maps fills compact responsive cards with map artwork', () => {
   assert.equal(styles.get('.map-card__art-title / text-align'), 'left');
   assert.deepEqual(columns, [
     ['default', 'repeat(auto-fill, minmax(min(100%, 14rem), 1fr))'],
+    ['default', 'repeat(auto-fill, minmax(min(100%, 18rem), 1fr))'],
     ['(max-width: 1100px)', 'repeat(3, minmax(0, 1fr))'],
     ['(max-width: 800px)', 'repeat(2, minmax(0, 1fr))'],
     ['(max-width: 560px)', '1fr'],
