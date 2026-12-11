@@ -165,8 +165,21 @@
   border: 1px solid #455253;
   border-radius: 4px;
   background-color: #11191c;
-  background-position: center;
-  background-size: cover;
+}
+
+.home-card::before, .home-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.home-card::before {
+  z-index: -3;
+  background: var(--card-art) center / cover;
+  filter: blur(12px) brightness(.45);
+}
+.home-card::after {
+  z-index: -2;
+  background: var(--card-art) center top / contain no-repeat;
 }
 
 .home-card-overlay {

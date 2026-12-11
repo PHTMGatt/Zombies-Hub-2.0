@@ -9,14 +9,14 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import postcss from 'postcss';
 import { createServer } from 'vite';
 
-// Curated rest faces, including the new Alcatraz feature and five original illustrations.
+// Pin the selected clean covers, including the distinct Featured compositions.
 const featured = [
-  ['Origins', '/maps/origins', 'Origins.webp', '2990f5764a630d32ff9cd0327e82a2395cd0819756e0ebea4c2ba4031ca70fa6'],
-  ['Revelations', '/maps/revelations', 'Rev.webp', 'bbb15d2954714fe5d080ff53f5fd554e8830559494ed28de796a8ba134b064d6'],
-  ['Mob of the Dead', '/maps/mob-of-the-dead', 'Mob-Alcatraz-island.webp', '0d886d8e89864929522b0a81fad7e6cd81d02323c5f19134e55e1a751da7eb5a'],
-  ['Der Eisendrache', '/maps/der-eisendrache', 'DE.webp', 'b18b45d9328c4025a7c884ca7c82108b9671f43f79dbf61ac27d2d43c1c0be6e'],
-  ['Gorod Krovi', '/maps/gorod-krovi', 'GK.webp', '440e1958c994471a4a3ac621611d0a1d1299e6f0aed88a1a22767ca21731e7f5'],
-  ['Side Easter Eggs', '/side-easter-eggs', 'SideEE-clocktower-plunger.webp', '72777854d79bc454f4fd3f9158e9a58080d60a48a9270c1a568153a1b0337ff2'],
+  ['Origins', '/maps/origins', 'Catalog/clean/BO3/origins.webp', 'cda1de17c5c2864c33332fc1d01e9595bb0ac15d32cca5cde9cebab3d589543a'],
+  ['Revelations', '/maps/revelations', 'Featured/remastered/revelations.webp', '3602392cbe07f4905e52aa5fd74eb27b83f1f546a2202c4e1156210243e35ad2'],
+  ['Mob of the Dead', '/maps/mob-of-the-dead', 'Featured/remastered/alcatraz-island.webp', '53738ac6b0d1f26c2000ecb11606b130a4e1dc6be1ccdd90ecd0b27b293cef8c'],
+  ['Der Eisendrache', '/maps/der-eisendrache', 'Catalog/clean/BO3/der-eisendrache.webp', '9b8cf4bbca50e64fe9269bba9c18609347ffc638f334d989e2b01e9704abddfd'],
+  ['Gorod Krovi', '/maps/gorod-krovi', 'Catalog/clean/BO3/gorod-krovi.webp', 'a7e23c336511e40659e010559aa1fdb249eca3e3ce6bd889694a7714f5c84238'],
+  ['Side Easter Eggs', '/side-easter-eggs', 'Featured/remastered/frozen-clocktower.webp', '2f5eaa0e363ffdbb5e4bd6183bfc1fbf7e6ccad5ed6213957fc7e23fa464e01f'],
 ];
 // Load the router and its consumers in one SSR graph so their contexts match.
 const cacheDir = mkdtempSync(join(tmpdir(), 'hub-presentation-'));
@@ -46,7 +46,7 @@ const links = (html) => [...html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map(([lin
 const hubFile = path => new URL('../apps/hub/src/' + path, import.meta.url);
 
 function checkArt(markup, name, digest) {
-  const directory = 'apps/hub/src/assets/images/Featured/';
+  const directory = 'apps/hub/src/assets/images/';
   assert.ok(markup.includes('/' + directory + name + ')'), `Rendered art should be ${name}`);
   const bytes = readFileSync(new URL('../' + directory + name, import.meta.url));
   assert.equal(createHash('sha256').update(bytes).digest('hex'), digest, name + ' was replaced');
@@ -62,7 +62,7 @@ test('Home keeps search, the original hero, Featured and quick access in that or
   assert.doesNotMatch(home, /<h[1-6][^>]*>\s*Main quests\s*<\/h[1-6]>|class="home-quests"/i);
   const hero = home.match(/<section\b[^>]*class="home-hero-panel"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(hero, 'Hero section is missing');
-  checkArt(hero, 'AllMaps.webp', 'c2b1b21036c1d4472d936f8a5b9fdc2f7767e3b363dee7a9c81bbbbfcafb9406');
+  checkArt(hero, 'Featured/remastered/all-maps.webp', 'da6e4dc2560696f3b386acf497caaa3df54d0012619aae0d7bc38cd3dab4bb22');
   assert.deepEqual(links(hero).map(link => link.match(/href="([^"]+)"/)[1]), ['/allmaps', '/easter-eggs']);
 });
 
@@ -87,7 +87,7 @@ test('Featured keeps its responsive grid and lifts the whole card on fine-pointe
     if (rule.selectors.includes('.home-grid')) {
       rule.walkDecls('grid-template-columns', d => layouts.push([rule.parent.params ?? 'default', d.value]));
     }
-    if (rule.selectors.includes('.home-card')) rule.walkDecls(d => art.set(d.prop, d.value));
+    if (rule.selectors.includes('.home-card::after')) rule.walkDecls(d => art.set(d.prop, d.value));
     if (rule.selectors.some(selector => selector.includes('.home-card') && selector.includes(':hover'))) {
       assert.deepEqual(rule.selectors, ['.home-card:hover']);
       assert.match(rule.parent.params, /hover: hover/);
@@ -105,8 +105,7 @@ test('Featured keeps its responsive grid and lifts the whole card on fine-pointe
     ['(max-width: 900px)', 'repeat(2, minmax(0, 1fr))'],
     ['(max-width: 640px)', '1fr'],
   ]);
-  assert.equal(art.get('background-size'), 'cover');
-  assert.equal(art.get('background-position'), 'center');
+  assert.match(art.get('background'), /var\(--card-art\).*contain no-repeat/);
 });
 
 test('All Maps identifies the edition once and keeps DLC details beneath the illustration', () => {
@@ -119,7 +118,6 @@ test('All Maps identifies the edition once and keeps DLC details beneath the ill
     assert.match(card, /aria-label="[^"]+Black Ops/);
     assert.doesNotMatch(card, /class="map-game-chip"/);
     assert.match(card, /class="map-dlc"[^>]*>[^<]+</);
-
   }
 });
 
@@ -151,10 +149,9 @@ test('All Maps fills compact responsive cards with map artwork', () => {
   ]);
 });
 
-test('Der retains the full map-select JPG, including its original nameplate', () => {
+test('Der uses the clean castle with one live map-select nameplate', () => {
   const der = links(catalog).find(link => link.includes('data-map="der-eisendrache"'));
-  assert.match(der, /data-nameplate="true"/);
-  assert.match(der, /map-select\/der-eisendrache\.jpg/);
-  const image = readFileSync(hubFile('assets/images/Catalog/map-select/der-eisendrache.jpg'));
-  assert.equal(createHash('sha256').update(image).digest('hex'), 'a2707ccba7c22b3e0f04dd506a2fa3accc6ff5ebff5c098fc4de9fe170894d9f');
+  assert.match(der, /Catalog\/clean\/BO3\/der-eisendrache\.webp/);
+  assert.equal(der.match(/class="map-card__art-title"/g)?.length, 1);
+  assert.doesNotMatch(der, /Catalog\/map-select\//);
 });

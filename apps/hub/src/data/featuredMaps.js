@@ -1,10 +1,10 @@
-import AllMapsImg        from '../assets/images/Featured/AllMaps.webp';
-import OriginsImg        from '../assets/images/Featured/Origins.webp';
-import RevelationsImg    from '../assets/images/Featured/Rev.webp';
-import MobOfTheDeadImg   from '../assets/images/Featured/Mob-Alcatraz-island.webp';
-import DerEisendracheImg from '../assets/images/Featured/DE.webp';
-import GorodKroviImg     from '../assets/images/Featured/GK.webp';
-import SideEEImg         from '../assets/images/Featured/SideEE-clocktower-plunger.webp';
+import AllMapsImg        from '../assets/images/Featured/remastered/all-maps.webp';
+import OriginsImg        from '../assets/images/Catalog/clean/BO3/origins.webp';
+import RevelationsImg    from '../assets/images/Featured/remastered/revelations.webp';
+import MobOfTheDeadImg   from '../assets/images/Featured/remastered/alcatraz-island.webp';
+import DerEisendracheImg from '../assets/images/Catalog/clean/BO3/der-eisendrache.webp';
+import GorodKroviImg     from '../assets/images/Catalog/clean/BO3/gorod-krovi.webp';
+import SideEEImg         from '../assets/images/Featured/remastered/frozen-clocktower.webp';
 import { getDedicatedGuideRoute } from './dedicatedGuides';
 
 const featuredMaps = [

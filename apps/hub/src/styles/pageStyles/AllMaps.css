@@ -300,8 +300,6 @@
 }
 
 @media (max-width: 560px) {
-  .allmaps-art-grid .map-card:not([data-nameplate]) .map-card__picture { aspect-ratio: 16 / 9; }
-
   .maps-hero,
   .maps-content {
     width: min(100% - 1rem, 1240px);

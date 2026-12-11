@@ -78,7 +78,7 @@ export default function Home() {
                 key={name}
                 to={route}
                 className="home-card" data-home-entry="featured"
-                style={{ backgroundImage: `url(${image})` }}
+                style={{ '--card-art': `url(${image})` }}
               >
                 <div className="home-card-overlay" />
                 <div className="home-card-content">

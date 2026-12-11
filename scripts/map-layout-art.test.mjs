@@ -42,36 +42,43 @@ test('catalog cards pair a map-select image with the loading screen for the chos
   assert.notEqual(catalogCardArtwork(original).src, catalogCardArtwork(chronicles).src);
   assert.notEqual(catalogCardArtwork(original).alternate, catalogCardArtwork(chronicles).alternate);
   const giant = catalogCardArtwork(find('the-giant', 'Black Ops 3'));
-  assert.match(giant.src, /approved\/The_Giant\.webp$/);
+  assert.match(giant.src, /clean\/BO3\/the-giant\.webp$/);
   assert.match(giant.alternate, /BO3\/The_Giant\.webp$/);
   for (const game of ['Black Ops 1', 'Black Ops 3']) {
     const ascension = find('ascension', game);
-    assert.match(catalogCardArtwork(ascension).src, /original\/Ascension\.webp$/);
+    assert.match(catalogCardArtwork(ascension).src, /clean\/BO1\/ascension\.webp$/);
     assert.equal(catalogCardArtwork(ascension).alternate, ascension.layoutImage);
   }
 });
 
-test('the side shelf preserves the Mob searchlight and Kino comic', async () => {
+test('the side shelf uses the clean cover for each map and edition', async () => {
   const [{ default: shelf }] = await loadModules(['apps/hub/src/data/sideShelfArtwork.js']);
-  assert.match(shelf.mob.src, /\/Featured\/MOTD-side\.webp$/);
-  assert.equal(shelf.mob.focus, 'center 45%');
-  assert.match(shelf.kino.src, /\/BO1\/Kino_Der_Toten\.webp$/);
+  const entries = { kino: 'kino-der-toten', gk: 'gorod-krovi', de: 'der-eisendrache', soe: 'shadows-of-evil',
+    mob: 'mob-of-the-dead', zns: 'zetsubou-no-shima', rev: 'revelations', 'origins-speedrun': 'origins' };
+  const editions = { kino: 'Black Ops 1', mob: 'Black Ops 2' };
+  for (const [key, slug] of Object.entries(entries)) {
+    const game = editions[key] ?? 'Black Ops 3';
+    assert.equal(shelf[key], catalogCardArtwork(find(slug, game)).src);
+  }
 });
 
-test('the catalog keeps its approved locations while the guide art remains independent', async () => {
+test('all 21 clean map covers are used on the corresponding releases independently of guide imagery', async () => {
   const [{ mapArtwork }] = await loadModules(['apps/hub/src/data/mapArtwork.js']);
-  for (const [game, slug, ending] of [
-    ['Black Ops 1', 'call-of-the-dead', '/Catalog/approved/Call_Of_The_Dead.webp'],
-    ['Black Ops 2', 'buried', '/Catalog/approved/Buried.webp'],
-    ['Black Ops 3', 'the-giant', '/Catalog/approved/The_Giant.webp'],
-    ['Black Ops 3', 'der-eisendrache', '/Maps/Der_Eisendrache.webp'],
-    ['Black Ops 3', 'shadows-of-evil', '/Maps/Shadows_Of_Evil.webp'],
-    ['Black Ops 3', 'revelations', '/Maps/Revelations.webp'],
-  ]) {
-    const map = find(slug, game);
-    const art = catalogCardArtwork(map);
-    assert.ok(art.src.endsWith(ending), game + ' ' + slug);
-    assert.equal(art.alternate, map.layoutImage);
-    assert.notEqual(art.src, mapArtwork(map).src);
+  const releases = {
+    'Black Ops 1': ['nacht-der-untoten', 'verrückt', 'shi-no-numa', 'kino-der-toten', 'five', 'ascension', 'call-of-the-dead', 'shangri-la', 'moon'],
+    'Black Ops 2': ['tranzit', 'nuketown-zombies', 'die-rise', 'mob-of-the-dead', 'buried'],
+    'Black Ops 3': ['origins', 'shadows-of-evil', 'the-giant', 'der-eisendrache', 'zetsubou-no-shima', 'gorod-krovi', 'revelations'],
+  };
+  const used = new Set();
+  for (const [game, slugs] of Object.entries(releases)) {
+    for (const slug of slugs) {
+      const map = find(slug, game);
+      const art = catalogCardArtwork(map);
+      assert.ok(decodeURI(art.src).endsWith(`/Catalog/clean/${FOLDER[game]}/${slug}.webp`), game + ' ' + slug);
+      assert.equal(art.alternate, map.layoutImage);
+      assert.notEqual(art.src, mapArtwork(map).src);
+      used.add(art.src);
+    }
   }
+  assert.equal(used.size, 21);
 });

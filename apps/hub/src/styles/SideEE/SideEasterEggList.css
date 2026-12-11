@@ -90,7 +90,15 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.side-ee-card[href="/side-easter-eggs/mob"] .side-ee-card__art { scale: 1.2; }
+.side-ee-card[href="/side-easter-eggs/mob"] .side-ee-card__art { object-fit: cover; object-position: center 45%; scale: 1.2; }
+
+.side-ee-card__media::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  background: var(--card-art) center / cover;
+  filter: blur(12px) brightness(.45);
+}
 
 .side-ee-card__media::after {
   content: '';
@@ -101,16 +109,13 @@
 }
 
 .side-ee-card__art {
+  position: relative;
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 0.45s ease, filter 0.3s ease;
   filter: saturate(0.95);
-}
-
-.side-ee-card[href$="/kino"] .side-ee-card__art {
-  filter: brightness(1.22);
 }
 
 .side-ee-card:hover .side-ee-card__art,

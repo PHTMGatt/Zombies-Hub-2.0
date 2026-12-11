@@ -25,16 +25,13 @@
 .map-card .bg-main, .map-card__alternate {
   position: absolute;
   inset: 0;
-  background: center / cover no-repeat;
+  background: center / contain no-repeat;
 }
 .map-card:not(.map-card--art) .map-card__picture::before {
   content: ''; position: absolute; inset: -12px; background: var(--cover) center / cover;
   filter: blur(12px) brightness(.34);
 }
-.map-card__alternate { background-color: #101418; background-size: cover; }
-.map-card[data-game="Black Ops 1"]:is([data-map="kino-der-toten"], [data-map="five"]) .bg-main {
-  filter: brightness(1.22);
-}
+.map-card__alternate { background-color: #101418; }
 .map-card__alternate {
   opacity: 0;
   transition: opacity .25s ease-out;
@@ -152,10 +149,4 @@
   .preview-card .map-info h2 { font-size: 1.04rem; }
   .preview-card .map-dlc { font-size: .75rem; }
   .preview-card .map-card__arrow { display: none; }
-}
-
-.preview-card[data-nameplate] .map-card__picture { aspect-ratio: 2.36 / 1; }
-.preview-card[data-nameplate] .map-card__alternate,
-.preview-card[data-map="mob-of-the-dead"] .map-card__alternate {
-  background-size: contain;
 }

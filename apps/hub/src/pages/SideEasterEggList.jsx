@@ -16,7 +16,7 @@ const MAPS = [
   { key: 'mob', label: 'Mob of the Dead', count: 10 },
   { key: 'zns', label: 'Zetsubou No Shima', count: 8 },
   { key: 'rev', label: 'Revelations', count: 7 },
-].map((entry) => ({ ...entry, cover: sideEEArtwork[entry.key].src, focus: sideEEArtwork[entry.key].focus }));
+].map((entry) => ({ ...entry, cover: sideEEArtwork[entry.key] }));
 
 export default function SideEasterEggList() {
   const { unlocked } = useSpeedrunUnlock();
@@ -28,13 +28,13 @@ export default function SideEasterEggList() {
       </header>
 
       <section className="side-ee-grid">
-        {MAPS.map(({ key, label, count, focus, cover, to }) => (
+        {MAPS.map(({ key, label, count, cover, to }) => (
           <Link
             key={key}
             to={key === 'origins-speedrun' && !unlocked ? SWITCHES_PATH : to ?? `/side-easter-eggs/${key}`}
             className="side-ee-card"
           >
-            <div className="side-ee-card__media">
+            <div className="side-ee-card__media" style={{ '--card-art': `url(${cover})` }}>
               <img
                 className="side-ee-card__art"
                 src={cover}
@@ -42,7 +42,6 @@ export default function SideEasterEggList() {
                 width="1280"
                 height="720"
                 decoding="async"
-                style={{ objectPosition: focus }}
               />
             </div>
             <div className="side-ee-card__body">

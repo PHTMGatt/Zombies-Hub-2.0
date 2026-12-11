@@ -2,7 +2,7 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { IoArrowForward } from 'react-icons/io5';
 import { mainEggStatus } from '../data/guideStatus';
-import { catalogCardArtwork, mapSelectCover } from '../data/catalogCardArtwork';
+import { catalogCardArtwork } from '../data/catalogCardArtwork';
 import '../styles/compStyles/MapCard.css';
 
 function OriginalStamp() {
@@ -32,14 +32,11 @@ export default function MapCard({ map, isPreview = true, disableLink = false, to
   const [preview, setPreview] = useState(null);
   const [decoded, setDecoded] = useState(null);
   const isOriginal = map.slug === 'origins' && map.game === 'Black Ops 2';
-  const { src: catalogCover, alternate, focus, fit } = catalogCardArtwork(map);
-  const originalFace = mapSelectCover(map);
-  const src = originalFace || catalogCover;
+  const { src, alternate } = catalogCardArtwork(map);
   const game = map.videoEditions ? map.videoEditions.map(edition => edition.game.replace('Black Ops ', '')).join(' / ') : null;
   const gameLabel = game ? 'Black Ops ' + game : map.game;
   const dlcLabel = game ? map.dlc + ' · Chronicles' : map.dlc;
   const imageStyle = near && src ? { backgroundImage: `url(${src})` } : undefined;
-  const coverStyle = artworkOnly || !imageStyle ? imageStyle : { ...imageStyle, backgroundPosition: focus, backgroundSize: fit };
   const scenePreview = map.slug !== 'origins' && alternate;
   const activeArt = preview === 'dlc' ? map.hoverImage : preview === 'scene' && scenePreview;
   const dlcText = <p id={dlcId} className="map-dlc" data-pack-art={map.hoverImage ? true : undefined}
@@ -65,16 +62,16 @@ export default function MapCard({ map, isPreview = true, disableLink = false, to
   const link = disableLink ? {} : { to: target, state: to ? undefined : catalogState, 'aria-label': [map.name, gameLabel, isOriginal && 'Original guide', detail].filter(Boolean).join(' — ') };
   return (
     <Wrapper {...link} ref={cardRef} className={`map-card ${artworkOnly ? 'map-card--art' : isPreview ? 'preview-card' : 'lore-card'}`}
-      aria-describedby={dlcId} data-map={map.slug} data-game={map.game} data-nameplate={originalFace ? true : undefined}
+      aria-describedby={dlcId} data-map={map.slug} data-game={map.game}
       onPointerEnter={event => setPreview(event.pointerType === 'touch' ? null : 'scene')}
       onPointerLeave={() => setPreview(null)}
       onFocus={event => { if (event.target.matches(':focus-visible')) setPreview(map.hoverImage ? 'dlc' : 'scene'); }} onBlur={() => setPreview(null)}>
       <div className="map-card__picture" aria-hidden="true" style={near && src ? { '--cover': `url(${src})` } : undefined}>
         {artworkOnly && <div className="map-card__art-backdrop" style={backdropStyle} />}
-        <div className="bg-main" hidden={artworkOnly && showingAlternate} style={coverStyle} />
+        <div className="bg-main" hidden={artworkOnly && showingAlternate} style={imageStyle} />
         <div className={`map-card__alternate${showingAlternate ? ' is-visible' : ''}`}
           style={decoded ? { backgroundImage: `url(${decoded})` } : undefined} />
-        {artworkOnly && !originalFace && !showingAlternate && <div className="map-card__art-title"><span>{map.name}</span></div>}
+        {artworkOnly && !showingAlternate && <div className="map-card__art-title"><span>{map.name}</span></div>}
       </div>
       {artworkOnly ? <div className="map-card__release">
         <h2 className="map-card__accessible-name">{map.name}</h2>
