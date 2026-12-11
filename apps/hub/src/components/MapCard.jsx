@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { IoArrowForward } from 'react-icons/io5';
 import { mainEggStatus } from '../data/guideStatus';
-import { catalogCardArtwork } from '../data/catalogCardArtwork';
+import { catalogCardArtwork, mapSelectCover } from '../data/catalogCardArtwork';
 import '../styles/compStyles/MapCard.css';
 
 function OriginalStamp() {
@@ -31,13 +31,15 @@ export default function MapCard({ map, isPreview = true, disableLink = false, to
   const [hover, setHover] = useState(false);
   const [decoded, setDecoded] = useState(null);
   const isOriginal = map.slug === 'origins' && map.game === 'Black Ops 2';
-  const { src, alternate, focus, fit } = catalogCardArtwork(map);
+  const { src: catalogCover, alternate, focus, fit } = catalogCardArtwork(map);
+  const originalFace = mapSelectCover(map);
+  const src = originalFace || catalogCover;
   const game = map.videoEditions ? map.videoEditions.map(edition => edition.game.replace('Black Ops ', '')).join(' / ') : null;
   const gameLabel = game ? 'Black Ops ' + game : map.game;
   const dlcLabel = game ? map.dlc + ' · Chronicles' : map.dlc;
   const imageStyle = near && src ? { backgroundImage: `url(${src})` } : undefined;
   const coverStyle = artworkOnly || !imageStyle ? imageStyle : { ...imageStyle, backgroundPosition: focus, backgroundSize: fit };
-  const activeArt = hover && alternate;
+  const activeArt = hover && map.slug !== 'origins' && alternate;
   useEffect(() => {
     if (!activeArt) return;
     let current = true;
@@ -56,17 +58,17 @@ export default function MapCard({ map, isPreview = true, disableLink = false, to
   const link = disableLink ? {} : { to: target, state: to ? undefined : catalogState, 'aria-label': [map.name, gameLabel, isOriginal && 'Original guide', detail].filter(Boolean).join(' — ') };
   return (
     <Wrapper {...link} ref={cardRef} className={`map-card ${artworkOnly ? 'map-card--art' : isPreview ? 'preview-card' : 'lore-card'}`}
-      data-map={map.slug} data-game={map.game}
+      data-map={map.slug} data-game={map.game} data-nameplate={originalFace ? true : undefined}
       onPointerEnter={event => setHover(event.pointerType !== 'touch')}
       onPointerLeave={() => setHover(false)}
       onFocus={event => setHover(event.target.matches(':focus-visible'))} onBlur={() => setHover(false)}>
       <div className="map-card__picture" aria-hidden="true" style={near && src ? { '--cover': `url(${src})` } : undefined}>
         {artworkOnly && <div className="map-card__art-backdrop" style={backdropStyle} />}
-        <div className="bg-main" hidden={artworkOnly && showingAlternate} style={coverStyle} />
+        <div className="bg-main" hidden={artworkOnly && !originalFace && showingAlternate} style={coverStyle} />
         <div className={`map-card__alternate${showingAlternate ? ' is-visible' : ''}`}
           style={decoded ? { backgroundImage: `url(${decoded})` } : undefined} />
       </div>
-      {artworkOnly ? <h2 className="map-card__art-title">{map.name}{editionLabel && <small>{editionLabel}</small>}</h2> : <>
+      {artworkOnly ? <h2 className="map-card__art-title"><span>{map.name}</span>{editionLabel && <small>{editionLabel}</small>}</h2> : <>
         <div className="map-card__meta" aria-hidden="true">
           <span className="map-game-chip">{gameLabel}</span>
           {detail && <span className={`map-ee-chip map-ee-chip--${badgeKind ?? status?.kind}`}>{isOriginal && detail === '✓ Complete' ? 'Full guide ✓' : detail}</span>}

@@ -137,11 +137,19 @@ test('All Maps fills compact responsive cards with map artwork', () => {
   });
   assert.equal(styles.get('.allmaps-art-grid .map-card .bg-main / background-size'), 'contain');
   assert.match(styles.get('.map-card__art-backdrop / filter') ?? '', /blur\([1-9]/);
-  assert.equal(styles.get('.map-card__art-title / text-align'), 'center');
+  assert.equal(styles.get('.map-card__art-title / text-align'), 'left');
   assert.deepEqual(columns, [
     ['default', 'repeat(auto-fill, minmax(min(100%, 14rem), 1fr))'],
     ['(max-width: 1100px)', 'repeat(3, minmax(0, 1fr))'],
     ['(max-width: 800px)', 'repeat(2, minmax(0, 1fr))'],
     ['(max-width: 560px)', '1fr'],
   ]);
+});
+
+test('Der retains the full map-select JPG, including its original nameplate', () => {
+  const der = links(catalog).find(link => link.includes('data-map="der-eisendrache"'));
+  assert.match(der, /data-nameplate="true"/);
+  assert.match(der, /map-select\/der-eisendrache\.jpg/);
+  const image = readFileSync(hubFile('assets/images/Catalog/map-select/der-eisendrache.jpg'));
+  assert.equal(createHash('sha256').update(image).digest('hex'), 'a2707ccba7c22b3e0f04dd506a2fa3accc6ff5ebff5c098fc4de9fe170894d9f');
 });

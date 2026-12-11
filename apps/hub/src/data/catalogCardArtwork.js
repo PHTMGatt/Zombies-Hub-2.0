@@ -35,3 +35,11 @@ export function catalogCardArtwork(map) {
   const src = originalCovers[map.slug] ?? map.coverImage;
   return { src, alternate: map.layoutImage === src ? null : map.layoutImage, fit: 'cover', focus: 'center' };
 }
+
+// These original map-select images include their own illustrated title strip.
+const nameplates = import.meta.glob('../assets/images/Catalog/map-select/*.jpg', { eager: true, import: 'default' });
+
+export function mapSelectCover(map) {
+  if (map.slug === 'origins' && map.game === 'Black Ops 2') return null;
+  return nameplates[`../assets/images/Catalog/map-select/${map.slug}.jpg`] ?? null;
+}
