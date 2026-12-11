@@ -91,8 +91,12 @@
   transition: color 0.18s ease;
 }
 
-.map-info .map-dlc:hover {
-  color: var(--zh-accent);
+@media (hover: hover) {
+  .map-card .map-dlc[data-pack-art]:hover {
+    color: var(--zh-accent);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
 }
 
 .map-card__arrow {

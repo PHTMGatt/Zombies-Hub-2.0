@@ -108,15 +108,16 @@ test('Featured keeps its responsive grid and lifts the whole card on fine-pointe
   assert.equal(art.get('background-position'), 'center');
 });
 
-test('All Maps keeps the illustration above the game and DLC details', () => {
+test('All Maps identifies the edition once and keeps DLC details beneath the illustration', () => {
   const cards = links(catalog).filter(link => /class="map-card\b/.test(link));
   assert.ok(cards.length > 0);
   for (const card of cards) {
     assert.match(card, /class="map-card__art-backdrop"/);
     assert.match(card, /class="bg-main"/);
     assert.match(card, /class="map-card__release"/);
-    assert.match(card, /class="map-game-chip">Black Ops/);
-    assert.match(card, /class="map-dlc">[^<]+</);
+    assert.match(card, /aria-label="[^"]+Black Ops/);
+    assert.doesNotMatch(card, /class="map-game-chip"/);
+    assert.match(card, /class="map-dlc"[^>]*>[^<]+</);
 
   }
 });

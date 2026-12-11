@@ -29,7 +29,7 @@ function useNearViewport() {
 export default function MapCard({ map, isPreview = true, disableLink = false, to, badge, badgeKind, catalogState, artworkOnly = false }) {
   const dlcId = useId();
   const [cardRef, near] = useNearViewport();
-  const [hover, setHover] = useState(false);
+  const [preview, setPreview] = useState(null);
   const [decoded, setDecoded] = useState(null);
   const isOriginal = map.slug === 'origins' && map.game === 'Black Ops 2';
   const { src: catalogCover, alternate, focus, fit } = catalogCardArtwork(map);
@@ -40,7 +40,13 @@ export default function MapCard({ map, isPreview = true, disableLink = false, to
   const dlcLabel = game ? map.dlc + ' · Chronicles' : map.dlc;
   const imageStyle = near && src ? { backgroundImage: `url(${src})` } : undefined;
   const coverStyle = artworkOnly || !imageStyle ? imageStyle : { ...imageStyle, backgroundPosition: focus, backgroundSize: fit };
-  const activeArt = hover && map.slug !== 'origins' && alternate;
+  const scenePreview = map.slug !== 'origins' && alternate;
+  const activeArt = preview === 'dlc' ? map.hoverImage : preview === 'scene' && scenePreview;
+  const dlcText = <p id={dlcId} className="map-dlc" data-pack-art={map.hoverImage ? true : undefined}
+    onPointerEnter={event => { if (event.pointerType !== 'touch' && map.hoverImage) setPreview('dlc'); }}
+    onPointerLeave={event => { if (event.pointerType !== 'touch') setPreview('scene'); }}>
+    {dlcLabel}
+  </p>;
   useEffect(() => {
     if (!activeArt) return;
     let current = true;
@@ -60,9 +66,9 @@ export default function MapCard({ map, isPreview = true, disableLink = false, to
   return (
     <Wrapper {...link} ref={cardRef} className={`map-card ${artworkOnly ? 'map-card--art' : isPreview ? 'preview-card' : 'lore-card'}`}
       aria-describedby={dlcId} data-map={map.slug} data-game={map.game} data-nameplate={originalFace ? true : undefined}
-      onPointerEnter={event => setHover(event.pointerType !== 'touch')}
-      onPointerLeave={() => setHover(false)}
-      onFocus={event => setHover(event.target.matches(':focus-visible'))} onBlur={() => setHover(false)}>
+      onPointerEnter={event => setPreview(event.pointerType === 'touch' ? null : 'scene')}
+      onPointerLeave={() => setPreview(null)}
+      onFocus={event => { if (event.target.matches(':focus-visible')) setPreview(map.hoverImage ? 'dlc' : 'scene'); }} onBlur={() => setPreview(null)}>
       <div className="map-card__picture" aria-hidden="true" style={near && src ? { '--cover': `url(${src})` } : undefined}>
         {artworkOnly && <div className="map-card__art-backdrop" style={backdropStyle} />}
         <div className="bg-main" hidden={artworkOnly && showingAlternate} style={coverStyle} />
@@ -72,18 +78,15 @@ export default function MapCard({ map, isPreview = true, disableLink = false, to
       </div>
       {artworkOnly ? <div className="map-card__release">
         <h2 className="map-card__accessible-name">{map.name}</h2>
-        <div className="map-card__meta">
-          <span className="map-game-chip">{gameLabel}</span>
-          {detail && <span className={`map-ee-chip map-ee-chip--${badgeKind ?? status?.kind}`}>{detail}</span>}
-        </div>
-        <p id={dlcId} className="map-dlc">{dlcLabel}</p>
+        {dlcText}
+        {detail && <span className={`map-ee-chip map-ee-chip--${badgeKind ?? status?.kind}`}>{detail}</span>}
       </div> : <>
         <div className="map-card__meta" aria-hidden="true">
           <span className="map-game-chip">{gameLabel}</span>
           {detail && <span className={`map-ee-chip map-ee-chip--${badgeKind ?? status?.kind}`}>{isOriginal && detail === '✓ Complete' ? 'Full guide ✓' : detail}</span>}
         </div>
         <div className="map-info">
-          <div><h2>{map.name}{isOriginal && <OriginalStamp />}</h2><p id={dlcId} className="map-dlc">{dlcLabel}</p></div>
+          <div><h2>{map.name}{isOriginal && <OriginalStamp />}</h2>{dlcText}</div>
           {!disableLink && <IoArrowForward className="map-card__arrow" aria-hidden="true" />}
         </div>
       </>}
