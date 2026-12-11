@@ -87,7 +87,7 @@ export default function Wisp() {
               <p><strong>{spot.area}</strong><br />{spot.object}</p>
             </div>
             <FieldPhoto src={spot.photo} fullSrc={spot.fullPhoto} width={spot.width} height={spot.height}
-              alt={spot.id === 'rear-tire' ? 'Rear tire circled in green on the wrecked car beside the Double Tap stairs' : `${spot.target} circled in green at ${spot.area}`}
+              alt={spot.alt ?? `${spot.target} circled in green at ${spot.area}`}
               caption={spot.target} />
           </div>
           <div className="de-wisp-log" role="group" aria-label={secondTrip ? 'Second hunt actions' : 'First hunt actions'}>

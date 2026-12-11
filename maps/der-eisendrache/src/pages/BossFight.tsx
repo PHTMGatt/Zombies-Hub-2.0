@@ -5,7 +5,8 @@ import orb from '../assets/images/keeper-floor-orb-preview.webp';
 import orbFull from '../assets/images/keeper-floor-orb-4k.webp';
 import chest from '../assets/images/keeper-exposed-chest-preview.webp';
 import chestFull from '../assets/images/keeper-exposed-chest-4k.webp';
-import ritual from '../assets/images/double-tap-bridge-ritual.webp';
+import ritual from '../assets/images/double-tap-ghost-keeper-preview.webp';
+import ritualFull from '../assets/images/double-tap-ghost-keeper-4k.webp';
 import FieldPhoto from '../components/FieldPhoto';
 import '../styles/pages/BossFight.css';
 
@@ -71,8 +72,8 @@ const BossFight: React.FC = () => (
         </section>
       </div>
 
-      <aside className="de-ritual-reference">
-        <FieldPhoto src={ritual} width={1672} height={941} alt="Illustration of the Ghost Keeper above a cyan light on the snowy Double Tap bridge, with a lit arch beyond the railing"
+      <aside className="de-ritual-reference" id="ghost-keeper-ritual">
+        <FieldPhoto src={ritual} fullSrc={ritualFull} width={960} height={540} alt="A translucent mint-green Keeper hovers on the snowy Double Tap bridge, one hand extended above a cyan light"
           caption="Double Tap bridge · Original illustration" />
         <div>
           <h3>Ghost Keeper ritual</h3>

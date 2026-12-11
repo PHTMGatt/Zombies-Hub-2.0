@@ -15,6 +15,7 @@ export const wispLocations = [
   },
   {
     id: 'rear-tire', area: 'Spawn → Double Tap', target: 'Back tire',
+    alt: 'Rear tire circled in green on the wrecked car beside the Double Tap stairs',
     object: 'Follow the uphill road from spawn to Double Tap. Check the wrecked car’s rear tire.',
     point: [54, 50], ...wispPhoto('double-tap-car'), width: 1837, height: 1080,
   },
@@ -45,6 +46,7 @@ export const wispLocations = [
   },
   {
     id: 'bridge-clock', area: 'Courtyard / Clock Tower Route', target: 'Clock',
+    alt: 'Blue sparks on the rim of the barracks wall clock, left of the snowy window',
     object: 'Inside the barracks between the Clock Tower and the church.',
     point: [54, 47], ...wispPhoto('bridge-clock'), width: 540, height: 318,
   },
