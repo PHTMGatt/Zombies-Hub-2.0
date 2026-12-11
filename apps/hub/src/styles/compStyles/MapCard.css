@@ -152,6 +152,5 @@
 
 .preview-card[data-nameplate] .map-card__picture { aspect-ratio: 2.36 / 1; }
 .preview-card[data-nameplate] .map-card__alternate {
-  bottom: 18.5%;
   background-size: contain;
 }

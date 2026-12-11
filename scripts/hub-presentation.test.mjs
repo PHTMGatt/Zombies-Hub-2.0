@@ -108,14 +108,16 @@ test('Featured keeps its responsive grid and lifts the whole card on fine-pointe
   assert.equal(art.get('background-position'), 'center');
 });
 
-test('All Maps keeps a title over the entire illustration and its blurred backdrop', () => {
+test('All Maps keeps the illustration above the game and DLC details', () => {
   const cards = links(catalog).filter(link => /class="map-card\b/.test(link));
   assert.ok(cards.length > 0);
   for (const card of cards) {
     assert.match(card, /class="map-card__art-backdrop"/);
     assert.match(card, /class="bg-main"/);
-    assert.match(card, /<h2 class="map-card__art-title">/);
-    assert.doesNotMatch(card, /class="(?:map-info|map-card__meta)"/);
+    assert.match(card, /class="map-card__release"/);
+    assert.match(card, /class="map-game-chip">Black Ops/);
+    assert.match(card, /class="map-dlc">[^<]+</);
+
   }
 });
 

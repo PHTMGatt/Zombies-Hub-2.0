@@ -96,7 +96,6 @@ export default function AllMaps() {
               <div className="maps-grid allmaps-art-grid">
                 {section.map(map => (
                   <MapCard artworkOnly catalogState={catalogState} key={`${map.game}-${map.slug}`} map={map}
-                    editionLabel={show === 'full-guides' && map.slug === 'origins' ? map.game : undefined}
                     to={getDedicatedGuideRoute(map.slug, map.game) ?? undefined} />
                 ))}
               </div>

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { IoArrowForward } from 'react-icons/io5';
 import { mainEggStatus } from '../data/guideStatus';
@@ -26,7 +26,8 @@ function useNearViewport() {
   return [ref, near];
 }
 
-export default function MapCard({ map, isPreview = true, disableLink = false, to, badge, badgeKind, catalogState, artworkOnly = false, editionLabel }) {
+export default function MapCard({ map, isPreview = true, disableLink = false, to, badge, badgeKind, catalogState, artworkOnly = false }) {
+  const dlcId = useId();
   const [cardRef, near] = useNearViewport();
   const [hover, setHover] = useState(false);
   const [decoded, setDecoded] = useState(null);
@@ -58,23 +59,31 @@ export default function MapCard({ map, isPreview = true, disableLink = false, to
   const link = disableLink ? {} : { to: target, state: to ? undefined : catalogState, 'aria-label': [map.name, gameLabel, isOriginal && 'Original guide', detail].filter(Boolean).join(' — ') };
   return (
     <Wrapper {...link} ref={cardRef} className={`map-card ${artworkOnly ? 'map-card--art' : isPreview ? 'preview-card' : 'lore-card'}`}
-      data-map={map.slug} data-game={map.game} data-nameplate={originalFace ? true : undefined}
+      aria-describedby={dlcId} data-map={map.slug} data-game={map.game} data-nameplate={originalFace ? true : undefined}
       onPointerEnter={event => setHover(event.pointerType !== 'touch')}
       onPointerLeave={() => setHover(false)}
       onFocus={event => setHover(event.target.matches(':focus-visible'))} onBlur={() => setHover(false)}>
       <div className="map-card__picture" aria-hidden="true" style={near && src ? { '--cover': `url(${src})` } : undefined}>
         {artworkOnly && <div className="map-card__art-backdrop" style={backdropStyle} />}
-        <div className="bg-main" hidden={artworkOnly && !originalFace && showingAlternate} style={coverStyle} />
+        <div className="bg-main" hidden={artworkOnly && showingAlternate} style={coverStyle} />
         <div className={`map-card__alternate${showingAlternate ? ' is-visible' : ''}`}
           style={decoded ? { backgroundImage: `url(${decoded})` } : undefined} />
+        {artworkOnly && !originalFace && !showingAlternate && <div className="map-card__art-title"><span>{map.name}</span></div>}
       </div>
-      {artworkOnly ? <h2 className="map-card__art-title"><span>{map.name}</span>{editionLabel && <small>{editionLabel}</small>}</h2> : <>
+      {artworkOnly ? <div className="map-card__release">
+        <h2 className="map-card__accessible-name">{map.name}</h2>
+        <div className="map-card__meta">
+          <span className="map-game-chip">{gameLabel}</span>
+          {detail && <span className={`map-ee-chip map-ee-chip--${badgeKind ?? status?.kind}`}>{detail}</span>}
+        </div>
+        <p id={dlcId} className="map-dlc">{dlcLabel}</p>
+      </div> : <>
         <div className="map-card__meta" aria-hidden="true">
           <span className="map-game-chip">{gameLabel}</span>
           {detail && <span className={`map-ee-chip map-ee-chip--${badgeKind ?? status?.kind}`}>{isOriginal && detail === '✓ Complete' ? 'Full guide ✓' : detail}</span>}
         </div>
         <div className="map-info">
-          <div><h2>{map.name}{isOriginal && <OriginalStamp />}</h2><p className="map-dlc">{dlcLabel}</p></div>
+          <div><h2>{map.name}{isOriginal && <OriginalStamp />}</h2><p id={dlcId} className="map-dlc">{dlcLabel}</p></div>
           {!disableLink && <IoArrowForward className="map-card__arrow" aria-hidden="true" />}
         </div>
       </>}

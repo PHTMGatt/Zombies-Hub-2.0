@@ -135,7 +135,7 @@ try {
     const missingArt = art.filter((value) => !value.startsWith('url(')).length;
     assert.equal(missingArt, 0, `${missingArt} map cards never loaded their art`);
     const collapsedPictures = await page.locator('.allmaps-art-grid .map-card').evaluateAll(cards => cards
-      .filter(card => card.querySelector('.map-card__picture').clientHeight < card.clientHeight - 2)
+      .filter(card => card.querySelector('.map-card__picture').clientHeight < 1 || !card.querySelector('.map-card__release .map-dlc')?.textContent)
       .map(card => [card.dataset.game, card.dataset.map]));
     assert.deepEqual(collapsedPictures, [], 'each archive picture fills its frame, including on phones');
     const catalogPresentation = await page.locator('.allmaps-art-grid').first().evaluate(grid => {
@@ -144,10 +144,10 @@ try {
       const backdrop = getComputedStyle(card.querySelector('.map-card__art-backdrop'));
       return [getComputedStyle(grid).gridTemplateColumns.split(' ').length, sharp.backgroundSize,
         backdrop.backgroundImage === sharp.backgroundImage, backdrop.filter.includes('blur('),
-        getComputedStyle(card.querySelector('.map-card__art-title')).textAlign];
+        card.querySelector('.map-card__release .map-dlc').textContent.length > 0];
     });
     assert.deepEqual(catalogPresentation, [{ desktop: 5, landscape: 3, phone: 1 }[viewportName],
-      'contain', true, true, 'left'], 'catalog columns and full-art framing');
+      'contain', true, true, true], 'catalog columns and full-art framing');
     const brokenArt = await page.evaluate(async (urls) => (await Promise.all(urls.map((url) => new Promise((done) => {
       const image = new Image();
       image.onload = () => done(null);

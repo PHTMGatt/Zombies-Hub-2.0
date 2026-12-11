@@ -154,17 +154,13 @@
 /* The original catalog framed the whole illustration over a blurred copy, with the title on the art. */
 .allmaps-art-grid .map-card {
   display: block;
-  aspect-ratio: 2.36 / 1;
   container-type: inline-size;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .allmaps-art-grid .map-card__picture {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  border: 0;
-  aspect-ratio: auto;
+  position: relative;
+  aspect-ratio: 2.36 / 1;
   filter: none;
 }
 
@@ -181,13 +177,6 @@
   background-size: contain;
   background-position: center top;
   background-color: transparent;
-}
-
-/* Keep the original nameplate visible while the loading screen replaces the scene. */
-.allmaps-art-grid [data-nameplate] .map-card__alternate {
-  bottom: 18.5%;
-  background-color: #101418;
-  background-position: center;
 }
 
 .map-card__art-title {
@@ -211,23 +200,24 @@
   background: #edf0ef;
 }
 
-/* The real title already appears in the image. Keep a heading for assistive technology. */
-.map-card[data-nameplate] .map-card__art-title { background: transparent; }
-.map-card[data-nameplate] .map-card__art-title span {
+.map-card__accessible-name {
   position: absolute;
   width: 1px;
   height: 1px;
-  padding: 0;
   overflow: hidden;
   clip-path: inset(50%);
 }
 
-.map-card__art-title small {
-  margin-left: auto;
-  padding: .15em .4em;
-  background: #101418;
-  color: #fff;
-  font: 600 .72rem/1.2 system-ui, sans-serif;
+.map-card__release {
+  padding: .45rem .7rem .55rem;
+}
+
+.map-card__release .map-card__meta { padding: 0; }
+.map-card__release .map-dlc {
+  margin: .16rem 0 0;
+  color: #dfebf1;
+  font-size: .875rem;
+  line-height: 1.25;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
