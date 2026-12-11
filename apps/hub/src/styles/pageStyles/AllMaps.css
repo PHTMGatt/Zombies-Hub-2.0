@@ -202,6 +202,7 @@
   font-weight: 700;
   letter-spacing: .025em;
   text-transform: uppercase;
+  text-wrap: balance;
   text-align: center;
   text-shadow: 0 1px 3px #000;
 }
