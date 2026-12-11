@@ -11,7 +11,7 @@ import soeGuideSteps from '../data/soeGuideSteps';
 import references from '../data/stepDetails';
 import station from '../assets/station-box.webp';
 import { districts } from '../data/districts';
-import FlagDefense from '../components/FlagDefense';
+import FlagDefense, { currentRun as readFlagRun } from '../components/FlagDefense';
 import '../styles/MainGuideFlat.css';
 
 const acts = [
@@ -40,12 +40,18 @@ function Playbill({ repeatJump }) {
 function DistrictReference() {
   const { hash } = useLocation();
   const lookupFlags = hash === '#district-flags';
+  return <DistrictPanel key={lookupFlags ? 'flag' : 'ritual'} lookupFlags={lookupFlags} />;
+}
+
+function DistrictPanel({ lookupFlags }) {
   const [selected, setSelected] = useState(() => {
+    if (lookupFlags) return districts.findIndex(d => d.name === readFlagRun().district);
     try { return Math.max(0, districts.findIndex(d => d.name === sessionStorage.getItem('soe-last-district'))); }
     catch { return 0; }
   });
   function selectDistrict(index) {
     setSelected(index);
+    if (lookupFlags) return;
     try { sessionStorage.setItem('soe-last-district', districts[index].name); } catch { /* The lookup also works offline without storage. */ }
   }
   const [view, setView] = useState('item');
@@ -66,7 +72,7 @@ function DistrictReference() {
         ))}
       </div>
       {lookupFlags && <p className="soe-flag-address"><strong>{district.name}</strong>{flagRoute}</p>}
-      <div className="soe-district-scene" aria-live="polite">
+      {!lookupFlags && <div className="soe-district-scene" aria-live="polite">
         <div className="soe-district-evidence">
           <ZoomImage className="soe-landmark" src={itemView ? district.itemPhoto : district.photo}
             width={itemView ? 850 : 960} height={itemView ? 491 : district.photoHeight}
@@ -85,7 +91,7 @@ function DistrictReference() {
             {!lookupFlags && <div><dt>Flag placements</dt><dd>{flagRoute}</dd></div>}
           </dl>
         </div>
-      </div>
+      </div>}
     </section>
   );
 }
@@ -118,13 +124,13 @@ function TramPosts() {
   return (
     <div className="soe-tram">
       <div className="soe-tram-stations">
-        <div><span>Canals</span><strong>Call the tram</strong><p>Step off, turn Beast and shock the station box.</p></div>
-        <div><span>Waterfront</span><strong>Hold the rail blue</strong><p>Shock the station box as the tram moves.</p></div>
-        <div><span>Footlight</span><strong>Hold the rail blue</strong><p>Shock the station box as the tram moves.</p></div>
+        <div><span>Canals · Human caller</span><strong>Call the tram</strong><p>Step off, turn Beast and shock the station box.</p></div>
+        <div><span>Waterfront · Beast</span><strong>Hold the rail blue</strong><p>Shock the station box as the tram moves.</p></div>
+        <div><span>Footlight · Beast</span><strong>Hold the rail blue</strong><p>Shock the station box as the tram moves.</p></div>
       </div>
       <div className="soe-tram-signal">
         <ZoomImage className="soe-landmark" src={station} alt={stationPhoto.alt} width={960} height={475} />
-        <div className="soe-junction-cue"><span>Junction</span><p><strong>Wait for the Gateworm to disappear.</strong> Shock all three Keepers.</p></div>
+        <div className="soe-junction-cue"><span>Junction · Fourth player in Beast</span><p><strong>Wait for the Gateworm to disappear.</strong> Shock all three Keepers.</p></div>
       </div>
     </div>
   );

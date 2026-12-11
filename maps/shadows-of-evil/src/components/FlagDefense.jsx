@@ -8,7 +8,7 @@ const changed = 'zh-soe-flag-run-change';
 const names = districts.map(district => district.name);
 const empty = { district: 'Canals', chimes: 0, delivered: [] };
 
-function currentRun() {
+export function currentRun() {
   const saved = read(key, empty);
   const district = names.includes(saved?.district) ? saved.district : empty.district;
   const delivered = names.filter(name => Array.isArray(saved?.delivered) && saved.delivered.includes(name));

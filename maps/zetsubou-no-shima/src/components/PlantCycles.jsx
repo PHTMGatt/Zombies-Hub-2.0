@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { stepLinkHref } from '../../../../shared/guide/stepLinks';
 import { BASE, FieldImage } from './IslandField';
 import { useIslandRun } from './IslandRun';
@@ -15,12 +15,20 @@ const crops = [
 ];
 
 export default function PlantCycles({ initialCrop = 0, compact = false }) {
-  const { search } = useLocation();
+  const { pathname, search, hash } = useLocation();
+  const navigate = useNavigate();
   const { rounds, record, shellBed, selectBed, mainCrop, selectMainCrop } = useIslandRun();
   const [referenceCrop, selectReferenceCrop] = useState(initialCrop);
-  const cropIndex = compact ? mainCrop : referenceCrop;
-  const selectCrop = compact ? selectMainCrop : selectReferenceCrop;
-  const origin = compact ? 'plant-cycles' : new URLSearchParams(search).get('from');
+  const atMasamune = compact && (hash === '' || hash === '#masamune');
+  const cropIndex = atMasamune ? 1 : compact ? mainCrop : referenceCrop;
+  function selectCrop(index) {
+    if (!compact) return selectReferenceCrop(index);
+    selectMainCrop(index);
+    if (atMasamune && index !== 1) {
+      navigate({ pathname, search, hash: '#plant-cycles' }, { state: { inPlaceSelection: true }, preventScrollReset: true });
+    }
+  }
+  const origin = atMasamune ? 'masamune' : compact ? 'plant-cycles' : new URLSearchParams(search).get('from');
   const crop = crops[cropIndex];
   const plot = cropIndex === 0 ? shellBed : 3;
   const count = rounds[plot];
@@ -36,9 +44,9 @@ export default function PlantCycles({ initialCrop = 0, compact = false }) {
       <div className={compact ? "growth-body growth-body--compact" : "growth-body"}>
         {!compact && <figure><FieldImage file={crop.file} alt={crop.alt} /><figcaption>{crop.location}</figcaption></figure>}
         <div className="growth-notes">
-          <div className="growth-recipe"><h3>{compact ? crop.location : crop.water}</h3>
+          <div className="growth-recipe"><h3>{cropIndex === 1 ? 'Hidden underwater planter' : compact ? crop.location : crop.water}</h3>
           </div>
-          <p>{count === 0 && crop.setup && crop.setup + ' '}{count === 4 ? crop.done : count === 3 ? crop.harvest : crop.instruction}</p>
+          <p>{cropIndex === 1 && count > 0 && count < 3 && 'Return to the seed beside the original KT-4 plant. '}{count > 0 && count < 3 && <strong>Next round · watering {count + 1} of 3. </strong>}{count === 0 && crop.setup && crop.setup + ' '}{count === 4 ? crop.done : count === 3 ? crop.harvest : crop.instruction}</p>
         </div>
       </div>
       {cropIndex === 0 && <fieldset className="growth-plots">

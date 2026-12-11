@@ -43,6 +43,7 @@ function readRun() {
   const first = uniqueKnown(saved.first, objects).slice(0, 4);
   return {
     ...saved,
+    bookmark: steps.includes(saved.bookmark) ? saved.bookmark : undefined,
     last: steps.includes(saved.last) ? saved.last : steps[0],
     done: Array.isArray(saved.done) ? uniqueKnown(saved.done, steps) : legacyDone(saved, first),
     ragnarokParts: saved.ragnarokParts === undefined && Array.isArray(saved.flags) && saved.flags.includes('Ragnaroks ready')
@@ -69,6 +70,10 @@ function toggleStep(id) {
     ...run, last: id,
     done: run.done.includes(id) ? run.done.filter(step => step !== id) : [...run.done, id],
   }));
+}
+
+function bookmarkStep(id) {
+  if (steps.includes(id)) update(run => run.bookmark === id ? run : { ...run, bookmark: id });
 }
 
 function markVisit(id) {
@@ -159,5 +164,5 @@ export default function useQuestRun() {
       window.removeEventListener(PROGRESS_RESET_EVENT, reset);
     };
   }, []);
-  return { run, toggleStep, markVisit, setRagnarokPart, recordHit, undoHit, retryHunt, selectTint, selectTerminal, changeLayout, resetRun };
+  return { run, toggleStep, bookmarkStep, markVisit, setRagnarokPart, recordHit, undoHit, retryHunt, selectTint, selectTerminal, changeLayout, resetRun };
 }

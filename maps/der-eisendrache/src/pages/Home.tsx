@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
 import { stepLinkHref } from '../../../../shared/guide/stepLinks';
@@ -57,7 +57,7 @@ const places: Record<string, string> = {
 const inPlace = { inPlaceSelection: true };
 
 export default function Home() {
-  const { run, toggleStep, markVisit, recordHit, undoHit, retryHunt, selectTint, selectTerminal, changeLayout, resetRun } = useQuestRun();
+  const { run, toggleStep, bookmarkStep, recordHit, undoHit, retryHunt, selectTint, selectTerminal, changeLayout, resetRun } = useQuestRun();
   const { hash, search, state } = useLocation();
   const navigate = useNavigate();
   const navigationType = useNavigationType();
@@ -65,7 +65,7 @@ export default function Home() {
   const indexButton = useRef<HTMLButtonElement>(null);
   const resetDialog = useRef<HTMLDialogElement>(null);
   // Preserve the step associated with the unfragmented entry when Back returns to it.
-  const entryStep = useRef(run.last);
+  const entryStep = useRef(run.bookmark ?? run.last);
   const anchor = hash.slice(1);
   const current = steps.find(step => step.id === anchor) ?? steps.find(step => step.id === entryStep.current) ?? steps[0];
   const index = steps.indexOf(current);
@@ -77,7 +77,7 @@ export default function Home() {
   const done = run.done.includes(id);
   const target = (stepId: string) => ({ pathname: base, search, hash: '#' + stepId });
   useHashFocus(navigationType === 'POP' || state?.questStepPicker !== true);
-  useEffect(() => { markVisit(id); }, [id, markVisit]);
+
 
   const hunt = id === 'first-wisps' || id === 'second-wisps';
   const tool = hunt ? <WispHits visit={id === 'first-wisps' ? 'first' : 'second'} {...{run, recordHit, undoHit, retryHunt}} />
@@ -99,7 +99,11 @@ export default function Home() {
         {previous && <Link rel="prev" to={target(previous.id)} state={inPlace} preventScrollReset aria-label={'Previous step: ' + previous.title}>← Previous</Link>}
         {next && <Link rel="next" to={target(next.id)} state={inPlace} preventScrollReset><span>Next</span> {next.title} →</Link>}
       </nav>
+      {showIndex && <Link to={target('death-ray-safe')} state={inPlace} preventScrollReset onClick={() => setShowIndex(false)}>
+          Returned with Groph’s fuses → Open the safe
+        </Link>}
       <nav id="dq-step-index" className="dq-step-index" aria-label="Quest steps" hidden={!showIndex}>
+
         {steps.map((step, i) => <Link key={step.id} to={target(step.id)}
           state={{ ...inPlace, questStepPicker: true }} preventScrollReset
           aria-current={step.id === id ? 'step' : undefined}
@@ -125,7 +129,11 @@ export default function Home() {
             {upgrades.map(item => <BowEntry key={item.path} item={item} compact
               to={stepLinkHref({ to: base + '/bows/' + item.path }, id)} />)}
           </nav>}
+          {id === 'death-ray-safe' && <p>Just returned with Groph’s fuses? Open the safe before the round ends.</p>}
           <div className="dq-references">
+            {id !== run.bookmark && <button type="button" className="dq-link" onClick={() => bookmarkStep(id)}>Rejoin my run here</button>}
+            {run.bookmark && id !== run.bookmark && <Link to={target(run.bookmark)}>Resume · {cues[run.bookmark].title}</Link>}
+            {id === run.bookmark && <span role="status">Run bookmarked here</span>}
             {reference && <Link className="dq-link" data-step-link={reference.section ?? ''} to={stepLinkHref(reference, id)}
               aria-label={reference.label + ', step ' + (index + 1) + ': ' + title}>{reference.label}</Link>}
             {showFull && <Link className="dq-link" to={stepLinkHref(full, id)} data-step-link={full.section}

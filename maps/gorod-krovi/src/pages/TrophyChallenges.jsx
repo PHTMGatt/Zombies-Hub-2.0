@@ -125,6 +125,9 @@ function BombRecorder() {
       {ready && next && <p><strong>Terminal {defused + 1} of 6</strong> · {bombLandmarks[next]}</p>}
       {ready && !next && <p>Return to the Dragon Command board for the next challenge.</p>}
     </div>
+    {next === 'Armory' && ready && <details className="gk-bomb-photo"><summary>Armory terminal photo</summary>
+      <ZoomImage className="gk-figure" src={terminal} alt={challengePhotos[1][1]} width={850} height={500} />
+    </details>}
     {ready && next && <button type="button" className="gk-action gk-bomb-mark"
       aria-label={`Mark ${next} defused`} onClick={() => saveAttempt(order, defused + 1)}>Mark defused</button>}
     {!ready && <div className="gk-bomb-options gk-bomb-stations" role="group" aria-label="Slow flash locations">{bombStations.map(name =>
@@ -143,9 +146,7 @@ function BombRecorder() {
         : <button type="button" disabled={!order.length} className="gk-action" onClick={() => changeOrder(order.slice(0,-1))}>Undo last flash</button>}
       <button type="button" disabled={!order.length} className="gk-action" onClick={() => saveAttempt([], 0, true)}>Clear sequence</button>
     </div>
-    <details className="gk-bomb-photo"><summary>Armory terminal photo</summary>
-      <ZoomImage className="gk-figure" src={terminal} alt={challengePhotos[1][1]} width={850} height={500} />
-    </details>
+
   </section>;
 }
 

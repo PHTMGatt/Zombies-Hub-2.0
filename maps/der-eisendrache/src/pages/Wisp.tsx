@@ -36,7 +36,7 @@ export default function Wisp() {
   const params = new URLSearchParams(search);
   const spot = locations.find(location => location.id === params.get('spot')) ?? locations[0];
   const labVisit = hash === '#first-lab-visit' || hash === '#second-lab-visit';
-  const visit = activeVisit(hash, params, run.last);
+  const visit = activeVisit(hash, params, run.bookmark ?? run.last);
   const secondTrip = visit === 'second';
   const hits = run[visit];
   const hitNumber = hits.indexOf(spot.id) + 1;
