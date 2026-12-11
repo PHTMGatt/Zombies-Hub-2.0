@@ -113,7 +113,7 @@ try {
     assert.equal(await visibleTitle(page.locator('#codes :is(h2, h3)')), 'Afterlife codes');
     assert.match(await page.locator('#trip-3').innerText(), /three round-trips, the free Blundergat and the spoon/);
     assert.match(await page.locator('#showdown').innerText(), /break the cycle.*continue it/s);
-    assert.deepEqual(await page.locator('#codes .mob-prisoner-numbers span').allTextContents(), ['101', '386', '872', '481']);
+    assert.deepEqual(await page.locator('#codes .mob-code span').allTextContents(), ['101', '386', '872', '481']);
     for (const id of ['plane', 'skulls', 'trip-2', 'trip-3']) {
       await page.locator(`[data-step-link="${id}"]`).click();
       const back = page.locator(`[data-back-to-step="${id}"]`);

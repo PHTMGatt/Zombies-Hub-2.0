@@ -51,8 +51,8 @@ const mobGuideSteps = [
   {
     id: 'codes',
     title: 'Afterlife codes',
-    goal: 'Enter all four in Afterlife, in any order. Use multiple visits if needed. A grey screen starts Ferguson’s recording.',
-    links: [{ to: BASE + '/codes', section: 'codes', label: 'Code tracker' }],
+    goal: 'Check the three-digit panel in the Citadel Tunnels.',
+    links: [{ to: BASE + '/codes', section: 'codes', label: 'Find the Citadel panel' }],
   },
   {
     id: 'audio',

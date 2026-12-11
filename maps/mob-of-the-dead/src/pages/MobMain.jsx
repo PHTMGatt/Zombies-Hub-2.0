@@ -4,7 +4,9 @@ import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg
 import FlatGuide from '../../../../shared/guide/FlatGuide';
 import { useRepeatHashLanding } from '../../../../shared/guide/useHashLanding';
 import mobGuideSteps from '../data/mobGuideSteps';
-import { prisonerNumbers } from '../data/mobGuide';
+import PrisonerCodes from '../components/PrisonerCodes';
+import { stepLinkHref } from '../../../../shared/guide/stepLinks';
+import '../styles/MobSections.css';
 import FlightChecklist from '../components/FlightChecklist';
 import AudioTrail from '../components/AudioTrail';
 import '../styles/MobMainFlat.css';
@@ -21,17 +23,33 @@ const landings = {
 function arrival(step) {
   return <>
     {landings[step.id] && <p className="mob-landing">{landings[step.id]}</p>}
-    {step.id === 'codes' && <p className="mob-prisoner-numbers" aria-label={`Prisoner numbers: ${prisonerNumbers.join(', ')}`}>
-      {prisonerNumbers.map((number, index) => <React.Fragment key={number}>
-        {index > 0 && <i aria-hidden="true"> · </i>}<span>{number}</span>
-      </React.Fragment>)}
-    </p>}
+
   </>;
+}
+
+function CitadelPanel() {
+  const lookup = (page, section) => stepLinkHref({ to: '/maps/mob-of-the-dead/' + page, section }, 'codes');
+  return <div className="mob-citadel">
+    <section aria-label="Dark panel">
+      <h3>Still dark?</h3>
+      <ul>
+        <li>Return by chair after all three flights.</li>
+        <li>Collect the <Link to={lookup('retriever-skulls', 'skulls')}>free Blundergat</Link> from the Warden’s desk.</li>
+        <li>Take the <Link to={lookup('retriever-skulls', 'spoon')}>Cafeteria spoon</Link>.</li>
+      </ul>
+    </section>
+    <section aria-label="Cycling panel">
+      <h3>Numbers cycling?</h3>
+      <PrisonerCodes />
+      <p>A grey screen starts Ferguson’s recording.</p>
+    </section>
+  </div>;
 }
 
 function runTools(step) {
   if (step.id === 'retriever') return <FlightChecklist crossing="trip-2" inline />;
   if (step.id === 'skulls') return <FlightChecklist crossing="trip-3" inline />;
+  if (step.id === 'codes') return <CitadelPanel />;
   if (step.id === 'audio') return <AudioTrail compact />;
   return null;
 }

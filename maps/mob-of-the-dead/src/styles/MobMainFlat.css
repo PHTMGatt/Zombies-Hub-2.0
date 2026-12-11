@@ -144,3 +144,15 @@
   .mob-main-quest #key .flat-guide__line { margin-top: .2rem; }
   .mob-main-quest #key .mob-sighting { max-width: 12rem; justify-self: end; }
 }
+
+.mob-main-quest #codes .flat-guide__body { display: block; }
+.mob-main-quest #codes .flat-guide__links { margin-top: .15rem; }
+.mob-citadel { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.25rem; margin-top: .7rem; }
+.mob-citadel section { border-top: 1px solid #547584; padding-top: .55rem; }
+.mob-citadel h3 { margin: 0; color: #c8edff; font: 700 1.2rem var(--mob-serif); }
+.mob-citadel ul { margin: .45rem 0 0; padding-left: 1.15rem; }
+.mob-citadel li { margin-block: .35rem; }
+.mob-citadel a { color: #ffc6a9; text-underline-offset: .18em; }
+@media (max-width: 700px) {
+  .mob-citadel { grid-template-columns: 1fr; gap: .8rem; }
+}
