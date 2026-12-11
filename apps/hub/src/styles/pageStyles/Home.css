@@ -148,18 +148,18 @@
 
 .home-grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: clamp(.6rem, 1.2vw, 1rem);
   isolation: isolate;
 }
 
 .home-card {
-  grid-column: span 4;
   position: relative;
   display: flex;
   align-items: flex-end;
   min-width: 0;
-  min-height: clamp(165px, 15vw, 210px);
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   isolation: isolate;
   border: 1px solid #455253;
@@ -169,17 +169,12 @@
   background-size: cover;
 }
 
-.home-card:first-child { background-position: center 20%; }
 .home-card-overlay {
   position: absolute;
   inset: 0;
   z-index: -1;
   background: linear-gradient(0deg, rgb(5 11 14 / 96%) 0%, rgb(5 11 14 / 68%) 18%, transparent 65%);
 }
-.home-card:first-child .home-card-overlay {
-  background: linear-gradient(35deg, rgb(11 7 7 / 94%), rgb(11 7 7 / 42%) 32%, transparent 64%);
-}
-
 .home-card-content {
   width: 100%;
   display: grid;
@@ -190,9 +185,7 @@
 }
 
 .home-card-content > span { grid-column: 1 / -1; color: #e0ebea; font-size: .66rem; }
-.home-card:first-child .home-card-content > span { color: #ffc38f; }
 .home-card-content h3 { font-size: clamp(1.75rem, 2.45vw, 2.5rem); line-height: .98; text-wrap: balance; }
-.home-card:first-child h3 { font-size: clamp(2.5rem, 3.9vw, 4rem); }
 .home-card-content svg { color: #edf5f4; font-size: 1.3rem; }
 
 .home-card:focus-visible {
@@ -228,34 +221,8 @@
 .home-utility-actions { display: flex; flex-wrap: wrap; gap: .25rem 1.3rem; }
 .home-utility-actions a { text-decoration: underline; text-underline-offset: .25em; }
 
-/* The two panoramic companion features keep their subjects in a separate frame. */
-@media (min-width: 901px) {
-  .home-card:first-child { grid-column: span 6; grid-row: span 2; }
-  .home-card:nth-child(2), .home-card:nth-child(3) {
-    grid-column: span 6;
-    min-height: clamp(135px, 12.3vw, 178px);
-    background-position: right center;
-    background-size: 63% auto;
-    background-repeat: no-repeat;
-  }
-  .home-card:is(:nth-child(2), :nth-child(3)) .home-card-overlay {
-    background: linear-gradient(90deg, #11191c 35%, transparent 41%);
-  }
-  .home-card:is(:nth-child(2), :nth-child(3)) .home-card-content {
-    width: 38%;
-    align-self: stretch;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: .35rem;
-    padding-inline: clamp(.65rem, 1.1vw, 1.2rem);
-  }
-  .home-card:is(:nth-child(2), :nth-child(3)) h3 { font-size: clamp(1.4rem, 2.1vw, 2.05rem); }
-}
 @media (max-width: 900px) {
   .home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .home-grid .home-card { grid-column: auto; min-height: clamp(165px, 24vw, 210px); }
   .home-hero-copy { max-width: 68%; }
 }
 
@@ -274,8 +241,6 @@
   .home-stats span { font-size: .7rem; }
   .home-section-heading .home-text-link { font-size: .8rem; }
   .home-grid { grid-template-columns: 1fr; }
-  .home-grid .home-card { min-height: 147px; }
-  .home-grid .home-card:first-child { min-height: 0; aspect-ratio: 16 / 9; }
 }
 
 @media (max-height: 500px) and (orientation: landscape) {

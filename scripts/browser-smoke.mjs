@@ -74,7 +74,12 @@ try {
       if (route === '/') {
         const cards = page.locator('.home-grid > a.home-card');
         const firstRow = await cards.evaluateAll(items => items.filter(item => item.offsetTop === items[0].offsetTop).length);
-        assert.equal(firstRow, { desktop: 2, landscape: 2, phone: 1 }[viewportName], 'Featured columns');
+        assert.equal(firstRow, { desktop: 3, landscape: 2, phone: 1 }[viewportName], 'Featured columns');
+        const frames = await cards.evaluateAll(items => items.map(card => [card.offsetWidth, card.offsetHeight]));
+        for (const [width, height] of frames) {
+          assert(Math.abs(width - frames[0][0]) <= 1 && Math.abs(height - frames[0][1]) <= 1,
+            'All six Featured cards have equal frames at this viewport');
+        }
         if (viewportName === 'desktop') {
           const first = cards.first();
           await first.scrollIntoViewIfNeeded();

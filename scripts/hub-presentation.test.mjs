@@ -11,9 +11,9 @@ import { createServer } from 'vite';
 
 // Curated rest faces, including the new Alcatraz feature and five original illustrations.
 const featured = [
-  ['Mob of the Dead', '/maps/mob-of-the-dead', 'alcatraz-cerberus-cellblock.webp', '28f5f93375ec0c1e4a3c3c2c5fb08cc92748158b27a07347cbda8b9d5038b43b'],
   ['Origins', '/maps/origins', 'Origins.webp', '2990f5764a630d32ff9cd0327e82a2395cd0819756e0ebea4c2ba4031ca70fa6'],
   ['Revelations', '/maps/revelations', 'Rev.webp', 'bbb15d2954714fe5d080ff53f5fd554e8830559494ed28de796a8ba134b064d6'],
+  ['Mob of the Dead', '/maps/mob-of-the-dead', 'alcatraz-cerberus-cellblock.webp', '28f5f93375ec0c1e4a3c3c2c5fb08cc92748158b27a07347cbda8b9d5038b43b'],
   ['Der Eisendrache', '/maps/der-eisendrache', 'DE.webp', 'b18b45d9328c4025a7c884ca7c82108b9671f43f79dbf61ac27d2d43c1c0be6e'],
   ['Gorod Krovi', '/maps/gorod-krovi', 'GK.webp', '440e1958c994471a4a3ac621611d0a1d1299e6f0aed88a1a22767ca21731e7f5'],
   ['Side Easter Eggs', '/side-easter-eggs', 'SideEE.webp', '850cf9101e18720c7d0bee8e8695e5dfba314496b30824cdce339b920aa8eda8'],
@@ -68,7 +68,7 @@ test('Home keeps search, the original hero, Featured and quick access in that or
   assert.deepEqual(links(hero).map(link => link.match(/href="([^"]+)"/)[1]), ['/allmaps', '/easter-eggs']);
 });
 
-test('Featured leads with Alcatraz and routes each illustration to its guide', () => {
+test('Featured keeps the original guide order and matching artwork', () => {
   const cards = links(home).filter(link => /class="home-card"/.test(link));
   assert.equal(cards.length, featured.length);
   featured.forEach(([name, href, image, digest], index) => {
@@ -103,7 +103,7 @@ test('Featured keeps its responsive grid and lifts the whole card on fine-pointe
   });
   assert.ok(hoverRules.includes('z-index') && hoverRules.includes('transform'));
   assert.deepEqual(layouts, [
-    ['default', 'repeat(12, minmax(0, 1fr))'],
+    ['default', 'repeat(3, minmax(0, 1fr))'],
     ['(max-width: 900px)', 'repeat(2, minmax(0, 1fr))'],
     ['(max-width: 640px)', '1fr'],
   ]);
