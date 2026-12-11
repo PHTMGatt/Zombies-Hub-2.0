@@ -137,7 +137,7 @@ test('All Maps fills compact responsive cards with map artwork', () => {
   });
   assert.equal(styles.get('.allmaps-art-grid .map-card .bg-main / background-size'), 'contain');
   assert.match(styles.get('.map-card__art-backdrop / filter') ?? '', /blur\([1-9]/);
-  assert.equal(styles.get('.map-card__art-title / text-align'), 'left');
+  assert.equal(styles.get('.map-card__art-title / text-align'), 'center');
   assert.deepEqual(columns, [
     ['default', 'repeat(auto-fill, minmax(min(100%, 14rem), 1fr))'],
     ['(max-width: 1100px)', 'repeat(3, minmax(0, 1fr))'],
