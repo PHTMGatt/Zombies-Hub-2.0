@@ -85,4 +85,3 @@
 .de-wisp-bearing p { margin: 0; line-height: 1.4; }
 .de-wisp-detail { position: relative; flex: 0 0 4.75rem; aspect-ratio: 1; overflow: hidden; }
 .de-wisp-detail img { position: absolute; width: 850%; max-width: none; height: auto; }
-.de-wisp-plate img { filter: brightness(1.38) contrast(.95); }

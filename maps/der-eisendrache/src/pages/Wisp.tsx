@@ -86,7 +86,7 @@ export default function Wisp() {
               </div>
               <p><strong>{spot.area}</strong><br />{spot.object}</p>
             </div>
-            <FieldPhoto src={spot.photo} width={spot.width} height={spot.height}
+            <FieldPhoto src={spot.photo} fullSrc={spot.fullPhoto} width={spot.width} height={spot.height}
               alt={spot.id === 'rear-tire' ? 'Rear tire circled in green on the wrecked car beside the Double Tap stairs' : `${spot.target} circled in green at ${spot.area}`}
               caption={spot.target} />
           </div>
@@ -114,7 +114,8 @@ export default function Wisp() {
             </aside>
           )}
           <div className="de-wisp-sources">
-            <a href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">Photo · COD Zombies Guides</a>
+            <a href={spot.originalPhoto} target="_blank" rel="noreferrer">Original screenshot</a>
+            <a href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">Source · COD Zombies Guides</a>
             <a href="https://www.youtube.com/watch?v=YiHpYaKzxjg&t=48s" target="_blank" rel="noreferrer">All eight locations · SBZ vSylent</a>
           </div>
         </section>

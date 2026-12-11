@@ -1,11 +1,12 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import './ZoomImage.css';
 
-export default function ZoomImage({ src, alt, width, height, caption, triggerLabel, className = '' }) {
+export default function ZoomImage({ src, fullSrc, alt, width, height, caption, triggerLabel, className = '' }) {
   const dialog = useRef(null);
   const viewport = useRef(null);
   const photo = useRef(null);
   const focalPoint = useRef([0.5, 0.5]);
+  const [isOpen, setIsOpen] = useState(false);
   const [detailWidth, setDetailWidth] = useState(0);
   const close = () => dialog.current?.close();
 
@@ -36,17 +37,17 @@ export default function ZoomImage({ src, alt, width, height, caption, triggerLab
 
   return (
     <figure className={`zoom-image ${className}`.trim()}>
-      <button type="button" className={triggerLabel ? "zoom-image__text" : "zoom-image__open"} onClick={() => dialog.current?.showModal()} aria-label={`${triggerLabel || 'Enlarge'}: ${alt}`}>
+      <button type="button" className={triggerLabel ? "zoom-image__text" : "zoom-image__open"} onClick={() => { dialog.current?.showModal(); setIsOpen(true); }} aria-label={`${triggerLabel || 'Enlarge'}: ${alt}`}>
         {triggerLabel || <>
           <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
           <span className="zoom-image__hint" aria-hidden="true">Tap to enlarge</span>
         </>}
       </button>
       {caption && <figcaption>{caption}</figcaption>}
-      <dialog ref={dialog} className="zoom-image__dialog" aria-label={alt} onClose={() => setDetailWidth(0)}>
+      <dialog ref={dialog} className="zoom-image__dialog" aria-label={alt} onClose={() => { setDetailWidth(0); setIsOpen(false); }}>
         <div ref={viewport} className="zoom-image__viewport" data-detail={Boolean(detailWidth)}
           onClick={event => { if (event.target === event.currentTarget) close(); }}>
-          <img ref={photo} src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async"
+          <img ref={photo} src={isOpen && fullSrc ? fullSrc : src} alt={alt} width={width} height={height} loading="lazy" decoding="async"
             onClick={toggleZoom} style={detailWidth ? { width: detailWidth } : undefined} />
         </div>
         <div className="zoom-image__tools">
