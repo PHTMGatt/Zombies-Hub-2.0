@@ -63,7 +63,7 @@ export default function AllMaps() {
             placeholder="Search maps, games, or DLC..."
             autoComplete="off"
           />
-          <span>{show === 'full-guides' ? guideInventoryLabel(filteredMaps) : filteredMaps.length + ' releases'}</span>
+          <span>{show === 'full-guides' ? guideInventoryLabel(filteredMaps) : filteredMaps.length + (filteredMaps.length === 1 ? ' release' : ' releases')}</span>
           {query && (
             <button
               type="button"

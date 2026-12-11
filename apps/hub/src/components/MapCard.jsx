@@ -47,6 +47,8 @@ export default function MapCard({ map, isPreview = true, disableLink = false, to
     return () => { current = false; };
   }, [activeArt]);
 
+  const showingAlternate = Boolean(activeArt && decoded === activeArt);
+  const backdropStyle = showingAlternate ? { backgroundImage: `url(${decoded})` } : imageStyle;
   const status = (map.hasEasterEgg ?? map.isEasterEgg) ? mainEggStatus(map) : null;
   const detail = badge ?? status?.badge;
   const Wrapper = disableLink ? 'div' : Link;
@@ -59,9 +61,9 @@ export default function MapCard({ map, isPreview = true, disableLink = false, to
       onPointerLeave={() => setHover(false)}
       onFocus={event => setHover(event.target.matches(':focus-visible'))} onBlur={() => setHover(false)}>
       <div className="map-card__picture" aria-hidden="true" style={near && src ? { '--cover': `url(${src})` } : undefined}>
-        {artworkOnly && <div className="map-card__art-backdrop" style={imageStyle} />}
-        <div className="bg-main" style={coverStyle} />
-        <div className={`map-card__alternate${activeArt && decoded === activeArt ? ' is-visible' : ''}`}
+        {artworkOnly && <div className="map-card__art-backdrop" style={backdropStyle} />}
+        <div className="bg-main" hidden={artworkOnly && showingAlternate} style={coverStyle} />
+        <div className={`map-card__alternate${showingAlternate ? ' is-visible' : ''}`}
           style={decoded ? { backgroundImage: `url(${decoded})` } : undefined} />
       </div>
       {artworkOnly ? <h2 className="map-card__art-title">{map.name}{editionLabel && <small>{editionLabel}</small>}</h2> : <>

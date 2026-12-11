@@ -1,3 +1,10 @@
+@font-face {
+  font-family: 'Catalog Rajdhani';
+  src: url('@fontsource/rajdhani/files/rajdhani-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
 .maps-wrapper {
   min-height: calc(100vh - var(--hub-nav-height));
   color: var(--zh-text);
@@ -147,7 +154,7 @@
 /* The original catalog framed the whole illustration over a blurred copy, with the title on the art. */
 .allmaps-art-grid .map-card {
   display: block;
-  aspect-ratio: 260 / 160;
+  aspect-ratio: 2 / 1;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -170,40 +177,42 @@
 
 .allmaps-art-grid .map-card .bg-main,
 .allmaps-art-grid .map-card__alternate {
-  background-size: cover;
+  background-size: contain;
+  background-position: center top;
   background-color: transparent;
 }
 
 .allmaps-art-grid .map-card::after {
   content: '';
   position: absolute;
-  inset: 50% 0 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent);
+  inset: 45% 0 0;
+  background: linear-gradient(to top, rgba(3, 8, 12, .92), rgba(3, 8, 12, .5) 32%, transparent 80%);
   pointer-events: none;
 }
 
 .map-card__art-title {
   position: absolute;
   z-index: 1;
-  inset: auto 0.6rem 0.75rem;
+  inset: auto 0.85rem 0.65rem;
   margin: 0;
-  color: #fff;
-  font-size: 1.125rem;
-  line-height: 1.2;
-  font-weight: 600;
-  text-align: center;
+  color: #fff9ed;
+  font-family: 'Catalog Rajdhani', 'Arial Narrow', sans-serif;
+  font-size: 1.55rem;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+  text-align: left;
   text-shadow: 0 1px 3px #000;
 }
 
-.map-card__art-title small { display: block; font-size: .78rem; line-height: 1.5; font-weight: 500; }
+.map-card__art-title small { font-family: system-ui, sans-serif; text-transform: none; display: block; font-size: .78rem; line-height: 1.5; font-weight: 500; }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .allmaps-art-grid .map-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
   }
-  .allmaps-art-grid .map-card__picture { transition: transform 0.6s ease-out; }
-  .allmaps-art-grid .map-card:hover .map-card__picture { transform: scale(1.05); }
 }
 
 .maps-empty-state {
