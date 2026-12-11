@@ -1,8 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { deGuide } from '../data/deGuide';
-import orb from '../assets/images/keeper-ground-orb.webp';
-import chest from '../assets/images/keeper-open-chest.webp';
+import orb from '../assets/images/keeper-floor-orb-preview.webp';
+import orbFull from '../assets/images/keeper-floor-orb-4k.webp';
+import chest from '../assets/images/keeper-exposed-chest-preview.webp';
+import chestFull from '../assets/images/keeper-exposed-chest-4k.webp';
 import ritual from '../assets/images/double-tap-bridge-ritual.webp';
 import FieldPhoto from '../components/FieldPhoto';
 import '../styles/pages/BossFight.css';
@@ -26,15 +28,14 @@ const BossFight: React.FC = () => (
           <li><h4>Fire into the open chest</h4><p>After the stun, use your strongest weapon before it closes.</p></li>
         </ol>
         <div className="de-damage-cues">
-          <div className="de-orb-cue">
-            <FieldPhoto src={orb} width={1672} height={941}
-              alt="A violet orb glows on the arena floor beneath the Keeper, between two blue pillars" />
-            <span className="de-ground-orb-label" aria-hidden="true">Ground orb</span>
-          </div>
-          <FieldPhoto className="de-chest-cue" src={chest} width={1672} height={941} focus={[53, 29, 1.1]}
-            alt="The stunned Keeper raises its arms, exposing an amber glow in its open chest" />
+          <FieldPhoto src={orb} fullSrc={orbFull} width={960} height={540}
+            caption="Plant the DG-4 on the floor orb."
+            alt="White-violet electricity rises from the carved floor ring between the blue pillars" />
+          <FieldPhoto src={chest} fullSrc={chestFull} width={960} height={540}
+            caption="Shoot the exposed gold symbol."
+            alt="The Keeper spreads its arms, revealing a bright gold symbol in the center of its chest" />
         </div>
-        <div>Original illustrations · <a className="de-photo-credit" href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">Gameplay reference · COD Zombies Guides</a></div>
+        <div>AI remasters from gameplay references · <a className="de-photo-credit" href="https://codzombiesguides.com/main-quests/black-ops-3/der-eisendrache" target="_blank" rel="noreferrer">Gameplay reference · COD Zombies Guides</a></div>
       </section>
 
       <div className="de-boss-columns">

@@ -76,29 +76,7 @@
   align-items: start;
   gap: clamp(.8rem, 2vw, 1.5rem);
 }
-.de-orb-cue { position: relative; }
-.de-ground-orb-label {
-  position: absolute;
-  /* The orb is centered at 56% × 66%. End the leader just outside its left rim. */
-  right: calc(46.5% + 1.15rem);
-  top: 66%;
-  transform: translateY(-50%);
-  padding: .16rem .5rem;
-  background: #171721;
-  color: #fff7e8;
-  font-size: clamp(.78rem, 1.25vw, 1rem);
-  font-weight: 700;
-  line-height: 1.4;
-  pointer-events: none;
-}
-.de-ground-orb-label::after {
-  content: '';
-  position: absolute;
-  left: 100%;
-  top: 50%;
-  width: 1.15rem;
-  border-top: 2px solid #fff3d7;
-}
+.de-damage-cues figcaption { margin-top: .35rem; }
 @media (max-width: 620px) {
   .de-boss-page .de-keeper-hero { grid-template-columns: 1fr; gap: .65rem; }
   .de-keeper-hero .de-window__fallback { max-width: none; }
