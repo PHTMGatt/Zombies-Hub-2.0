@@ -465,3 +465,19 @@
     padding: 1.25rem 1.75rem 1.75rem;
   }
 }
+
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 900px) {
+  .home-hero-panel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-hero-copy {
+    padding-bottom: 1rem;
+  }
+
+  .home-stats {
+    position: static;
+    margin: 0 1.75rem 1.25rem;
+  }
+}
