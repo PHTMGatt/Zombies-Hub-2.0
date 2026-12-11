@@ -73,8 +73,8 @@ const BossFight: React.FC = () => (
       </div>
 
       <aside className="de-ritual-reference" id="ghost-keeper-ritual">
-        <FieldPhoto src={ritual} fullSrc={ritualFull} width={960} height={540} alt="A translucent mint-green Keeper hovers on the snowy Double Tap bridge, one hand extended above a cyan light"
-          caption="Double Tap bridge · Original illustration" />
+        <FieldPhoto src={ritual} fullSrc={ritualFull} width={960} height={540} alt="The mint-green Keeper floats beside the lamp base at Double Tap, inside the white ritual circle opposite the ruined building"
+          caption="Double Tap ritual circle · Gameplay-based illustration" />
         <div>
           <h3>Ghost Keeper ritual</h3>
           <p>At Double Tap, insert the Keeper Stone before filling the circle. Blue asks for Storm, teal for Wolf, orange for Fire and purple for Void.</p>
