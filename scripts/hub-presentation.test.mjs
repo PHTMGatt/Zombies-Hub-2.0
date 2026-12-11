@@ -16,7 +16,7 @@ const featured = [
   ['Mob of the Dead', '/maps/mob-of-the-dead', 'Mob-Alcatraz-island.webp', '0d886d8e89864929522b0a81fad7e6cd81d02323c5f19134e55e1a751da7eb5a'],
   ['Der Eisendrache', '/maps/der-eisendrache', 'DE.webp', 'b18b45d9328c4025a7c884ca7c82108b9671f43f79dbf61ac27d2d43c1c0be6e'],
   ['Gorod Krovi', '/maps/gorod-krovi', 'GK.webp', '440e1958c994471a4a3ac621611d0a1d1299e6f0aed88a1a22767ca21731e7f5'],
-  ['Side Easter Eggs', '/side-easter-eggs', 'SideEE.webp', '850cf9101e18720c7d0bee8e8695e5dfba314496b30824cdce339b920aa8eda8'],
+  ['Side Easter Eggs', '/side-easter-eggs', 'SideEE-clocktower-plunger.webp', '72777854d79bc454f4fd3f9158e9a58080d60a48a9270c1a568153a1b0337ff2'],
 ];
 // Load the router and its consumers in one SSR graph so their contexts match.
 const cacheDir = mkdtempSync(join(tmpdir(), 'hub-presentation-'));

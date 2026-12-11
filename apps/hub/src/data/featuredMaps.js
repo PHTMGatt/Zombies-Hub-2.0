@@ -4,7 +4,7 @@ import RevelationsImg    from '../assets/images/Featured/Rev.webp';
 import MobOfTheDeadImg   from '../assets/images/Featured/Mob-Alcatraz-island.webp';
 import DerEisendracheImg from '../assets/images/Featured/DE.webp';
 import GorodKroviImg     from '../assets/images/Featured/GK.webp';
-import SideEEImg         from '../assets/images/Featured/SideEE.webp';
+import SideEEImg         from '../assets/images/Featured/SideEE-clocktower-plunger.webp';
 import { getDedicatedGuideRoute } from './dedicatedGuides';
 
 const featuredMaps = [
