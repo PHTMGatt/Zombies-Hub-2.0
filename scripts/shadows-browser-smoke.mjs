@@ -48,19 +48,68 @@ try {
       ['zh-guide-progress:shadows-of-evil', 'zh-soe-train-symbols', 'zh-soe-character'].forEach((key) => localStorage.removeItem(key));
     });
     await page.reload({ waitUntil: 'networkidle' });
-    assert.equal(await mainSteps(page).count(), 7, 'Shadows guide should list 7 steps');
+    assert.equal(await page.locator('li.soe-step').count(), 7, 'Shadows guide should list 7 steps');
 
-    // Flat main guide: the detail and the per-game tools live on the Step details tab.
-    const photoControls = page.getByRole('group', { name: 'Reference photograph' });
-    for (const label of ['Arch-Ovum circle', 'Ritual item']) {
-      const button = photoControls.getByRole('button', { name: label });
+    // The playbill shows one act of the quest at a time, and every step belongs to an act.
+    const actSteps = [['rituals'], ['sword', 'pap', 'upgrade'], ['flag', 'shadowman'], ['finale']];
+    const actLinks = page.getByRole('navigation', { name: 'Quest acts' }).getByRole('link');
+    const stepsOnStage = () => page.locator('li.soe-step:visible').evaluateAll(steps => steps.map(step => step.id));
+    assert.equal(await actLinks.count(), actSteps.length);
+    assert.deepEqual(await stepsOnStage(), actSteps[0], 'a plain visit opens the first act');
+    for (const [index, steps] of actSteps.entries()) {
+      await actLinks.nth(index).click();
+      await page.waitForURL(url => url.hash === '#' + steps[0]);
+      assert.deepEqual(await stepsOnStage(), steps);
+      assert.equal(await actLinks.nth(index).getAttribute('aria-current'), 'step');
+      await page.waitForFunction(id => {
+        const { top } = document.getElementById(id).getBoundingClientRect();
+        return top >= 0 && top < innerHeight / 2;
+      }, steps[0]);
+      const tab = await actLinks.nth(index).boundingBox();
+      assert(tab.height >= 44 && tab.y >= 0 && tab.y + tab.height <= height, 'the acts stay on screen at the step');
+      const next = page.getByRole('link', { name: /^Next act/ });
+      assert.equal(await next.count(), index < actSteps.length - 1 ? 1 : 0);
+      if (await next.count()) assert.equal(await next.getAttribute('href'), `${route}#${actSteps[index + 1][0]}`);
+    }
+    // Links straight to a step or a lookup open its act, and Back returns to the act before it.
+    for (const [hash, steps] of [['upgrade', actSteps[1]], ['shadowman', actSteps[2]], ['district-flags', actSteps[2]], ['districts', actSteps[0]]]) {
+      await page.goto(`${base}${route}#${hash}`, { waitUntil: 'networkidle' });
+      assert.deepEqual(await stepsOnStage(), steps, '#' + hash);
+      assert(await page.locator('#' + hash).isVisible());
+    }
+    await page.goBack();
+    assert.deepEqual(await stepsOnStage(), actSteps[2], 'Back returns to the previous act');
+
+    // Each photo sits at the step that needs it: ritual items in step 1, red circles in step 4.
+    const loaded = image => image.evaluate(async element => { element.loading = 'eager'; await element.decode(); return element.naturalWidth > 0; });
+    await page.goto(`${base}${route}#rituals`, { waitUntil: 'networkidle' });
+    const picker = page.getByRole('group', { name: 'Choose a district' });
+    const items = new Set();
+    for (const name of ['Canals', 'Waterfront', 'Footlight', 'Junction']) {
+      const button = picker.getByRole('button', { name });
       await button.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
       const before = await button.boundingBox();
       await button.click();
-      await page.locator('.soe-district-evidence .zoom-image__open img').evaluate(image => image.decode());
-      const after = await button.boundingBox();
+      const photo = page.locator('.soe-district-scene .zoom-image__open img');
+      assert(await loaded(photo));
+      assert.match(await photo.getAttribute('alt'), new RegExp(name));
+      items.add(await photo.getAttribute('src'));
       assert.equal(await button.getAttribute('aria-pressed'), 'true');
-      assert(Math.abs(after.y - before.y) < 1, label + ' stays under the cursor');
+      assert(Math.abs((await button.boundingBox()).y - before.y) < 1, name + ' stays under the cursor');
+    }
+    assert.equal(items.size, 4, 'every district has its own item photo');
+    await page.goto(`${base}${route}#upgrade`, { waitUntil: 'networkidle' });
+    const circles = page.locator('#upgrade .soe-circle-record__locations .zoom-image__open img');
+    assert.equal(await circles.count(), 4);
+    for (const photo of await circles.all()) assert(await loaded(photo));
+
+    // Step 5 lists both flag spots and the altar for all four districts.
+    await page.goto(`${base}${route}#flag`, { waitUntil: 'networkidle' });
+    const spots = page.locator('#district-flags dl > div');
+    assert.equal(await spots.count(), 4);
+    for (const spot of await spots.all()) {
+      assert.equal(await spot.locator('li').count(), 2);
+      assert.match(await spot.locator('dt').innerText(), /Altar: \S/);
     }
     const ritualsDetails = await stepDetails(page, base, route, 'rituals');
     assert.match(await page.locator('body').innerText(), /full ending require four players/i);

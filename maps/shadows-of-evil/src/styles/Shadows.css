@@ -92,7 +92,7 @@
   .shadows-module .soe-header__image { width: 100%; object-position: 67% 47%; }
   .shadows-module .soe-header__content { padding-block: 1.1rem; }
   .soe-title-sign { padding: .65rem 1.35rem .45rem; }
-  .soe-title-sign p { font-size: .6rem; }
+  .soe-title-sign p { gap: .35rem; font-size: .75rem; letter-spacing: .01em; }
   .shadows-module .soe-header h1 { font-size: clamp(2.25rem,7.7vw,3.15rem); }
   .soe-header::after { display: none; }
   .soe-title-sign::after { background: linear-gradient(115deg,#2b2025ef,#291a20e8); }
@@ -100,7 +100,7 @@
 @media(max-height:510px) and (orientation:landscape) {
   .shadows-module .soe-header__content { padding-block: .45rem; }
   .soe-title-sign { padding: .4rem 1.5rem; }
-  .soe-title-sign p { font-size: .58rem; }
+  .soe-title-sign p { gap: .4rem; font-size: .75rem; letter-spacing: .03em; }
   .shadows-module .soe-header h1 { font-size: 2.2rem; margin-block: .05rem; }
   .soe-marquee-rule { display: none; }
   .shadows-module .soe-shell { padding-top: 1rem; }
@@ -110,6 +110,6 @@
 @media(max-width:740px) {
   .shadows-module .soe-header__image { width: 100%; object-position: 78% 39%; }
   .shadows-module .soe-header__content { padding-block: 1rem; }
-  .shadows-module .soe-title-sign { padding: .5rem .88rem .4rem; }
+  .shadows-module .soe-title-sign { padding: .5rem 1.25rem .4rem; }
   .shadows-module .soe-header h1 { font-size: clamp(1.85rem,6.1vw,2.75rem); }
 }

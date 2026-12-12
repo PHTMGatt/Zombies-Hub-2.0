@@ -1,5 +1,6 @@
 import React, { useEffect, useReducer } from 'react';
 import PickTool from '../../../../shared/guide/PickTool';
+import ZoomImage from '../../../../shared/ui/ZoomImage';
 import { read, write } from '../../../../shared/storage';
 import { districts } from '../data/districts';
 import '../styles/ArchOvumCircles.css';
@@ -64,14 +65,17 @@ export default function ArchOvumCircles(picker) {
       <PickTool {...picker} />
       <fieldset className="soe-circle-record">
         <legend>Red circles</legend>
-        <p>Each player can clear one circle per round. Mark it after its Margwas fall. If you go down, place the egg again.</p>
+        <p>Mark a circle after its Margwas fall. If you go down, place the egg again.</p>
         <div className="soe-circle-record__locations">
-          {districts.map(({ name, circle }, i) => (
-            <label key={name}>
-              <input type="checkbox" checked={cleared[i]} disabled={!character}
-                aria-label={name + ' circle cleared'} onChange={event => setCleared(i, event.target.checked)} />
-              <span><strong>{name}</strong><small>{circle}</small></span>
-            </label>
+          {districts.map(({ name, circle, photo, photoHeight }, i) => (
+            <div key={name}>
+              <ZoomImage className="soe-landmark" src={photo} width={960} height={photoHeight} alt={name + ' Arch-Ovum circle.'} />
+              <label>
+                <input type="checkbox" checked={cleared[i]} disabled={!character}
+                  aria-label={name + ' circle cleared'} onChange={event => setCleared(i, event.target.checked)} />
+                <span><strong>{name}</strong><small>{circle}</small></span>
+              </label>
+            </div>
           ))}
         </div>
         <div className="soe-circle-record__foot">
