@@ -111,7 +111,7 @@ const gorodGuideSteps = [
     critical: ['Power the Hatchery generator first (basement, under a tarp by the incubators): destroy a Valkyrie Drone next to it. You get about 5 minutes; the green light only shows while it is on. If time runs out, press the button beside the generator to restart.'],
     // The compact solver and the valve map are on the Valve Solver tab (/maps/gorod-krovi/valves).
     refs: [
-      { type: 'chips', label: '6 valves', items: ['Dragon Command (by the Bowie)', 'Infirmary, downstairs', 'Tank Factory, bottom left', 'Armory, top', 'Dept. Store, 3rd floor', 'Supply Depot, under the Speed Cola stairs'] },
+      { type: 'chips', label: '6 valves', items: ['Dragon Command (by the Bowie)', 'Infirmary, by the bunk bed', 'Tank Factory, bottom left', 'Armory, top', 'Dept. Store, 3rd floor', 'Supply Depot, under the Speed Cola stairs'] },
       { type: 'warning', text: 'The whistling valve holds the Master Code Cylinder: never touch it.' },
     ],
     checklist: ['Five valves set', 'Cylinder at Dragon Command'],

@@ -26,6 +26,7 @@ names. All videos are the Black Ops III original. S8 is a solo guide; the others
 | S11 | side-ee | MrRoflWaffles, Dragon Strike upgrade (Draconite) guide (6:55) | https://www.youtube.com/watch?v=1yAdvnjykT0 | 2026-12-07 |
 | S12 | side-ee | MrRoflWaffles, Tiamat's Maw shield upgrade guide (4:58) | https://www.youtube.com/watch?v=iaY_sbbGd-g | 2026-12-07 |
 | S13 | side-ee | GregFPS, "All Gorod Krovi Side Easter Eggs" (9:52; live gameplay, no usable facts) | https://www.youtube.com/watch?v=3zECn4yFCpE | 2026-12-07 |
+| S14 | other | The Kronorium valve solver; Bryen built the original solver table from it (owner statement) | https://kronorium.com | 2026-12-12 |
 
 YouTube returned HTTP 429 on the first pass for S8; the retry fetched its auto-caption track (`en-orig`).
 S13 is listed because GK.js embeds it; its captions are banter and support no fact below.
@@ -73,6 +74,7 @@ A second CodeNamePizza guide (XKAkVUR3fUw, 14:21) was found but not pulled.
 - One valve whistles all game: it holds the Master Code Cylinder and is never turned. [S1 §Step Two: Interact with Valves]
 - With the generator on, one valve shows a green light; set the others (1-3) so all five read blue and the cylinder pops out. [S1 §Step Two: Interact with Valves] [S8 02:33]
 - All three main guides use the kronorium.com solver. [S7 05:40] [S8 02:33] [S9 03:00]
+- Our 30 valve settings come from the Kronorium, by way of Bryen's original Gorod-Krovi-Guide table; only Tank Station was renamed Tank Factory. [S14 §Valve solver]
 
 ### Step 3 KRONOS
 - Insert the cylinder in S.O.P.H.I.A., shoot the sides of the left wheels to spell KRONOS top to bottom, then press Use. [S1 §Step Three: Cracking S.O.P.H.I.A.'s Code] [S7 08:14] [S10 09:05]
