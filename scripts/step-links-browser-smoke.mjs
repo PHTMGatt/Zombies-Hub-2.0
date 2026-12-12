@@ -141,6 +141,26 @@ try {
   await page.goto(`${base}/maps/origins/ice-staff`, { waitUntil: 'networkidle' });
   assert.equal(new URL(page.url()).pathname, '/maps/origins/ice-staff', 'the Ice Staff page itself stays where it is');
   results.push('the old Ice Staff spots link lands on the gravestone spots');
+  // Skip to guide moves focus into the page and nothing else: the address keeps its step, and the step stays on screen.
+  // The second Revelations address names no step, so the page shows the one saved by the first.
+  for (const address of ['/maps/origins#rain-fire', '/maps/origins/og', '/maps/mob-of-the-dead#codes', '/maps/shadows-of-evil#flag',
+    '/maps/der-eisendrache#second-wisps', '/maps/der-eisendrache/step-details#step-5', '/maps/zetsubou-no-shima#reveal',
+    '/maps/gorod-krovi#valves', '/maps/revelations#symbols', '/maps/revelations', '/side-easter-eggs/gk#wings']) {
+    await page.goto(`${base}${address}`, { waitUntil: 'networkidle' });
+    await settled(page);
+    const view = async () => ({ shown: await page.locator('main').innerText(), scroll: await page.evaluate(() => window.scrollY) });
+    const before = await view();
+    const url = page.url();
+    await page.getByRole('link', { name: 'Skip to guide' }).focus();
+    await page.keyboard.press('Enter');
+    await settled(page);
+    assert.equal(await page.evaluate(() => document.activeElement?.id), 'zh-main', `${address}: Skip to guide moves focus into the page`);
+    const after = await view();
+    assert(after.shown === before.shown, `${address}: Skip to guide shows the same step`);
+    assert.equal(after.scroll, before.scroll, `${address}: Skip to guide leaves that step on screen`);
+    assert.equal(page.url(), url, `${address}: Skip to guide keeps the step in the address`);
+  }
+  results.push('Skip to guide keeps the step shown on every guide');
   // The page lands again once its fonts arrive, because they can move the step. A reader who has left by then stays
   // where they are, even when nothing but the scroll position shows it (scrollbar drag, iPhone status bar tap).
   for (const [route, id] of [['/maps/gorod-krovi', 'valves'], ['/maps/zetsubou-no-shima', 'reveal'], ['/maps/revelations', 'engines'], ['/side-easter-eggs/gk', 'wings']]) {
