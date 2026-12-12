@@ -23,7 +23,7 @@ const NAVIGATION_TIMEOUT_MS = 4000;
 const MAX_ASSETS = 400;
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(saveShell().then(() => self.skipWaiting()));
+  event.waitUntil(saveShell({ checkFiles: true }).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
@@ -64,7 +64,9 @@ async function asset(request) {
   return response;
 }
 
-async function saveShell() {
+// On a page visit, go by the names of the saved files. Opening them all while the page loads can make Chromium cut off
+// the start script the page is being handed, which leaves a blank page. Only an update checks what is in them.
+async function saveShell({ checkFiles = false } = {}) {
   const fresh = (url) => fetch(new Request(url, { cache: 'no-cache' }));
   const [page, files] = await Promise.all([fresh(SHELL_URL), fresh(FILES_URL).then((response) => response.json())]);
   const html = await page.clone().text();
@@ -72,10 +74,11 @@ async function saveShell() {
 
   // A page was opened before if any version of its script is saved: /assets/OriginsRoutes-<hash>.js
   const assets = await caches.open(ASSET_CACHE);
-  const opened = new Set((await assets.keys()).map(({ url }) => url.match(/\/assets\/(.+)-.{8}\.js$/)?.[1]));
+  const names = new Set((await assets.keys()).map(({ url }) => new URL(url).pathname));
+  const opened = new Set([...names].map((name) => name.match(/\/assets\/(.+)-.{8}\.js$/)?.[1]));
   const needed = new Set([...files.start, ...Object.keys(files.pages).filter((name) => opened.has(name)).flatMap((name) => files.pages[name])]);
   await Promise.all([...needed].map(async (file) => {
-    if (await savedAsset(assets, file)) return;
+    if (checkFiles ? await savedAsset(assets, file) : names.has(file)) return;
     const response = await download(file);
     if (!keepable(response)) throw new Error(`${file} did not download`);
     await assets.put(file, response);

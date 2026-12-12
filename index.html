@@ -22,6 +22,14 @@
     <meta name="twitter:image" content="https://zombies-hub-2-0.onrender.com/og-image.png" />
     <link rel="icon" type="image/svg+xml" href="/zombies-hub-mark.svg" />
     <title>Call of Duty Zombies Easter Egg Guides | Zombies Hub 2.0</title>
+    <script>
+      // Without the app's own script the page stays blank: the connection cut it off, or a deploy just replaced it.
+      // Load the page again, once. A page that already is a reload is left alone, so this never loops.
+      addEventListener('error', function (event) {
+        var visit = performance.getEntriesByType('navigation')[0];
+        if (event.target.type === 'module' && visit && visit.type !== 'reload') location.reload();
+      }, true);
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -11,17 +11,20 @@ const sameSite = response => Object.defineProperty(response, 'type', { value: 'b
 const pathOf = request => new URL(request.url ?? request, origin).pathname;
 
 // The browser's side of a worker: saved caches by name, and `site`, what the host answers now (path → response).
-// `storage` set to 'full' or 'blocked' fails like a browser's; `kept` is what its own HTTP cache answers before the host.
+// `read` lists the saved files it opened. `storage` set to 'full' or 'blocked' fails like a browser's; `kept` is what its own HTTP cache answers before the host.
 function startWorker(site, saved = {}) {
   const listeners = {};
   const stores = new Map(Object.entries(saved).map(([name, files]) => [name, new Map(Object.entries(files))]));
-  const browser = { stores, skipped: false, expire: undefined, storage: 'ok', kept: {} };
+  const browser = { stores, skipped: false, expire: undefined, storage: 'ok', kept: {}, read: [] };
   const answer = async request => sameSite((request.cache !== 'reload' && browser.kept[pathOf(request)] || site[pathOf(request)])?.clone() ?? page('the app, for a missing file'));
   const open = name => {
     if (!stores.has(name)) stores.set(name, new Map());
     const files = stores.get(name);
     return {
-      match: async request => files.get(pathOf(request))?.clone(),
+      match: async request => {
+        browser.read.push(pathOf(request));
+        return files.get(pathOf(request))?.clone();
+      },
       put: async (request, response) => {
         if (browser.storage === 'full') throw new Error('QuotaExceededError');
         files.set(pathOf(request), response);
@@ -182,4 +185,28 @@ test('a script the browser remembers as the app page is asked for again at the h
   browser.kept[path] = page('the app, from a half-finished deploy');
   assert.equal(await (await browser.load(path)).text(), 'start 1');
   assert.equal(await browser.text('zh-assets-v1', path), 'start 1');
+});
+
+// In Chromium, opening many saved files while a page loads can cut off the start script the page is being handed: a blank page.
+test('a page visit refreshes the offline copy without opening the saved files', async () => {
+  const path = '/assets/OriginsRoutes-00000002.js';
+  const site = { ...version(2, guides), [path]: script('origins 2'), '/assets/OriginsRoutes-00000002.css': script('origins 2') };
+  const browser = startWorker(site, fromFirstVersion());
+  await browser.send('install').background;
+  browser.stores.get('zh-assets-v1').delete(path);
+  browser.read.length = 0;
+  const visit = browser.navigate('/maps/origins', Promise.resolve(page('Origins')));
+  await visit.response;
+  await visit.background;
+  assert.deepEqual(browser.read, []);
+  assert.equal(await browser.text('zh-assets-v1', path), 'origins 2', 'a missing file is still saved');
+});
+
+test('an update replaces a script the first version saved as the app page', async () => {
+  const path = '/assets/index-00000002.js';
+  const saved = fromFirstVersion();
+  saved['zh-assets-v1'][path] = page('the app, from a half-finished deploy');
+  const browser = startWorker(version(2), saved);
+  await browser.send('install').background;
+  assert.equal(await browser.text('zh-assets-v1', path), 'start 2');
 });

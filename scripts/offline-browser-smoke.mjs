@@ -41,6 +41,26 @@ try {
   for (const [route] of visited) await page.goto(`${base}${route}`, { waitUntil: 'networkidle' });
   results.push('worker installed and controlling');
 
+  // The app's own script fails to load: cut off once, or gone for good because a deploy replaced it (the host then
+  // answers with the app's page). The page loads itself again, once, instead of staying blank.
+  for (const [failure, failures, asked, drawn] of [['cut off once', 1, 2, true], ['gone for good', Infinity, 2, false]]) {
+    const unlucky = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block' });
+    const tab = await unlucky.newPage();
+    let requests = 0;
+    await tab.route(/\/assets\/index-[^/]+\.js$/, async (route) => {
+      if (await route.request().frame().evaluate((url) => !document.querySelector(`script[src="${new URL(url).pathname}"]`), route.request().url())) return route.continue();
+      requests += 1;
+      if (requests > failures) return route.continue();
+      return failures === 1 ? route.abort('aborted') : route.fulfill({ contentType: 'text/html', body: '<!doctype html>' });
+    });
+    await tab.goto(`${base}/maps/origins?from=test#staffs`, { waitUntil: 'load' });
+    assert.equal(await tab.locator('#zh-main').count() > 0, drawn, `start script ${failure}: ${drawn ? 'the page is drawn after all' : 'nothing to draw'}`);
+    assert.equal(requests, asked, `start script ${failure}: asked for ${asked} times, never in a loop`);
+    assert.equal(new URL(tab.url()).search + new URL(tab.url()).hash, '?from=test#staffs', `start script ${failure}: the address stays`);
+    await unlucky.close();
+    results.push(`start script ${failure}: one reload`);
+  }
+
   // Someone whose first visit ever is a guide, with no second page load before the connection goes.
   const firstVisit = await browser.newContext({ viewport: { width, height } });
   const guide = await firstVisit.newPage();
