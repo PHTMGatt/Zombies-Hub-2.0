@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link, NavLink, useMatch } from 'react-router-dom';
 import { dedicatedGuideSet } from '../data/dedicatedGuides';
+import summoningKey from '../assets/images/summoning-key.webp';
+import summoningKeyStill from '../assets/images/summoning-key-still.png';
 import '../styles/hub-header.css';
 
 const navClass = ({ isActive }) => (isActive ? 'active' : undefined);
@@ -20,7 +22,10 @@ export default function HubHeader() {
   return (
     <header className="hub-header">
       <NavLink to="/" className="hub-header__brand" aria-label="Zombies Hub 2.0 home">
-        <span className="hub-header__mark" aria-hidden="true">ZH</span>
+        <picture className="hub-header__mark" aria-hidden="true">
+          <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcSet={summoningKey} />
+          <img src={summoningKeyStill} width="38" height="38" alt="" />
+        </picture>
         <span className="hub-header__brand-copy">
           <strong>Zombies Hub</strong>
           <small>2.0</small>
