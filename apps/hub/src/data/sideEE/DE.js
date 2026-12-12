@@ -61,7 +61,7 @@ export const deSteps = [
   {
     id: 'gondola',
     title: 'Second gondola',
-    goal: 'Right at spawn, throw grenades into the departing gondola before it leaves. On your fifth Tram Fuse use, the second gondola comes with a reward: Monkey Bombs, or a Pack-a-Punched Man-o-War or Haymaker.',
+    goal: 'Right at spawn, throw one grenade into the departing gondola before it leaves. On your fifth Tram Fuse use, the second gondola comes with a reward: Monkey Bombs, or a Pack-a-Punched Man-o-War or Haymaker.',
   },
   {
     id: 'plunger',

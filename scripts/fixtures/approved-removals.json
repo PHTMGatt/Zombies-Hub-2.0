@@ -5360,5 +5360,59 @@
     "replacedBy": ["Enter the Keeper arena: Use the DG-4’s trap mode. In solo, plant on one blue pyramid tile. In co-op, plant together on separate tiles."],
     "reason": "The preceding instruction implied multiple simultaneous placements in solo. One player plants one DG-4. A co-op team plants one per player.",
     "spec": "docs/sources/der-eisendrache.md, Boss prep and entry (S1, S9 14:49, S17 17:20)."
+  },
+  {
+    "layer": "data",
+    "text": "Warm the egg, wait one round, finish three trials, incubate it, cash it in at spawn.",
+    "replacedBy": [
+      "Warm the egg, finish that round and one full round, finish three trials, incubate it, cash it in at spawn."
+    ],
+    "reason": "Bryen approved this correction on 2026-12-12 if it was fact-checked. The egg cools after the round it was warmed in plus one full round.",
+    "spec": "Game script zm_stalingrad_gauntlet.gsc, function_d0ba871e; docs/sources/gorod-krovi.md, Cooling"
+  },
+  {
+    "layer": "data",
+    "text": "Wait one round",
+    "replacedBy": [
+      "Finish that round, then one full round"
+    ],
+    "reason": "Bryen approved this correction on 2026-12-12 if it was fact-checked. The egg cools after the round it was warmed in plus one full round.",
+    "spec": "Game script zm_stalingrad_gauntlet.gsc, function_d0ba871e"
+  },
+  {
+    "layer": "data",
+    "text": "Shoot down the green Dragon Egg in the Hatchery, warm it in the Dragon Command nest with dragon fire or Dragon Strike, wait one round, complete the three egg trials, then incubate it in the Hatchery basement.",
+    "replacedBy": [
+      "Shoot down the green Dragon Egg in the Hatchery, warm it in the Dragon Command nest with dragon fire or Dragon Strike, finish that round and one full round, complete the three egg trials, then incubate it in the Hatchery basement."
+    ],
+    "reason": "Bryen approved this correction on 2026-12-12 if it was fact-checked. The egg cools after the round it was warmed in plus one full round.",
+    "spec": "Game script zm_stalingrad_gauntlet.gsc, function_d0ba871e"
+  },
+  {
+    "layer": "data",
+    "text": "After the warm-up round, complete the three egg trials: napalm/dragon-fire zombie kills, single-shot penetration multi-kills, and melee kills.",
+    "replacedBy": [
+      "After the full cooling round, complete the three egg trials: napalm/dragon-fire zombie kills, single-shot penetration multi-kills, and melee kills."
+    ],
+    "reason": "Bryen approved this correction on 2026-12-12 if it was fact-checked. The trials open after the egg has cooled for a full round.",
+    "spec": "Game script zm_stalingrad_gauntlet.gsc, function_d0ba871e"
+  },
+  {
+    "layer": "data",
+    "text": "Outside the Clock Tower",
+    "replacedBy": [
+      "Castle turret, from outside the Clock Tower"
+    ],
+    "reason": "Bryen approved this correction on 2026-12-12 if it was fact-checked. The label now names the bonfire and where to stand to see it.",
+    "spec": "docs/sources/der-eisendrache.md, Storm Bow bonfires [S4] [S12] [S17]; codzombiesguides.com Der Eisendrache main quest [S21]"
+  },
+  {
+    "layer": "data",
+    "text": "Mountain near Rocket Test",
+    "replacedBy": [
+      "Far ridge, from the KRM wall buy near Double Tap"
+    ],
+    "reason": "Bryen approved this correction on 2026-12-12 if it was fact-checked. The label now names the bonfire and where to stand to see it.",
+    "spec": "docs/sources/der-eisendrache.md, Storm Bow bonfires [S4] [S12] [S17]; codzombiesguides.com Der Eisendrache main quest [S21]"
   }
 ]

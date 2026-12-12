@@ -76,7 +76,7 @@ const deGuideSteps = [
             links: [{ to: `${BASE}/bows/electric`, label: 'Storm Bow page', tone: TONE.storm }],
             refs: [
               { type: 'facts', items: [{ k: 'Start', v: bowGuides.storm.start }, { k: 'Difficulty', v: bowGuides.storm.difficulty }] },
-              { type: 'chips', label: 'Bonfires (charged shots)', items: ['Cliff at the Rocket Platform', 'Outside the Clock Tower', 'Mountain near Rocket Test'] },
+              { type: 'chips', label: 'Bonfires (charged shots)', items: ['Castle turret, from outside the Clock Tower', 'Far ridge, from the KRM wall buy near Double Tap', 'High cliff, right of the Rocket Test tunnel exit'] },
               { type: 'chips', label: 'Urns (souls)', items: ['Under the Clock Tower stairs', 'Above Double Tap by the workbench', 'Rocket tunnel'] },
               { type: 'list', items: stepTitles('storm') },
             ],

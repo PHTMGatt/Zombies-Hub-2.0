@@ -64,7 +64,7 @@ const gorodGuideSteps = [
   {
     id: 'dragon-boss',
     title: 'Kill the dragon',
-    goal: 'Wait for Nikolai’s harpoon at each landing. Shoot the glowing wound on the right wing, then the belly, then the neck.',
+    goal: 'Wait for Nikolai’s harpoon at each landing. Shoot the glowing wound: right shoulder by the wing, then belly, then neck.',
     links: [{ to: `${BASE}/boss`, section: 'dragon-phase', label: 'Boss Fight' }, { to: DETAILS, section: 'step-10', label: 'Step details' }],
   },
   {

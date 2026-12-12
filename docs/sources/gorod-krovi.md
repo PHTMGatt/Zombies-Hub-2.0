@@ -92,7 +92,7 @@ A second CodeNamePizza guide (XKAkVUR3fUw, 14:21) was found but not pulled.
 
 ### Step 5 S.O.P.H.I.A.'s tasks
 - Start each with the button under the monitor; five random, Information Download always last; not on a Valkyrie round; a fail waits a round. [S1 §Step Five: S.O.P.H.I.A.'s Six Tasks] [S7 20:34]
-- Bombs: the screen blinks fast then slow; the slow order counts. Solo 3 min, co-op 2 min; a fail downs everyone outside the safe areas. [S1 §Step Five: S.O.P.H.I.A.'s Six Tasks] [S10 10:17]
+- Bombs: the screen blinks fast then slow; the slow order counts. Solo 3 min, co-op 2 min in these sources; the game script (zm_stalingrad_ee_main.gsc, function_df3d4b2f, read 2026-12-12) gives 3:00, 2:00, 1:30 and 1:00 for one to four players; a fail downs everyone outside the safe areas. [S1 §Step Five: S.O.P.H.I.A.'s Six Tasks] [S10 10:17]
 - Bomb spots: Dragon Command balcony left; Infirmary brick column; Armory bottom by the Wunderfizz; Tank Factory top room by the GobbleGum; Supply Depot by the wall map; Department Store first floor behind the stairs. [S1 §Step Five: S.O.P.H.I.A.'s Six Tasks] [S7 13:50]
 - Rofl records the order on his phone; co-op should wait 2-3 s between defuses. [S7 16:00] [S1 §Step Five: S.O.P.H.I.A.'s Six Tasks]
 - Gersh: a humming yellow orb; only Pack-a-Punched hits damage it; three quotes, then it goes to Dragon Command by itself. About 2 min without damage fails it. [S1 §Step Five: S.O.P.H.I.A.'s Six Tasks] [S7 23:03] [S10 09:05]
@@ -151,8 +151,8 @@ A second CodeNamePizza guide (XKAkVUR3fUw, 14:21) was found but not pulled.
 ## Speedrun
 
 ## Conflicts
-- Egg cooling: rest of the round plus one full round [S6 §How to Obtain] vs two rounds [S8 01:36] [S10 04:41] vs one round [S7 10:39]. Guide (gorodRun.js:21, stepDetails.js:89) says one round.
-- Dragon weak points: right wing, belly, neck [S1 §Step Seven: The Boss Fight] vs armpit, belly, neck [S7 28:58] [S7 29:23]. Guide (stepDetails.js:168) says right wing.
+- Egg cooling: rest of the round plus one full round [S6 §How to Obtain] vs two rounds [S8 01:36] [S10 04:41] vs one round [S7 10:39]. **Settled 2026-12-12** by the game script (zm_stalingrad_gauntlet.gsc, function_d0ba871e): rest of the round plus one full round. Guide updated.
+- Dragon weak points: right wing, belly, neck [S1 §Step Seven: The Boss Fight] vs armpit, belly, neck [S7 28:58] [S7 29:23]. **Settled 2026-12-12** by the game script (zm_stalingrad_dragon.gsc, function_da9435cb): the first wound is on the right shoulder. Guide updated.
 - All-perks time limit: 115 min [S1 §Prerequisites] vs 90 min [S10 13:50] vs Lexify's unclear "hour 15" [S9 08:22]. Guide (stepDetails.js:54) says 115.
 - Shield kills for Tiamat's Maw: 50 [S4 §Tiamat's Maw] vs 40-50 [S12 00:41] vs 30 [S10 01:49].
 - Dragon Strike kills for Draconite: about 40 [S5 §Upgrading to the Draconite Controller] vs 40-50 [S11 00:39] vs 50 [S10 03:16].
