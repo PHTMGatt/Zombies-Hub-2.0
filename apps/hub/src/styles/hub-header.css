@@ -255,3 +255,13 @@
 @media (max-width: 700px), (max-height: 500px) and (orientation: landscape) {
   .hub-header__brand { min-height: 44px; margin-block: -6px; }
 }
+
+/* The 44px link boxes reach up under the ZH mark on phones, so the active tab's panel touched the logo.
+   Keep the full tap box, but paint the panel only inside it. */
+@media (max-width: 700px) and (orientation: portrait) {
+  .hub-header__nav a {
+    border-block: 5px solid transparent;
+    background-clip: padding-box;
+  }
+  .hub-header__nav a.active::after { bottom: 0.15rem; }
+}

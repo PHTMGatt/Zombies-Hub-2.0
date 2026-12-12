@@ -91,8 +91,11 @@ function RootLayout() {
 
   // Links from before step anchors (/maps/<map>?ref=<stepId>) land on the same step.
   useLayoutEffect(() => {
-    const legacyRef = pathname.startsWith('/maps/') ? new URLSearchParams(search).get('ref') : null;
-    if (legacyRef && !retiredEdition) navigate(`${pathname}#${encodeURIComponent(legacyRef)}`, { replace: true });
+    const params = new URLSearchParams(search);
+    const legacyRef = pathname.startsWith('/maps/') ? params.get('ref') : null;
+    if (!legacyRef || retiredEdition) return;
+    params.delete('ref');
+    navigate({ pathname, search: params.toString(), hash: encodeURIComponent(legacyRef) }, { replace: true });
   }, [pathname, search, navigate, retiredEdition]);
 
   useLayoutEffect(() => {

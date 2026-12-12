@@ -64,7 +64,9 @@ async function asset(request) {
   const cached = await cache.match(request);
   if (cached) return cached;
   const response = await fetch(request);
-  if (response.ok && response.type === 'basic') {
+  // After a deploy the host can answer a missing /assets file with the app's HTML; never save that.
+  const isPage = (response.headers.get('content-type') ?? '').includes('text/html');
+  if (response.ok && response.type === 'basic' && !isPage) {
     await cache.put(request, response.clone());
     trimAssets(cache).catch(() => {});
   }

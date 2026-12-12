@@ -18,7 +18,7 @@ export default function EasterEggs() {
         <h1 className="page-title">Main Easter Eggs</h1>
         <MapFilter page="easter-eggs" value={show} onChange={setShow} counts={counts} />
       </header>
-      <div className="maps-content" aria-live="polite">
+      <div className="maps-content">
         {catalogGames.map(title => {
           const group = cards.filter(map => map.game === title);
           if (!group.length) return null;

@@ -71,7 +71,7 @@ export default function AllMaps() {
               placeholder="Search maps, games, or DLC..."
               autoComplete="off"
             />
-            <span>{show === 'full-guides' ? guideInventoryLabel(filteredMaps) : filteredMaps.length + (filteredMaps.length === 1 ? ' release' : ' releases')}</span>
+            <span role="status">{show === 'full-guides' ? guideInventoryLabel(filteredMaps) : filteredMaps.length + (filteredMaps.length === 1 ? ' release' : ' releases')}</span>
             {query && (
               <button
                 type="button"
@@ -88,7 +88,7 @@ export default function AllMaps() {
         </div>
       </header>
 
-      <div className="maps-content" aria-live="polite">
+      <div className="maps-content">
         {groups.map(({ game, releases: section }) => (
           <section className="game-section" id={eraId(game)} key={game}>
             <div className="game-header">

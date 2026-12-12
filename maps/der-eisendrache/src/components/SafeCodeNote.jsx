@@ -39,6 +39,7 @@ export default function SafeCodeNote({ readOnly = false } = {}) {
   const [editing, setEditing] = useState(null);
   const slotRefs = useRef([]);
   const choiceRefs = useRef([]);
+  const noteRef = useRef(null);
   const id = useId();
 
   useEffect(() => {
@@ -66,6 +67,15 @@ export default function SafeCodeNote({ readOnly = false } = {}) {
     if (editing === null) return;
     const selected = choiceRefs.current.find(node => node?.getAttribute('aria-pressed') === 'true');
     focusControl(selected ?? choiceRefs.current[0]);
+  }, [editing]);
+
+  // iOS Safari reports no relatedTarget when a button is tapped, so blur alone cannot tell an
+  // inside tap from an outside one. Taps outside the note are handled here instead.
+  useEffect(() => {
+    if (editing === null) return undefined;
+    const outside = event => { if (!noteRef.current?.contains(event.target)) setEditing(null); };
+    document.addEventListener('pointerdown', outside);
+    return () => document.removeEventListener('pointerdown', outside);
   }, [editing]);
 
   function close(position = editing) {
@@ -104,8 +114,8 @@ export default function SafeCodeNote({ readOnly = false } = {}) {
     </ol>
   </div>;
   return (
-    <div className="de-safe-note" role="group" aria-labelledby={id + '-title'}
-      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setEditing(null); }}
+    <div className="de-safe-note" ref={noteRef} role="group" aria-labelledby={id + '-title'}
+      onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setEditing(null); }}
       onKeyDown={event => {
         if (event.key === 'Escape' && editing !== null) {
           event.preventDefault();

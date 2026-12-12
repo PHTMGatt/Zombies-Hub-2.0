@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigationType } from 'react-router-dom';
 import './step-details.css';
 import useHashFocus from './useHashFocus';
 
@@ -44,7 +44,10 @@ function RefText({ ref_ }) {
 }
 
 export default function StepDetails({ steps, guidePath, returnLink, title = 'Step details' }) {
-  useHashFocus();
+  const { state } = useLocation();
+  const navigationType = useNavigationType();
+  // A step picker on this page keeps its own focus; links, Back and fresh loads still move it to the step.
+  useHashFocus(navigationType === 'POP' || !state?.inPlaceSelection);
   return (
     <div className="step-details">
       <h2 className="step-details__title">{title}</h2>
