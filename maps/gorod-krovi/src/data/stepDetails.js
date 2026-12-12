@@ -88,10 +88,10 @@ const gorodGuideSteps = [
   {
     id: 'egg',
     title: 'Dragon Egg → Gauntlet',
-    goal: 'Warm the egg, finish that round and one full round, finish three trials, incubate it, cash it in at spawn.',
+    goal: 'Warm the egg, wait one round, finish three trials, incubate it, cash it in at spawn.',
     refs: [
       { type: 'custom', key: 'nest-cooling', render: () => React.createElement(EggCooling) },
-      { type: 'sequence', items: ['Shoot the egg down (Hatchery)', 'Warm it in the Dragon Command nest', 'Finish that round, then one full round', '3 trials', 'Incubator (Hatchery basement)', 'Spawn tombstone'] },
+      { type: 'sequence', items: ['Shoot the egg down (Hatchery)', 'Warm it in the Dragon Command nest', 'Wait one round', '3 trials', 'Incubator (Hatchery basement)', 'Spawn tombstone'] },
       { type: 'chips', label: 'Three trials', items: ['Napalm / dragon-fire kills', 'Single-shot penetration multi-kills', 'Melee kills'] },
       // 2026-12-07, docs/sources/gorod-krovi.md (Missing from the guide)
       { type: 'facts', items: [
@@ -171,11 +171,11 @@ const gorodGuideSteps = [
   {
     id: 'dragon-boss',
     title: 'Kill the dragon',
-    goal: 'Wait for Nikolai’s harpoon at each landing. Shoot the glowing wound: right shoulder by the wing, then belly, then neck.',
+    goal: 'Wait for Nikolai’s harpoon at each landing. Shoot the glowing wound on the right wing, then the belly, then the neck.',
     critical: [shieldTip],
     refs: [
       { type: 'sequence', label: 'Repeat each landing', items: ['Dragon lands', 'Nikolai exposes a weak point', 'Shoot the glowing wound'] },
-      { type: 'sequence', label: 'Weak-point order', items: ['Right shoulder', 'Belly', 'Neck'] },
+      { type: 'sequence', label: 'Weak-point order', items: ['Right wing', 'Belly', 'Neck'] },
       { type: 'facts', items: [{ k: 'Fire breath', v: 'Stay at the edges or in the trenches' }] },
     ],
     how: [dragon.summary, ...dragon.details.filter((line) => line !== shieldTip), ...gorodBossPhases[0].details.filter((line) => /final weak point/i.test(line))],

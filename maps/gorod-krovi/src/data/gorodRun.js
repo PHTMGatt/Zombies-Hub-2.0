@@ -21,9 +21,9 @@ export const gorodRun = [
   },
   {
     title: 'Warm the Dragon Egg + Earn Siegfried',
-    summary: 'Shoot down the green Dragon Egg in the Hatchery, warm it in the Dragon Command nest with dragon fire or Dragon Strike, finish that round and one full round, complete the three egg trials, then incubate it in the Hatchery basement.',
+    summary: 'Shoot down the green Dragon Egg in the Hatchery, warm it in the Dragon Command nest with dragon fire or Dragon Strike, wait one round, complete the three egg trials, then incubate it in the Hatchery basement.',
     details: [
-      'After the full cooling round, complete the three egg trials: napalm/dragon-fire zombie kills, single-shot penetration multi-kills, and melee kills.',
+      'After the warm-up round, complete the three egg trials: napalm/dragon-fire zombie kills, single-shot penetration multi-kills, and melee kills.',
       'Place the trial-complete egg in the Hatchery basement Incubator and charge it with zombie souls.',
       'When the cooled egg is ready, return it to the spawn tombstone to receive the Gauntlet of Siegfried.',
     ],
@@ -141,7 +141,7 @@ export const gorodChallenges = [
     objective: 'Watch the Dragon Command screen, memorize the flashed location order, then disable every terminal in that same order.',
     tip: 'Write or screenshot the sequence before leaving Dragon Command if needed.',
     rules: [
-      'Bombs: the SLOW flash order is the real one. about 3:00 solo, 2:00 with two players, 1:30 with three, 1:00 with four; failing downs everyone outside the safe zones.',
+      'Bombs: the SLOW flash order is the real one. 3 minutes solo, 2 in co-op; failing downs everyone outside the safe zones.',
       'Bombs in co-op: wait 2-3 seconds between defuses.',
     ],
   },
