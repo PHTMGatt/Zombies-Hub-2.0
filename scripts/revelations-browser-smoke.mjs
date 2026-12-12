@@ -5,17 +5,16 @@ import helmets from '../maps/revelations/src/data/helmets.js';
 import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { guideNav, guideTabs, mainSteps, nowPlaying } from './smoke-contract.mjs';
-import { selectQuestStep } from './smoke-helpers.mjs';
+import { selectQuestStep, saveReport } from './smoke-helpers.mjs';
 import { loadModules } from './guide-content.mjs';
 import upgradeSpots from '../maps/revelations/src/data/ApothiconUpgradeData.js';
 import eggAreas from '../maps/revelations/src/data/eggData.js';
 import soundSpots from '../maps/revelations/src/data/SoundStepData.js';
 import throws from '../maps/revelations/src/data/SummoningKey.js';
-import { HUNT_VIDEO } from '../maps/revelations/src/data/huntData.js';
+import { HUNT_VIDEO, throwsTargets } from '../maps/revelations/src/data/huntData.js';
 
 const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
 const artifactDir = new URL('./artifacts/', new URL('../', import.meta.url));
-const reportUrl = new URL('browser-smoke.json', artifactDir);
 import { VIEWPORTS } from './smoke-viewports.mjs';
 const results = [];
 const mainRoute = '/maps/revelations';
@@ -60,6 +59,12 @@ async function assertClip(page, start, end, label) {
   assert((await nowPlaying(page).innerText()).includes(label), 'Player names the selected clip: ' + label);
   const route = page.url();
   await card.getByRole('button', { name: /^Play / }).click();
+  await assertPlays(page, start, end, route);
+}
+
+// The clip plays in its own card from its first second and stops at its last, and the guide stays open.
+async function assertPlays(page, start, end, route) {
+  const card = page.locator('.rev-video');
   const player = card.locator('iframe');
   await player.waitFor({ state: 'visible' });
   await card.getByText('Playing', { exact: true }).waitFor();
@@ -106,6 +111,42 @@ async function checkClips(page, groupName, items, checkSelection) {
     await dialog.waitFor({ state: 'hidden' });
     assert(await enlarge.evaluate(button => button === document.activeElement));
     if (checkSelection) await checkSelection(index);
+  }
+}
+
+// Throws jump straight into the film: choosing a target plays it at once, and its photo waits behind a button.
+async function checkThrows(page) {
+  const card = page.locator('.rev-video');
+  const rows = page.getByRole('group', { name: 'Summoning Key throws', exact: true }).getByRole('button');
+  assert.equal(await card.locator('iframe').count(), 0, 'The film does not start before a target is chosen');
+  assert(await card.getByRole('button', { name: /^Play / }).isVisible());
+  assert.equal(await rows.count(), throws.length);
+  const glyphs = await rows.locator('svg path').evaluateAll(paths => paths.map(path => path.getAttribute('d')));
+  assert.equal(new Set(glyphs.filter(Boolean)).size, throws.length, 'Each throw has its own landmark sign');
+  const route = page.url();
+  for (const [index, item] of throws.entries()) {
+    const row = rows.nth(index);
+    const label = item.name.replace(/^Throw \d+: /, '');
+    const text = await row.innerText();
+    assert(text.includes(label), 'Row names ' + label);
+    const range = timestamp(item.start) + ' – ' + timestamp(item.end);
+    assert(text.includes(range), label + ' shows its clip range ' + range);
+    await row.click();
+    assert.equal(await row.getAttribute('aria-pressed'), 'true');
+    assert.equal(await rows.and(page.locator('[aria-pressed="true"]')).count(), 1, 'One selected throw');
+    assert((await nowPlaying(page).innerText()).includes(label), 'Player names the selected throw: ' + label);
+    await assertPlays(page, item.start, item.end, route);
+    const enlarge = page.getByRole('button', { name: /^Enlarge photo:/ });
+    await enlarge.click();
+    const dialog = page.getByRole('dialog');
+    await dialog.waitFor();
+    const photo = dialog.locator('img');
+    assert((await photo.getAttribute('src')).includes('/' + throwsTargets[index].id + '-'), label + ' opens its own photo');
+    assert(await photo.evaluate(async image => { await image.decode(); return image.naturalWidth > 0; }), label + ' photo loads');
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({ state: 'hidden' });
+    assert(await enlarge.evaluate(button => button === document.activeElement));
+    assert.equal(await card.locator('iframe').count(), 0, 'Opening the photo stops the film');
   }
 }
 
@@ -162,7 +203,8 @@ try {
       .filter(link => !link.closest('header nav') && !link.hasAttribute('data-step-link'))
       .map(link => link.pathname));
     assert.deepEqual(extraSectionLinks, [mainRoute + '/helmets'], 'Main Guide adds one headgear link outside its banner');
-    assert.equal(await page.getByRole('link', { name: /masks & helmets/i }).getAttribute('href'), mainRoute + '/helmets');
+    // The link carries the step on screen, so the helmets page can bring the player back to it.
+    assert.equal(await page.getByRole('link', { name: /masks & helmets/i }).getAttribute('href'), mainRoute + '/helmets?from=engines');
     const headgearCover = await page.locator('.rev-headgear-link img').getAttribute('src');
     await assertCssImageLoaded(page, mainRoute, '.rev-header');
     await assertCssImageLoaded(page, mainRoute, '.rev-backdrop');
@@ -238,11 +280,14 @@ try {
     await page.getByRole('link', { name: 'Main EEs', exact: true }).click();
     await page.locator('a[data-map="revelations"][href="/maps/revelations"]').click();
     await page.waitForURL(base + mainRoute);
+    // The address changes while the catalogue is still drawn. Read the step as soon as the guide replaces it.
+    await page.getByRole('heading', { name: 'Revelations Easter Egg Guide', level: 1 }).waitFor();
     assert(await page.locator('article#symbols').isVisible(), 'The catalogue restores the last quest step');
     assert.equal(await status.textContent(), 'Your order: 3, 1, 4, 2');
     await selectQuestStep(page, 'keeper');
     await page.goBack();
     await page.waitForURL(base + mainRoute);
+    await page.locator('article#keeper').waitFor({ state: 'hidden' });
     assert(await page.locator('article#symbols').isVisible(), 'Back restores this plain history entry');
     await undo.click();
     assert.equal(await status.textContent(), 'Your order: 3, blank, 4, 2');
@@ -258,6 +303,8 @@ try {
       }
     }
     await page.goto(base + mainRoute + '#engines');
+    // Landing scrolls to the step once and focuses it. Scroll up only after that, as a player would.
+    await page.waitForFunction(() => document.activeElement?.id === 'engines');
     await page.evaluate(() => {
       document.activeElement?.blur();
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -340,7 +387,7 @@ try {
 
     await openReference('/summoning-key', 'Summoning Key Throws');
     assert.equal(throws.length, 7);
-    await checkClips(page, 'Summoning Key throws', throws);
+    await checkThrows(page);
     results.push({ width, route: mainRoute + '/summoning-key', passed: true });
 
     await openReference('/sound-step', 'Sound Step');
@@ -358,7 +405,7 @@ try {
 
     const helmetsRoute = '/maps/revelations/helmets';
     await page.goto(base + helmetsRoute);
-    const items = page.getByRole('navigation', { name: 'Choose headgear' });
+    const items = page.getByRole('navigation', { name: 'Masks & Helmets', exact: true });
     assert.equal(await items.getByRole('link').count(), helmets.length);
     assert.equal(await page.locator('.rev-exhibit').getAttribute('data-item'), 'apothicon');
     assert.equal(await page.locator('.rev-exhibit__photo img').getAttribute('src'), headgearCover);
@@ -495,11 +542,5 @@ try {
   await browser.close();
 }
 
-let existing = [];
-try {
-  existing = JSON.parse(await fs.readFile(reportUrl, 'utf8'));
-} catch (error) {
-  if (error.code !== 'ENOENT') throw error;
-}
-await fs.writeFile(reportUrl, JSON.stringify([...existing, ...results], null, 2));
+await saveReport('revelations', results);
 console.log(`${results.length}/${results.length} Revelations browser health checks passed.`);

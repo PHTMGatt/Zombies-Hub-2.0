@@ -5,7 +5,7 @@ import './smoke-ready.mjs'; // first: waits for the app to render after each nav
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { VIEWPORTS } from './smoke-viewports.mjs';
-import { settled, selectQuestStep } from './smoke-helpers.mjs';
+import { DER_STEPS, settled, selectQuestStep } from './smoke-helpers.mjs';
 import { loadGuides } from './guide-content.mjs';
 
 const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
@@ -33,6 +33,22 @@ try {
         await selectQuestStep(page, id);
         links.push(...await readLinks());
       }
+    } else if (guide === '/maps/der-eisendrache') {
+      for (const [id] of DER_STEPS) {
+        await page.goto(`${base}${guide}#${id}`);
+        await page.locator(`article#${id}`).waitFor();
+        links.push(...await readLinks());
+      }
+      assert.deepEqual([...new Set(links.map(link => link.step))], DER_STEPS.map(([id]) => id), 'every Der step links to a reference');
+      // Der's references open as their own pages, so Back has to return to the step the player left.
+      await page.goto(`${base}${guide}#second-wisps`);
+      await page.getByRole('link', { name: 'Full instructions for Second wisp cycle · Keeper Stone', exact: true }).click();
+      await page.waitForURL(url => url.pathname === `${guide}/step-details` && url.hash === '#step-8');
+      await page.goBack();
+      await page.waitForURL(`${base}${guide}#second-wisps`);
+      await page.getByRole('heading', { name: 'Step 8: Second wisp cycle · Keeper Stone', exact: true }).waitFor();
+      await settled(page);
+      assert.equal(await page.evaluate(() => document.activeElement?.id), 'second-wisps', 'Back focuses the step the player left');
     } else {
       links.push(...await readLinks());
       const trigger = page.locator('main a[data-step-link][aria-haspopup="dialog"]').first();
@@ -89,13 +105,15 @@ try {
   // a different bridge crossing. Each map can place its puzzle photos and controls around it.
   const fieldGuides = (await loadGuides()).filter(({ route }) =>
     route.startsWith('/maps/') && !['/maps/origins', '/maps/revelations'].includes(route));
-  for (const { route, steps } of fieldGuides) {
+  const derTitles = new Map(DER_STEPS);
+  for (const { guide, route, steps } of fieldGuides) {
     for (const step of steps) {
+      const title = guide === 'der-eisendrache' ? derTitles.get(step.id) : step.title;
       await page.goto(base + route + '#' + step.id, { waitUntil: 'networkidle' });
       const target = page.locator('main [id="' + step.id + '"]');
       await target.waitFor({ state: 'visible' });
       assert.equal(await target.count(), 1, route + ': unique anchor ' + step.id);
-      assert((await target.innerText()).includes(step.title), route + ': heading for ' + step.id);
+      assert(title && (await target.innerText()).includes(title), route + ': heading for ' + step.id);
     }
     results.push(route + ': all ' + steps.length + ' quest steps reachable by their original addresses');
   }

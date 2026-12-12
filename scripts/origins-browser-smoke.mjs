@@ -100,7 +100,7 @@ try {
       await page.waitForURL(url => url.pathname === root && url.hash === '#rain-fire');
       await page.evaluate(() => localStorage.clear());
       await page.goto(base + root + '/speed-run/lightning');
-      await page.getByRole('link',{name:/Open the switches/}).click();
+      await page.getByRole('link',{name:'Origins Speed Run — Locked',exact:true}).click();
       await page.waitForURL(url => url.pathname.endsWith('/lightning-staff') && url.hash === '#switches');
     }
     assert.deepEqual(errors, []);

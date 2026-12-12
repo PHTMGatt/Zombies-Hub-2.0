@@ -58,35 +58,52 @@ try {
           ['base-bow', 'Wrath of the Ancients', /three dragons.*Family Crypt/i],
           ['upgrade-bow', 'Upgrade the bow', /ranked games.*one upgraded bow per player.*unranked games.*all four/i],
           ['gear', 'Prime the Death Ray', /activate the Death Ray once.*Ragnarok DG-4 for each player/i],
-          ['first-wisps', 'First wisp cycle', /uncharged base-bow shots.*six prongs.*four sparks.*upgraded bow.*purple teleporter/i],
-          ['past-lab-1', 'Past lab · Groph’s code', /blue canister.*small fuses.*safe symbols from top to bottom/i],
+          ['first-wisps', 'First wisp cycle', /four active wisps with an upgraded bow this round.*prime all six teleporter prongs with uncharged base-bow shots.*purple teleporter together/i],
+          ['past-lab-1', 'Past lab · Groph’s code', /safe symbols from top to bottom.*blue canister and small fuses/i],
           ['death-ray-safe', 'Death Ray · open the safe', /Protect.*enter the code at Clock Tower.*key card.*both coils.*Destroy/i],
           ['simon-vril', 'Simon Says terminals', /Death Ray to Destroy.*top symbol.*lower screen.*console shuts down/i],
-          ['second-wisps', 'Second wisp cycle · Keeper Stone', /next-round growl.*four sparks.*teleport together.*key card.*stone/i],
+          ['second-wisps', 'Second wisp cycle · Keeper Stone', /next-round growl.*four active wisps with an upgraded bow.*key card.*stone/i],
           ['keeper-ritual', 'Charge the Keeper circles', /Vril beneath the crypt knight.*bow matching the screen tint.*stone at Double Tap/i],
-          ['mpd-prep', 'Enter the MPD', /canister.*empty MPD corner.*Ragnaroks together on separate tiles/i],
+          ['mpd-prep', 'Enter the MPD', /canister.*empty MPD corner.*solo, plant on one blue pyramid tile.*co-op, plant together on separate tiles/i],
           ['keeper-boss', 'Break the Keeper’s shield', /Ragnarok in the ground orb.*open chest.*recharge on Panzers.*three damage phases/i],
           ['ending', 'Deliver the Summoning Key', /blue MPD interface twice.*key to the Clock Tower terminal/i],
         ];
         expectedTitles = stages.map(([, title]) => title);
-        const jump = page.getByRole('combobox', { name: 'Jump to step', exact: true });
-        assert.deepEqual(await jump.locator('option:not([disabled])').evaluateAll(options => options.map(option =>
-          [option.value, option.textContent.trim().replace(/(?: · (?:current|complete))+$/, '')])),
-          stages.map(([id, title], i) => [id, String(i + 1).padStart(2, '0') + ' · ' + title]),
+        // The step list sits behind its button. One shortcut to the safe, for a crew back from the lab, comes first.
+        const indexButton = page.getByRole('button', { name: 'Quest steps', exact: true });
+        const destinations = page.getByRole('navigation', { name: 'Quest steps', exact: true }).getByRole('link');
+        await indexButton.click();
+        assert.deepEqual(await destinations.evaluateAll(links => links.map(link => [link.hash.slice(1), link.textContent.trim()])),
+          [['death-ray-safe', 'Returned with Groph’s fuses → Open the safe'],
+            ...stages.map(([id, title], i) => [id, String(i + 1).padStart(2, '0') + title])],
           'Der offers all twelve named destinations in quest order');
+        await indexButton.click();
         await page.goto(base + route + '#' + stages[0][0]);
         for (const [i, [id, title, instruction]] of stages.entries()) {
-          if (i) await jump.selectOption(id);
+          if (i) {
+            await indexButton.click();
+            await destinations.nth(i + 1).click();
+          }
           await page.waitForURL(url => url.hash === '#' + id);
           const step = page.locator('main article#' + id);
           const heading = step.getByRole('heading', { name: 'Step ' + (i + 1) + ': ' + title, exact: true });
           await heading.waitFor({ state: 'visible' });
-          const goal = step.locator('.dq-goal');
-          assert(await goal.isVisible(), id + ' shows its task');
-          assert.match(await goal.innerText(), instruction, id + ' includes its gameplay instruction');
+          for (const line of ['.dq-action', '.dq-goal']) assert(await step.locator(line).isVisible(), id + ' shows its task');
+          const task = (await step.locator('.dq-action, .dq-follow, .dq-goal').allInnerTexts()).join(' ');
+          assert.match(task, instruction, id + ' includes its gameplay instruction');
           assert(await step.getByRole('checkbox', { name: 'Step ' + (i + 1) + ' complete', exact: true }).isVisible());
-          rendered.push({ id: await step.getAttribute('id'), title: (await heading.textContent()).replace(/^Step \d+:\s*/, '') });
+          const count = String(i + 1).padStart(2, '0') + ' / 12Step ' + (i + 1) + ': ';
+          const named = await heading.textContent();
+          assert(named.startsWith(count), id + ' counts its place in the quest');
+          rendered.push({ id: await step.getAttribute('id'), title: named.slice(count.length) });
           guideText += ' ' + (await step.innerText()).replace(/\s+/g, ' ');
+          if (id.endsWith('-wisps')) {
+            // Logging the fourth hit sends the crew to the teleporter, on both trips.
+            const hits = step.getByRole('button', { name: /^Log hit: / });
+            for (let hit = 0; hit < 4; hit += 1) await hits.first().click();
+            assert.equal(await step.locator('.dq-action').innerText(), 'Take the purple teleporter together.', id + ' ends at the teleporter');
+            await step.getByRole('button', { name: 'Retry hunt', exact: true }).click();
+          }
         }
       } else if (guide === 'kino-side') {
         for (const step of steps) {
@@ -140,7 +157,16 @@ try {
 
     await page.goto(`${base}/maps/origins`, { waitUntil: 'networkidle' });
     assert.equal(await mainSteps(page).count(), 11, 'All Origins quest steps are immediately visible');
-    assert.equal(await page.locator('.quest-sequence a').count(), 0, 'Reading the quest never requires leaving the Main Guide');
+    // Reading the quest never requires leaving the Main Guide: each step says what to do right there. The only links
+    // are the four staff puzzles inside the upgrade step, and each carries the way back to it.
+    const originsSteps = guides.find(entry => entry.guide === 'origins').steps;
+    const quest = await page.locator('.quest-sequence > li').evaluateAll(items => items.map(item => [item.id,
+      item.innerText.replace(/\s+/g, ' '), [...item.querySelectorAll('a')].map(link => link.getAttribute('href'))]));
+    assert.deepEqual(quest.map(([id]) => id), originsSteps.map(step => step.id), 'Origins steps stay in quest order');
+    assert.deepEqual(originsSteps.filter((step, i) => !quest[i][1].includes(step.goal)).map(step => step.id), [], 'Every Origins step shows its task');
+    assert.deepEqual(quest.filter(([, , links]) => links.length).map(([id, , links]) => [id, links]),
+      [['upgrade-staffs', ['ice', 'fire', 'wind', 'lightning'].map(staff => `/maps/origins/${staff}-staff?from=upgrade-staffs#puzzle`)]],
+      'Only the staff upgrade step links out, to its four puzzles');
     results.push(`${name}: complete Origins quest sequence`);
     assert.deepEqual(errors, [], `${name}: page errors: ${errors.join('; ')}`);
     await context.close();

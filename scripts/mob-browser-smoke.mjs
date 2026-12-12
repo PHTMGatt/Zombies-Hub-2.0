@@ -1,11 +1,9 @@
 import './smoke-ready.mjs'; // first: waits for the app to render after each navigation
 import { chromium } from 'playwright';
-import { stepDetails, visibleTitle } from './smoke-helpers.mjs';
+import { settled, stepDetails, visibleTitle, saveReport } from './smoke-helpers.mjs';
 import assert from 'node:assert/strict';
-import fs from 'node:fs/promises';
 
 const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
-const reportUrl = new URL('./artifacts/browser-smoke.json', new URL('../', import.meta.url));
 import { VIEWPORTS } from './smoke-viewports.mjs';
 const results = [];
 
@@ -110,7 +108,7 @@ try {
     const steps = page.locator('.mob-main-quest li.flat-guide__step:visible');
     const stepIds = await steps.evaluateAll(items => items.map(item => item.id));
     assert.deepEqual(stepIds, ['key', 'plane', 'trip-1', 'retriever', 'trip-2', 'skulls', 'spoon', 'trip-3', 'codes', 'audio', 'flight', 'showdown']);
-    assert.equal(await visibleTitle(page.locator('#codes :is(h2, h3)')), 'Afterlife codes');
+    assert.equal(await visibleTitle(page.locator('#codes').getByRole('heading', { name: /^Step 9:/ })), 'Afterlife codes');
     assert.match(await page.locator('#trip-3').innerText(), /three round-trips, the free Blundergat and the spoon/);
     assert.match(await page.locator('#showdown').innerText(), /break the cycle.*continue it/s);
     assert.deepEqual(await page.locator('#codes .mob-code span').allTextContents(), ['101', '386', '872', '481']);
@@ -137,22 +135,21 @@ try {
 
     errors.length = 0;
     await page.goto(`${base}/maps/mob-of-the-dead/spoon`, { waitUntil: 'networkidle' });
-    await page.waitForURL('**/maps/mob-of-the-dead/retriever-skulls');
+    await page.waitForURL('**/maps/mob-of-the-dead/retriever-skulls#spoon');
+    // The old spoon link lands on the spoon section, not just the page that holds it.
+    await settled(page);
+    const spoon = await page.locator('#spoon').evaluate(section => ({ top: Math.round(section.getBoundingClientRect().top),
+      focused: section === document.activeElement, pageEnd: window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1 }));
+    assert(spoon.focused && spoon.top >= 0 && (spoon.top < height / 2 || (spoon.pageEnd && spoon.top < height)),
+      `legacy Mob spoon link lands on the spoon (${JSON.stringify(spoon)})`);
     assert.equal(errors.length, 0, `legacy Mob spoon route page errors: ${errors.join('; ')}`);
     assert.equal(new URL(page.url()).pathname, '/maps/mob-of-the-dead/retriever-skulls');
-    results.push({ width, route: '/maps/mob-of-the-dead/spoon → /retriever-skulls', passed: true });
+    results.push({ width, route: '/maps/mob-of-the-dead/spoon → /retriever-skulls#spoon', passed: true });
     await context.close();
   }
 } finally {
   await browser.close();
 }
 
-let existing = [];
-try {
-  existing = JSON.parse(await fs.readFile(reportUrl, 'utf8'));
-} catch (error) {
-  if (error.code !== 'ENOENT') throw error;
-}
-await fs.mkdir(new URL('./artifacts/', new URL('../', import.meta.url)), { recursive: true });
-await fs.writeFile(reportUrl, JSON.stringify([...existing, ...results], null, 2));
+await saveReport('mob', results);
 console.log(`${results.length}/${results.length} Mob browser health checks passed.`);

@@ -1,5 +1,6 @@
+import './smoke-ready.mjs'; // first: waits for the app to render after each navigation
 import { chromium } from 'playwright';
-import { settled } from './smoke-helpers.mjs';
+import { saveReport, settled } from './smoke-helpers.mjs';
 import { guideTabs } from './smoke-contract.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -7,7 +8,6 @@ import { fileURLToPath } from 'node:url';
 
 const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
 const artifactsDir = new URL('../artifacts/', import.meta.url);
-const out = new URL('../artifacts/browser-smoke.json', import.meta.url);
 import { VIEWPORTS } from './smoke-viewports.mjs';
 const routes = [
   '/',
@@ -96,7 +96,8 @@ try {
       if (route.startsWith('/maps/')) {
         // Short guides must still pin the map footer to the bottom edge, with no dead band beneath it.
         const gapBelowFooter = await page.evaluate(() => {
-          const footer = document.querySelector('.map-module footer');
+          // The map's footer is the last one: a guide can close its own content with a <footer> above it.
+          const footer = [...document.querySelectorAll('.map-module footer')].at(-1);
           if (!footer) return null;
           return Math.round(document.documentElement.scrollHeight - (footer.getBoundingClientRect().bottom + window.scrollY));
         });
@@ -245,13 +246,18 @@ try {
       if (!image?.currentSrc) throw new Error('Side Easter Egg card has no rendered artwork source');
       await image.decode();
       const { width, height } = image.getBoundingClientRect();
-      return { label: card.textContent, frame: width / height, source: image.naturalWidth / image.naturalHeight, fit: getComputedStyle(image).objectFit };
+      const media = image.parentElement;
+      const backdrop = getComputedStyle(media, '::before');
+      return { label: card.textContent, frame: width / height, source: image.naturalWidth / image.naturalHeight, fit: getComputedStyle(image).objectFit,
+        backdrop: [backdrop.backgroundImage.includes(new URL(image.currentSrc).pathname), backdrop.backgroundSize, backdrop.filter.includes('blur('),
+          parseFloat(backdrop.width) >= media.clientWidth, parseFloat(backdrop.height) >= media.clientHeight] };
     })));
-    for (const { label, frame, source, fit } of sideArtwork) {
-      assert(Math.abs(frame - 16 / 9) < 0.03 && fit === 'cover', `${label}: scene must fill its 16:9 card`);
-      // Kino's theater still is an authentic 2.37:1 panorama. Keep it intact for other surfaces.
-      const maxSourceRatio = label.includes('Kino der Toten') ? 2.4 : 1.9;
-      assert(source >= 1.6 && source <= maxSourceRatio, `${label}: unexpected source aspect ratio ${source}`);
+    for (const { label, frame, source, fit, backdrop } of sideArtwork) {
+      // The covers are wide panoramas: each shows whole over a blurred copy of itself. Mob's four inmates fill the card.
+      assert(Math.abs(frame - 16 / 9) < 0.03, `${label}: artwork keeps its 16:9 frame`);
+      assert.equal(fit, label.includes('Mob of the Dead') ? 'cover' : 'contain', `${label}: artwork framing`);
+      assert.deepEqual(backdrop, [true, 'cover', true, true, true], `${label}: a blurred copy fills the rest of the card`);
+      assert(source >= 2.3 && source <= 2.4, `${label}: unexpected source aspect ratio ${source}`);
     }
     // Count cards in the first visual row (the grid uses extra tracks to center a short last row).
     // offsetTop ignores the hover lift, so a pointer left over a card cannot skew the row count.
@@ -307,8 +313,11 @@ try {
     assert.match(await page.locator('#secure-keys').innerText(), /Wind in Odin, Ice in Freya/);
     assert.equal(await guideTabs(page).count(), 5);
     await page.goto(`${base}/side-easter-eggs/origins-speedrun`, {waitUntil:'networkidle'});
-    assert(await page.getByRole('link', { name: 'Open the switches' }).isVisible());
-    await page.getByRole('link', { name: 'Open the switches' }).click();
+    // While it is locked, the padlock is the way to the switches that open it.
+    const speedRunLock = page.getByRole('link', { name: 'Origins Speed Run — Locked', exact: true });
+    assert(await speedRunLock.isVisible());
+    await speedRunLock.click();
+    await page.waitForURL(url => url.pathname === '/maps/origins/lightning-staff' && url.hash === '#switches');
     const board = page.locator('#switches');
     await board.getByRole('button', {name:'Sound on'}).click();
     for (const dial of await board.locator('.lightning-switch').all()) {
@@ -418,7 +427,8 @@ try {
     assert.equal(await solution.locator('.gorod-valve-setting').count(), 5, 'all five solved settings are visible');
     assert((await page.locator('.gorod-valve-setting').count()) > 0, 'known valve route renders stored settings');
     await page.getByRole('button', { name: 'Reset' }).click();
-    await page.getByText('Select both locations.').waitFor();
+    await solution.getByText('Find the green light and the whistling cylinder.', { exact: true }).waitFor();
+    assert.equal(await solution.locator('.gorod-valve-setting').count(), 0, 'Reset clears the solved settings');
     assert.equal(await selects.nth(0).inputValue(), '');
     assert.equal(await selects.nth(1).inputValue(), '');
 
@@ -466,7 +476,7 @@ try {
 } finally {
   await browser.close();
 }
-await fs.writeFile(out, JSON.stringify(results, null, 2));
+await saveReport('browser', results);
 const failed = results.filter(r => !r.passed);
 console.log(`${results.length - failed.length}/${results.length} browser route checks passed.`);
 for (const f of failed) console.error(`${f.width}px ${f.route}: ${f.error}`);

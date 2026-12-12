@@ -3,10 +3,9 @@ import { chromium } from 'playwright';
 
 import assert from 'node:assert/strict';
 import { mainSteps } from './smoke-contract.mjs';
-import fs from 'node:fs/promises';
+import { DER_STEPS as routeSteps, settled, saveReport } from './smoke-helpers.mjs';
 
 const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
-const reportUrl = new URL('../artifacts/browser-smoke.json', import.meta.url);
 import { VIEWPORTS } from './smoke-viewports.mjs';
 const results = [];
 
@@ -58,25 +57,23 @@ try {
     assert.equal(await page.locator('.de-quick-links').count(), 0, 'Der Eisendrache duplicate bottom navigation stays removed');
     await assertNoHorizontalOverflow(page, mainRoute);
 
-    const routeSteps = [
-      ['base-bow', 'Wrath of the Ancients'], ['upgrade-bow', 'Upgrade the bow'], ['gear', 'Prime the Death Ray'],
-      ['first-wisps', 'First wisp cycle'], ['past-lab-1', 'Past lab · Groph’s code'], ['death-ray-safe', 'Death Ray · open the safe'],
-      ['simon-vril', 'Simon Says terminals'], ['second-wisps', 'Second wisp cycle · Keeper Stone'],
-      ['keeper-ritual', 'Charge the Keeper circles'], ['mpd-prep', 'Enter the MPD'],
-      ['keeper-boss', 'Break the Keeper’s shield'], ['ending', 'Deliver the Summoning Key'],
-    ];
     await page.evaluate(() => window.localStorage.clear());
     await page.goto(base + mainRoute + '#base-bow');
     const indexButton = page.getByRole('button', { name: 'Quest steps', exact: true });
     const questIndex = page.getByRole('navigation', { name: 'Quest steps', exact: true });
+    // The first link is a shortcut to the safe for a crew back from the lab; the twelve steps follow it.
     const jump = async id => {
       await indexButton.click();
-      await questIndex.locator('a[href$="#' + id + '"]').click();
+      await questIndex.getByRole('link').nth(routeSteps.findIndex(([step]) => step === id) + 1).click();
+      await page.locator('article#' + id).waitFor();
     };
     await indexButton.click();
     assert.deepEqual(await questIndex.getByRole('link').evaluateAll(links => links.map(link => link.hash.slice(1))),
-      routeSteps.map(([id]) => id), 'All twelve quest destinations are linked in order');
-    await indexButton.click();
+      ['death-ray-safe', ...routeSteps.map(([id]) => id)], 'All twelve quest destinations are linked in order');
+    await questIndex.getByRole('link', { name: 'Returned with Groph’s fuses → Open the safe', exact: true }).click();
+    await page.getByRole('heading', { name: 'Step 6: Death Ray · open the safe', exact: true }).waitFor();
+    assert.equal(await questIndex.isVisible(), false, 'Choosing a step closes the list');
+    await page.goto(base + mainRoute + '#base-bow');
     for (const [i, [id, title]] of routeSteps.entries()) {
       if (i) await jump(id);
       await page.waitForURL(url => url.hash === '#' + id);
@@ -96,6 +93,10 @@ try {
 
     await page.goto(base + mainRoute + '#past-lab-1');
     assert.match(await page.locator('#past-lab-1 h3').first().innerText(), /Past lab/);
+    // Arriving moves focus to the step a frame later. Type only after that, as a player would.
+    await page.locator('article#past-lab-1').waitFor();
+    await settled(page);
+    assert.equal(await page.evaluate(() => document.activeElement?.id), 'past-lab-1', 'Arriving on a step focuses it');
     const top = page.getByRole('button', { name: 'Top: Empty', exact: true });
     await top.focus();
     await top.press('Enter');
@@ -112,9 +113,9 @@ try {
     const pastLab = page.locator('#step-5');
     await pastLab.getByRole('button', { name: 'Top: Circle', exact: true }).waitFor();
     assert.equal(await page.locator('.step-details__step').count(), 1, 'Only the requested instruction is open');
-    assert.equal(await page.getByLabel('Quest step').inputValue(), 'step-5');
+    assert.equal(await page.getByRole('combobox', { name: 'Quest step' }).inputValue(), 'step-5');
     assert.equal(await pastLab.locator('.step-details__how').count(), 1, 'Step details shows the how-to');
-    await page.getByLabel('Quest step').selectOption('step-6');
+    await page.getByRole('combobox', { name: 'Quest step' }).selectOption('step-6');
     await page.waitForURL(url => url.hash === '#step-6');
     await page.locator('#step-6').getByRole('button', { name: 'Top: Circle', exact: true }).waitFor();
     await page.goto(base + mainRoute + '/wisps#first-lab-visit', { waitUntil: 'domcontentloaded' });
@@ -245,9 +246,15 @@ try {
       await page.getByRole('link', { name: 'View all Storm Bow steps' }).click();
       await page.locator('.castle-task#bow-bonfires').waitFor();
       assert.deepEqual(await places(), { ...initial, active: 'storm' });
+      // Paging on from a landmark is still looking around; picking a stage from the route is what moves the run.
       await page.locator('.castle-turn a[rel="next"]').click();
       await page.locator('.castle-task#bow-wall-run').waitFor();
-      assert.equal(new URL(page.url()).search, originQuery);
+      await settled(page);
+      assert.equal(new URL(page.url()).searchParams.get('lookup'), '1');
+      assert.deepEqual(await places(), { ...initial, active: 'storm' });
+      await page.getByRole('navigation', { name: 'Storm Bow steps', exact: true }).getByRole('link', { name: /^Step 3: / }).click();
+      await page.waitForURL(url => url.search === originQuery && url.hash === '#bow-wall-run');
+      await page.waitForFunction(() => JSON.parse(localStorage.getItem('zh-de-bow-place-storm')) === 'wall-run');
       assert.deepEqual(await places(), { ...initial, active: 'storm', storm: 'wall-run' });
       await page.getByRole('link', { name: /All bows$/ }).click();
       await armory.getByRole('link', { name: 'Storm Bow', exact: true }).click();
@@ -291,11 +298,5 @@ try {
   await browser.close();
 }
 
-let existing = [];
-try {
-  existing = JSON.parse(await fs.readFile(reportUrl, 'utf8'));
-} catch (error) {
-  if (error.code !== 'ENOENT') throw error;
-}
-await fs.writeFile(reportUrl, JSON.stringify([...existing, ...results], null, 2));
+await saveReport('der', results);
 console.log(`${results.length}/${results.length} Der Eisendrache browser health checks passed.`);

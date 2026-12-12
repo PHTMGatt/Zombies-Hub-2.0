@@ -1,12 +1,10 @@
 import './smoke-ready.mjs'; // first: waits for the app to render after each navigation
 import { chromium } from 'playwright';
-import { stepDetails } from './smoke-helpers.mjs';
+import { stepDetails, saveReport } from './smoke-helpers.mjs';
 import assert from 'node:assert/strict';
 import { mainSteps } from './smoke-contract.mjs';
-import fs from 'node:fs/promises';
 
 const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
-const reportUrl = new URL('../artifacts/browser-smoke.json', import.meta.url);
 import { VIEWPORTS } from './smoke-viewports.mjs';
 const results = [];
 
@@ -196,11 +194,5 @@ try {
   await browser.close();
 }
 
-let existing = [];
-try {
-  existing = JSON.parse(await fs.readFile(reportUrl, 'utf8'));
-} catch (error) {
-  if (error.code !== 'ENOENT') throw error;
-}
-await fs.writeFile(reportUrl, JSON.stringify([...existing, ...results], null, 2));
+await saveReport('shadows', results);
 console.log(`${results.length}/${results.length} Shadows browser health checks passed.`);

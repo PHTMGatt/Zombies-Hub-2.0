@@ -61,18 +61,20 @@ try {
     assert.equal(await page.getByRole('button', { name: 'Masamune plant' }).getAttribute('aria-pressed'), 'true');
 
     // Home search box: other maps, player phrasing.
+    // A guide step is headed "Step N: <title>" for screen readers; a reference section by its plain title.
     for (const [query, map, id, title] of [
-      ['staff upgrades', '/maps/origins#upgrade-staffs', 'upgrade-staffs', 'Secure the Keys'],
+      ['staff upgrades', '/maps/origins#upgrade-staffs', 'upgrade-staffs', 'Step 2: Secure the Keys'],
       ['mob plane parts', '/maps/mob-of-the-dead/plane?from=plane#plane', 'plane', 'Build the Plane'],
-      ['DE wisps', '/maps/der-eisendrache#first-wisps', 'first-wisps', 'First wisp cycle'],
+      ['DE wisps', '/maps/der-eisendrache#first-wisps', 'first-wisps', 'Step 4: First wisp cycle'],
     ]) {
       await page.goto(base, { waitUntil: 'networkidle' });
       await page.locator('.home-search').getByRole('searchbox').fill(query);
       await page.locator('.home-search .zh-search__results a', { hasText: /./ }).first().click();
       await page.waitForURL(`**${map}`);
       await assertStepInView(id);
-      // The flat guide's titles start with a screen-reader-only "Step N:".
-      assert.equal((await page.locator(`#${id} :is(h2, h3)`).innerText()).replace(/^Step \d+:\s*/, ''), title);
+      const heading = page.locator(`#${id}`).getByRole('heading', { name: title, exact: true });
+      assert.equal(await heading.count(), 1, `"${query}": #${id} is headed ${title}`);
+      assert(await heading.isVisible());
       results.push(`${viewport.name}: "${query}" → ${title}`);
     }
 
