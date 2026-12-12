@@ -24,7 +24,7 @@ const cues: Record<string, Cue> = {
     link: { to: base + '/bows', label: 'Bow upgrades' } },
   gear: { title: 'Prime the Death Ray', action: 'Activate the Death Ray once.', goal: 'Build a Ragnarok DG-4 for each player before the boss.',
     link: { to: base + '/parts', section: 'ragnarok-build', label: 'Ragnarok parts' } },
-  'first-wisps': { title: 'First wisp cycle', action: 'Hit four sparks with an upgraded bow this round.', goal: 'Take the purple teleporter together.',
+  'first-wisps': { title: 'First wisp cycle', action: 'Shoot four active wisps with an upgraded bow this round.', goal: 'Take the purple teleporter together.',
     link: { to: base + '/wisps', section: 'de-wisp-objects', label: '8 wisp locations' } },
   'past-lab-1': { title: 'Past lab · Groph’s code', action: 'Record the safe symbols from top to bottom.', goal: 'Take the blue canister and small fuses.' },
   'death-ray-safe': { title: 'Death Ray · open the safe', action: 'Fit the fuses. Set Protect and enter the code at Clock Tower this round.', goal: 'Take the key card, fit both coils and set Destroy.' },
@@ -120,8 +120,8 @@ export default function Home() {
       <div className="dq-brief" data-chart={Boolean(chart)}>
         <div className="dq-instruction">
           <h3 id="dq-current-title" aria-live="polite"><span aria-hidden="true">{number(index)} / 12</span><span className="dq-sr">Step {index + 1}: </span>{title}</h3>
-          {primeHunt && <p className="dq-action">Use uncharged base-bow shots on the six prongs.</p>}
-          <p className={primeHunt ? 'dq-follow' : 'dq-action'}>{leaveHunt ? 'Take the purple teleporter together.' : action}</p>
+          <p className="dq-action">{leaveHunt ? 'Take the purple teleporter together.' : action}</p>
+          {primeHunt && <p className="dq-follow">Before the hunt, prime all six teleporter prongs with uncharged base-bow shots.</p>}
         </div>
         {chart && <div key={id} className="dq-tool">{chart}</div>}
         <div className="dq-notes">

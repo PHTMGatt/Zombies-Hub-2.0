@@ -10,8 +10,12 @@ import chestFull from '../assets/images/keeper-exposed-chest-4k.webp';
 
 export function DragonPhotos() {
   return <div className="dq-dragons" role="group" aria-label="Dragon locations">
-    {dragons.map(dragon => <ZoomImage key={dragon.name} src={dragon.image}
-      alt={dragon.name + ' dragon. ' + dragon.clue} caption={dragon.name} />)}
+    {dragons.map(({ name, image, clue, frame }) => <div key={name} style={{
+      '--dragon-x': frame.x + '%', '--dragon-y': frame.y + '%',
+      '--dragon-width': frame.width + '%', '--dragon-height': frame.height + '%',
+    }}>
+      <ZoomImage src={image} alt={name + ' dragon. ' + clue} caption={name} />
+    </div>)}
   </div>;
 }
 
