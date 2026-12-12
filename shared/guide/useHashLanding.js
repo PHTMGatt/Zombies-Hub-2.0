@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 // A mistyped or truncated link (#100%) must never take the guide down.
-const fragmentId = (hash) => {
+export const fragmentId = (hash) => {
   try {
     return decodeURIComponent(hash.slice(1));
   } catch {
@@ -20,6 +20,24 @@ function scrollToTarget(target) {
   target.scrollIntoView({ block: 'start', behavior: 'instant' });
   const overlap = pinnedBottom() + 12 - target.getBoundingClientRect().top;
   if (overlap > 0) window.scrollBy({ top: -overlap, behavior: 'instant' });
+}
+
+// Where the target sits on screen, and how far down the document it is.
+const placeOf = (target) => {
+  const { top } = target.getBoundingClientRect();
+  return { top, scroll: window.scrollY, depth: window.scrollY + top };
+};
+
+// Dragging the scrollbar or tapping an iPhone's status bar sends no wheel, touch or key, so compare positions.
+// A late font swap moves the target down or up the document, and the browser may scroll along with it by as much.
+// Any other scrolling is the reader's, unless the target is still between the top of the screen and its landing line.
+const SLACK = 4;
+function readerScrolledAway(target, landed) {
+  const now = placeOf(target);
+  if (now.top >= -SLACK && now.top <= landed.top + SLACK) return false;
+  const shifted = now.depth - landed.depth;
+  const scrolled = now.scroll - landed.scroll;
+  return scrolled < Math.min(0, shifted) - SLACK || scrolled > Math.max(0, shifted) + SLACK;
 }
 
 // A deliberate second jump can happen after the reader has scrolled away.
@@ -41,15 +59,20 @@ export function useRepeatHashLanding() {
 
 // Lands on #id: waits (up to 8s) for a lazily rendered target, jumps without animating, nudges it clear of
 // anything pinned, lands again once web fonts settle, and stands down once the reader scrolls or taps.
-export function landOn(id) {
+// `reveal(target)` runs before each jump, for a step that opens when it is linked to.
+export function landOn(id, reveal) {
   let cancelled = false;
+  let landed;
   let observer;
   let timeout;
   let frame;
   const land = () => {
     const target = document.getElementById(id);
     if (cancelled || !target) return Boolean(target);
+    if (landed && readerScrolledAway(target, landed)) return true;
+    reveal?.(target);
     scrollToTarget(target);
+    landed = placeOf(target);
     return true;
   };
   const settle = () => (document.fonts?.ready ?? Promise.resolve()).then(() => {

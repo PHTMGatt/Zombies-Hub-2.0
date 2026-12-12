@@ -117,6 +117,39 @@ try {
     }
     results.push(route + ': all ' + steps.length + ' quest steps reachable by their original addresses');
   }
+  // The page lands again once its fonts arrive, because they can move the step. A reader who has left by then stays
+  // where they are, even when nothing but the scroll position shows it (scrollbar drag, iPhone status bar tap).
+  for (const [route, id] of [['/maps/gorod-krovi', 'valves'], ['/maps/zetsubou-no-shima', 'reveal'], ['/maps/revelations', 'engines'], ['/side-easter-eggs/gk', 'wings']]) {
+    for (const leaves of [false, true]) {
+      const context = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block' });
+      // Some pages use no web fonts, so hold the browser's "fonts are ready" signal as well as the files.
+      await context.addInitScript(() => {
+        const ready = new Promise((settle) => { window.settleFonts = settle; });
+        Object.defineProperty(document.fonts, 'ready', { configurable: true, get: () => ready });
+      });
+      const slow = await context.newPage();
+      const held = [];
+      let holding = true;
+      await slow.route(/\.woff2(\?|$)/, (request) => (holding ? held.push(request) : request.continue()));
+      await slow.goto(`${base}${route}#${id}`, { waitUntil: 'domcontentloaded' });
+      const target = slow.locator(`[id="${id}"]`);
+      await target.waitFor();
+      await slow.waitForFunction(() => window.scrollY > 0);
+      if (leaves) await slow.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+      holding = false;
+      await Promise.all(held.map((request) => request.continue()));
+      await slow.waitForFunction(() => document.fonts.status === 'loaded');
+      await slow.evaluate(async () => {
+        window.settleFonts();
+        for (let frame = 0; frame < 4; frame += 1) await new Promise(requestAnimationFrame);
+      });
+      const { scroll, top } = await target.evaluate((element) => ({ scroll: window.scrollY, top: element.getBoundingClientRect().top }));
+      if (leaves) assert.equal(scroll, 0, `${route}#${id}: late fonts leave a reader at the top of the page alone`);
+      else assert(top >= 0 && top < height / 2, `${route}#${id}: still in view after late fonts (top ${Math.round(top)})`);
+      await context.close();
+    }
+    results.push(`${route}#${id}: lands through late fonts, and never pulls back a reader who scrolled away`);
+  }
   assert.deepEqual(errors, [], `page errors: ${errors.join('; ')}`);
 } finally {
   await browser.close();
