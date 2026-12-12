@@ -18,32 +18,43 @@ function readCopy(storage) {
   return null;
 }
 
+// Every tab saves to the device, so that copy is the newest. The tab's own stands in where the device's is blocked.
 function readRun() {
-  return readCopy('sessionStorage') ?? readCopy('localStorage') ?? empty();
+  return readCopy('localStorage') ?? readCopy('sessionStorage');
 }
 
 export function IslandRun({ children }) {
-  const [run, setRun] = useState(readRun);
+  const [run, setRun] = useState(() => readRun() ?? empty());
   useEffect(() => {
-    const snapshot = JSON.stringify(run);
+    const sync = event => { if (event.key === key) setRun(previous => readRun() ?? previous); };
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
+  }, []);
+
+  // Saved only when the player changes something, on top of what any other tab has saved since.
+  function change(update) {
+    const latest = readRun() ?? run;
+    const next = { ...latest, ...update(latest) };
+    const snapshot = JSON.stringify(next);
     try { window.localStorage.setItem(key, snapshot); } catch { /* A tab can still retain its own log. */ }
     try { sessionStorage.setItem(key, snapshot); } catch { /* Keep this visit's record in memory. */ }
-  }, [run]);
+    setRun(next);
+  }
 
   function record(plot, value) {
-    setRun(previous => ({ ...previous, rounds: previous.rounds.map((current, i) => i === plot ? value : current) }));
+    change(({ rounds }) => ({ rounds: rounds.map((current, i) => i === plot ? value : current) }));
   }
 
   function toggleCog(index) {
-    setRun(previous => ({ ...previous, cogs: previous.cogs.map((current, i) => i === index ? !current : current) }));
+    change(({ cogs }) => ({ cogs: cogs.map((current, i) => i === index ? !run.cogs[index] : current) }));
   }
 
   function selectBed(shellBed) {
-    setRun(previous => ({ ...previous, shellBed }));
+    change(() => ({ shellBed }));
   }
 
   function selectMainCrop(mainCrop) {
-    setRun(previous => ({ ...previous, mainCrop }));
+    change(() => ({ mainCrop }));
   }
 
   return <RunContext.Provider value={{ ...run, record, toggleCog, selectBed, selectMainCrop }}>{children}</RunContext.Provider>;

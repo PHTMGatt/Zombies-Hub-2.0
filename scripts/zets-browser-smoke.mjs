@@ -137,6 +137,29 @@ try {
 
     await context.close();
   }
+
+  // Two tabs share this device's log. An older tab shows what the newer one marked, and never puts its own copy back.
+  const tabs = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const cogs = `${base}/maps/zetsubou-no-shima/cogs`;
+  const older = await tabs.newPage();
+  const newer = await tabs.newPage();
+  const cog = (page, index) => page.getByRole('button', { name: /^Collect .* cog$/ }).nth(index);
+  const marked = async (page) => page.getByRole('button', { name: /^Collect .* cog$/ }).evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-pressed') === 'true'));
+  const saved = async () => (await older.evaluate(() => JSON.parse(localStorage.getItem('zombies-hub:zetsubou:field-log:v1'))))?.cogs;
+  await older.goto(cogs, { waitUntil: 'networkidle' });
+  await cog(older, 0).click();
+  await newer.goto(cogs, { waitUntil: 'networkidle' });
+  assert.deepEqual(await marked(newer), [true, false, false], 'a new tab starts from the saved log');
+  await cog(newer, 1).click();
+  await cog(older, 1).and(older.locator('[aria-pressed="true"]')).waitFor();
+  await cog(older, 2).click();
+  assert.deepEqual(await saved(), [true, true, true], 'marking a cog in the older tab keeps the one the newer tab marked');
+  await cog(newer, 0).click();
+  await older.reload({ waitUntil: 'networkidle' });
+  assert.deepEqual(await marked(older), [false, true, true], 'the older tab reloads to the newest log');
+  assert.deepEqual(await saved(), [false, true, true], 'reloading the older tab saves nothing');
+  results.push({ route: '/maps/zetsubou-no-shima/cogs', tabs: 2, passed: true });
+  await tabs.close();
 } finally {
   await browser.close();
 }
