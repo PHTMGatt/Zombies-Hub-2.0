@@ -2,10 +2,63 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { createServer } from 'vite';
 import { loadModules } from './guide-content.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const read = path => readFileSync(resolve(root, path), 'utf8');
+const [{ bowRoutes }, { bowGuides }, { paintings }, { default: questSteps }, { resetRun, RUN_KEY }, { PROGRESS_RESET_EVENT }] = await loadModules([
+  'maps/der-eisendrache/src/data/bowRoutes.js',
+  'maps/der-eisendrache/src/data/bowGuides.ts',
+  'maps/der-eisendrache/src/data/ritualScenes.ts',
+  'maps/der-eisendrache/src/data/stepDetails.js',
+  'maps/der-eisendrache/src/data/questRun.js',
+  'shared/achievements/achievements.js',
+]);
+
+test('the Wisps tab carries the quest origin from a step or another reference', async () => {
+  const base = '/maps/der-eisendrache';
+  const cases = [
+    ['#second-wisps', '?from=second-wisps'],
+    ['/step-details?from=first-wisps#step-4', '?from=first-wisps'],
+    ['/wisps?from=second-wisps&hunt=first', '?from=second-wisps&amp;hunt=first'],
+    ['/parts', ''],
+  ];
+  const server = await createServer({
+    root, configFile: false, appType: 'custom', server: { middlewareMode: true, ws: false },
+    optimizeDeps: { noDiscovery: true, include: [] },
+    ssr: { noExternal: ['react-router-dom', 'react-router'], resolve: { conditions: ['node', 'module-sync', 'module', 'development'] } },
+  });
+  try {
+    const { MemoryRouter } = await server.ssrLoadModule('react-router-dom');
+    const { default: NavBar } = await server.ssrLoadModule('/maps/der-eisendrache/src/components/NavBar.tsx');
+    for (const [source, search] of cases) {
+      const html = renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [base + source] }, createElement(NavBar)));
+      assert.ok(html.includes('href="' + base + '/wisps' + search + '"'), source);
+    }
+  } finally {
+    await server.close();
+  }
+});
+
+test('New run notifies current-page listeners after clearing only Der progress', () => {
+  const keys = [RUN_KEY, 'zh-de-safe-code', 'zh-de-storm-lit'];
+  const data = new Map([...keys, 'zh-achievements', 'zh-rev-kronorium-symbols'].map(key => [key, 'saved']));
+  const updates = [];
+  globalThis.window = Object.assign(new EventTarget(), { localStorage: { removeItem: key => data.delete(key) } });
+  try {
+    window.addEventListener(PROGRESS_RESET_EVENT, event => {
+      updates.push({ scope: event.detail, marks: keys.filter(key => data.has(key)) });
+    });
+    resetRun();
+    assert.deepEqual(updates, [{ scope: { mapId: 'der-eisendrache' }, marks: [] }]);
+    assert.deepEqual([...data.keys()], ['zh-achievements', 'zh-rev-kronorium-symbols']);
+  } finally {
+    delete globalThis.window;
+  }
+});
 
 test('Der uses the ranked lobby requirement on all six guide surfaces', () => {
   const pages = {
@@ -24,13 +77,6 @@ test('Der uses the ranked lobby requirement on all six guide surfaces', () => {
     assert.doesNotMatch(source, /ranked\s*\/\s*online/i, file);
   }
 });
-
-const [{ bowRoutes }, { bowGuides }, { paintings }, { default: questSteps }] = await loadModules([
-  'maps/der-eisendrache/src/data/bowRoutes.js',
-  'maps/der-eisendrache/src/data/bowGuides.ts',
-  'maps/der-eisendrache/src/data/ritualScenes.ts',
-  'maps/der-eisendrache/src/data/stepDetails.js',
-]);
 
 test('each bow route has an actionable stage at every saved bookmark in quest order', () => {
   const expected = {

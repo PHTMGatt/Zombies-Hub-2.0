@@ -10,7 +10,7 @@
  * Bump VERSION to drop every cache on the next visit. To retire the worker, replace this file with one that
  * calls self.registration.unregister().
  */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL_CACHE = `zh-shell-${VERSION}`;
 const ASSET_CACHE = `zh-assets-${VERSION}`;
 const SHELL_URL = '/index.html';
@@ -40,22 +40,18 @@ async function trimAssets(cache) {
   await Promise.all(keys.slice(0, Math.max(0, keys.length - MAX_ASSETS)).map((key) => cache.delete(key)));
 }
 
-async function navigation(request) {
+async function navigation(event) {
   const cache = await caches.open(SHELL_CACHE);
-  const network = fetch(request);
+  const network = fetch(event.request);
+  // Each guide page has its own prerendered head, so never save one as the shell. Fetch the shell itself instead, after
+  // any page that loads: someone who only opens guide pages still gets the newest one after a deploy.
+  event.waitUntil(network
+    .then((response) => response.ok && cache.add(new Request(SHELL_URL, { cache: 'no-cache' })))
+    .catch(() => {}));
   try {
-    const response = await withTimeout(network, NAVIGATION_TIMEOUT_MS);
-    // Every route is the same SPA shell: keep the newest copy for offline starts.
-    if (response.ok) cache.put(SHELL_URL, response.clone());
-    return response;
+    return await withTimeout(network, NAVIGATION_TIMEOUT_MS);
   } catch {
-    const cached = await cache.match(SHELL_URL);
-    if (cached) {
-      // Still refresh the shell in the background if the slow network answers after all.
-      network.then((response) => response.ok && cache.put(SHELL_URL, response.clone())).catch(() => {});
-      return cached;
-    }
-    return network;
+    return (await cache.match(SHELL_URL)) ?? network;
   }
 }
 
@@ -79,7 +75,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (request.mode === 'navigate') {
-    event.respondWith(navigation(request));
+    event.respondWith(navigation(event));
   } else if (url.pathname.startsWith('/assets/')) {
     event.respondWith(asset(request));
   }

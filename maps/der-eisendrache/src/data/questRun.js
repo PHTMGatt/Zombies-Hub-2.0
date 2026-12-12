@@ -138,12 +138,11 @@ function changeLayout(site, action, symbol) {
   });
 }
 
-function resetRun() {
+export function resetRun() {
   clearBowRun();
   remove(RUN_KEY);
   remove('zh-de-safe-code');
-  window.dispatchEvent(new Event('zh-de-safe-code-change'));
-  window.dispatchEvent(new Event(CHANGE));
+  window.dispatchEvent(new CustomEvent(PROGRESS_RESET_EVENT, { detail: { mapId: 'der-eisendrache' } }));
 }
 
 export default function useQuestRun() {
@@ -152,7 +151,7 @@ export default function useQuestRun() {
     const sync = () => setRun(readRun());
     const storage = event => { if (event.key === null || event.key === RUN_KEY) sync(); };
     const reset = ({ detail }) => {
-      if (detail?.all || detail?.mapId === 'der-eisendrache') resetRun();
+      if (detail?.all || detail?.mapId === 'der-eisendrache') sync();
     };
     window.addEventListener(CHANGE, sync);
     window.addEventListener('storage', storage);

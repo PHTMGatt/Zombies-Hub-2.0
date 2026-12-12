@@ -190,7 +190,7 @@ The private V2 symbol picker uses two independent sets of crops from [MrRoflWaff
 - Panzer Claw helmet: shoot each of three ceiling claws as a Panzer walks under it (spawn cave by Quick Revive; railing near the first dragon; end of the power-room hallway); three claw kills give the helmet. [S17 03:28] [S17 04:06]
 - Free Death Machine: in anti-gravity, wall-run the lone extra blue plate; it drops on the Undercroft workbench. [S17 03:13] [S5 §How to Obtain]
 - BRM wall-buy: in anti-gravity, wall-run five of the six blue plates; it appears above the Undercroft bench. [S17 02:18]
-- Second gondola: throw two grenades into the second gondola at spawn, then call the tram five times (20+ rounds) for free Monkeys or a Pack-a-Punched gun. [S17 02:45]
+- Second gondola: throw two grenades into the second gondola at spawn, then call the tram five times (20+ rounds) for free Monkeys or a Pack-a-Punched gun. [S17 02:45] Game script (zm_castle_tram.gsc, function_38a21d48, read 2026-12-12): one grenade hit is enough, and each new hit restarts the count of five fuse uses.
 - Plunger: charged shot breaks the wall at the top of the Clock Tower stairs; place a Ragnarok by the gear; start the clock with the bottom lever and stop it at 9:35; wall-run the blue symbol by the pyramid to go to the past and take it. [S17 12:57] [S11 04:50]
 - Plunger upgrade: kill a Panzer with it; for 60 s it one-shots everything; repeat on the next Panzer. [S17 13:42] [S11 05:57]
 - Free Mega GobbleGum: take the plant from the teleporter room, put it back during a past trip, collect it grown. [S2 §Miscellaneous] [S17 12:40] [S18 02:44]
