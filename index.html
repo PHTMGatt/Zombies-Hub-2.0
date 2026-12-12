@@ -26,8 +26,8 @@
       // Without the app's own script the page stays blank: the connection cut it off, or a deploy just replaced it.
       // Load the page again, once. A page that already is a reload is left alone, so this never loops.
       addEventListener('error', function (event) {
-        var visit = performance.getEntriesByType('navigation')[0];
-        if (event.target.type === 'module' && visit && visit.type !== 'reload') location.reload();
+        if (event.target.type !== 'module') return;
+        if (performance.getEntriesByType('navigation')[0].type !== 'reload') location.reload();
       }, true);
     </script>
   </head>
