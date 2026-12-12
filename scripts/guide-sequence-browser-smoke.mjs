@@ -118,6 +118,16 @@ try {
         assert.equal(await reelButtons.first().getAttribute('aria-pressed'), 'true');
         await page.reload();
         assert.equal(await reelButtons.first().getAttribute('aria-pressed'), 'true');
+      } else if (guide === 'shadows-of-evil') {
+        // The playbill shows one act of the quest at a time. Read every act in order.
+        const acts = page.getByRole('navigation', { name: 'Quest acts', exact: true }).getByRole('link');
+        assert.equal(await acts.count(), 4);
+        for (const act of await acts.all()) {
+          await act.click();
+          await act.and(page.locator('[aria-current="step"]')).waitFor();
+          rendered.push(...await readSteps());
+          guideText += ` ${await readText()}`;
+        }
       } else if (await picks.count()) {
         for (let index = 0; index < await picks.count(); index += 1) {
           await picks.nth(index).click();
@@ -149,7 +159,7 @@ try {
     }
 
     // Links the old Quick refs sheet carried that no map nav covers: each map's Side Easter Egg video.
-    for (const [route, href] of [['/maps/gorod-krovi', '/side-easter-eggs/gk'], ['/maps/der-eisendrache', '/side-easter-eggs/de'], ['/maps/shadows-of-evil', '/side-easter-eggs/soe']]) {
+    for (const [route, href] of [['/maps/gorod-krovi', '/side-easter-eggs/gk'], ['/maps/der-eisendrache', '/side-easter-eggs/de'], ['/maps/shadows-of-evil#finale', '/side-easter-eggs/soe']]) {
       await page.goto(`${base}${route}`, { waitUntil: 'networkidle' });
       assert.equal(await page.locator(`main a[href="${href}"]`).count(), 1, `${route}: guide links to its Side Easter Egg video (${href})`);
     }

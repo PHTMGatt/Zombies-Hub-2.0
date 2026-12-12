@@ -57,8 +57,9 @@ try {
     for (const [index, steps] of actSteps.entries()) {
       await actLinks.nth(index).click();
       await page.waitForURL(url => url.hash === '#' + steps[0]);
+      // The address changes a moment before the new act is drawn.
+      await actLinks.nth(index).and(page.locator('[aria-current="step"]')).waitFor();
       assert.deepEqual(await stepsOnStage(), steps);
-      assert.equal(await actLinks.nth(index).getAttribute('aria-current'), 'step');
       await page.waitForFunction(id => {
         const { top } = document.getElementById(id).getBoundingClientRect();
         return top >= 0 && top < innerHeight / 2;
@@ -76,6 +77,7 @@ try {
       assert(await page.locator('#' + hash).isVisible());
     }
     await page.goBack();
+    await actLinks.nth(2).and(page.locator('[aria-current="step"]')).waitFor();
     assert.deepEqual(await stepsOnStage(), actSteps[2], 'Back returns to the previous act');
 
     // Each photo sits at the step that needs it: ritual items in step 1, red circles in step 4.
