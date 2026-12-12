@@ -1,3 +1,8 @@
 .gorod-module .gorod-footer { border-top: 1px solid #976947; color: #dfa886; background: #211912f5; }
 .gorod-footer__content { width: var(--gk-width); min-height: 58px; margin-inline: auto; display: flex; align-items: center; gap: .7rem; font: italic 1rem var(--gk-serif); }
 .gorod-footer__content strong { text-transform: uppercase; color: #f5ccac; font: 900 1.35rem var(--gk-display); }
+.gorod-footer__content a { display: inline-flex; align-items: center; min-height: 44px; margin-inline-start: .5rem; color: #ffbe91; text-underline-offset: .2em; }
+@media (max-width: 600px) {
+  .gorod-footer__content { flex-wrap: wrap; row-gap: 0; padding-top: .75rem; }
+  .gorod-footer__content a { flex-basis: 100%; margin-inline-start: 0; }
+}
