@@ -16,6 +16,7 @@
 .mob-sheet-photo { width: clamp(6rem, 21%, 12rem); flex-shrink: 0; margin-right: .75rem; }
 .mob-sheet-header h2 { margin: 0; font: 700 clamp(1.65rem, 2.35vw, 2.15rem)/1.05 var(--mob-serif); letter-spacing: -.035em; color: #fff1d7; }
 .mob-sheet-header p { margin: .65rem 0 0; font-size: 1rem; }
+.mob-sheet-header p a { padding-block: .75rem; }
 .mob-sheet-photo .zoom-image__open img { aspect-ratio: 1.85; object-fit: cover; }
 .mob-sheet-photo .zoom-image__hint { right: .3rem; bottom: .3rem; padding: .2rem .4rem; font-size: .68rem; border-radius: 0; }
 .mob-sheet-chips {

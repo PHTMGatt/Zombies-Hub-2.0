@@ -236,3 +236,4 @@
     transform: none;
   }
 }
+.side-ee-list-page > p a { display: inline-flex; align-items: center; min-height: 44px; }

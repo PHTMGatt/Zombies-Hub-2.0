@@ -68,6 +68,7 @@
 .de-wisp-trips ul { padding-inline-start: 1.25rem; margin: .6rem 0; }
 .de-wisp-page .de-safe-deadline { margin-top: .6rem; }
 .de-wisp-video-reference { border-top: 1px solid var(--de-line); }
+.de-wisp-video-reference summary { min-height: 44px; padding-block: .75rem; cursor: pointer; }
 @media (max-width: 760px) {
   .de-wisp-hunt { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'cue' 'atlas' 'sequence'; gap: 1rem; }
   .de-wisp-trips { grid-template-columns: minmax(0, 1fr); }

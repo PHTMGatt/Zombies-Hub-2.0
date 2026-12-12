@@ -73,8 +73,8 @@
 .soe-split-title > span { flex-shrink: 0; padding: .28rem .42rem; border-block: 2px solid #b38e63; color: #ffd3a2; font: 700 clamp(1rem,2vw,1.5rem)/1.1 ui-monospace,monospace; }
 .soe-split-title h4 { margin: 0; font: normal clamp(1.5rem,2.6vw,2.2rem)/1.15 var(--soe-serif); color: #ffead4; letter-spacing: -.04em; }
 .soe-live-split > p { color: #eee4d8; margin: .75rem 0; }
-.soe-exit-cue { padding: .7rem .9rem; border-left: 3px solid #9fcdb6; background: #243536; }
-.soe-exit-cue strong { color: #b3e3ce; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; }
+.soe-exit-cue { padding: .7rem .9rem; border-top: 1px solid #9fcdb6; background: #243536; }
+.soe-exit-cue strong { color: #b3e3ce; font-size: .88rem; }
 .soe-exit-cue p { margin: .22rem 0 0; color: #f0e9d9; }
 .soe-speed .soe-kit { background: linear-gradient(135deg,#36272b,#211c22); border-color: #856257; }
 @media(max-width:740px) {

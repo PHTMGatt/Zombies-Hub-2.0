@@ -44,7 +44,7 @@
   .de-keeper-hero { grid-template-columns: 1fr; }
   .de-keeper-heading { width: auto; }
   .de-keeper-heading h2 { font-size: clamp(1.65rem, 6vw, 2.4rem); }
-  .de-keeper-heading .de-caption { font-size: .62rem; letter-spacing: .09em; }
+  .de-keeper-heading .de-caption { letter-spacing: .04em; }
   .de-ritual-reference .de-field-photo { margin-bottom: .65rem; }
 }
 

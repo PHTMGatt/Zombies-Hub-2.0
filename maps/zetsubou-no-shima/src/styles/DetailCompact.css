@@ -25,7 +25,7 @@
 .zets-module .island-build[open] { border-top: 2px solid #aab774; }
 .zets-module .island-build summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding: .65rem 1.1rem; cursor: pointer; }
 .zets-module .island-build summary::-webkit-details-marker { display: none; }
-.zets-module .island-build summary small { display: block; font: 600 .68rem/1.45 var(--is-mono); color: var(--is-muted); text-transform: uppercase; letter-spacing: .09em; }
+.zets-module .island-build summary small { display: block; font: 600 .8rem/1.4 var(--is-mono); color: var(--is-muted); text-transform: uppercase; letter-spacing: .03em; }
 .zets-module .island-build summary strong { display: block; font: 700 1.7rem/1.1 var(--is-display); color: var(--is-ink); }
 .zets-module .island-build-toggle { font-size: 1.5rem; color: var(--is-accent); }
 .zets-module .island-build[open] .island-build-toggle { transform: rotate(45deg); }
@@ -33,6 +33,7 @@
 .zets-module .island-part-grid { padding: .55rem 1.1rem 1.05rem; }
 .zets-module .island-part-grid h3 { font-size: 1.32rem; margin: .65rem 0 .2rem; }
 .zets-module .island-part-grid p, .zets-module .island-build-note p { font-size: 1rem; margin: 0; }
+.zets-module .island-part-grid p::first-letter { text-transform: uppercase; }
 .zets-module .island-build-note { padding: .75rem 1.1rem 1rem; border-top: 1px solid var(--is-line); }
 .zets-module .island-build-note strong { color: var(--is-ink); margin-right: .4rem; }
 .zets-module .island-build-note p + p { color: var(--is-muted); margin-top: .35rem; }

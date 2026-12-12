@@ -73,9 +73,9 @@
 .de-module .de-caption {
   display: block;
   color: var(--de-gold);
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   font-weight: 750;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.08em;
   line-height: 1.4;
   text-transform: uppercase;
 }

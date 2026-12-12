@@ -24,6 +24,7 @@
   margin: .2rem 0 .45rem; color: var(--is-ink); font: normal clamp(2.25rem,4.5vw,3.7rem)/1.06 var(--is-serif); letter-spacing: -.045em;
 }
 .zets-module .island-lead { max-width: 66ch; font-size: 1rem; line-height: 1.55; margin: 0; }
+.zets-module .island-lead a { padding-block: .72rem; }
 .zets-module .zets-main-guide { margin-block: 0 2.1rem; }
 .zets-module .island-brief { display: flex; align-items: center; gap: 1.6rem; padding: 1.35rem 0; }
 .zets-module .island-brief h2 { white-space: nowrap; font: normal clamp(1.9rem,3.2vw,3rem)/1.1 var(--is-serif); color: var(--is-ink); letter-spacing: -.05em; margin: 0; }
@@ -56,7 +57,7 @@
 .zets-module .growth-body { display: grid; grid-template-columns: minmax(0,43%) minmax(0,1fr); gap: clamp(.75rem,1.6vw,1.4rem); align-items: start; }
 .zets-module .growth-body figure { margin: 0; border: 1px solid #8c967b; background: #e4e5d2; padding: .27rem .27rem 0; }
 .zets-module .growth-body img { width: 100%; display: block; height: auto; aspect-ratio: 1.8; object-fit: cover; }
-.zets-module .growth-body figcaption { padding: .35rem .09rem; color: #38473a; font-size: .61rem; letter-spacing: .04em; }
+.zets-module .growth-body figcaption { padding: .35rem .09rem; color: #38473a; letter-spacing: 0; }
 .zets-module .growth-recipe { display: flex; align-items: center; justify-content: space-between; gap: .35rem; flex-wrap: wrap; }
 .zets-module .growth-log .growth-notes h3 { margin: 0; color: var(--plant-ink); font: italic 1.5rem/1.1 var(--is-serif); }
 .zets-module .growth-notes p { margin: .4rem 0 0; color: var(--plant-ink); font-size: .96rem; line-height: 1.48; }
@@ -72,7 +73,7 @@
 .zets-module .growth-plots label:has(:checked) { background: #d8e1cb; box-shadow: inset 0 -2px #426343; }
 .zets-module .growth-plots label:focus-within { outline: 2px solid #5b4913; outline-offset: -2px; }
 .zets-module .growth-plots span { font: 650 .9rem/1.2 system-ui,sans-serif; }
-.zets-module .growth-plots small { grid-column: 1 / -1; text-align: center; color: #394d3c; font: 600 .75rem/1.2 var(--is-mono); }
+.zets-module .growth-plots small { grid-column: 1 / -1; text-align: center; color: #394d3c; font: 600 .82rem/1.2 var(--is-mono); }
 .zets-module .growth-record { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .7rem; padding: .7rem 0 .1rem; margin-top: .8rem; border-top: 1px solid var(--plant-line); }
 .zets-module .growth-meter > span { font: 650 .8rem/1.3 var(--is-mono); color: var(--plant-muted); }
 .zets-module .growth-meter > div { display: flex; gap: .27rem; margin-top: .26rem; }
