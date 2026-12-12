@@ -10,8 +10,7 @@ export const acts = [
 const lookups = { districts: 'rituals', 'district-flags': 'flag' };
 
 // The act a link opens: the first act for a plain visit, null for an anchor that is not part of the quest.
-export function actForHash(hash) {
-  const id = hash.slice(1);
+export function actFor(id) {
   if (!id) return 0;
   const step = lookups[id] ?? id;
   const index = acts.findIndex(({ steps }) => steps.includes(step));

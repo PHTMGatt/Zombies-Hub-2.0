@@ -29,7 +29,7 @@ const soeGuideSteps = [
     id: 'upgrade',
     title: 'Upgrade the sword',
     goal: 'Get your Arch-Ovum from your Keeper. Each player can finish one red-circle challenge per round and needs all four.',
-    links: [{ to: DETAILS, section: 'step-4', label: 'Character Keepers' }],
+    links: [{ to: DETAILS, section: 'step-4', label: 'Margwa circles' }],
   },
   {
     id: 'flag',

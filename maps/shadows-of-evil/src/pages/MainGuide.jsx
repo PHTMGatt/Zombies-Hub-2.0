@@ -5,10 +5,10 @@ import ZoomImage from '../../../../shared/ui/ZoomImage';
 import QuestReferenceLink from '../../../../shared/guide/QuestReferenceLink';
 import { stepLinkHref } from '../../../../shared/guide/stepLinks';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
-import { useRepeatHashLanding } from '../../../../shared/guide/useHashLanding';
+import { fragmentId, useRepeatHashLanding } from '../../../../shared/guide/useHashLanding';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
 import soeGuideSteps from '../data/soeGuideSteps';
-import { actForHash, acts } from '../data/acts';
+import { actFor, acts } from '../data/acts';
 import references from '../data/stepDetails';
 import station from '../assets/station-box.webp';
 import { districts } from '../data/districts';
@@ -23,7 +23,7 @@ const stationPhoto = { src: station, alt: 'The station electrical box for the fi
 // The playbill is the guide's switch: the act in the address (#sword, #flag...) is the one on stage.
 function useAct() {
   const { hash } = useLocation();
-  const wanted = actForHash(hash);
+  const wanted = actFor(fragmentId(hash));
   const [act, setAct] = useState(wanted ?? 0);
   // A link to something outside the quest leaves the current act on stage.
   if (wanted !== null && wanted !== act) setAct(wanted);

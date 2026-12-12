@@ -69,16 +69,26 @@ try {
       const next = page.getByRole('link', { name: /^Next act/ });
       assert.equal(await next.count(), index < actSteps.length - 1 ? 1 : 0);
       if (await next.count()) assert.equal(await next.getAttribute('href'), `${route}#${actSteps[index + 1][0]}`);
+      await assertNoHorizontalOverflow(page, `${route}#${steps[0]}`);
     }
     // Links straight to a step or a lookup open its act, and Back returns to the act before it.
-    for (const [hash, steps] of [['upgrade', actSteps[1]], ['shadowman', actSteps[2]], ['district-flags', actSteps[2]], ['districts', actSteps[0]]]) {
+    for (const [hash, steps] of [
+      ['upgrade', actSteps[1]], ['shadowman', actSteps[2]], ['%73word', actSteps[1]], ['district-flags', actSteps[2]], ['districts', actSteps[0]],
+    ]) {
       await page.goto(`${base}${route}#${hash}`, { waitUntil: 'networkidle' });
       assert.deepEqual(await stepsOnStage(), steps, '#' + hash);
-      assert(await page.locator('#' + hash).isVisible());
+      await page.waitForFunction(id => {
+        const { top } = document.getElementById(id).getBoundingClientRect();
+        const atPageEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+        return top >= 0 && (top < innerHeight / 2 || (atPageEnd && top < innerHeight));
+      }, decodeURIComponent(hash));
     }
     await page.goBack();
     await actLinks.nth(2).and(page.locator('[aria-current="step"]')).waitFor();
     assert.deepEqual(await stepsOnStage(), actSteps[2], 'Back returns to the previous act');
+    await page.emulateMedia({ media: 'print' });
+    assert.deepEqual(await stepsOnStage(), actSteps.flat(), 'printing gives the whole quest, not one act');
+    await page.emulateMedia({ media: null });
 
     // Each photo sits at the step that needs it: ritual items in step 1, red circles in step 4.
     const loaded = image => image.evaluate(async element => { element.loading = 'eager'; await element.decode(); return element.naturalWidth > 0; });

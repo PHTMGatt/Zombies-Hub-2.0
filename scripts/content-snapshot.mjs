@@ -112,6 +112,11 @@ export async function captureSegments(page, route) {
       await act.click();
       await act.and(page.locator('[aria-current="step"]')).waitFor();
       await collect();
+      // Act I shows one district's ritual item at a time.
+      for (const district of await page.getByRole('group', { name: 'Choose a district' }).getByRole('button').all()) {
+        await district.click();
+        await collect();
+      }
     }
   }
   // Der's quest and bow guides show one stage at a time.

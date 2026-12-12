@@ -176,3 +176,10 @@
   .soe-acts i { width: 1.3rem; }
   .soe-district-picker button { font-size: 1.05rem; }
 }
+
+/* On paper there is no act to switch to: print the whole quest, in ink that shows without backgrounds. */
+@media print {
+  .shadows-module .soe-route .soe-step[hidden] { display: block; }
+  .soe-shell .soe-acts, .soe-main-route .soe-next-act, .soe-main-route .soe-guide-end, .shadows-module .soe-step-links { display: none; }
+  .shadows-module .soe-main, .shadows-module .soe-main :not(img) { color: #000 !important; background: none !important; }
+}

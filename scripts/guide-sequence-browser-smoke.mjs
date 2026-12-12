@@ -89,6 +89,7 @@ try {
           const heading = step.getByRole('heading', { name: 'Step ' + (i + 1) + ': ' + title, exact: true });
           await heading.waitFor({ state: 'visible' });
           for (const line of ['.dq-action', '.dq-goal']) assert(await step.locator(line).isVisible(), id + ' shows its task');
+          for (const line of await step.locator('.dq-follow').all()) assert(await line.isVisible(), id + ' shows the rest of its task');
           const task = (await step.locator('.dq-action, .dq-follow, .dq-goal').allInnerTexts()).join(' ');
           assert.match(task, instruction, id + ' includes its gameplay instruction');
           assert(await step.getByRole('checkbox', { name: 'Step ' + (i + 1) + ' complete', exact: true }).isVisible());
