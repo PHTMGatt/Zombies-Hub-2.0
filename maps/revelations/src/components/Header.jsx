@@ -1,5 +1,7 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
+import { guideTabLinks } from '../../../../shared/guide/stepLinks';
+import steps from '../data/revGuideSteps';
 import './Header.css';
 
 const BASE = '/maps/revelations';
@@ -12,6 +14,8 @@ const sections = [
 ];
 
 export default function Header() {
+  const location = useLocation();
+  const tabLink = guideTabLinks(BASE, location, steps, { currentStep: location.state?.revQuestStep });
   return (
     <header className="rev-header">
       <div className="rev-header__left">
@@ -20,7 +24,7 @@ export default function Header() {
       </div>
       <nav className="rev-header__nav" aria-label="Revelations guide navigation">
         {sections.map(([path, label]) => (
-          <NavLink key={label} to={BASE + path} end={!path} className="rev-nav-link">{label}</NavLink>
+          <NavLink key={label} to={tabLink(BASE + path)} end={!path} className="rev-nav-link">{label}</NavLink>
         ))}
       </nav>
     </header>

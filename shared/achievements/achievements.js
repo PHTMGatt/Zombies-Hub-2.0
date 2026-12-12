@@ -90,7 +90,11 @@ export const mainAchievementFor = (mapId) => ACHIEVEMENTS.find((item) => item.ma
 
 const readRecord = () => {
   const saved = read(ACHIEVEMENTS_KEY, null);
-  return saved && typeof saved.unlocked === 'object' && saved.unlocked ? saved : null;
+  if (!saved?.unlocked || typeof saved.unlocked !== 'object' || Array.isArray(saved.unlocked)) return null;
+  const unlocked = Object.fromEntries(Object.entries(saved.unlocked)
+    .filter(([, entry]) => entry === true || (entry && typeof entry === 'object' && !Array.isArray(entry)))
+    .map(([id, entry]) => [id, { at: typeof entry.at === 'string' ? entry.at : null }]));
+  return { unlocked, checked: Array.isArray(saved.checked) ? saved.checked : [] };
 };
 
 // Unlocks made while storage is blocked (only then), so the popup still shows once per visit.

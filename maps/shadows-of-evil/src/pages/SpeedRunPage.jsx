@@ -111,7 +111,7 @@ export default function SpeedRunPage() {
   useHashFocus();
   const [params, setParams] = useSearchParams();
   const { crew, stages, current, query } = readRun(params);
-  query.set('from', 'speed-run');
+  query.set(query.has('from') ? 'via' : 'from', 'speed-run');
   const detailsSearch = query.toString();
   const selectSplit = (index) => {
     const next = new URLSearchParams(params);

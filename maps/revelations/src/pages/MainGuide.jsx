@@ -113,7 +113,7 @@ export default function MainGuide() {
               {index < steps.length - 1 && <Link to={stepUrl(steps[index + 1])} state={selectionState} onClick={keepVisibleSpace} rel="next">Next <span>· {steps[index + 1].title}</span> →</Link>}
             </div>
           </article>
-          <Link className="rev-headgear-link" to={base + '/helmets'}>
+          <Link className="rev-headgear-link" to={stepLinkHref({ to: base + '/helmets' }, step.id)}>
             <span className="rev-headgear-portrait">
               <img src={godMaskPortrait} width="48" height="48" alt="" />
             </span>

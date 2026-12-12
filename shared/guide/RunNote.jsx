@@ -16,7 +16,8 @@ export default function RunNote({ storageKey, mapId, label, hint, slots, placeho
   const empty = slots.map(() => '');
   const load = () => {
     const saved = read(storageKey, empty);
-    return Array.isArray(saved) && saved.length === slots.length ? saved : empty;
+    if (!Array.isArray(saved) || saved.length !== slots.length) return empty;
+    return saved.map(value => typeof value === 'string' || typeof value === 'number' ? String(value) : '');
   };
   const [values, setValues] = useState(load);
   const id = useId();

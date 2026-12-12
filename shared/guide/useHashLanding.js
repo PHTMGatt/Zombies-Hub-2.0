@@ -41,28 +41,38 @@ export function useRepeatHashLanding() {
 
 // Lands on #id: waits (up to 8s) for a lazily rendered target, jumps without animating, nudges it clear of
 // anything pinned, lands again once web fonts settle, and stands down once the reader scrolls or taps.
-function landOn(id) {
+export function landOn(id) {
   let cancelled = false;
   let observer;
+  let timeout;
+  let frame;
   const land = () => {
     const target = document.getElementById(id);
     if (cancelled || !target) return Boolean(target);
     scrollToTarget(target);
     return true;
   };
-  const settle = () => (document.fonts?.ready ?? Promise.resolve()).then(() => requestAnimationFrame(land));
+  const settle = () => (document.fonts?.ready ?? Promise.resolve()).then(() => {
+    if (!cancelled) frame = requestAnimationFrame(land);
+  });
   if (land()) settle();
   else {
     observer = new MutationObserver(() => {
       if (!document.getElementById(id)) return;
       observer.disconnect();
+      clearTimeout(timeout);
       land();
       settle();
     });
     observer.observe(document.body, { childList: true, subtree: true });
-    setTimeout(() => observer.disconnect(), 8000);
+    timeout = setTimeout(() => observer.disconnect(), 8000);
   }
-  const stop = () => { cancelled = true; observer?.disconnect(); };
+  const stop = () => {
+    cancelled = true;
+    observer?.disconnect();
+    clearTimeout(timeout);
+    if (frame !== undefined) cancelAnimationFrame(frame);
+  };
   const inputs = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
   inputs.forEach((type) => window.addEventListener(type, stop, { once: true, passive: true }));
   return () => {

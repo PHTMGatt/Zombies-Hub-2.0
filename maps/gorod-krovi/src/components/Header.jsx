@@ -1,5 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { guideTabLinks } from '../../../../shared/guide/stepLinks';
+import steps from '../data/gorodGuideSteps';
 import { FiBookOpen, FiCompass, FiTool, FiAward, FiCrosshair } from 'react-icons/fi';
 import '../styles/Header.css';
 
@@ -12,7 +14,9 @@ const tabs = [
 ];
 
 export default function Header() {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const { pathname } = location;
+  const tabLink = guideTabLinks(base, location, steps);
   const navRef = useRef(null);
   const path = pathname.replace(/\/$/, '');
   const cover = path === base;
@@ -39,8 +43,8 @@ export default function Header() {
       </div>
       <div className="gorod-binding">
         <nav className="gorod-header__nav" ref={navRef} aria-label="Gorod Krovi guide navigation">
-          <Link to={base} aria-current={guideCurrent} className="gorod-nav-link"><FiBookOpen aria-hidden="true" />Main Guide</Link>
-          {tabs.map(([path, label, Icon]) => <NavLink key={path} to={base + path} className="gorod-nav-link"><Icon aria-hidden="true" />{label}</NavLink>)}
+          <Link to={tabLink(base)} aria-current={guideCurrent} className="gorod-nav-link"><FiBookOpen aria-hidden="true" />Main Guide</Link>
+          {tabs.map(([path, label, Icon]) => <NavLink key={path} to={tabLink(base + path)} className="gorod-nav-link"><Icon aria-hidden="true" />{label}</NavLink>)}
         </nav>
       </div>
     </header>

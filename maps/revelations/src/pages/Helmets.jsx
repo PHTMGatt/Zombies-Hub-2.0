@@ -75,8 +75,10 @@ export default function Helmets() {
           <nav className="rev-portraits" aria-labelledby="rev-collection-heading">
             {helmets.map(item => {
               const [thumbnail, label] = portraits[item.id];
+              const search = new URLSearchParams(params);
+              search.set('item', item.id);
               return (
-                <Link key={item.id} to={{ search: '?item=' + item.id }} preventScrollReset
+                <Link key={item.id} to={{ search: search.toString() }} preventScrollReset
                   className="rev-portrait" data-item={item.id} aria-label={item.name}
                   aria-current={item.id === selected.id ? 'true' : undefined}>
                   <img src={thumbnail} alt="" width="96" height="96" />

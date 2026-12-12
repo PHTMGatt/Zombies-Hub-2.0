@@ -1,3 +1,6 @@
+import { stepOrigin } from '../../../../shared/guide/stepLinks';
+import questSteps from './soeGuideSteps';
+
 // Freckleston's solo Megas tutorial and the board snapshot in docs/sources/shadows-of-evil-speedrun.md.
 export const soloStages = [
   {
@@ -73,12 +76,14 @@ export function readRun(params) {
   const query = new URLSearchParams();
   if (crew) query.set('crew', '4');
   if (current > 0) query.set('split', String(current + 1));
+  const origin = stepOrigin(params, questSteps);
+  if (origin) query.set('from', origin.step.id);
   return { crew, stages, current, query };
 }
 
 export function returnToRun(search) {
   const params = new URLSearchParams(search);
-  if (params.get('from') !== 'speed-run') return null;
+  if (params.get('from') !== 'speed-run' && params.get('via') !== 'speed-run') return null;
   const { crew, current, query } = readRun(params);
   return {
     to: { pathname: '/maps/shadows-of-evil/speed-run', search: query.toString(), hash: '#soe-route-title' },

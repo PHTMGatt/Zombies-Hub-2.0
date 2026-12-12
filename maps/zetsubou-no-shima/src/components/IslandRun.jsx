@@ -4,11 +4,9 @@ const RunContext = createContext(null);
 const key = 'zombies-hub:zetsubou:field-log:v1';
 const empty = () => ({ rounds: [0, 0, 0, 0], cogs: [false, false, false], shellBed: 0, mainCrop: 0 });
 
-function readRun() {
+function readCopy(storage) {
   try {
-    let tabLog;
-    try { tabLog = window.sessionStorage.getItem(key); } catch { /* Try the device copy. */ }
-    const saved = JSON.parse(tabLog ?? window.localStorage.getItem(key));
+    const saved = JSON.parse(window[storage].getItem(key));
     if (Array.isArray(saved?.rounds) && saved.rounds.length === 4 &&
         saved.rounds.every(r => Number.isInteger(r) && r >= 0 && r <= 4) &&
         Array.isArray(saved.cogs) && saved.cogs.length === 3 && saved.cogs.every(c => typeof c === 'boolean')) {
@@ -17,7 +15,11 @@ function readRun() {
         mainCrop: saved.mainCrop === 1 ? 1 : 0 };
     }
   } catch { /* The field log also works when storage is unavailable. */ }
-  return empty();
+  return null;
+}
+
+function readRun() {
+  return readCopy('sessionStorage') ?? readCopy('localStorage') ?? empty();
 }
 
 export function IslandRun({ children }) {
