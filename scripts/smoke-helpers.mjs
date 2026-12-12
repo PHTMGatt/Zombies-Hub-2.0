@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
 import { existsSync } from 'node:fs';
-import { mkdir, readFile, rmdir, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, rename, rm, rmdir, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 
 // Shared readiness waits for the browser smokes: wait for the page to be done, never for a fixed time.
@@ -58,6 +58,26 @@ export async function startPreview(port, outDir = process.env.SMOKE_DIST || 'dis
     child.kill();
   });
   return { base, stop };
+}
+
+// The first published version as a returning visitor has it: this build with every script and stylesheet under another
+// name (a deploy renames whatever changed) and the first offline worker. Returns the folder to serve.
+export async function olderBuild(newDist = process.env.SMOKE_DIST || 'dist') {
+  const folder = join(root, 'artifacts', 'older-build');
+  await rm(folder, { recursive: true, force: true });
+  await cp(resolve(root, newDist), folder, { recursive: true });
+  const assets = join(folder, 'assets');
+  const code = (await readdir(assets)).filter((name) => /\.(js|css)$/.test(name));
+  const older = new Map(code.map((name) => [name, name.replace(/.{3}(\.\w+)$/, 'old$1')]));
+  const rewrite = async (file) => writeFile(file, [...older].reduce((text, [name, old]) => text.replaceAll(name, old), await readFile(file, 'utf8')));
+  await Promise.all(code.map(async (name) => {
+    await rewrite(join(assets, name));
+    await rename(join(assets, name), join(assets, older.get(name)));
+  }));
+  await Promise.all((await readdir(folder, { recursive: true })).filter((name) => name.endsWith('.html')).map((name) => rewrite(join(folder, name))));
+  await cp(join(root, 'scripts', 'fixtures', 'sw-v1.js'), join(folder, 'sw.js'));
+  await rm(join(folder, 'offline-files.json'), { force: true });
+  return folder;
 }
 
 // Use the active Revelations control and wait for both route and content to agree.

@@ -41,7 +41,7 @@ const COMPRESSIBLE = /^(text\/|application\/(json|xml|manifest\+json)|image\/svg
 
 export function cacheControl(urlPath, file) {
   if (urlPath.startsWith('/assets/')) return 'public, max-age=31536000, immutable'; // content-hashed names
-  if (file.endsWith('.html') || ['/build-info.json', '/sw.js'].includes(urlPath)) return 'no-cache';
+  if (file.endsWith('.html') || ['/build-info.json', '/offline-files.json', '/sw.js'].includes(urlPath)) return 'no-cache';
   return 'public, max-age=3600';
 }
 

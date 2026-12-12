@@ -1,13 +1,15 @@
 import './smoke-ready.mjs'; // first: waits for the app to render after each navigation
 // Offline support (public/sw.js): a guide opened once still loads with no connection; a guide never opened
-// shows the "couldn't load" page instead of a blank screen; back online, everything works again.
+// shows the "couldn't load" page instead of a blank screen; back online, everything works again. Then an update:
+// someone who opened guides in the first published version, loaded the new one once and lost the connection.
 // "Offline" is real: this smoke runs its own preview server (dist/, or SMOKE_DIST) and stops it. Browser
 // offline emulation is not used because Playwright's Chromium does not apply it to service-worker fetches.
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+import { rm } from 'node:fs/promises';
 import { mainSteps } from './smoke-contract.mjs';
 import { VIEWPORTS } from './smoke-viewports.mjs';
-import { freePort, startPreview } from './smoke-helpers.mjs';
+import { freePort, olderBuild, startPreview } from './smoke-helpers.mjs';
 
 const port = await freePort();
 let server = await startPreview(port);
@@ -17,6 +19,8 @@ const visited = [
   ['/maps/revelations', 'Revelations'],
 ];
 const results = [];
+// SMOKE_OLD_DIST tests the update from a real older build instead of this build under older file names.
+const oldDist = process.env.SMOKE_OLD_DIST || await olderBuild();
 const browser = await chromium.launch({ headless: true });
 try {
   const { width, height } = VIEWPORTS.find((viewport) => viewport.name === 'phone');
@@ -69,9 +73,42 @@ try {
   const chunkErrors = errors.filter((message) => !/Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module/i.test(message));
   assert.deepEqual(chunkErrors, [], `page errors: ${chunkErrors.join('; ')}`);
   await context.close();
+
+  // The update. The older version and its worker first, with both guides opened.
+  await server.stop();
+  server = await startPreview(port, oldDist);
+  const returning = await browser.newContext({ viewport: { width, height } });
+  const tab = await returning.newPage();
+  await tab.goto(`${base}/`, { waitUntil: 'networkidle' });
+  await tab.evaluate(() => navigator.serviceWorker.ready);
+  await tab.reload({ waitUntil: 'networkidle' });
+  for (const [route] of visited) await tab.goto(`${base}${route}`, { waitUntil: 'networkidle' });
+  assert(await tab.evaluate(() => caches.has('zh-shell-v1')), 'the first published worker saved its start page');
+
+  // Only the new home page is loaded, then the connection goes once the new worker has taken over.
+  await server.stop();
+  server = await startPreview(port);
+  await tab.goto(`${base}/`, { waitUntil: 'networkidle' });
+  const tookOver = await tab.evaluate(async () => {
+    for (let wait = 0; wait < 150 && await caches.has('zh-shell-v1'); wait += 1) await new Promise((done) => setTimeout(done, 100));
+    return !await caches.has('zh-shell-v1');
+  });
+  assert(tookOver, 'the new worker took over from the first one');
+  await server.stop();
+  await tab.goto(`${base}/`, { waitUntil: 'load' });
+  await tab.locator('a.map-card, [data-home-entry]').first().waitFor({ timeout: 15000 });
+  results.push('after an update the site still opens offline');
+  for (const [route, name] of visited) {
+    await tab.goto(`${base}${route}`, { waitUntil: 'load' });
+    await mainSteps(tab).first().waitFor({ timeout: 15000 });
+    assert.match(await tab.title(), new RegExp(name), `${route} offline after an update: the right page`);
+    results.push(`after an update ${route} still reads offline`);
+  }
+  await returning.close();
 } finally {
   await browser.close();
   await server.stop();
+  if (!process.env.SMOKE_OLD_DIST) await rm(oldDist, { recursive: true, force: true });
 }
 results.forEach((line) => console.log(`- ${line}`));
 console.log(`${results.length}/${results.length} offline checks passed.`);

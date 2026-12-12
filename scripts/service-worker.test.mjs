@@ -6,54 +6,149 @@ import { runInNewContext } from 'node:vm';
 const worker = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
 const origin = 'https://guide.test';
 const page = body => new Response(body, { headers: { 'content-type': 'text/html' } });
+const script = body => new Response(body, { headers: { 'content-type': 'text/javascript' } });
+const sameSite = response => Object.defineProperty(response, 'type', { value: 'basic' });
+const pathOf = request => new URL(request.url ?? request, origin).pathname;
 
-test('guide pages refresh the offline shell without ever being saved as it', { timeout: 5000 }, async () => {
-  let shell = 'shell 1';
-  let published = 'shell 2';
-  let onFetch, expire;
+// The browser's side of a worker: saved caches by name, and `site`, what the host answers now (path → response).
+function startWorker(site, saved = {}) {
+  const listeners = {};
+  const stores = new Map(Object.entries(saved).map(([name, files]) => [name, new Map(Object.entries(files))]));
+  const browser = { stores, skipped: false, expire: undefined };
+  const answer = async request => sameSite(site[pathOf(request)]?.clone() ?? page('the app, for a missing file'));
+  const open = name => {
+    if (!stores.has(name)) stores.set(name, new Map());
+    const files = stores.get(name);
+    return {
+      match: async request => files.get(pathOf(request))?.clone(),
+      put: async (request, response) => { files.set(pathOf(request), response); },
+      add: async request => { files.set(pathOf(request), await answer(request)); },
+      delete: async request => files.delete(pathOf(request)),
+      keys: async () => [...files.keys()].map(path => ({ url: origin + path })),
+    };
+  };
   runInNewContext(worker, {
     URL,
     Request: class { constructor(url) { this.url = url; } },
-    self: { location: { origin }, addEventListener(type, listener) { if (type === 'fetch') onFetch = listener; } },
-    caches: { open: async () => ({
-      match: async () => page(shell),
-      add: async request => { assert.equal(request.url, '/index.html'); shell = published; },
-    }) },
-    fetch: request => request.answer,
-    setTimeout: callback => { expire = callback; },
+    self: {
+      location: { origin },
+      clients: { claim: async () => {} },
+      skipWaiting() { browser.skipped = true; },
+      addEventListener(type, listener) { listeners[type] = listener; },
+    },
+    caches: { open: async name => open(name), keys: async () => [...stores.keys()], delete: async name => stores.delete(name) },
+    fetch: async request => request.answer ?? answer(request),
+    setTimeout: callback => { browser.expire = callback; },
     clearTimeout() {},
   });
-  const navigate = (path, answer) => {
-    const event = { request: { url: origin + path, mode: 'navigate', method: 'GET', answer } };
+  // Runs one event. `background` is everything it has asked to finish by the time it is read.
+  browser.send = (type, event = {}) => {
+    const waits = [];
+    event.waitUntil = promise => waits.push(promise);
     event.respondWith = promise => { event.response = promise; };
-    event.waitUntil = promise => { event.background = promise; };
-    onFetch(event);
-    return event;
+    listeners[type](event);
+    return Object.defineProperty(event, 'background', { get: () => Promise.all(waits) });
   };
+  browser.navigate = (path, answer) => browser.send('fetch', { request: { url: origin + path, mode: 'navigate', method: 'GET', answer } });
+  browser.text = async (cache, path) => (await stores.get(cache)?.get(path)?.clone().text()) ?? null;
+  return browser;
+}
 
-  const origins = navigate('/maps/origins', Promise.resolve(page('Origins')));
+const version = (n, pages = {}) => ({
+  '/index.html': page(`shell ${n} /assets/index-0000000${n}.js`),
+  '/offline-files.json': Response.json({ start: [`/assets/index-0000000${n}.js`], pages }),
+  [`/assets/index-0000000${n}.js`]: script(`start ${n}`),
+});
+
+test('guide pages refresh the offline shell without ever being saved as it', { timeout: 5000 }, async () => {
+  const site = version(1);
+  const browser = startWorker(site);
+  await browser.send('install').background;
+  const shell = async () => (await browser.text('zh-shell-v2', '/index.html')).slice(0, 7);
+  assert.equal(await shell(), 'shell 1');
+  Object.assign(site, version(2));
+
+  const origins = browser.navigate('/maps/origins', Promise.resolve(page('Origins')));
   assert.equal(await (await origins.response).text(), 'Origins');
   await origins.background;
-  assert.equal(shell, 'shell 2');
+  assert.equal(await shell(), 'shell 2');
 
-  published = 'shell 3';
+  Object.assign(site, version(3));
   const slow = Promise.withResolvers();
-  const revelations = navigate('/maps/revelations', slow.promise);
+  const revelations = browser.navigate('/maps/revelations', slow.promise);
   await new Promise(resolve => setImmediate(resolve));
-  expire();
-  assert.equal(await (await revelations.response).text(), 'shell 2');
+  browser.expire();
+  assert.match(await (await revelations.response).text(), /^shell 2/);
   slow.resolve(page('Revelations'));
   await revelations.background;
-  assert.equal(shell, 'shell 3');
+  assert.equal(await shell(), 'shell 3');
 
-  const offline = navigate('/maps/origins', Promise.reject(new TypeError('offline')));
-  assert.equal(await (await offline.response).text(), 'shell 3');
+  const offline = browser.navigate('/maps/origins', Promise.reject(new TypeError('offline')));
+  assert.match(await (await offline.response).text(), /^shell 3/);
   await offline.background;
-  assert.equal(shell, 'shell 3');
+  assert.equal(await shell(), 'shell 3');
 
-  published = 'shell 4';
-  const missing = navigate('/nope', Promise.resolve(new Response('missing', { status: 404 })));
+  Object.assign(site, version(4));
+  const missing = browser.navigate('/nope', Promise.resolve(new Response('missing', { status: 404 })));
   assert.equal((await missing.response).status, 404);
   await missing.background;
-  assert.equal(shell, 'shell 3');
+  assert.equal(await shell(), 'shell 3');
+});
+
+// What the first published worker leaves behind: its shell, its scripts and one guide that was opened.
+const fromFirstVersion = () => ({
+  'zh-shell-v1': { '/index.html': page('shell 1') },
+  'zh-assets-v1': {
+    '/assets/index-00000001.js': script('start 1'),
+    '/assets/OriginsRoutes-00000001.js': script('origins 1'),
+    '/assets/robot-00000001.webp': script('a picture'),
+  },
+});
+const guides = {
+  OriginsRoutes: ['/assets/OriginsRoutes-00000002.js', '/assets/OriginsRoutes-00000002.css'],
+  MobRoutes: ['/assets/MobRoutes-00000002.js'],
+};
+
+test('an update saves its start files and every opened guide before it takes over, and keeps what was saved', async () => {
+  const site = { ...version(2, guides), '/assets/OriginsRoutes-00000002.js': script('origins 2'), '/assets/OriginsRoutes-00000002.css': script('origins 2') };
+  const browser = startWorker(site, fromFirstVersion());
+  await browser.send('install').background;
+  assert(browser.skipped, 'the new worker takes over');
+  await browser.send('activate').background;
+  assert.deepEqual([...browser.stores.keys()].sort(), ['zh-assets-v1', 'zh-shell-v2']);
+  assert.match(await browser.text('zh-shell-v2', '/index.html'), /^shell 2/);
+  assert.deepEqual([...browser.stores.get('zh-assets-v1').keys()].sort(), [
+    '/assets/OriginsRoutes-00000001.js', '/assets/OriginsRoutes-00000002.css', '/assets/OriginsRoutes-00000002.js',
+    '/assets/index-00000001.js', '/assets/index-00000002.js', '/assets/robot-00000001.webp',
+  ], 'the opened guide, not the one never opened');
+});
+
+test('a file that does not download stops the update and leaves the saved copy whole', async () => {
+  // The host answers the missing guide script with the app's page.
+  const site = { ...version(2, guides), '/assets/OriginsRoutes-00000002.css': script('origins 2') };
+  const browser = startWorker(site, fromFirstVersion());
+  await assert.rejects(browser.send('install').background, /OriginsRoutes-00000002\.js did not download/);
+  assert.equal(browser.skipped, false, 'the older worker stays in charge');
+  assert.equal(await browser.text('zh-shell-v1', '/index.html'), 'shell 1');
+  assert.equal(await browser.text('zh-shell-v2', '/index.html'), null);
+  assert.equal(await browser.text('zh-assets-v1', '/assets/OriginsRoutes-00000001.js'), 'origins 1');
+
+  // The same for a later update under this worker: the shell saved before stays, with the files it needs.
+  const later = startWorker(version(1, { OriginsRoutes: ['/assets/OriginsRoutes-00000001.js'] }), fromFirstVersion());
+  await later.send('install').background;
+  Object.assign(site, version(2, guides));
+  const updated = startWorker(site, Object.fromEntries([...later.stores].map(([name, files]) => [name, Object.fromEntries(files)])));
+  const visit = updated.navigate('/', Promise.resolve(page('home')));
+  await visit.response;
+  await visit.background;
+  assert.match(await updated.text('zh-shell-v2', '/index.html'), /^shell 1/);
+  assert.equal(await updated.text('zh-assets-v1', '/assets/index-00000001.js'), 'start 1');
+  assert.equal(await updated.text('zh-assets-v1', '/assets/OriginsRoutes-00000001.js'), 'origins 1');
+});
+
+test('a start page and a file list from different deploys are never saved together', async () => {
+  const site = { ...version(2), '/offline-files.json': version(1)['/offline-files.json'] };
+  const browser = startWorker(site, fromFirstVersion());
+  await assert.rejects(browser.send('install').background, /do not match/);
+  assert.equal(await browser.text('zh-shell-v2', '/index.html'), null);
 });
