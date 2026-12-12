@@ -6,7 +6,9 @@ export const inventoryRunes = [
   { number: '4', name: 'Cyan loops', aliases: ['cyan', 'pale cyan', 'teardrop'] },
 ];
 
+// The first published version reads this record as a plain list of four, so the tap order has a record of its own.
 export const symbolNoteKey = 'zh-rev-kronorium-symbols';
+export const symbolHistoryKey = 'zh-rev-kronorium-history';
 
 export function readSymbolSlots(saved) {
   const values = Array.isArray(saved) ? saved : saved?.slots;
@@ -26,11 +28,10 @@ export function readSymbolSlots(saved) {
   });
 }
 
-export function readRuneNote(saved) {
+export function readRuneNote(saved, taps) {
   const slots = readSymbolSlots(saved);
   const filled = slots.map((_, i) => i).filter(i => slots[i]);
-  const history = Array.isArray(saved?.history)
-    ? [...new Set(saved.history.filter(i => filled.includes(i)))] : [];
+  const history = Array.isArray(taps) ? [...new Set(taps.filter(i => filled.includes(i)))] : [];
   // Older notes only have the four slots. Keep their left-to-right fallback
   // while giving subsequent corrections their actual tap order.
   return { slots, history: [...filled.filter(i => !history.includes(i)), ...history] };

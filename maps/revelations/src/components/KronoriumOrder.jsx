@@ -1,7 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { PROGRESS_RESET_EVENT } from '../../../../shared/achievements/achievements';
 import { read, remove as removeStored, write } from '../../../../shared/storage';
-import { enterRune, inventoryRunes, readRuneNote, symbolNoteKey } from '../data/kronoriumOrder';
+import { enterRune, inventoryRunes, readRuneNote, symbolHistoryKey, symbolNoteKey } from '../data/kronoriumOrder';
 import first from '../assets/rev-ref/tab-rune-1.png';
 import second from '../assets/rev-ref/tab-rune-2.png';
 import third from '../assets/rev-ref/tab-rune-3.png';
@@ -9,7 +9,7 @@ import fourth from '../assets/rev-ref/tab-rune-4.png';
 
 const images = new Map([['1', first], ['2', second], ['3', third], ['4', fourth]]);
 const changeEvent = 'zh-run-note-change';
-const load = () => readRuneNote(read(symbolNoteKey, null));
+const load = () => readRuneNote(read(symbolNoteKey, null), read(symbolHistoryKey, null));
 
 export default function KronoriumOrder() {
   const id = useId();
@@ -25,6 +25,7 @@ export default function KronoriumOrder() {
     const reset = ({ detail }) => {
       if (detail?.all || detail?.mapId === 'revelations') {
         removeStored(symbolNoteKey);
+        removeStored(symbolHistoryKey);
         refresh();
       }
     };
@@ -39,7 +40,8 @@ export default function KronoriumOrder() {
   }, [id]);
 
   function save(next) {
-    write(symbolNoteKey, next);
+    write(symbolHistoryKey, next.history);
+    write(symbolNoteKey, next.slots);
     setSlots(next.slots);
     window.dispatchEvent(new CustomEvent(changeEvent, { detail: { key: symbolNoteKey, source: id } }));
   }

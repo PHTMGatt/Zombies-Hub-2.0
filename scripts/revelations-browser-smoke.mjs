@@ -268,9 +268,13 @@ try {
       assert(await rune.isDisabled());
     }
     assert.equal(await status.textContent(), 'Your order: 3, 1, 4, 2');
+    // The first published version reads this record as a plain list of four, and starts over on anything else.
+    const savedNote = () => page.evaluate(() => localStorage.getItem('zh-rev-kronorium-symbols'));
+    assert.equal(await savedNote(), '["3","1","4","2"]');
     // Correct an earlier position so Undo after return must remember the last tap.
     await note.getByRole('button', { name: 'Remove 1 from position 2', exact: true }).click();
     assert.equal(await status.textContent(), 'Your order: 3, blank, 4, 2');
+    assert.equal(await savedNote(), '["3","","4","2"]');
     await note.getByRole('button', { name: /^Rune 1, / }).click();
     await selectQuestStep(page, 'boss');
     await page.goBack();
