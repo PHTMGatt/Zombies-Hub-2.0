@@ -5,7 +5,7 @@ import { stepLinkHref } from '../../../../shared/guide/stepLinks';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
 import SafeCodeNote from '../components/SafeCodeNote';
 import TerminalMemory from '../components/TerminalMemory';
-import { TintKey, WispHits } from '../components/QuestTools';
+import { DragonPhotos, KeeperPhotos, TintKey, WispHits } from '../components/QuestTools';
 import { bowLobbyRule } from '../data/bowReferences';
 import { upgrades } from '../data/armory';
 import BowEntry from '../components/BowEntry';
@@ -16,42 +16,39 @@ import useQuestRun from '../data/questRun';
 import '../styles/pages/HomeFlat.css';
 
 const base = '/maps/der-eisendrache';
-type Cue = { title: string; goal: string; link?: { to: string; label: string; section?: string } };
+type Cue = { title: string; action: string; goal: string; link?: { to: string; label: string; section?: string } };
 const cues: Record<string, Cue> = {
-  'base-bow': { title: 'Wrath of the Ancients', goal: 'Feed the three dragons. Collect the bow in the Family Crypt.',
+  'base-bow': { title: 'Wrath of the Ancients', action: 'Feed the three dragons.', goal: 'Collect the bow in the Family Crypt.',
     link: { to: base + '/bows/base', label: 'Dragon locations' } },
-  'upgrade-bow': { title: 'Upgrade the bow', goal: bowLobbyRule,
+  'upgrade-bow': { title: 'Upgrade the bow', action: 'Choose your upgrade path.', goal: bowLobbyRule,
     link: { to: base + '/bows', label: 'Bow upgrades' } },
-  gear: { title: 'Prime the Death Ray', goal: 'Activate the Death Ray once. Build a Ragnarok DG-4 for each player before the boss.',
+  gear: { title: 'Prime the Death Ray', action: 'Activate the Death Ray once.', goal: 'Build a Ragnarok DG-4 for each player before the boss.',
     link: { to: base + '/parts', section: 'ragnarok-build', label: 'Ragnarok parts' } },
-  'first-wisps': { title: 'First wisp cycle', goal: 'Use uncharged base-bow shots on the six prongs. Hit four sparks with an upgraded bow this round. Take the purple teleporter together.',
+  'first-wisps': { title: 'First wisp cycle', action: 'Hit four sparks with an upgraded bow this round.', goal: 'Take the purple teleporter together.',
     link: { to: base + '/wisps', section: 'de-wisp-objects', label: '8 wisp locations' } },
-  'past-lab-1': { title: 'Past lab · Groph’s code', goal: 'Take the blue canister and small fuses. Record the safe symbols from top to bottom.' },
-  'death-ray-safe': { title: 'Death Ray · open the safe', goal: 'Fit the fuses. Set Protect and enter the code at Clock Tower this round. Take the key card, fit both coils and set Destroy.' },
-  'simon-vril': { title: 'Simon Says terminals', goal: 'Set the Death Ray to Destroy. Match each top symbol to the lower screen that first showed it. Keep going until the console shuts down.' },
-  'second-wisps': { title: 'Second wisp cycle · Keeper Stone', goal: 'On the next-round growl, hit four sparks and teleport together. Use the key card beside the Kronorium, then take the stone.',
+  'past-lab-1': { title: 'Past lab · Groph’s code', action: 'Record the safe symbols from top to bottom.', goal: 'Take the blue canister and small fuses.' },
+  'death-ray-safe': { title: 'Death Ray · open the safe', action: 'Fit the fuses. Set Protect and enter the code at Clock Tower this round.', goal: 'Take the key card, fit both coils and set Destroy.' },
+  'simon-vril': { title: 'Simon Says terminals', action: 'Set the Death Ray to Destroy.', goal: 'Match each top symbol to the lower screen that first showed it. Keep going until the console shuts down.' },
+  'second-wisps': { title: 'Second wisp cycle · Keeper Stone', action: 'Listen for the next-round growl and shoot four active wisps with an upgraded bow.', goal: 'Use the key card beside the Kronorium, then take the stone.',
     link: { to: base + '/wisps', section: 'de-wisp-objects', label: 'Second-trip wisps' } },
-  'keeper-ritual': { title: 'Charge the Keeper circles', goal: 'Place Vril beneath the crypt knight. Stand in each circle and use the bow matching the screen tint. Slot the stone at Double Tap.',
+  'keeper-ritual': { title: 'Charge the Keeper circles', action: 'Place Vril beneath the crypt knight.', goal: 'Stand in each circle and use the bow matching the screen tint. Slot the stone at Double Tap.',
     link: { to: base + '/step-details', section: 'step-9', label: 'Ritual sites' } },
-  'mpd-prep': { title: 'Enter the MPD', goal: 'Fit the canister in the empty MPD corner. ' + pyramidTileRule },
-  'keeper-boss': { title: 'Break the Keeper’s shield', goal: 'Plant a Ragnarok in the ground orb. Hit the open chest, retrieve the Ragnarok and recharge on Panzers. Repeat for three damage phases.',
+  'mpd-prep': { title: 'Enter the MPD', action: 'Fit the canister in the empty MPD corner.', goal: pyramidTileRule },
+  'keeper-boss': { title: 'Break the Keeper’s shield', action: 'Plant a Ragnarok in the ground orb.', goal: 'Hit the open chest, retrieve the Ragnarok and recharge on Panzers. Repeat for three damage phases.',
     link: { to: base + '/boss', section: 'de-window-title', label: 'Keeper damage loop' } },
-  ending: { title: 'Deliver the Summoning Key', goal: 'Use the blue MPD interface twice. Carry the key to the Clock Tower terminal.' },
+  ending: { title: 'Deliver the Summoning Key', action: 'Use the blue MPD interface twice.', goal: 'Carry the key to the Clock Tower terminal.' },
 };
 const steps = deGuideSteps.map(({ id }) => ({ id, ...cues[id] }));
 const number = (index: number) => String(index + 1).padStart(2, '0');
 const places: Record<string, string> = {
-  'base-bow': 'Courtyard · Mission Control · Undercroft',
   'upgrade-bow': 'Family Crypt · Elemental altars',
   gear: 'Bastion · Death Ray',
-  'first-wisps': 'Teleporter · Castle grounds',
   'past-lab-1': 'First visit · Groph’s laboratory',
   'death-ray-safe': 'Clock Tower · Teleporter room',
   'simon-vril': 'Clock Tower · Rocket Platform',
   'second-wisps': 'Second visit · Groph’s laboratory',
   'keeper-ritual': 'Family Crypt · Four ritual sites',
   'mpd-prep': 'Undercroft · Pyramid',
-  'keeper-boss': 'Keeper arena',
   ending: 'Undercroft · Clock Tower',
 };
 const inPlace = { inPlaceSelection: true };
@@ -69,7 +66,7 @@ export default function Home() {
   const anchor = hash.slice(1);
   const current = steps.find(step => step.id === anchor) ?? steps.find(step => step.id === entryStep.current) ?? steps[0];
   const index = steps.indexOf(current);
-  const { id, title, goal, link } = current;
+  const { id, title, action, goal, link } = current;
   const baseBowStage = useBowStage('base', 'base');
   const reference = link && id === 'base-bow' && baseBowStage ? { ...link, section: 'bow-' + baseBowStage } : link;
   const previous = steps[index - 1];
@@ -77,10 +74,16 @@ export default function Home() {
   const done = run.done.includes(id);
   const target = (stepId: string) => ({ pathname: base, search, hash: '#' + stepId });
   useHashFocus(navigationType === 'POP' || state?.questStepPicker !== true);
-
-
-  const hunt = id === 'first-wisps' || id === 'second-wisps';
-  const tool = hunt ? <WispHits visit={id === 'first-wisps' ? 'first' : 'second'} {...{run, recordHit, undoHit, retryHunt}} />
+  const visit = id === 'first-wisps' ? 'first' : id === 'second-wisps' ? 'second' : null;
+  const primeHunt = visit === 'first' && run.first.length === 0;
+  const leaveHunt = visit && run[visit].length === 4;
+  const chart = visit ? <WispHits visit={visit} {...{run, recordHit, undoHit, retryHunt}} />
+    : id === 'base-bow' ? <DragonPhotos />
+    : id === 'keeper-boss' ? <KeeperPhotos />
+    : id === 'upgrade-bow' ? <nav className="dq-bows" aria-label="Bow upgrade guides">
+        {upgrades.map(item => <BowEntry key={item.path} item={item} compact
+          to={stepLinkHref({ to: base + '/bows/' + item.path }, id)} />)}
+      </nav>
     : id === 'past-lab-1' ? <SafeCodeNote />
     : id === 'death-ray-safe' ? <SafeCodeNote readOnly />
     : id === 'simon-vril' ? <TerminalMemory {...{run, selectTerminal, changeLayout}} />
@@ -91,19 +94,17 @@ export default function Home() {
   return <section className="de-home-page dq-sheet" id="quest-route" aria-labelledby="de-quest-title">
     <article id={id} tabIndex={-1} className="dq-current" aria-labelledby="dq-current-title">
       <header className="dq-head">
-        <h2 id="de-quest-title">Main quest</h2>
+        <h2 id="de-quest-title" className="dq-sr">Main quest</h2>
         <button type="button" className="dq-index-toggle" ref={indexButton} aria-expanded={showIndex}
           aria-controls="dq-step-index" onClick={() => setShowIndex(!showIndex)}>Quest steps</button>
+        {next && <nav className="dq-turn" aria-label="Adjacent quest steps">
+          <Link rel="next" to={target(next.id)} state={inPlace} preventScrollReset><span>Next</span> {next.title} →</Link>
+        </nav>}
       </header>
-      <nav className="dq-turn" aria-label="Adjacent quest steps">
-        {previous && <Link rel="prev" to={target(previous.id)} state={inPlace} preventScrollReset aria-label={'Previous step: ' + previous.title}>← Previous</Link>}
-        {next && <Link rel="next" to={target(next.id)} state={inPlace} preventScrollReset><span>Next</span> {next.title} →</Link>}
-      </nav>
-      {showIndex && <Link to={target('death-ray-safe')} state={inPlace} preventScrollReset onClick={() => setShowIndex(false)}>
-          Returned with Groph’s fuses → Open the safe
-        </Link>}
       <nav id="dq-step-index" className="dq-step-index" aria-label="Quest steps" hidden={!showIndex}>
-
+        <Link to={target('death-ray-safe')} state={inPlace} preventScrollReset onClick={() => setShowIndex(false)}>
+          Returned with Groph’s fuses → Open the safe
+        </Link>
         {steps.map((step, i) => <Link key={step.id} to={target(step.id)}
           state={{ ...inPlace, questStepPicker: true }} preventScrollReset
           aria-current={step.id === id ? 'step' : undefined}
@@ -116,46 +117,51 @@ export default function Home() {
           {run.done.includes(step.id) && <small aria-label="Complete">✓</small>}
         </Link>)}
       </nav>
-      <div className="dq-brief" data-tool={Boolean(tool)}>
+      <div className="dq-brief" data-chart={Boolean(chart)}>
         <div className="dq-instruction">
-          <div className="dq-position"><span>{number(index)} / 12</span><span>{places[id]}</span></div>
-          <h3 id="dq-current-title" aria-live="polite"><span className="dq-sr">Step {index + 1}: </span>{title}</h3>
-          <p className="dq-goal">{goal}</p>
+          <h3 id="dq-current-title" aria-live="polite"><span aria-hidden="true">{number(index)} / 12</span><span className="dq-sr">Step {index + 1}: </span>{title}</h3>
+          {primeHunt && <p className="dq-action">Use uncharged base-bow shots on the six prongs.</p>}
+          <p className={primeHunt ? 'dq-follow' : 'dq-action'}>{leaveHunt ? 'Take the purple teleporter together.' : action}</p>
+        </div>
+        {chart && <div key={id} className="dq-tool">{chart}</div>}
+        <div className="dq-notes">
+          {places[id] && <p className="dq-place">{places[id]}</p>}
+          {!(id === 'first-wisps' && leaveHunt) && <p className="dq-goal">{goal}</p>}
           {id === 'base-bow' && <p className="dq-qualification">One kill wakes each dragon. Feed it seven zombies, waiting for each bite. Its head crumbles when it’s full.</p>}
           {id === 'past-lab-1' && <p className="dq-qualification">Repeating the hunt? Read Groph’s new code on this visit.</p>}
           {id === 'keeper-ritual' && <p className="dq-qualification">The Keeper turns solid after the fourth site and returns to the pyramid.</p>}
           {id === 'mpd-prep' && <p className="dq-qualification">Refill ammo and repair shields first. Planting the Ragnaroks starts the boss fight.</p>}
-          {id === 'upgrade-bow' && <nav className="dq-bows" aria-label="Bow upgrade guides">
-            {upgrades.map(item => <BowEntry key={item.path} item={item} compact
-              to={stepLinkHref({ to: base + '/bows/' + item.path }, id)} />)}
-          </nav>}
-          {id === 'death-ray-safe' && <p>Just returned with Groph’s fuses? Open the safe before the round ends.</p>}
+          {id === 'simon-vril' && <div className="dq-after-terminal">
+            <p><strong>Both coils glowing?</strong> Press the green Death Ray button. Pick up the Vril Generator in the snow beside the rocket debris. There’s no pickup prompt.</p>
+            <p>Missed the second terminal? Replay both this round. You can collect Vril and the Keeper Stone in either order.</p>
+          </div>}
           <div className="dq-references">
-            {id !== run.bookmark && <button type="button" className="dq-link" onClick={() => bookmarkStep(id)}>Rejoin my run here</button>}
-            {run.bookmark && id !== run.bookmark && <Link to={target(run.bookmark)}>Resume · {cues[run.bookmark].title}</Link>}
-            {id === run.bookmark && <span role="status">Run bookmarked here</span>}
             {reference && <Link className="dq-link" data-step-link={reference.section ?? ''} to={stepLinkHref(reference, id)}
               aria-label={reference.label + ', step ' + (index + 1) + ': ' + title}>{reference.label}</Link>}
             {showFull && <Link className="dq-link" to={stepLinkHref(full, id)} data-step-link={full.section}
               aria-label={'Full instructions for ' + title}>Full instructions</Link>}
           </div>
         </div>
-        {tool && <div key={id} className="dq-tool">{tool}</div>}
-        {id === 'simon-vril' && <div className="dq-after-terminal">
-          <p><strong>Both coils glowing?</strong> Press the green Death Ray button. Pick up the Vril Generator in the snow beside the rocket debris. There’s no pickup prompt.</p>
-          <p>Missed the second terminal? Replay both this round. You can collect Vril and the Keeper Stone in either order.</p>
-        </div>}
       </div>
       <div className="dq-progress">
         <label><input type="checkbox" checked={done} onChange={() => toggleStep(id)}
           aria-label={'Step ' + (index + 1) + ' complete'} />Step complete</label>
         <span className="dq-count" role="status">{run.done.length} / 12 complete</span>
+        {id === 'ending' && <CompleteEasterEgg mapId="der-eisendrache" />}
+        {previous && <Link rel="prev" to={target(previous.id)} state={inPlace} preventScrollReset aria-label={'Previous step: ' + previous.title}>← Previous</Link>}
       </div>
     </article>
     <footer className="dq-foot">
       <Link to="/side-easter-eggs/de">Der side Easter eggs</Link>
-      {id === 'ending' && <CompleteEasterEgg mapId="der-eisendrache" />}
-      <button type="button" onClick={() => resetDialog.current?.showModal()}>New run</button>
+      <details className="dq-run">
+        <summary>Run options</summary>
+        <div>
+          {id !== run.bookmark && <button type="button" onClick={() => bookmarkStep(id)}>Rejoin my run here</button>}
+          {run.bookmark && id !== run.bookmark && <Link to={target(run.bookmark)}>Resume · {cues[run.bookmark].title}</Link>}
+          {id === run.bookmark && <span role="status">Run bookmarked here</span>}
+          <button type="button" onClick={() => resetDialog.current?.showModal()}>New run</button>
+        </div>
+      </details>
     </footer>
     <dialog className="dq-reset" ref={resetDialog} aria-labelledby="dq-reset-title">
       <h3 id="dq-reset-title">Start a new run?</h3>
