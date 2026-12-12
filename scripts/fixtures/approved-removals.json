@@ -371,10 +371,11 @@
     ],
     "replacedBy": [
       "One kill wakes each dragon. Feed it seven zombies, waiting for each bite. Its head crumbles when it’s full.",
-      "Feed the three dragons. Collect the bow in the Family Crypt."
+      "Feed the three dragons.",
+      "Collect the bow in the Family Crypt."
     ],
     "reason": "The eight kills are one wake-up and seven feeds. Reaching the crypt replaces the old warning about imaginary arrow pickups.",
-    "spec": "docs/sources/der-eisendrache.md, Main Quest step 1 and Wrath of the Ancients [S3] [S16 00:04] [S17 05:04]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+    "spec": "docs/sources/der-eisendrache.md, Main Quest step 1 and Wrath of the Ancients [S3] [S16 00:04] [S17 05:04]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps; reworded in 49be5b2d"
   },
   {
     "layer": "rendered",
@@ -414,10 +415,15 @@
       "Kill the first Panzersoldat and collect the dropped Ragnarok part."
     ],
     "replacedBy": [
-      "Take the drop from the first Panzersoldat. If it vanishes, the next Panzer drops it again."
+      "Kill the first Panzer. Grab the drop."
     ],
-    "reason": "The Panzer pickup adds the recovery if its drop disappears.",
-    "spec": "docs/sources/der-eisendrache.md, Ragnarok DG-4 / Boss prep and entry [S8] [S17 00:40]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+    "reason": "The Panzer pickup is one short line. The full instructions keep the recovery if its drop disappears.",
+    "spec": "docs/sources/der-eisendrache.md, Ragnarok DG-4 / Boss prep and entry [S8] [S17 00:40]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps; reworded in ebbc2abc",
+    "keptOn": {
+      "/maps/der-eisendrache/step-details": [
+        "First Panzersoldat drop. If it vanishes, collect it from the next Panzer"
+      ]
+    }
   },
   {
     "layer": "rendered",
@@ -428,10 +434,10 @@
       "Activate the Death Ray, then use the correct Wundersphere route to catch the floating part above the Bastion."
     ],
     "replacedBy": [
-      "Fire the Death Ray. Look above the Bastion for the floating part. Catch it in flight from the Upper Courtyard Wundersphere outside the church or the sphere above Double Tap."
+      "Fire the Death Ray. Spot the part above the Bastion, then catch it using the church or above-Double-Tap Wundersphere."
     ],
     "reason": "The Death Ray part names both Wundersphere launch points.",
-    "spec": "docs/sources/der-eisendrache.md, Ragnarok DG-4 / Boss prep and entry [S8] [S17 00:40]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+    "spec": "docs/sources/der-eisendrache.md, Ragnarok DG-4 / Boss prep and entry [S8] [S17 00:40]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps; reworded in ebbc2abc"
   },
   {
     "layer": "rendered",
@@ -443,10 +449,34 @@
       "Take all three pieces to a workbench. Make sure every player has Ragnaroks before the boss-entry tiles."
     ],
     "replacedBy": [
-      "Build at the Church, Gatehouse above Double Tap, or Undercroft workbench. Each player needs a DG-4 before the boss-entry tiles."
+      "Build at the Church, Gatehouse above Double Tap, or Undercroft workbench.",
+      "Every player needs a Ragnarok DG-4 before entering the Keeper fight."
     ],
     "reason": "The assembly location and per-player requirement are visible before any pickup is checked.",
-    "spec": "docs/sources/der-eisendrache.md, Ragnarok DG-4 / Boss prep and entry [S8] [S17 00:40]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+    "spec": "docs/sources/der-eisendrache.md, Ragnarok DG-4 / Boss prep and entry [S8] [S17 00:40]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps; reworded in ebbc2abc"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/parts"
+    ],
+    "texts": [
+      "Stand on all four Pyramid floor plates so anti-gravity cycles become available.",
+      "Move the three teleporter pieces into position early so weapon upgrades are ready before the boss."
+    ],
+    "replacedBy": [
+      "Low Gravity",
+      "Stand on the four Pyramid plates.",
+      "Pack-a-Punch",
+      "Teleport the scattered machine pieces to assemble it."
+    ],
+    "keptOn": {
+      "/maps/der-eisendrache/step-details": [
+        "Stand on all four Pyramid floor plates so anti-gravity cycles become available, and move the three Pack-a-Punch teleporter pieces into position early."
+      ]
+    },
+    "reason": "The gear page keeps the two actions. The full instructions keep the piece count and the advice to do it early.",
+    "spec": "ebbc2abc, Simplify Der quest navigation, bow selection and field pickups"
   },
   {
     "layer": "rendered",
@@ -778,12 +808,12 @@
       "After the Rocket Test finishes, quickly shoot the glowing heated rock on the building at the Rocket Platform. This activates the ritual circles."
     ],
     "replacedBy": [
-      "Wait inside the Rocket Test bunker during ignition. When the doors reopen, go outside, turn right and shoot the orange spot on the rock above the VMP wall buy.",
+      "Wait just inside the blast doors during the rocket test. When they open, run straight across the tracks, turn right and shoot the glowing orange tip of the rock above the VMP wall buy.",
       "A fireball streaks toward the castle.",
       "If the rock cools, wait for the next test."
     ],
     "reason": "The rocket test stage names the target, timing, success cue and next attempt.",
-    "spec": "docs/sources/der-eisendrache.md, Fire Bow [S5] [S13] [S21] [S22] [S24]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+    "spec": "docs/sources/der-eisendrache.md, Fire Bow [S5] [S13] [S21] [S22] [S24]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps; reworded in 9588b548"
   },
   {
     "layer": "rendered",
@@ -797,7 +827,7 @@
     ],
     "replacedBy": [
       "Hit three rings in flight",
-      "The arrow must hit the ring while you are airborne. Use the timing for that launch point. A successful hit leaves the ring burning.",
+      "Choose a ring below for its launch point. The arrow must hit while you are airborne. A burning ring confirms the hit.",
       "Practice the three launch angles before a timed run. If a sphere is inactive, switch on its destination pad first. Repeat the flight for any unlit ring.",
       "Launch from the Courtyard sphere",
       "Launch from the Wundersphere above Double Tap",
@@ -807,7 +837,7 @@
       "Align with the metal fitting, look straight up and tap fire. Launch about two seconds later."
     ],
     "reason": "The airborne shots include a practice cue for timed attempts and individual flight paths for all three target rings.",
-    "spec": "docs/sources/der-eisendrache.md, Fire Bow [S5] [S13] [S21] [S22] [S24]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps."
+    "spec": "docs/sources/der-eisendrache.md, Fire Bow [S5] [S13] [S21] [S22] [S24]; existing Der field-guide stages and December 10 owner direction on compact, distinct steps; reworded in 42d80d61"
   },
   {
     "layer": "rendered",
@@ -950,11 +980,38 @@
   },
   {
     "layer": "rendered",
-    "routes": ["/maps/mob-of-the-dead/codes"],
+    "routes": [
+      "/maps/mob-of-the-dead/codes"
+    ],
     "texts": ["After the third bridge trip, enter all four prisoner numbers in Afterlife and follow the black-and-white audio trail back through Alcatraz."],
-    "replacedBy": ["At the bottom of the Citadel spiral, the dials cycle once you’ve returned from three bridge trips, taken the free Blundergat and collected the Cafeteria spoon.", "In Afterlife, enter all four prisoner numbers", "the screen turns black and white"],
+    "replacedBy": [
+      "At the bottom of the Citadel spiral, the dials cycle once you’ve returned from three bridge trips, taken the free Blundergat and collected the Cafeteria spoon.",
+      "In Afterlife, enter these in any order. Mark each accepted code.",
+      "Follow the Audio Trail",
+      "the screen turns black and white"
+    ],
     "reason": "Players arriving at the code tracker need every panel prerequisite before spending an Afterlife.",
-    "spec": "Mob local V2 candidate. docs/sources/mob-of-the-dead.md, Overview and Codes, audio trail and ending."
+    "spec": "Mob local V2 candidate. docs/sources/mob-of-the-dead.md, Overview and Codes, audio trail and ending; reworded in 71c37619"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/codes"
+    ],
+    "texts": [
+      "101 · 386 · 872 · 481",
+      "In Afterlife, enter all four prisoner numbers: 101, 386, 872, and 481. They do not need to be entered in a specific order."
+    ],
+    "replacedBy": [
+      "In Afterlife, enter these in any order. Mark each accepted code.",
+      "101",
+      "386",
+      "872",
+      "481",
+      "All four numbers must be accepted, but they do not have to be entered in a specific order or in one Afterlife session."
+    ],
+    "reason": "The four numbers are buttons the player marks off, under the same instruction.",
+    "spec": "33dffb58 (number list) and 71c37619 (instruction)"
   },
   {
     "layer": "rendered",
@@ -984,15 +1041,36 @@
     ],
     "texts": [
       "Build Icarus once, then use the refuel cycle to make the three required trips without digging through the rest of the quest.",
-      "Run note"
+      "Run note",
+      "In co-op, each player can carry only one plane part at a time. Place parts on the rooftop plane as you collect them."
     ],
     "replacedBy": [
-      "Fit five parts for the first flight. Trips two and three each need five fuel cans. The final Afterlife flight needs no fuel.",
-      "Carrying parts in co-op",
-      "In co-op, each player can carry only one plane part at a time."
+      "Fit five parts on the rooftop. In co-op, each player can carry one at a time. For trips two and three, deliver five fuel cans per flight. The final Afterlife flight needs co-op and no fuel."
     ],
-    "reason": "Shorten the introduction and name the co-op note by its subject.",
-    "spec": "Mob owner review, December 7, 2026"
+    "reason": "The co-op carrying limit and the rooftop moved into the introduction.",
+    "spec": "Mob owner review, December 7, 2026; reworded in 0c1907c1"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/mob-of-the-dead/retriever-skulls"
+    ],
+    "texts": [
+      "Feed the three Cerberus heads, collect Hell's Retriever, use it to grab the five blue skulls, then complete the two required spoon pickups.",
+      "3 Cerberus heads",
+      "5 blue skulls"
+    ],
+    "replacedBy": [
+      "Feed the hounds to claim the Retriever. Use it for the skulls and both spoons.",
+      "3 hounds",
+      "5 skulls",
+      "2 spoons",
+      "Collect the five fuel cans while feeding all three Cerberus heads with six zombie souls each.",
+      "Collect the Five Blue Skulls",
+      "Collect the Required Spoons"
+    ],
+    "reason": "The introduction and its three jump links are shorter. The steps below keep the full names.",
+    "spec": "341ac187, Restore Origins impact fracture and make Mob and Shadows easier to resume"
   },
   {
     "layer": "rendered",
@@ -1001,28 +1079,21 @@
     ],
     "texts": [
       "Zombies Hub 2.0",
-      "Every map. Every hunt. One hub.",
       "A unified Call of Duty Zombies companion for map guides, Easter eggs, side quests, and the details you actually need mid-run.",
-      "Browse every map",
-      "Featured routes",
-      "Pick your next run.",
       "Full map index",
-      "Open guide",
-      "Quick access",
-      "Know what you need?",
-      "Side Easter eggs",
-      "Map index",
-      "Main quest guides"
+      "Open guide"
     ],
     "replacedBy": [
-      "Zombies field guide",
-      "Main quests, side Easter eggs and speed runs.",
-      "Browse maps",
-      "Full guides",
-      "All maps"
+      "Call of Duty Zombies",
+      "Every map. Every hunt. One hub.",
+      "Main quests, side eggs and puzzle references.",
+      "Browse every map",
+      "Featured routes",
+      "All maps",
+      "Map index"
     ],
-    "reason": "The homepage now leads with the map guides, the map index and the two quest catalogs.",
-    "spec": "Dec 7 creative pass; corresponding map quest and source sheet"
+    "reason": "The Alcatraz remaster shortened the introduction. The whole map card opens its guide.",
+    "spec": "ba6267ee, Remaster the Hub around Alcatraz and edition-specific map art"
   },
   {
     "layer": "rendered",
@@ -1032,21 +1103,27 @@
     "texts": [
       "OPTIONAL + ADVANCED",
       "Quick references, music eggs, and advanced routes that stay separate from the main quest flow.",
-      "Origins Speed Run",
       "BO3 speedrun route",
+      "Film reels + hidden radios",
       "Side Easter Egg video guide"
     ],
     "replacedBy": [
-      "Speed runs",
-      "Origins",
-      "Round route and switch practice",
-      "Shadows of Evil",
-      "Solo route and four-player finish",
-      "Map secrets",
-      "Mob of the Dead"
+      "Side Easter Eggs",
+      "Music eggs, secret weapons and speedrun routes by map.",
+      "Origins Speed Run",
+      "Shadows of Evil Speed Run",
+      "Kino der Toten",
+      "Gorod Krovi",
+      "side quest topics"
     ],
-    "reason": "Origins and Shadows share a speed run section above seven map-specific optional guides.",
-    "spec": "Dec 7 creative pass; corresponding map quest and source sheet"
+    "reason": "Each map card counts its side quest topics. Kino still names its reels and radios on its own page.",
+    "spec": "7ff48a83 and 50344b7d (card labels); ba6267ee (introduction)",
+    "keptOn": {
+      "/side-easter-eggs/kino": [
+        "Film reels",
+        "Hidden radios"
+      ]
+    }
   },
   {
     "layer": "rendered",
@@ -4503,6 +4580,23 @@
   {
     "layer": "rendered",
     "routes": [
+      "/allmaps"
+    ],
+    "texts": [
+      "36"
+    ],
+    "replacedBy": [
+      "32 releases",
+      "11 releases",
+      "6 releases",
+      "15 releases"
+    ],
+    "reason": "The four World at War entries are retired from the catalog, as on Home.",
+    "spec": "50344b7d, Curate the Black Ops catalog by release and restore phone artwork"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
       "/easter-eggs"
     ],
     "texts": [
@@ -4525,12 +4619,19 @@
       "DLC 4 – Apocalypse",
       "Black Ops 3",
       "Zombies Chronicles",
-      "7 maps · 8 versions",
+      "All quests",
+      "releases",
       "OG",
       "Origins"
     ],
-    "reason": "Each Origins edition has its own card, spelled-out game label and release name. The catalog counts both versions and seven distinct full-guide maps.",
-    "spec": "Bryen’s December 7 Hub card and count directive"
+    "reason": "Each Origins edition has its own card, spelled-out game label and release name. Every game section counts its own releases; Home keeps the total.",
+    "spec": "Bryen’s December 7 Hub card and count directive; reworded in 331d03ed",
+    "keptOn": {
+      "/": [
+        "19",
+        "main EE releases"
+      ]
+    }
   },
   {
     "layer": "rendered",
@@ -4653,18 +4754,19 @@
     ],
     "texts": [
       "Choose where the green light starts and where the Master Code Cylinder is located. The solver returns the five valve settings for that game.",
-      "Your five valve settings appear here."
+      "Your five valve settings appear here.",
+      "Select both locations."
     ],
     "replacedBy": [
       "Green light starts at",
       "Master Cylinder is at",
-      "Select both locations.",
+      "Find the green light and the whistling cylinder.",
       "Five settings ready.",
       "Leave the whistling valve untouched.",
       "Take the pink cylinder to S.O.P.H.I.A. when it releases."
     ],
     "reason": "The two labeled controls and result instructions retain both inputs and the five-valve result.",
-    "spec": "December 7 map-atmospheres recovery and gameplay preservation check"
+    "spec": "December 7 map-atmospheres recovery and gameplay preservation check; reworded in 6dde5227"
   },
   {
     "layer": "rendered",
@@ -4821,10 +4923,10 @@
       "Front wheel / tire of the broken car on the route toward Double Tap."
     ],
     "replacedBy": [
-      "The back tire of the wrecked car on the way to Double Tap."
+      "Follow the uphill road from spawn to Double Tap. Check the wrecked car’s rear tire."
     ],
     "reason": "Bryen confirmed the back tire on December 9. The full COD Zombies Guides photograph circles the rear wheel.",
-    "spec": "docs/sources/der-eisendrache.md [S19]"
+    "spec": "docs/sources/der-eisendrache.md [S19]; reworded in ebbc2abc"
   },
   {
     "layer": "data",
@@ -5035,10 +5137,10 @@
       "During a Rocket Test, arm the stair switch, survive in the bunker, then interact with the green teleporter console to spawn the part."
     ],
     "replacedBy": [
-      "all three lights turn green"
+      "At the test warning, pull the green lever behind the rocket and take shelter. At three green lights, flip the teleporter switch. Collect the part on the pad."
     ],
     "reason": "The corrected action or landmark must remain available at this route.",
-    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9; reworded in ebbc2abc"
   },
   {
     "layer": "rendered",
@@ -5064,10 +5166,100 @@
       "Phone on the table in front of the Quick Revive side of spawn."
     ],
     "replacedBy": [
-      "red table to the left of Quick Revive"
+      "On the red table left of Quick Revive."
     ],
     "reason": "The corrected action or landmark must remain available at this route.",
-    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9"
+    "spec": "docs/sources/der-eisendrache.md, Der visual and route verification, December 9; reworded in ebbc2abc"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/wisps"
+    ],
+    "texts": [
+      "Cabinet / box in the room above Double Tap."
+    ],
+    "replacedBy": [
+      "Cabinet",
+      "Beside the workbench in the room directly above Double Tap."
+    ],
+    "reason": "The sighting names the object and the exact spot shown in its photo.",
+    "spec": "ebbc2abc, Simplify Der quest navigation, bow selection and field pickups"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/wisps"
+    ],
+    "texts": [
+      "Globe in the bedroom / study area past Samantha’s room."
+    ],
+    "replacedBy": [
+      "Globe",
+      "In the small room next to Samantha’s bedroom."
+    ],
+    "reason": "The sighting names the object and the exact spot shown in its photo.",
+    "spec": "ebbc2abc, Simplify Der quest navigation, bow selection and field pickups"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/wisps"
+    ],
+    "texts": [
+      "Phone in the Power Switch room."
+    ],
+    "replacedBy": [
+      "Phone",
+      "On the pillar by the power switch, toward the Death Ray exit."
+    ],
+    "reason": "The sighting names the object and the exact spot shown in its photo.",
+    "spec": "ebbc2abc, Simplify Der quest navigation, bow selection and field pickups"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/wisps"
+    ],
+    "texts": [
+      "Clock above / near the dragon in Mission Control."
+    ],
+    "replacedBy": [
+      "Clock",
+      "Above the fireplace in the church."
+    ],
+    "reason": "The sighting names the object and the exact spot shown in its photo.",
+    "spec": "ebbc2abc, Simplify Der quest navigation, bow selection and field pickups"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/wisps"
+    ],
+    "texts": [
+      "Radio / machinery object on the lower floor of Mission Control."
+    ],
+    "replacedBy": [
+      "Radio",
+      "Beside Speed Cola on the lower church floor."
+    ],
+    "reason": "The sighting names the object and the exact spot shown in its photo.",
+    "spec": "ebbc2abc, Simplify Der quest navigation, bow selection and field pickups"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/der-eisendrache/wisps"
+    ],
+    "texts": [
+      "Clock on the upstairs route out of the courtyard toward the Clock Tower."
+    ],
+    "replacedBy": [
+      "Clock",
+      "Inside the barracks between the Clock Tower and the church."
+    ],
+    "reason": "The sighting names the object and the exact spot shown in its photo.",
+    "spec": "ebbc2abc, Simplify Der quest navigation, bow selection and field pickups"
   },
   {
     "layer": "rendered",

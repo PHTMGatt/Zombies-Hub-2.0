@@ -10,7 +10,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
-import { selectQuestStep } from './smoke-helpers.mjs';
+import { DER_STEPS, selectQuestStep } from './smoke-helpers.mjs';
 import { criticalRoutes } from './critical-routes.mjs';
 
 export const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
@@ -39,7 +39,7 @@ const visibleText = () => {
   }
   // Inline emphasis may split a single factual sentence into several DOM text nodes.
   // Also retain each rendered paragraph or item as the player reads it.
-  for (const block of main.querySelectorAll('p, li, dd, dt, figcaption')) {
+  for (const block of main.querySelectorAll('p, li, dd, dt, figcaption, summary')) {
     if (!block.closest('[aria-hidden="true"], [inert]') && block.checkVisibility({ visibilityProperty: true })) {
       const text = block.innerText.replace(/\s+/g, ' ').trim();
       if (text) pieces.push(text);
@@ -116,10 +116,18 @@ export async function captureSegments(page, route) {
   }
   // Der's quest and bow guides show one stage at a time.
   if (route === '/maps/der-eisendrache') {
-    const picker = page.getByRole('combobox', { name: 'Jump to step' });
-    for (const id of await picker.locator('option').evaluateAll(options => options.map(option => option.value).filter(Boolean))) {
-      await picker.selectOption(id);
-      await page.locator('.dq-current[id="' + id + '"]').waitFor();
+    for (const [index] of DER_STEPS.entries()) {
+      await page.getByRole('button', { name: 'Quest steps', exact: true }).click();
+      await page.getByRole('navigation', { name: 'Quest steps', exact: true }).getByRole('link').nth(index + 1).click();
+      await page.locator('.dq-current[id="' + DER_STEPS[index][0] + '"]').waitFor();
+      await collect();
+    }
+  }
+  if (route === '/maps/der-eisendrache/step-details') {
+    const picker = page.getByRole('combobox', { name: 'Quest step', exact: true });
+    for (let number = 1; number <= DER_STEPS.length; number += 1) {
+      await picker.selectOption(`step-${number}`);
+      await page.locator(`#step-${number}`).waitFor();
       await collect();
     }
   }
