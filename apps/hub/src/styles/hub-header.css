@@ -261,7 +261,9 @@
 @media (max-width: 700px) and (orientation: portrait) {
   .hub-header__nav a {
     border-block: 5px solid transparent;
-    background-clip: padding-box;
   }
+  /* Set on the painted states: their `background` shorthand resets the clip. */
+  .hub-header__nav a:hover,
+  .hub-header__nav a.active { background-clip: padding-box; }
   .hub-header__nav a.active::after { bottom: 0.15rem; }
 }
