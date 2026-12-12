@@ -3,7 +3,7 @@ import './smoke-ready.mjs'; // first: waits for the app to render after each nav
 // Crawls the critical routes and every prerendered route (hub pages, all seven maps and their tabs), collects
 // each internal <a href>, then opens every distinct target once: it must not be the 404 page
 // ([data-page-not-found]), and a #fragment must name an element that exists there (lazily rendered
-// sections get a few seconds). Same-page #links are checked on the page that holds them.
+// sections get a few seconds).
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { criticalRoutePaths } from './critical-routes.mjs';
@@ -38,11 +38,11 @@ try {
       if (!href || /^(mailto:|tel:|javascript:)/i.test(href)) continue;
       const url = new URL(href, `${origin}${route}`);
       if (url.origin !== origin) continue;
-      // Revelations mounts a single step when its hash is opened. Check those links as navigation targets.
-      if (url.pathname === route && route !== '/maps/revelations' && !url.search && url.hash) {
+      // A same-page #link whose element is already here is fine. Guides that mount one step at a time
+      // (Revelations, Der) build it when the link opens, so those are opened below like any other target.
+      if (url.pathname === route && !url.search && url.hash) {
         const id = decodeURIComponent(url.hash.slice(1));
-        if (id && !(await hasId(id))) problems.push(`${route}: same-page link ${href} names no element`);
-        continue;
+        if (!id || await page.evaluate((target) => Boolean(document.getElementById(target)), id)) continue;
       }
       const target = `${url.pathname}${url.search}${url.hash}`;
       if (!targets.has(target)) targets.set(target, route);

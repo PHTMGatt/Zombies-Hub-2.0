@@ -20,14 +20,14 @@
 }
 .zets-module .zets-header-title span { font-style: italic; white-space: nowrap; }
 .zets-module .zets-header--overview .zets-header-title { font-size: clamp(3.4rem,5.8vw,5.8rem); }
-.zets-module .zets-header-subtitle { color: #dce3d0; margin: .65rem 0 0; font: 650 .76rem/1.45 var(--is-mono); letter-spacing: .08em; text-transform: uppercase; }
+.zets-module .zets-header-subtitle { color: #dce3d0; margin: .65rem 0 0; font: 650 .82rem/1.45 var(--is-mono); letter-spacing: .04em; text-transform: uppercase; }
 @media(max-width:680px) {
   .zets-module .zets-header--overview { min-height: 10rem; }
   .zets-module .zets-header::before { background-position: 55% 46%; }
   .zets-module .zets-header::after { left: 49%; mask-image: linear-gradient(90deg,transparent,#000 55%); }
   .zets-module .zets-header--overview .zets-header-title { max-width: 8ch; font-size: 3.1rem; }
   .zets-module .zets-header--overview .zets-header-title span { display: block; }
-  .zets-module .zets-header-subtitle { margin-top: .5rem; font-size: .63rem; }
+  .zets-module .zets-header-subtitle { margin-top: .5rem; font-size: .8rem; letter-spacing: 0; }
 }
 @media(max-height:500px) and (orientation:landscape) {
   .zets-module .zets-header, .zets-module .zets-header--overview { min-height: 4.9rem; }

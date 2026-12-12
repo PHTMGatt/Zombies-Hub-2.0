@@ -15,7 +15,7 @@
 .zets-module a { color: var(--is-accent); }
 .zets-module :is(a,button,summary,select):focus-visible { outline: 2px solid #ffe196; outline-offset: 2px; }
 .zets-module .island-label, .zets-module .growth-head > span, .zets-module .cog-rack-heading > span, .zets-module .cog-rack-row small, .zets-module .growth-body figcaption {
-  font: 650 .69rem/1.45 var(--is-mono); text-transform: uppercase; letter-spacing: .095em;
+  font: 650 .8rem/1.4 var(--is-mono); text-transform: uppercase; letter-spacing: .04em;
 }
 .zets-module .island-label { color: var(--is-accent); margin: 0; }
 .zets-module .island-label span { color: #a1b59c; margin-inline: .35rem; }
@@ -74,7 +74,7 @@
 .zets-module .growth-plots span { font: 650 .9rem/1.2 system-ui,sans-serif; }
 .zets-module .growth-plots small { grid-column: 1 / -1; text-align: center; color: #394d3c; font: 600 .75rem/1.2 var(--is-mono); }
 .zets-module .growth-record { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .7rem; padding: .7rem 0 .1rem; margin-top: .8rem; border-top: 1px solid var(--plant-line); }
-.zets-module .growth-meter > span { font: 650 .71rem/1.3 var(--is-mono); color: var(--plant-muted); }
+.zets-module .growth-meter > span { font: 650 .8rem/1.3 var(--is-mono); color: var(--plant-muted); }
 .zets-module .growth-meter > div { display: flex; gap: .27rem; margin-top: .26rem; }
 .zets-module .growth-meter i { width: 1.7rem; height: .33rem; background: #adb89a; }
 .zets-module .growth-meter .filled { background: #426343; }
@@ -95,14 +95,14 @@
 .zets-module .cog-rack-row > a { display: block; text-decoration: none; }
 .zets-module .cog-rack-row > a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .zets-module .cog-rack-row :is(small,strong,em) { display: block; }
-.zets-module .cog-rack-row small { color: #b0bd9e; font-size: .62rem; }
+.zets-module .cog-rack-row small { color: #b0bd9e; letter-spacing: 0; }
 .zets-module .cog-rack-row strong { color: var(--is-ink); font: 700 1.44rem/1.1 var(--is-display); }
 .zets-module .cog-rack-row em { color: var(--is-text); font: normal .8rem/1.3 system-ui,sans-serif; }
-.zets-module .cog-collect { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; color: #d7e3be; border: 1px solid #65795e; border-radius: 2px; min-height: 44px; background: #1b2c22; padding: .42rem .6rem; font: 650 .77rem/1.2 system-ui,sans-serif; cursor: pointer; }
+.zets-module .cog-collect { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; color: #d7e3be; border: 1px solid #65795e; border-radius: 2px; min-height: 44px; background: #1b2c22; padding: .42rem .6rem; font: 650 .82rem/1.2 system-ui,sans-serif; cursor: pointer; }
 .zets-module .cog-collect[aria-pressed=true] { background: #ced7af; color: #1c3425; }
 .zets-module .cog-check { font: 1rem/1 var(--is-mono); }
 .zets-module .cog-inventory { display: flex; align-items: center; justify-content: space-between; gap: .65rem; font-size: .82rem; }
-.zets-module .cog-inventory strong { color: var(--is-ink); font: 650 .74rem/1.35 var(--is-mono); }
+.zets-module .cog-inventory strong { color: var(--is-ink); font: 650 .82rem/1.35 var(--is-mono); }
 .zets-module .cog-inventory a { min-height: 44px; display: inline-flex; align-items: center; gap: .35rem; text-underline-offset: 4px; }
 .zets-module .cog-route-sheet { display: flex; flex-direction: column; align-items: stretch; gap: .4rem; }
 .zets-module .cog-route-sheet .island-cog-card { flex: 1; }
@@ -118,7 +118,7 @@
 .zets-module .island-chapter .flat-guide { width: 100%; padding: 0; margin: 0; }
 .zets-module .island-chapter ol { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem 2rem; list-style: none; padding: 0; margin: 0; }
 .zets-module .island-step { display: grid; grid-template-columns: 1.7rem minmax(0,1fr); gap: .5rem; padding: .1rem 0 .15rem; border: 0; border-bottom: 1px solid var(--is-line); scroll-margin-top: calc(var(--hub-nav-height) + 1rem); }
-.zets-module .island-step-number { color: #b0bd9d; font: 650 .78rem/1.8 var(--is-mono); }
+.zets-module .island-step-number { color: #b0bd9d; font: 650 .82rem/1.8 var(--is-mono); }
 .zets-module .island-step h3 { font: 700 1.47rem/1.08 var(--is-display); margin: 0; color: var(--is-ink); }
 .zets-module .flat-guide__sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .zets-module .island-step:target { background: #2a392c; }
@@ -171,7 +171,6 @@
   .zets-module .island-jumps a { font-size: .82rem; }
   .zets-module .growth-log { padding: .85rem; }
   .zets-module .growth-head h2, .zets-module .cog-rack-heading h2 { font-size: 1.96rem; }
-  .zets-module .growth-head > span { font-size: .62rem; }
   .zets-module .growth-body { grid-template-columns: minmax(0,.68fr) minmax(0,1.17fr); align-items: start; }
   .zets-module .growth-body img { aspect-ratio: 1.14; }
   .zets-module .growth-recipe { gap: .3rem; }

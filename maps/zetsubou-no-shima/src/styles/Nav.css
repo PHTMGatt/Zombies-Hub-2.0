@@ -9,6 +9,7 @@
 .map-module.zets-module .zets-nav-wrap > nav.zets-nav a,
 .map-module.zets-module .zets-nav-wrap > nav.zets-nav a[aria-current="page"] {
   padding: .22rem 0;
+  min-width: 44px;
   min-height: 3.1rem;
   border: 0 !important;
   border-radius: 0;

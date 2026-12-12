@@ -5,7 +5,7 @@
 .gorod-module .gk-specimens > li { min-width: 0; display: flex; flex-direction: column; background: #211b17; border: 1px solid #735644; border-top: 2px solid #a67a5d; }
 .gorod-module .gk-specimens .zoom-image__open > img { aspect-ratio: 1.8; object-fit: cover; }
 .gorod-module .gk-specimen-copy { padding: .9rem 1rem .6rem; flex: 1; }
-.gorod-module .gk-specimen-copy .gk-label { font-size: .76rem; letter-spacing: .07em; }
+.gorod-module .gk-specimen-copy .gk-label { letter-spacing: .05em; }
 .gorod-module .gk-specimen-copy h3, .gorod-module .gk-task-readout > h3 { margin: .16rem 0 .46rem; font: 900 clamp(1.65rem,2.45vw,2.5rem)/1 var(--gk-display); text-transform: uppercase; }
 .gorod-module .gk-specimen-copy > p:last-child { margin: 0; font-size: .96rem; line-height: 1.44; color: var(--gk-muted); }
 .gorod-module .gk-collect { display: flex; gap: .52rem; align-items: center; text-align: left; padding: .45rem 1rem; min-height: 44px; background: #30251e; border: 0; border-top: 1px solid var(--gk-rule); color: #f2d4b5; font: 700 .99rem var(--gk-label); }

@@ -11,7 +11,7 @@
 .mob-mast { flex-shrink: 0; }
 .mob-mast__name { display: flex; align-items: center; gap: .65rem; }
 .mob-mast h1 { margin: 0; font: 900 clamp(1.35rem,2.3vw,2rem)/1 var(--mob-display); text-transform: uppercase; letter-spacing: -.015em; }
-.mob-mast p { margin: .23rem 0 0; font: 700 .64rem/1.15 var(--mob-mono); color: #d2a49c; text-transform: uppercase; letter-spacing: .08em; }
+.mob-mast p { margin: .23rem 0 0; font: 700 .8rem/1.15 var(--mob-mono); color: #d2a49c; text-transform: uppercase; letter-spacing: .02em; }
 .mob-mast p span { color: #fd765e; }
 .mob-tally { position: relative; display: inline-flex; align-items: center; gap: 3px; height: 1.48rem; transform: skewX(-7deg); }
 .mob-tally i { display: block; height: 75%; width: 2px; background: #f45d49; }
@@ -26,7 +26,8 @@
 @media (max-width: 740px) {
   .mob-header { display: block; padding-top: .5rem; padding-bottom: 0; }
   .mob-mast { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
-  .mob-mast p { margin: 0; text-align: right; font-size: .56rem; }
+  .mob-mast h1 { white-space: nowrap; }
+  .mob-mast p { margin: 0; font: 600 .8rem/1.2 system-ui,sans-serif; text-align: right; text-transform: none; letter-spacing: 0; }
   .mob-nav__rail { gap: 1rem; }
   .mob-nav__rail a { font-size: .82rem; }
 }

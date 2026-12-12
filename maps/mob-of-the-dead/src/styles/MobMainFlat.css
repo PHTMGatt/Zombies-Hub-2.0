@@ -27,7 +27,7 @@
 .mob-bridge-returns { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem 1.2rem; margin-top: .6rem; }
 .mob-bridge-returns > span { color: #e5d2c8; font-weight: 650; }
 .mob-bridge-returns a { display: grid; align-content: center; min-height: 44px; color: #ffe3cc; text-underline-offset: .18em; }
-.mob-bridge-returns small { color: #eeab95; font-size: .72rem; }
+.mob-bridge-returns small { color: #eeab95; font-size: .8rem; }
 @media (max-width: 570px) {
   .mob-bridge-returns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .1rem .4rem; }
   .mob-bridge-returns > span { grid-column: 1 / -1; }
@@ -134,7 +134,7 @@
   }
   .mob-sighting { width: min(100%, 23rem); }
   .mob-sighting .zoom-image__open img { aspect-ratio: 3; }
-  .mob-landing { font-size: .75rem; }
+  .mob-landing { font-size: .82rem; }
 }
 
 @media (orientation: landscape) and (max-height: 500px) {
@@ -152,7 +152,7 @@
 .mob-citadel h3 { margin: 0; color: #c8edff; font: 700 1.2rem var(--mob-serif); }
 .mob-citadel ul { margin: .45rem 0 0; padding-left: 1.15rem; }
 .mob-citadel li { margin-block: .35rem; }
-.mob-citadel a { color: #ffc6a9; text-underline-offset: .18em; }
+.mob-citadel a { padding-block: .65rem; color: #ffc6a9; text-underline-offset: .18em; }
 @media (max-width: 700px) {
   .mob-citadel { grid-template-columns: 1fr; gap: .8rem; }
 }

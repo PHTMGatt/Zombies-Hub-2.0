@@ -8,13 +8,13 @@
 .gorod-module .gk-order-head .gk-select { width: 8.8rem; font: 700 .98rem var(--gk-label); background: #37281e; }
 .gorod-module .gk-chapter > header { display: flex; align-items: center; gap: .85rem; padding: .63rem clamp(1rem, 2vw, 1.8rem); background: linear-gradient(95deg,#613321df,#40291ddc 65%,#35271e); border-block: 1px solid var(--gk-rule); }
 .gorod-module .gk-chapter > header h3 { margin: 0; font: 700 1.25rem/1.13 var(--gk-label); }
-.gorod-module .gk-chapter > header .gk-label { flex: none; color: #ffc69e; font-size: .75rem; letter-spacing: .06em; }
+.gorod-module .gk-chapter > header .gk-label { flex: none; color: #ffc69e; font-size: .82rem; letter-spacing: .04em; }
 .gorod-module .gk-chapter .flat-guide { width: 100%; padding: 0 clamp(.9rem, 2vw, 1.8rem); }
 .gorod-module .gk-chapter .flat-guide__step { grid-template-columns: 2.15rem minmax(0,1fr); gap: .7rem; padding: .8rem 0 .72rem; scroll-margin-top: calc(var(--hub-pin-height) + .75rem); }
 .gorod-module .gk-chapter .flat-guide__step:target { box-shadow: inset 3px 0 #f68e62; background: #492b1d; padding-inline: .65rem; }
 .gorod-module .gk-chapter .flat-guide__num { font: 900 1.65rem/1.05 var(--gk-display); color: #d89773; }
 .gorod-module .gk-chapter .flat-guide__title { font: 700 clamp(1.16rem,1.5vw,1.45rem)/1.12 var(--gk-label); }
-.gorod-module .gk-chapter .flat-guide__title a { text-decoration: none; border-bottom: 1px dotted #82624d; }
+.gorod-module .gk-chapter .flat-guide__title a { padding-block: .65rem; text-decoration: underline dotted #82624d 1px; text-underline-offset: .22em; }
 .gorod-module .gk-chapter .flat-guide__title a:hover { color: #ffbe91; }
 .gorod-module .gk-chapter .flat-guide__line { margin: .19rem 0 0; font-size: 1rem; line-height: 1.39; }
 .gorod-module .gk-chapter .flat-guide__links { margin: 0; }
