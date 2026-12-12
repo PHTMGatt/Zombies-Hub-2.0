@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 
 const RunContext = createContext(null);
 const key = 'zombies-hub:zetsubou:field-log:v1';
@@ -25,6 +25,7 @@ function readRun() {
 
 export function IslandRun({ children }) {
   const [run, setRun] = useState(() => readRun() ?? empty());
+  const unsaved = useRef(false); // The device refused the last change, so its copy is older than this tab's.
   useEffect(() => {
     const sync = event => { if (event.key === key) setRun(previous => readRun() ?? previous); };
     window.addEventListener('storage', sync);
@@ -33,10 +34,10 @@ export function IslandRun({ children }) {
 
   // Saved only when the player changes something, on top of what any other tab has saved since.
   function change(update) {
-    const latest = readRun() ?? run;
+    const latest = (!unsaved.current && readRun()) || run;
     const next = { ...latest, ...update(latest) };
     const snapshot = JSON.stringify(next);
-    try { window.localStorage.setItem(key, snapshot); } catch { /* A tab can still retain its own log. */ }
+    try { window.localStorage.setItem(key, snapshot); unsaved.current = false; } catch { unsaved.current = true; /* A tab can still retain its own log. */ }
     try { sessionStorage.setItem(key, snapshot); } catch { /* Keep this visit's record in memory. */ }
     setRun(next);
   }

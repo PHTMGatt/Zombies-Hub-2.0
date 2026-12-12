@@ -158,6 +158,19 @@ try {
   await older.reload({ waitUntil: 'networkidle' });
   assert.deepEqual(await marked(older), [false, true, true], 'the older tab reloads to the newest log');
   assert.deepEqual(await saved(), [false, true, true], 'reloading the older tab saves nothing');
+  // A tab that has not heard about the newest mark yet still keeps it when the player marks something there.
+  const behind = await tabs.newPage();
+  await behind.addInitScript(() => window.addEventListener('storage', (event) => event.stopImmediatePropagation()));
+  await behind.goto(cogs, { waitUntil: 'networkidle' });
+  await cog(newer, 0).click();
+  assert.deepEqual(await marked(behind), [false, true, true], 'this tab has not heard about the new mark');
+  await cog(behind, 1).click();
+  assert.deepEqual(await saved(), [true, false, true], 'marking there keeps the mark it had not heard about');
+  // Storage that fills up mid-visit: the tab keeps its own marks instead of going back to the last saved log.
+  await behind.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('QuotaExceededError'); }; });
+  await cog(behind, 0).click();
+  await cog(behind, 1).click();
+  assert.deepEqual(await marked(behind), [false, true, true], 'full storage: both marks stay on screen');
   results.push({ route: '/maps/zetsubou-no-shima/cogs', tabs: 2, passed: true });
   await tabs.close();
 } finally {

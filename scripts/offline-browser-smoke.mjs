@@ -41,7 +41,23 @@ try {
   for (const [route] of visited) await page.goto(`${base}${route}`, { waitUntil: 'networkidle' });
   results.push('worker installed and controlling');
 
+  // Someone whose first visit ever is a guide, with no second page load before the connection goes.
+  const firstVisit = await browser.newContext({ viewport: { width, height } });
+  const guide = await firstVisit.newPage();
+  await guide.goto(`${base}/maps/origins`, { waitUntil: 'networkidle' });
+  const guideSaved = await guide.evaluate(async () => {
+    const saved = async () => (await (await caches.open('zh-assets-v1')).keys()).some(({ url }) => /\/OriginsRoutes-.{8}\.js$/.test(url));
+    for (let wait = 0; wait < 150 && !await saved(); wait += 1) await new Promise((done) => setTimeout(done, 100));
+    return saved();
+  });
+  assert(guideSaved, 'the first guide ever opened is saved during that visit');
+  await guide.waitForLoadState('networkidle');
+
   await server.stop();
+  await guide.reload({ waitUntil: 'load' });
+  await mainSteps(guide).first().waitFor({ timeout: 15000 });
+  await firstVisit.close();
+  results.push('a guide opened on the very first visit reads offline');
   for (const [route, name] of visited) {
     await page.goto(`${base}${route}`, { waitUntil: 'load' });
     await mainSteps(page).first().waitFor({ timeout: 15000 });

@@ -11,17 +11,21 @@ const sameSite = response => Object.defineProperty(response, 'type', { value: 'b
 const pathOf = request => new URL(request.url ?? request, origin).pathname;
 
 // The browser's side of a worker: saved caches by name, and `site`, what the host answers now (path → response).
+// `storage` set to 'full' or 'blocked' fails like a browser's; `kept` is what its own HTTP cache answers before the host.
 function startWorker(site, saved = {}) {
   const listeners = {};
   const stores = new Map(Object.entries(saved).map(([name, files]) => [name, new Map(Object.entries(files))]));
-  const browser = { stores, skipped: false, expire: undefined };
-  const answer = async request => sameSite(site[pathOf(request)]?.clone() ?? page('the app, for a missing file'));
+  const browser = { stores, skipped: false, expire: undefined, storage: 'ok', kept: {} };
+  const answer = async request => sameSite((request.cache !== 'reload' && browser.kept[pathOf(request)] || site[pathOf(request)])?.clone() ?? page('the app, for a missing file'));
   const open = name => {
     if (!stores.has(name)) stores.set(name, new Map());
     const files = stores.get(name);
     return {
       match: async request => files.get(pathOf(request))?.clone(),
-      put: async (request, response) => { files.set(pathOf(request), response); },
+      put: async (request, response) => {
+        if (browser.storage === 'full') throw new Error('QuotaExceededError');
+        files.set(pathOf(request), response);
+      },
       add: async request => { files.set(pathOf(request), await answer(request)); },
       delete: async request => files.delete(pathOf(request)),
       keys: async () => [...files.keys()].map(path => ({ url: origin + path })),
@@ -29,14 +33,17 @@ function startWorker(site, saved = {}) {
   };
   runInNewContext(worker, {
     URL,
-    Request: class { constructor(url) { this.url = url; } },
+    Request: class { constructor(url, { cache } = {}) { Object.assign(this, { url, cache }); } },
     self: {
       location: { origin },
       clients: { claim: async () => {} },
       skipWaiting() { browser.skipped = true; },
       addEventListener(type, listener) { listeners[type] = listener; },
     },
-    caches: { open: async name => open(name), keys: async () => [...stores.keys()], delete: async name => stores.delete(name) },
+    caches: { open: async name => {
+      if (browser.storage === 'blocked') throw new Error('SecurityError');
+      return open(name);
+    }, keys: async () => [...stores.keys()], delete: async name => stores.delete(name) },
     fetch: async request => request.answer ?? answer(request),
     setTimeout: callback => { browser.expire = callback; },
     clearTimeout() {},
@@ -50,6 +57,7 @@ function startWorker(site, saved = {}) {
     return Object.defineProperty(event, 'background', { get: () => Promise.all(waits) });
   };
   browser.navigate = (path, answer) => browser.send('fetch', { request: { url: origin + path, mode: 'navigate', method: 'GET', answer } });
+  browser.load = path => browser.send('fetch', { request: { url: origin + path, mode: 'cors', method: 'GET' } }).response;
   browser.text = async (cache, path) => (await stores.get(cache)?.get(path)?.clone().text()) ?? null;
   return browser;
 }
@@ -151,4 +159,27 @@ test('a start page and a file list from different deploys are never saved togeth
   const browser = startWorker(site, fromFirstVersion());
   await assert.rejects(browser.send('install').background, /do not match/);
   assert.equal(await browser.text('zh-shell-v2', '/index.html'), null);
+});
+
+test('full or blocked storage costs the offline copy, never a page or script that is online', { timeout: 5000 }, async () => {
+  for (const storage of ['full', 'blocked']) {
+    const browser = startWorker(version(1));
+    browser.storage = storage;
+    const visit = browser.navigate('/maps/origins', Promise.resolve(page('Origins')));
+    assert.equal(await (await visit.response).text(), 'Origins', `${storage}: the page`);
+    await visit.background;
+    assert.equal(await (await browser.load('/assets/index-00000001.js')).text(), 'start 1', `${storage}: its script`);
+    const offline = browser.navigate('/maps/origins', Promise.reject(new TypeError('offline')));
+    await assert.rejects(offline.response, /offline/, `${storage}: offline, the browser's own message`);
+    await assert.rejects(browser.send('install').background, `${storage}: no half-saved update`);
+    assert.equal(browser.skipped, false);
+  }
+});
+
+test('a script the browser remembers as the app page is asked for again at the host', async () => {
+  const path = '/assets/index-00000001.js';
+  const browser = startWorker(version(1));
+  browser.kept[path] = page('the app, from a half-finished deploy');
+  assert.equal(await (await browser.load(path)).text(), 'start 1');
+  assert.equal(await browser.text('zh-assets-v1', path), 'start 1');
 });

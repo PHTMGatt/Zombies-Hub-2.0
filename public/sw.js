@@ -8,6 +8,7 @@
  * - An update replaces the saved shell only once the new version's files are saved too: those it starts with and
  *   those of every page opened before (offline-files.json, written by vite.config.js). Until then, or if one
  *   does not download, the copy saved before stays whole.
+ * - Full or blocked storage only costs the offline copy: pages and files still come from the network.
  * - Everything else (build-info.json, other sites such as YouTube) is left to the network.
  *
  * The shell cache's version goes up when its contents must be dropped. The asset cache keeps its name: a file saved
@@ -41,11 +42,25 @@ const withTimeout = (promise, ms) => new Promise((resolve, reject) => {
 // After a deploy the host can answer a missing /assets file with the app's HTML; never save or reuse that.
 const isPage = (response) => (response.headers.get('content-type') ?? '').includes('text/html');
 
-async function asset(cache, request) {
+const keepable = (response) => response.ok && response.type === 'basic' && !isPage(response);
+
+async function savedAsset(cache, request) {
   const cached = await cache.match(request, { ignoreVary: true });
-  if (cached && !isPage(cached)) return cached;
+  return cached && !isPage(cached) ? cached : undefined;
+}
+
+// The browser keeps anything under /assets for a year, that HTML answer too, so ask the host itself before giving up.
+async function download(request) {
   const response = await fetch(request);
-  if (response.ok && response.type === 'basic' && !isPage(response)) await cache.put(request, response.clone());
+  return isPage(response) ? fetch(new Request(request.url ?? request, { cache: 'reload' })) : response;
+}
+
+async function asset(request) {
+  const cache = await caches.open(ASSET_CACHE).catch(() => undefined);
+  const cached = cache && await savedAsset(cache, request).catch(() => undefined);
+  if (cached) return cached;
+  const response = await download(request);
+  if (cache && keepable(response)) await cache.put(request, response.clone()).catch(() => {});
   return response;
 }
 
@@ -60,8 +75,10 @@ async function saveShell() {
   const opened = new Set((await assets.keys()).map(({ url }) => url.match(/\/assets\/(.+)-.{8}\.js$/)?.[1]));
   const needed = new Set([...files.start, ...Object.keys(files.pages).filter((name) => opened.has(name)).flatMap((name) => files.pages[name])]);
   await Promise.all([...needed].map(async (file) => {
-    const response = await asset(assets, file);
-    if (!response.ok || isPage(response)) throw new Error(`${file} did not download`);
+    if (await savedAsset(assets, file)) return;
+    const response = await download(file);
+    if (!keepable(response)) throw new Error(`${file} did not download`);
+    await assets.put(file, response);
   }));
   await (await caches.open(SHELL_CACHE)).put(SHELL_URL, page);
 
@@ -71,7 +88,6 @@ async function saveShell() {
 }
 
 async function navigation(event) {
-  const cache = await caches.open(SHELL_CACHE);
   const network = fetch(event.request);
   // Each guide page has its own prerendered head, so never save one as the shell. Fetch the shell itself instead, after
   // any page that loads: someone who only opens guide pages still gets the newest one after a deploy.
@@ -81,7 +97,8 @@ async function navigation(event) {
   try {
     return await withTimeout(network, NAVIGATION_TIMEOUT_MS);
   } catch {
-    return (await cache.match(SHELL_URL)) ?? network;
+    const shell = await caches.open(SHELL_CACHE).then((cache) => cache.match(SHELL_URL)).catch(() => undefined);
+    return shell ?? network;
   }
 }
 
@@ -93,6 +110,6 @@ self.addEventListener('fetch', (event) => {
   if (request.mode === 'navigate') {
     event.respondWith(navigation(event));
   } else if (url.pathname.startsWith('/assets/')) {
-    event.respondWith(caches.open(ASSET_CACHE).then((cache) => asset(cache, request)));
+    event.respondWith(asset(request));
   }
 });
