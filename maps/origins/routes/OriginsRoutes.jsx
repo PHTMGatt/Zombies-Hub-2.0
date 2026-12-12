@@ -27,6 +27,10 @@ function LegacyStep() {
   const id = match ? originsGuide[Number(match[1]) - 1]?.id : fragment;
   return <Navigate replace to={`/maps/origins${id ? '#' + id : ''}`} />;
 }
+// The gravestone spots an old #map link asks for are listed on the original guide's Ice Staff page only.
+function IceStaffPage() {
+  return useLocation().hash === '#map' ? <Navigate replace to="/maps/origins/og/ice-staff#map" /> : <IceStaff />;
+}
 function StaffAlias({ staff }) {
   const { hash, search } = useLocation();
   return <Navigate replace to={`/maps/origins/${staff}-staff${search}${hash}`} />;
@@ -47,7 +51,7 @@ export default function OriginsRoutes() {
           <Route index element={<MainGuide />} />
           <Route path="step-details" element={<LegacyStep />} />
           <Route path="fire-staff" element={<FireStaff />} />
-          <Route path="ice-staff" element={<IceStaff />} />
+          <Route path="ice-staff" element={<IceStaffPage />} />
           <Route path="wind-staff" element={<WindStaff />} />
           <Route path="lightning-staff" element={<LightningStaff />} />
           <Route path="speed-run" element={<SpeedRunLayout />}>

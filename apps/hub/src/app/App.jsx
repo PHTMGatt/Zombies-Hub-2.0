@@ -1,11 +1,10 @@
 import React, { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Outlet, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
+import { Navigate, Outlet, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import AppRoutes from './AppRoutes';
 import HubHeader from '../components/HubHeader';
 import HubFooter from '../components/HubFooter';
 import { isDedicatedMapPath } from '../data/dedicatedGuides';
 import { isRetiredGame } from '../data/mapVariant';
-import NotFound from '../../../../shared/ui/NotFound';
 import { routeDescription, routeTitle } from './routeMetadata';
 import { rememberGuide } from './lastGuide';
 import RouteBoundary from '../../../../shared/ui/RouteBoundary';
@@ -54,6 +53,15 @@ function GuideVisit() {
   const { pathname, search, hash } = useLocation();
   useEffect(() => { rememberGuide({ pathname, search, hash }); }, [pathname, search, hash]);
   return null;
+}
+
+// The World at War entries left the catalogue, but readers still hold their addresses. Without the game, the same
+// address opens the map's Black Ops page.
+function RetiredEdition() {
+  const { pathname, search, hash } = useLocation();
+  const params = new URLSearchParams(search);
+  params.delete('game');
+  return <Navigate replace to={{ pathname, search: params.toString(), hash }} />;
 }
 
 function RootLayout() {
@@ -165,7 +173,7 @@ function RootLayout() {
         <div className={isDedicatedMapRoute ? 'map-route-host' : 'hub-content'}>
           <RouteBoundary key={pathname}>
             <Suspense fallback={<RouteLoading onShow={setRouteLoading} />}>
-              {retiredEdition ? <NotFound /> : <Outlet />}
+              {retiredEdition ? <RetiredEdition /> : <Outlet />}
               {isDedicatedMapRoute && !retiredEdition && <GuideVisit />}
             </Suspense>
           </RouteBoundary>

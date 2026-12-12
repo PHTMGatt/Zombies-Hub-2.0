@@ -61,11 +61,16 @@ try {
     await page.goto(`${base}/easter-eggs/ascension`, { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: /^Play .* video guide$/ }).click();
     assert.equal(await page.locator('iframe').count(), 1, `${name}: Ascension keeps its video`);
-    // Black Ops editions link to one another. Old World at War bookmarks offer the map index.
+    // Black Ops editions link to one another. The World at War entries are retired: their old addresses open the same
+    // map's Black Ops page.
     await page.goto(`${base}/allmaps`, { waitUntil: 'networkidle' });
     assert.equal(await page.locator('a.map-card[data-game="World at War"]').count(), 0);
-    await page.goto(`${base}/info/nacht-der-untoten?game=World%20at%20War`, { waitUntil: 'networkidle' });
-    assert.equal(await page.locator('[data-page-not-found] a[href="/allmaps"]').count(), 1);
+    for (const [slug, title] of [['nacht-der-untoten', 'Nacht der Untoten'], ['verr%C3%BCckt', 'Verrückt'], ['shi-no-numa', 'Shi No Numa'], ['der-riese', 'Der Riese']]) {
+      await page.goto(`${base}/info/${slug}?game=World%20at%20War`, { waitUntil: 'networkidle' });
+      assert.equal(new URL(page.url()).search, '', `${name}: ${slug} drops the retired game from its address`);
+      assert.equal(await page.locator('.release-sheet h1').textContent(), title, `${name}: ${slug} opens the same map`);
+      assert.match(await page.locator('.release-edition').innerText(), /Black Ops 1/i, `${name}: ${slug} says which game the page is about`);
+    }
     await page.goto(`${base}/info/der-riese`, { waitUntil: 'networkidle' });
     const same = await page.locator('.same-map').innerText();
     assert.match(same, /The Giant · Black Ops 3/);

@@ -38,7 +38,7 @@ const IceStaff = () => {
               <img src={ReviveIcon} className="revive-icon" alt="Revive Icon" /> Ice Staff Upgrade
             </h2>
             <ul>
-              <li>
+              <li id="map">
                 Shoot all three tombstones with the Ice Staff, then destroy them with a bullet-based weapon
                 <ul className="spot-list">
                   <li>Gen 4: mud pit beside the generator, outside the map</li>

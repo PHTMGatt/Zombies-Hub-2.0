@@ -51,15 +51,18 @@ export default function SideEEInfo() {
   const location = useLocation();
   const navigate = useNavigate();
   const reference = SIDE_EE_STEPS[mapKey];
-  const requested = location.hash.slice(1) || new URLSearchParams(location.search).get('secret');
+  const query = new URLSearchParams(location.search);
+  // ?ref= is how links named a secret before the picker.
+  const requested = location.hash.slice(1) || query.get('secret') || query.get('ref');
   const selected = reference?.steps.find(step => step.id === (requested || reference.opening)) ?? reference?.steps[0];
   const choose = event => {
     const params = new URLSearchParams(location.search);
+    params.delete('ref');
     params.set('secret', event.target.value);
     navigate({ pathname: location.pathname, search: params.toString(), hash: '' },
       { replace: true, preventScrollReset: true, state: { inPlaceSelection: true } });
   };
-  const game = new URLSearchParams(location.search).get('game');
+  const game = query.get('game');
   const meta = SIDE_EE_META[mapKey];
   const entries = sideEEs[mapKey] || [];
 

@@ -117,6 +117,30 @@ try {
     }
     results.push(route + ': all ' + steps.length + ' quest steps reachable by their original addresses');
   }
+  // ?ref= links to a side Easter egg come from before secrets had their own choice. Choosing another one drops it.
+  for (const [route, id] of [['/side-easter-eggs/gk', 'wings'], ['/side-easter-eggs/mob', 'shield'], ['/side-easter-eggs/rev', 'katana']]) {
+    await page.goto(`${base}${route}?ref=${id}`, { waitUntil: 'networkidle' });
+    const picker = page.getByRole('combobox', { name: 'Map secret' });
+    assert.equal(await picker.inputValue(), id, `${route}?ref=${id}: opens the linked secret`);
+    assert(await page.locator(`#${id}`).isVisible(), `${route}?ref=${id}: shows the linked secret`);
+    const other = await picker.locator('option').last().getAttribute('value');
+    await picker.selectOption(other);
+    await page.locator(`#${other}`).waitFor();
+    assert.equal(new URL(page.url()).search, `?secret=${other}`, `${route}: another choice replaces the old link`);
+  }
+  results.push('old ?ref= links open the right side Easter egg');
+  // The Ice Staff page's Spots section went; its three gravestone spots are on the original guide's Ice Staff page.
+  for (const address of ['/maps/origins/ice-staff#map', '/maps/origins/IceStaff#map']) {
+    await page.goto(`${base}${address}`, { waitUntil: 'networkidle' });
+    await settled(page);
+    const spots = page.locator('#map');
+    assert.equal(await spots.locator('.spot-list li').count(), 3, `${address}: lists the three gravestone spots`);
+    const { y: top } = await spots.boundingBox();
+    assert(top >= 0 && top < height / 2, `${address}: the spots land in view (top ${Math.round(top)})`);
+  }
+  await page.goto(`${base}/maps/origins/ice-staff`, { waitUntil: 'networkidle' });
+  assert.equal(new URL(page.url()).pathname, '/maps/origins/ice-staff', 'the Ice Staff page itself stays where it is');
+  results.push('the old Ice Staff spots link lands on the gravestone spots');
   // The page lands again once its fonts arrive, because they can move the step. A reader who has left by then stays
   // where they are, even when nothing but the scroll position shows it (scrollbar drag, iPhone status bar tap).
   for (const [route, id] of [['/maps/gorod-krovi', 'valves'], ['/maps/zetsubou-no-shima', 'reveal'], ['/maps/revelations', 'engines'], ['/side-easter-eggs/gk', 'wings']]) {
