@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { connect } from 'node:net';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -34,6 +35,58 @@ test('cache headers: hashed assets for a year, pages revalidated', () => {
   assert.equal(cacheControl('/build-info.json', '/build-info.json'), 'no-cache');
   assert.equal(cacheControl('/sw.js', '/sw.js'), 'no-cache');
   assert.equal(cacheControl('/og/origins.jpg', '/og/origins.jpg'), 'public, max-age=3600');
+});
+
+// Sends an address exactly as written; fetch() would tidy it up first.
+const rawGet = (port, target) => new Promise((resolve, reject) => {
+  let answer = '';
+  const socket = connect(port, '127.0.0.1', () => socket.write(`GET ${target} HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n`));
+  socket.on('data', (data) => { answer += data.toString('latin1'); });
+  socket.on('close', () => resolve(answer));
+  socket.on('error', reject);
+  socket.setTimeout(2000, () => socket.destroy(new Error(`no answer for ${target}`)));
+});
+
+test('odd addresses never stop the server or send a visitor to another site', async () => {
+  const dist = await mkdtemp(path.join(tmpdir(), 'zh-odd-'));
+  await writeFile(path.join(dist, 'index.html'), 'home');
+  const server = distServer(dist);
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  try {
+    for (const target of [
+      '/%00.html', '/%E6%97%A5%E6%9C%AC.html', '/a%0d%0aSet-Cookie:x=1.html', '/%zz.html', '/a.html?b=%0d%0a',
+      '/%2Fexample.com.html', '/%5Cexample.com.html', '/\\example.com.html', '//example.com/a.html', '/..//example.com.html', '/.//example.com.html', '//', '*',
+    ]) {
+      const answer = await rawGet(port, target);
+      assert.match(answer, /^HTTP\/1\.1 (200|301|404) /, target);
+      assert.doesNotMatch(answer, /^set-cookie:/im, target);
+      const location = /^location: (.*)$/im.exec(answer)?.[1];
+      if (location) assert.equal(new URL(location, 'https://hub.example').origin, 'https://hub.example', `${target} went to ${location}`);
+    }
+  } finally {
+    server.closeAllConnections();
+    await new Promise((resolve) => server.close(resolve));
+    await rm(dist, { recursive: true, force: true });
+  }
+});
+
+test('every answer carries the protective headers listed in render.yaml', async () => {
+  const listed = [...(await readFile(new URL('../render.yaml', import.meta.url), 'utf8')).matchAll(/- path: \/\*\s+name: (\S+)\s+value: "?([^"\r\n]+)"?/g)];
+  assert.ok(listed.length >= 5);
+  const dist = await mkdtemp(path.join(tmpdir(), 'zh-headers-'));
+  await writeFile(path.join(dist, 'index.html'), 'home');
+  const server = distServer(dist);
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  try {
+    for (const target of ['/', '/no-such-page', '/allmaps.html']) {
+      const { headers } = await fetch(`http://127.0.0.1:${server.address().port}${target}`, { redirect: 'manual' });
+      for (const [, name, value] of listed) assert.equal(headers.get(name), value, `${target} ${name}`);
+    }
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+    await rm(dist, { recursive: true, force: true });
+  }
 });
 
 test('the server: statuses, redirects, compression, ETag 304s, byte ranges, no escaping dist', async () => {
