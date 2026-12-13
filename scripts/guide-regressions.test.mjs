@@ -237,3 +237,10 @@ test('the valve map button is named Enlarge full map', async () => {
   const html = await render('/maps/gorod-krovi/src/components/ValveSolverTool.jsx', '/maps/gorod-krovi/valves');
   assert.equal(textButtonName(html, 'Enlarge full map'), 'Enlarge full map');
 });
+
+test('the solo Boss split is named Boss', async t => {
+  globalThis.window = { matchMedia: () => ({ matches: true }) };
+  t.after(() => { delete globalThis.window; });
+  const html = await render('/maps/shadows-of-evil/src/pages/SpeedRunPage.jsx', '/maps/shadows-of-evil/speed-run');
+  assert.equal(textButtonName(html, 'Boss'), 'Boss');
+});

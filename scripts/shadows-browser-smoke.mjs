@@ -185,7 +185,7 @@ try {
     await page.getByRole('heading', { name: 'Four-player quest route' }).waitFor();
     await page.reload();
     assert.equal(await page.getByRole('button', {name: /Four players/}).getAttribute('aria-pressed'), 'true');
-    await page.getByRole('button', { name: 'Tram, Call the tram and keep three rails blue' }).click();
+    await page.getByRole('button', { name: 'Tram', exact: true }).click();
     await page.getByRole('link', { name: /District openings/ }).click();
     await page.locator('#step-1').getByRole('link', { name: /Back to four-player split 5/ }).click();
     await page.getByRole('heading', { name: 'Call the tram and keep three rails blue' }).waitFor();

@@ -90,7 +90,7 @@ function SplitBoard({ crew, stages, current, select }) {
       <div className="soe-split-selector" role="group" aria-label="Choose a run split">
         {stages.map((split, index) => (
           <button key={split.title} type="button" aria-pressed={current === index}
-            aria-label={split.marker + ', ' + split.title} onClick={() => select(index)}>{split.label}</button>
+            aria-description={split.marker + ', ' + split.title} onClick={() => select(index)}>{split.label}</button>
         ))}
       </div>
       <div className="soe-split-controls">
