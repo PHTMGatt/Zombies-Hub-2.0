@@ -114,12 +114,12 @@ export function distServer(distDir, { maxMemory = MAX_MEMORY } = {}) {
       url = new URL(request.url, 'http://local');
       pathname = decodeURIComponent(url.pathname);
     } catch { pathname = '/'; }
-    // The address goes back encoded and with one leading slash, so it can't break the header or name another site.
-    // Browsers read a leading backslash as a slash too.
-    const written = url?.pathname.replace(/%2e/gi, '.');
-    if (written?.endsWith('.html')) {
-      const page = written.replace(/(\/index)?\.html$/, '').replace(/^[/\\]*/, '/');
-      response.writeHead(301, { Location: `${page}${url.search}` });
+    // However the address was written (%2F, %5C, //, ..), normalize leaves one leading slash and encoding each part
+    // leaves nothing that could break the header or name another site.
+    const page = path.posix.normalize(`/${pathname.replaceAll('\\', '/')}`);
+    if (page.endsWith('.html')) {
+      const clean = page.replace(/(\/index)?\.html$/, '').split('/').map(encodeURIComponent).join('/');
+      response.writeHead(301, { Location: `${clean || '/'}${url.search}` });
       return response.end();
     }
 
