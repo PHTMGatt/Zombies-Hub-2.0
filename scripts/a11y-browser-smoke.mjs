@@ -91,6 +91,12 @@ try {
   assert(await page.locator('#black-ops-3 .map-card').first().evaluate(link => link === document.activeElement),
     'Tab after a game jump enters the first Black Ops 3 card');
 
+  await page.getByRole('searchbox').fill('kino');
+  await page.waitForURL(url => url.searchParams.get('q') === 'kino');
+  assert.equal(await page.locator('.map-search').getByRole('status').count(), 1,
+    'phone search keeps the result count accessible');
+  assert.equal(await page.getByRole('status').filter({ hasText: /^2 releases$/ }).count(), 1);
+
   await context.close();
 } finally {
   await browser.close();
