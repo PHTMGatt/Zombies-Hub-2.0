@@ -214,3 +214,15 @@ test('Resume keeps the four-player split return', async t => {
   assert.equal(back?.label, 'Back to four-player split 5');
   assert.equal(new URLSearchParams(back.to.search).get('from'), 'flag');
 });
+
+test('the shield checklist link keeps its quest step', async () => {
+  const base = '/maps/zetsubou-no-shima';
+  const { default: Checklist } = await server.ssrLoadModule(base + '/src/pages/Prerequisites.jsx');
+  const { IslandRun } = await server.ssrLoadModule(base + '/src/components/IslandRun.jsx');
+  for (const query of ['', '?from=kt4']) {
+    const html = renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [base + '/prerequisites' + query] },
+      createElement(IslandRun, null, createElement(Checklist))));
+    const shield = html.match(/href="([^"]+)"[^>]*>Zombie Shield/);
+    assert.equal(shield?.[1], base + '/buildables' + query + '#shield');
+  }
+});

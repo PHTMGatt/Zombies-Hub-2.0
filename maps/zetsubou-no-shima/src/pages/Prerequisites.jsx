@@ -1,7 +1,6 @@
 import React from 'react';
 import PlantCycles from '../components/PlantCycles';
-import { Link } from 'react-router-dom';
-import { BASE, FieldPhoto, FieldTitle } from '../components/IslandField';
+import { BASE, FieldPhoto, FieldTitle, IslandReferenceLink } from '../components/IslandField';
 
 const setup = [
   ['Anywhere But Here!', 'Equip the GobbleGum before the match. One player needs it to reach the hidden-room cog.', 'cogs/1'],
@@ -18,7 +17,7 @@ export default function Prerequisites() {
     <div className="zets-detail-page island-frame island-support">
       <FieldTitle label="Before the descent" title="Setup Checklist">Work on the challenge tablets and gear as you restore power and open Pack-a-Punch.</FieldTitle>
       <div className="island-detail-columns">
-        <dl className="island-checklist">{setup.map(([title, body, path]) => <div key={title}><dt><Link to={`${BASE}/${path}`}>{title} →</Link></dt><dd>{body}</dd></div>)}</dl>
+        <dl className="island-checklist">{setup.map(([title, body, path]) => <div key={title}><dt><IslandReferenceLink to={`${BASE}/${path}`}>{title} →</IslandReferenceLink></dt><dd>{body}</dd></div>)}</dl>
         <aside><FieldPhoto file="trial-of-the-ancients" caption="Read your challenge tablets at the Trials altar near spawn." /><PlantCycles /></aside>
       </div>
     </div>
