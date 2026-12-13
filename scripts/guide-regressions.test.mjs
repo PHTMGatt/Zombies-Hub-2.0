@@ -244,3 +244,34 @@ test('the solo Boss split is named Boss', async t => {
   const html = await render('/maps/shadows-of-evil/src/pages/SpeedRunPage.jsx', '/maps/shadows-of-evil/speed-run');
   assert.equal(textButtonName(html, 'Boss'), 'Boss');
 });
+
+for (const [crossing, label] of [['plane', 'Clear parts'], ['trip-2', 'Clear fuel']]) {
+  test(label + ' returns focus to the first checkbox', async t => {
+    const { default: FlightChecklist } = await server.ssrLoadModule('/maps/mob-of-the-dead/src/components/FlightChecklist.jsx');
+    const saved = new Map();
+    globalThis.window = Object.assign(new EventTarget(), {
+      localStorage: { getItem: key => saved.get(key), setItem: (key, value) => saved.set(key, value) },
+    });
+    t.after(() => { delete globalThis.window; });
+    function mount() {
+      let list;
+      renderToStaticMarkup(createElement(() => {
+        const checklist = FlightChecklist({ crossing });
+        list = checklist.type(checklist.props);
+        return null;
+      }));
+      return list;
+    }
+    controls(mount(), 'input')[1].onChange({ target: { checked: true } });
+    const list = mount();
+    const inputs = controls(list, 'input');
+    const clear = controls(list, 'button').find(button => button.children === label);
+    let focused = clear;
+    for (const input of inputs) {
+      if (input.ref) input.ref.current = { focus: () => { focused = input; } };
+    }
+    clear.onClick();
+    assert.ok(controls(mount(), 'input').every(input => !input.checked));
+    assert.ok(focused === inputs[0], label + ' did not focus the first checkbox');
+  });
+}
