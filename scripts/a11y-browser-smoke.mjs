@@ -91,6 +91,11 @@ try {
   assert(await page.locator('#black-ops-3 .map-card').first().evaluate(link => link === document.activeElement),
     'Tab after a game jump enters the first Black Ops 3 card');
 
+  await gameLink.scrollIntoViewIfNeeded();
+  await gameLink.click();
+  const top = await page.locator('#black-ops-3').evaluate(section => section.getBoundingClientRect().top);
+  assert(top >= 0 && top < page.viewportSize().height / 2, 'clicking the same game again brings its section back into view');
+
   await page.getByRole('searchbox').fill('kino');
   await page.waitForURL(url => url.searchParams.get('q') === 'kino');
   assert.equal(await page.locator('.map-search').getByRole('status').count(), 1,

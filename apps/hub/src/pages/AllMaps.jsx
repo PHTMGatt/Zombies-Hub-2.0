@@ -4,7 +4,7 @@ import useSearchQuery from '../../../../shared/search/useSearchQuery';
 import { MAP_ALIASES, MAP_NAMES, normalize, normalizeQuery } from '../../../../shared/search/searchIndex';
 import { IoSearchOutline } from 'react-icons/io5';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
-import useHashLanding from '../../../../shared/guide/useHashLanding';
+import useHashLanding, { useRepeatHashLanding } from '../../../../shared/guide/useHashLanding';
 import mapData, { catalogGames as games } from '../data/mapData';
 import MapCard from '../components/MapCard';
 import { getDedicatedGuideRoute } from '../data/dedicatedGuides';
@@ -32,6 +32,7 @@ function searchMaps(query) {
 
 export default function AllMaps() {
   useHashLanding(eraIds);
+  const repeatJump = useRepeatHashLanding();
   const navigationType = useNavigationType();
   useHashFocus(navigationType === 'PUSH');
   const [query, setQuery] = useSearchQuery();
@@ -57,7 +58,8 @@ export default function AllMaps() {
           {groups.length > 1 && (
             <nav className="maps-eras" aria-label="Jump to a game">
               {groups.map(({ game }) => (
-                <Link key={game} to={{ pathname: '/allmaps', search, hash: '#' + eraId(game) }}>{game}</Link>
+                <Link key={game} to={{ pathname: '/allmaps', search, hash: '#' + eraId(game) }}
+                  onClick={event => repeatJump(eraId(game), event)}>{game}</Link>
               ))}
             </nav>
           )}
