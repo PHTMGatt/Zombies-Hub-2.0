@@ -131,6 +131,19 @@ try {
     const { scrollWidth, clientWidth } = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth }));
     assert(scrollWidth <= clientWidth + 1, 'search page has no horizontal overflow');
 
+    if (viewport.name !== 'desktop') {
+      if (viewport.name === 'landscape') await page.setViewportSize({ width: 829, height: viewport.height });
+      const query = 'X'.repeat(200);
+      await page.getByRole('searchbox').fill(query);
+      const message = page.locator('.zh-search__empty').filter({ hasText: query });
+      const fits = await message.evaluate(element => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return [...range.getClientRects()].every(rect => rect.right <= document.documentElement.clientWidth + 1);
+      });
+      assert(fits, 'the full no-results message fits the phone viewport');
+    }
+
     assert.deepEqual(errors, [], `page errors: ${errors.join('; ')}`);
     await context.close();
   }

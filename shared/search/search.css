@@ -61,6 +61,7 @@
 
 .zh-search__empty {
   margin: 0;
+  overflow-wrap: anywhere;
   color: #9db2c2;
 }
 
