@@ -143,3 +143,25 @@ test('the OG audio controls identify each recording before playback', async () =
     { file: 'zombie_intro.mp3', name: 'Zombie intro audio' },
   ]);
 });
+
+test('train notes keep edits from both tabs', async t => {
+  const { default: RunNote } = await server.ssrLoadModule('/shared/guide/RunNote.jsx');
+  const saved = new Map();
+  t.after(() => { delete globalThis.window; });
+  globalThis.window = Object.assign(new EventTarget(), {
+    localStorage: { getItem: key => saved.get(key), setItem: (key, value) => saved.set(key, value) },
+  });
+  function openNote() {
+    let inputs;
+    renderToStaticMarkup(createElement(() => {
+      inputs = controls(RunNote({ storageKey: 'train', slots: ['Symbol 1', 'Symbol 2', 'Symbol 3'] }), 'input');
+      return null;
+    }));
+    return inputs;
+  }
+  const first = openNote();
+  const second = openNote();
+  first[0].onChange({ target: { value: 'eye' } });
+  second[1].onChange({ target: { value: 'star' } });
+  assert.deepEqual(openNote().map(input => input.value), ['eye', 'star', '']);
+});

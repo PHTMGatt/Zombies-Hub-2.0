@@ -39,7 +39,7 @@ export default function RunNote({ storageKey, mapId, label, hint, slots, placeho
   }, [storageKey, mapId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const update = (index, value) => {
-    const next = values.map((slot, i) => (i === index ? value : slot));
+    const next = load().map((slot, i) => (i === index ? value : slot));
     setValues(next);
     write(storageKey, next);
     window.dispatchEvent(new CustomEvent(SYNC_EVENT, { detail: { key: storageKey } }));
