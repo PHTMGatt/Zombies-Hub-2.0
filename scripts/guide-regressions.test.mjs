@@ -107,3 +107,17 @@ test('staff Spots bookmarks land at the visible locations', async () => {
     if (staff === 'Wind') assert.ok(spots[1].includes('Left of Church'));
   }
 });
+
+test('Black Ops 2 quest bookmarks target their OG instructions', async () => {
+  const html = await render('/maps/origins/og/Pages/MainGuide.tsx', '/maps/origins/og#rain-fire');
+  for (const [id, instruction] of [
+    ['rain-fire', 'Rain Fire'], ['build-staffs', 'Craft All Staffs'], ['upgrade-staffs', 'Secure the Keys'],
+    ['secure-keys', 'Ascend from Darkness'], ['thunder-fists', 'Obtain Thunder Fists'], ['g-strike', 'Get stone at tank station'],
+    ['unleash-horde', 'Unleash the Horde'], ['winged-beast', 'Skewer the Winged Beast'],
+    ['fist-of-iron', 'Wield a Fist of Iron'], ['raise-hell', 'Raise Hell'], ['freedom', 'Freedom'],
+  ]) {
+    const targets = html.split('id="' + id + '"');
+    assert.equal(targets.length - 1, 1, 'missing or duplicate #' + id);
+    assert.ok(targets[1].split('</li>')[0].includes(instruction), id);
+  }
+});

@@ -18,26 +18,26 @@ const MainGuide = () => {
               <img src={SkullIcon} alt="Icon" className="revive-icon" /> Main Steps
             </h2>
             <ol className="guide-steps" role="list">
-              <li><strong>Craft All Staffs</strong> (Ice, Fire, Wind, Lightning)</li>
-              <li><strong>Secure the Keys:</strong> Upgrade all staffs</li>
-              <li><strong>Ascend from Darkness:</strong> Place staffs inside robots:{" "}
+              <li id="build-staffs"><strong>Craft All Staffs</strong> (Ice, Fire, Wind, Lightning)</li>
+              <li id="upgrade-staffs"><strong>Secure the Keys:</strong> Upgrade all staffs</li>
+              <li id="secure-keys"><strong>Ascend from Darkness:</strong> Place staffs inside robots:{" "}
                 <span className="step-line staff-line"><GiLightningHelix aria-hidden="true" />Lightning to spawn (Thor),</span>{" "}
                 <span className="step-line staff-line"><GiWhirlwind aria-hidden="true" />Wind to Middle (Odin),</span>{" "}
                 <span className="step-line staff-line"><FaRegSnowflake aria-hidden="true" />Ice to Church (Freya),</span>{" "}
                 <span className="step-line staff-line"><GiFireTail aria-hidden="true" />Fire to the dig site pedestal</span>
               </li>
-              <li><strong>Rain Fire:</strong>{" "}
+              <li id="rain-fire"><strong>Rain Fire:</strong>{" "}
                 <span className="step-line">Obtain Air Strike Monkeys.</span>{" "}
                 <span className="step-line">Enter accessible robot, press red button, then throw air-strike on the seal behind Gen5</span>
               </li>
-              <li><strong>Unleash the Horde:</strong>{" "}
+              <li id="unleash-horde"><strong>Unleash the Horde:</strong>{" "}
                 <span className="step-line">Obtain Maxis Drone and throw it into the hole.</span>{" "}
                 <span className="step-line">Kill 8 Panzer Soldiers (up to 4 at once)</span>
               </li>
-              <li><strong>Skewer the Winged Beast:</strong> In Zombie Blood, shoot down the plane, then kill its pilot (clockwise runner)</li>
-              <li><strong>Wield a Fist of Iron:</strong> Punch 20 white-arm zombies under <span className="one-line">Pack-a-Punch</span> until rock drops</li>
-              <li><strong>Raise Hell:</strong> All 4 upgraded staffs on pedestals, then 100 Crazy Place kills (achievement)</li>
-              <li><strong>Freedom:</strong> For the cutscene, throw Maxis into the sky in Agartha, then hold use on the blue rock</li>
+              <li id="winged-beast"><strong>Skewer the Winged Beast:</strong> In Zombie Blood, shoot down the plane, then kill its pilot (clockwise runner)</li>
+              <li id="fist-of-iron"><strong>Wield a Fist of Iron:</strong> Punch 20 white-arm zombies under <span className="one-line">Pack-a-Punch</span> until rock drops</li>
+              <li id="raise-hell"><strong>Raise Hell:</strong> All 4 upgraded staffs on pedestals, then 100 Crazy Place kills (achievement)</li>
+              <li id="freedom"><strong>Freedom:</strong> For the cutscene, throw Maxis into the sky in Agartha, then hold use on the blue rock</li>
             </ol>
           </section>
 
@@ -46,8 +46,8 @@ const MainGuide = () => {
               <img src={SkullIcon} alt="Icon" className="revive-icon" /> Elemental Fist
             </h2>
             <ol className="guide-steps" role="list">
-              <li>Obtain Thunder Fists (fill all 4 soul boxes, 30 kills each)</li>
-              <li>Get stone at tank station, purify it with melee kills in church, bring back without touching mud</li>
+              <li id="thunder-fists">Obtain Thunder Fists (fill all 4 soul boxes, 30 kills each)</li>
+              <li id="g-strike">Get stone at tank station, purify it with melee kills in church, bring back without touching mud</li>
               <li>Have all upgraded staffs</li>
               <li>Release 8 Panzers</li>
               <li>Destroy plane in Zombie Blood mode</li>
