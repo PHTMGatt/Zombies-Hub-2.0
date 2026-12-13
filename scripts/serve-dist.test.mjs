@@ -57,6 +57,7 @@ test('odd addresses never stop the server or send a visitor to another site', as
     for (const target of [
       '/%00.html', '/%E6%97%A5%E6%9C%AC.html', '/a%0d%0aSet-Cookie:x=1.html', '/%zz.html', '/a.html?b=%0d%0a',
       '/%2Fexample.com.html', '/%5Cexample.com.html', '/\\example.com.html', '//example.com/a.html', '/..//example.com.html', '/.//example.com.html', '//', '*',
+      'foo:///\\example.com.html',
     ]) {
       const answer = await rawGet(port, target);
       assert.match(answer, /^HTTP\/1\.1 (200|301|404) /, target);
@@ -76,11 +77,13 @@ test('every answer carries the protective headers listed in render.yaml', async 
   assert.ok(listed.length >= 5);
   const dist = await mkdtemp(path.join(tmpdir(), 'zh-headers-'));
   await writeFile(path.join(dist, 'index.html'), 'home');
+  await writeFile(path.join(dist, '404.html'), 'not found');
   const server = distServer(dist);
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   try {
-    for (const target of ['/', '/no-such-page', '/allmaps.html']) {
-      const { headers } = await fetch(`http://127.0.0.1:${server.address().port}${target}`, { redirect: 'manual' });
+    for (const [target, expected] of [['/', 200], ['/no-such-page', 404], ['/allmaps.html', 301]]) {
+      const { headers, status } = await fetch(`http://127.0.0.1:${server.address().port}${target}`, { redirect: 'manual' });
+      assert.equal(status, expected, target);
       for (const [, name, value] of listed) assert.equal(headers.get(name), value, `${target} ${name}`);
     }
   } finally {
@@ -126,6 +129,8 @@ test('the server: statuses, redirects, compression, ETag 304s, byte ranges, no e
     const redirect = await get('/maps/origins/ice-staff.html?x=1');
     assert.equal(redirect.status, 301);
     assert.equal(redirect.headers.get('location'), '/maps/origins/ice-staff?x=1');
+
+    assert.equal((await get('/maps/origins/ice-staff%2Ehtml')).headers.get('location'), '/maps/origins/ice-staff', 'the same page, written oddly');
 
     const part = await get('/assets/clip.mp3', { Range: 'bytes=2-5' });
     assert.equal(part.status, 206);
