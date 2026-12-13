@@ -30,7 +30,7 @@ export default function LightningSwitches({ id }) {
   const turn = (index) => {
     const next = angles.map((angle, i) => (i === index ? angle + 90 : angle));
     setAngles(next);
-    if (!unlocked && SWITCHES.every((item, i) => isSet(item, next[i]))) unlock();
+    if (SWITCHES.every((item, i) => isSet(item, next[i]))) unlock();
     if (!sound) return;
     if (isSet(SWITCHES[index], next[index])) playSet();
     else playTurn();

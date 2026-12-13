@@ -69,3 +69,30 @@ test('printing from Gear includes the twelve quest instructions in order', async
     }
   }
 });
+
+test('solving the OG panel again restores its medal after a map reset', async t => {
+  const { default: Panel } = await server.ssrLoadModule('/maps/origins/og/components/LightningSwitches.jsx');
+  const { getUnlocked, resetMapAchievements } = await server.ssrLoadModule('/shared/achievements/achievements.js');
+  const saved = new Map();
+  globalThis.window = Object.assign(new EventTarget(), {
+    localStorage: { getItem: key => saved.get(key), setItem: (key, value) => saved.set(key, value) },
+  });
+  t.after(() => { delete globalThis.window; });
+
+  function solve() {
+    const html = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(() => {
+      const panel = Panel({ id: 'switches' });
+      const unset = controls(panel, 'button').find(button => button['aria-label']?.includes('Not set.'));
+      unset?.onClick();
+      return panel;
+    })));
+    assert.match(html, /7 \/ 7 set/);
+  }
+  const medal = 'origins/speedrun-unlocked';
+  solve();
+  assert.ok(getUnlocked()[medal]);
+  resetMapAchievements('origins');
+  assert.equal(getUnlocked()[medal], undefined);
+  solve();
+  assert.ok(getUnlocked()[medal], 'second solve did not restore the medal');
+});
