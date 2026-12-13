@@ -131,3 +131,15 @@ test('bow step links include their visible landmark in the accessible name', asy
   const previous = html.match(/aria-label="(Previous:[^"]+)"[^>]*>‹ ([^<]+)<\/a>/);
   assert.ok(previous[1].includes(previous[2]), 'previous step omits its visible landmark');
 });
+
+test('the OG audio controls identify each recording before playback', async () => {
+  const html = await render('/maps/origins/og/Pages/MainGuide.tsx', '/maps/origins/og');
+  const players = [...html.matchAll(/<audio\b[^>]*>/g)].map(([tag]) => ({
+    file: tag.match(/src="[^"]*\/([^/"]+)"/)?.[1],
+    name: tag.match(/aria-label="([^"]+)"/)?.[1],
+  }));
+  assert.deepEqual(players, [
+    { file: 'origins_robot.mp3', name: 'Origins robot audio' },
+    { file: 'zombie_intro.mp3', name: 'Zombie intro audio' },
+  ]);
+});
