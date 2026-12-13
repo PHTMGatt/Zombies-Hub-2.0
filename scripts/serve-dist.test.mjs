@@ -209,6 +209,10 @@ test('the server: statuses, redirects, compression, ETag 304s, byte ranges, no e
 
     assert.equal((await get('/maps/origins/ice-staff%2Ehtml')).headers.get('location'), '/maps/origins/ice-staff', 'the same page, written oddly');
 
+    const missingAsset = await get('/assets/not-there-yet.js');
+    assert.equal(missingAsset.status, 404);
+    assert.equal(missingAsset.headers.get('cache-control'), 'no-cache', 'a missing file is asked for again, not remembered for a year');
+
     const part = await get('/assets/clip.mp3', { Range: 'bytes=2-5' });
     assert.equal(part.status, 206);
     assert.equal(part.headers.get('content-range'), 'bytes 2-5/10');
