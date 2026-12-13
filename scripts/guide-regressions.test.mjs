@@ -52,3 +52,20 @@ test('loadout edits preserve checks from another tab', async () => {
     remove('zh-origins-speedrun-loadout');
   }
 });
+
+test('printing from Gear includes the twelve quest instructions in order', async () => {
+  const home = '/maps/der-eisendrache/src/pages/Home.tsx';
+  const base = '/maps/der-eisendrache#';
+  const { default: steps } = await server.ssrLoadModule('/maps/der-eisendrache/src/data/deGuideSteps.jsx');
+  const html = await render(home, base + 'gear');
+  const print = html.match(/<ol class="dq-print-guide">([\s\S]*?)<\/ol>/)?.[1] ?? '';
+  const articles = [...print.matchAll(/<li>([\s\S]*?)<\/li>/g)];
+  assert.equal(articles.length, steps.length, 'printable quest step count');
+  for (const [i, step] of steps.entries()) {
+    const screen = await render(home, base + step.id);
+    for (const field of ['dq-action', 'dq-goal']) {
+      const line = screen.match(new RegExp('<p class="' + field + '">([^<]+)</p>'))[1];
+      assert.ok(articles[i][1].includes(line), step.id + ' ' + field);
+    }
+  }
+});

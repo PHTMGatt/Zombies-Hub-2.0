@@ -285,3 +285,10 @@
     padding-block: .7rem;
   }
 }
+
+.dq-print-guide { display: none; }
+@media print {
+  .dq-current, .dq-foot, .dq-reset { display: none; }
+  .dq-print-guide { display: block; }
+  .dq-print-guide li { break-inside: avoid; }
+}

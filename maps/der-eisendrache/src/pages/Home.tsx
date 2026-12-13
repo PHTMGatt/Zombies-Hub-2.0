@@ -151,6 +151,12 @@ export default function Home() {
         {previous && <Link rel="prev" to={target(previous.id)} state={inPlace} preventScrollReset aria-label={'Previous step: ' + previous.title}>← Previous</Link>}
       </div>
     </article>
+    <ol className="dq-print-guide">
+      {steps.map(step => <li key={step.id}>
+        <strong>{step.title}</strong>
+        <p>{step.action} {step.goal}</p>
+      </li>)}
+    </ol>
     <footer className="dq-foot">
       <Link to="/side-easter-eggs/de">Der side Easter eggs</Link>
       <details className="dq-run">
