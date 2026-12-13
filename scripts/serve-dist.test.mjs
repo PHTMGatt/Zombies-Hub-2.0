@@ -4,6 +4,8 @@ import { connect } from 'node:net';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { setFlagsFromString } from 'node:v8';
+import { runInNewContext } from 'node:vm';
 import { gunzipSync } from 'node:zlib';
 import { cacheControl, distServer, resolvePath } from './serve-dist.mjs';
 
@@ -77,10 +79,7 @@ test('odd addresses never stop the server or send a visitor to another site', as
 test('a page written oddly with .html redirects to that page', async () => {
   const dist = await mkdtemp(path.join(tmpdir(), 'zh-spelling-'));
   await mkdir(path.join(dist, 'maps'));
-  for (const file of ['index', '404', 'allmaps', 'maps/origins', 'maps/a b#c?d%e']) {
-    // Windows can't name a file with a question mark; that page is only redirected to, never read.
-    if (!file.includes('?')) await writeFile(path.join(dist, `${file}.html`), file);
-  }
+  for (const file of ['index', '404', 'allmaps', 'maps/origins']) await writeFile(path.join(dist, `${file}.html`), file);
   const server = distServer(dist);
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const { port } = server.address();
@@ -103,6 +102,46 @@ test('a page written oddly with .html redirects to that page', async () => {
       assert.equal(/^location: (.*)$/im.exec(answer)?.[1].trim(), expected, target);
       if (!target.includes('%3F')) assert.match(await rawGet(port, expected), /^HTTP\/1\.1 200 /, `${target} leads to a real page`);
     }
+  } finally {
+    server.closeAllConnections();
+    await new Promise((resolve) => server.close(resolve));
+    await rm(dist, { recursive: true, force: true });
+  }
+});
+
+// Megabytes of file contents this process still holds once everything unused is cleared away.
+setFlagsFromString('--expose-gc');
+const clearUnused = runInNewContext('gc');
+async function heldMegabytes() {
+  for (let i = 0; i < 3; i += 1) {
+    clearUnused();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  }
+  return process.memoryUsage().arrayBuffers / 2 ** 20;
+}
+
+test('files kept in memory: one copy however the address is written, and never more than the limit', async () => {
+  const dist = await mkdtemp(path.join(tmpdir(), 'zh-memory-'));
+  await mkdir(path.join(dist, 'assets'));
+  await writeFile(path.join(dist, 'index.html'), 'home');
+  for (let i = 0; i < 40; i += 1) await writeFile(path.join(dist, 'assets', `${i}.webp`), Buffer.alloc(2 ** 20, i));
+  const server = distServer(dist, { maxMemory: 10 * 2 ** 20 });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  // HEAD reads the file like GET does, without sending it here as well.
+  const head = (target) => fetch(`http://127.0.0.1:${port}${target}`, { method: 'HEAD' });
+  try {
+    const before = await heldMegabytes();
+    for (let i = 1; i <= 60; i += 1) assert.equal((await head(`/assets${'/'.repeat(i)}0.webp`)).status, 200);
+    const oneFile = await heldMegabytes() - before;
+    assert(oneFile < 5, `60 spellings of one 1 MB file hold ${oneFile.toFixed(0)} MB`);
+
+    for (let i = 0; i < 40; i += 1) assert.equal((await head(`/assets/${i}.webp`)).status, 200);
+    const manyFiles = await heldMegabytes() - before;
+    assert(manyFiles < 15, `40 files of 1 MB with a 10 MB limit hold ${manyFiles.toFixed(0)} MB`);
+
+    const dropped = await fetch(`http://127.0.0.1:${port}/assets/1.webp`);
+    assert.deepEqual(new Uint8Array(await dropped.arrayBuffer()), new Uint8Array(2 ** 20).fill(1), 'a file no longer kept is read again');
   } finally {
     server.closeAllConnections();
     await new Promise((resolve) => server.close(resolve));
