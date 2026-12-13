@@ -2,17 +2,17 @@ import './smoke-ready.mjs'; // first: waits for the app to render after each nav
 // Offline support (public/sw.js): a guide opened once still loads with no connection; a guide never opened
 // shows the "couldn't load" page instead of a blank screen; back online, everything works again. Then an update:
 // someone who opened guides in the first published version, loaded the new one once and lost the connection.
-// "Offline" is real: this smoke runs its own preview server (dist/, or SMOKE_DIST) and stops it. Browser
+// "Offline" is real: this smoke runs the live site's own server on dist/ (or SMOKE_DIST) and stops it. Browser
 // offline emulation is not used because Playwright's Chromium does not apply it to service-worker fetches.
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { rm } from 'node:fs/promises';
 import { mainSteps } from './smoke-contract.mjs';
 import { VIEWPORTS } from './smoke-viewports.mjs';
-import { freePort, olderBuild, startPreview } from './smoke-helpers.mjs';
+import { freePort, olderBuild, startLiveServer } from './smoke-helpers.mjs';
 
 const port = await freePort();
-let server = await startPreview(port);
+let server = await startLiveServer(port);
 const { base } = server;
 const visited = [
   ['/maps/origins', 'Origins'],
@@ -101,7 +101,7 @@ try {
   assert(await page.getByRole('button', { name: 'Reload guide' }).isVisible(), 'unopened guide offline: a reload button');
   results.push('unopened guide offline shows the load-error page');
 
-  server = await startPreview(port);
+  server = await startLiveServer(port);
   await page.getByRole('button', { name: 'Reload guide' }).click();
   await mainSteps(page).first().waitFor({ timeout: 15000 });
   results.push('back online, the guide loads');
@@ -112,7 +112,7 @@ try {
 
   // The update. The older version and its worker first, with both guides opened.
   await server.stop();
-  server = await startPreview(port, oldDist);
+  server = await startLiveServer(port, oldDist);
   const returning = await browser.newContext({ viewport: { width, height } });
   const tab = await returning.newPage();
   await tab.goto(`${base}/`, { waitUntil: 'networkidle' });
@@ -123,7 +123,7 @@ try {
 
   // Only the new home page is loaded, then the connection goes once the new worker has taken over.
   await server.stop();
-  server = await startPreview(port);
+  server = await startLiveServer(port);
   await tab.goto(`${base}/`, { waitUntil: 'networkidle' });
   const tookOver = await tab.evaluate(async () => {
     for (let wait = 0; wait < 150 && await caches.has('zh-shell-v1'); wait += 1) await new Promise((done) => setTimeout(done, 100));

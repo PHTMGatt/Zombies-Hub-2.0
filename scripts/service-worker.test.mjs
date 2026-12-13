@@ -16,7 +16,13 @@ function startWorker(site, saved = {}) {
   const listeners = {};
   const stores = new Map(Object.entries(saved).map(([name, files]) => [name, new Map(Object.entries(files))]));
   const browser = { stores, skipped: false, expire: undefined, storage: 'ok', kept: {}, read: [] };
-  const answer = async request => sameSite((request.cache !== 'reload' && browser.kept[pathOf(request)] || site[pathOf(request)])?.clone() ?? page('the app, for a missing file'));
+  // Like the live server, the host sends /index.html on to /, and the answer remembers that it was sent on.
+  const answer = async request => {
+    const path = pathOf(request);
+    const file = path === '/' ? '/index.html' : path;
+    const response = sameSite((request.cache !== 'reload' && browser.kept[path] || site[file])?.clone() ?? page('the app, for a missing file'));
+    return path === '/index.html' ? Object.defineProperty(response, 'redirected', { value: true }) : response;
+  };
   const open = name => {
     if (!stores.has(name)) stores.set(name, new Map());
     const files = stores.get(name);
@@ -104,6 +110,18 @@ test('guide pages refresh the offline shell without ever being saved as it', { t
   assert.equal((await missing.response).status, 404);
   await missing.background;
   assert.equal(await shell(), 'shell 3');
+});
+
+// A browser shows an error instead of a page that a worker hands it from a redirect.
+test('the saved start page is not the answer to a redirect', async () => {
+  const browser = startWorker(version(1));
+  const saved = () => browser.stores.get('zh-shell-v2').get('/index.html');
+  await browser.send('install').background;
+  assert.equal(saved().redirected, false, 'saved by the install');
+  const visit = browser.navigate('/maps/origins', Promise.resolve(page('Origins')));
+  await visit.response;
+  await visit.background;
+  assert.equal(saved().redirected, false, 'saved by a page visit');
 });
 
 // What the first published worker leaves behind: its shell, its scripts and one guide that was opened.

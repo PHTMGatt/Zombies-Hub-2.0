@@ -42,9 +42,15 @@ export async function waitForServer(url, timeoutMs = 60000) {
 }
 
 // `vite preview` of the built app (dist/, or SMOKE_DIST) on a port; resolves once it serves the app.
-export async function startPreview(port, outDir = process.env.SMOKE_DIST || 'dist') {
-  const child = spawn(process.execPath, [viteBin(), 'preview', '--outDir', outDir,
-    '--host', '127.0.0.1', '--port', String(port), '--strictPort'], { cwd: root, stdio: ['ignore', 'ignore', 'inherit'] });
+export const startPreview = (port, outDir = process.env.SMOKE_DIST || 'dist') =>
+  startServer(port, [viteBin(), 'preview', '--outDir', outDir, '--host', '127.0.0.1', '--port', String(port), '--strictPort']);
+
+// The same with the server the live site runs, which redirects and caches differently from vite's.
+export const startLiveServer = (port, outDir = process.env.SMOKE_DIST || 'dist') =>
+  startServer(port, [join(root, 'scripts', 'serve-dist.mjs'), outDir], { PORT: String(port), HOST: '127.0.0.1' });
+
+async function startServer(port, args, env = {}) {
+  const child = spawn(process.execPath, args, { cwd: root, env: { ...process.env, ...env }, stdio: ['ignore', 'ignore', 'inherit'] });
   const base = `http://127.0.0.1:${port}`;
   try {
     await waitForServer(`${base}/`);

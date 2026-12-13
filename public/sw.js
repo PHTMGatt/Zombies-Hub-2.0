@@ -68,7 +68,8 @@ async function asset(request) {
 // the start script the page is being handed, which leaves a blank page. Only an update checks what is in them.
 async function saveShell({ checkFiles = false } = {}) {
   const fresh = (url) => fetch(new Request(url, { cache: 'no-cache' }));
-  const [page, files] = await Promise.all([fresh(SHELL_URL), fresh(FILES_URL).then((response) => response.json())]);
+  // Ask for / and not /index.html, which the live server redirects: browsers refuse a saved redirect as a page.
+  const [page, files] = await Promise.all([fresh('/'), fresh(FILES_URL).then((response) => response.json())]);
   const html = await page.clone().text();
   if (!page.ok || !files.start.every((file) => html.includes(file))) throw new Error('The start page and its file list do not match');
 
