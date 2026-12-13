@@ -58,12 +58,50 @@ test('odd addresses never stop the server or send a visitor to another site', as
       '/%00.html', '/%E6%97%A5%E6%9C%AC.html', '/a%0d%0aSet-Cookie:x=1.html', '/%zz.html', '/a.html?b=%0d%0a',
       '/%2Fexample.com.html', '/%5Cexample.com.html', '/\\example.com.html', '//example.com/a.html', '/..//example.com.html', '/.//example.com.html', '//', '*',
       'foo:///\\example.com.html',
+      '/%2F%2Fexample.com%2Ehtml', '/%5C%5Cexample.com.%68tml', '/..%2F..%2F%2Fexample.com.html', '/.%5C%2Fexample.com.html', '/%2E%2E%5C%5Cexample.com.html',
+      '/%2Fexample.com%2Findex.html', '/https:%2F%2Fexample.com.html', '/%09%2Fexample.com.html', '/%0a%2Fexample.com.html',
     ]) {
       const answer = await rawGet(port, target);
       assert.match(answer, /^HTTP\/1\.1 (200|301|404) /, target);
       assert.doesNotMatch(answer, /^set-cookie:/im, target);
       const location = /^location: (.*)$/im.exec(answer)?.[1];
       if (location) assert.equal(new URL(location, 'https://hub.example').origin, 'https://hub.example', `${target} went to ${location}`);
+    }
+  } finally {
+    server.closeAllConnections();
+    await new Promise((resolve) => server.close(resolve));
+    await rm(dist, { recursive: true, force: true });
+  }
+});
+
+test('a page written oddly with .html redirects to that page', async () => {
+  const dist = await mkdtemp(path.join(tmpdir(), 'zh-spelling-'));
+  await mkdir(path.join(dist, 'maps'));
+  for (const file of ['index', '404', 'allmaps', 'maps/origins', 'maps/a b#c?d%e']) {
+    // Windows can't name a file with a question mark; that page is only redirected to, never read.
+    if (!file.includes('?')) await writeFile(path.join(dist, `${file}.html`), file);
+  }
+  const server = distServer(dist);
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  try {
+    for (const [target, expected] of [
+      ['/allmaps.%68tml', '/allmaps'],
+      ['/allmaps%2E%68%74%6D%6C', '/allmaps'],
+      ['/allm%61ps.html', '/allmaps'],
+      ['/allmaps/inde%78.html', '/allmaps'],
+      ['/allmaps%2Findex.html', '/allmaps'],
+      ['/maps%2Forigins.html', '/maps/origins'],
+      ['/maps%5Corigins.html', '/maps/origins'],
+      ['/maps//origins.html', '/maps/origins'],
+      ['/%69ndex.html', '/'],
+      ['/index.html?x=%2F', '/?x=%2F'],
+      ['/maps/a%20b%23c%3Fd%25e.html', '/maps/a%20b%23c%3Fd%25e'],
+    ]) {
+      const answer = await rawGet(port, target);
+      assert.match(answer, /^HTTP\/1\.1 301 /, target);
+      assert.equal(/^location: (.*)$/im.exec(answer)?.[1].trim(), expected, target);
+      if (!target.includes('%3F')) assert.match(await rawGet(port, expected), /^HTTP\/1\.1 200 /, `${target} leads to a real page`);
     }
   } finally {
     server.closeAllConnections();
