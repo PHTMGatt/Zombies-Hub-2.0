@@ -96,7 +96,7 @@ export default function MainGuide() {
             </div>
             <div className="rev-step-copy">
               <p className="rev-step-lead">{step.goal}</p>
-              {sequence && <p className="rev-sequence" aria-label={'Tombstone order ' + sequence.items.join(', ')}>
+              {sequence && <p className="rev-sequence" role="group" aria-label={'Tombstone order ' + sequence.items.join(', ')}>
                 {sequence.items.map(value => <span key={value} aria-hidden="true">{value}</span>)}
               </p>}
               {sequence && <p className="rev-step-cue">{sequence.note}</p>}
