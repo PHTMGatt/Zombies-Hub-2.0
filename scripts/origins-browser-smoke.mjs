@@ -16,6 +16,16 @@ try {
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
+    if (size.name === 'phone') {
+      await page.goto(base + root + '/og/lightning-staff#switches');
+      await page.waitForFunction(() => {
+        const panel = document.getElementById('switches');
+        const header = document.querySelector('.origins-classic-module .site-header');
+        if (!panel || !header || !window.scrollY) return false;
+        const top = panel.getBoundingClientRect().top;
+        return top >= header.getBoundingClientRect().bottom && top < innerHeight;
+      });
+    }
     await page.goto(base + root);
     const nav = page.getByRole('navigation', {name:'Origins guide navigation'});
     for (const [i, name] of labels.entries()) {
