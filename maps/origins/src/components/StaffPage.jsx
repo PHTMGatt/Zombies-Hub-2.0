@@ -20,7 +20,7 @@ function Pickups({ staff, notes }) {
       <div><dt>{staff.ring.orb} record</dt><dd>{notes.record}</dd></div>
       <div><dt>Crystal tunnel</dt><dd>{notes.tunnel}</dd></div>
     </dl>
-    <details className="staff-kit" id="map"><summary>Gramophone &amp; pedestal</summary>
+    <details className="staff-kit"><summary>Gramophone &amp; pedestal</summary>
       {equipment.map(row => <p key={row.k}><strong>{row.k}</strong> · {row.v}</p>)}
       <p>Use the gramophone and colored record in this staff’s tunnel. The crystal can be collected before the parts. Build at the matching Excavation pedestal.</p>
     </details>
@@ -83,6 +83,6 @@ export default function StaffPage({ staff, tools = null }) {
       </div>
     </section>
     {tools}
-    <div className="staff-notes origins-surface"><Pickups staff={staff} notes={notes}/><Upgrade staff={staff} notes={notes}/></div>
+    <div className="staff-notes origins-surface" id="map"><Pickups staff={staff} notes={notes}/><Upgrade staff={staff} notes={notes}/></div>
   </article>;
 }

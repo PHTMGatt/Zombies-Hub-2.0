@@ -96,3 +96,14 @@ test('solving the OG panel again restores its medal after a map reset', async t 
   solve();
   assert.ok(getUnlocked()[medal], 'second solve did not restore the medal');
 });
+
+test('staff Spots bookmarks land at the visible locations', async () => {
+  for (const [staff, heading] of [['Wind', 'Robot heads'], ['Fire', 'Three part drops'], ['Lightning', 'Tank jumps']]) {
+    const html = await render('/maps/origins/src/Pages/' + staff + 'Staff.tsx',
+      '/maps/origins/' + staff.toLowerCase() + '-staff#map');
+    const spots = html.split('id="map"');
+    assert.equal(spots.length, 2, staff + ' has one Spots target');
+    assert.ok(spots[1].includes('<h3>' + heading + '</h3>'), staff + ' Spots skips the locations');
+    if (staff === 'Wind') assert.ok(spots[1].includes('Left of Church'));
+  }
+});
