@@ -83,6 +83,14 @@ try {
   await page.waitForFunction(() => document.activeElement?.matches('a[data-map="moon"]'));
   assert(await moon.evaluate(link => link === document.activeElement), 'Back focuses the Black Ops 3 Moon card');
 
+  await page.goto(base + '/allmaps');
+  const gameLink = page.getByRole('link', { name: 'Black Ops 3', exact: true });
+  await gameLink.press('Enter');
+  await page.waitForFunction(() => document.activeElement?.id === 'black-ops-3');
+  await page.keyboard.press('Tab');
+  assert(await page.locator('#black-ops-3 .map-card').first().evaluate(link => link === document.activeElement),
+    'Tab after a game jump enters the first Black Ops 3 card');
+
   await context.close();
 } finally {
   await browser.close();

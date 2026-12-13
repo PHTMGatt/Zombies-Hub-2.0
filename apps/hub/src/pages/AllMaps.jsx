@@ -1,8 +1,9 @@
 import React, { useMemo } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigationType } from 'react-router-dom';
 import useSearchQuery from '../../../../shared/search/useSearchQuery';
 import { MAP_ALIASES, MAP_NAMES, normalize, normalizeQuery } from '../../../../shared/search/searchIndex';
 import { IoSearchOutline } from 'react-icons/io5';
+import useHashFocus from '../../../../shared/guide/useHashFocus';
 import useHashLanding from '../../../../shared/guide/useHashLanding';
 import mapData, { catalogGames as games } from '../data/mapData';
 import MapCard from '../components/MapCard';
@@ -31,6 +32,8 @@ function searchMaps(query) {
 
 export default function AllMaps() {
   useHashLanding(eraIds);
+  const navigationType = useNavigationType();
+  useHashFocus(navigationType === 'PUSH');
   const [query, setQuery] = useSearchQuery();
   const [show, setShow] = useMapFilter('allmaps');
   const { search } = useLocation();
