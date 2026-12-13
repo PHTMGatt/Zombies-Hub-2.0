@@ -35,6 +35,13 @@ test('Easter Egg list filters agree with the badge each card shows', () => {
   assert(counts['full-guides'] > 0 && counts['video-guides'] > 0);
 });
 
+test('Moon cards open the video for their own game', () => {
+  const moon = quests.filter(map => map.slug === 'moon');
+  assert.deepEqual(moon.map(map => mainEggStatus(map).to), [
+    '/easter-eggs/moon', '/easter-eggs/moon?game=Black%20Ops%203',
+  ]);
+});
+
 test('only filters a page offers are trusted from the URL or storage', () => {
   assert.equal(resolveFilter('allmaps', 'full-guides'), 'full-guides');
   assert.equal(resolveFilter('allmaps', 'video-guides', 'easter-eggs'), 'easter-eggs', 'an id from the other page is skipped');

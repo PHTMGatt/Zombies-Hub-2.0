@@ -75,6 +75,14 @@ try {
     await page.waitForFunction(() => !document.querySelector('.zh-status-page[role="status"]'), null, { timeout: 10000 }).catch(() => {});
     for (const problem of await page.evaluate(audit, MIN_TARGET)) problems.push(`${route}: ${problem}`);
   }
+  await page.goto(base + '/easter-eggs');
+  const moon = page.locator('a[data-game="Black Ops 3"][data-map="moon"]');
+  await moon.click();
+  await page.getByRole('heading', { name: 'Moon', exact: true, level: 1 }).waitFor();
+  await page.goBack();
+  await page.waitForFunction(() => document.activeElement?.matches('a[data-map="moon"]'));
+  assert(await moon.evaluate(link => link === document.activeElement), 'Back focuses the Black Ops 3 Moon card');
+
   await context.close();
 } finally {
   await browser.close();
