@@ -117,15 +117,17 @@ try {
     await page.goto(`${base}/#featured-routes-title`, { waitUntil: 'networkidle' });
     const derCard = page.getByRole('link', { name: 'Awakening Der Eisendrache' });
     await derCard.scrollIntoViewIfNeeded();
-    const cardTop = await derCard.evaluate(card => card.getBoundingClientRect().top);
+    // The card lifts under the pointer, so a card read mid-lift looks moved. Its grid stays still.
+    const gridTop = () => derCard.evaluate(card => card.closest('.home-grid').getBoundingClientRect().top);
+    const topBefore = await gridTop();
     await derCard.click();
     await page.getByRole('heading', { name: 'Main quest', exact: true }).waitFor();
     await page.goBack();
     await page.waitForFunction(() => document.activeElement?.matches('.home-card[href="/maps/der-eisendrache"]'));
     await settled(page);
     assert(await derCard.evaluate(card => document.activeElement === card), 'Featured card retains focus after Back');
-    assert(Math.abs(await derCard.evaluate(card => card.getBoundingClientRect().top) - cardTop) < 2,
-      'Back restores the selected Featured card at its original height');
+    const moved = await gridTop() - topBefore;
+    assert(Math.abs(moved) < 2, `Back restores the selected Featured card at its original height (moved ${moved}px)`);
 
     // Card art loads as cards near the screen, not all 30 covers up front; every card's art still loads.
     await page.goto(`${base}/allmaps`, { waitUntil: 'networkidle' });
