@@ -6,7 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { dedicatedGuideSlugs } from '../apps/hub/src/data/dedicatedGuides.js';
 import { routeDescription, routeTitle } from '../apps/hub/src/app/routeMetadata.js';
-import { HUB_ROUTES, OG_IMAGE, escapeAttr, escapeText, headFor, imageSize, prerender, prerenderRoutes, runPrerender, siteOrigin, tabPaths } from './prerender-meta.mjs';
+import { ALIASES, HUB_ROUTES, OG_IMAGE, OLD_ADDRESSES, escapeAttr, escapeText, headFor, imageSize, prerender, prerenderRoutes, runPrerender, siteOrigin, tabPaths } from './prerender-meta.mjs';
 
 const shell = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const origin = siteOrigin(shell);
@@ -162,5 +162,38 @@ test('every dedicated map has a share card in public/og: 1200x630 JPEG, under 30
     const buffer = await readFile(new URL(`../${card}`, import.meta.url));
     assert(buffer.length <= OG_IMAGE.maxBytes, `${card} is ${Math.round(buffer.length / 1024)} KB (max ${OG_IMAGE.maxBytes / 1024})`);
     assert.deepEqual(imageSize(buffer), { width: OG_IMAGE.width, height: OG_IMAGE.height }, `${card} is ${OG_IMAGE.width}x${OG_IMAGE.height}`);
+  }
+});
+
+// Links people shared from the version before this one still open the right page, so their preview must show it too.
+test('old Origins and Revelations addresses show the share card of the page they open', async () => {
+  const routes = prerenderRoutes();
+  for (const [slug, file] of [['origins', 'maps/origins/routes/OriginsRoutes.jsx'], ['revelations', 'maps/revelations/routes/RevelationsRoutes.jsx']]) {
+    const tabs = tabPaths(await readFile(new URL(`../${file}`, import.meta.url), 'utf8')).map((tab) => `/maps/${slug}/${tab}`);
+    for (const route of tabs) assert(routes.includes(route) || OLD_ADDRESSES[route], `${route} needs a page or a place in OLD_ADDRESSES`);
+  }
+  const dist = await mkdtemp(path.join(tmpdir(), 'zh-old-addresses-'));
+  try {
+    await writeFile(path.join(dist, 'index.html'), shell);
+    await mkdir(path.join(dist, 'og'), { recursive: true });
+    for (const slug of ['origins', 'revelations']) await writeFile(path.join(dist, 'og', `${slug}.jpg`), '');
+    await prerender(dist);
+    const sitemap = await readFile(path.join(dist, 'sitemap.xml'), 'utf8');
+    assert.equal(Object.keys(OLD_ADDRESSES).length, 6);
+    for (const [route, page] of Object.entries(OLD_ADDRESSES)) {
+      assert(routes.includes(page), `${page} is a real page`);
+      assert(!routes.includes(route), `${route} is not a page of its own`);
+      assert.equal(ALIASES[route], page);
+      const parts = route.split('/').filter(Boolean);
+      for (const file of [`${path.join(dist, ...parts)}.html`, path.join(dist, ...parts, 'index.html')]) {
+        const html = await readFile(file, 'utf8');
+        assert.equal(unescape(html.match(/<title>([^<]*)</)[1]), routeTitle(page), `${route} is titled as ${page}`);
+        assert.equal(meta(html, 'property', 'og:image'), `${origin}/og/${route.split('/')[2]}.jpg`, `${route} shows its map's picture`);
+        assert.equal(html.match(/<link rel="canonical" href="([^"]+)"/)[1], `${origin}${page}`, `${route} points search engines at ${page}`);
+      }
+      assert(!sitemap.includes(`${origin}${route}<`), `${route} stays out of the sitemap`);
+    }
+  } finally {
+    await rm(dist, { recursive: true, force: true });
   }
 });

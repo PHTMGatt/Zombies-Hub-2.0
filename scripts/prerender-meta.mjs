@@ -120,8 +120,19 @@ export function imageSize(buffer) {
 // Share cards: what the networks render well (1200x630) and small enough to fetch fast.
 export const OG_IMAGE = { width: 1200, height: 630, maxBytes: 300 * 1024 };
 
+// Addresses from the version before this one. The app sends them to the page on the right, so a shared link shows that
+// page's card. They get files of their own, but stay out of the page list and the sitemap.
+export const OLD_ADDRESSES = {
+  '/maps/origins/step-details': '/maps/origins',
+  '/maps/origins/FireStaff': '/maps/origins/fire-staff',
+  '/maps/origins/IceStaff': '/maps/origins/ice-staff',
+  '/maps/origins/WindStaff': '/maps/origins/wind-staff',
+  '/maps/origins/LightningStaff': '/maps/origins/lightning-staff',
+  '/maps/revelations/step-details': '/maps/revelations',
+};
+
 // Paths the app redirects: their card (and canonical URL) is the destination's.
-export const ALIASES = { '/maps': '/allmaps' };
+export const ALIASES = { '/maps': '/allmaps', ...OLD_ADDRESSES };
 
 export function headFor(html, route, { origin = siteOrigin(html), image } = {}) {
   const page = ALIASES[route] ?? route;
@@ -165,7 +176,7 @@ export async function prerender(distDir = path.join(root, 'dist'), readSource) {
   const shell = await readFile(path.join(distDir, 'index.html'), 'utf8');
   const origin = siteOrigin(shell);
   const routes = prerenderRoutes(readSource);
-  const pages = routes.map((route) => {
+  const pages = [...routes, ...Object.keys(OLD_ADDRESSES)].map((route) => {
     const slug = mapSlug(route);
     const own = slug && `/og/${slug}.jpg`;
     const image = own && existsSync(path.join(distDir, own)) ? own : undefined;
