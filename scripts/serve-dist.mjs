@@ -57,6 +57,15 @@ export function resolvePath(pathname, isFile) {
   return isFile('/404.html') ? { status: 404, file: '/404.html' } : { status: 200, file: '/index.html' };
 }
 
+// The same list as render.yaml, which Render only reads for a static site. The live one runs this server.
+const PROTECTION = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Strict-Transport-Security': 'max-age=31536000',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Content-Security-Policy': "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'",
+};
+
 export function distServer(distDir) {
   const fileFor = (urlPath) => path.join(distDir, ...urlPath.split('/').filter(Boolean));
   const isFile = (urlPath) => {
@@ -73,16 +82,22 @@ export function distServer(distDir) {
     return cache.get(file);
   };
 
-  return createServer(async (request, response) => {
+  const answer = async (request, response) => {
+    for (const [name, value] of Object.entries(PROTECTION)) response.setHeader(name, value);
     if (!['GET', 'HEAD'].includes(request.method)) {
       response.writeHead(405, { Allow: 'GET, HEAD' });
       return response.end();
     }
+    let url;
     let pathname;
-    try { pathname = decodeURIComponent(new URL(request.url, 'http://local').pathname); } catch { pathname = '/'; }
-    if (/\.html$/.test(pathname)) {
-      const query = new URL(request.url, 'http://local').search;
-      response.writeHead(301, { Location: `${pathname.replace(/(\/index)?\.html$/, '') || '/'}${query}` });
+    try {
+      url = new URL(request.url, 'http://local');
+      pathname = decodeURIComponent(url.pathname);
+    } catch { pathname = '/'; }
+    // The address goes back encoded and with one leading slash, so it can't break the header or name another site.
+    if (url && /\.html$/.test(url.pathname)) {
+      const page = url.pathname.replace(/(\/index)?\.html$/, '').replace(/^\/*/, '/');
+      response.writeHead(301, { Location: `${page}${url.search}` });
       return response.end();
     }
 
@@ -95,7 +110,7 @@ export function distServer(distDir) {
     const type = TYPES[path.extname(file)] ?? 'application/octet-stream';
     const headers = {
       'Content-Type': type, 'Cache-Control': cacheControl(pathname, file), ETag: entry.etag, 'Accept-Ranges': 'bytes',
-      'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', Vary: 'Accept-Encoding',
+      Vary: 'Accept-Encoding',
     };
     if (status === 200 && request.headers['if-none-match'] === entry.etag) {
       response.writeHead(304, headers);
@@ -130,6 +145,15 @@ export function distServer(distDir) {
     }
     response.writeHead(status, { ...headers, 'Content-Length': body.length });
     response.end(request.method === 'HEAD' ? undefined : body);
+  };
+
+  return createServer((request, response) => {
+    // One request that goes wrong must never stop the site for everybody else.
+    answer(request, response).catch((error) => {
+      console.error('serve-dist:', error);
+      if (!response.headersSent) response.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+      response.end();
+    });
   });
 }
 
