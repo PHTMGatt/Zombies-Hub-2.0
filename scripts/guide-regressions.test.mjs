@@ -121,3 +121,13 @@ test('Black Ops 2 quest bookmarks target their OG instructions', async () => {
     assert.ok(targets[1].split('</li>')[0].includes(instruction), id);
   }
 });
+
+test('bow step links include their visible landmark in the accessible name', async () => {
+  const html = await render('/maps/der-eisendrache/src/pages/bows/VoidBow.tsx', '/maps/der-eisendrache/bows/void#bow-glyphs');
+  const nav = html.match(/<nav class="castle-stages"[^>]*>(.*?)<\/nav>/s)[1];
+  const links = [...nav.matchAll(/<a [^>]*aria-label="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+  assert.ok(links.some(([, , visible]) => visible === 'Knights'));
+  for (const [, name, visible] of links) assert.ok(name.includes(visible), visible + ' missing from ' + name);
+  const previous = html.match(/aria-label="(Previous:[^"]+)"[^>]*>‹ ([^<]+)<\/a>/);
+  assert.ok(previous[1].includes(previous[2]), 'previous step omits its visible landmark');
+});

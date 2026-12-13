@@ -178,7 +178,7 @@ try {
         assert.equal(await route.locator('.castle-task').count(), 1);
         assert.equal(await stages.locator('[aria-current="step"]').count(), 1);
         assert.equal(await link.getAttribute('aria-current'), 'step');
-        assert.equal(await route.locator('#bow-current-step').innerText(), label.slice(label.indexOf(': ') + 2));
+        assert.equal(label, 'Step ' + (index + 1) + ': ' + await link.innerText() + ' — ' + await route.locator('#bow-current-step').innerText());
         if (index > 0) assert.equal(await turns.getByRole('link', { name: /^Previous:/ }).getAttribute('href'), href(ids[index - 1]));
         if (index < ids.length - 1) assert.equal(await turns.locator('a[rel="next"]').getAttribute('href'), href(ids[index + 1]));
         if (id === 'paintings') await route.getByRole('combobox', { name: 'Room for The throne', exact: true }).selectOption({ label: 'Trophy Room' });

@@ -15,6 +15,7 @@ import '../styles/pages/BowWorkshop.css';
 type Bow = keyof typeof armory;
 type Guide = (typeof bowGuides)[keyof typeof bowGuides];
 type Stage = { id: string; title: string; instruction: string; locations?: string[]; success?: string; recovery?: string };
+const stageLabel = (stage: Stage) => bowLandmarks[stage.id] + ' — ' + stage.title;
 const firstReference = { base: 'courtyard', storm: 'bonfires', wolf: 'paintings', fire: 'airborne-rings', void: 'skulls' };
 const dragons = ['courtyard', 'church', 'pyramid'];
 
@@ -93,7 +94,7 @@ function BowRoute({ guide }: { guide: Guide }) {
       </header>
       <nav className="castle-stages" aria-label={guide.shortName + ' steps'}>
         {stages.map((s, i) => <Link key={s.id} to={stageUrl(s)} state={inPlace} replace
-          aria-label={'Step ' + (i + 1) + ': ' + s.title} aria-current={s === stage ? 'step' : undefined}>
+          aria-label={'Step ' + (i + 1) + ': ' + stageLabel(s)} aria-current={s === stage ? 'step' : undefined}>
           {bowLandmarks[s.id]}</Link>)}
       </nav>
       <section className="castle-task" id={'bow-' + stage.id} data-with-reference={Boolean(field || personalName)}
@@ -120,7 +121,7 @@ function BowRoute({ guide }: { guide: Guide }) {
         {stage.recovery && <p className="castle-task__retry">{stage.recovery}</p>}
       </section>
       <nav className="castle-turn" aria-label="Continue the bow route">
-        {index > 0 && <Link to={stageUrl(stages[index-1], true)} replace aria-label={'Previous: ' + stages[index-1].title}>‹ {bowLandmarks[stages[index-1].id]}</Link>}
+        {index > 0 && <Link to={stageUrl(stages[index-1], true)} replace aria-label={'Previous: ' + stageLabel(stages[index-1])}>‹ {bowLandmarks[stages[index-1].id]}</Link>}
         {index + 1 < stages.length
           ? <Link to={stageUrl(stages[index+1], true)} replace rel="next">Next · {bowLandmarks[stages[index+1].id]} <span aria-hidden="true">→</span></Link>
           : <Link to={'/maps/der-eisendrache#' + origin.id}>Return to quest <span aria-hidden="true">→</span></Link>}
