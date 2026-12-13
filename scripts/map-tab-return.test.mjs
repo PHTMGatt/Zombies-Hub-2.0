@@ -36,6 +36,17 @@ for (const [map, file, step, tab] of [
   });
 }
 
+test('an encoded secret link selects the Panzer helmet instructions and video', async () => {
+  const { default: SideEEInfo } = await server.ssrLoadModule('/apps/hub/src/pages/SideEEInfo.jsx');
+  const Page = () => createElement(Routes, null, createElement(Route, {
+    path: '/side-easter-eggs/:mapKey', element: createElement(SideEEInfo),
+  }));
+  const html = render(Page, '/side-easter-eggs/de#panzer%2Dhelmet');
+  assert.equal(html.match(/<option value="([^"]+)" selected=""/)?.[1], 'panzer-helmet');
+  assert.ok(html.includes('id="panzer-helmet"><h3>Panzer Claw helmet</h3>'));
+  assert.ok(html.includes('aria-label="Panzer Claw helmet video"'));
+});
+
 test('Revelations links carry the displayed step through every helmet selection', async () => {
   const base = '/maps/revelations';
   const { default: Guide } = await server.ssrLoadModule(base + '/src/pages/MainGuide.jsx');

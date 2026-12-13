@@ -5,6 +5,7 @@ import sideEEs from '../data/sideEE';
 import SecretFilm from '../components/SecretFilm';
 import SideEECard from '../components/SideEECard';
 import NotFound from '../../../../shared/ui/NotFound';
+import { fragmentId } from '../../../../shared/guide/useHashLanding';
 import GuideSteps from '../../../../shared/guide/GuideSteps';
 import KinoProjection from '../components/KinoProjection';
 import ZoomImage from '../../../../shared/ui/ZoomImage';
@@ -53,7 +54,7 @@ export default function SideEEInfo() {
   const reference = SIDE_EE_STEPS[mapKey];
   const query = new URLSearchParams(location.search);
   // ?ref= is how links named a secret before the picker.
-  const requested = location.hash.slice(1) || query.get('secret') || query.get('ref');
+  const requested = fragmentId(location.hash) || query.get('secret') || query.get('ref');
   const selected = reference?.steps.find(step => step.id === (requested || reference.opening)) ?? reference?.steps[0];
   const choose = event => {
     const params = new URLSearchParams(location.search);
