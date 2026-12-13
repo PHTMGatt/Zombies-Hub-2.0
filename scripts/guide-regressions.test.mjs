@@ -165,3 +165,38 @@ test('train notes keep edits from both tabs', async t => {
   second[1].onChange({ target: { value: 'star' } });
   assert.deepEqual(openNote().map(input => input.value), ['eye', 'star', '']);
 });
+
+test('an unmarked cog stays cleared after a quota-limited remount', async t => {
+  const { IslandRun, useIslandRun } = await server.ssrLoadModule('/maps/zetsubou-no-shima/src/components/IslandRun.jsx');
+  const collected = JSON.stringify({ rounds: [0, 0, 0, 0], cogs: [true, false, false], shellBed: 0, mainCrop: 0 });
+  let device = collected;
+  const tab = new Map();
+  const session = { getItem: key => tab.get(key), setItem: (key, value) => tab.set(key, value) };
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'sessionStorage');
+  Object.defineProperty(globalThis, 'sessionStorage', { configurable: true, value: session });
+  globalThis.window = { sessionStorage: session, localStorage: {
+    getItem: () => device,
+    setItem: (_, value) => {
+      if (value.length > collected.length) throw new Error('QuotaExceededError');
+      device = value;
+    },
+  } };
+  t.after(() => {
+    delete globalThis.window;
+    if (original) Object.defineProperty(globalThis, 'sessionStorage', original);
+    else delete globalThis.sessionStorage;
+  });
+  function mount() {
+    let run;
+    renderToStaticMarkup(createElement(IslandRun, null, createElement(() => {
+      run = useIslandRun();
+      return null;
+    })));
+    return run;
+  }
+  mount().toggleCog(0);
+  assert.equal(JSON.parse(device).cogs[0], true);
+  assert.equal(mount().cogs[0], false, 'the device copy restored the cog');
+  device = JSON.stringify({ ...JSON.parse(device), cogs: [true, true, false] });
+  assert.deepEqual(mount().cogs, [true, true, false], 'a later device edit wins');
+});

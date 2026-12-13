@@ -18,9 +18,13 @@ function readCopy(storage) {
   return null;
 }
 
-// Every tab saves to the device, so that copy is the newest. The tab's own stands in where the device's is blocked.
 function readRun() {
-  return readCopy('localStorage') ?? readCopy('sessionStorage');
+  const device = readCopy('localStorage');
+  const tab = readCopy('sessionStorage');
+  if (!tab) return device;
+  const { deviceAtFailure, ...backup } = tab;
+  // Prefer the tab's unsaved change while the device still holds the copy it couldn't replace.
+  return !device || deviceAtFailure === JSON.stringify(device) ? backup : device;
 }
 
 export function IslandRun({ children }) {
@@ -38,7 +42,12 @@ export function IslandRun({ children }) {
     const next = { ...latest, ...update(latest) };
     const snapshot = JSON.stringify(next);
     try { window.localStorage.setItem(key, snapshot); unsaved.current = false; } catch { unsaved.current = true; /* A tab can still retain its own log. */ }
-    try { sessionStorage.setItem(key, snapshot); } catch { /* Keep this visit's record in memory. */ }
+    try {
+      const backup = unsaved.current
+        ? JSON.stringify({ ...next, deviceAtFailure: JSON.stringify(readCopy('localStorage')) })
+        : snapshot;
+      window.sessionStorage.setItem(key, backup);
+    } catch { /* Keep this visit's record in memory. */ }
     setRun(next);
   }
 
