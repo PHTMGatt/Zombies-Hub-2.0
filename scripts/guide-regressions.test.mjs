@@ -226,3 +226,14 @@ test('the shield checklist link keeps its quest step', async () => {
     assert.equal(shield?.[1], base + '/buildables' + query + '#shield');
   }
 });
+
+function textButtonName(html, label) {
+  for (const [, attrs, text] of html.matchAll(/<button\b([^>]*)>([^<]*)<\/button>/g)) {
+    if (text === label) return attrs.match(/\baria-label="([^"]*)"/)?.[1] ?? text;
+  }
+}
+
+test('the valve map button is named Enlarge full map', async () => {
+  const html = await render('/maps/gorod-krovi/src/components/ValveSolverTool.jsx', '/maps/gorod-krovi/valves');
+  assert.equal(textButtonName(html, 'Enlarge full map'), 'Enlarge full map');
+});

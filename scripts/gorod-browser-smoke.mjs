@@ -67,7 +67,7 @@ try {
     assert.equal(await valveSelects.nth(0).inputValue(), 'Armory');
     assert.equal(await valveSelects.nth(1).inputValue(), 'Dragon Command');
     assert.deepEqual(await page.locator('.gorod-valve-setting').allTextContents(), settings);
-    const mapButton = page.getByRole('button', { name: 'Enlarge: Gorod Krovi map with the six valve locations marked' });
+    const mapButton = page.getByRole('button', { name: 'Enlarge full map', exact: true });
     await mapButton.click();
     const mapView = page.getByRole('dialog');
     const image = mapView.locator('img');
