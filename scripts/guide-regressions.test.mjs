@@ -200,3 +200,17 @@ test('an unmarked cog stays cleared after a quota-limited remount', async t => {
   device = JSON.stringify({ ...JSON.parse(device), cogs: [true, true, false] });
   assert.deepEqual(mount().cogs, [true, true, false], 'a later device edit wins');
 });
+
+test('Resume keeps the four-player split return', async t => {
+  const { rememberGuide } = await server.ssrLoadModule('/apps/hub/src/app/lastGuide.js');
+  const { returnToRun } = await server.ssrLoadModule('/maps/shadows-of-evil/src/data/speedRun.js');
+  const { read, remove } = await server.ssrLoadModule('/shared/storage.js');
+  globalThis.document = { getElementById: id => id === 'step-7' };
+  t.after(() => { delete globalThis.document; remove('zh-last-guide-location'); });
+  rememberGuide({ pathname: '/maps/shadows-of-evil/step-details', search: '?crew=4&split=5&from=flag&via=speed-run', hash: '#step-7' });
+  const resumed = new URL(read('zh-last-guide-location', null), 'https://example.test');
+  assert.equal(resumed.hash, '#step-7');
+  const back = returnToRun(resumed.search);
+  assert.equal(back?.label, 'Back to four-player split 5');
+  assert.equal(new URLSearchParams(back.to.search).get('from'), 'flag');
+});

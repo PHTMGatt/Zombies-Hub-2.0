@@ -10,6 +10,7 @@ const slug = /^[a-z0-9][a-z0-9-]{0,63}$/i;
 const guideParams = {
   '/maps/der-eisendrache/wisps': { spot: slug, hunt: /^(first|second)$/ },
   '/maps/gorod-krovi/trophies': { challenge: slug },
+  '/maps/shadows-of-evil/step-details': { via: /^speed-run$/ },
   '/maps/revelations/helmets': { item: slug },
 };
 
