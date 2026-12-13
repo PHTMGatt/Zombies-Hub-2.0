@@ -95,8 +95,10 @@ export function distServer(distDir) {
       pathname = decodeURIComponent(url.pathname);
     } catch { pathname = '/'; }
     // The address goes back encoded and with one leading slash, so it can't break the header or name another site.
-    if (url && /\.html$/.test(url.pathname)) {
-      const page = url.pathname.replace(/(\/index)?\.html$/, '').replace(/^\/*/, '/');
+    // Browsers read a leading backslash as a slash too.
+    const written = url?.pathname.replace(/%2e/gi, '.');
+    if (written?.endsWith('.html')) {
+      const page = written.replace(/(\/index)?\.html$/, '').replace(/^[/\\]*/, '/');
       response.writeHead(301, { Location: `${page}${url.search}` });
       return response.end();
     }
