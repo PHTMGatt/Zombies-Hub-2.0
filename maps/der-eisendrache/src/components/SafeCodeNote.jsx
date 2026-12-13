@@ -144,7 +144,7 @@ export default function SafeCodeNote({ readOnly = false } = {}) {
           {symbols.map((symbol, index) => <button key={symbol.id} type="button" className="de-safe-choice"
             ref={node => { choiceRefs.current[index] = node; }} aria-pressed={symbol === current}
             onKeyDown={event => moveChoice(event, index)}
-            onClick={() => choose({ symbol: symbol.id })}><Mark symbol={symbol} />{symbol.name}</button>)}
+            onClick={() => choose(symbol.name)}><Mark symbol={symbol} />{symbol.name}</button>)}
           <button type="button" className="de-safe-note__clear" disabled={!slots[editing]}
             onClick={() => choose(null)}>Clear {positions[editing].toLowerCase()} slot</button>
         </div>}

@@ -112,6 +112,8 @@ try {
     await page.goto(base + mainRoute + '/step-details#step-5', { waitUntil: 'domcontentloaded' });
     const pastLab = page.locator('#step-5');
     await pastLab.getByRole('button', { name: 'Top: Circle', exact: true }).waitFor();
+    assert.deepEqual(await page.evaluate(() => JSON.parse(window.localStorage.getItem('zh-de-safe-code'))), ['Circle', null, null],
+      'The safe code is saved as plain text, which the first published version can show too');
     assert.equal(await page.locator('.step-details__step').count(), 1, 'Only the requested instruction is open');
     assert.equal(await page.getByRole('combobox', { name: 'Quest step' }).inputValue(), 'step-5');
     assert.equal(await pastLab.locator('.step-details__how').count(), 1, 'Step details shows the how-to');
