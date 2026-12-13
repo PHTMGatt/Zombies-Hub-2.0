@@ -40,7 +40,7 @@ const TYPES = {
 const COMPRESSIBLE = /^(text\/|application\/(json|xml|manifest\+json)|image\/svg\+xml)/;
 
 export function cacheControl(urlPath, file) {
-  if (urlPath.startsWith('/assets/')) return 'public, max-age=31536000, immutable'; // content-hashed names
+  if (file.startsWith('/assets/')) return 'public, max-age=31536000, immutable'; // content-hashed names, only when found
   if (file.endsWith('.html') || ['/build-info.json', '/sw.js'].includes(urlPath)) return 'no-cache';
   return 'public, max-age=3600';
 }
