@@ -266,6 +266,27 @@ try {
         bowsRoute + '/electric' + originQuery + '#bow-wall-run');
     }
 
+    if (viewportName === 'phone') {
+      await page.evaluate(() => localStorage.setItem('zh-de-void-name', JSON.stringify({
+        order: ['Horn', 'Crown', 'Stag'], shapes: { Horn: 'Moon', Crown: 'Claw', Stag: 'Tears' },
+      })));
+      await page.goto(base + bowsRoute + '/void#bow-name');
+      const order = page.locator('.void-sequence');
+      await order.getByRole('button', { name: 'Word 1, Horn, Moon' }).waitFor();
+      const quest = await context.newPage();
+      try {
+        await quest.goto(base + mainRoute);
+        await quest.getByText('Run options', { exact: true }).click();
+        await quest.getByRole('button', { name: 'New run', exact: true }).click();
+        await quest.getByRole('button', { name: 'Start new run', exact: true }).click();
+        for (const slot of [1, 2, 3]) {
+          await order.getByRole('button', { name: 'Word ' + slot + ', choose crest', exact: true }).waitFor();
+        }
+      } finally {
+        await quest.close();
+      }
+    }
+
     const focusedRoutes = [
       { route: '/maps/der-eisendrache/wisps', selector: '.de-wisp-page', required: [/8 Possible Wisp Objects/i, /4 hits per cycle/i, /Second Trip/i] },
       { route: '/maps/der-eisendrache/parts', selector: '.de-parts-page', required: [/Shield \+ Ragnarok DG-4/i, /Rocket Test Part/i, /Required for boss entry/i] },

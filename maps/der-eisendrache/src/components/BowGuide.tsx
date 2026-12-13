@@ -47,6 +47,15 @@ function BowRoute({ guide }: { guide: Guide }) {
   const landmarks = bowLookups[item.path as keyof typeof bowLookups];
   const key = 'zh-de-bow-place-' + bow;
   const [name, setName] = useState(readVoidName);
+  useEffect(() => {
+    if (bow !== 'void') return;
+    const sync = (event: StorageEvent) => {
+      if (event.key === 'zh-de-void-name' || event.key === null) setName(readVoidName());
+    };
+    window.addEventListener('storage', sync);
+    setName(readVoidName());
+    return () => window.removeEventListener('storage', sync);
+  }, [bow]);
   const [showVideo, setShowVideo] = useState(false);
   const reference = hash === '#bow-route' ? state?.bowStage : hash.slice(5);
   const requested = hash === '#bow-ritual' ? firstReference[bow] : hash.startsWith('#bow-') ? reference : '';
