@@ -39,6 +39,16 @@ const TYPES = {
 };
 const COMPRESSIBLE = /^(text\/|application\/(json|xml|manifest\+json)|image\/svg\+xml)/;
 
+// Whether an Accept-Encoding header takes this encoding: named (or covered by *) and not refused with q=0.
+export function accepted(header, encoding) {
+  const asked = new Map(header.toLowerCase().split(',').map((part) => {
+    const [name, ...params] = part.split(';').map((piece) => piece.trim());
+    const q = params.find((param) => /^q\s*=/.test(param));
+    return [name, q ? Number(q.split('=')[1]) : 1];
+  }));
+  return (asked.get(encoding) ?? asked.get('*') ?? 0) > 0;
+}
+
 export function cacheControl(urlPath, file) {
   if (file.startsWith('/assets/')) return 'public, max-age=31536000, immutable'; // content-hashed names, only when found
   if (file.endsWith('.html') || ['/build-info.json', '/offline-files.json', '/sw.js'].includes(urlPath)) return 'no-cache';
@@ -140,7 +150,9 @@ export function distServer(distDir, { maxMemory = MAX_MEMORY } = {}) {
     }
 
     // Byte ranges: audio and video ask for them and stall on a plain 200.
-    const range = status === 200 && request.headers.range?.match(/^bytes=(\d*)-(\d*)$/);
+    // A resumed download says which file it started with (If-Range). If that is not this file, it gets all of it.
+    const sameFile = !request.headers['if-range'] || request.headers['if-range'] === entry.etag;
+    const range = status === 200 && sameFile && request.headers.range?.match(/^bytes=(\d*)-(\d*)$/);
     if (range && (range[1] || range[2])) {
       const size = entry.body.length;
       const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
@@ -156,7 +168,7 @@ export function distServer(distDir, { maxMemory = MAX_MEMORY } = {}) {
     let body = entry.body;
     const accepts = String(request.headers['accept-encoding'] ?? '');
     if (COMPRESSIBLE.test(type) && body.length > 1024) {
-      const encoding = /\bbr\b/.test(accepts) ? 'br' : /\bgzip\b/.test(accepts) ? 'gzip' : null;
+      const encoding = ['br', 'gzip'].find((name) => accepted(accepts, name)) ?? null;
       if (encoding) {
         entry[encoding] ??= encoding === 'br'
           ? brotliCompressSync(body, { params: { [constants.BROTLI_PARAM_QUALITY]: 5, [constants.BROTLI_PARAM_SIZE_HINT]: body.length } })
