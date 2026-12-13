@@ -66,20 +66,40 @@ const PROTECTION = {
   'Content-Security-Policy': "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'",
 };
 
-export function distServer(distDir) {
+// Room for every file of today's build (39 MB) and its compressed copies.
+const MAX_MEMORY = 64 * 2 ** 20;
+
+export function distServer(distDir, { maxMemory = MAX_MEMORY } = {}) {
   const fileFor = (urlPath) => path.join(distDir, ...urlPath.split('/').filter(Boolean));
   const isFile = (urlPath) => {
     const file = fileFor(urlPath);
     if (file !== distDir && !file.startsWith(distDir + path.sep)) return false; // no climbing out of dist
     try { return statSync(file).isFile(); } catch { return false; }
   };
-  const cache = new Map(); // file → { body, etag, gzip?, br? } (dist does not change while the server runs)
-  const load = async (file) => {
-    if (!cache.has(file)) {
-      const body = await readFile(fileFor(file));
-      cache.set(file, { body, etag: `"${createHash('sha1').update(body).digest('hex')}"` });
+  // The file on disk → { body, etag, gzip?, br? }, least recently asked for first (dist does not change while the
+  // server runs). Keyed by the file, not the address: /assets//x.webp and /assets/x.webp are the same one.
+  const cache = new Map();
+  const sizeOf = ({ body, gzip, br }) => body.length + (gzip?.length ?? 0) + (br?.length ?? 0);
+  const keep = (file, entry) => {
+    cache.delete(file);
+    cache.set(file, entry);
+    let total = [...cache.values()].reduce((sum, kept) => sum + sizeOf(kept), 0);
+    for (const [oldest, kept] of cache) {
+      if (total <= maxMemory) break;
+      cache.delete(oldest);
+      total -= sizeOf(kept);
     }
-    return cache.get(file);
+  };
+  const load = async (urlPath) => {
+    const file = fileFor(urlPath);
+    let entry = cache.get(file);
+    if (!entry) {
+      const body = await readFile(file);
+      // Another request may have read it meanwhile.
+      entry = cache.get(file) ?? { body, etag: `"${createHash('sha1').update(body).digest('hex')}"` };
+    }
+    keep(file, entry);
+    return entry;
   };
 
   const answer = async (request, response) => {
@@ -141,6 +161,7 @@ export function distServer(distDir) {
         entry[encoding] ??= encoding === 'br'
           ? brotliCompressSync(body, { params: { [constants.BROTLI_PARAM_QUALITY]: 5, [constants.BROTLI_PARAM_SIZE_HINT]: body.length } })
           : gzipSync(body, { level: 6 });
+        keep(fileFor(file), entry);
         body = entry[encoding];
         headers['Content-Encoding'] = encoding;
       }
