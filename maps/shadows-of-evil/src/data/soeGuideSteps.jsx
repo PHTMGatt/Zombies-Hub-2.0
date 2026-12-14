@@ -11,7 +11,7 @@ const soeGuideSteps = [
     id: 'rituals',
     title: 'Four district rituals',
     goal: 'Break the truck crate as the Beast and collect the Summoning Key as a human. Take each district item to its altar. Keep four Gateworms.',
-    links: [{ to: DETAILS, section: 'step-1', label: 'Ritual items & train symbols' }],
+    links: [{ to: DETAILS, section: 'step-1', label: 'Where to see the train symbols' }],
   },
   {
     id: 'sword',
