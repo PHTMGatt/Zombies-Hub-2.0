@@ -28,6 +28,8 @@
 .mob-bridge-returns > span { color: #e5d2c8; font-weight: 650; }
 .mob-bridge-returns a { display: grid; align-content: center; min-height: 44px; color: #ffe3cc; text-underline-offset: .18em; }
 .mob-bridge-returns small { color: #eeab95; font-size: .8rem; }
+/* The third column sits on the brightest part of the picture on phones: keep its words readable there. */
+.mob-bridge-returns :is(a, small) { text-shadow: 0 1px 2px #140a0a, 0 0 .6rem #140a0a; }
 @media (max-width: 570px) {
   .mob-bridge-returns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .1rem .4rem; }
   .mob-bridge-returns > span { grid-column: 1 / -1; }

@@ -21,7 +21,7 @@
 .mob-nav__rail { display: flex; gap: clamp(.35rem,1.6vw,1.5rem); overflow: auto hidden; scrollbar-width: none; }
 .mob-nav__rail::-webkit-scrollbar { display: none; }
 .mob-nav__rail a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 .2rem; border-bottom: 2px solid transparent; color: #d8c3bf; font: 650 .91rem/1.2 'Segoe UI',sans-serif; text-decoration: none; }
-.mob-nav__rail a:hover, .mob-nav__rail a[aria-current="page"] { color: #fff3e9; border-color: #fa5845; }
+.mob-nav__rail a:hover, .mob-nav__rail a[aria-current] { color: #fff3e9; border-color: #fa5845; }
 .mob-nav__rail a:focus-visible { outline-offset: -3px; }
 @media (max-width: 740px) {
   .mob-header { display: block; padding-top: .5rem; padding-bottom: 0; }

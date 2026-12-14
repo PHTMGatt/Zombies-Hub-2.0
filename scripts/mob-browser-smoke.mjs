@@ -96,6 +96,15 @@ try {
       results.push({ width, route: guide.route, passed: true });
     }
 
+    // Codes, Final step and Step details are pages of the main quest: its tab stays lit, so no page lacks one.
+    for (const sub of ['codes', 'final-step', 'step-details']) {
+      await page.goto(`${base}/maps/mob-of-the-dead/${sub}`, { waitUntil: 'domcontentloaded' });
+      const lit = page.locator('.mob-nav__rail a[aria-current]');
+      await lit.waitFor();
+      assert.deepEqual(await lit.allTextContents(), ['Main guide'], `/${sub} lights the Main guide tab`);
+      assert.equal(await lit.getAttribute('aria-current'), 'true', `/${sub} is not announced as the Main guide page itself`);
+    }
+
     errors.length = 0;
     await page.goto(`${base}/maps/mob-of-the-dead`, { waitUntil: 'networkidle' });
     const nav = page.getByRole('navigation', { name: 'Mob of the Dead guide navigation' });

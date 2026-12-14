@@ -66,7 +66,7 @@
   font-variant-numeric: tabular-nums; cursor: pointer;
 }
 .mob-code + .mob-code { border-inline-start: 1px solid #47606a; }
-.mob-code input { width: 1rem; height: 1rem; margin: 0; accent-color: #98d6ed; }
+.mob-code input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: #98d6ed; }
 .mob-code:has(:checked) { color: #a9c6cf; background: #25383e; }
 .mob-code:focus-within { outline: 2px solid var(--mob-rust); outline-offset: -2px; }
 .mob-code-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
@@ -78,7 +78,7 @@
 .mob-flight-check legend { padding: 0 4rem .35rem 0; color: var(--mob-ink); font-weight: 700; }
 .mob-flight-check__count { position: absolute; top: -1.65rem; right: 0; color: #ffb39a; font: 700 .85rem/1.5 var(--mob-mono); }
 .mob-flight-check label { display: flex; align-items: baseline; gap: .75rem; min-height: 44px; padding: .6rem .15rem; border-top: 1px solid #66433c; cursor: pointer; }
-.mob-flight-check input { flex: none; width: 1rem; height: 1rem; accent-color: #cc6c54; }
+.mob-flight-check input { flex: none; width: 1.25rem; height: 1.25rem; accent-color: #cc6c54; }
 .mob-flight-check input:focus-visible { outline: 2px solid #a7d9ed; outline-offset: 3px; }
 .mob-part-location { margin-left: .45rem; color: #ffb89e; font-size: .9rem; }
 .mob-part-task { display: block; color: var(--mob-muted); }

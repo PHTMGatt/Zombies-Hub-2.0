@@ -62,6 +62,7 @@
 }
 .mob-module .mob-step-details .step-details__warn strong { color: var(--mob-rust); }
 .mob-module .mob-step-details h2, .mob-module .mob-step-details h3 { font-family: var(--mob-serif); }
+.mob-module .mob-step-details li::marker { color: var(--mob-rust); }
 @media (max-width: 700px) {
   .mob-module .zoom-image__open .zoom-image__hint {
     right: .2rem;
