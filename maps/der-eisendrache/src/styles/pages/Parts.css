@@ -1,4 +1,5 @@
 .de-parts-page {
+  color-scheme: dark; /* same as Quest and Bows: unticked boxes are dark, not bright white */
   width: min(1080px, calc(100% - 1.5rem));
   margin: 0 auto;
   padding: 1rem 0 2rem;

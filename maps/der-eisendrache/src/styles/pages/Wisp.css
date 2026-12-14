@@ -1,4 +1,5 @@
 .de-wisp-page {
+  color-scheme: dark; /* same as Quest and Bows: the small hunt picker matches the styled one beside it */
   width: min(100%, 1140px);
   margin: 0 auto;
   color: var(--de-text);
