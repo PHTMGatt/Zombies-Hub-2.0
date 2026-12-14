@@ -7,6 +7,7 @@ import { isDedicatedMapPath } from '../data/dedicatedGuides';
 import { isRetiredGame } from '../data/mapVariant';
 import { routeDescription, routeTitle } from './routeMetadata';
 import { rememberGuide } from './lastGuide';
+import { plainGuideAddress } from './guideAddress';
 import RouteBoundary from '../../../../shared/ui/RouteBoundary';
 import AchievementToast from '../../../../shared/achievements/AchievementToast';
 import { backfillLegacyMainAchievements } from '../../../../shared/achievements/achievements';
@@ -64,12 +65,20 @@ function RetiredEdition() {
   return <Navigate replace to={{ pathname, search: params.toString(), hash }} />;
 }
 
+// Every guide renders under its plain address only, so nothing below has to decode or fold one.
+function PlainAddress({ to }) {
+  const { search, state } = useLocation();
+  return <Navigate replace state={state} to={{ ...to, search }} />;
+}
+
 function RootLayout() {
   const { pathname, hash, search, state, key } = useLocation();
   const navigate = useNavigate();
-  const isDedicatedMapRoute = isDedicatedMapPath(pathname);
+  const plainAddress = plainGuideAddress({ pathname, hash });
+  const isDedicatedMapRoute = isDedicatedMapPath(plainAddress?.pathname ?? pathname);
   const retiredEdition = /^\/(maps|info|easter-eggs|side-easter-eggs)\//.test(pathname)
     && isRetiredGame(new URLSearchParams(search).get('game'));
+  const movingOn = Boolean(plainAddress) || retiredEdition;
   const mainRef = useRef(null);
   const cardVisits = useRef(new Map());
   const navigationType = useNavigationType();
@@ -101,10 +110,10 @@ function RootLayout() {
   useLayoutEffect(() => {
     const params = new URLSearchParams(search);
     const legacyRef = pathname.startsWith('/maps/') ? params.get('ref') : null;
-    if (!legacyRef || retiredEdition) return;
+    if (!legacyRef || movingOn) return;
     params.delete('ref');
     navigate({ pathname, search: params.toString(), hash: encodeURIComponent(legacyRef) }, { replace: true });
-  }, [pathname, search, navigate, retiredEdition]);
+  }, [pathname, search, navigate, movingOn]);
 
   useLayoutEffect(() => {
     // A local picker shares its fragment with external deep links. Only the in-page interaction
@@ -179,8 +188,8 @@ function RootLayout() {
         <div className={isDedicatedMapRoute ? 'map-route-host' : 'hub-content'}>
           <RouteBoundary key={pathname}>
             <Suspense fallback={<RouteLoading onShow={setRouteLoading} />}>
-              {retiredEdition ? <RetiredEdition /> : <Outlet />}
-              {isDedicatedMapRoute && !retiredEdition && <GuideVisit />}
+              {plainAddress ? <PlainAddress to={plainAddress} /> : retiredEdition ? <RetiredEdition /> : <Outlet />}
+              {isDedicatedMapRoute && !movingOn && <GuideVisit />}
             </Suspense>
           </RouteBoundary>
         </div>
