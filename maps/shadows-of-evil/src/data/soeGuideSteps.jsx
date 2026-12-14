@@ -1,52 +1,47 @@
 /*
- * Shadows of Evil, main guide. Each step is { id, title, goal, links }: one short line, and links to pages that hold one thing
- * each (components/ThingPages.jsx, shown on the guide at #section). Facts come only from soeGuide.js (test-guarded). The written
- * notes for every step stay on Step details, linked from the footer.
+ * Shadows of Evil, main guide, for people who know the map (Bryen, 2026-12-14): one or two short lines per step and, where it
+ * helps, one line per district. Nothing to open and nothing to come back from. `list` is [place, what]. Facts come only from
+ * soeGuide.js (test-guarded). Photos, symbols and clips live on Symbols & sword; the written notes on Step details.
  */
-const BASE = '/maps/shadows-of-evil';
-
 const soeGuideSteps = [
   {
     id: 'rituals',
     title: 'Four district rituals',
-    goal: 'Break the truck crate as the Beast and collect the Summoning Key as a human. Take each district item to its altar. Keep four Gateworms.',
-    links: [{ to: BASE, section: 'find-symbols', label: 'Find your three symbols' }],
+    goal: 'Get the Summoning Key from the truck crate. Take each item to its altar and keep the Gateworms.',
+    list: [['Junction', 'Lawyer’s Pen to Nero’s room'], ['Canals', 'Partner’s Badge to the Ruby Rabbit'], ['Waterfront', 'Championship Belt to the Boxing Gym'], ['Footlight', 'Producer’s Toupee to the Black Lace']],
   },
   {
     id: 'sword',
     title: 'Apothicon Sword',
-    goal: 'In the Rift by the Mystery Box, shock your three train symbols in Beast Mode, then charge the egg at all four statues.',
-    links: [{ to: BASE, section: 'egg', label: 'Charge the egg' }],
+    goal: 'Shock your three symbols in the Rift. Charge the egg at all four statues and trade it for the sword.',
   },
   {
     id: 'pap',
     title: 'Open Pack-a-Punch',
-    goal: 'Sword not needed here. Place four Gateworms on the Sacred Place pedestals and the Summoning Key on the table. Survive to open Pack-a-Punch.',
-    links: [],
+    goal: 'Gateworms on the four pedestals, Summoning Key on the table. Survive about 30 seconds.',
   },
   {
     id: 'upgrade',
     title: 'Upgrade the sword',
-    goal: 'Get your Arch-Ovum from your Keeper. Each player can finish one red-circle challenge per round and needs all four.',
-    links: [],
+    goal: 'Get the Arch-Ovum from your Keeper. Clear one red circle a round, then go back to your Keeper.',
+    list: [['Junction', 'Easy Street entrance'], ['Canals', 'Ruby Rabbit entrance, by the workbench'], ['Waterfront', 'Front of the Boxing Gym'], ['Footlight', 'Front of the Black Lace']],
   },
   {
     id: 'flag',
     title: 'The flag',
-    goal: 'Use Nero’s book. Defend the Rift flag at two lightning spots until each chimes. Deliver it to the district altar. Do one district per round.',
-    links: [],
+    goal: 'Use Nero’s book and grab the flag in the Rift. Defend it at two spots, then take it to the altar. One district a round.',
+    list: [['Canals', 'Bridge entrance, then the Civil Protector panel'], ['Waterfront', 'Mystery Box, then upstairs by the Beast pedestal'], ['Footlight', 'GobbleGum machine, then out in the street'], ['Junction', 'Stamin-Up, then the Easy Street entrance']],
   },
   {
     id: 'shadowman',
     title: 'Defeat the Shadowman',
-    goal: 'Activate the Keepers, shoot the Shadowman over the ritual table and use it to trap him. Solo, duo and trio runs finish here.',
-    links: [{ to: BASE, section: 'fight', label: 'Fight tips' }],
+    goal: 'Activate the Keepers, shoot him, trap him at the table. Put the Death Machine away first. Fewer than four players? You’re done.',
   },
   {
     id: 'finale',
     title: 'Four-player train finale',
-    goal: 'Call the tram as a human, then shock the third station box as a Beast. The Junction player shocks all three Keepers after the worm vanishes.',
-    links: [{ to: BASE, section: 'posts', label: 'Pick your post' }, { to: BASE, section: 'trouble', label: 'If it goes wrong' }],
+    goal: 'One player per post.',
+    list: [['Canals', 'Call the tram as a human, then shock the box'], ['Waterfront', 'Keep the box shocked'], ['Footlight', 'Keep the box shocked'], ['Junction', 'Worm gone? Shock all three Keepers']],
   },
 ];
 

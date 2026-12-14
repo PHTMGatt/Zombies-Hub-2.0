@@ -5,32 +5,27 @@
 .soe-stage__scenes img[data-at="past"] { opacity: 0; translate: -9% 0; }
 .soe-stage__scenes img[data-at="ahead"] { opacity: 0; translate: 9% 0; }
 .soe-stage::before { content: ''; position: absolute; inset: 0 0 calc(var(--line) - 22px); z-index: -1; background: linear-gradient(90deg, #09080ce8, #09080cc4 30%, #09080c57 52%, transparent 70%), linear-gradient(transparent 66%, #09080c); }
-.soe-stage:is([data-step="rituals"],[data-step="sword"],[data-step="upgrade"])::before { background: linear-gradient(90deg, #09080ceb, #09080cc9 34%, #09080c8c 60%, #09080c66), linear-gradient(transparent 66%, #09080c); }
+.soe-stage[data-step="sword"]::before { background: linear-gradient(90deg, #09080ceb, #09080cc9 34%, #09080c8c 60%, #09080c66), linear-gradient(transparent 66%, #09080c); }
 
 .soe-stage__step { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.08fr); align-items: center; gap: 2rem clamp(2rem,5vw,5rem); padding: clamp(1.4rem,4vh,3.2rem) var(--edge) 1rem; animation: soe-arrive .55s .08s both; scroll-margin-top: 20rem; }
 @keyframes soe-arrive { from { opacity: 0; translate: 2.2rem 0; } }
 .soe-stage__count { margin: 0; color: var(--soe-gold); font-size: 1.05rem; }
 .soe-stage h2 { margin: .35rem 0 0; color: #fff3dc; font: normal clamp(2.7rem,5vw,5.2rem)/1 var(--soe-serif); letter-spacing: -.05em; text-wrap: balance; text-shadow: 0 2px 24px #000c; }
 .soe-stage .soe-step-goal { max-width: 34rem; margin: 1.1rem 0 0; color: #f7eadf; font-size: clamp(1.1rem,1.35vw,1.35rem); line-height: 1.5; text-shadow: 0 1px 10px #000; }
-.soe-stage .soe-counts { display: flex; gap: 2.2rem; margin: 1.3rem 0 0; color: #e8dbd3; font-size: 1.05rem; }
-.soe-stage .soe-counts strong { color: var(--soe-gold); font: normal 2rem/1 var(--soe-serif); }
-.soe-stage .soe-step-links { display: flex; flex-wrap: wrap; gap: .2rem 1.6rem; margin: 1.1rem 0 0; }
-.soe-stage .soe-step-links a { font-size: 1.05rem; }
-.soe-stage .soe-to-sword { margin-top: .9rem; }
+/* One line per district. */
+.soe-places { display: grid; gap: .75rem; max-width: 36rem; margin: 1.8rem 0 0; }
+.soe-places > div { display: grid; grid-template-columns: 8.2rem 1fr; align-items: baseline; }
+.soe-places dt { color: var(--soe-gold); font: normal 1.35rem/1.2 var(--soe-serif); }
+.soe-places dd { margin: 0; color: #f7eadf; font-size: clamp(1.05rem,1.25vw,1.2rem); line-height: 1.4; text-shadow: 0 1px 10px #000; }
 .soe-stage .soe-guide-end { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.8rem; margin-top: .2rem; padding: 0; border: 0; }
 
-/* Step 1: pick a district, see the real spot. */
+/* Symbols & sword: pick a place, see that one. */
 .soe-stage .soe-district { margin: 0; padding: 0; border: 0; background: none; }
 .soe-stage .soe-district-picker { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; }
 .soe-stage .soe-district-picker button { min-height: 54px; padding: .3rem; border: 0; border-bottom: 3px solid #6b4c43; border-radius: 0; background: #120e13e0; color: #eadbd0; font: normal 1.2rem/1 var(--soe-serif); cursor: pointer; }
 .soe-stage .soe-district-picker button[aria-pressed="true"] { border-color: #ffc36b; background: #3d262b; color: #fff; }
-.soe-stage .soe-district-scene { display: block; margin: 0; }
-.soe-stage .soe-district-scene .zoom-image__open { border: 0; }
-.soe-stage .soe-district-scene img { display: block; width: 100%; height: auto; max-height: 46svh; object-fit: cover; }
-.soe-stage .soe-district-note { padding: 1rem 1.2rem 1.1rem; background: #120e13eb; }
-.soe-stage .soe-district-note h3 { margin: 0; color: #fff0d9; font: normal 1.5rem/1.1 var(--soe-serif); }
-.soe-stage .soe-district-note p { margin: .4rem 0 0; color: #ece0d9; line-height: 1.45; }
-.soe-stage .soe-altar { padding: 0; border: 0; }
+.soe-stage .soe-choose .zoom-image__open { border: 0; }
+.soe-stage .soe-choose img { display: block; width: 100%; height: auto; max-height: 46svh; object-fit: cover; }
 
 /* Step 2: the wall itself. */
 .soe-stage[data-step="sword"]:not([data-thing]) .soe-stage__step { display: block; align-self: center; }
@@ -40,20 +35,10 @@
 .soe-stage .soe-symbols__list { max-width: 34rem; }
 .soe-stage .soe-wall { width: min(100%, 74svh); }
 
-/* One page per thing: the words on the left, the one thing on the right. */
+/* A Symbols & sword part: the words on the left, the one thing on the right. */
 .soe-stage[data-thing]::before { background: #09080cd9; }
 .soe-stage[data-thing="pick-symbols"] .soe-stage__step { display: block; align-self: center; }
 
-/* Step 5: the tracker says the one spot to go to now. */
-.soe-stage .soe-flag-run { max-width: 30rem; margin: 1.4rem 0 0; }
-.soe-stage .soe-flag-run legend { display: none; }
-.soe-stage .soe-flag-run label { gap: .9rem; margin: 0; font-size: 1.1rem; }
-.soe-stage .soe-flag-run select { min-height: 50px; padding-inline: 1rem; border-radius: 0; font-size: 1.1rem; }
-.soe-stage .soe-flag-run__cue { gap: .3rem; padding: 1.1rem 0; }
-.soe-stage .soe-flag-run__cue strong { font-size: 1.05rem; font-weight: 500; }
-.soe-stage .soe-flag-run__cue > span { font: normal 1.7rem/1.25 var(--soe-serif); }
-.soe-stage .soe-flag-run__cue small { font-size: 1rem; }
-.soe-stage .soe-flag-run button.soe-flag-run__advance { min-height: 50px; padding-inline: 1.4rem; font-size: 1.05rem; }
 .soe-stage__back { padding: 0 1.5rem 0 1.2rem; background: #ffc36b; }
 .soe-stage__go .soe-stage__back { color: #17100c; font-weight: 700; }
 .soe-stage__go .soe-stage__back:hover { background: #ffdba3; }
@@ -111,6 +96,8 @@
   .soe-stage .soe-symbols { grid-template-columns: minmax(0,1fr); gap: 1.4rem; }
   .soe-stage h2 { font-size: clamp(2.5rem,11.5vw,3.6rem); }
   .soe-stage__side { margin-inline: calc(-1 * var(--edge)); }
+  .soe-places > div { grid-template-columns: 6.6rem 1fr; }
+  .soe-places dt { font-size: 1.15rem; }
   .soe-stage[data-thing] .soe-stage__step { padding-top: 1.6rem; }
   .soe-stage[data-thing] h2 { font-size: 2.3rem; }
   .soe-thing .soe-switch { width: auto; margin-inline: var(--edge); }
