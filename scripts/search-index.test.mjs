@@ -52,7 +52,7 @@ test('player-language queries land on the right reference first', () => {
     ['mob trip 2 fuel', 'mob-of-the-dead', 'Fuel for trip two'],
     ['mob plane parts', 'mob-of-the-dead', 'Plane parts'],
     ['DE wisps', 'der-eisendrache', 'Wisps'],
-    ['soe train symbols', 'shadows-of-evil', 'Train symbol notepad'],
+    ['soe train symbols', 'shadows-of-evil', 'Symbol picker and sword'],
     ['soe speedrun', 'shadows-of-evil', 'Shadows of Evil Speed Run'],
     ['origins speedrun', 'origins', 'Speedrun route'],
     ['gk trophies', 'gorod-krovi', 'Six trophies'],
@@ -113,7 +113,7 @@ test('a mid-run lookup lands on the corresponding tool or room reference in all 
   const targets = [
     ['origins piano chords', '/maps/origins/lightning-staff?from=upgrade-staffs#puzzle'],
     ['mob plane parts', '/maps/mob-of-the-dead/plane?from=plane#plane'],
-    ['soe train symbols', '/maps/shadows-of-evil#sword'],
+    ['soe train symbols', '/maps/shadows-of-evil/sword'],
     ['soe gateworms', '/maps/shadows-of-evil#rituals'],
     ['DE safe code', '/maps/der-eisendrache#past-lab-1'],
     ['DE open safe', '/maps/der-eisendrache#death-ray-safe'],

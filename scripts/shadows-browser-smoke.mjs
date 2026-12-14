@@ -48,47 +48,54 @@ try {
     await page.reload({ waitUntil: 'networkidle' });
     assert.equal(await page.locator('li.soe-step').count(), 7, 'Shadows guide should list 7 steps');
 
-    // The playbill shows one act of the quest at a time, and every step belongs to an act.
-    const actSteps = [['rituals'], ['sword', 'pap', 'upgrade'], ['flag', 'shadowman'], ['finale']];
-    const actLinks = page.getByRole('navigation', { name: 'Quest acts' }).getByRole('link');
-    const stepsOnStage = () => page.locator('li.soe-step:visible').evaluateAll(steps => steps.map(step => step.id));
-    assert.equal(await actLinks.count(), actSteps.length);
-    assert.deepEqual(await stepsOnStage(), actSteps[0], 'a plain visit opens the first act');
-    for (const [index, steps] of actSteps.entries()) {
-      await actLinks.nth(index).click();
-      await page.waitForURL(url => url.hash === '#' + steps[0]);
-      // The address changes a moment before the new act is drawn.
-      await actLinks.nth(index).and(page.locator('[aria-current="step"]')).waitFor();
-      assert.deepEqual(await stepsOnStage(), steps);
-      await page.waitForFunction(id => {
-        const { top } = document.getElementById(id).getBoundingClientRect();
-        return top >= 0 && top < innerHeight / 2;
-      }, steps[0]);
-      const tab = await actLinks.nth(index).boundingBox();
-      assert(tab.height >= 44 && tab.y >= 0 && tab.y + tab.height <= height, 'the acts stay on screen at the step');
-      const next = page.getByRole('link', { name: /^Next act/ });
-      assert.equal(await next.count(), index < actSteps.length - 1 ? 1 : 0);
-      if (await next.count()) assert.equal(await next.getAttribute('href'), `${route}#${actSteps[index + 1][0]}`);
-      await assertNoHorizontalOverflow(page, `${route}#${steps[0]}`);
-    }
-    // Links straight to a step or a lookup open its act, and Back returns to the act before it.
-    for (const [hash, steps] of [
-      ['upgrade', actSteps[1]], ['shadowman', actSteps[2]], ['%73word', actSteps[1]], ['district-flags', actSteps[2]], ['districts', actSteps[0]],
-    ]) {
+    // One straight list: every step is on screen, and a link straight to a step lands on it.
+    const order = ['rituals', 'sword', 'pap', 'upgrade', 'flag', 'shadowman', 'finale'];
+    assert.deepEqual(await page.locator('li.soe-step:visible').evaluateAll(steps => steps.map(step => step.id)), order);
+    assert.equal(await page.getByRole('link', { name: /^Next act/ }).count(), 0);
+    for (const hash of ['upgrade', 'shadowman', '%73word', 'district-flags', 'districts']) {
       await page.goto(`${base}${route}#${hash}`, { waitUntil: 'networkidle' });
-      assert.deepEqual(await stepsOnStage(), steps, '#' + hash);
       await page.waitForFunction(id => {
         const { top } = document.getElementById(id).getBoundingClientRect();
         const atPageEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
         return top >= 0 && (top < innerHeight / 2 || (atPageEnd && top < innerHeight));
       }, decodeURIComponent(hash));
     }
-    await page.goBack();
-    await actLinks.nth(2).and(page.locator('[aria-current="step"]')).waitFor();
-    assert.deepEqual(await stepsOnStage(), actSteps[2], 'Back returns to the previous act');
-    await page.emulateMedia({ media: 'print' });
-    assert.deepEqual(await stepsOnStage(), actSteps.flat(), 'printing gives the whole quest, not one act');
-    await page.emulateMedia({ media: null });
+
+    // Symbols & sword: pick from pictures, see them on the wall, and keep them after a reload.
+    await page.goto(`${base}${route}/sword`, { waitUntil: 'networkidle' });
+    const tabs = page.locator('.soe-tabs a');
+    assert.deepEqual(await tabs.allTextContents(), ['Main guide', 'Symbols & sword', 'Speed Run']);
+    for (const tab of await tabs.all()) {
+      const box = await tab.boundingBox();
+      assert(box.height >= 44 && box.x >= 0 && box.x + box.width <= width, 'all three tabs fit the screen');
+    }
+    const wall = page.locator('.soe-wall');
+    const slot = name => page.locator('.soe-symbols__slots').getByRole('button', { name: new RegExp('^' + name) });
+    const choices = page.locator('.soe-symbols__list').getByRole('button');
+    assert.equal(await page.locator('main input[type="text"]').count(), 0, 'no symbol is typed');
+    for (const [index, name] of ['Canals', 'Footlight', 'Waterfront'].entries()) {
+      await slot(name).click();
+      assert.equal(await choices.count(), 9);
+      assert.equal(await page.locator('.soe-symbols__list button:disabled').count(), index, 'a symbol is used once');
+      await choices.nth(index * 4).click();
+      assert.equal(await wall.locator('[data-lit]').count(), index + 1);
+      assert.equal(await wall.getAttribute('data-open'), index === 2 ? 'fall' : null, 'the wall opens on the third symbol');
+    }
+    await page.reload({ waitUntil: 'networkidle' });
+    assert.equal(await wall.locator('[data-lit]').count(), 3, 'the symbols survive a reload');
+    assert.equal(await wall.getAttribute('data-open'), 'still');
+    await assertNoHorizontalOverflow(page, `${route}/sword`);
+
+    // A skip plays on the page at its own second, and nothing is asked of YouTube before that.
+    await page.route(/youtube-nocookie\.com/, request => request.fulfill({ contentType: 'text/html', body: '<p>video</p>' }));
+    assert.equal(await page.locator('.soe-player').count(), 0);
+    await page.getByRole('link', { name: 'Watch the Footlight skip at 4:45' }).click();
+    assert.match(await page.locator('.soe-player iframe').getAttribute('src'), /_KblXMlhddU\?start=285&/);
+    await page.getByRole('button', { name: 'Ride the train' }).click();
+    assert.equal(await page.locator('.soe-player').count(), 0, 'changing the route closes the video');
+    await page.getByRole('button', { name: 'New game, clear them' }).click();
+    assert.equal(await wall.locator('[data-lit]').count(), 0);
+    assert.equal(await wall.getAttribute('data-open'), null);
 
     // Each photo sits at the step that needs it: ritual items in step 1, red circles in step 4.
     const loaded = image => image.evaluate(async element => { element.loading = 'eager'; await element.decode(); return element.naturalWidth > 0; });
@@ -130,13 +137,11 @@ try {
     }
     const ritualsDetails = await stepDetails(page, base, route, 'rituals');
     assert.match(await page.locator('body').innerText(), /full ending require four players/i);
-    // Step 1: the train rides that give the sword symbols, and a notepad for them that persists.
+    // Step 1: the train rides that give the sword symbols, and the way to the symbol picker.
     let text = await ritualsDetails.innerText();
     assert.match(text, /Waterfront\s*→\s*Footlight/i);
     assert.match(text, /Footlight\s*→\s*Canals/i);
-    await ritualsDetails.getByLabel('Symbol 1').fill('eye');
-    await page.reload({ waitUntil: 'networkidle' });
-    assert.equal(await (await stepDetails(page, base, route, 'rituals')).getByLabel('Symbol 1').inputValue(), 'eye', 'train symbol note survives a reload');
+    assert.equal(await ritualsDetails.getByRole('link', { name: /Pick your three symbols/ }).getAttribute('href'), `${route}/sword`);
 
     // Step 4: pick your character, get your Keeper room.
     const upgrade = await stepDetails(page, base, route, 'upgrade');
@@ -162,14 +167,14 @@ try {
       localStorage.setItem('zh-soe-train-symbols', JSON.stringify(['stale', '', '']));
       localStorage.setItem('zh-soe-character', JSON.stringify('floyd'));
     });
-    await page.goto(`${base}${route}/step-details`, { waitUntil: 'networkidle' });
-    const blockedRituals = await stepDetails(page, base, route, 'rituals');
-    assert.equal(await blockedRituals.getByLabel('Symbol 1').inputValue(), 'stale', 'stored note loads before storage becomes read-only');
+    await page.goto(`${base}${route}/sword`, { waitUntil: 'networkidle' });
+    assert.equal(await wall.locator('[data-lit]').count(), 0, 'an old typed note is not a symbol');
     await page.evaluate(() => {
       Storage.prototype.setItem = () => { throw new DOMException('Storage blocked', 'SecurityError'); };
     });
-    await blockedRituals.getByLabel('Symbol 1').fill('eye');
-    assert.equal(await blockedRituals.getByLabel('Symbol 1').inputValue(), 'eye', 'blocked storage keeps the latest note for this session');
+    await slot('Canals').click();
+    await choices.nth(3).click();
+    assert.equal(await wall.locator('[data-lit]').count(), 1, 'blocked storage keeps the pick for this session');
 
     const blockedUpgrade = await stepDetails(page, base, route, 'upgrade');
     await blockedUpgrade.getByRole('button', { name: 'Jackie Vincent' }).click();

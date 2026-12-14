@@ -6,7 +6,6 @@
 import React from 'react';
 import ArchOvumCircles from '../components/ArchOvumCircles';
 import FlagDefense from '../components/FlagDefense';
-import { Link } from 'react-router-dom';
 import soeGuide from './soeGuide';
 
 /*
@@ -40,9 +39,9 @@ const FLAG = 'Complete the Flag Step';
 const SHADOWMAN = 'Defeat the Shadowman';
 const FINALE = 'Four-Player Final Train Sequence';
 
-// The symbols are picked from pictures on their own tab, never typed.
-const trainNote = () => React.createElement('p', null,
-  React.createElement(Link, { to: '/maps/shadows-of-evil/sword', className: 'soe-to-sword' }, 'Pick your three symbols →'));
+// The symbols are picked from pictures on their own tab, never typed. A plain link: this file also loads without a router.
+const symbolPicker = { type: 'custom', key: 'symbols', render: () => React.createElement('p', null,
+  React.createElement('a', { href: '/maps/shadows-of-evil/sword' }, 'Pick your three symbols from pictures →')) };
 
 // From the Arch-Ovum note: "Nero: Nero’s room. Jackie Vincent: Ruby Rabbit. Floyd: Boxing Gym. Jessica: Black Lace."
 const keeperPicker = () => React.createElement(ArchOvumCircles, {
@@ -65,7 +64,7 @@ const soeGuideSteps = [
     goal: 'In Beast Mode, open each ritual room and item, finish the ritual, take its Gateworm. Note the train symbols on the way.',
     refs: [
       { type: 'sequence', label: 'Train rides for the symbols', items: ['Waterfront → Footlight (symbols 1–2)', 'Footlight → Canals (symbol 3)'] },
-      { type: 'custom', key: 'train-note', render: trainNote },
+      symbolPicker,
       // added 2026-12-07
       { type: 'facts', label: 'Where to look from the tram', items: [
         { k: 'Waterfront → Footlight', v: 'Look out the side opposite the Bootlegger wall-buy. Two symbols' },
@@ -111,7 +110,7 @@ const soeGuideSteps = [
     title: 'Apothicon Sword',
     goal: 'In the Rift by the Mystery Box, shock your three train symbols in Beast Mode, then charge the egg at all four statues.',
     refs: [
-      { type: 'custom', key: 'train-note', render: trainNote },
+      symbolPicker,
       { type: 'facts', label: 'Numbers', items: [
         { k: 'Symbol wall', v: '9 symbols by the Rift doorway (by the Mystery Box)' },
         { k: 'Egg souls', v: '12 at each statue, every player’s own egg' },

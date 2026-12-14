@@ -18,7 +18,7 @@ export default function Tabs() {
       <nav className="soe-tabs" aria-label="Shadows of Evil guide navigation">
         <Link to={tabLink(BASE)} aria-current={soeTabCurrent('main', pathname, search)}>Main guide</Link>
         <Link to={tabLink(BASE + '/sword')} aria-current={soeTabCurrent('sword', pathname, search)}>Symbols &amp; sword</Link>
-        <Link to={speedLink} aria-current={soeTabCurrent('speed', pathname, search)}>Speed run</Link>
+        <Link to={speedLink} aria-current={soeTabCurrent('speed', pathname, search)}>Speed Run</Link>
       </nav>
     </div>
   );

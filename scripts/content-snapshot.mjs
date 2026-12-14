@@ -106,17 +106,11 @@ export async function captureSegments(page, route) {
   } else {
     await visitTabs();
   }
-  // Shadows shows one act of the quest at a time.
+  // Shadows step 1 shows one district's ritual item at a time.
   if (route === '/maps/shadows-of-evil') {
-    for (const act of await page.getByRole('navigation', { name: 'Quest acts' }).getByRole('link').all()) {
-      await act.click();
-      await act.and(page.locator('[aria-current="step"]')).waitFor();
+    for (const district of await page.getByRole('group', { name: 'Choose a district' }).getByRole('button').all()) {
+      await district.click();
       await collect();
-      // Act I shows one district's ritual item at a time.
-      for (const district of await page.getByRole('group', { name: 'Choose a district' }).getByRole('button').all()) {
-        await district.click();
-        await collect();
-      }
     }
   }
   // Der's quest and bow guides show one stage at a time.

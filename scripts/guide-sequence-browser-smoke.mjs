@@ -119,16 +119,6 @@ try {
         assert.equal(await reelButtons.first().getAttribute('aria-pressed'), 'true');
         await page.reload();
         assert.equal(await reelButtons.first().getAttribute('aria-pressed'), 'true');
-      } else if (guide === 'shadows-of-evil') {
-        // The playbill shows one act of the quest at a time. Read every act in order.
-        const acts = page.getByRole('navigation', { name: 'Quest acts', exact: true }).getByRole('link');
-        assert.equal(await acts.count(), 4);
-        for (const act of await acts.all()) {
-          await act.click();
-          await act.and(page.locator('[aria-current="step"]')).waitFor();
-          rendered.push(...await readSteps());
-          guideText += ` ${await readText()}`;
-        }
       } else if (await picks.count()) {
         for (let index = 0; index < await picks.count(); index += 1) {
           await picks.nth(index).click();
