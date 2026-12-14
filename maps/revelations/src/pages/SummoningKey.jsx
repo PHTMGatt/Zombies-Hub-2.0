@@ -1,82 +1,60 @@
 import React, { useRef, useState } from 'react';
+import { huntFrame } from '../data/fieldPhotos';
 import GuideVideoPlayer from '../components/GuideVideoPlayer';
+import RevReferenceDesk from '../components/RevReferenceDesk';
 import RevSectionHeader from '../components/RevSectionHeader';
-import RevOptionList, { formatRange } from '../components/RevOptionList';
-import { RevAreaPicker } from '../components/RevIslandMap';
-import SummoningKeyData from '../data/SummoningKey';
-import { THROW_ISLANDS } from '../data/revIslands';
+import ThrowJumpList from '../components/ThrowJumpList';
+import filmPoster from '../assets/rev-ref/codenamepizza-tt3mpH7Rrfo.jpg';
+import { HUNT_VIDEO, throwsTargets } from '../data/huntData';
 import '../styles/Reference.css';
 
-// Data names read "Throw 3: Shangri-La Focusing Stone"; the list already numbers each throw.
-const options = SummoningKeyData.map((entry) => ({
-  ...entry,
-  key: entry.name,
-  title: entry.name.replace(/^Throw \d+:\s*/, ''),
-  meta: formatRange(entry.start, entry.end),
+const targets = throwsTargets.map(record => ({
+  key: record.id, title: record.landmark, start: record.video.start, end: record.video.end,
+  ...huntFrame(record),
 }));
 
-// Each throw's target sits on one island; the map name leads each title ("Mob Cell Poster").
-const islandOf = (option) => THROW_ISLANDS[option.title.split(' ')[0]];
-const areas = options.map((option) => ({ key: option.key, label: option.title, islands: [islandOf(option)] }));
-// The video's order, as a small number on each island. Any order works in game; only Nacht has to be last.
-const throwOrder = Object.fromEntries(options.map((option, index) => [islandOf(option), index + 1]));
-// A screen reader hears the badge too: "Throw 5, Mob of the Dead: Cell Poster".
-const throwLabel = (isle, area) => `Throw ${throwOrder[isle.id]}, ${isle.name}: ${area.label.split(' ').slice(1).join(' ')}`;
+const savedThrowKey = 'rev-summoning-key-target';
 
-function SummoningKey() {
+function lastTarget() {
+  try {
+    const saved = window.sessionStorage.getItem(savedThrowKey);
+    return targets.find(target => target.key === saved) ?? targets[0];
+  } catch {
+    return targets[0];
+  }
+}
+
+export default function SummoningKey() {
   const videoRef = useRef(null);
-  const [selected, setSelected] = useState(null);
+  const [target, setTarget] = useState(lastTarget);
 
-  const handleTimestampClick = (entry) => {
-    setSelected(entry);
-    videoRef.current?.playSegment(entry.start, entry.end);
-  };
+  function selectTarget(next) {
+    setTarget(next);
+    try {
+      window.sessionStorage.setItem(savedThrowKey, next.key);
+    } catch { /* Keep the selection available for this visit when storage is blocked. */ }
+    videoRef.current?.play();
+  }
 
   return (
     <div className="rev-page rev-reference-page summoning-key-page">
       <section className="rev-shell">
         <RevSectionHeader
-          kicker="Quick Reference · Step 11"
+          kicker="Step 11 · Summoning Key"
           title="Summoning Key Throws"
-          intro="Seven throws, any order. Leave Nacht for last. Tap the target you need and jump straight to that throw."
+          intro="Select a target to jump to its throw in the film. CodeNamePizza finishes at the red barrel in Nacht."
         />
-
-        <div className="rev-workspace">
-          <div className="rev-workspace__media">
-            <GuideVideoPlayer
-              ref={videoRef}
-              title="Revelations Summoning Key throws"
-              caption="Choose a throw to play only that clip."
-              nowPlaying={selected?.name}
-            />
+        <RevReferenceDesk media={
+          <div className="rev-throw-film">
+            <GuideVideoPlayer ref={videoRef} title="Revelations Summoning Key throws"
+              poster={target.photo} filmPoster={filmPoster} clip={target} />
+            <a className="rev-throw-credit" href={`https://www.youtube.com/watch?v=${HUNT_VIDEO.id}&t=${target.start}s`}
+              target="_blank" rel="noreferrer">Film by {HUNT_VIDEO.author}<span aria-hidden="true"> ↗</span></a>
           </div>
-
-          <div className="rev-workspace__panel">
-            <RevAreaPicker
-              kicker="Throw target"
-              areas={areas}
-              current={selected?.name}
-              counts={throwOrder}
-              pickLabel={throwLabel}
-              hint="Tap an island to play its throw. Numbers are a suggested order: any order works, Nacht last."
-              onPick={(key) => handleTimestampClick(options.find((option) => option.key === key))}
-            />
-
-            <div className="rev-panel-head">
-              <span className="rev-kicker">Suggested order</span>
-              <span className="rev-panel-count">{options.length}</span>
-            </div>
-            <RevOptionList
-              label="Summoning Key throws"
-              options={options}
-              activeKey={selected?.name}
-              onSelect={handleTimestampClick}
-            />
-          </div>
-        </div>
+        }>
+          <ThrowJumpList options={targets} activeKey={target.key} onSelect={selectTarget} />
+        </RevReferenceDesk>
       </section>
     </div>
   );
 }
-
-export default SummoningKey;

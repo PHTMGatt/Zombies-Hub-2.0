@@ -1,22 +1,10 @@
-/* One quiet line on the ground. */
 .origins-module .footer.origins-footer {
-  margin: 0;
-  padding: 22px clamp(20px, 5vw, 72px);
-  border-top: 1px solid var(--o-hair);
-  background: transparent;
-  color: var(--o-muted);
-  font: 600 15px/1.4 var(--o-font);
-  letter-spacing: 0.06em;
+  padding: .9rem 0;
+  margin:0;
+  border-top:1px solid var(--plate-rule);
+  color:#bdc6c8;
+  background:rgb(9 17 21 / 64%);
+  font:600 .96rem/1.3 var(--o-font);
 }
-
-.origins-module .origins-footer__content {
-  display: flex;
-  gap: 10px;
-  align-items: baseline;
-}
-
-.origins-module .origins-footer__content strong {
-  color: var(--o-ink);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-}
+.origins-footer__content {display:flex;gap:.55rem;align-items:baseline;}
+.origins-footer__content strong {color:#e1d7c5;text-transform:uppercase;letter-spacing:.12em;}

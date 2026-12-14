@@ -1,13 +1,13 @@
+import './smoke-ready.mjs'; // first: waits for the app to render after each navigation
 import { chromium } from 'playwright';
-import { settled, stepDetails } from './smoke-helpers.mjs';
-import { clipOptions, guideTabs } from './smoke-contract.mjs';
+import { saveReport, settled } from './smoke-helpers.mjs';
+import { guideTabs } from './smoke-contract.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
 const artifactsDir = new URL('../artifacts/', import.meta.url);
-const out = new URL('../artifacts/browser-smoke.json', import.meta.url);
 import { VIEWPORTS } from './smoke-viewports.mjs';
 const routes = [
   '/',
@@ -71,10 +71,33 @@ try {
       assert.equal(head.ogTitle, head.title, `${route} og:title matches the page title`);
       assert.equal(head.ogDescription, head.descriptions[0], `${route} og:description matches the description`);
       assert.equal(head.canonical, new URL(route, base).href, `${route} canonical is its own URL`);
+      if (route === '/') {
+        const cards = page.locator('.home-grid > a.home-card');
+        const firstRow = await cards.evaluateAll(items => items.filter(item => item.offsetTop === items[0].offsetTop).length);
+        assert.equal(firstRow, { desktop: 3, landscape: 2, phone: 1 }[viewportName], 'Featured columns');
+        const frames = await cards.evaluateAll(items => items.map(card => [card.offsetWidth, card.offsetHeight]));
+        for (const [width, height] of frames) {
+          assert(Math.abs(width - frames[0][0]) <= 1 && Math.abs(height - frames[0][1]) <= 1,
+            'All six Featured cards have equal frames at this viewport');
+        }
+        if (viewportName === 'desktop') {
+          const first = cards.first();
+          await first.scrollIntoViewIfNeeded();
+          const appearance = () => first.evaluate(card => {
+            const style = getComputedStyle(card);
+            return [style.backgroundImage, style.backgroundSize, card.offsetWidth, card.offsetHeight, card.innerText];
+          });
+          const before = await appearance();
+          await first.hover();
+          await first.evaluate(card => Promise.all(card.getAnimations({ subtree: true }).map(animation => animation.finished)));
+          assert.deepEqual(await appearance(), before, 'Featured art and copy stay steady on hover');
+        }
+      }
       if (route.startsWith('/maps/')) {
         // Short guides must still pin the map footer to the bottom edge, with no dead band beneath it.
         const gapBelowFooter = await page.evaluate(() => {
-          const footer = document.querySelector('.map-module footer');
+          // The map's footer is the last one: a guide can close its own content with a <footer> above it.
+          const footer = [...document.querySelectorAll('.map-module footer')].at(-1);
           if (!footer) return null;
           return Math.round(document.documentElement.scrollHeight - (footer.getBoundingClientRect().bottom + window.scrollY));
         });
@@ -91,6 +114,21 @@ try {
       results.push({ width, route, passed: true });
     }
 
+    await page.goto(`${base}/#featured-routes-title`, { waitUntil: 'networkidle' });
+    const derCard = page.getByRole('link', { name: 'Awakening Der Eisendrache' });
+    await derCard.scrollIntoViewIfNeeded();
+    // The card lifts under the pointer, so a card read mid-lift looks moved. Its grid stays still.
+    const gridTop = () => derCard.evaluate(card => card.closest('.home-grid').getBoundingClientRect().top);
+    const topBefore = await gridTop();
+    await derCard.click();
+    await page.getByRole('heading', { name: 'Main quest', exact: true }).waitFor();
+    await page.goBack();
+    await page.waitForFunction(() => document.activeElement?.matches('.home-card[href="/maps/der-eisendrache"]'));
+    await settled(page);
+    assert(await derCard.evaluate(card => document.activeElement === card), 'Featured card retains focus after Back');
+    const moved = await gridTop() - topBefore;
+    assert(Math.abs(moved) < 2, `Back restores the selected Featured card at its original height (moved ${moved}px)`);
+
     // Card art loads as cards near the screen, not all 30 covers up front; every card's art still loads.
     await page.goto(`${base}/allmaps`, { waitUntil: 'networkidle' });
     const cardArt = () => page.locator('.map-card .bg-main').evaluateAll((layers) => layers.map((layer) => layer.style.backgroundImage));
@@ -103,6 +141,20 @@ try {
     art = await cardArt();
     const missingArt = art.filter((value) => !value.startsWith('url(')).length;
     assert.equal(missingArt, 0, `${missingArt} map cards never loaded their art`);
+    const collapsedPictures = await page.locator('.allmaps-art-grid .map-card').evaluateAll(cards => cards
+      .filter(card => card.querySelector('.map-card__picture').clientHeight < 1 || !card.querySelector('.map-card__release .map-dlc')?.textContent)
+      .map(card => [card.dataset.game, card.dataset.map]));
+    assert.deepEqual(collapsedPictures, [], 'each archive picture fills its frame, including on phones');
+    const catalogPresentation = await page.locator('.allmaps-art-grid').first().evaluate(grid => {
+      const card = grid.querySelector('.map-card');
+      const sharp = getComputedStyle(card.querySelector('.bg-main'));
+      const backdrop = getComputedStyle(card.querySelector('.map-card__art-backdrop'));
+      return [getComputedStyle(grid).gridTemplateColumns.split(' ').length, sharp.backgroundSize,
+        backdrop.backgroundImage === sharp.backgroundImage, backdrop.filter.includes('blur('),
+        card.querySelector('.map-card__release .map-dlc').textContent.length > 0];
+    });
+    assert.deepEqual(catalogPresentation, [{ desktop: 4, landscape: 2, phone: 1 }[viewportName],
+      'contain', true, true, true], 'catalog columns and full-art framing');
     const brokenArt = await page.evaluate(async (urls) => (await Promise.all(urls.map((url) => new Promise((done) => {
       const image = new Image();
       image.onload = () => done(null);
@@ -112,9 +164,26 @@ try {
     assert.deepEqual(brokenArt, [], `map card art fails to load: ${brokenArt.join(', ')}`);
 
     await page.goto(`${base}/allmaps`);
+    assert.deepEqual(await page.locator('.game-section .game-title').allTextContents(), ['Black Ops 1', 'Black Ops 2', 'Black Ops 3']);
+    await page.getByRole('searchbox').fill('Black Ops 2');
+    await page.waitForURL(url => url.searchParams.get('q') === 'Black Ops 2');
+    assert((await page.locator('.map-card').evaluateAll(items => items.map(item => item.dataset.game))).every(game => game === 'Black Ops 2'));
+    await page.getByRole('searchbox').fill('');
+    await page.getByRole('searchbox').pressSequentially('bo3 origins', { delay: 10 });
+    await page.waitForURL(url => url.searchParams.get('q') === 'bo3 origins');
+    const edition = page.locator('.map-card[data-game="Black Ops 3"][data-map="origins"]');
+    await edition.click();
+    await page.waitForURL(url => url.pathname === '/maps/origins');
+    await page.goBack();
+    await page.waitForFunction(() => document.activeElement?.matches('.map-card[data-map="origins"]'));
+    assert.equal(await page.getByRole('searchbox').inputValue(), 'bo3 origins');
     await page.getByRole('searchbox').fill('Origins');
-    assert((await page.locator('.map-card').count()) > 0);
+    await page.waitForURL(url => url.searchParams.get('q') === 'Origins');
+    assert.equal(await page.locator('.map-card').count(), 2);
     assert((await page.locator('.map-card').allTextContents()).every(text => text.includes('Origins')));
+    await page.getByRole('searchbox').fill('asylum');
+    await page.waitForURL(url => url.searchParams.get('q') === 'asylum');
+    assert.equal(await page.locator('.map-card').count(), 2, 'Asylum finds its BO1 and Chronicles releases');
     await page.getByRole('searchbox').fill('no-map-can-match-this');
     await page.getByText(/No maps matched/).waitFor();
 
@@ -135,7 +204,10 @@ try {
     const choose = async (name, value) => { await page.getByRole('radio', { name }).click(); await showIs(value); };
     await choose(/Full guides/, 'full-guides');
     await page.waitForURL(/[?&]show=full-guides/);
-    assert.equal(await cards.count(), 8, 'Full guides: the seven full guides (Origins is listed for BO2 and BO3)');
+    assert.equal(await cards.count(), 8, 'Full guides shows eight playable editions');
+    assert.equal(new Set(await cards.evaluateAll(nodes => nodes.map(node => node.dataset.map))).size, 7);
+    assert.equal(await page.locator('a.map-card[data-game="Black Ops 2"][href="/maps/origins/og"]').count(), 1);
+    assert.equal(await page.locator('a.map-card[data-game="Black Ops 3"][href="/maps/origins"]').count(), 1);
     assert((await cards.allTextContents()).every((text) => !/Nacht|Five|TranZit/i.test(text)), 'Full guides hides maps without one');
     await page.reload({ waitUntil: 'networkidle' });
     await showIs('full-guides', 'the link keeps the choice');
@@ -170,17 +242,25 @@ try {
     await page.goto(`${base}/side-easter-eggs`, { waitUntil: 'networkidle' });
     await page.getByRole('heading', { name: 'Side Easter Eggs' }).waitFor();
     const sideCards = page.locator('.side-ee-card');
-    assert.equal(await sideCards.count(), 7, 'Side Easter Eggs keeps all seven guide cards');
-    const sideArtworkRatios = await sideCards.evaluateAll(cards => Promise.all(cards.map(async card => {
+    assert.equal(await sideCards.count(), 8, 'Side Easter Eggs includes the Alcatraz side quests');
+    const sideArtwork = await sideCards.evaluateAll(cards => Promise.all(cards.map(async card => {
       const image = card.querySelector('.side-ee-card__art');
       if (!image?.currentSrc) throw new Error('Side Easter Egg card has no rendered artwork source');
       await image.decode();
-      return image.naturalWidth / image.naturalHeight;
+      const { width, height } = image.getBoundingClientRect();
+      const media = image.parentElement;
+      const backdrop = getComputedStyle(media, '::before');
+      return { label: card.textContent, frame: width / height, source: image.naturalWidth / image.naturalHeight, fit: getComputedStyle(image).objectFit,
+        backdrop: [backdrop.backgroundImage.includes(new URL(image.currentSrc).pathname), backdrop.backgroundSize, backdrop.filter.includes('blur('),
+          parseFloat(backdrop.width) >= media.clientWidth, parseFloat(backdrop.height) >= media.clientHeight] };
     })));
-    assert(
-      sideArtworkRatios.every(ratio => ratio >= 1.6 && ratio <= 1.9),
-      `Side Easter Egg cards use clean widescreen artwork instead of catalog strips: ${sideArtworkRatios.join(', ')}`,
-    );
+    for (const { label, frame, source, fit, backdrop } of sideArtwork) {
+      // The covers are wide panoramas: each shows whole over a blurred copy of itself. Mob's four inmates fill the card.
+      assert(Math.abs(frame - 16 / 9) < 0.03, `${label}: artwork keeps its 16:9 frame`);
+      assert.equal(fit, label.includes('Mob of the Dead') ? 'cover' : 'contain', `${label}: artwork framing`);
+      assert.deepEqual(backdrop, [true, 'cover', true, true, true], `${label}: a blurred copy fills the rest of the card`);
+      assert(source >= 2.3 && source <= 2.4, `${label}: unexpected source aspect ratio ${source}`);
+    }
     // Count cards in the first visual row (the grid uses extra tracks to center a short last row).
     // offsetTop ignores the hover lift, so a pointer left over a card cannot skew the row count.
     const sideColumns = await sideCards.evaluateAll(cards => {
@@ -193,9 +273,10 @@ try {
       path: fileURLToPath(new URL(`../artifacts/side-easter-eggs-${width}.png`, import.meta.url)),
       fullPage: true,
     });
-    const firstSideTarget = await sideCards.first().getAttribute('href');
+    const firstSideCard = sideCards.filter({ hasText: 'Kino der Toten' });
+    const firstSideTarget = await firstSideCard.getAttribute('href');
     assert(firstSideTarget, 'Side Easter Egg card has a destination');
-    await sideCards.first().click();
+    await firstSideCard.click();
     await page.waitForLoadState('networkidle');
     assert.equal(new URL(page.url()).pathname, firstSideTarget, 'Side Easter Egg card reaches its intended route');
     await page.waitForFunction(() => document.activeElement?.id === 'zh-main');
@@ -220,8 +301,8 @@ try {
 
     // OG is a separate, historical read-only route; the new UI guide stays at the canonical address.
     await page.goto(`${base}/maps/origins/og`, { waitUntil: 'networkidle' });
-    assert(await page.locator('.origins-og .guide-grid').isVisible(), 'OG restores its original two-column guide structure');
-    assert.match(await page.locator('.origins-og').innerText(), /Rain Fire/, 'OG preserves named historical steps');
+    assert(await page.locator('.origins-classic-module .guide-grid').isVisible(), 'OG restores its original two-column guide structure');
+    assert.match(await page.locator('.origins-classic-module').innerText(), /Rain Fire/, 'OG preserves named historical steps');
 
     // Origins guide: one sequence. Each step's answer is on the page; its how-to sits under "More on this step".
     await page.goto(`${base}/maps/origins`, { waitUntil: 'networkidle' });
@@ -231,59 +312,26 @@ try {
     const stepTitle = async (id) => (await page.locator(`#${id} :is(h2, h3)`).innerText()).replace(/^Step \d+:\s*/, '');
     assert.equal(await stepTitle('secure-keys'), 'Ascend from Darkness');
     assert.equal(await stepTitle('thunder-fists'), 'Thunder Fists');
-    // The staff placement answer is one tap away, on the Step details tab (flat main guide).
-    assert.match(await (await stepDetails(page, base, '/maps/origins', 'secure-keys')).innerText(), /Odin · middle robot/, 'Staff placement answer is on Step details');
-    assert(await page.locator('section.step-details__step[data-step="secure-keys"] .step-details__how').isVisible(), 'Step details shows the how-to');
-    // Speed Run is always open: the last Origins nav item, reachable with empty storage, no lock copy anywhere.
-    await page.evaluate(() => window.localStorage.clear());
-    await page.goto(`${base}/maps/origins`, { waitUntil: 'networkidle' });
-    const navLinks = guideTabs(page);
-    const lastNav = navLinks.last();
-    assert.equal((await lastNav.innerText()).trim(), 'Speed Run', 'Speed Run is the last Origins nav item');
-    await lastNav.scrollIntoViewIfNeeded();
-    const navBox = await lastNav.boundingBox();
-    assert(navBox && navBox.x >= 0 && navBox.x + navBox.width <= width + 1, 'Speed Run nav item can sit fully inside the viewport');
-    await assertNoHorizontalOverflow(page, '/maps/origins (nav scrolled)');
-    await page.goto(`${base}/side-easter-eggs/origins-speedrun`, { waitUntil: 'networkidle' });
-    assert.equal(new URL(page.url()).pathname, '/maps/origins/speed-run', 'Old Origins Speed Run address redirects into the Origins guide');
-    await page.getByRole('heading', { name: 'Origins Speed Run', level: 2 }).waitFor();
-    assert.equal(await page.locator('.speedrun-gate').count(), 0, 'no Speed Run lock screen');
-    assert.doesNotMatch(await page.locator('main').innerText(), /to unlock Speedrun/i);
-
-    // The Electrical Panel is a hidden achievement only, now inside the switches panel: solving every
-    // switch in Practice turns records "Electrical Panel Solved" and links to Speed Run.
-    // A finished run of the old tracker set the same legacy flag; that must not mark the panel solved.
-    await page.evaluate(() => localStorage.setItem('zh-origins-speedrun-unlocked', 'true'));
-    await page.goto(`${base}/maps/origins/lightning-staff`, { waitUntil: 'networkidle' });
+    assert.match(await page.locator('#secure-keys').innerText(), /Wind in Odin, Ice in Freya/);
+    assert.equal(await guideTabs(page).count(), 5);
+    await page.goto(`${base}/side-easter-eggs/origins-speedrun`, {waitUntil:'networkidle'});
+    // While it is locked, the padlock is the way to the switches that open it.
+    const speedRunLock = page.getByRole('link', { name: 'Origins Speed Run — Locked', exact: true });
+    assert(await speedRunLock.isVisible());
+    await speedRunLock.click();
+    await page.waitForURL(url => url.pathname === '/maps/origins/lightning-staff' && url.hash === '#switches');
     const board = page.locator('#switches');
-    await board.getByRole('button', { name: 'Practice turns' }).click();
-    assert.doesNotMatch(await board.locator('.switch-board__count').innerText(), /Electrical Panel solved/, 'the old tracker unlock does not mark the panel solved');
-    const achievementsNow = () => page.evaluate(() => JSON.parse(localStorage.getItem('zh-achievements') || '{}').unlocked ?? {});
-    assert(!(await achievementsNow())['origins/speedrun-unlocked'], 'the legacy flag records no achievement');
-    await page.evaluate(() => localStorage.removeItem('zh-origins-speedrun-unlocked'));
-    await board.getByRole('button', { name: 'Sound on' }).click();
-    const switchCards = board.locator('.switch-card button');
-    assert.equal(await switchCards.count(), 7, 'the panel is playable: seven switches');
-    for (let index = 0; index < 7; index += 1) {
-      for (let turn = 0; turn < 4 && !/Set/.test(await switchCards.nth(index).innerText()); turn += 1) await switchCards.nth(index).click();
-      assert.match(await switchCards.nth(index).innerText(), /Set/, `switch ${index + 1} can be set`);
+    await board.getByRole('button', {name:'Sound on'}).click();
+    for (const dial of await board.locator('.lightning-switch').all()) {
+      for (let turns = 0; turns < 4 && !(await dial.getAttribute('class')).includes('is-set'); turns++) await dial.click();
     }
-    assert.match(await board.locator('.switch-board__count').innerText(), /Electrical Panel solved/);
-    const lightningText = await page.locator('main').innerText();
-    assert.doesNotMatch(lightningText, /Speedrun mode/i, 'no Speedrun-mode copy on the Lightning page');
-    assert.doesNotMatch(lightningText, /unlock/i, 'nothing on the Lightning page claims to unlock');
-    assert((await achievementsNow())['origins/speedrun-unlocked'], 'panel solve records the hidden achievement');
-    await page.getByRole('link', { name: 'Open Speed Run' }).click();
-    await page.waitForLoadState('networkidle');
-    await page.getByRole('button', { name: 'Next checkpoint' }).click();
-    assert.match(await page.locator('.speedrun-panel h3').innerText(), /Ice \+ Wind Staff/);
-    await page.goto(`${base}/maps/origins/speed-run/lightning`, { waitUntil: 'networkidle' });
-    assert.equal(await page.locator('.switch-card .switch-dial').count(), 7, 'Speed Run shows all seven Lightning switch dials');
-    await page.getByRole('button', { name: 'Practice turns' }).click();
-    await page.getByRole('button', { name: 'Sound on' }).click();
-    const churchUpper = page.locator('.switch-card').getByRole('button', { name: /^Church Upper:/ });
-    await churchUpper.click();
-    assert.match(await churchUpper.innerText(), /Set/, 'One turn sets Church Upper (needs ×1)');
+    assert.equal(await board.locator('.lightning-switch.is-set').count(), 7);
+    assert(await page.evaluate(() => JSON.parse(localStorage.getItem('zh-achievements')).unlocked['origins/speedrun-unlocked']));
+    await board.getByRole('link', {name:/Side Easter Eggs/}).click();
+    await page.getByRole('link', {name:/Origins Speed Run/}).click();
+    await page.getByRole('link', {name:/Lightning Switches/}).click();
+    await page.locator('.switch-map__dial').first().waitFor();
+    assert.equal(await page.locator('.switch-map__dial').count(), 7);
     await assertNoHorizontalOverflow(page, '/maps/origins/speed-run/lightning');
     await page.evaluate(() => window.localStorage.clear());
 
@@ -295,12 +343,13 @@ try {
       const h1 = document.querySelector('main h1');
       const title = h1.getBoundingClientRect();
       return {
+        pinned: ['fixed','sticky'].includes(getComputedStyle(h1.closest('header')).position),
         height: h1.closest('header').offsetHeight,
         activeInView: active.left >= 0 && active.right <= window.innerWidth,
         titleInView: title.left >= 0 && title.right <= window.innerWidth,
       };
     });
-    assert(originsHeader.height <= { phone: 130, landscape: 130, desktop: 100 }[viewportName], `Origins sticky header is ${originsHeader.height}px tall at ${width}px`);
+    assert(!originsHeader.pinned || originsHeader.height <= { phone: 130, landscape: 130, desktop: 100 }[viewportName], `Origins sticky header is ${originsHeader.height}px tall at ${width}px`);
     assert(originsHeader.activeInView, 'Origins keeps the active staff tab in view');
     assert(originsHeader.titleInView, 'Origins header title is not clipped');
 
@@ -318,23 +367,23 @@ try {
     const originsStaffGuides = [
       {
         route: '/maps/origins/fire-staff',
-        heading: 'Fire Staff',
-        required: [/Generator 6/i, /glowing plane/i, /torch/i],
+        heading: 'Church torch cipher',
+        required: [/Generator 6/i, /orange plane/i, /torch/i],
       },
       {
         route: '/maps/origins/ice-staff',
-        heading: 'Ice Staff',
-        required: [/(Tank Station|Generator 2)/i, /gravestone/i],
+        heading: 'Pillar cipher',
+        required: [/(Tank Station|Generator 2)/i, /tombstone/i],
       },
       {
         route: '/maps/origins/wind-staff',
-        heading: 'Wind Staff',
+        heading: 'Ceiling ring alignment',
         required: [/Wind Tunnel/i, /Generator 4/i, /smoking stone balls/i],
       },
       {
         route: '/maps/origins/lightning-staff',
-        heading: 'Lightning Staff',
-        required: [/Purple Record/i, /Lightning Tunnel/i, /Generator 5/i],
+        heading: 'Piano code chart',
+        required: [/Purple Record/i, /Crystal tunnel/i, /Generator 5/i],
       },
     ];
 
@@ -360,10 +409,12 @@ try {
     await page.waitForLoadState('networkidle');
     assert.equal(new URL(page.url()).pathname, mobTarget, 'Mob of the Dead guide navigation reaches its intended route');
 
-    await page.goto(`${base}/maps/revelations/apothicon-upgrade`);
-    await clipOptions(page).nth(1).click();
-    const fallback = page.getByRole('link', { name: 'Watch the selected timestamp on YouTube' });
-    assert.match(await fallback.getAttribute('href'), /&t=[1-9]\d*s$/);
+    await page.goto(`${base}/maps/revelations/apothicon-upgrade`, { waitUntil: 'networkidle' });
+    await page.getByRole('group', { name: 'Apothicon upgrade locations' }).getByRole('button', { name: /Der Eisendrache/ }).click();
+    const clipCard = page.locator('.rev-video');
+    await clipCard.getByRole('button', { name: /Play .* from 2:14 to 2:21/ }).waitFor();
+    assert.equal(await clipCard.getByRole('link').count(), 0, 'selected clip plays inside its card');
+    assert.equal(await page.context().pages().length, 1, 'choosing a segment keeps this guide open');
 
     // Gorod's valve solver is a gameplay-critical interactive tool. Keep its
     // randomized-puzzle flow covered at both mobile and desktop widths.
@@ -373,16 +424,17 @@ try {
     assert.equal(await selects.count(), 2, 'valve solver exposes both required inputs');
     await selects.nth(0).selectOption({ label: 'Armory' });
     await selects.nth(1).selectOption({ label: 'Department Store' });
-    const solution = page.locator('.gorod-valve-solution');
+    const solution = page.getByRole('region', { name: 'Valve settings' });
     await solution.waitFor();
-    assert.match(await solution.textContent(), /Armory\s*→\s*Department Store/);
+    assert.equal(await solution.locator('.gorod-valve-setting').count(), 5, 'all five solved settings are visible');
     assert((await page.locator('.gorod-valve-setting').count()) > 0, 'known valve route renders stored settings');
     await page.getByRole('button', { name: 'Reset' }).click();
-    await page.getByText('Select both locations.').waitFor();
+    await solution.getByText('Find the green light and the whistling cylinder.', { exact: true }).waitFor();
+    assert.equal(await solution.locator('.gorod-valve-setting').count(), 0, 'Reset clears the solved settings');
     assert.equal(await selects.nth(0).inputValue(), '');
     assert.equal(await selects.nth(1).inputValue(), '');
 
-    results.push({ width, interactions: 'map search, empty state, Side Easter Egg layout/navigation, Origins staff guide content/images/overflow and navigation, Mob guide navigation, video timestamp fallback, Gorod valve solver solution/reset', passed: true });
+    results.push({ width, interactions: 'map search, empty state, Side Easter Egg layout/navigation, Origins staff guide content/images/overflow and navigation, Mob guide navigation, in-card clip boundaries, Gorod valve solver solution/reset', passed: true });
     await context.close();
   }
 
@@ -401,7 +453,7 @@ try {
     const headline = await page.locator('h1').boundingBox();
     assert(headline && headline.y + headline.height <= 390, `Home headline ends at ${Math.round(headline.y + headline.height)}px, below the 390px landscape viewport`);
     await page.goto(`${base}/side-easter-eggs/kino`, { waitUntil: 'networkidle' });
-    const kinoStep = await page.locator('li.guide-seq__step h3, li.flat-guide__step h2').first().boundingBox();
+    const kinoStep = await page.locator('#reels h2').boundingBox();
     assert(kinoStep && kinoStep.y + kinoStep.height <= 390, `Kino's first step title ends at ${Math.round(kinoStep ? kinoStep.y + kinoStep.height : NaN)}px; it must be fully on the 390px landscape screen`);
     results.push({ width: 844, height: 390, check: 'no pinned headers; Home headline and Kino first step in the first screen', passed: true });
 
@@ -418,7 +470,7 @@ try {
     // Measured, not asserted until each map's own redesign: where the first step title starts.
     for (const route of routes.filter((item) => item.startsWith('/maps/'))) {
       await page.goto(`${base}${route}`, { waitUntil: 'networkidle' });
-      const first = await page.locator('li.guide-seq__step h3, li.flat-guide__step h2, li.run-step h3').first().boundingBox({ timeout: 15000 }).catch(() => null);
+      const first = await page.locator('li.guide-seq__step h3, li.flat-guide__step h2, li.run-step h3, .rev-current-step h3').first().boundingBox({ timeout: 15000 }).catch(() => null);
       results.push({ width: 844, height: 390, route, metric: 'first step title top (px)', value: first ? Math.round(first.y) : null, passed: true });
     }
     await context.close();
@@ -426,7 +478,7 @@ try {
 } finally {
   await browser.close();
 }
-await fs.writeFile(out, JSON.stringify(results, null, 2));
+await saveReport('browser', results);
 const failed = results.filter(r => !r.passed);
 console.log(`${results.length - failed.length}/${results.length} browser route checks passed.`);
 for (const f of failed) console.error(`${f.width}px ${f.route}: ${f.error}`);

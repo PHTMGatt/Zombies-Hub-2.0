@@ -31,3 +31,12 @@ export function stepOrigin(search, steps) {
   const index = steps.findIndex((step) => step.id === id);
   return index < 0 ? null : { step: steps[index], number: index + 1 };
 }
+
+// The main tab returns to an anchor. Other tabs carry that anchor as their return address.
+export function guideTabLinks(base, { pathname, hash, search }, steps, { tools, currentStep } = {}) {
+  const id = pathname.replace(/\/$/, '') === base
+    ? hash.slice(1) || currentStep
+    : new URLSearchParams(search).get(FROM_PARAM);
+  const origin = steps.some(step => step.id === id) || tools?.has(id) ? id : null;
+  return (to) => to === base && origin ? base + '#' + origin : stepLinkHref({ to }, origin);
+}

@@ -241,3 +241,47 @@ test('the server: statuses, redirects, compression, ETag 304s, byte ranges, no e
     await rm(dist, { recursive: true, force: true });
   }
 });
+
+test('a resumed download whose file changed gets the whole new file, and a refused encoding is never sent', async () => {
+  const { get: httpGet } = await import('node:http');
+  const dist = await mkdtemp(path.join(tmpdir(), 'zh-resume-'));
+  const server = distServer(dist);
+  try {
+    const page = `<!doctype html><title>Ice Staff</title>${'x'.repeat(4000)}`;
+    await mkdir(path.join(dist, 'assets'));
+    await writeFile(path.join(dist, 'index.html'), page);
+    await writeFile(path.join(dist, 'assets', 'clip.mp3'), Buffer.from([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]));
+    await new Promise((done) => server.listen(0, '127.0.0.1', done));
+    const base = `http://127.0.0.1:${server.address().port}`;
+    // Raw answers: fetch would decode the body and hide what was sent.
+    const raw = (pathname, headers) => new Promise((done, fail) => httpGet(`${base}${pathname}`, { headers }, (res) => {
+      const chunks = []; res.on('data', (chunk) => chunks.push(chunk));
+      res.on('end', () => done({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks) }));
+    }).on('error', fail));
+
+    const whole = await raw('/assets/clip.mp3', {});
+    const etag = whole.headers.etag;
+    const same = await raw('/assets/clip.mp3', { Range: 'bytes=4-', 'If-Range': etag });
+    assert.equal(same.status, 206, 'the file is the one the download started with: send the rest');
+    assert.deepEqual([...same.body], [4, 5, 6, 7, 8, 9]);
+    for (const stale of ['"0000000000000000000000000000000000000000"', `W/${etag}`, 'Sat, 12 Dec 2026 06:00:00 GMT']) {
+      const changed = await raw('/assets/clip.mp3', { Range: 'bytes=4-', 'If-Range': stale });
+      assert.equal(changed.status, 200, `If-Range ${stale} does not name this file: send all of it`);
+      assert.equal(changed.headers['content-range'], undefined);
+      assert.deepEqual([...changed.body], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    }
+
+    for (const [accepts, expected] of [
+      ['br;q=0, gzip', 'gzip'], ['br;q=0.0, gzip;q=0.5', 'gzip'], ['gzip;q=0, br', 'br'], ['br; q=0, gzip; q=0', undefined],
+      ['gzip;q=0', undefined], ['*;q=0', undefined], ['identity', undefined], ['br;q=0, *', 'gzip'], ['gzip, br', 'br'], ['GZIP', 'gzip'],
+    ]) {
+      const answer = await raw('/', { 'Accept-Encoding': accepts });
+      assert.equal(answer.headers['content-encoding'], expected, `Accept-Encoding: ${accepts}`);
+      if (!expected) assert.equal(answer.body.toString(), page, `Accept-Encoding: ${accepts} gets the plain page`);
+    }
+  } finally {
+    server.closeAllConnections();
+    await new Promise((done) => server.close(done));
+    await rm(dist, { recursive: true, force: true });
+  }
+});

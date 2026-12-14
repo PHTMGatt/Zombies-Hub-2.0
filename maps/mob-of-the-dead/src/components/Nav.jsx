@@ -1,19 +1,28 @@
-import React from 'react';
-import { NavLink } from 'react-router-dom';
+import React, { useEffect, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { guideTabLinks } from '../../../../shared/guide/stepLinks';
+import steps from '../data/mobGuideSteps';
+import { mobBase as base, mobTabs as tabs, mobTabCurrent } from '../data/mobTabs';
 
-const BASE = '/maps/mob-of-the-dead';
+export default function Nav() {
+  const location = useLocation();
+  const tabLink = guideTabLinks(base, location, steps);
+  const row = useRef(null);
+  useEffect(() => {
+    const nav = row.current;
+    const active = nav.querySelector('[aria-current]');
+    if (!active || nav.scrollWidth <= nav.clientWidth) return;
+    nav.scrollLeft += active.getBoundingClientRect().left - nav.getBoundingClientRect().left
+      - (nav.clientWidth - active.offsetWidth) / 2;
+  }, [location.pathname]);
 
-const Nav = () => (
-  <nav className="nav" aria-label="Mob of the Dead guide navigation">
-    <ul>
-      <li><NavLink to={BASE} end>Guide</NavLink></li>
-      <li><NavLink to={`${BASE}/plane`}>Plane</NavLink></li>
-      <li><NavLink to={`${BASE}/retriever-skulls`}>Retriever + Skulls</NavLink></li>
-      <li><NavLink to={`${BASE}/codes`}>Codes</NavLink></li>
-      <li><NavLink to={`${BASE}/final-step`}>Final Fight</NavLink></li>
-      <li><NavLink to={`${BASE}/step-details`}>Step details</NavLink></li>
-    </ul>
-  </nav>
-);
-
-export default Nav;
+  return (
+    <nav className="mob-nav" aria-label="Mob of the Dead guide navigation">
+      <div className="mob-nav__rail" ref={row}>
+        {tabs.map(([path, label]) => (
+          <Link key={label} to={tabLink(base + path)} aria-current={mobTabCurrent(path, location.pathname)}>{label}</Link>
+        ))}
+      </div>
+    </nav>
+  );
+}

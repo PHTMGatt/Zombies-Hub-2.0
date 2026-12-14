@@ -4,7 +4,7 @@
  * reference lists. Same step ids and order. Moved here 2026-11-16 (Bryen flat main-guide spec); no fact was dropped.
  */
 import { zetsGear } from './zetsGear';
-import { zetsRun } from './zetsRun';
+import { zetsRun, ziplineDrop } from './zetsRun';
 
 /*
  * Seeds of Doubt as guide steps. Facts come only from zetsRun.js (the repaired, test-guarded walkthrough)
@@ -66,10 +66,11 @@ const zetsGuideSteps = [
   {
     id: 'bunker',
     title: 'Bunker + Pack-a-Punch',
-    goal: 'Power both labs with green and blue water, open the bunker, survive the underwater lockdown, take the three parts.',
-    checklist: [{ k: 'Both labs powered', v: 'Green and blue water on the generators' }, 'Underwater power lockdown', 'Pack-a-Punch parts (3)', { k: 'Zombie Shield built', v: 'Under Lab A · Lab B tree · bunker AA room' }, { k: 'Gas Mask built', v: 'Crashed plane · Lab B green water · lower docks' }],
+    goal: 'Open the bunker while both labs have power. Survive the underwater lockdown, flip the main switch and collect the three Pack-a-Punch parts.',
+    checklist: [{ k: 'Both labs powered', v: 'Any 115 water in both generator funnels' }, 'Underwater power lockdown', 'Pack-a-Punch parts (3)', { k: 'Zombie Shield built', v: 'Under Lab A · Lab B tree · bunker AA room' }, { k: 'Gas Mask built', v: 'Crashed plane · Lab B green water · lower docks' }],
     // 2026-12-07, docs/sources/zetsubou-no-shima.md (Missing from the guide)
     refs: [{ type: 'facts', items: [
+      { k: 'Bunker door', v: 'Any 115 water works in either lab. If a generator times out, refill its funnel and open the door while both are running.' },
       { k: 'Orange zombie', v: 'Kill the glowing one inside the Bunker door fast, or it turns into a Thrasher' },
       { k: 'Left door part', v: 'Tear the webs underwater, survive the lockdown, flip the power: a fan pushes the part out' },
       { k: 'Right door part', v: 'Knife the hanging cocoons' },
@@ -99,7 +100,7 @@ const zetsGuideSteps = [
   {
     id: 'masamune',
     title: 'Upgrade to the Masamune',
-    goal: 'Gather the upgrade ingredients, then build the Masamune at the KT-4 workbench.',
+    goal: 'Gather the upgrade ingredients, then upgrade at the second bench beside the KT-4 bench.',
     checklist: [{ k: 'Rainbow-water plant', v: 'Hidden underwater wall: seed + rainbow water' }, { k: 'Giant Spider fang', v: 'From its mouth, before you leave' }, { k: 'Divinium vial', v: 'Electrified shield at the Lab B cage (after all Trials)' }, 'Masamune built'],
     refs: [{ type: 'facts', items: [
       { k: 'Divinium vial', v: 'Melee the Lab B cage panel with the electrified shield · ride the cage down into the swamp · vial is on a skeleton' },
@@ -129,7 +130,8 @@ const zetsGuideSteps = [
     title: 'Cog 2 — AA Cannon',
     goal: 'Grow an artillery shell, fire the AA cannon at the cargo plane, find the cog where it lands.',
     refs: [
-      { type: 'sequence', label: 'Each round, three rounds', items: ['Plant a seed', 'Blue Water', 'Shoot it once (KT-4 / Masamune)'] },
+      { type: 'facts', items: [{ k: 'Once per plot', v: 'Plant a seed' }] },
+      { type: 'sequence', label: 'Each round, three rounds', items: ['Blue Water', 'Shoot it once (KT-4 / Masamune)'] },
       { type: 'sequence', label: 'Then', items: ['Shell into the AA cannon', 'Shoot down the plane', 'Collect the cog'] },
       { type: 'facts', items: [
         { k: 'Plant', v: 'The pod may hold a flak shell: grow 3 at once' },
@@ -146,14 +148,14 @@ const zetsGuideSteps = [
   {
     id: 'cog-3',
     title: 'Cog 3 — Zipline',
-    goal: 'Charge the shield with the challenge lightning, electrify the zipline panel, drop onto the hidden dock.',
+    goal: ziplineDrop.goal,
     critical: ['Every player must finish all three of their Trials first.'],
     refs: [
       { type: 'facts', items: [
-        { k: 'Solo', v: 'Ride the zipline, melee at the drop point' },
-        { k: 'Co-op', v: 'A teammate electrifies the panel for the rider' },
+        { k: 'Solo', v: ziplineDrop.solo },
+        { k: 'Co-op', v: ziplineDrop.team },
         { k: 'Shield', v: 'Stand on the ritual platform with the shield out when the lightning hits' },
-        { k: 'Zipline', v: 'Lab A ↔ Docks; melee to drop onto the small dock under it (start from the Docks side)' },
+        { k: 'Zipline', v: ziplineDrop.approach },
         // 2026-12-07, docs/sources/zetsubou-no-shima.md (Missing from the guide)
         { k: 'Co-op timing', v: 'Shock the panel only once the rider is over the dock: too early drops them in the water and kills them' },
       ] },

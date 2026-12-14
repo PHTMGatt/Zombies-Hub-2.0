@@ -1,238 +1,57 @@
 .gorod-module .gorod-header {
-  position: sticky;
-  top: var(--hub-nav-height);
-  width: 100%;
-  z-index: 9000;
-  min-height: 88px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  isolation: isolate;
-  background-size: cover;
-  background-position: center 44%;
-  background-repeat: no-repeat;
-  border-bottom: 1px solid rgba(255, 112, 77, 0.14);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+  isolation: isolate; position: relative; background-color: #2d221b;
+  background-image: url('../assets/GK_BG.webp'); background-size: cover; background-position: 50% 35%;
 }
-
-.gorod-module .gorod-header__overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(10, 6, 5, 0.92), rgba(20, 8, 5, 0.38) 48%, rgba(8, 5, 4, 0.84));
-  z-index: -1;
+.gorod-module .gorod-header::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, #17120fed 0%, #211611ab 22%, #21160f28 45%, transparent 70%), linear-gradient(0deg,#21170ed9 3%,transparent 35%);
 }
-
-.gorod-module .gorod-header__content {
-  width: min(100% - 2rem, 1280px);
-  min-height: 88px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.45rem 0;
+.gorod-module .gorod-mast { width: var(--gk-width); margin-inline: auto; display: flex; align-items: center; min-height: clamp(13rem, 21vw, 18rem); padding: clamp(1.1rem, 2.3vw, 2rem) 0; }
+.gorod-module .gorod-mast__identity { text-shadow: 0 2px 16px #1d100ad1; }
+.gorod-module .gorod-mast__stamp, .gorod-module .gorod-mast__meta { display: flex; gap: .7rem; align-items: center; margin: 0; font: 700 .86rem/1.2 var(--gk-label); text-transform: uppercase; letter-spacing: .15em; color: #ffe0b9; }
+.gorod-module .gorod-mast__stamp > span { color: #f67e53; font-size: 1rem; }
+.gorod-module .gorod-mast__stamp i { font-style: normal; color: #d68a64; }
+.gorod-module .gorod-mast h1 {
+  margin: .72rem 0 .45rem; font: 900 clamp(4.2rem,6.4vw,6.1rem)/.77 var(--gk-display); text-transform: uppercase;
+  color: #fff0d9; letter-spacing: -.025em; text-shadow: 0 3px 1px #35251d;
 }
-
-.gorod-module .gorod-header__identity {
-  min-width: 0;
-  display: flex;
-  align-items: baseline;
-  gap: 0.7rem;
-  white-space: nowrap;
+.gorod-module .gorod-mast h1 span { display: block; color: #fe8e63; }
+.gorod-module .gorod-mast__quest { margin: .9rem 0 0; color: #ffe8c8; font: italic clamp(1.3rem,2.45vw,2.2rem)/1.12 var(--gk-serif); }
+.gorod-module .gorod-mast__meta { font-size: .82rem; letter-spacing: .06em; margin-top: 1.25rem; }
+.gorod-module .gorod-mast__meta i { background: #e99a70; width: 3px; height: 3px; }
+.gorod-module .is-interior { background-position: center 32%; }
+.gorod-module .is-interior .gorod-mast { min-height: clamp(5.5rem,9vw,8rem); padding-block: .7rem; }
+.gorod-module .is-interior .gorod-mast h1 { font-size: clamp(3.1rem,5.3vw,5.3rem); line-height: .89; }
+.gorod-module .is-interior .gorod-mast h1 span { display: inline; }
+.gorod-module .is-interior .gorod-mast__quest { font-size: 1.25rem; margin-top: .58rem; }
+.gorod-module .gorod-binding { border-block: 1px solid #885b42; background: #211914ec; }
+.map-module.gorod-module .gorod-binding .gorod-header__nav { width: var(--gk-width); margin: auto; padding: 0; gap: 0; }
+.map-module.gorod-module .gorod-binding .gorod-nav-link {
+  min-height: 49px; display: flex; gap: .55rem; border: 0; border-right: 1px solid #77534269; border-radius: 0;
+  background: transparent; padding: 0 clamp(.85rem,2vw,1.7rem); color: #e5d4c3 !important;
+  font: 700 1.04rem/1 var(--gk-label) !important; letter-spacing: .01em;
 }
-
-.gorod-module .gorod-header__title {
-  margin: 0;
-  color: #fff6f1;
-  font-size: clamp(1.8rem, 3vw, 2.35rem);
-  line-height: 1;
-  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.92), 0 0 18px rgba(255, 82, 42, 0.15);
+.map-module.gorod-module .gorod-binding .gorod-nav-link:first-child { border-left: 1px solid #77534269; }
+.map-module.gorod-module .gorod-binding .gorod-nav-link svg { width: 1.03rem; height: 1.03rem; }
+.map-module.gorod-module .gorod-binding .gorod-nav-link[aria-current] { background: #823c26 !important; box-shadow: inset 0 -3px #ffa36d; color: #fff4dc !important; }
+.map-module.gorod-module .gorod-binding .gorod-nav-link:hover { background: #4d3022; color: #fff0d7 !important; }
+.map-module.gorod-module .gorod-nav-link:focus-visible { outline-offset: -4px; }
+@media(max-width:740px) {
+  .gorod-module .gorod-header { background-position: 57% 32%; }
+  .gorod-module .gorod-mast { width: calc(100% - 2.4rem); }
+  .gorod-module .is-cover .gorod-mast { min-height: 12.8rem; padding-top: 1rem; }
+  .gorod-module .gorod-header::before { background: linear-gradient(90deg,#1b140fa8,#1b140f4a 47%,transparent 80%),linear-gradient(0deg,#26190ee3,transparent 55%); }
+  .gorod-module .gorod-mast__meta { margin-top: 1rem; letter-spacing: .04em; }
+  .gorod-module .gorod-mast__stamp { font-size: .82rem; letter-spacing: .1em; }
+  .map-module.gorod-module .gorod-binding .gorod-header__nav { width: 100%; }
+  .map-module.gorod-module .gorod-binding .gorod-nav-link { gap: .38rem; padding-inline: .85rem; }
 }
-
-.gorod-module .gorod-header__subtitle {
-  margin: 0;
-  color: #e7c3b4;
-  font-size: 0.82rem;
-  font-weight: 650;
-  letter-spacing: 0.03em;
+@media(max-width:550px) {
+  .gorod-module .gorod-header.is-cover { background-position: 16% 32%; }
 }
-
-.gorod-module .gorod-header__nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 0.35rem;
+@media(max-height:500px) and (orientation:landscape) {
+  .gorod-module .is-cover .gorod-mast, .gorod-module .is-interior .gorod-mast { min-height: 8.3rem; padding-block: .8rem; }
+  .gorod-module .is-cover .gorod-mast h1 { font-size: 3.55rem; }
+  .gorod-module .is-cover .gorod-mast h1 span { display: inline; }
+  .gorod-module .gorod-mast__meta { margin-top: .55rem; }
 }
-
-/* Right-aligned (and centred below) with auto margins, not justify-content. The pill row scrolls sideways when
-   it is wider than the screen (shared/ui/map-tabs.css), and a right-aligned or centred row that overflows
-   pushes its first pill off the left edge where it cannot be scrolled to (Guide at 844x390). Auto margins
-   align a row that fits and start at the left edge when it does not. */
-.gorod-module .gorod-header__nav > :first-child { margin-inline-start: auto; }
-
-.gorod-module .gorod-nav-link {
-  min-height: 32px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.3rem 0.62rem;
-  color: #f5ddd3;
-  font-size: 0.74rem;
-  font-weight: 750;
-  text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 999px;
-  background: rgba(14, 8, 6, 0.5);
-}
-
-.gorod-module .gorod-nav-link:hover,
-.gorod-module .gorod-nav-link:focus-visible,
-.gorod-module .gorod-nav-link.active {
-  color: #fff8f4;
-  border-color: rgba(255, 124, 88, 0.42);
-  background: rgba(119, 31, 15, 0.62);
-  outline: none;
-}
-
-/* Keyboard focus must differ from the active tab, which already wears the hover look. */
-.gorod-module .gorod-nav-link:focus-visible {
-  outline: 2px solid #ffb199;
-  outline-offset: 2px;
-}
-
-@media (max-width: 980px) {
-  .gorod-module .gorod-header {
-    min-height: 0;
-  }
-
-  .gorod-module .gorod-header__content {
-    min-height: 0;
-    flex-direction: column;
-    text-align: center;
-    gap: 0.45rem;
-    padding: 0.65rem 0;
-  }
-
-  .gorod-module .gorod-header__identity {
-    justify-content: center;
-  }
-
-  .gorod-module .gorod-header__nav > :last-child {
-    margin-inline-end: auto;
-  }
-}
-
-/* Phones: identity on one baseline row and the ember pills in a single swipeable row,
-   instead of a stacked title plus a three-row pill grid (184px of sticky header). */
-@media (max-width: 560px) {
-  .gorod-module .gorod-header__content {
-    width: 100%;
-    gap: 0.5rem;
-    padding: 0.6rem 0 0.55rem;
-  }
-
-  .gorod-module .gorod-header__identity {
-    padding-inline: 0.75rem;
-  }
-
-  .gorod-module .gorod-header__title {
-    font-size: 1.65rem;
-  }
-
-  .gorod-module .gorod-header__nav {
-    width: 100%;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    padding: 2px 0.75rem;
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: 0.75rem;
-    scrollbar-width: none;
-    /* Fade only the edge with more links past it (zh-edge-fade, shared/ui/tokens.css). */
-    --zh-fade: 2rem;
-    --zh-fade-end: var(--zh-fade);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--zh-fade-start), #000 calc(100% - var(--zh-fade-end)), transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 var(--zh-fade-start), #000 calc(100% - var(--zh-fade-end)), transparent);
-  }
-
-  .gorod-module .gorod-header__nav > :is(:first-child, :last-child) {
-    margin-inline: 0;
-  }
-
-  @supports (animation-timeline: scroll()) {
-    .gorod-module .gorod-header__nav {
-      --zh-fade-end: 0px;
-      animation: zh-edge-fade linear both;
-      animation-timeline: scroll(self inline);
-    }
-  }
-
-  .gorod-module .gorod-header__nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .gorod-module .gorod-nav-link {
-    flex: 0 0 auto;
-    min-height: 44px;
-    padding: 0.35rem 0.8rem;
-    font-size: 0.78rem;
-    scroll-snap-align: start;
-  }
-}
-
-/* Landscape phones: one compact row so the sticky header doesn't eat the short viewport. */
-@media (max-height: 500px) and (orientation: landscape) {
-  .gorod-module .gorod-header__content {
-    width: min(100% - 1.5rem, 1280px);
-    flex-direction: row;
-    text-align: left;
-    padding: 0.4rem 0;
-  }
-
-  .gorod-module .gorod-header__identity {
-    display: flex;
-  }
-
-  .gorod-module .gorod-header__title {
-    font-size: 1.45rem;
-  }
-
-  .gorod-module .gorod-header__subtitle {
-    margin-top: 0;
-  }
-
-  .gorod-module .gorod-header__nav {
-    flex-wrap: nowrap;
-  }
-
-  .gorod-module .gorod-nav-link {
-    min-height: 44px;
-    padding: 0.25rem 0.7rem;
-  }
-}
-
-/* Short landscape phones: the map header scrolls away instead of pinning under the hub bar. */
-@media (max-height: 500px) and (orientation: landscape) {
-  .gorod-module .gorod-header {
-    position: relative;
-    top: auto;
-  }
-}
-
-/* Calm pass: readable tabs, 44px taps. */
-.gorod-module .gorod-nav-link { min-height: 44px; display: inline-flex; align-items: center; font-size: 1rem; letter-spacing: 0; }
-.gorod-module .gorod-header__subtitle { font-size: 1rem; }
-/* Tab pages sit on one dark panel so text never rides on the artwork. */
-.gorod-module .gorod-content > :not(.gorod-main-flat) {
-  width: min(100% - 1.5rem, 56rem);
-  margin: 1rem auto 2rem;
-  padding: 0.75rem clamp(1rem, 3vw, 2rem) 1.5rem;
-  border-radius: 12px;
-  background: rgba(16, 6, 6, 0.93);
-}
-.gorod-module .gorod-content .zh-guide-hero { background: none; border: 0; }
-.gorod-module .gorod-content :is(p, li, small, summary, dd) { font-size: 1.0625rem; line-height: 1.5; }
-.gorod-module .gorod-content :is(strong, h4) { font-size: max(1.0625rem, 1em); }
-.gorod-module .gorod-content span:not([class*="number"]):not([class*="marker"]):not([class*="dot"]) { font-size: max(0.95rem, 1em); letter-spacing: 0; text-transform: none; }
-.gorod-module .gorod-content :is(section, article, details):not(.gorod-valve-solver):not([class*="solver"]) { box-shadow: none; }

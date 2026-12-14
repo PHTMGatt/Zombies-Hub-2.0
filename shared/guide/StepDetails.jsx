@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigationType } from 'react-router-dom';
 import './step-details.css';
 import useHashFocus from './useHashFocus';
 
@@ -43,12 +43,18 @@ function RefText({ ref_ }) {
   );
 }
 
-export default function StepDetails({ steps, guidePath, title = 'Step details' }) {
-  useHashFocus();
+export default function StepDetails({ steps, guidePath, returnLink, title = 'Step details' }) {
+  const { state } = useLocation();
+  const navigationType = useNavigationType();
+  // A step picker on this page keeps its own focus; links, Back and fresh loads still move it to the step.
+  useHashFocus(navigationType === 'POP' || !state?.inPlaceSelection);
   return (
     <div className="step-details">
       <h2 className="step-details__title">{title}</h2>
-      {steps.map((step, i) => (
+      {steps.map((step, position) => {
+        // An individual reference retains its number in the full quest.
+        const i = step.number == null ? position : step.number - 1;
+        return (
         <section className="step-details__step" id={stepAnchor(i)} data-step={step.id} key={step.id} aria-labelledby={`${stepAnchor(i)}-h`}>
           <h3 id={`${stepAnchor(i)}-h`}><span className="step-details__num">{String(i + 1).padStart(2, '0')}</span>{step.title}</h3>
           {step.goal && <p className="step-details__goal">{step.goal}</p>}
@@ -61,9 +67,10 @@ export default function StepDetails({ steps, guidePath, title = 'Step details' }
           {step.video?.url && (
             <p className="step-details__video"><a href={step.video.url} target="_blank" rel="noreferrer">{step.video.label} ↗</a></p>
           )}
-          {guidePath && <p className="step-details__back"><Link to={`${guidePath}#${step.id}`}>← Back to step {i + 1}</Link></p>}
+          {(returnLink || guidePath) && <p className="step-details__back"><Link to={returnLink?.to ?? `${guidePath}#${step.id}`}>← {returnLink?.label ?? `Back to step ${i + 1}`}</Link></p>}
         </section>
-      ))}
+        );
+      })}
     </div>
   );
 }

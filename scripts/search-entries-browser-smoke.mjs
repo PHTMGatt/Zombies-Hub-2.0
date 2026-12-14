@@ -1,6 +1,6 @@
 import './smoke-ready.mjs'; // first: waits for the app to render after each navigation
 /*
- * Search finds the pages added on 2026-11-16: every Step details tab, the hub-only maps, the World at War originals
+ * Search finds each Step details tab, the hub-only maps, their Black Ops editions
  * and the video / Coming Soon maps. Each query's first result must point at the right route, and opening it must
  * land on a page that names the thing searched for. (The ranking itself is unit-tested in search-index.test.mjs.)
  */
@@ -13,7 +13,8 @@ const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
 // [query, expected href of the first result, text the opened page must show]
 const cases = [
   ['gorod step details', '/maps/gorod-krovi/step-details', /Step details/i],
-  ['origins step details', '/maps/origins/step-details', /Step details/i],
+  ['revelations step details', '/maps/revelations', /Tombstones \+ engines/i],
+  ['origins step details', '/maps/origins', /Main quest/i],
   ['ascension', '/easter-eggs/ascension', /Ascension/],
   ['tranzit', '/easter-eggs/tranzit', /TranZit/],
   ['die rise', '/easter-eggs/die-rise', /Die Rise/],
@@ -21,8 +22,8 @@ const cases = [
   ['the giant', '/easter-eggs/the-giant', /The Giant/],
   ['shangri la bo3', '/easter-eggs/shangri-la-chronicles', /Black Ops 3/],
   ['shangri la', '/easter-eggs/shangri-la', /Coming soon/i],
-  ['waw nacht', '/info/nacht-der-untoten?game=World%20at%20War', /World at War/],
-  ['verruckt world at war', '/info/verr%C3%BCckt?game=World%20at%20War', /World at War/],
+  ['bo1 nacht', '/info/nacht-der-untoten?game=Black%20Ops%201', /Black Ops 1/],
+  ['verruckt chronicles', '/info/verr%C3%BCckt-chronicles', /Black Ops 3/],
   ['der riese', '/info/der-riese?game=Black%20Ops%201', /Der Riese/],
 ];
 
@@ -44,11 +45,11 @@ try {
     await settled(page);
     await page.locator('body').filter({ hasText: shows }).waitFor({ timeout: 10000 }).catch(() => assert.fail(`"${query}" opens a page that shows ${shows}`));
   }
-  // "world at war" lists all four originals.
+  // Retired releases stay outside the active search index.
   await page.goto(`${base}/search`, { waitUntil: 'networkidle' });
   await page.getByRole('searchbox').fill('world at war');
-  const listed = (await page.locator('.zh-search__results li').allInnerTexts()).join('\n');
-  for (const name of ['Nacht der Untoten', 'Verrückt', 'Shi No Numa', 'Der Riese']) assert(listed.includes(name), `"world at war" lists ${name}`);
+  assert.match(await page.locator('.zh-search__empty').innerText(), /Nothing matches/);
+  assert.equal(await page.locator('.zh-search__results li').count(), 0);
   assert.deepEqual(errors, [], 'no page errors');
   console.log(`${cases.length + 1} search coverage checks passed.`);
 } finally {

@@ -61,6 +61,7 @@
 
 .zh-search__empty {
   margin: 0;
+  overflow-wrap: anywhere;
   color: #9db2c2;
 }
 
@@ -135,7 +136,9 @@
 
 .zh-search-page h1 {
   margin: 0 0 1rem;
-  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font: 900 clamp(2.8rem, 5.9vw, 5.25rem)/.92 var(--hub-display);
+  color: var(--hub-paper);
+  text-transform: uppercase;
 }
 
 @media (max-width: 560px) {

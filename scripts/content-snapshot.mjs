@@ -10,18 +10,19 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
+import { DER_STEPS, selectQuestStep } from './smoke-helpers.mjs';
 import { criticalRoutes } from './critical-routes.mjs';
 
 export const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
 export const RENDERED_DIR = resolve(import.meta.dirname, 'fixtures/rendered');
 export const renderedPath = (name) => resolve(RENDERED_DIR, `${name}.json`);
 
-// Speed Run used to be locked behind this flag; set it so the baseline records the real Speed Run pages.
-const LEGACY_UNLOCK = () => window.localStorage.setItem('zh-origins-speedrun-unlocked', 'true');
+// Capture the earned Speed Run view. The Origins interaction smoke exercises the seven-switch unlock.
+const solvedPanel = () => window.localStorage.setItem('zh-origins-panel-solved', 'true');
 
 export async function newContentContext(browser) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  await context.addInitScript(LEGACY_UNLOCK);
+  await context.addInitScript(solvedPanel);
   return context;
 }
 
@@ -35,6 +36,14 @@ const visibleText = () => {
     if (!text || !parent || parent.closest('script, style, noscript')) continue;
     if (!parent.checkVisibility({ visibilityProperty: true })) continue;
     pieces.push(text);
+  }
+  // Inline emphasis may split a single factual sentence into several DOM text nodes.
+  // Also retain each rendered paragraph or item as the player reads it.
+  for (const block of main.querySelectorAll('p, li, dd, dt, figcaption, summary')) {
+    if (!block.closest('[aria-hidden="true"], [inert]') && block.checkVisibility({ visibilityProperty: true })) {
+      const text = block.innerText.replace(/\s+/g, ' ').trim();
+      if (text) pieces.push(text);
+    }
   }
   return pieces;
 };
@@ -73,7 +82,14 @@ export async function captureSegments(page, route) {
   const steps = page.locator('main [data-step-tabs] [role="tab"]');
   const railCount = await railSteps.count();
   const stepCount = await steps.count();
-  if (railCount) {
+  if (route === '/maps/revelations') {
+    const ids = await page.locator('.rev-quest-index a[href]').evaluateAll(links => links.map(link => link.hash.slice(1)));
+    for (const id of ids) {
+      await selectQuestStep(page, id);
+      await collect();
+      await visitTabs();
+    }
+  } else if (railCount) {
     for (let index = 0; index < railCount; index += 1) {
       await railSteps.nth(index).click();
       await page.locator(`#${await railSteps.nth(index).getAttribute('aria-controls')}`).waitFor({ state: 'visible' });
@@ -90,15 +106,105 @@ export async function captureSegments(page, route) {
   } else {
     await visitTabs();
   }
-  // An area picker (the Revelations island ring) shows one area's spots at a time: visit every area.
-  const picks = page.locator('main [data-area-picker] button');
+  // Shadows shows one act of the quest at a time.
+  if (route === '/maps/shadows-of-evil') {
+    for (const act of await page.getByRole('navigation', { name: 'Quest acts' }).getByRole('link').all()) {
+      await act.click();
+      await act.and(page.locator('[aria-current="step"]')).waitFor();
+      await collect();
+      // Act I shows one district's ritual item at a time.
+      for (const district of await page.getByRole('group', { name: 'Choose a district' }).getByRole('button').all()) {
+        await district.click();
+        await collect();
+      }
+    }
+  }
+  // Der's quest and bow guides show one stage at a time.
+  if (route === '/maps/der-eisendrache') {
+    for (const [index] of DER_STEPS.entries()) {
+      await page.getByRole('button', { name: 'Quest steps', exact: true }).click();
+      await page.getByRole('navigation', { name: 'Quest steps', exact: true }).getByRole('link').nth(index + 1).click();
+      await page.locator('.dq-current[id="' + DER_STEPS[index][0] + '"]').waitFor();
+      await collect();
+    }
+  }
+  if (route === '/maps/der-eisendrache/step-details') {
+    const picker = page.getByRole('combobox', { name: 'Quest step', exact: true });
+    for (let number = 1; number <= DER_STEPS.length; number += 1) {
+      await picker.selectOption(`step-${number}`);
+      await page.locator(`#step-${number}`).waitFor();
+      await collect();
+    }
+  }
+  if (route.startsWith('/maps/der-eisendrache/bows/')) {
+    const stages = page.locator('main nav.castle-stages a');
+    for (const stage of await stages.all()) {
+      await stage.click();
+      await stage.and(page.locator('[aria-current="step"]')).waitFor();
+      await collect();
+      const field = page.locator('main .bow-field__choices button');
+      for (const choice of await field.all()) {
+        await choice.click();
+        await collect();
+      }
+    }
+  }
+  if (route === '/maps/gorod-krovi/valves') {
+    await page.getByRole('combobox', { name: 'Green light starts at' }).selectOption('Dragon Command');
+    await page.getByRole('combobox', { name: 'Master Cylinder is at' }).selectOption('Armory');
+    await page.getByText('Five settings ready.', { exact: true }).waitFor();
+    await collect();
+  }
+  const wispLocations = page.getByRole('combobox', { name: '8 Possible Wisp Objects', exact: true });
+  if (await wispLocations.count()) {
+    const hunt = page.getByRole('combobox', { name: 'Active Wisp hunt' });
+    for (const pass of ['first', 'second']) {
+      await hunt.selectOption(pass);
+      for (const value of await wispLocations.locator('option').evaluateAll(options => options.map(option => option.value))) {
+        await wispLocations.selectOption(value);
+        await collect();
+      }
+    }
+  }
+  const secrets = page.getByRole('combobox', { name: 'Map secret', exact: true });
+  if (await secrets.count()) {
+    for (const id of await secrets.locator('option').evaluateAll(options => options.map(option => option.value))) {
+      await secrets.selectOption(id);
+      await page.locator('li.guide-seq__step:visible').filter({ has: page.locator('h3') }).first().waitFor();
+      await page.waitForFunction(value => !document.getElementById(value)?.hidden, id);
+      await collect();
+      await visitTabs();
+    }
+  }
+  // Watch the challenge monitor and both speed-run routes change as players select them.
+  for (const groupName of ['Choose the lit challenge', 'Choose a run route']) {
+    const choices = page.getByRole('group', { name: groupName, exact: true }).getByRole('button');
+    for (const choice of await choices.all()) {
+      await choice.click();
+      await choice.and(page.locator('[aria-pressed="true"]')).waitFor();
+      await collect();
+      const splits = page.getByRole('group', { name: 'Choose a run split' }).getByRole('button');
+      for (const split of await splits.all()) {
+        await split.click();
+        await collect();
+      }
+    }
+  }
+  // Each area exposes its own spot names and timestamps.
+  const picks = page.getByRole('group', { name: 'Region', exact: true }).getByRole('button');
   for (let index = 0; index < await picks.count(); index += 1) {
     await picks.nth(index).click();
     await collect();
   }
+  const checkpoints = page.getByRole('navigation', { name: 'Origins speed run checkpoints' }).getByRole('button');
+  for (let index = 0; index < await checkpoints.count(); index += 1) {
+    await checkpoints.nth(index).click();
+    await checkpoints.nth(index).and(page.locator('[aria-current="step"]')).waitFor();
+    await collect();
+  }
   // The Origins UI still contains the original staff text; its controls are
   // expandable buttons rather than tab roles, so visit every staff option.
-  const staffOptions = page.locator('main .gref-tabs button[aria-expanded]');
+  const staffOptions = page.locator('main .gref-tabs button[aria-expanded]:visible');
   for (let index = 0; index < await staffOptions.count(); index += 1) {
     await staffOptions.nth(index).evaluate((button) => {
       const disclosure = button.closest('details');

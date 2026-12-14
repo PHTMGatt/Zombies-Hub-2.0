@@ -4,7 +4,8 @@
  * reference lists. Same step ids and order. Moved here 2026-11-16 (Bryen flat main-guide spec); no fact was dropped.
  */
 import React from 'react';
-import PickTool from '../../../../shared/guide/PickTool';
+import ArchOvumCircles from '../components/ArchOvumCircles';
+import FlagDefense from '../components/FlagDefense';
 import RunNote from '../../../../shared/guide/RunNote';
 import soeGuide from './soeGuide';
 
@@ -49,7 +50,7 @@ const trainNote = () => React.createElement(RunNote, {
 });
 
 // From the Arch-Ovum note: "Nero: Nero’s room. Jackie Vincent: Ruby Rabbit. Floyd: Boxing Gym. Jessica: Black Lace."
-const keeperPicker = () => React.createElement(PickTool, {
+const keeperPicker = () => React.createElement(ArchOvumCircles, {
   storageKey: CHARACTER_KEY,
   mapId: MAP,
   prompt: 'Who are you playing?',
@@ -104,10 +105,10 @@ const soeGuideSteps = [
     ],
     // added 2026-12-07
     tips: [
-      { k: 'Any order', v: 'Everything before the flag step can be done in any order' },
+      { k: 'District order', v: 'You can complete the four district rituals in any order. The four Gateworms open the Sacred Place, and sword charging can overlap the rituals.' },
       { k: 'Spawns', v: 'Every ritual spawns Keepers. The 2nd and 4th also spawn a Margwa' },
     ],
-    checklist: [{ k: 'Junction — Nero', v: 'Truck box: Summoning Key + pen' }, { k: 'Canals — Ruby Rabbit', v: 'Expose the police badge' }, { k: 'Waterfront — Boxing Gym', v: 'Expose the championship belt' }, { k: 'Footlight — Black Lace', v: 'Kill the Margwa that spawns' }],
+    checklist: [{ k: 'Junction — Nero', v: 'Truck crate: Summoning Key. Crane crate outside Easy Street: Lawyer’s Pen' }, { k: 'Canals — Ruby Rabbit', v: 'Expose the police badge' }, { k: 'Waterfront — Boxing Gym', v: 'Expose the championship belt' }, { k: 'Footlight — Black Lace', v: 'Take the producer’s toupee to the club altar' }],
     how: phase(RITUALS).notes,
   },
   {
@@ -142,6 +143,7 @@ const soeGuideSteps = [
     refs: [
       { type: 'sequence', label: 'Order', items: ['Four Gateworms', 'Summoning Key on the table', 'Survive ~30 s'] },
       { type: 'facts', label: 'In the ritual room', items: [
+        { k: 'Sword', v: 'Not needed for this ritual' },
         { k: 'Pedestals', v: 'The 2 on the altar side make wall-run walls; the 2 far ones make a path back' },
         // added 2026-12-07
         { k: 'When it ends', v: 'The Shadowman takes the key, a Margwa spawns and Pack-a-Punch opens' },
@@ -157,9 +159,8 @@ const soeGuideSteps = [
     critical: [line(UPGRADE, /one of these locations can be completed per round/)],
     refs: [
       { type: 'custom', key: 'keeper', render: keeperPicker },
-      { type: 'chips', label: 'Red circles', items: ['Black Lace front', 'Canals, between the workbench and Ruby Rabbit', 'Anvil front', 'Easy Street entrance (Junction)'] },
       { type: 'facts', label: 'Your circle', items: [
-        { k: 'Margwas', v: '2 solo, up to 4 in co-op' },
+        { k: 'Margwas', v: 'Up to 2 solo, up to 4 in co-op' },
         // added 2026-12-07
         { k: 'Target', v: 'The ones from your circle only chase you' },
         { k: 'Video tip', v: 'With the Pop Shocks gum, one knife kills a Margwa' },
@@ -179,8 +180,10 @@ const soeGuideSteps = [
     goal: 'Raise the book in Nero’s room, take the flag underground, defend it at each district’s placements, deliver it to that ritual table.',
     critical: [line(FLAG, /flag takes too much damage/)],
     refs: [
+      { type: 'custom', key: 'flag-defense', render: () => React.createElement(FlagDefense) },
       { type: 'sequence', label: 'District order', items: ['Canals', 'Waterfront', 'Footlight', 'Junction'] },
       { type: 'facts', label: 'The flag', items: [
+        { k: 'Route choice', v: 'The sequence above follows the walkthrough. A speed run can start at Junction and save Waterfront for last.' },
         { k: 'Each district', v: 'Defend the flag at 2 purple-lightning spots until the chime (Max Ammo each time)' },
         // added 2026-12-07
         { k: 'Book', v: 'On the floor in Nero’s room once everyone has the upgraded sword' },

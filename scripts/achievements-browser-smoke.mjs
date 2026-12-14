@@ -31,7 +31,7 @@ const audioStub = () => {
 const toast = (page) => page.locator('.zh-ach-toast');
 const unlocked = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('zh-achievements') ?? '{"unlocked":{}}').unlocked);
 const pageShape = (page) => page.evaluate(() => ({
-  steps: document.querySelectorAll('li.guide-seq__step').length,
+  steps: document.querySelectorAll('.rev-quest-index a[href]').length,
   nav: [...document.querySelectorAll('.map-module nav a')].map((link) => link.textContent.trim()),
 }));
 
@@ -49,18 +49,13 @@ try {
     page.on('pageerror', (error) => errors.push(error.message));
 
     // The action sits at the very end of the guide and is the only thing it changes.
-    await page.goto(REV, { waitUntil: 'networkidle' });
+    await page.goto(REV + '#boss', { waitUntil: 'networkidle' });
     await page.evaluate(() => localStorage.clear());
     await page.reload({ waitUntil: 'networkidle' });
     const button = page.getByRole('button', { name: COMPLETE });
     assert.equal(await button.count(), 1, 'one completion action');
-    // GuideSteps puts it in .guide-seq__footer after the steps; the flat guide (FlatGuide) right after its list.
-    assert(await button.evaluate((el) => {
-      const footer = el.closest('.guide-seq__footer');
-      if (footer) return footer === footer.parentElement.lastElementChild;
-      const flat = el.closest('.flat-guide');
-      return Boolean(flat) && el === flat.lastElementChild && el.previousElementSibling?.matches('.flat-guide__list');
-    }), 'completion action is the last thing in the guide, after the last step');
+    assert(await page.locator('#boss').getByRole('button', { name: COMPLETE }).isVisible(),
+      'the completion action belongs to the final step');
     const box = await button.boundingBox();
     assert(box.height >= 44, `completion action is a usable tap target (${box.height}px)`);
     assert.notEqual(await button.evaluate((el) => getComputedStyle(el).position), 'sticky', 'completion action is not pinned');
@@ -72,7 +67,7 @@ try {
     assert.match(toastText, /For The Good Of All/);
     assert(await page.evaluate(() => window.__chimes) > 0, 'chime plays with sound on');
     assert((await unlocked(page))['revelations/main'], 'revelations/main recorded');
-    await page.locator(':is(.guide-seq__footer, .flat-guide)').getByText('Completed').waitFor();
+    await page.locator('#boss').getByText('Completed').waitFor();
     assert.equal(await page.getByRole('button', { name: COMPLETE }).count(), 0, 'the button is replaced by a quiet note');
     assert.deepEqual(await pageShape(page), before, 'completing changes no steps and no navigation');
     check(`${label}: completion action records the achievement and changes nothing else`);

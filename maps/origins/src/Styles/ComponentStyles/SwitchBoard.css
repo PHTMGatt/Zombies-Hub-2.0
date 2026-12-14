@@ -2,15 +2,16 @@
 .origins-module .switch-board {
   --switch-accent: #d8a8ff;
   --switch-set: #7dffbf;
-  margin: 1.25rem 0 0;
-  padding: 0;
+  margin: 0;
+  padding: 1rem;
+  border-radius: 14px;
+  background: var(--o-panel);
   color: #eef6fb;
   font-size: 1.0625rem;
   line-height: 1.45;
 }
 .origins-module .switch-board__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; }
 .origins-module .switch-board__head h3 { margin: 0; color: var(--switch-accent); font-size: 1.35rem; }
-.origins-module .switch-board__modes,
 .origins-module .switch-board__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
 .origins-module .switch-board button {
   min-height: 44px;
@@ -28,18 +29,33 @@
 .origins-module .switch-board button:focus-visible { outline: 2px solid var(--switch-accent); outline-offset: 2px; }
 .origins-module .switch-board__help { margin: 0.6rem 0 0; color: #cfdbe5; }
 .origins-module .switch-board__controls > span { color: #cfdbe5; }
-.origins-module .switch-board__count { margin: 0.6rem 0 0; }
-.origins-module .switch-board__count a { color: var(--switch-accent); font-weight: 600; }
-.origins-module .switch-board__grid { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1rem; }
-.origins-module .switch-card__static,
-.origins-module .switch-card__button { display: flex; align-items: center; gap: 0.7rem; width: 100%; min-height: 56px; padding: 0.3rem 0; text-align: left; }
-.origins-module .switch-board .switch-card__button { padding: 0.3rem 0.5rem; border-color: rgba(216, 168, 255, 0.3); }
-.origins-module .switch-card.is-set .switch-card__button { border-color: var(--switch-set); }
+.origins-module .switch-board__count { margin: 0 auto 0 0; color: var(--switch-set); }
+.origins-module .switch-board__sub { margin: 1.1rem 0 0; color: var(--switch-accent); font-size: 1.125rem; }
+.origins-module .switch-board__map { margin: 0.8rem 0 0; }
+/* The box is exactly the picture's size, so the dials stay on their painted spots at any width. */
+.origins-module .switch-map { position: relative; width: 100%; max-width: min(1100px, max(560px, (100svh - 180px) * 4 / 3)); margin: 0 auto; aspect-ratio: 4 / 3; container-type: inline-size; }
+.origins-module .switch-board .switch-map__dial {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: max(44px, 7.4cqw);
+  height: max(44px, 7.4cqw);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.origins-module .switch-map__dial .switch-dial { display: block; width: max(28px, 7.4cqw); height: max(28px, 7.4cqw); filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.8)); }
+.origins-module .switch-map__dial .switch-dial.is-set { filter: drop-shadow(0 0 5px #7dffbf) drop-shadow(0 0 10px rgba(125, 255, 191, 0.8)); }
+.origins-module .switch-board .switch-map__dial:hover { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55); }
+.origins-module .switch-board__map img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 8px; }
+.origins-module .switch-board__map figcaption { margin-top: 0.5rem; color: #eef6fb; font-weight: 600; }
+.origins-module .switch-board__grid { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.5rem 1rem; }
+.origins-module .switch-card__static { display: flex; align-items: center; gap: 0.7rem; width: 100%; min-height: 56px; padding: 0.3rem 0; text-align: left; }
 .origins-module .switch-card__copy { display: grid; gap: 0.05rem; min-width: 0; }
 .origins-module .switch-card__copy strong { color: #fff; font-size: 1.0625rem; }
 .origins-module .switch-card__dir { color: var(--switch-accent); font-weight: 700; }
-.origins-module .switch-card__status { font-weight: 700; color: #ffd27a; }
-.origins-module .switch-card__status.is-set { color: var(--switch-set); }
 .origins-module .switch-card__copy small { color: #b9c8d4; font-size: 0.9rem; line-height: 1.25; }
 .origins-module .switch-board__extra { margin-top: 0.8rem; }
 .origins-module .switch-board__extra a { display: inline-flex; flex-direction: column; min-height: 44px; justify-content: center; color: var(--switch-accent); text-decoration: none; }
@@ -50,4 +66,7 @@
 .origins-module .switch-dial__arm { transform-box: view-box; transform-origin: 32px 32px; transition: transform 0.28s cubic-bezier(0.3, 1.4, 0.5, 1); }
 .origins-module .switch-dial.is-set { filter: drop-shadow(0 0 6px rgba(125, 255, 191, 0.65)); }
 @media (prefers-reduced-motion: reduce) { .origins-module .switch-dial__arm { transition: none; } }
-@media (max-width: 480px) { .origins-module .switch-board:not(.is-practice) .switch-board__grid { grid-template-columns: minmax(0, 1fr); } }
+/* Phone held sideways: the whole map fits on the screen. */
+@media (max-height: 500px) {
+  .origins-module .switch-map { width: min(100%, calc((100svh - 1rem) * 4 / 3)); }
+}

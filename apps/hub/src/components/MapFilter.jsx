@@ -25,6 +25,8 @@ export function useMapFilter(page) {
 
   // A remembered choice shows in the address bar too, so the link always matches what is on screen.
   useEffect(() => {
+    // An explicit All link overrides this device's saved filter for this visit.
+    if (fromUrl === DEFAULT_FILTER) return;
     if (fromUrl !== (filter === DEFAULT_FILTER ? null : filter)) {
       setSearchParams((params) => {
         const next = new URLSearchParams(params);

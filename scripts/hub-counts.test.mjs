@@ -40,8 +40,8 @@ test('the Full guides chip counts guides, not cards, on both pages', () => {
   const guides = dedicatedGuideSlugs.length;
   assert.equal(filterCounts('allmaps', mapData)['full-guides'], guides, '/allmaps chip');
   assert.equal(filterCounts('easter-eggs', quests, { hasVideo })['full-guides'], guides, '/easter-eggs chip');
-  // The cards themselves stay: Origins shows in Black Ops 2 and Black Ops 3, both open the one guide.
-  assert(applyFilter('allmaps', 'full-guides', mapData).length >= guides);
+  // Both versions have destinations on the one Origins guide card.
+  assert.equal(applyFilter('allmaps', 'full-guides', mapData).length, guides);
 });
 
 test('the other chips count the cards they show', () => {
@@ -49,7 +49,7 @@ test('the other chips count the cards they show', () => {
   assert.equal(all.all, mapData.length);
   assert.equal(all['easter-eggs'], quests.length);
   const eggs = filterCounts('easter-eggs', quests, { hasVideo });
-  assert.equal(eggs.all, quests.length);
+  assert.equal(eggs.all, eggs['full-guides'] + eggs['video-guides'] + eggs['map-info']);
   assert.equal(eggs['video-guides'], applyFilter('easter-eggs', 'video-guides', quests, { hasVideo }).length);
 });
 

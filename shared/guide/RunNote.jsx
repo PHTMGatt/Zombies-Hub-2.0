@@ -16,7 +16,8 @@ export default function RunNote({ storageKey, mapId, label, hint, slots, placeho
   const empty = slots.map(() => '');
   const load = () => {
     const saved = read(storageKey, empty);
-    return Array.isArray(saved) && saved.length === slots.length ? saved : empty;
+    if (!Array.isArray(saved) || saved.length !== slots.length) return empty;
+    return saved.map(value => typeof value === 'string' || typeof value === 'number' ? String(value) : '');
   };
   const [values, setValues] = useState(load);
   const id = useId();
@@ -38,7 +39,7 @@ export default function RunNote({ storageKey, mapId, label, hint, slots, placeho
   }, [storageKey, mapId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const update = (index, value) => {
-    const next = values.map((slot, i) => (i === index ? value : slot));
+    const next = load().map((slot, i) => (i === index ? value : slot));
     setValues(next);
     write(storageKey, next);
     window.dispatchEvent(new CustomEvent(SYNC_EVENT, { detail: { key: storageKey } }));

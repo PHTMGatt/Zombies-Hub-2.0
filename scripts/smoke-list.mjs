@@ -20,6 +20,8 @@ export const BROWSER_SMOKES = [
   'scripts/gorod-browser-smoke.mjs',
   'scripts/coming-soon-browser-smoke.mjs',
   'scripts/offline-browser-smoke.mjs',
+  'scripts/keyboard-focus-browser-smoke.mjs',
+  'scripts/guide-address-browser-smoke.mjs',
   'scripts/content-browser-smoke.mjs',
 ];
 

@@ -3,6 +3,10 @@ import React, { useId } from 'react';
 // Clockwise degrees (screen space) that turn the base drawing — rounded end pointing right — to each direction.
 export const DIRECTION_ANGLE = { Right: 0, Down: 90, Left: 180, Up: 270 };
 
+// Angle increases by 90° on each press; untouched match positions come from the shared game data.
+export const gameStartAngle = item => DIRECTION_ANGLE[item.direction] - item.turnsFromUntouched * 90;
+export const isSet = (item, angle) => (angle - DIRECTION_ANGLE[item.direction]) % 360 === 0;
+
 /*
  * An accurate Lightning Staff switch: a ring with a bar through it. The flat handle sticks out of
  * the ring on one side; the rounded end sits inside the ring and points the arrow direction, marked

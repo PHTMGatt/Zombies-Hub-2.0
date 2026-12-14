@@ -1,13 +1,185 @@
-/* Shadows of Evil main guide: flat list on one calm panel (list styles: shared/guide/flat-guide.css). */
-.shadows-module .soe-page__content.soe-main-flat {
-  --flat-accent: #ffb454;
-  --flat-ink: #fff7ec;
-  --flat-text: #eadfce;
-  width: min(100% - 1.5rem, var(--zh-panel-width));
-  margin: 1rem auto 2rem;
-  padding: 0.75rem clamp(1rem, 3vw, 2rem) 1.5rem;
-  border-radius: var(--zh-radius-panel);
-  background: rgba(14, 8, 4, 0.93);
+/* The guide's tools are shared with other pages, so they take their colours from here. */
+.shadows-module {
+  --guide-accent: #f0b79f;
+  --guide-ink: #fff0df;
+  --guide-muted: #e1d3ce;
+  --guide-line: #8a6a5d;
+  --guide-surface-2: #2c2227;
 }
-.shadows-module .soe-main-flat .flat-guide { width: 100%; }
-.shadows-module .soe-main-flat__related { display: inline-flex; align-items: center; min-height: var(--zh-target); margin-top: 0.75rem; color: #ffb454; font-weight: 600; }
+.shadows-module .gref__label { color: var(--soe-gold); font-size: .95rem; letter-spacing: 0; text-transform: none; }
+.shadows-module .gref__label small { color: var(--guide-muted); font-size: .85rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+
+.shadows-module .soe-main { display: grid; grid-template-columns: minmax(13rem,.65fr) minmax(0,2.35fr); align-items: start; gap: clamp(1.2rem,2.8vw,2.5rem); }
+.shadows-module .soe-main-route { width: 100%; max-width: none; margin: 0; }
+
+/* Playbill: title and the four acts. */
+.soe-playbill {
+  position: sticky; top: calc(var(--hub-pin-height,4rem) + .9rem); padding: 1.35rem 1.15rem .8rem; isolation: isolate;
+  border: 1px solid #756056; border-top: 4px double #dbaa75;
+  background: linear-gradient(140deg,#3c272d 0,#2d2128 33%,#15181a 94%);
+}
+.soe-playbill::before, .soe-playbill::after { content: ''; position: absolute; top: .24rem; width: .8rem; height: .8rem; border-top: 1px solid #ba9372; }
+.soe-playbill::before { left: .25rem; border-left: 1px solid #ba9372; }
+.soe-playbill::after { right: .25rem; border-right: 1px solid #ba9372; }
+.shadows-module .soe-playbill h2 { margin: .2rem 0 .65rem; font-size: clamp(2.1rem,3.4vw,3.45rem); }
+.soe-playbill__bill p { margin: 0 0 .95rem; color: #e1d3ce; font-size: .96rem; }
+.soe-acts { border-block: 3px double #795e51; }
+.soe-acts a { display: flex; align-items: center; gap: .6rem; min-height: 48px; padding: .45rem .5rem; color: #f1dfc8; font-weight: 600; text-decoration: none; }
+.soe-acts a + a { border-top: 1px solid #554348; }
+.soe-acts i { width: 1.7rem; color: #e8b38e; font: italic 1.12rem/1 var(--soe-serif); }
+.soe-acts a:hover { color: #fff; }
+.soe-acts a[aria-current] { color: #ffe0ad; background: #4a3136; box-shadow: inset 0 0 0 1px #d99e7c; }
+.soe-acts a:focus-visible { outline: 2px solid #ffe3bc; outline-offset: -3px; }
+.soe-act-short { display: none; }
+
+/* Steps of the current act. */
+.soe-route { display: grid; gap: .95rem; margin: 0; padding: 0; list-style: none; }
+.shadows-module .soe-route .soe-step {
+  display: block; min-width: 0; padding: clamp(1rem,1.6vw,1.4rem);
+  border: 1px solid #715952; border-top: 3px double #be9173;
+  background: linear-gradient(113deg,#312329,#211d22 74%);
+}
+.shadows-module .soe-route .soe-step[hidden] { display: none; }
+.soe-step-head { display: flex; align-items: center; gap: .8rem; }
+.soe-step-head .flat-guide__num { display: grid; place-items: center; min-width: 2.7rem; min-height: 2.55rem; margin: 0; color: #f0b79f; border-block: 1px solid #a97969; font: italic 1.6rem/1 var(--soe-serif); }
+.shadows-module .soe-step-head .flat-guide__title { color: #ffead7; font: normal clamp(1.55rem,2.7vw,2.45rem)/1.12 var(--soe-serif); letter-spacing: -.045em; }
+.soe-step-goal { max-width: 72ch; margin: .65rem 0; color: #eaded7; }
+.soe-step-links { margin-top: .35rem; }
+.soe-step-links a { text-decoration: none; }
+.soe-step-links a:hover { text-decoration: underline; }
+.shadows-module .soe-step h3 { margin: 0; color: #fff0d9; font: normal 1.3rem/1.15 var(--soe-serif); letter-spacing: -.02em; }
+.soe-counts { display: flex; flex-wrap: wrap; gap: .1rem 1.5rem; margin: .4rem 0; color: #e2d4c9; }
+.soe-counts strong { color: var(--soe-gold); font-size: 1.1rem; }
+
+/* 01: one district at a time, photo first. */
+.soe-district { margin-top: 1rem; overflow-anchor: none; }
+.soe-district-picker, .shadows-module .pick-tool__options { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 2px; }
+.soe-district-picker button, .shadows-module .pick-tool__options button {
+  min-height: 48px; padding: .35rem .2rem; border: 1px solid #795d5c; border-radius: 0; background: linear-gradient(#3a2a30,#261f27);
+  color: #f3e2d5; font: normal clamp(1rem,1.5vw,1.28rem)/1.15 var(--soe-serif); cursor: pointer;
+}
+.soe-district-picker button:hover, .shadows-module .pick-tool__options button:hover { border-color: #f2b4ab; color: #fff; }
+.soe-district-picker button[aria-pressed="true"], .shadows-module .pick-tool__options button[aria-pressed="true"] {
+  border-color: #e8a39f; background: linear-gradient(130deg,#783d44,#4d2c37); color: #ffe5d7;
+}
+.soe-district-picker button:focus-visible, .shadows-module .pick-tool__options button:focus-visible { outline: 2px solid #ffe3bc; outline-offset: 2px; }
+.soe-district-scene { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); align-items: center; gap: clamp(.8rem,2vw,1.6rem); margin-top: .9rem; }
+.soe-district-scene .zoom-image__open img { aspect-ratio: 1.73; object-fit: cover; }
+.soe-district-note p { margin: .45rem 0 0; color: #eaded7; }
+.soe-district-note .soe-altar { padding-top: .5rem; border-top: 1px solid #5d4849; }
+.soe-altar strong { color: var(--soe-gold); }
+
+/* 04: the answer to "Who are you playing?". */
+.shadows-module .pick-tool__answer { padding: .5rem .75rem; border: 1px solid #8a6a5d; border-radius: 0; background: #2c2227; font-size: 1rem; }
+
+/* 02: the tram line sits over the three notes it fills. */
+.shadows-module .soe-route .soe-sword { border-color: #6b8580; border-top-color: #b6c9aa; background: linear-gradient(112deg,#1d3635,#202c2f 50%,#222027); }
+.soe-tram-line { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .5rem; max-width: 36rem; margin: .8rem 0 .5rem; }
+.soe-tram-line p:first-child { grid-column: span 2; }
+.soe-tram-line p { align-self: end; margin: 0; padding-bottom: .35rem; border-bottom: 2px solid #9fc7b6; color: #fff0cf; font: 500 1.08rem/1.25 var(--soe-serif); }
+.soe-sword .run-note { max-width: 36rem; }
+.shadows-module .soe-sword .run-note .gref__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.shadows-module .run-note__slots { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .5rem; }
+.shadows-module .run-note__slots input { border-radius: 0; }
+.soe-charge { margin: .8rem 0 0; color: #dcdfd8; }
+.soe-charge strong { margin-inline-end: .4rem; color: var(--soe-mint); }
+
+/* 05: every flag spot, beside the tool that tracks the current one. */
+.soe-flag-spots { margin-top: .9rem; }
+.soe-flag-spots dl { margin: .35rem 0 0; }
+.soe-flag-spots dl > div { display: grid; grid-template-columns: 7.2rem minmax(0,1fr); gap: .1rem .7rem; padding: .5rem 0; border-top: 1px solid #5d4849; }
+.soe-flag-spots dt { color: #fff0d9; font: normal 1.1rem/1.25 var(--soe-serif); }
+.soe-flag-spots dt small { display: block; color: var(--soe-mint); font: 500 .88rem/1.35 system-ui,sans-serif; }
+.soe-flag-spots dd { margin: 0; color: #ece0d9; line-height: 1.4; }
+.soe-flag-spots ol { margin: 0; padding-inline-start: 1.15rem; }
+.soe-flag-spots li::marker { color: var(--soe-gold); }
+
+/* 07: who stands where. */
+.shadows-module .soe-route .soe-finale { border-color: #94735e; background: linear-gradient(112deg,#35282a,#212429 75%); }
+.soe-tram { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); align-items: center; gap: clamp(.8rem,2vw,1.6rem); margin-top: .9rem; }
+.soe-tram ul { margin: 0; padding: 0; list-style: none; }
+.soe-tram li { display: grid; grid-template-columns: 7rem minmax(0,1fr); gap: .1rem .8rem; padding: .6rem 0; }
+.soe-tram li + li { border-top: 1px solid #5d4849; }
+.soe-tram li span { color: var(--soe-mint); font-size: .88rem; line-height: 1.3; }
+.soe-tram li p { margin: 0; color: #dddfd9; }
+.soe-tram li p strong { display: block; color: #fff0d9; }
+
+/* Photos enlarge on tap; a corner mark says so without covering the picture. */
+.shadows-module .zoom-image__hint { display: grid; place-items: center; right: .35rem; bottom: .35rem; width: 1.75rem; height: 1.75rem; padding: 0; font-size: 0; }
+.shadows-module .zoom-image__hint::before { content: ''; width: .75rem; height: .75rem; background: linear-gradient(#fff,#fff) 0 0/.4rem 2px,linear-gradient(#fff,#fff) 0 0/2px .4rem,linear-gradient(#fff,#fff) 100% 100%/.4rem 2px,linear-gradient(#fff,#fff) 100% 100%/2px .4rem; background-repeat: no-repeat; }
+
+.soe-next-act {
+  display: flex; align-items: center; gap: .5rem; min-height: 52px; margin-top: .95rem; padding: .5rem 1rem;
+  border: 1px solid #a67b5d; background: #2b2125; color: #ffe0ad; font: normal 1.25rem/1.2 var(--soe-serif); text-decoration: none;
+}
+.soe-next-act span { color: #e1d3ce; font: 500 .95rem/1.2 system-ui,sans-serif; }
+.soe-next-act svg { margin-inline-start: auto; }
+.soe-next-act:hover { border-color: #ffd0a1; background: #3d2a2f; }
+.soe-next-act:focus-visible { outline: 2px solid #ffe3bc; outline-offset: 2px; }
+.soe-guide-end { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1.4rem; margin-top: .9rem; }
+
+/* Step details page. */
+.shadows-module .soe-step-details { flex: 1; }
+.shadows-module .soe-step-details > p { margin: 0 0 1rem; color: var(--soe-muted); }
+.soe-detail-index { display: flex; flex-wrap: wrap; gap: .1rem 1.15rem; }
+.soe-detail-index a { display: inline-flex; min-height: 44px; align-items: center; color: var(--soe-gold); font-weight: 650; text-decoration: underline; text-underline-offset: .24em; }
+.soe-step-details .step-details { width: min(100%,59rem); margin: 1rem 0 0; padding: 0; }
+.soe-step-details .step-details__step { padding-block: 1.45rem; }
+.soe-step-details .step-details__step h3 { font: normal 1.65rem/1.2 var(--soe-serif); }
+.soe-step-details .step-details__ref h4 { color: var(--soe-mint); }
+
+@media(min-width: 690px) {
+  /* The flag tool and every flag spot sit side by side. */
+  .shadows-module .soe-route .soe-flag:not([hidden]) { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 0 1.6rem; align-items: start; }
+  .soe-route .soe-flag > :not(.soe-flag-run,.soe-flag-spots) { grid-column: 1 / -1; }
+  .soe-route .soe-flag-spots { margin-top: .5rem; }
+}
+
+/* Upright phones and tablets: the acts stay pinned while their steps scroll. */
+@media(max-width: 960px) {
+  .shadows-module .soe-main { display: block; }
+  .soe-playbill { display: contents; }
+  .soe-playbill::before, .soe-playbill::after { display: none; }
+  .shadows-module .soe-playbill h2 { margin: 0 0 .2rem; font-size: 2.1rem; }
+  .soe-playbill__bill p { margin-bottom: .7rem; }
+  .soe-acts {
+    position: sticky; top: var(--hub-pin-height,0px); z-index: 5; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin-bottom: 1rem;
+    border: 0; background: #2a2024; box-shadow: 0 0 0 100vmax #2a2024, 0 1px 0 100vmax #9e7960; clip-path: inset(0 -100vmax -1px);
+  }
+  .soe-acts a { flex-direction: column; justify-content: center; gap: .15rem; min-height: 54px; padding: .3rem .1rem; font-size: .84rem; line-height: 1.2; text-align: center; }
+  .soe-acts a + a { border-top: 0; border-left: 1px solid #554348; }
+  .soe-acts i { width: auto; font-size: 1rem; }
+  .soe-act-title { display: none; }
+  .soe-act-short { display: inline; }
+}
+@media(max-width: 600px) {
+  .shadows-module .soe-route .soe-step { padding: .85rem; }
+  .soe-step-head { gap: .65rem; }
+  .soe-step-head .flat-guide__num { min-width: 2rem; min-height: 2.1rem; font-size: 1.28rem; }
+  .soe-step-goal { font-size: .98rem; }
+  .soe-district { margin-top: .75rem; }
+  .soe-district-picker button { padding-inline: 0; font-size: clamp(.8rem,3.7vw,1.1rem); letter-spacing: -.015em; }
+  .shadows-module .pick-tool__options button { font-size: .95rem; }
+  .soe-district-scene, .soe-tram { grid-template-columns: minmax(0,1fr); gap: .75rem; }
+  .soe-district-scene { margin-top: .5rem; }
+  .soe-tram li { grid-template-columns: 6.4rem minmax(0,1fr); padding: .5rem 0; }
+}
+/* Phones held sideways: the playbill comes back as a side column. */
+@media(max-height: 510px) and (orientation: landscape) and (min-width: 690px) {
+  .shadows-module .soe-main { display: grid; grid-template-columns: minmax(10rem,.6fr) minmax(0,2.4fr); gap: .9rem; }
+  .soe-playbill { display: block; top: .5rem; padding: 0; border: 0; background: none; }
+  .shadows-module .soe-playbill h2 { font-size: 1.6rem; }
+  .soe-playbill__bill p { margin-bottom: .5rem; font-size: .88rem; line-height: 1.4; }
+  .soe-acts { position: static; display: block; margin: 0; border-block: 3px double #795e51; background: none; box-shadow: none; clip-path: none; }
+  .soe-acts a { flex-direction: row; justify-content: flex-start; gap: .5rem; min-height: 46px; padding-inline: .4rem; font-size: .95rem; text-align: start; }
+  .soe-acts a + a { border-top: 1px solid #554348; border-left: 0; }
+  .soe-acts i { width: 1.3rem; }
+  .soe-district-picker button { font-size: 1.05rem; }
+}
+
+/* On paper there is no act to switch to: print the whole quest, in ink that shows without backgrounds. */
+@media print {
+  .shadows-module .soe-route .soe-step[hidden] { display: block; }
+  .soe-shell .soe-acts, .soe-main-route .soe-next-act, .soe-main-route .soe-guide-end, .shadows-module .soe-step-links { display: none; }
+  .shadows-module .soe-main, .shadows-module .soe-main :not(img) { color: #000 !important; background: none !important; }
+}

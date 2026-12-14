@@ -152,7 +152,7 @@ S3 to S11 were collected 2026-12-07 (wiki via the fandom API, video subtitles on
 - Free 500 points: cook a grenade so it explodes on the ticket on the suit in the laundry window outside spawn; the ticket lands on the crate in front, pick it up. Widow's Wine grenades work too. [S8 00:40] [S4 §Miscellaneous] [S9 27:37] [S6 00:32]
 - Round skip: shoot the Shadowman on the stairs to Nero's room at match start to jump to round 5, then again for 10, then 15. [S8 00:16] [S4 §Miscellaneous]
 - Round skip points: 1000, 4000 and 11000; only in solo, private or local games. [S4 §Miscellaneous] [S4 §Trivia]
-- Noir (black and white) mode: upstairs in the boxing gym, look at the photo and interact; it lasts the whole match. [S8 01:43] [S4 §Miscellaneous] [S10 05:25]
+- Noir (black and white) mode: upstairs in the boxing gym, look at the photo and interact; it lasts the whole match. [S8 01:49] [S4 §Miscellaneous] [S10 05:25]
 - Jumpscare: once the rituals are done, scope the red light on the building across the water from the boxing-gym docks with a sniper; a zombie Richtofen picture and a scream. [S8 01:27] [S4 §Jumpscare]
 - Margwa Mask: after the upgraded sword, shoot six Margwa hearts from the tram on two rides (Waterfront to Footlight, then to Canals); miss one and it resets; a roar confirms, then a spark marks the mask in one of five spots. [S8 04:06] [S10 04:00]
 - Mask spark spots: Black Lace stage, top balcony of the Ruby Rabbit, gym locker room by the bench, corner of the Rift train carriage, the table in Nero's room. [S8 05:12]
@@ -164,6 +164,8 @@ S3 to S11 were collected 2026-12-07 (wiki via the fandom API, video subtitles on
 - "Snakeskin Boots": hold Use on three small radios: boxing gym upstairs desk, Ruby Rabbit entrance table, Footlight station bench. [S8 03:08] [S4 §Songs] [S9 29:14]
 - Instrumental version: use one radio twice, then the other two once each. [S4 §Songs]
 - "Cold Hard Cash": collect three mic parts, then use the Black Lace stage. Mic stand in Nero's room (left of the knife target), wire in the Canals under the Ruby Rabbit stairs opposite the Beast-wall power box, microphone in the Rift. [S8 03:33] [S4 §Songs] [S9 30:40] [S10 03:18]
+
+The side guide plays the requested S8 excerpt from 01:43 to 02:08. The creator lists Jumpscare at 01:30, Noir Mode at 01:49 and Upgraded Lil Arnies at 02:07. The excerpt includes the end of Jumpscare and the transition into the next chapter.
 
 ## Conflicts
 - Symbol rides: Waterfront → Footlight (two, opposite the Bootlegger wall-buy) then Footlight → Canals (the third, Bootlegger side near Canals) [S1] [S3 §Obtaining the Apothicon Swords] vs Canals → Waterfront (two) then Waterfront → Footlight (the third, right side) [S2] [S5 01:37]. MrRoflWaffles gives all three rides: Footlight → Canals left then right, Canals → Waterfront left for both, Waterfront → Footlight right for both [S7 07:56]. Guide keeps the S1 route and shows S2 as "Other route (video)".

@@ -48,3 +48,9 @@ test('Zetsubou Masamune guide uses the giant-spider fang terminology instead of 
     assert.doesNotMatch(source, /pincer/i);
   }
 });
+
+test('the Masamune directions distinguish the second workbench from the KT-4 bench', () => {
+  for (const file of ['zetsGuideSteps.jsx', 'stepDetails.js', 'zetsGear.js']) {
+    assert.match(read('maps/zetsubou-no-shima/src/data/' + file), /second bench beside the KT-4 bench/i);
+  }
+});

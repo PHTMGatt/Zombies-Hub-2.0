@@ -32,25 +32,49 @@ try {
     await page.goto(`${base}/easter-eggs/shangri-la-chronicles`, { waitUntil: 'networkidle' });
     assert.equal(await page.locator('h1').first().textContent(), 'Shangri-La', `${name}: the BO3 Shangri-La entry has its own page`);
     assert.match(await page.locator('.egg-guide__header span').innerText(), /Black Ops 3/, `${name}: the BO3 page is labelled Black Ops 3`);
+    await page.getByRole('button', { name: /^Play .* video guide$/ }).click();
     assert.match(await page.locator('.egg-guide__video iframe').getAttribute('src'), /tctR5oCbxWk/, `${name}: BO3 Shangri-La embeds its verified video`);
+
+    await page.goto(base + '/info/shangri-la?game=Black%20Ops%203');
+    await page.getByRole('link', { name: 'Video guide', exact: true }).click();
+    await page.waitForURL('**/easter-eggs/shangri-la-chronicles');
+    await page.goto(base + '/info/kino-der-toten?game=Black%20Ops%203');
+    const release = page.locator('.release-sheet');
+    const kinoSide = release.getByRole('link', { name: 'Side Easter Eggs' });
+    assert.equal(await kinoSide.getAttribute('href'), '/side-easter-eggs/kino?game=Black%20Ops%203');
+    assert.equal(await release.getByText('Coming soon').count(), 0);
+    await kinoSide.click();
+    await page.getByRole('link', { name: 'Hidden radios' }).click();
+    assert.equal(new URL(page.url()).searchParams.get('game'), 'Black Ops 3');
+    assert.match(await page.locator('#radios').innerText(), /Pharo wall-buy; press Use/);
 
     await page.goto(`${base}/easter-eggs/tranzit`, { waitUntil: 'networkidle' });
     assert.equal(await page.locator('h1').first().textContent(), 'TranZit', `${name}: TranZit has its video page`);
+    await page.getByRole('button', { name: /^Play .* video guide$/ }).click();
     assert.match(await page.locator('.egg-guide__video iframe').getAttribute('src'), /0thNmxkIYH0/, `${name}: TranZit embeds its verified video`);
 
     await page.goto(`${base}/easter-eggs/die-rise`, { waitUntil: 'networkidle' });
     assert.equal(await page.locator('h1').first().textContent(), 'Die Rise', `${name}: Die Rise has its video page`);
+    await page.getByRole('button', { name: /^Play .* video guide$/ }).click();
     assert.match(await page.locator('.egg-guide__video iframe').getAttribute('src'), /kpMbNt_dyME/, `${name}: Die Rise embeds its verified video`);
 
     await page.goto(`${base}/easter-eggs/ascension`, { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: /^Play .* video guide$/ }).click();
     assert.equal(await page.locator('iframe').count(), 1, `${name}: Ascension keeps its video`);
-    // World at War originals are their own entries, and a map in two games links its other versions.
+    // Black Ops editions link to one another. The World at War entries are retired: their old addresses open the same
+    // map's Black Ops page.
     await page.goto(`${base}/allmaps`, { waitUntil: 'networkidle' });
-    const wawSection = page.locator('.game-section', { has: page.locator('.game-title', { hasText: 'World at War' }) });
-    assert.equal(await wawSection.locator('h2, h3').count(), 4, `${name}: four World at War entries on /allmaps`);
+    assert.equal(await page.locator('a.map-card[data-game="World at War"]').count(), 0);
+    for (const [slug, title] of [['nacht-der-untoten', 'Nacht der Untoten'], ['verr%C3%BCckt', 'Verrückt'], ['shi-no-numa', 'Shi No Numa'], ['der-riese', 'Der Riese']]) {
+      await page.goto(`${base}/info/${slug}?game=World%20at%20War`, { waitUntil: 'networkidle' });
+      assert.equal(new URL(page.url()).search, '', `${name}: ${slug} drops the retired game from its address`);
+      assert.equal(await page.locator('.release-sheet h1').textContent(), title, `${name}: ${slug} opens the same map`);
+      assert.match(await page.locator('.release-edition').innerText(), /Black Ops 1/i, `${name}: ${slug} says which game the page is about`);
+    }
     await page.goto(`${base}/info/der-riese`, { waitUntil: 'networkidle' });
     const same = await page.locator('.same-map').innerText();
-    assert(/The Giant · Black Ops 3/.test(same) && /World at War/.test(same), `${name}: Der Riese links The Giant and its World at War entry`);
+    assert.match(same, /The Giant · Black Ops 3/);
+    assert.doesNotMatch(same, /World at War/);
     await page.goto(`${base}/info/the-giant`, { waitUntil: 'networkidle' });
     assert.match(await page.locator('.same-map').innerText(), /Der Riese/, `${name}: The Giant links Der Riese`);
     assert.deepEqual(errors, [], `${name}: no page errors`);

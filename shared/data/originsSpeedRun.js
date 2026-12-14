@@ -67,6 +67,8 @@ export const originsSpeedRun = {
       'Practice this separately before using it in a run. If the timing is inconsistent, use the normal tank route or the Boomhilda skip instead.',
   },
 
+  // Video offsets in seconds. The 2026-12-07 S1 audit in docs/sources/origins-speedrun.md
+  // verifies the mound transition, Templars, upgrades, soul boxes and final skip.
   route: [
     {
       id: 'opening',
@@ -86,7 +88,7 @@ export const originsSpeedRun = {
     {
       id: 'wind-cycle',
       title: 'Ice + Wind Staff / Robot Cycle',
-      timestamp: 545,
+      timestamp: 383,
       summary: 'Build Ice, manage Freya/Odin, charge G-Strikes, and finish the Wind Staff with a 4-cycle as the preferred route.',
       details: [
         'At the mound grab the Gramophone, then work Gen 5 and church while digging for the middle Ice piece.',
@@ -128,7 +130,7 @@ export const originsSpeedRun = {
     {
       id: 'templars',
       title: 'Round 10 Templars + Staff Dupe #2',
-      timestamp: 1339,
+      timestamp: 1235,
       summary: 'Transfer Ice/Wind, handle the generator Templars, then duplicate Fire + Lightning and start the final upgrade cycle.',
       details: [
         'Transfer Ice and Wind through the Lightning tunnel and collect the Lightning crystal.',
@@ -142,7 +144,7 @@ export const originsSpeedRun = {
     {
       id: 'upgrades',
       title: 'Finish All Staff Upgrades',
-      timestamp: 1755,
+      timestamp: 1423,
       summary: 'Fill Fire souls, solve Lightning while the exit opens, finish Ice/Wind, and manipulate the round-13 soul count for a faster final upgrade.',
       details: [
         'Leave the Gramophone at Wind for the rest of the game.',
@@ -156,7 +158,7 @@ export const originsSpeedRun = {
     {
       id: 'ending',
       title: 'Soul Boxes + Ending Setup',
-      timestamp: null,
+      timestamp: 1585,
       summary: 'Build Maxis, fill the early soul boxes, prepare the useful Rain Fire cycle, and make sure Self-Medication is ready for the final exploit.',
       details: [
         'A common route fills three soul boxes before the first useful Rain Fire cycle.',
@@ -167,7 +169,7 @@ export const originsSpeedRun = {
     {
       id: 'afd-skip',
       title: 'Fire Staff / Ascend From Darkness Skip',
-      timestamp: null,
+      timestamp: 1657,
       summary: 'Use the duplicated Fire/Ice weapon state and repeated revive windows to count all four staff placements without running the full intended AFD sequence.',
       details: [
         'Place Fire in the AFD pedestal, then collect the visually hidden duplicate Fire Staff from its original holder.',

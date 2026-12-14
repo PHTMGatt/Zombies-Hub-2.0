@@ -5,8 +5,9 @@
  */
 import React from 'react';
 import SafeCodeNote from '../components/SafeCodeNote';
-import { deGuide } from './deGuide';
+import { deGuide, mpdPrepGoal } from './deGuide';
 import { bowGuides } from './bowGuides';
+import { altarRule, bowLobbyRule, fireCircles, wolfPaintings } from './bowReferences';
 
 /*
  * My Brother's Keeper as guide steps. Facts come from the existing Der Eisendrache data (deGuide.ts
@@ -19,7 +20,7 @@ const TONE = {
   base: '#d8edff',
   storm: '#59bfff',
   fire: '#ff9853',
-  wolf: '#a7d7ff',
+  wolf: '#79dcca',
   void: '#b58cff',
 };
 
@@ -37,7 +38,7 @@ const stepTitles = (bow) => bowGuides[bow].steps.map((step) => step.title);
 
 const wispObjects = [
   'Spawn / Quick Revive — phone on the table',
-  'Spawn → Double Tap — broken car front wheel',
+  'Spawn → Double Tap — back tire of the wrecked car',
   'Above Double Tap — cabinet / box',
   'Samantha / Richtofen rooms — globe',
   'Power Room — phone',
@@ -52,18 +53,18 @@ const deGuideSteps = [
     title: 'Wrath of the Ancients',
     goal: 'Feed all three dragons, then take the base bow from the Family Crypt.',
     refs: [
-      { type: 'chips', label: 'Dragons · 8 single kills each', items: ['Courtyard — above the Double Tap tunnel', 'Mission Control — fireplace by Speed Cola', 'Undercroft — Pyramid'] },
+      { type: 'chips', label: 'Dragon mounts · feed until they crumble', items: ['Courtyard — above the Double Tap tunnel', 'Mission Control — fireplace by Speed Cola', 'Undercroft — Pyramid'] },
       { type: 'facts', items: [{ k: 'Bow', v: 'Family Crypt / Knight’s Tomb, above the Undercroft' }] },
     ],
     checklist: ['Courtyard dragon', 'Mission Control dragon', 'Undercroft dragon', 'Bow collected'],
     how: bowGuides.base.steps.map((step) => `${step.title}: ${step.detail}`),
     problems: [...bowGuides.base.tips, bowGuides.base.warning],
-    video: video('00:30'),
+    video: { url: 'https://www.youtube.com/watch?v=FxpIlV5dN1g&t=304s', label: 'Watch the dragon feeding · SBZ vSylent' },
   },
   {
     id: 'upgrade-bow',
     title: 'Upgrade your bow',
-    goal: 'Ranked / online: one upgraded bow per player. Local / offline or unranked: all four bows.',
+    goal: bowLobbyRule,
     refs: [
       {
         type: 'tabs',
@@ -75,7 +76,7 @@ const deGuideSteps = [
             links: [{ to: `${BASE}/bows/electric`, label: 'Storm Bow page', tone: TONE.storm }],
             refs: [
               { type: 'facts', items: [{ k: 'Start', v: bowGuides.storm.start }, { k: 'Difficulty', v: bowGuides.storm.difficulty }] },
-              { type: 'chips', label: 'Bonfires (charged shots)', items: ['Cliff at the Rocket Platform', 'Outside the Clock Tower', 'Mountain near Rocket Test'] },
+              { type: 'chips', label: 'Bonfires (charged shots)', items: ['Castle turret, from outside the Clock Tower', 'Far ridge, from the KRM wall buy near Double Tap', 'High cliff, right of the Rocket Test tunnel exit'] },
               { type: 'chips', label: 'Urns (souls)', items: ['Under the Clock Tower stairs', 'Above Double Tap by the workbench', 'Rocket tunnel'] },
               { type: 'list', items: stepTitles('storm') },
             ],
@@ -86,16 +87,8 @@ const deGuideSteps = [
             links: [{ to: `${BASE}/bows/fire`, label: 'Fire Bow page', tone: TONE.fire }],
             refs: [
               { type: 'facts', items: [{ k: 'Start', v: bowGuides.fire.start }, { k: 'Difficulty', v: bowGuides.fire.difficulty }] },
-              { type: 'facts', label: 'Circle → Wundersphere to use', items: [
-                { k: 'Death Ray circle', v: 'Courtyard sphere', tone: TONE.fire },
-                { k: 'Clock Tower circle', v: 'Double Tap sphere', tone: TONE.fire },
-                { k: 'Double Tap circle', v: 'Rocket Test sphere', tone: TONE.fire },
-              ] },
-              { type: 'facts', label: 'Lit circle → fireplace', items: [
-                { k: 'Death Ray circle', v: 'Church fireplace', tone: TONE.fire },
-                { k: 'Clock Tower circle', v: 'Near Wonderfizz, outside Samantha’s room', tone: TONE.fire },
-                { k: 'Double Tap circle', v: 'Inside Samantha’s room', tone: TONE.fire },
-              ] },
+              { type: 'facts', label: 'Circle → Wundersphere to use', items: fireCircles.map(({ circle, sphere }) => ({ k: circle, v: sphere, tone: TONE.fire })) },
+              { type: 'facts', label: 'Lit circle → fireplace', items: fireCircles.map(({ circle, fireplace }) => ({ k: circle, v: fireplace, tone: TONE.fire })) },
               { type: 'warning', text: 'Four shots total to land the rock in the fireplace.' },
               { type: 'list', items: stepTitles('fire') },
             ],
@@ -106,7 +99,7 @@ const deGuideSteps = [
             links: [{ to: `${BASE}/bows/wolf`, label: 'Wolf Bow page', tone: TONE.wolf }],
             refs: [
               { type: 'facts', items: [{ k: 'Start', v: bowGuides.wolf.start }, { k: 'Difficulty', v: bowGuides.wolf.difficulty }] },
-              { type: 'sequence', label: 'Painting order (positions vary, order doesn’t)', items: ['King on throne with wolves', 'King on horseback with flag', 'Castle struck by lightning', 'Slain king, servant mourning'] },
+              { type: 'sequence', label: 'Painting order (positions vary, order doesn’t)', items: wolfPaintings },
               // 2026-12-07, docs/sources/der-eisendrache.md (Missing from the guide)
               { type: 'chips', label: 'Wolf dig sites · about 10 kills each', items: ['Upper Courtyard', 'Outside spawn before the Gate Trap', 'Undercroft by the Pack-a-Punch spot'] },
               { type: 'list', items: stepTitles('wolf').slice(1) },
@@ -134,7 +127,7 @@ const deGuideSteps = [
     // Troubleshooting and the bow page link follow the selected tab (tab.problems / tab.links).
     problems: ['Only tick the bows you need; mark the step done when your lobby’s requirement is met.',
       // 2026-12-07, docs/sources/der-eisendrache.md (Missing from the guide)
-      'Every altar wants 20 kills, and only your own kills count.'],
+      altarRule],
     video: video('00:48', 'Watch the Storm Bow route'),
   },
   {
@@ -144,16 +137,16 @@ const deGuideSteps = [
     critical: ['Activate the Death Ray at least once before the quest reaches the fuse and safe sequence.'],
     refs: [
       { type: 'facts', label: 'Ragnarok DG-4 parts', items: [
-        { k: 'Panzer', v: 'First Panzersoldat drop' },
-        { k: 'Death Ray', v: 'Death Ray on → Wundersphere to the part above the Bastion' },
-        { k: 'Rocket Test', v: 'Arm the stair switch, survive the bunker, green teleporter console' },
+        { k: 'Panzer', v: 'First Panzersoldat drop. If it vanishes, collect it from the next Panzer' },
+        { k: 'Death Ray', v: 'After the Death Ray stops, spot the part and take the Wundersphere outside the church or above Double Tap' },
+        { k: 'Rocket Test', v: 'Pull the stair lever when it turns green, survive in the bunker, then pull the switch beside the teleporter when all three lights are green' },
       ] },
       { type: 'chips', label: 'Shield · one part per zone', items: ['Lower Courtyard / Gate Trap', 'Clock Tower / Mission Control', 'Undercroft — anti-gravity'] },
       { type: 'facts', items: [{ k: 'Workbench', v: 'Church · Gatehouse above Double Tap · Undercroft' }] },
     ],
     checklist: ['Rocket Shield', 'Panzer part', 'Death Ray part', 'Rocket Test part', 'Ragnaroks built'],
     how: [
-      'Ragnarok parts: kill the first Panzersoldat; activate the Death Ray and use the correct Wundersphere route to catch the part floating above the Bastion; during a Rocket Test, arm the stair switch, survive in the bunker, then use the green teleporter console.',
+      'Ragnarok parts: kill the first Panzersoldat; after the Death Ray stops, use the Wundersphere outside the church or above Double Tap to intercept the airborne part; during a Rocket Test, pull the stair lever when it turns green, survive in the bunker, then pull the switch beside the teleporter when all three lights turn green.',
       'Build the Ragnaroks at a workbench. Every player needs one before the boss-entry tiles.',
       'Shield parts sit in three zones (Lower Courtyard / Gate Trap, Clock Tower / Mission Control, Undercroft anti-gravity). Build it early.',
       'Stand on all four Pyramid floor plates so anti-gravity cycles become available, and move the three Pack-a-Punch teleporter pieces into position early.',
@@ -178,7 +171,7 @@ const deGuideSteps = [
     how: howFrom('first-wisps', ['Prime all six teleporter prongs', 'Shoot four wisps', 'Travel together']),
     problems: [
       'Only one wisp is active at a time, and it moves after every hit.',
-      'If the cycle fails, wait for the next round and prime the teleporter again.',
+      'If the cycle fails, listen for the growl at the start of the next round and hunt the four wisps again.',
       // 2026-12-07, docs/sources/der-eisendrache.md (Missing from the guide)
       'Prongs: use uncharged shots. SBZ says a charged shot doesn’t register.',
     ],
@@ -188,7 +181,7 @@ const deGuideSteps = [
     id: 'past-lab-1',
     title: 'Past lab: canister, fuses, safe code',
     goal: 'Grab the blue Soul Canister and the small fuses, and record the three safe symbols.',
-    critical: ['The safe code changes every game — record it before you are sent back.'],
+    critical: ['Record the code on this visit. If you repeat the wisp hunt after a failure, check the code again.'],
     refs: [
       { type: 'chips', label: 'Take', items: ['Blue Soul Canister', 'Small fuses'] },
       { type: 'custom', key: 'safe-code', render: () => React.createElement(SafeCodeNote) },
@@ -202,10 +195,10 @@ const deGuideSteps = [
     title: 'Death Ray + safe',
     goal: 'Fuses into the Death Ray, enter the safe code, loot the safe, power the pylons.',
     refs: [
-      { type: 'sequence', items: ['Kill the Panzer', 'Fuses → Death Ray panel', 'Lever: Protect', 'Code at Clock Tower terminal', 'Loot safe', 'Coils → pylons', 'Lever: Destroy', 'Key card at terminal'] },
+      { type: 'sequence', items: ['Kill the Panzer', 'Fuses → Death Ray panel', 'Lever: Protect', 'Code at Clock Tower terminal', 'Loot safe', 'Coils → pylons', 'Lever: Destroy', 'Start the memory terminal'] },
       { type: 'custom', key: 'safe-code-entry', render: () => React.createElement(SafeCodeNote) },
     ],
-    checklist: ['Panzer killed', 'Safe opened', 'Coils + key card in'],
+    checklist: ['Panzer killed', 'Safe opened', 'Coils installed, key card collected'],
     how: howFrom('safe', ['Kill the returning Panzer', 'Install the fuses and set Protect', 'Enter the safe code', 'Loot the safe', 'Install the large coils']),
     problems: ['The past trip through opening the safe has to happen in one round.', 'Wrong safe code: redo the wisp cycle and the trip to the past.'],
     video: video('02:45'),
@@ -214,7 +207,7 @@ const deGuideSteps = [
     id: 'simon-vril',
     title: 'Simon Says + Vril Generator',
     goal: 'Solve both memory terminals, crash Dempsey’s pod, take the Vril Generator.',
-    critical: ['TAKE THE VRIL GENERATOR from the crashed pod — the game does not make the pickup obvious.'],
+    critical: ['TAKE THE VRIL GENERATOR from the snow beside the rocket debris — the game does not make the pickup obvious.'],
     refs: [
       { type: 'sequence', items: ['Clock Tower terminal', 'Rocket Platform terminal', 'Green Death Ray button', 'Pod crashes in courtyard', 'Take Vril Generator'] },
     ],
@@ -227,9 +220,9 @@ const deGuideSteps = [
     id: 'second-wisps',
     title: 'Second wisp cycle + Keeper Stone',
     goal: 'Repeat the wisps, go back to the past, take the Keeper Stone.',
-    critical: [phase('first-wisps').warning],
+    critical: ['Listen for the next-round growl. Shoot the active wisps with your upgraded bow.'],
     refs: [
-      { type: 'sequence', items: ['Base bow → 6 prongs', 'Upgraded bow → 4 wisps', 'Past lab: open the case', 'Take the Keeper Stone'] },
+      { type: 'sequence', items: ['Next-round growl', 'Upgraded bow → 4 wisps', 'Past lab: open the case', 'Take the Keeper Stone'] },
       { type: 'facts', items: [{ k: 'Case computer', v: 'Left of the Kronorium (use the key card)' }] },
       { type: 'list', label: 'Same 8 wisp objects', items: wispObjects },
     ],
@@ -270,7 +263,7 @@ const deGuideSteps = [
   {
     id: 'mpd-prep',
     title: 'MPD + boss prep',
-    goal: 'Soul Canister into the MPD, every player ready, then plant Ragnaroks together.',
+    goal: mpdPrepGoal,
     critical: ['No return: planting the Ragnaroks on the pyramid tiles starts the boss fight.'],
     refs: [
       { type: 'chips', label: 'Before you plant', items: ['Soul Canister in the MPD', 'Ragnarok for every player', 'Perks + ammo', 'Shield repaired', 'Upgraded bow ready'] },
@@ -300,7 +293,7 @@ const deGuideSteps = [
     title: 'Ending',
     goal: 'Take the Summoning Key from the MPD to the Clock Tower terminal.',
     refs: [
-      { type: 'sequence', items: ['Summoning Key at the MPD', 'Clock Tower terminal', 'Griffin Station destroyed'] },
+      { type: 'sequence', items: ['Reveal the Key at the blue Vril Interface', 'Pick up the Summoning Key', 'Clock Tower terminal', 'Griffin Station destroyed'] },
       { type: 'facts', items: [{ k: 'Reward', v: 'All perks (lost if downed) · 2500 XP · achievement' }] },
     ],
     how: deGuide.ending,

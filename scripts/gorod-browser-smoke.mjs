@@ -1,12 +1,10 @@
 import './smoke-ready.mjs'; // first: waits for the app to render after each navigation
 import { chromium } from 'playwright';
-import { stepDetails, visibleTitle } from './smoke-helpers.mjs';
+import { stepDetails, visibleTitle, saveReport } from './smoke-helpers.mjs';
 import assert from 'node:assert/strict';
 import { mainSteps } from './smoke-contract.mjs';
-import fs from 'node:fs/promises';
 
 const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
-const reportUrl = new URL('../artifacts/browser-smoke.json', import.meta.url);
 import { VIEWPORTS } from './smoke-viewports.mjs';
 const results = [];
 
@@ -63,7 +61,27 @@ try {
     const valveSelects = page.locator('.gorod-valve-fields select');
     await valveSelects.nth(0).selectOption('Armory');
     await valveSelects.nth(1).selectOption('Dragon Command');
-    assert((await page.locator('.gorod-valve-setting').count()) > 0, 'Valve Solver returns settings');
+    const settings = await page.locator('.gorod-valve-setting').allTextContents();
+    assert.equal(settings.length, 5);
+    await page.reload();
+    assert.equal(await valveSelects.nth(0).inputValue(), 'Armory');
+    assert.equal(await valveSelects.nth(1).inputValue(), 'Dragon Command');
+    assert.deepEqual(await page.locator('.gorod-valve-setting').allTextContents(), settings);
+    const mapButton = page.getByRole('button', { name: 'Enlarge full map', exact: true });
+    await mapButton.click();
+    const mapView = page.getByRole('dialog');
+    const image = mapView.locator('img');
+    await image.evaluate(node => node.decode());
+    const fit = await image.boundingBox();
+    await mapView.getByRole('button', { name: 'Zoom in' }).click();
+    await mapView.getByRole('button', { name: 'Fit image' }).waitFor();
+    assert((await image.boundingBox()).width >= 1.99 * fit.width);
+    await page.keyboard.press('Escape');
+    assert(await mapButton.evaluate(node => node === document.activeElement));
+    await page.getByRole('button', { name: 'Reset', exact: true }).click();
+    await page.reload();
+    assert.equal(await valveSelects.nth(0).inputValue(), '');
+    assert.equal(await valveSelects.nth(1).inputValue(), '');
     results.push({ width, route: mainRoute, passed: true });
 
     errors.length = 0;
@@ -120,11 +138,5 @@ try {
   await browser.close();
 }
 
-let existing = [];
-try {
-  existing = JSON.parse(await fs.readFile(reportUrl, 'utf8'));
-} catch (error) {
-  if (error.code !== 'ENOENT') throw error;
-}
-await fs.writeFile(reportUrl, JSON.stringify([...existing, ...results], null, 2));
+await saveReport('gorod', results);
 console.log(`${results.length}/${results.length} Gorod browser health checks passed.`);

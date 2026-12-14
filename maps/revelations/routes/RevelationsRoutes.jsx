@@ -7,6 +7,7 @@ import MainGuide from '../src/pages/MainGuide';
 import ApothiconUpgrade from '../src/pages/ApothiconUpgrade';
 import EggLocations from '../src/pages/EggLocations';
 import SummoningKey from '../src/pages/SummoningKey';
+import Helmets from '../src/pages/Helmets';
 import SoundStep from '../src/pages/SoundStep';
 import StepDetailsPage from '../src/pages/StepDetailsPage';
 import '../src/global.css';
@@ -19,7 +20,9 @@ export default function RevelationsRoutes() {
       <Header />
       {/* One cinematic backdrop shared by every section, so pages only render their own content. */}
       <div className="rev-stage">
-        <div className="rev-backdrop" aria-hidden="true" />
+        <div className="rev-stage-art" aria-hidden="true">
+          <div className="rev-backdrop" />
+        </div>
         <BackToStep guidePath="/maps/revelations" steps={revGuideSteps} />
         <Routes>
           <Route index element={<MainGuide />} />
@@ -27,6 +30,7 @@ export default function RevelationsRoutes() {
           <Route path="egg-locations" element={<EggLocations />} />
           <Route path="summoning-key" element={<SummoningKey />} />
           <Route path="sound-step" element={<SoundStep />} />
+          <Route path="helmets" element={<Helmets />} />
           <Route path="step-details" element={<StepDetailsPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

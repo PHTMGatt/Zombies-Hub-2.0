@@ -1,5 +1,6 @@
 export const zetsGear = [
   {
+    id: 'shield',
     name: 'Zombie Shield',
     type: 'Required quest gear',
     parts: [
@@ -11,6 +12,7 @@ export const zetsGear = [
     note: 'Keep a usable shield. After every player completes all three of their Trials, use the challenge lightning to electrify the shield for the zipline cog step.',
   },
   {
+    id: 'gas-mask',
     name: 'Gas Mask',
     type: 'Required endgame gear',
     parts: [
@@ -22,6 +24,7 @@ export const zetsGear = [
     note: 'Replace it with a fresh mask before the elevator descent. The mask also makes the long underwater Masamune plant step much safer.',
   },
   {
+    id: 'kt4',
     name: 'KT-4',
     type: 'Wonder Weapon',
     parts: [
@@ -33,6 +36,7 @@ export const zetsGear = [
     note: 'The KT-4 is required for the plant progression and is later upgraded into the Masamune.',
   },
   {
+    id: 'masamune',
     name: 'Masamune',
     type: 'KT-4 upgrade',
     parts: [
@@ -40,7 +44,7 @@ export const zetsGear = [
       'Giant Spider fang: use the KT-4 to clear the webbed entrance, defeat the giant spider, and collect the fang from its mouth before leaving.',
       'Electrified-shield vial: after every player completes all three Trials, electrify the shield and use it on the Lab B cage/control setup to obtain the Divinium vial.',
     ],
-    build: 'Return the upgrade ingredients to the KT-4 workbench and collect the Masamune.',
+    build: 'Bring the three ingredients to the second bench beside the KT-4 bench. Hold the KT-4 and collect the Masamune.',
     note: 'The Masamune is required for the final elevator/boss sequence and helps produce the artillery-shell plant for Cog 2.',
   },
 ];

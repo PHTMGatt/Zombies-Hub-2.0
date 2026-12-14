@@ -1,127 +1,19 @@
-.gorod-boss-page {
-  width: min(100% - 1.5rem, 1020px);
-  margin: 0 auto;
-  padding: 1rem 0 2rem;
-  color: #f3e6e0;
-}
-
-.gorod-boss-header {
-  margin-bottom: 0.65rem;
-  padding-bottom: 0.6rem;
-  border-bottom: 1px solid rgba(255, 112, 77, 0.18);
-}
-
-.gorod-boss-header > span {
-  display: block;
-  color: #ff8a68;
-  font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.gorod-boss-header h2 {
-  margin: 0.08rem 0 0;
-  color: #fff4ee;
-  font-size: clamp(1.7rem, 3vw, 2.2rem);
-  line-height: 1.05;
-}
-
-.gorod-boss-header p {
-  max-width: 780px;
-  margin: 0.3rem 0 0;
-  color: #d0b8ae;
-  font-size: 0.84rem;
-  line-height: 1.4;
-}
-
-.gorod-boss-loadout {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  align-items: center;
-  margin-bottom: 0.7rem;
-  padding: 0.5rem 0.65rem;
-  border-left: 3px solid #ff704d;
-  background: rgba(10, 7, 6, 0.68);
-  color: #cab2a8;
-  font-size: 0.76rem;
-}
-
-.gorod-boss-loadout strong {
-  color: #ffb091;
-}
-
-.gorod-boss-loadout span {
-  padding: 0.14rem 0.42rem;
-  border: 1px solid rgba(255, 112, 77, 0.14);
-  border-radius: 999px;
-}
-
-.gorod-boss-phases {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.8rem;
-}
-
-.gorod-boss-phase {
-  padding: 0.82rem;
-  border: 1px solid rgba(255, 112, 77, 0.15);
-  border-radius: 9px;
-  background: linear-gradient(135deg, rgba(152, 37, 16, 0.12), transparent 60%), rgba(10, 7, 6, 0.72);
-}
-
-.gorod-boss-phase__title {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-.gorod-boss-phase__title > span {
-  width: 26px;
-  height: 26px;
-  flex: 0 0 26px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  color: #1b0904;
-  background: #ff704d;
-  font-size: 0.68rem;
-  font-weight: 900;
-}
-
-.gorod-boss-phase h3 {
-  margin: 0;
-  color: #ffb394;
-  font-size: 1rem;
-}
-
-.gorod-boss-phase > p {
-  margin: 0.4rem 0 0;
-  color: #dec9c0;
-  font-size: 0.82rem;
-  line-height: 1.42;
-}
-
-.gorod-boss-phase ul {
-  margin: 0.45rem 0 0;
-  padding-left: 1rem;
-  color: #bca298;
-  font-size: 0.76rem;
-}
-
-.gorod-boss-phase li {
-  margin: 0.24rem 0;
-  line-height: 1.38;
-}
-
-@media (max-width: 720px) {
-  .gorod-boss-page {
-    width: min(100% - 1rem, 680px);
-    padding-top: 0.8rem;
-  }
-
-  .gorod-boss-phases {
-    grid-template-columns: 1fr;
-  }
-}
+.gorod-module .gk-loadout { margin: .85rem 0 0; color: var(--gk-muted); line-height: 1.5; }
+.gorod-module .gk-loadout strong { color: #f7c499; font: 700 1rem var(--gk-label); text-transform: uppercase; margin-right: .65rem; }
+.gorod-module .gk-encounter { display: grid; grid-template-columns: minmax(0,1.21fr) minmax(0,.89fr); gap: clamp(1rem,2.5vw,2.4rem); padding: 1.3rem 0; }
+.gorod-module .gk-engagement .gk-label { display: flex; align-items: center; gap: .4rem; }
+.gorod-module .gk-engagement h3, .gorod-module .gk-arena-entry h3 { margin: .3rem 0 .7rem; font: 900 clamp(1.8rem,3.1vw,2.85rem)/1 var(--gk-display); text-transform: uppercase; }
+.gorod-module .gk-engagement > p:not(.gk-label), .gorod-module .gk-arena-entry p:not(.gk-label) { margin: .7rem 0; line-height: 1.48; color: var(--gk-muted); }
+.gorod-module .gk-targets { margin: .5rem 0 .85rem; list-style: none; padding: 0; border-top: 1px solid var(--gk-rule); }
+.gorod-module .gk-targets li { display: flex; gap: .7rem; align-items: center; padding: .42rem 0; border-bottom: 1px solid var(--gk-rule); font: 700 1.1rem var(--gk-label); }
+.gorod-module .gk-targets li b { display: grid; place-items: center; color: #ffd4ab; width: 1.7rem; height: 1.7rem; border: 1px solid #a16a4d; border-radius: 50%; font: 700 1rem var(--gk-label); }
+.gorod-module .gk-mech-views { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .4rem; }
+.gorod-module .gk-mech-views [aria-pressed='true'] { background: #6c3622; color: #ffead4; border-color: #d99870; }
+.gorod-module .gk-reward strong { color: var(--gk-fire); display: block; }
+.gorod-module .gk-arena-entry { border-top: 2px solid #80533e; padding-top: 1rem; display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,.7fr); gap: 1.25rem; align-items: start; }
+.gorod-module .gk-arena-entry h3 { font-size: 1.85rem; }
+.gorod-module .gk-arena-entry dl { margin: .5rem 0 0; }
+.gorod-module .gk-arena-entry dl > div { border-top: 1px solid var(--gk-rule); padding: .45rem 0; }
+.gorod-module .gk-arena-entry dt { color: #efb78f; font: 700 1rem var(--gk-label); }
+.gorod-module .gk-arena-entry dd { margin: .12rem 0 0; color: var(--gk-muted); font-size: .94rem; line-height: 1.4; }
+@media(max-width:730px) { .gorod-module .gk-encounter, .gorod-module .gk-arena-entry { grid-template-columns: 1fr; } }

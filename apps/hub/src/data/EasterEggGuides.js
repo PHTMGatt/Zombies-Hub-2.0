@@ -1,6 +1,7 @@
 export default [
   {
     slug: 'ascension',
+    sharedVideoEditions: ['Black Ops 3'],
     title: 'Ascension',
     game: 'Black Ops 1',
     dlc: 'First Strike',
@@ -30,6 +31,7 @@ export default [
   },
   {
     slug: 'moon',
+    sharedVideoEditions: ['Black Ops 3'],
     title: 'Moon',
     game: 'Black Ops 1',
     dlc: 'Rezurrection',

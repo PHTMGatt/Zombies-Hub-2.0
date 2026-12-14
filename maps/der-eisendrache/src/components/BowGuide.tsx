@@ -1,104 +1,144 @@
-import React from 'react';
-import {
-  GuideCallout,
-  GuideChip,
-  GuideHero,
-} from '../../../../shared/ui/GuideLayout';
-import '../styles/pages/Bows.css';
-import '../styles/pages/BowGuideCompact.css';
+import React, { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import useHashFocus from '../../../../shared/guide/useHashFocus';
+import { read, write } from '../../../../shared/storage';
+import { armory } from '../data/armory';
+import deGuideSteps from '../data/deGuideSteps';
+import { bowGuides } from '../data/bowGuides';
+import { bowRoutes } from '../data/bowRoutes';
+import { bowLandmarks, bowLookups } from '../data/bowLandmarks';
+import { readVoidName } from '../data/bowRun';
+import BowFieldReference from './BowFieldReference';
+import VoidName from './VoidName';
+import '../styles/pages/BowWorkshop.css';
 
-type BowStep = {
-  title: string;
-  detail: string;
-};
+type Bow = keyof typeof armory;
+type Guide = (typeof bowGuides)[keyof typeof bowGuides];
+type Stage = { id: string; title: string; instruction: string; locations?: string[]; success?: string; recovery?: string };
+const stageLabel = (stage: Stage) => bowLandmarks[stage.id] + ' — ' + stage.title;
+const firstReference = { base: 'courtyard', storm: 'bonfires', wolf: 'paintings', fire: 'airborne-rings', void: 'skulls' };
+const dragons = ['courtyard', 'church', 'pyramid'];
 
-type BowGuideData = {
-  id: string;
-  name: string;
-  shortName: string;
-  kicker: string;
-  accent: string;
-  difficulty: string;
-  start: string;
-  intro: string;
-  warning?: string;
-  video: {
-    id: string;
-    start: number;
-    author: string;
-    link: string;
-  };
-  steps: readonly BowStep[];
-  tips: readonly string[];
-};
-
-interface BowGuideProps {
-  guide: BowGuideData;
+function fieldReference(bow: Bow, stage: string) {
+  if (bow === 'base' && dragons.includes(stage)) {
+    return <BowFieldReference bow="base" dragonIndex={dragons.indexOf(stage)} />;
+  }
+  if (stage === firstReference[bow]) return <BowFieldReference bow={bow} />;
+  if (bow === 'fire' && ['fireplace', 'mounds'].includes(stage)) return <BowFieldReference bow="fire" mode="hearth" />;
+  if (bow === 'fire' && stage === 'feed-rings') return <BowFieldReference bow="fire" mode="souls" />;
+  if (bow === 'storm' && stage === 'electrify') return <BowFieldReference bow="storm" mode="charged" />;
+  return null;
 }
 
-const BowGuide: React.FC<BowGuideProps> = ({ guide }) => {
-  const embedUrl = `https://www.youtube.com/embed/${guide.video.id}?start=${guide.video.start}&rel=0&modestbranding=1`;
+export default function BowGuide({ guide }: { guide: Guide }) {
+  return <BowRoute key={guide.id} guide={guide} />;
+}
 
-  return (
-    <article className={`de-bow-guide de-bow-guide--${guide.accent}`}>
-      <GuideHero kicker={guide.kicker} title={guide.shortName} description={guide.intro}>
-        <GuideChip>{guide.difficulty}</GuideChip>
-        <GuideChip>Start: {guide.start}</GuideChip>
-      </GuideHero>
+function BowRoute({ guide }: { guide: Guide }) {
+  const bow = guide.id as Bow;
+  const item = armory[bow];
+  const { prerequisite, stages } = bowRoutes[item.path as keyof typeof bowRoutes] as { prerequisite: string; stages: Stage[] };
+  const { pathname, search, hash, state } = useLocation();
+  const params = new URLSearchParams(search);
+  const lookup = params.get('lookup') === '1';
+  params.delete('lookup');
+  const routeSearch = params.toString();
+  const lookupSearch = new URLSearchParams(params);
+  lookupSearch.set('lookup', '1');
+  const landmarks = bowLookups[item.path as keyof typeof bowLookups];
+  const key = 'zh-de-bow-place-' + bow;
+  const [name, setName] = useState(readVoidName);
+  useEffect(() => {
+    if (bow !== 'void') return;
+    const sync = (event: StorageEvent) => {
+      if (event.key === 'zh-de-void-name' || event.key === null) setName(readVoidName());
+    };
+    window.addEventListener('storage', sync);
+    setName(readVoidName());
+    return () => window.removeEventListener('storage', sync);
+  }, [bow]);
+  const [showVideo, setShowVideo] = useState(false);
+  const reference = hash === '#bow-route' ? state?.bowStage : hash.slice(5);
+  const requested = hash === '#bow-ritual' ? firstReference[bow] : hash.startsWith('#bow-') ? reference : '';
+  const saved = read(key, '');
+  const stage = stages.find(s => s.id === requested)
+    ?? stages.find(s => s.id === saved) ?? stages[0];
+  const index = stages.indexOf(stage);
+  const origin = deGuideSteps.find(s => s.id === params.get('from')) ?? deGuideSteps[bow === 'base' ? 0 : 1];
+  const returnStage = lookup ? stages.find(s => s.id === saved) : undefined;
+  const field = fieldReference(bow, stage.id);
+  const personalName = bow === 'void' && ['crawlers', 'crests', 'glyphs', 'name'].includes(stage.id);
+  const stageUrl = (target: Stage, keepLookup = false) => ({
+    pathname, search: keepLookup && returnStage ? search : routeSearch, hash: '#bow-' + target.id,
+  });
+  const inPlace = { inPlaceSelection: true };
+  useHashFocus(!state?.inPlaceSelection);
+  useEffect(() => {
+    if (lookup) return;
+    write('zh-de-last-bow', bow);
+    write(key, stage.id);
+  }, [bow, key, stage.id, lookup]);
 
-      {guide.warning && (
-        <GuideCallout label="Important" tone="warning" className="de-bow-warning">
-          {guide.warning}
-        </GuideCallout>
-      )}
-
-      <section className="de-bow-sheet">
-        <div className="de-bow-sheet__heading">
-          <span>Upgrade Route</span>
-          <h2>{guide.shortName}</h2>
+  return <div className="castle-bow" data-element={bow}>
+    <article className="castle-bow__route de-bow-guide" aria-labelledby="bow-title">
+      <header className="castle-bow__head" id="bow-route">
+        <div>
+          <Link className="castle-bow__change" to={{ pathname: '/maps/der-eisendrache/bows', search: routeSearch }}>‹ All bows</Link>
+          <div className="castle-bow__identity">
+            <h2 className="zh-guide-title" id="bow-title">{guide.shortName}</h2>
+            <small>{guide.name}</small>
+          </div>
+          <p>{prerequisite}</p>
         </div>
-
-        <ol className="de-bow-steps">
-          {guide.steps.map((step, index) => (
-            <li key={`${guide.id}-${step.title}`}>
-              <span className="de-bow-step-number">{index + 1}</span>
-              <div>
-                <h3>{step.title}</h3>
-                <p>{step.detail}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <img className="castle-bow__weapon" src={item.art} alt="" width="280" height="140" />
+      </header>
+      <nav className="castle-stages" aria-label={guide.shortName + ' steps'}>
+        {stages.map((s, i) => <Link key={s.id} to={stageUrl(s)} state={inPlace} replace
+          aria-label={'Step ' + (i + 1) + ': ' + stageLabel(s)} aria-current={s === stage ? 'step' : undefined}>
+          {bowLandmarks[s.id]}</Link>)}
+      </nav>
+      <section className="castle-task" id={'bow-' + stage.id} data-with-reference={Boolean(field || personalName)}
+        data-stage={stage.id} aria-labelledby="bow-current-step">
+        <div className="castle-task__copy" id={stage.id === firstReference[bow] ? 'bow-ritual' : undefined}>
+          <p className="castle-task__place">
+            {hash === '#bow-' + stage.id && <Link to={{ pathname, search, hash: '#bow-route' }} state={{ bowStage: stage.id }} replace aria-label={'View all ' + guide.shortName + ' steps'}>
+              {guide.shortName} <span aria-hidden="true">↑</span>
+            </Link>}
+            <span>Step {index + 1} of {stages.length}</span>
+            {returnStage && <Link to={stageUrl(returnStage)} replace>{returnStage.id === stage.id ? "Continue route from here" : "Resume · " + bowLandmarks[returnStage.id]}</Link>}
+          </p>
+          <h3 id="bow-current-step" aria-live="polite">{stage.title}</h3>
+          <p className="castle-task__instruction">{stage.instruction}</p>
+          {stage.locations && !field && !personalName && <ol className="castle-task__locations">{stage.locations.map(location =>
+            <li key={location}>{location.replace(/^\d+\. /, '')}</li>)}</ol>}
+          {stage.success && <p className="castle-task__success">{stage.success}</p>}
+          {(stage.id === 'altar' || (bow === 'base' && stage.id === 'tomb')) && <BowFieldReference bow={bow} mode="claim" />}
+        </div>
+        {(field || personalName) && <div className="castle-task__tool">
+          {field}
+          {personalName && <VoidName key={stage.id} stage={stage.id} name={name} onChange={setName} />}
+        </div>}
+        {stage.recovery && <p className="castle-task__retry">{stage.recovery}</p>}
       </section>
-
-      {guide.tips.length > 0 && (
-        <section className="de-bow-notes">
-          <h2>Quick Notes</h2>
-          <ul>
-            {guide.tips.map((tip) => <li key={tip}>{tip}</li>)}
-          </ul>
-        </section>
-      )}
-
-      <details className="de-bow-video-reference">
-        <summary>Need to see the shot? Open video reference</summary>
-        <div className="de-bow-video">
-          <iframe
-            src={embedUrl}
-            title={`${guide.shortName} video guide`}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
-        </div>
-        <p className="de-bow-credit">
-          Video reference by{' '}
-          <a href={guide.video.link} target="_blank" rel="noopener noreferrer">
-            {guide.video.author}
-          </a>
-        </p>
-      </details>
+      <nav className="castle-turn" aria-label="Continue the bow route">
+        {index > 0 && <Link to={stageUrl(stages[index-1], true)} replace aria-label={'Previous: ' + stageLabel(stages[index-1])}>‹ {bowLandmarks[stages[index-1].id]}</Link>}
+        {index + 1 < stages.length
+          ? <Link to={stageUrl(stages[index+1], true)} replace rel="next">Next · {bowLandmarks[stages[index+1].id]} <span aria-hidden="true">→</span></Link>
+          : <Link to={'/maps/der-eisendrache#' + origin.id}>Return to quest <span aria-hidden="true">→</span></Link>}
+      </nav>
     </article>
-  );
-};
-
-export default BowGuide;
+    <footer id="bow-notes" className="castle-foot">
+      <Link to={'/maps/der-eisendrache#' + origin.id}>Return to quest · {origin.title}</Link>
+      {landmarks && <nav className="castle-lookup" aria-label="Puzzle lookups">
+        {landmarks.map(id => <Link key={id} to={{ pathname, search: lookupSearch.toString(), hash: '#bow-' + id }}
+          aria-label={bowLandmarks[id] + ' for ' + guide.shortName}>{bowLandmarks[id]}</Link>)}
+      </nav>}
+      <details onToggle={e => setShowVideo(e.currentTarget.open)}>
+        <summary>{guide.shortName} walkthrough</summary>
+        {showVideo && <iframe src={'https://www.youtube.com/embed/' + guide.video.id + '?start=' + guide.video.start + '&rel=0'}
+          title={guide.shortName + ' walkthrough by ' + guide.video.author} allowFullScreen />}
+        <a href={'https://www.youtube.com/watch?v=' + guide.video.id + '&t=' + guide.video.start + 's'} target="_blank" rel="noreferrer">Video by {guide.video.author}</a>
+      </details>
+    </footer>
+  </div>;
+}

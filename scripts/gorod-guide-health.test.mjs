@@ -6,13 +6,20 @@ import { resolve } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 const read = path => readFileSync(resolve(root, path), 'utf8');
 
-test('Gorod Dragon Egg sequence warms the egg, waits a round, completes three trials, then incubates it', () => {
+test('Gorod Dragon Egg sequence warms the egg, cools it for one full round, completes three trials, then incubates it', () => {
   const source = read('maps/gorod-krovi/src/data/gorodRun.js');
   assert.match(source, /warm/i);
-  assert.match(source, /wait (a|one) round/i);
+  assert.match(source, /finish that round and one full round/i);
+  assert.doesNotMatch(source, /wait (a|one) round/i);
   assert.match(source, /three (egg )?trials/i);
   assert.match(source, /incubat/i);
   assert.doesNotMatch(source, /After incubation, fill the egg/i);
+});
+
+// Timings from zm_stalingrad_ee_main.gsc, function_df3d4b2f (read 2026-12-12).
+test('Gorod bomb timer is listed for each player count', () => {
+  const source = read('maps/gorod-krovi/src/data/gorodRun.js');
+  assert.match(source, /3:00 solo, 2:00 with two players, 1:30 with three, 1:00 with four/);
 });
 
 test('Gorod safe trophy includes both the Gauntlet Whelp and melee steps', () => {

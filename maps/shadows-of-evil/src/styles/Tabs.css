@@ -1,20 +1,14 @@
-/* Two plain tabs under the header. Colours reuse the flat guide variables so the map palette applies. */
-.shadows-module .soe-tabs {
-  display: flex;
-  gap: 0.5rem;
-  justify-content: center;
-  padding: 0.75rem 1rem 0;
+.shadows-module .soe-nav-band {
+  background: repeating-linear-gradient(0deg,#241b20 0 3px,#2a2124 3px 4px);
+  border-bottom: 3px double #9e7960;
 }
-.shadows-module .soe-tabs a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 1rem;
-  border: 1px solid var(--flat-line, rgba(255, 255, 255, 0.2));
-  border-radius: 8px;
-  color: var(--flat-text, #dbe4ea);
-  font-weight: 600;
-  text-decoration: none;
+.map-module.shadows-module .soe-nav-band .soe-tabs { padding: 0; gap: 0; }
+.map-module.shadows-module .soe-nav-band .soe-tabs a {
+  padding-inline: 1.35rem; min-height: 45px; border: 0; border-inline-start: 1px solid #6d534d; border-radius: 0;
+  font-size: .97rem !important; color: #e4d9d5 !important; background: #221d22;
 }
-.shadows-module .soe-tabs a.active { color: var(--flat-ink, #fff); border-color: var(--flat-accent, #8fd8ff); }
-.shadows-module .soe-tabs a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.map-module.shadows-module .soe-nav-band .soe-tabs a:last-child { border-inline-end: 1px solid #6d534d; }
+.map-module.shadows-module .soe-nav-band .soe-tabs a[aria-current] {
+  background: #423032 !important; color: #ffe0ad !important; box-shadow: inset 0 -3px #edaf7b;
+}
+.map-module.shadows-module .soe-nav-band .soe-tabs a:focus-visible { outline-offset: -4px; }

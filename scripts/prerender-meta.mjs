@@ -55,7 +55,7 @@ export function tabPaths(source) {
     const own = (tag.match(/\bpath="([^"]+)"/)?.[1] ?? '').replace(/^\/+|\/+$/g, '');
     const full = [...stack, own].filter(Boolean).join('/');
     if (!tag.endsWith('/>')) stack.push(own);
-    if (own && !full.includes('*') && !full.includes(':') && !/<Navigate\b/.test(tag)) paths.push(full);
+    if (own && !full.includes('*') && !full.includes(':') && !/<(?:Navigate|LegacyRedirect)\b/.test(tag)) paths.push(full);
   }
   return [...new Set(paths)];
 }
@@ -64,7 +64,16 @@ export function mapRoutes(readSource = (file) => readFileSync(path.join(root, fi
   return dedicatedGuideSlugs.flatMap((slug) => {
     const file = ROUTE_FILES[slug];
     if (!file) throw new Error(`prerender-meta: no routes file listed for /maps/${slug}`);
-    return [`/maps/${slug}`, ...tabPaths(readSource(file)).map((tab) => `/maps/${slug}/${tab}`)];
+    // Both restored main guides accept /step-details as a compatibility redirect.
+    const tabs = tabPaths(readSource(file)).filter(tab =>
+      tab !== 'step-details' || (slug !== 'origins' && slug !== 'revelations'));
+    if (slug === 'origins') {
+      const current = tabs.filter(tab => !tab.endsWith('Staff'));
+      const classic = tabPaths(readSource('maps/origins/og/ClassicOrigins.jsx'));
+      return ['/maps/origins', ...current.map(tab => '/maps/origins/' + tab),
+        '/maps/origins/og', ...classic.map(tab => '/maps/origins/og/' + tab)];
+    }
+    return [`/maps/${slug}`, ...tabs.map(tab => `/maps/${slug}/${tab}`)];
   });
 }
 
@@ -111,8 +120,19 @@ export function imageSize(buffer) {
 // Share cards: what the networks render well (1200x630) and small enough to fetch fast.
 export const OG_IMAGE = { width: 1200, height: 630, maxBytes: 300 * 1024 };
 
+// Addresses from the version before this one. The app sends them to the page on the right, so a shared link shows that
+// page's card. They get files of their own, but stay out of the page list and the sitemap.
+export const OLD_ADDRESSES = {
+  '/maps/origins/step-details': '/maps/origins',
+  '/maps/origins/FireStaff': '/maps/origins/fire-staff',
+  '/maps/origins/IceStaff': '/maps/origins/ice-staff',
+  '/maps/origins/WindStaff': '/maps/origins/wind-staff',
+  '/maps/origins/LightningStaff': '/maps/origins/lightning-staff',
+  '/maps/revelations/step-details': '/maps/revelations',
+};
+
 // Paths the app redirects: their card (and canonical URL) is the destination's.
-export const ALIASES = { '/maps': '/allmaps' };
+export const ALIASES = { '/maps': '/allmaps', ...OLD_ADDRESSES };
 
 export function headFor(html, route, { origin = siteOrigin(html), image } = {}) {
   const page = ALIASES[route] ?? route;
@@ -156,7 +176,7 @@ export async function prerender(distDir = path.join(root, 'dist'), readSource) {
   const shell = await readFile(path.join(distDir, 'index.html'), 'utf8');
   const origin = siteOrigin(shell);
   const routes = prerenderRoutes(readSource);
-  const pages = routes.map((route) => {
+  const pages = [...routes, ...Object.keys(OLD_ADDRESSES)].map((route) => {
     const slug = mapSlug(route);
     const own = slug && `/og/${slug}.jpg`;
     const image = own && existsSync(path.join(distDir, own)) ? own : undefined;

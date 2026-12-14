@@ -1,44 +1,52 @@
 import React, { useEffect, useRef } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { guideTabLinks } from '../../../../shared/guide/stepLinks';
+import steps from '../data/gorodGuideSteps';
+import { FiBookOpen, FiCompass, FiTool, FiAward, FiCrosshair } from 'react-icons/fi';
 import '../styles/Header.css';
-import banner from '../assets/GK_Banner.webp';
 
-const BASE = '/maps/gorod-krovi';
+const base = '/maps/gorod-krovi';
+const tabs = [
+  ['/valves', 'Valve Solver', FiCompass],
+  ['/trophies', 'Trophies', FiAward],
+  ['/buildables', 'Buildables', FiTool],
+  ['/boss', 'Boss Fight', FiCrosshair],
+];
 
-const Header = () => {
-  const { pathname } = useLocation();
+export default function Header() {
+  const location = useLocation();
+  const { pathname } = location;
+  const tabLink = guideTabLinks(base, location, steps);
   const navRef = useRef(null);
+  const path = pathname.replace(/\/$/, '');
+  const cover = path === base;
+  const guideCurrent = cover ? 'page' : path === base + '/step-details' ? 'location' : undefined;
 
-  // On phones the pills are a swipeable row; keep the current page's pill in view (row only, never the page).
   useEffect(() => {
-    const row = navRef.current;
-    const active = row?.querySelector('.gorod-nav-link.active');
-    if (!row || !active || row.scrollWidth <= row.clientWidth) return;
-    const rowBox = row.getBoundingClientRect();
-    const activeBox = active.getBoundingClientRect();
-    row.scrollLeft += activeBox.left - rowBox.left - (rowBox.width - activeBox.width) / 2;
+    const nav = navRef.current;
+    const active = nav.querySelector('[aria-current]');
+    if (active && nav.scrollWidth > nav.clientWidth) {
+      const left = active.getBoundingClientRect().left - nav.getBoundingClientRect().left;
+      nav.scrollLeft += left - (nav.clientWidth - active.offsetWidth) / 2;
+    }
   }, [pathname]);
 
   return (
-    <header className="gorod-header" style={{ backgroundImage: `url(${banner})` }}>
-      <div className="gorod-header__overlay" />
-      <div className="gorod-header__content">
-        <div className="gorod-header__identity">
-          <h1 className="gorod-header__title">Gorod Krovi</h1>
-          <p className="gorod-header__subtitle">Love and War</p>
+    <header className={`gorod-header ${cover ? 'is-cover' : 'is-interior'}`}>
+      <div className="gorod-mast">
+        <div className="gorod-mast__identity">
+          <p className="gorod-mast__stamp"><span aria-hidden="true">★</span> Black Ops III <i>/</i> Stalingrad</p>
+          <h1>Gorod <span>Krovi</span></h1>
+          <p className="gorod-mast__quest">Love and War</p>
+          {cover && <p className="gorod-mast__meta">Main Easter Egg <i /> 11 steps <i /> Solo or co-op</p>}
         </div>
-
+      </div>
+      <div className="gorod-binding">
         <nav className="gorod-header__nav" ref={navRef} aria-label="Gorod Krovi guide navigation">
-          <NavLink end to={BASE} className="gorod-nav-link">Guide</NavLink>
-          <NavLink to={`${BASE}/valves`} className="gorod-nav-link">Valve Solver</NavLink>
-          <NavLink to={`${BASE}/trophies`} className="gorod-nav-link">Trophies</NavLink>
-          <NavLink to={`${BASE}/buildables`} className="gorod-nav-link">Buildables</NavLink>
-          <NavLink to={`${BASE}/boss`} className="gorod-nav-link">Boss Fight</NavLink>
-          <NavLink to={`${BASE}/step-details`} className="gorod-nav-link">Step details</NavLink>
+          <Link to={tabLink(base)} aria-current={guideCurrent} className="gorod-nav-link"><FiBookOpen aria-hidden="true" />Main Guide</Link>
+          {tabs.map(([path, label, Icon]) => <NavLink key={path} to={tabLink(base + path)} className="gorod-nav-link"><Icon aria-hidden="true" />{label}</NavLink>)}
         </nav>
       </div>
     </header>
   );
-};
-
-export default Header;
+}

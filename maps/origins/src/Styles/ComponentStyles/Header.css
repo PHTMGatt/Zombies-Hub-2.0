@@ -1,236 +1,59 @@
-
-.origins-module .site-header.origins-map-header {
-  position: sticky;
-  top: var(--hub-nav-height);
-  z-index: 9000;
-  width: 100%;
-  min-height: 82px;
-  padding: 0;
-  overflow: hidden;
-  color: #fff;
-  font-family: 'Rajdhani', sans-serif;
-  border-bottom: 1px solid rgba(170, 224, 255, 0.18);
-  background: linear-gradient(to right, #0a4b78, #1c7ed6, #0a4b78);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+.origins-masthead {
+  position: relative;
   isolation: isolate;
+  overflow: hidden;
+  background: #0b1012;
 }
 
-.origins-module .origins-header__backdrop {
+.origins-masthead::before {
+  content: '';
   position: absolute;
   inset: 0;
+  z-index: -2;
+  background: linear-gradient(90deg, #0b1012 0%, rgb(10 16 18 / 44%) 23%, #090d10 65%),
+    var(--origins-bg) 12% 38% / min(850px, 75vw) auto no-repeat;
+  filter: saturate(.28);
+  opacity: .57;
+}
+
+.origins-masthead::after {
+  content: '';
+  position: absolute;
   z-index: -1;
-  background:
-    linear-gradient(90deg, rgba(10, 75, 120, 0.96) 0%, rgba(15, 96, 153, 0.78) 30%, rgba(5, 27, 45, 0.6) 72%, rgba(4, 20, 34, 0.82) 100%),
-    url('../../../public/images/Robot.webp') center 40% / cover no-repeat;
+  inset: 0 max(0px, (100vw - 1300px) / 2) 0 auto;
+  width: min(63%, 670px);
+  background: url('../../../../../apps/hub/src/assets/images/Featured/Origins.webp') center 35% / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 30%, #000 92%, transparent);
 }
 
-.origins-module .origins-header__content {
-  width: min(1460px, calc(100% - 32px));
-  min-height: 82px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
-  padding: 0.45rem 0;
-}
-
-.origins-module .header-left,
-.origins-module .header-right {
-  display: flex;
-  align-items: center;
-}
-
-.origins-module .header-left {
-  flex: 0 0 auto;
-  min-width: 0;
-}
-
-.origins-module .title-box {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  flex-wrap: nowrap;
-  white-space: nowrap;
-}
-
-.origins-module .header-title {
-  display: flex;
-  align-items: center;
-  gap: 0.28rem;
+.origins-masthead__inner {padding-block: clamp(.9rem, 1.7vw, 1.6rem);}
+.origins-masthead h1 {
+  width: fit-content;
   margin: 0;
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0;
-  text-shadow: 0 0 6px #6dc2ff, 0 0 10px rgba(255, 255, 255, 0.7);
-  white-space: nowrap;
+  color: #f2ebdc;
+  text-transform: uppercase;
+  font: 700 clamp(2.85rem, 5.45vw, 5.25rem)/.91 var(--o-font);
+  letter-spacing: .055em;
+  text-shadow: 0 2px 8px #0008;
 }
-
-/* Black letters keep the Origins title look; a tight bright halo gives
-   them an edge against the blue band (was ~2.2:1 and mushy). */
-.origins-module .black-text {
-  color: #05080b;
-  text-shadow:
-    0 0 1px #cfeeff,
-    0 0 2px #9fdcff,
-    0 0 5px #6dc2ff,
-    0 0 12px rgba(109, 194, 255, 0.55);
+.origins-masthead h1 small {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  color: #e4c9a2;
+  margin-top: .4rem;
+  font-size: clamp(.78rem,1.18vw,.94rem);
+  letter-spacing: .21em;
+  line-height: 1.15;
 }
-
-.origins-module .white-text {
-  color: #fff;
+.origins-masthead h1 small::after {
+  content: '';
+  width: 2rem;
+  height: 4px;
+  background: repeating-linear-gradient(110deg, #a68b68 0 2px, transparent 2px 5px);
 }
-
-.origins-module .revive-header-icon {
-  width: 32px;
-  height: 32px;
-  flex: 0 0 32px;
-  object-fit: contain;
-}
-
-.origins-module .header-right {
-  flex: 1 1 auto;
-  justify-content: flex-end;
-  min-width: 0;
-}
-
-@media (max-width: 1180px) {
-  .origins-module .header-title {
-    font-size: 1.7rem;
-  }
-
-  .origins-module .revive-header-icon {
-    width: 28px;
-    height: 28px;
-    flex-basis: 28px;
-  }
-
-  .origins-module .origins-header__content {
-    width: min(100% - 20px, 1120px);
-    gap: 0.8rem;
-  }
-}
-
-@media (max-width: 980px) {
-  .origins-module .site-header.origins-map-header {
-    min-height: 0;
-  }
-
-  /* The title centers over the backdrop's dark middle here; light a blue pool behind it so the
-     dark-glow "Origins Easter Egg" keeps the contrast it has on the desktop's lit left edge. */
-  .origins-module .origins-header__backdrop {
-    background:
-      radial-gradient(ellipse 62% 78% at 50% 22%, rgba(28, 126, 214, 0.9), rgba(16, 98, 160, 0.55) 55%, transparent 100%),
-      linear-gradient(180deg, rgba(10, 75, 120, 0.7), rgba(4, 20, 34, 0.86)),
-      url('../../../public/images/Robot.webp') center 40% / cover no-repeat;
-  }
-
-  .origins-module .origins-header__content {
-    min-height: 0;
-    flex-direction: column;
-    gap: 0.45rem;
-    padding: 0.62rem 0;
-  }
-
-  .origins-module .header-right {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .origins-module .title-box {
-    justify-content: center;
-  }
-}
-
-@media (max-width: 620px) {
-  .origins-module .origins-header__content {
-    width: 100%;
-    gap: 0.5rem;
-    padding: 0.6rem 0 0.55rem;
-  }
-
-  .origins-module .header-title {
-    font-size: 1.34rem;
-  }
-
-  .origins-module .revive-header-icon {
-    width: 23px;
-    height: 23px;
-    flex-basis: 23px;
-  }
-
-  .origins-module .title-box {
-    gap: 6px;
-    padding-inline: 10px;
-  }
-}
-
-/* Narrow phones: one short line ("Origins · Little Lost Girl") so the header stays under ~90px and the
-   current step starts higher. The revive icons are decoration and go. */
-@media (max-width: 460px) {
-  .origins-module .header-title {
-    gap: 0.4rem;
-    font-size: 1.22rem;
-    white-space: nowrap;
-  }
-
-  .origins-module .header-title__ee {
-    display: none;
-  }
-
-  .origins-module .black-text::after {
-    content: ' ·';
-  }
-
-  .origins-module .revive-header-icon {
-    display: none;
-  }
-
-  .origins-module .origins-header__content {
-    gap: 0.35rem;
-    padding: 0.45rem 0 0.4rem;
-  }
-}
-
-/* Landscape phones: title and staff chips share one row. */
-@media (max-height: 500px) and (orientation: landscape) {
-  .origins-module .origins-header__content {
-    width: 100%;
-    flex-direction: row;
-    gap: 0.25rem;
-    padding: 0.4rem 0 0.4rem 12px;
-  }
-
-  .origins-module .origins-header__backdrop {
-    background:
-      radial-gradient(ellipse 48% 130% at 18% 50%, rgba(28, 126, 214, 0.92), rgba(16, 98, 160, 0.5) 60%, transparent 100%),
-      linear-gradient(90deg, rgba(10, 75, 120, 0.6), rgba(4, 20, 34, 0.86)),
-      url('../../../public/images/Robot.webp') center 40% / cover no-repeat;
-  }
-
-  .origins-module .header-title {
-    font-size: 1.2rem;
-  }
-
-  .origins-module .revive-header-icon {
-    display: none;
-  }
-
-  .origins-module .header-right {
-    width: auto;
-    min-width: 0;
-  }
-}
-
-/* Short landscape phones: the map header scrolls away instead of pinning under the hub bar. */
-@media (max-height: 500px) and (orientation: landscape) {
-  .origins-module {
-    --origins-header-height: 0px;
-  }
-
-  .origins-module .site-header.origins-map-header {
-    position: relative;
-    top: auto;
-  }
+@media(max-width:590px){
+  .origins-masthead h1 small::after {display:none;}
+  .origins-masthead::before {opacity:.36;}
+  .origins-masthead::after {width:62%;mask-image:linear-gradient(90deg,transparent,#000 24%);}
 }

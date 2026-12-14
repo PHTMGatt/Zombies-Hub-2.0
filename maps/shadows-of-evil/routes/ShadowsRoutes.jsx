@@ -5,6 +5,7 @@ import Header from '../src/components/Header';
 import Footer from '../src/components/Footer';
 import MainGuide from '../src/pages/MainGuide';
 import StepDetailsPage from '../src/pages/StepDetailsPage';
+import SpeedRunPage from '../src/pages/SpeedRunPage';
 import Tabs from '../src/components/Tabs';
 import BackToStep from '../../../shared/guide/BackToStep';
 import soeGuideSteps from '../src/data/soeGuideSteps';
@@ -19,6 +20,7 @@ export default function ShadowsRoutes() {
       <Routes>
         <Route index element={<MainGuide />} />
         <Route path="step-details" element={<StepDetailsPage />} />
+        <Route path="speed-run" element={<SpeedRunPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />

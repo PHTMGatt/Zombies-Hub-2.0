@@ -1,201 +1,115 @@
 .shadows-module {
-  --soe-purple: #aa79df;
-  --soe-gold: #d9b461;
-  --soe-ink: #08070d;
-
+  --soe-gold: #f2ce8f;
+  --soe-violet: #d5b9dc;
+  --soe-mint: #9fdbcb;
+  --soe-rose: #faa9a9;
+  --soe-ink: #171317;
+  --soe-text: #fff1df;
+  --soe-muted: #dacdc9;
+  --soe-line: #654d4b;
+  --soe-serif: Georgia, 'Times New Roman', serif;
+  --flat-accent: var(--soe-gold);
+  --flat-text: var(--soe-muted);
+  --flat-ink: var(--soe-text);
+  --flat-line: var(--soe-line);
   display: flex;
   flex-direction: column;
+  color: var(--soe-text);
+  background: linear-gradient(90deg, #131416f2, #241c22ee 24%, #1a171bef 72%, #131416f2), url('../../../../apps/hub/src/assets/images/Maps/Shadows_Of_Evil.webp') center top / cover fixed;
 }
-
-/* The guide fills the module column; any other route still pins the footer to the bottom. */
-.shadows-module > .soe-page {
-  flex: 1 0 auto;
-}
-
-.shadows-module > .soe-footer {
-  margin-top: auto;
-}
-
 .shadows-module .soe-header {
   position: relative;
-  min-height: 86px;
+  isolation: isolate;
   overflow: hidden;
-  isolation: isolate;
-  border-bottom: 1px solid rgba(210, 178, 103, 0.14);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+  background: #1a181c;
+  border-bottom: 1px solid #c09063;
 }
-
-.shadows-module .soe-header__image,
-.shadows-module .soe-footer__image {
-  position: absolute;
-  inset: -8px;
-  width: calc(100% + 16px);
-  height: calc(100% + 16px);
-  object-fit: cover;
-  filter: blur(1px) saturate(0.78) brightness(0.58);
-  transform: scale(1.02);
+.shadows-module .soe-header__image { position: absolute; inset: 0 0 0 auto; z-index: -3; width: 85%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.soe-header::before {
+  position: absolute; content: ''; inset: 0; z-index: -2;
+  background: linear-gradient(90deg, #17161b 3%, #21191feb 21%, #1b151b9e 41%, transparent 65%),
+    linear-gradient(0deg, #26141a77, transparent 30%);
 }
-
-.shadows-module .soe-header__overlay,
-.shadows-module .soe-footer__overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(7, 6, 12, 0.88), rgba(8, 7, 13, 0.3), rgba(8, 7, 13, 0.82));
+.soe-header::after {
+  content: ''; position: absolute; inset: .65rem auto .65rem 0; width: clamp(.65rem,2vw,1.9rem);
+  border-right: 3px double #c0866a; background: repeating-linear-gradient(90deg, transparent 0 5px, #87725e70 5px 6px);
 }
-
-.shadows-module .soe-header__content {
-  position: relative;
-  z-index: 2;
-  width: min(1160px, calc(100% - 32px));
-  min-height: 86px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  color: #f6f0ff;
+.shadows-module .soe-header__content, .shadows-module .soe-shell, .map-module.shadows-module .soe-nav-band .soe-tabs {
+  width: min(77rem, calc(100% - clamp(1.6rem, 7vw, 7rem))); margin-inline: auto;
 }
-
-.shadows-module .soe-header__identity {
-  min-width: 0;
-  display: flex;
-  align-items: baseline;
-  gap: 0.7rem;
-  white-space: nowrap;
+.shadows-module .soe-header__content { padding: clamp(1.15rem,2.3vw,2.1rem) 0; }
+.soe-title-sign { display: inline-grid; justify-items: center; position: relative; isolation: isolate; padding: .85rem clamp(1.3rem,3.5vw,3.3rem) .8rem; }
+.soe-title-sign::before, .soe-title-sign::after {
+  content: ''; position: absolute; pointer-events: none; z-index: -1;
+  clip-path: polygon(0 15px,15px 15px,15px 0,calc(100% - 15px) 0,calc(100% - 15px) 15px,100% 15px,100% calc(100% - 15px),calc(100% - 15px) calc(100% - 15px),calc(100% - 15px) 100%,15px 100%,15px calc(100% - 15px),0 calc(100% - 15px));
 }
-
-.shadows-module .soe-header h1 {
-  margin: 0;
-  font-size: clamp(1.85rem, 3vw, 2.4rem);
-  line-height: 1;
-  text-shadow: 0 2px 10px #000, 0 0 20px rgba(170, 121, 223, 0.25);
+.soe-title-sign::before { inset: 0; background: linear-gradient(120deg,#ae755a,#ffcea3 28%,#ae7363 67%,#e9ad88); }
+.soe-title-sign::after { inset: 2px; background: repeating-linear-gradient(102deg,#3a2425 0 1px,transparent 1px 9px),linear-gradient(110deg,#2b2125,#241b20 52%,#372528); box-shadow: inset 0 0 0 4px #24191a,inset 0 0 0 5px #a67b5d; }
+.soe-title-sign p, .soe-eyebrow, .soe-keeper {
+  margin: 0; color: var(--soe-gold); font-size: .72rem; font-weight: 700;
+  line-height: 1.35; text-transform: uppercase; letter-spacing: .18em;
 }
-
-.shadows-module .soe-header p {
-  margin: 0;
-  color: #cbbbd8;
-  font-size: 0.82rem;
-  font-weight: 600;
+.soe-title-sign p { display: flex; align-items: center; gap: .8rem; }
+.soe-title-sign p span { font-size: .5rem; color: #e4967f; }
+.shadows-module .soe-header h1 { margin: .24rem 0 .04rem; color: #fff0cb; font: normal clamp(2.5rem,5.65vw,5.1rem)/1.14 var(--soe-serif); letter-spacing: -.055em; text-shadow: 1px 2px #773735,2px 3px #af725d; }
+.soe-title-sign h1 i { font-size: .65em; color: #fac9ac; }
+.soe-marquee-rule { display: flex; align-items: center; gap: .48rem; margin: .12rem 0 .25rem; color: #e9a688; }
+.soe-marquee-rule::before, .soe-marquee-rule::after { content: ''; height: .29rem; width: 3.3rem; border-block: 1px solid currentColor; }
+.soe-marquee-rule span { width: .46rem; height: .46rem; background: #f4cf90; transform: rotate(45deg); }
+.shadows-module .soe-shell { padding-block: clamp(1.2rem,2.45vw,2.2rem) 3.5rem; }
+.soe-intro, .soe-rulebook__heading { display: flex; justify-content: space-between; gap: 1rem 2rem; align-items: end; }
+.soe-shell h2 { margin: 0; color: var(--soe-text); font: normal clamp(1.85rem,3.6vw,3rem)/1.12 var(--soe-serif); letter-spacing: -.04em; }
+.soe-shell p { line-height: 1.52; }
+.soe-intro p, .soe-rulebook__heading p { color: var(--soe-muted); margin: .45rem 0 0; max-width: 68ch; }
+.soe-jump, .soe-text-link, .soe-shortcuts a, .soe-disclosure a, .soe-guide-end a, .soe-inline-jump, .soe-step-links a {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; color: var(--soe-gold);
+  text-decoration: underline; text-underline-offset: .22em; font-size: .95rem; font-weight: 650;
 }
-
-.shadows-module .soe-page {
-  position: relative;
-  /* clip, not hidden: hidden would make this the scroll container and break the sticky step rail. */
-  overflow: clip;
-  isolation: isolate;
-  background: #08070d;
+.soe-jump { flex-shrink: 0; }
+.soe-columns { display: grid; grid-template-columns: minmax(0,1.9fr) minmax(15rem,.85fr); gap: clamp(1rem,2.4vw,2rem); align-items: start; }
+.soe-section-head h3, .soe-sidepanel h3 { margin: 0; font: normal clamp(1.45rem,2.65vw,2rem)/1.15 var(--soe-serif); color: var(--soe-text); letter-spacing: -.03em; }
+.soe-section-head p { margin: .45rem 0 0; color: var(--soe-muted); }
+.soe-sidepanel { padding: clamp(1rem,1.9vw,1.55rem); background: #201b21; border: 1px solid var(--soe-line); border-top: 3px double #ba9279; }
+.soe-fields { margin: .65rem 0 0; }
+.soe-fields > div + div { border-top: 1px solid #5d4849; }
+.soe-fields > div { padding: .6rem 0; }
+.soe-fields dt { color: var(--soe-mint); font-size: .8rem; line-height: 1.35; font-weight: 750; letter-spacing: .075em; text-transform: uppercase; }
+.soe-fields dd { margin: .2rem 0 0; color: #ece0d9; line-height: 1.48; }
+.shadows-module .soe-footer { position: relative; margin-top: auto; overflow: hidden; isolation: isolate; border-top: 3px double #a77a5f; background: #160f17; }
+.soe-footer__image { position: absolute; object-fit: cover; object-position: 50% 78%; z-index: -2; height: 100%; width: 100%; opacity: .55; }
+.soe-footer__overlay { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#140e19bf,#1c112065,#140e19bf); }
+.soe-footer__content { display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 4.3rem; color: #e4d5db; font-size: .92rem; }
+.soe-footer__content strong { color: #ffdfa7; }
+.soe-shell :is(section, aside, [id]), .shadows-module .step-details__step { scroll-margin-top: calc(var(--hub-pin-height,4rem) + 1rem); }
+.soe-sidepanel .soe-landmark { margin-top: .85rem; }
+.soe-landmark .zoom-image__open { border: 1px solid #785e56; }
+.soe-landmark figcaption { margin-top: .3rem; font-size: .8rem; line-height: 1.4; color: #dfcddd; }
+.soe-landmark figcaption a { color: var(--soe-gold); text-decoration: underline; text-underline-offset: .18em; }
+.soe-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media(max-width:740px) {
+  .soe-columns { grid-template-columns: 1fr; }
+  .soe-intro, .soe-rulebook__heading { align-items: start; flex-direction: column; gap: .3rem; }
+  .shadows-module .soe-header__image { width: 100%; object-position: 67% 47%; }
+  .shadows-module .soe-header__content { padding-block: 1.1rem; }
+  .soe-title-sign { padding: .65rem 1.35rem .45rem; }
+  .soe-title-sign p { gap: .35rem; font-size: .75rem; letter-spacing: .01em; }
+  .shadows-module .soe-header h1 { font-size: clamp(2.25rem,7.7vw,3.15rem); }
+  .soe-header::after { display: none; }
+  .soe-title-sign::after { background: linear-gradient(115deg,#2b2025ef,#291a20e8); }
 }
-
-.shadows-module .soe-page__background {
-  position: absolute;
-  inset: -24px;
-  z-index: -2;
-  background: url('../../../../apps/hub/src/assets/images/Maps/Shadows_Of_Evil.webp') center / cover no-repeat;
-  filter: blur(16px) brightness(0.22) saturate(0.7);
-  transform: scale(1.05);
+@media(max-height:510px) and (orientation:landscape) {
+  .shadows-module .soe-header__content { padding-block: .45rem; }
+  .soe-title-sign { padding: .4rem 1.5rem; }
+  .soe-title-sign p { gap: .4rem; font-size: .75rem; letter-spacing: .03em; }
+  .shadows-module .soe-header h1 { font-size: 2.2rem; margin-block: .05rem; }
+  .soe-marquee-rule { display: none; }
+  .shadows-module .soe-shell { padding-top: 1rem; }
 }
-
-.shadows-module .soe-page::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(to bottom, rgba(8, 7, 13, 0.76), rgba(8, 7, 13, 0.94));
-}
-
-.shadows-module .soe-page__content {
-  --guide-accent: #aa79df;
-  --guide-accent-soft: rgba(126, 74, 161, 0.14);
-  --guide-panel: rgba(11, 9, 17, 0.74);
-  --guide-panel-strong: rgba(8, 7, 13, 0.92);
-  --guide-border: rgba(190, 152, 223, 0.15);
-  --guide-text: #f5effa;
-  --guide-muted: #c3b9ca;
-
-  width: min(100% - 1.5rem, 1080px);
-  margin: 0 auto;
-  padding: 1.1rem 0 2rem;
-}
-
-.shadows-module .soe-page__content .zh-guide-hero {
-  border-left-color: var(--soe-gold);
-  background: linear-gradient(90deg, rgba(124, 71, 158, 0.16), transparent 48%);
-}
-
-.shadows-module .soe-player-note {
-  width: min(100%, 980px);
-  margin: 0 auto 0.8rem;
-  box-sizing: border-box;
-  --guide-accent: #d9b461;
-}
-
-.shadows-module .soe-page__content .zh-guide-step-card {
-  border-left: 3px solid rgba(170, 121, 223, 0.56);
-}
-
-.shadows-module .soe-footer {
-  position: relative;
-  min-height: 58px;
-  overflow: clip;
-  isolation: isolate;
-  border-top: 0;
-  background: #08070d;
-}
-
-.shadows-module .soe-footer::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -34px;
-  height: 36px;
-  background: linear-gradient(to bottom, transparent, rgba(8, 7, 13, 0.76));
-  filter: blur(4px);
-  pointer-events: none;
-}
-
-.shadows-module .soe-footer__content {
-  position: relative;
-  z-index: 2;
-  min-height: 58px;
-  width: min(1120px, calc(100% - 32px));
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  color: #c9bdcf;
-  font-size: 0.8rem;
-  text-align: center;
-}
-
-.shadows-module .soe-footer__content strong {
-  color: #f2eaf6;
-}
-
-@media (max-width: 720px) {
-  .shadows-module .soe-header__content {
-    min-height: 0;
-    padding: 0.65rem 0;
-    justify-content: center;
-    text-align: center;
-  }
-
-  .shadows-module .soe-header__identity {
-    white-space: normal;
-    justify-content: center;
-  }
-
-  .shadows-module .soe-page__content {
-    width: min(100% - 1rem, 680px);
-    padding-top: 0.8rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .shadows-module .soe-header__identity {
-    display: block;
-  }
-
-  .shadows-module .soe-header p {
-    margin-top: 0.18rem;
-  }
+.shadows-module .soe-header__image { width: 70%; object-position: 50% 34%; }
+.soe-title-sign { filter: drop-shadow(0 1px 3px #291917) drop-shadow(0 0 .38rem #a5574735); }
+@media(max-width:740px) {
+  .shadows-module .soe-header__image { width: 100%; object-position: 78% 39%; }
+  .shadows-module .soe-header__content { padding-block: 1rem; }
+  .shadows-module .soe-title-sign { padding: .5rem 1.25rem .4rem; }
+  .shadows-module .soe-header h1 { font-size: clamp(1.85rem,6.1vw,2.75rem); }
 }

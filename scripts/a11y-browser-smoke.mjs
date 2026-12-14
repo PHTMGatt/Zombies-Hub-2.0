@@ -15,7 +15,7 @@ const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
 const pages = [...new Set([...criticalRoutePaths, ...prerenderRoutes()])];
 const MIN_TARGET = 44;
 
-const audit = () => {
+const audit = (minimumHeight) => {
   const problems = [];
   const visible = (el) => {
     const box = el.getBoundingClientRect();
@@ -45,9 +45,22 @@ const audit = () => {
     const inSentence = el.tagName === 'A' && el.closest('p, li, dd, td, figcaption') && !el.closest('nav, [role="tablist"], [role="navigation"]');
     const isNavLink = el.tagName === 'A' && el.closest('nav, [role="tablist"], [role="navigation"]');
     const mustBeTall = ['BUTTON', 'SELECT'].includes(el.tagName) || el.getAttribute('role') === 'tab' || isNavLink;
-    if (mustBeTall && !inSentence && el.getBoundingClientRect().height < 44 - 0.5) {
-      problems.push(`tap target ${Math.round(el.getBoundingClientRect().height)}px tall: ${describe(el)}`);
+    if (!mustBeTall || inSentence || el.getBoundingClientRect().height >= minimumHeight - 0.5) continue;
+    // Transparent CSS hit areas can extend beyond an anchor's painted border box.
+    // Check each pixel through the center and both sides, including competing targets.
+    el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+    const rect = el.getBoundingClientRect();
+    const hitAcross = (y) => [0.1, 0.5, 0.9].every((fraction) => {
+      const hit = document.elementFromPoint(rect.left + rect.width * fraction, y);
+      return hit && el.contains(hit);
+    });
+    const center = Math.floor(rect.top + rect.height / 2) + 0.5;
+    let height = 0;
+    for (let y = center; height < minimumHeight && hitAcross(y); y--) height++;
+    if (height) {
+      for (let y = center + 1; height < minimumHeight && hitAcross(y); y++) height++;
     }
+    if (height < minimumHeight) problems.push(`tap target ${height}px tall: ${describe(el)}`);
   }
   return problems;
 };
@@ -60,8 +73,35 @@ try {
   for (const route of pages) {
     await page.goto(`${base}${route}`, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => !document.querySelector('.zh-status-page[role="status"]'), null, { timeout: 10000 }).catch(() => {});
-    for (const problem of await page.evaluate(audit)) problems.push(`${route}: ${problem}`);
+    for (const problem of await page.evaluate(audit, MIN_TARGET)) problems.push(`${route}: ${problem}`);
   }
+  await page.goto(base + '/easter-eggs');
+  const moon = page.locator('a[data-game="Black Ops 3"][data-map="moon"]');
+  await moon.click();
+  await page.getByRole('heading', { name: 'Moon', exact: true, level: 1 }).waitFor();
+  await page.goBack();
+  await page.waitForFunction(() => document.activeElement?.matches('a[data-map="moon"]'));
+  assert(await moon.evaluate(link => link === document.activeElement), 'Back focuses the Black Ops 3 Moon card');
+
+  await page.goto(base + '/allmaps');
+  const gameLink = page.getByRole('link', { name: 'Black Ops 3', exact: true });
+  await gameLink.press('Enter');
+  await page.waitForFunction(() => document.activeElement?.id === 'black-ops-3');
+  await page.keyboard.press('Tab');
+  assert(await page.locator('#black-ops-3 .map-card').first().evaluate(link => link === document.activeElement),
+    'Tab after a game jump enters the first Black Ops 3 card');
+
+  await gameLink.scrollIntoViewIfNeeded();
+  await gameLink.click();
+  const top = await page.locator('#black-ops-3').evaluate(section => section.getBoundingClientRect().top);
+  assert(top >= 0 && top < page.viewportSize().height / 2, 'clicking the same game again brings its section back into view');
+
+  await page.getByRole('searchbox').fill('kino');
+  await page.waitForURL(url => url.searchParams.get('q') === 'kino');
+  assert.equal(await page.locator('.map-search').getByRole('status').count(), 1,
+    'phone search keeps the result count accessible');
+  assert.equal(await page.getByRole('status').filter({ hasText: /^2 releases$/ }).count(), 1);
+
   await context.close();
 } finally {
   await browser.close();

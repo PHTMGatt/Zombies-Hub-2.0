@@ -1,0 +1,86 @@
+.revelations-module .rev-throw-list {
+  --throw-ink: #10141b;
+  --throw-brass: #ccac76;
+  --throw-rule: #393733;
+  min-width: 0;
+}
+
+.revelations-module .rev-throw-list__heading {
+  margin: 0 0 .6rem;
+  color: var(--throw-brass);
+  font: inherit;
+  font-size: .83rem;
+  font-weight: 650;
+  letter-spacing: .035em;
+}
+
+.revelations-module .rev-throw-list__rows {
+  border-block-start: 1px solid var(--throw-rule);
+}
+
+.revelations-module .rev-throw-list__row {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(.5rem, 1.2vw, .85rem);
+  width: 100%;
+  min-height: 44px;
+  padding: .5rem .65rem;
+  margin: 0;
+  border: 0;
+  border-block-end: 1px solid var(--throw-rule);
+  border-inline-start: 2px solid transparent;
+  border-radius: 0;
+  background: var(--throw-ink);
+  color: var(--rev-text, #e8e8e4);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.revelations-module .rev-throw-list__glyph {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--throw-brass);
+}
+
+.revelations-module .rev-throw-list__name {
+  overflow-wrap: anywhere;
+  font-size: .92rem;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.revelations-module .rev-throw-list__time {
+  color: #c8c0b1;
+  font-size: .79rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .revelations-module .rev-throw-list__row:hover { background: #1e2022; }
+}
+
+.revelations-module .rev-throw-list__row[aria-pressed="true"] {
+  border-inline-start-color: var(--throw-brass);
+  background: #282722;
+}
+
+.revelations-module .rev-throw-list__row:focus-visible {
+  position: relative;
+  outline: 2px solid var(--throw-brass);
+  outline-offset: -2px;
+}
+
+@media (forced-colors: active) {
+  .revelations-module .rev-throw-list__row[aria-pressed="true"] { border-inline-start-color: Highlight; }
+  .revelations-module .rev-throw-list__row:focus-visible { outline-color: Highlight; }
+}

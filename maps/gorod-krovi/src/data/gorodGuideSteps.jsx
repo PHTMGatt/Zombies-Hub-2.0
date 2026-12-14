@@ -10,14 +10,14 @@ const gorodGuideSteps = [
   {
     id: 'shield',
     title: 'Guard of Fafnir',
-    goal: 'Build the Dragon Shield and keep it all run — the egg and a trophy need it.',
-    links: [{ to: `${BASE}/buildables`, label: 'Gear + Buildables' }, { to: DETAILS, section: 'step-1', label: 'Step details' }],
+    goal: 'Build the Dragon Shield. Keep it for the egg and trophy.',
+    links: [{ to: `${BASE}/buildables`, section: 'shield-parts', label: 'Shield part checklist' }, { to: DETAILS, section: 'step-1', label: 'Step details' }],
   },
   {
     id: 'dragon-network',
     title: 'Power + Dragon Network',
     goal: 'Power on, three Groph Module defenses, parts into the Mule Kick generator.',
-    links: [{ to: `${BASE}/buildables`, label: 'Gear + Buildables' }, { to: DETAILS, section: 'step-2', label: 'Step details' }],
+    links: [{ to: `${BASE}/buildables`, section: 'dragon-controller', label: 'Controller module checklist' }, { to: DETAILS, section: 'step-2', label: 'Step details' }],
   },
   {
     id: 'dragon-strike',
@@ -28,14 +28,14 @@ const gorodGuideSteps = [
   {
     id: 'egg',
     title: 'Dragon Egg → Gauntlet',
-    goal: 'Warm the egg, wait one round, finish three trials, incubate it, cash it in at spawn.',
-    links: [{ to: DETAILS, section: 'step-4', label: 'Step details' }],
+    goal: 'Let dragon breath heat the egg. Finish that round and one full round, then collect it for the three trials and Hatchery incubation.',
+    links: [{ to: `${BASE}/buildables`, section: 'gauntlet', label: 'Gauntlet checklist' }, { to: DETAILS, section: 'step-4', label: 'Step details' }],
   },
   {
     id: 'valves',
     title: 'Valve network',
-    goal: 'Find the green-lit valve and the Master Code Cylinder, set the other five valves, cylinder to S.O.P.H.I.A.',
-    links: [{ to: `${BASE}/valves`, label: 'Valve Solver' }, { to: DETAILS, section: 'step-5', label: 'Step details' }],
+    goal: 'Destroy a Valkyrie by the Hatchery generator. Match green light and cylinder, set five dials, then bring the cylinder to S.O.P.H.I.A.',
+    links: [{ to: `${BASE}/valves`, section: 'valve-network', label: 'Valve Solver' }, { to: DETAILS, section: 'step-5', label: 'Step details' }],
   },
   {
     id: 'kronos',
@@ -47,31 +47,31 @@ const gorodGuideSteps = [
     id: 'trophies',
     title: 'Six silver trophies',
     goal: 'Collect all six, then place the set at Dragon Command.',
-    links: [{ to: `${BASE}/trophies`, label: 'Trophies + Challenges' }, { to: DETAILS, section: 'step-7', label: 'Step details' }],
+    links: [{ to: `${BASE}/trophies`, section: 'trophy-list', label: 'Trophies + Challenges' }, { to: DETAILS, section: 'step-7', label: 'Step details' }],
   },
   {
     id: 'challenges',
     title: 'S.O.P.H.I.A. challenges',
     goal: 'Complete each challenge the lit trophies show.',
-    links: [{ to: `${BASE}/trophies`, label: 'Trophies + Challenges' }, { to: DETAILS, section: 'step-8', label: 'Step details' }],
+    links: [{ to: `${BASE}/trophies`, section: 'challenge-list', label: 'Trophies + Challenges' }, { to: DETAILS, section: 'step-8', label: 'Step details' }],
   },
   {
     id: 'power-core',
     title: 'Power Core + boss route',
     goal: 'Take the Power Core, send it to Nikolai with the Gauntlet Whelp at spawn, then enter the boss route.',
-    links: [{ to: DETAILS, section: 'step-9', label: 'Step details' }],
+    links: [{ to: `${BASE}/boss`, section: 'boss-entry', label: 'Boss Fight' }, { to: DETAILS, section: 'step-9', label: 'Step details' }],
   },
   {
     id: 'dragon-boss',
     title: 'Kill the dragon',
-    goal: 'Hit each weak point Nikolai exposes as the dragon lands, with the Ray Gun Mark 3.',
-    links: [{ to: `${BASE}/boss`, label: 'Boss Fight' }, { to: DETAILS, section: 'step-10', label: 'Step details' }],
+    goal: 'Wait for Nikolai’s harpoon at each landing. Shoot the glowing wound: right shoulder by the wing, then belly, then neck.',
+    links: [{ to: `${BASE}/boss`, section: 'dragon-phase', label: 'Boss Fight' }, { to: DETAILS, section: 'step-10', label: 'Step details' }],
   },
   {
     id: 'nikolai',
     title: 'Defeat Nikolai',
-    goal: 'In Plain Sight, break the mech weak points, then finish the center.',
-    links: [{ to: `${BASE}/boss`, label: 'Boss Fight' }, { to: DETAILS, section: 'step-11', label: 'Step details' }],
+    goal: 'Break the two yellow torso lights and both shoulder cores. The shoulders open during R.A.P.S. deployment. Finish the exposed center core.',
+    links: [{ to: `${BASE}/boss`, section: 'nikolai-phase', label: 'Boss Fight' }, { to: DETAILS, section: 'step-11', label: 'Step details' }],
   },
 ];
 

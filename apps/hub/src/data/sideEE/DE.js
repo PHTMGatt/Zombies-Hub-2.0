@@ -1,3 +1,5 @@
+import dePanzerClawHelmetTunnelClawReady from '../../assets/images/Secrets/de-panzer-claw-helmet-tunnel-claw-ready.webp';
+import dePlungerMeleeWeapon935Clock from '../../assets/images/Secrets/de-plunger-melee-weapon-935-clock.webp';
 // src/data/sideEE/de.js
 // Der Eisendrache side Easter eggs. Checked 2026-12-06 (Zombies dept): every line has two or more independent
 // guides behind it. Details the guides disagree on (left vs right gondola, the Plunger pickup spot, how much the
@@ -16,21 +18,19 @@
 export const deSteps = [
   {
     id: 'ragnarok',
+    film: { videoId: 'FxpIlV5dN1g', start: '00:40', end: '01:08' },
     title: 'Ragnarok DG-4',
     goal: 'Three parts, built at any workbench.',
-    refs: [{
-      type: 'facts',
-      label: 'Parts',
-      items: [
-        { k: '1', v: 'Dropped by the first Panzersoldat you kill' },
-        { k: '2', v: 'Turn on the Death Ray: the part glows in the sky above the Bastion, in one of two spots. Grab it mid-air from the Upper Courtyard or Lower Courtyard (above Double Tap) Wundersphere' },
-        { k: '3', v: 'During a rocket test, flip the lever at the rocket, then the lever beside the teleporter once all 3 lights are green. The part appears in the teleporter' },
-      ],
-    }],
-    problems: ['Part 2 despawns if you are too slow.', 'Part 1 vanished? The next Panzersoldat drops it again.'],
+    tasks: [
+      { id: 'panzer', label: 'Panzer', hint: 'Kill the first Panzer. Grab the drop.' },
+      { id: 'death-ray', label: 'Death Ray', hint: 'Fire the trap. Spot the part above the Bastion, then catch it from the church or above-Double-Tap Wundersphere.' },
+      { id: 'rocket-test', label: 'Rocket test', hint: 'Pull the green lever behind the rocket and take shelter. At three green lights, flip the teleporter switch. Grab the part on the pad.' },
+    ],
+    problems: ['Part 2 despawns if you are too slow.', 'Panzer drop vanished? The next Panzersoldat drops it again.'],
   },
   {
     id: 'panzer-helmet',
+    film: { artwork: dePanzerClawHelmetTunnelClawReady, videoId: 'FxpIlV5dN1g', start: '03:28', end: '04:23' },
     title: 'Panzer Claw helmet',
     goal: 'Shoot down the three ceiling claws, each as a Panzersoldat walks under it, so the claw kills him. After three claw kills the helmet equips itself: less damage from Panzers.',
     refs: [{
@@ -46,6 +46,7 @@ export const deSteps = [
   },
   {
     id: 'undercroft',
+    film: { videoId: 'FxpIlV5dN1g', start: '03:13', end: '03:28', label: 'Free Death Machine' },
     title: 'Free Death Machine + hidden BRM',
     goal: 'In the Undercroft, stand on each of the four pads around the pyramid to start low gravity.',
     refs: [{
@@ -60,10 +61,11 @@ export const deSteps = [
   {
     id: 'gondola',
     title: 'Second gondola',
-    goal: 'Right at spawn, hit the departing gondola with a grenade before it leaves. On your fifth Tram Fuse use, the second gondola comes with a reward: Monkey Bombs, or a Pack-a-Punched Man-o-War or Haymaker.',
+    goal: 'Right at spawn, throw one grenade into the departing gondola before it leaves. On your fifth Tram Fuse use, the second gondola comes with a reward: Monkey Bombs, or a Pack-a-Punched Man-o-War or Haymaker.',
   },
   {
     id: 'plunger',
+    film: { artwork: dePlungerMeleeWeapon935Clock, videoId: 'FxpIlV5dN1g', start: '12:57' },
     title: 'Plunger (Clock Tower)',
     goal: 'Needs the Wrath of the Ancients bow and a Ragnarok. A Panzer killed with the Plunger burns for 60 seconds and kills in one hit.',
     refs: [{
@@ -71,28 +73,32 @@ export const deSteps = [
       label: 'In order',
       items: [
         { k: 'Tower top', v: 'Charged-shoot the fire symbol, place the Ragnarok at the gears' },
-        { k: 'Clock', v: 'Ground-floor lever starts it: stop it at 9:35. A lightning strike, then an orb above the pyramid' },
+        { k: 'Clock', v: 'Pull the ground-floor lever to start the clock. Pull it again at 9:35. A lightning strike, then an orb above the pyramid' },
         { k: 'Past', v: 'Undercroft low gravity: wall-run the glowing circle by the pyramid, then grab the Plunger' },
       ],
     }],
   },
   {
     id: 'mega-gum',
+    film: { videoId: 'FxpIlV5dN1g', start: '12:40', end: '12:57' },
     title: 'Free Mega GobbleGum',
     goal: 'Take the plant from the cabinet right of the Teleporter Room door. During the main quest’s time travel, put it back on the same cabinet. Claim the grown plant when you return.',
   },
   {
     id: 'shield',
+    film: { videoId: 'FxpIlV5dN1g', start: '01:08' },
     title: 'Shield parts',
     goal: 'Three parts, each in one of three spots: near the first dragon, around the Clock Tower / courtyard, and in the Undercroft (reached during low gravity). Small tanks on the floor refill one shield shot.',
   },
   {
     id: 'skeletons',
+    film: { videoId: 'FxpIlV5dN1g', start: '04:23' },
     title: 'Skeleton zombies',
     goal: 'With the In Plain Sight GobbleGum active, shoot three invisible skulls with the bow: Double Tap ledge, Mule Kick ledge, Upper Courtyard above the church door. The stacked skulls on the church chair turn it off.',
   },
   {
     id: 'disco',
+    film: { videoId: 'FxpIlV5dN1g', start: '02:59', end: '03:13' },
     title: 'Disco',
     goal: 'In the church, shoot the Moon globe, then the small rocket when it sits next to it.',
   },

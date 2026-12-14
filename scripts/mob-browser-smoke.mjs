@@ -1,12 +1,9 @@
 import './smoke-ready.mjs'; // first: waits for the app to render after each navigation
 import { chromium } from 'playwright';
-import { stepDetails, visibleTitle } from './smoke-helpers.mjs';
+import { settled, stepDetails, visibleTitle, saveReport } from './smoke-helpers.mjs';
 import assert from 'node:assert/strict';
-import { mainSteps } from './smoke-contract.mjs';
-import fs from 'node:fs/promises';
 
 const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
-const reportUrl = new URL('./artifacts/browser-smoke.json', new URL('../', import.meta.url));
 import { VIEWPORTS } from './smoke-viewports.mjs';
 const results = [];
 
@@ -80,6 +77,18 @@ try {
       assert.equal(errors.length, 0, `${guide.route} page errors: ${errors.join('; ')}`);
       await page.getByRole('heading', { name: guide.heading, level: 2 }).waitFor();
       const text = await page.locator('.mob-section-page').innerText();
+      if (guide.route.endsWith('/plane')) {
+        const parts = page.locator('#plane .mob-flight-check');
+        const locations = ['Showers / laundry', 'Citadel Tunnels', 'Docks', "Warden's Office", 'Infirmary'];
+        assert.deepEqual(await parts.locator('.mob-part-location').allTextContents(), locations);
+        const uniforms = parts.getByRole('checkbox', { name: /Uniforms/ });
+        await uniforms.check();
+        await page.reload({ waitUntil: 'networkidle' });
+        assert(await uniforms.isChecked(), 'Icarus checklist persists on reload');
+        const second = page.locator('#trip-2').getByRole('checkbox', { name: 'Docks gate' });
+        await second.check();
+        assert(!(await page.locator('#trip-3').getByRole('checkbox', { name: 'Docks gate' }).isChecked()), 'Each flight tracks its own fuel');
+      }
       for (const required of guide.required) assert.match(text, required, `${guide.route} is missing ${required}`);
       await assertImagesLoaded(page, guide.route);
       await assertBackgroundLoaded(page, guide.route);
@@ -87,13 +96,44 @@ try {
       results.push({ width, route: guide.route, passed: true });
     }
 
-    // The guide is one sequence: 12 steps in order, the codes and audio trail readable without any clicks.
+    // Codes, Final step and Step details are pages of the main quest: its tab stays lit, so no page lacks one.
+    for (const sub of ['codes', 'final-step', 'step-details']) {
+      await page.goto(`${base}/maps/mob-of-the-dead/${sub}`, { waitUntil: 'domcontentloaded' });
+      const lit = page.locator('.mob-nav__rail a[aria-current]');
+      await lit.waitFor();
+      assert.deepEqual(await lit.allTextContents(), ['Main guide'], `/${sub} lights the Main guide tab`);
+      assert.equal(await lit.getAttribute('aria-current'), 'true', `/${sub} is not announced as the Main guide page itself`);
+    }
+
     errors.length = 0;
     await page.goto(`${base}/maps/mob-of-the-dead`, { waitUntil: 'networkidle' });
-    await mainSteps(page).first().waitFor();
-    assert.equal(await mainSteps(page).count(), 12, 'Mob guide should list 12 steps');
-    assert.equal(await visibleTitle(page.locator('#codes :is(h2, h3)')), 'Afterlife codes');
-    // The codes and the audio trail live on the Step details tab (flat main guide).
+    const nav = page.getByRole('navigation', { name: 'Mob of the Dead guide navigation' });
+    assert.deepEqual(await nav.getByRole('link').allTextContents(), ['Main guide', 'Icarus plane', 'Hell’s Retriever']);
+    const key = await page.locator('#key .flat-guide__line').boundingBox();
+    assert(key && key.y >= 0 && key.y + key.height <= height, 'Cold view includes the full Warden’s Key instruction');
+    await page.getByRole('link', { name: /Back from trip two/ }).click();
+    await page.waitForFunction(() => document.activeElement.id === 'skulls');
+    assert.match(await page.locator('#skulls .mob-landing').innerText(), /second bridge trip/i);
+    const steps = page.locator('.mob-main-quest li.flat-guide__step:visible');
+    const stepIds = await steps.evaluateAll(items => items.map(item => item.id));
+    assert.deepEqual(stepIds, ['key', 'plane', 'trip-1', 'retriever', 'trip-2', 'skulls', 'spoon', 'trip-3', 'codes', 'audio', 'flight', 'showdown']);
+    assert.equal(await visibleTitle(page.locator('#codes').getByRole('heading', { name: /^Step 9:/ })), 'Afterlife codes');
+    assert.match(await page.locator('#trip-3').innerText(), /three round-trips, the free Blundergat and the spoon/);
+    assert.match(await page.locator('#showdown').innerText(), /break the cycle.*continue it/s);
+    assert.deepEqual(await page.locator('#codes .mob-code span').allTextContents(), ['101', '386', '872', '481']);
+    for (const id of ['plane', 'skulls', 'trip-2', 'trip-3']) {
+      await page.locator(`[data-step-link="${id}"]`).click();
+      const back = page.locator(`[data-back-to-step="${id}"]`);
+      await back.click();
+      await page.waitForURL(`**/maps/mob-of-the-dead#${id}`);
+      await page.waitForFunction(target => document.activeElement.id === target, id);
+    }
+    await page.locator('[data-step-link="codes"]').click();
+    await page.getByRole('checkbox', { name: 'Code 101 accepted' }).check();
+    await page.locator('[data-back-to-step="codes"]').click();
+    await page.waitForURL('**/maps/mob-of-the-dead#codes');
+    await page.goto(`${base}/maps/mob-of-the-dead?crossing=3`);
+    await page.waitForURL('**/maps/mob-of-the-dead#skulls');
     const codesText = await (await stepDetails(page, base, '/maps/mob-of-the-dead', 'codes')).innerText();
     for (const code of ['101', '386', '872', '481']) assert.match(codesText, new RegExp(`\\b${code}\\b`), `Afterlife codes step shows ${code}`);
     assert.match(await (await stepDetails(page, base, '/maps/mob-of-the-dead', 'audio')).innerText(), /walkway, Warden.s Office ↔ Cafeteria/i);
@@ -104,22 +144,21 @@ try {
 
     errors.length = 0;
     await page.goto(`${base}/maps/mob-of-the-dead/spoon`, { waitUntil: 'networkidle' });
-    await page.waitForURL('**/maps/mob-of-the-dead/retriever-skulls');
+    await page.waitForURL('**/maps/mob-of-the-dead/retriever-skulls#spoon');
+    // The old spoon link lands on the spoon section, not just the page that holds it.
+    await settled(page);
+    const spoon = await page.locator('#spoon').evaluate(section => ({ top: Math.round(section.getBoundingClientRect().top),
+      focused: section === document.activeElement, pageEnd: window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1 }));
+    assert(spoon.focused && spoon.top >= 0 && (spoon.top < height / 2 || (spoon.pageEnd && spoon.top < height)),
+      `legacy Mob spoon link lands on the spoon (${JSON.stringify(spoon)})`);
     assert.equal(errors.length, 0, `legacy Mob spoon route page errors: ${errors.join('; ')}`);
     assert.equal(new URL(page.url()).pathname, '/maps/mob-of-the-dead/retriever-skulls');
-    results.push({ width, route: '/maps/mob-of-the-dead/spoon → /retriever-skulls', passed: true });
+    results.push({ width, route: '/maps/mob-of-the-dead/spoon → /retriever-skulls#spoon', passed: true });
     await context.close();
   }
 } finally {
   await browser.close();
 }
 
-let existing = [];
-try {
-  existing = JSON.parse(await fs.readFile(reportUrl, 'utf8'));
-} catch (error) {
-  if (error.code !== 'ENOENT') throw error;
-}
-await fs.mkdir(new URL('./artifacts/', new URL('../', import.meta.url)), { recursive: true });
-await fs.writeFile(reportUrl, JSON.stringify([...existing, ...results], null, 2));
+await saveReport('mob', results);
 console.log(`${results.length}/${results.length} Mob browser health checks passed.`);

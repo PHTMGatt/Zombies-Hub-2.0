@@ -1,8 +1,10 @@
 import imageData from '../data/imageData';
-import motdCover from '../assets/images/BO2/Mob_Of_The_Dead.webp';
+import bunker from '../assets/images/WaW/Nacht-bunker.webp';
+import nachtIntro from '../assets/images/Maps/Nacht_Der_Untoten.webp';
+import motdCover from '../assets/images/Featured/Mob-prisoners.webp';
 
 const layoutModules = import.meta.glob(
-  '../assets/images/BO*/*.{webp,jpg,png,avif}',
+  '../assets/images/{BO*,WaW}/*.{webp,jpg,png,avif}',
   { eager: true }
 );
 const dlcModules = import.meta.glob(
@@ -36,6 +38,13 @@ for (const p in layoutModules) {
 const dlcArt = {};
 for (const p in dlcModules) {
   dlcArt[getKey(p)] = dlcModules[p].default;
+}
+
+// The BO3 map offers and season-pass packs have different artwork.
+// Pack banners come from the publisher's Steam season-pass listing (app 366843).
+const packBanners = import.meta.glob('../assets/images/DLC/packs/*.avif', { eager: true, import: 'default' });
+for (const [path, banner] of Object.entries(packBanners)) {
+  dlcArt[getKey(path)] = banner;
 }
 
 const covers = {};
@@ -75,7 +84,7 @@ const mapData = [
     dlc: "Base Game",
     isEasterEgg: false,
     coverImage: getCover("BO1", "five"),
-    layoutImage: getLayout("BO1", "five"),
+    layoutImage: getLayout("BO1", "five-loading"),
     hoverImage: null
   },
   {
@@ -85,7 +94,7 @@ const mapData = [
     dlc: "Base Game",
     isEasterEgg: false,
     coverImage: getCover("BO1", "dead ops arcade"),
-    layoutImage: null,
+    layoutImage: getLayout("BO1", "dead ops arcade"),
     hoverImage: null
   },
   {
@@ -179,7 +188,7 @@ const mapData = [
     game: "Black Ops 2",
     dlc: "DLC – Nuketown Zombies",
     isEasterEgg: false,
-    coverImage: getCover("BO2", "nuketown zombies"),
+    coverImage: getCover("BO2", "nuketown"),
     layoutImage: getLayout("BO2", "nuketown zombies"),
     hoverImage: dlcArt["nuketown"]
   },
@@ -220,7 +229,7 @@ const mapData = [
     game: "Black Ops 2",
     dlc: "DLC 4 – Apocalypse",
     isEasterEgg: true,
-    internalRoute: '/maps/origins',
+    internalRoute: '/maps/origins/og',
     coverImage: getCover("BO2", "origins"),
     layoutImage: getLayout("BO2", "origins"),
     hoverImage: dlcArt["apocalypse"]
@@ -256,7 +265,7 @@ const mapData = [
     dlc: "Bonus",
     isEasterEgg: false,
     coverImage: getCover("BO3", "dead ops arcade ii"),
-    layoutImage: null,
+    layoutImage: getLayout("BO3", "dead ops arcade ii-loading"),
     hoverImage: null
   },
   {
@@ -384,15 +393,15 @@ const mapData = [
     layoutImage: getLayout("BO3", "verrückt"),
     hoverImage: dlcArt["zombie chronicles"]
   },
-  // World at War originals. Entries only (no guide): the later Black Ops versions below are the ones with art and guides.
+  // Original releases use the World at War loading or introduction art.
   {
     name: "Nacht der Untoten",
     slug: "nacht-der-untoten",
     game: "World at War",
     dlc: "Base Game",
     isEasterEgg: false,
-    coverImage: getCover("BO1", "nacht der untoten"),
-    layoutImage: getLayout("BO1", "nacht der untoten"),
+    coverImage: bunker,
+    layoutImage: nachtIntro,
     hoverImage: null
   },
   {
@@ -402,7 +411,7 @@ const mapData = [
     dlc: "Map Pack 1",
     isEasterEgg: false,
     coverImage: getCover("BO1", "verrückt"),
-    layoutImage: getLayout("BO1", "verrückt"),
+    layoutImage: getLayout("WaW", "verrückt"),
     hoverImage: null
   },
   {
@@ -412,7 +421,7 @@ const mapData = [
     dlc: "Map Pack 2",
     isEasterEgg: false,
     coverImage: getCover("BO1", "shi no numa"),
-    layoutImage: getLayout("BO1", "shi no numa"),
+    layoutImage: getLayout("WaW", "shi no numa"),
     hoverImage: null
   },
   {
@@ -422,9 +431,10 @@ const mapData = [
     dlc: "Map Pack 3",
     isEasterEgg: false,
     coverImage: getCover("BO1", "der riese"),
-    layoutImage: getLayout("BO1", "der riese"),
+    layoutImage: getLayout("WaW", "der riese"),
     hoverImage: null
   },
 ];
 
-export default mapData;
+export const catalogGames = ['Black Ops 1', 'Black Ops 2', 'Black Ops 3'];
+export default mapData.filter(map => catalogGames.includes(map.game));

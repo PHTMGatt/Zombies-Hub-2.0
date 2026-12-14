@@ -3,6 +3,8 @@
  * (gorodGuideSteps.jsx) no longer shows: the fuller goal, warnings, how-to lines, task lines (now a plain checklist), tips and
  * reference lists. Same step ids and order. Moved here 2026-11-16 (Bryen flat main-guide spec); no fact was dropped.
  */
+import React from 'react';
+import EggCooling from '../components/EggCooling';
 import buildables from './buildables';
 import { gorodBossPhases, gorodChallenges, gorodRun, gorodTrophies } from './gorodRun';
 
@@ -86,9 +88,10 @@ const gorodGuideSteps = [
   {
     id: 'egg',
     title: 'Dragon Egg → Gauntlet',
-    goal: 'Warm the egg, wait one round, finish three trials, incubate it, cash it in at spawn.',
+    goal: 'Warm the egg, finish that round and one full round, finish three trials, incubate it, cash it in at spawn.',
     refs: [
-      { type: 'sequence', items: ['Shoot the egg down (Hatchery)', 'Warm it in the Dragon Command nest', 'Wait one round', '3 trials', 'Incubator (Hatchery basement)', 'Spawn tombstone'] },
+      { type: 'custom', key: 'nest-cooling', render: () => React.createElement(EggCooling) },
+      { type: 'sequence', items: ['Shoot the egg down (Hatchery)', 'Warm it in the Dragon Command nest', 'Finish that round, then one full round', '3 trials', 'Incubator (Hatchery basement)', 'Spawn tombstone'] },
       { type: 'chips', label: 'Three trials', items: ['Napalm / dragon-fire kills', 'Single-shot penetration multi-kills', 'Melee kills'] },
       // 2026-12-07, docs/sources/gorod-krovi.md (Missing from the guide)
       { type: 'facts', items: [
@@ -108,7 +111,7 @@ const gorodGuideSteps = [
     critical: ['Power the Hatchery generator first (basement, under a tarp by the incubators): destroy a Valkyrie Drone next to it. You get about 5 minutes; the green light only shows while it is on. If time runs out, press the button beside the generator to restart.'],
     // The compact solver and the valve map are on the Valve Solver tab (/maps/gorod-krovi/valves).
     refs: [
-      { type: 'chips', label: '6 valves', items: ['Dragon Command (by the Bowie)', 'Infirmary, downstairs', 'Tank Factory, bottom left', 'Armory, top', 'Dept. Store, 3rd floor', 'Supply Depot, under the Speed Cola stairs'] },
+      { type: 'chips', label: '6 valves', items: ['Dragon Command (by the Bowie)', 'Infirmary, by the bunk bed', 'Tank Factory, bottom left', 'Armory, top', 'Dept. Store, 3rd floor', 'Supply Depot, under the Speed Cola stairs'] },
       { type: 'warning', text: 'The whistling valve holds the Master Code Cylinder: never touch it.' },
     ],
     checklist: ['Five valves set', 'Cylinder at Dragon Command'],
@@ -146,14 +149,7 @@ const gorodGuideSteps = [
     problems: [
       ...gorodChallenges.filter((challenge) => !/always comes last/i.test(challenge.tip)).map((challenge) => `${challenge.title}: ${challenge.tip}`),
       'Start each task with the button under the monitor. Not on a Valkyrie round.',
-      'Bombs: the SLOW flash order is the real one. 3 minutes solo, 2 in co-op; failing downs everyone outside the safe zones.',
-      'Bombs in co-op: wait 2-3 seconds between defuses.',
-      'Gersh: the orb hums and takes Pack-a-Punched damage, 3 times. About 2 minutes with no damage fails it.',
-      'Mangler escort: no Monkey Bombs or Turned.',
-      'Valkyrie escort: one shotgun hit kills it. Open a 3rd-floor debris path first.',
-      // 2026-12-07, docs/sources/gorod-krovi.md (Missing from the guide)
-      'Group 935: every player must press the Hatchery terminal. Kill all but one Mangler and train it until the download ends.',
-      'Groph drop: the Gauntlet must be charged. Solo: no zombies spawn inside the map during the defence.',
+      ...gorodChallenges.flatMap(challenge => challenge.rules),
     ],
   },
   {
@@ -162,7 +158,7 @@ const gorodGuideSteps = [
     goal: 'Take the Power Core, send it to Nikolai with the Gauntlet Whelp at spawn, then enter the boss route.',
     refs: [
       { type: 'sequence', items: ['Take the Power Core', 'Gauntlet Whelp at spawn', 'Back to S.O.P.H.I.A.', 'Enter the boss route'] },
-      { type: 'chips', label: 'Bring', items: ['Strong perks', 'PaP Ray Gun Mark 3', 'Fresh shield', 'In Plain Sight'] },
+      { type: 'chips', label: 'Suggested loadout', items: ['Strong perks', 'PaP Ray Gun Mark 3', 'Fresh shield', 'In Plain Sight'] },
       { type: 'facts', items: [{ k: 'Entry', v: 'Floor grate opens at S.O.P.H.I.A. · everyone stands on it · press the button in the pillar ring' }] },
       // 2026-12-07, docs/sources/gorod-krovi.md (Missing from the guide)
       { type: 'facts', items: [
@@ -175,11 +171,11 @@ const gorodGuideSteps = [
   {
     id: 'dragon-boss',
     title: 'Kill the dragon',
-    goal: 'Hit each weak point Nikolai exposes as the dragon lands, with the Ray Gun Mark 3.',
+    goal: 'Wait for Nikolai’s harpoon at each landing. Shoot the glowing wound: right shoulder by the wing, then belly, then neck.',
     critical: [shieldTip],
     refs: [
-      { type: 'sequence', label: 'Repeat each landing', items: ['Dragon lands', 'Nikolai exposes a weak point', 'Ray Gun Mark 3 on the wound'] },
-      { type: 'sequence', label: 'Weak-point order', items: ['Right wing', 'Belly', 'Neck'] },
+      { type: 'sequence', label: 'Repeat each landing', items: ['Dragon lands', 'Nikolai exposes a weak point', 'Shoot the glowing wound'] },
+      { type: 'sequence', label: 'Weak-point order', items: ['Right shoulder', 'Belly', 'Neck'] },
       { type: 'facts', items: [{ k: 'Fire breath', v: 'Stay at the edges or in the trenches' }] },
     ],
     how: [dragon.summary, ...dragon.details.filter((line) => line !== shieldTip), ...gorodBossPhases[0].details.filter((line) => /final weak point/i.test(line))],
@@ -187,9 +183,9 @@ const gorodGuideSteps = [
   {
     id: 'nikolai',
     title: 'Defeat Nikolai',
-    goal: 'In Plain Sight, break the mech weak points, then finish the center.',
+    goal: 'Break the two yellow torso lights and both shoulder cores. The shoulders open during R.A.P.S. deployment. Finish the exposed center core.',
     refs: [
-      { type: 'sequence', items: ['In Plain Sight', 'Lit sections + upper left / right', 'Center opens', 'Finish it'] },
+      { type: 'sequence', items: ['Destroy all four outer targets', 'Center opens', 'Finish it'] },
       { type: 'chips', label: 'Targets before the center', items: ['2 torso lights', '2 shoulder cores'] },
       // 2026-12-07, docs/sources/gorod-krovi.md (Missing from the guide)
       { type: 'facts', items: [{ k: 'Shoulder cores', v: 'Only open while he deploys R.A.P.S.' }] },

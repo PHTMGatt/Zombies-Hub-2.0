@@ -13,6 +13,7 @@ const SideEEInfo = lazy(() => import('../pages/SideEEInfo'));
 const ComingSoon = lazy(() => import('../pages/ComingSoon'));
 const Achievements = lazy(() => import('../pages/Achievements'));
 const Search = lazy(() => import('../pages/Search'));
+const ClassicOrigins = lazy(() => import('../../../../maps/origins/og/ClassicOrigins'));
 const OriginsRoutes = lazy(() => import('../../../../maps/origins/routes/OriginsRoutes'));
 const MobRoutes = lazy(() => import('../../../../maps/mob-of-the-dead/routes/MobRoutes'));
 const ShadowsRoutes = lazy(() => import('../../../../maps/shadows-of-evil/routes/ShadowsRoutes'));
@@ -39,6 +40,7 @@ export default function AppRoutes({ RootLayout }) {
         <Route path="search" element={<Search />} />
 
         {/* Dedicated guide applications now mount inside the Hub shell. */}
+        <Route path="maps/origins/og/*" element={<ClassicOrigins />} />
         <Route path="maps/origins/*" element={<OriginsRoutes />} />
         <Route path="maps/mob-of-the-dead/*" element={<MobRoutes />} />
         <Route path="maps/shadows-of-evil/*" element={<ShadowsRoutes />} />

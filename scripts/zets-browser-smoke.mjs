@@ -1,12 +1,10 @@
 import './smoke-ready.mjs'; // first: waits for the app to render after each navigation
 import { chromium } from 'playwright';
-import { stepDetails, visibleTitle } from './smoke-helpers.mjs';
+import { stepDetails, visibleTitle, saveReport } from './smoke-helpers.mjs';
 import assert from 'node:assert/strict';
 import { mainSteps } from './smoke-contract.mjs';
-import fs from 'node:fs/promises';
 
 const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
-const reportUrl = new URL('../artifacts/browser-smoke.json', import.meta.url);
 import { VIEWPORTS } from './smoke-viewports.mjs';
 const results = [];
 
@@ -102,7 +100,7 @@ try {
         route: '/maps/zetsubou-no-shima/cogs/3',
         selector: '.zets-cog-detail-page',
         heading: 'Electrified Zipline Drop',
-        required: [/every player/i, /all three.*Trials/i, /challenge lightning/i],
+        required: [/every player must finish all three Trials/i, /at the altar, hold the shield out when the lightning strikes/i],
       },
       {
         route: '/maps/zetsubou-no-shima/elevator-battle',
@@ -139,15 +137,59 @@ try {
 
     await context.close();
   }
+
+  // Two tabs share this device's log. An older tab shows what the newer one marked, and never puts its own copy back.
+  const tabs = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const cogs = `${base}/maps/zetsubou-no-shima/cogs`;
+  const older = await tabs.newPage();
+  const newer = await tabs.newPage();
+  const cog = (page, index) => page.getByRole('button', { name: /^Collect .* cog$/ }).nth(index);
+  const marked = async (page) => page.getByRole('button', { name: /^Collect .* cog$/ }).evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-pressed') === 'true'));
+  const saved = async () => (await older.evaluate(() => JSON.parse(localStorage.getItem('zombies-hub:zetsubou:field-log:v1'))))?.cogs;
+  await older.goto(cogs, { waitUntil: 'networkidle' });
+  await cog(older, 0).click();
+  await newer.goto(cogs, { waitUntil: 'networkidle' });
+  assert.deepEqual(await marked(newer), [true, false, false], 'a new tab starts from the saved log');
+  await cog(newer, 1).click();
+  await cog(older, 1).and(older.locator('[aria-pressed="true"]')).waitFor();
+  await cog(older, 2).click();
+  assert.deepEqual(await saved(), [true, true, true], 'marking a cog in the older tab keeps the one the newer tab marked');
+  await cog(newer, 0).click();
+  await older.reload({ waitUntil: 'networkidle' });
+  assert.deepEqual(await marked(older), [false, true, true], 'the older tab reloads to the newest log');
+  assert.deepEqual(await saved(), [false, true, true], 'reloading the older tab saves nothing');
+  // A tab that has not heard about the newest mark yet still keeps it when the player marks something there.
+  const behind = await tabs.newPage();
+  await behind.addInitScript(() => window.addEventListener('storage', (event) => event.stopImmediatePropagation()));
+  await behind.goto(cogs, { waitUntil: 'networkidle' });
+  await cog(newer, 0).click();
+  assert.deepEqual(await marked(behind), [false, true, true], 'this tab has not heard about the new mark');
+  await cog(behind, 1).click();
+  assert.deepEqual(await saved(), [true, false, true], 'marking there keeps the mark it had not heard about');
+  // Storage that fills up mid-visit: the tab keeps its own marks instead of going back to the last saved log.
+  await behind.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('QuotaExceededError'); }; });
+  await cog(behind, 0).click();
+  await cog(behind, 1).click();
+  assert.deepEqual(await marked(behind), [false, true, true], 'full storage: both marks stay on screen');
+  results.push({ route: '/maps/zetsubou-no-shima/cogs', tabs: 2, passed: true });
+  await tabs.close();
+
+  // On a phone the tab row is wider than the screen: the lit tab is brought into view on every page,
+  // and pages without a tab of their own keep their owner lit.
+  const phoneTabs = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const tabPage = await phoneTabs.newPage();
+  for (const [path, tab] of [['/cogs/2', 'Cogs'], ['/elevator-battle', 'Boss Fight'], ['/extras', 'Overview'], ['/step-details', 'Overview']]) {
+    await tabPage.goto(`${base}/maps/zetsubou-no-shima${path}`, { waitUntil: 'domcontentloaded' });
+    const lit = tabPage.locator('.zets-nav a[aria-current]');
+    await lit.waitFor();
+    assert.deepEqual(await lit.allTextContents(), [tab], `${path} lights ${tab}`);
+    const box = await lit.boundingBox();
+    assert(box.x >= 0 && box.x + box.width <= 390, `${path}: the lit tab is on screen (${Math.round(box.x)} to ${Math.round(box.x + box.width)}px of 390)`);
+  }
+  await phoneTabs.close();
 } finally {
   await browser.close();
 }
 
-let existing = [];
-try {
-  existing = JSON.parse(await fs.readFile(reportUrl, 'utf8'));
-} catch (error) {
-  if (error.code !== 'ENOENT') throw error;
-}
-await fs.writeFile(reportUrl, JSON.stringify([...existing, ...results], null, 2));
+await saveReport('zets', results);
 console.log(`${results.length}/${results.length} Zetsubou browser health checks passed.`);

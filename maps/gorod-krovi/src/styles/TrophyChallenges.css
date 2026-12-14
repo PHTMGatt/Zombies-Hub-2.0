@@ -1,145 +1,69 @@
-.gorod-trophies-page {
-  --guide-accent: #ff704d;
-  --guide-accent-soft: rgba(183, 47, 21, 0.14);
-  --guide-panel: rgba(13, 8, 7, 0.76);
-  --guide-panel-strong: rgba(10, 6, 5, 0.94);
-  --guide-border: rgba(255, 112, 77, 0.18);
-  --guide-text: #fff4ee;
-  --guide-muted: #d5bbb1;
-
-  width: min(100% - 1.5rem, 1040px);
-  margin: 0 auto;
-  padding: 1.1rem 0 2.4rem;
+.gorod-module .gk-board-intro { display: grid; grid-template-columns: minmax(0,1fr) minmax(8rem,11rem); gap: 1.5rem; align-items: center; padding: 1rem 0; }
+.gorod-module .gk-board-intro > p { margin: 0; max-width: 71ch; line-height: 1.45; color: var(--gk-muted); }
+.gorod-module .gk-count strong { display: block; font: 700 1rem var(--gk-label); text-transform: uppercase; color: #fcd0ab; margin-bottom: .35rem; }
+.gorod-module .gk-specimens { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; padding: 0; margin: 0; list-style: none; }
+.gorod-module .gk-specimens > li { min-width: 0; display: flex; flex-direction: column; background: #211b17; border: 1px solid #735644; border-top: 2px solid #a67a5d; }
+.gorod-module .gk-specimens .zoom-image__open > img { aspect-ratio: 1.8; object-fit: cover; }
+.gorod-module .gk-specimen-copy { padding: .9rem 1rem .6rem; flex: 1; }
+.gorod-module .gk-specimen-copy .gk-label { letter-spacing: .05em; }
+.gorod-module .gk-specimen-copy h3, .gorod-module .gk-task-readout > h3 { margin: .16rem 0 .46rem; font: 900 clamp(1.65rem,2.45vw,2.5rem)/1 var(--gk-display); text-transform: uppercase; }
+.gorod-module .gk-specimen-copy > p:last-child { margin: 0; font-size: .96rem; line-height: 1.44; color: var(--gk-muted); }
+.gorod-module .gk-collect { display: flex; gap: .52rem; align-items: center; text-align: left; padding: .45rem 1rem; min-height: 44px; background: #30251e; border: 0; border-top: 1px solid var(--gk-rule); color: #f2d4b5; font: 700 .99rem var(--gk-label); }
+.gorod-module .gk-collect > span { width: 1rem; height: 1rem; border: 1px solid #cb9c7c; display: grid; place-items: center; }
+.gorod-module .gk-collect[aria-pressed='true'] { background: #49432b; color: #f1eab9; }
+.gorod-module .gk-collect[aria-pressed='true'] > span { border-color: #e7d69d; }
+.gorod-module .gk-reset-board { margin-top: .8rem; }
+.gorod-module .gk-task-monitor { display: grid; grid-template-columns: minmax(12rem,.58fr) minmax(0,1.42fr); gap: clamp(1rem,2.5vw,2.3rem); }
+.gorod-module .gk-task-selector { display: flex; flex-direction: column; align-self: start; border: 1px solid #735743; }
+.gorod-module .gk-task-selector button { display: flex; gap: .65rem; align-items: center; background: #28241d; text-align: left; border: none; border-bottom: 1px solid #65503f; min-height: 49px; padding: .65rem .9rem; color: #e0d3bf; font: 700 1.1rem/1.15 var(--gk-label); }
+.gorod-module .gk-task-selector button:last-child { border-bottom: 0; }
+.gorod-module .gk-task-selector button i { flex: none; width: .62rem; height: .62rem; border: 1px solid #a28c64; background: #4d493c; border-radius: 50%; }
+.gorod-module .gk-task-selector button[aria-pressed='true'] { color: #ffeed0; background: #493122; }
+.gorod-module .gk-task-selector button[aria-pressed='true'] i { background: #ffba77; box-shadow: 0 0 5px #ffad6e7d; }
+.gorod-module .gk-task-selector svg { color: #d4d893; flex: none; }
+.gorod-module .gk-task-readout { max-width: 47rem; }
+.gorod-module .gk-task-readout > p:not(.gk-label), .gorod-module .gk-task-readout ul { color: var(--gk-muted); line-height: 1.5; margin: .75rem 0; }
+.gorod-module .gk-task-readout ul { padding-left: 1.3rem; }
+.gorod-module .gk-task-tip { border-left: 2px solid #c38353; padding-left: .7rem; }
+.gorod-module .gk-bomb-recorder { border-block: 1px solid var(--gk-rule); margin: .9rem 0; padding: .8rem 0; }
+.gorod-module .gk-bomb-recorder h4 { margin: 0 0 .6rem; font: 700 1.2rem var(--gk-label); }
+.gorod-module .gk-bomb-options { display: flex; flex-wrap: wrap; gap: .35rem; }
+.gorod-module .gk-bomb-options button:disabled { opacity: .45; cursor: default; }
+.gorod-module .gk-bomb-recorder ol { padding: 0; list-style: none; margin: .8rem 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .3rem; }
+.gorod-module .gk-bomb-recorder li { display: flex; gap: .45rem; min-height: 1.6rem; align-items: center; font-size: .94rem; }
+.gorod-module .gk-bomb-recorder li b { color: var(--gk-fire); font: 700 1rem var(--gk-label); }
+.gorod-module .gk-bomb-callout p { margin: -.3rem 0 .65rem; line-height: 1.4; color: var(--gk-muted); }
+.gorod-module .gk-bomb-callout strong { color: var(--gk-fire); }
+.gorod-module .gk-bomb-mark { border-color: var(--gk-fire); }
+.gorod-module .gk-bomb-recorder li[aria-current="step"] { color: var(--gk-fire); font-weight: 700; }
+.gorod-module .gk-bomb-recorder li svg { flex: none; color: #d4d893; }
+.gorod-module .gk-bomb-photo summary { width: fit-content; min-height: 44px; padding-top: .65rem; color: var(--gk-fire); cursor: pointer; }
+@media (max-width: 640px) {
+  .gorod-module .gk-bomb-stations { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .gorod-module .gk-bomb-recorder button { min-height: 44px; }
+}
+@media(max-width:890px) { .gorod-module .gk-specimens { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:640px) {
+  .gorod-module .gk-board-intro, .gorod-module .gk-task-monitor, .gorod-module .gk-specimens { grid-template-columns: 1fr; gap: .85rem; }
+  .gorod-module .gk-count { width: 9rem; }
+  .gorod-module .gk-task-selector { display: grid; grid-template-columns: 1fr 1fr; }
+  .gorod-module .gk-task-selector button { border: 1px solid #65503f; font-size: .99rem; }
+  .gorod-module .gk-switches button { padding-inline: .7rem; }
 }
 
-.gorod-trophies-page .zh-guide-hero {
-  margin-bottom: 0.75rem;
-  background: linear-gradient(90deg, rgba(162, 40, 18, 0.16), transparent 48%);
+@media(max-width:445px) {
+  .gorod-module .gorod-trophies-page .gk-switches { display: grid; grid-template-columns: minmax(0,.72fr) minmax(0,1.28fr); }
+  .gorod-module .gorod-trophies-page .gk-switches button { text-align: center; padding-inline: .25rem; font-size: .94rem; }
 }
 
-.gorod-reference-toggle {
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto 0.9rem;
-  display: flex;
-  gap: 0.3rem;
-  padding: 0.28rem;
-  border: 1px solid rgba(255, 112, 77, 0.15);
-  border-radius: 999px;
-  background: rgba(10, 6, 5, 0.8);
-}
-
-.gorod-reference-toggle button {
-  min-height: 34px;
-  padding: 0.35rem 0.72rem;
-  color: #d9bbb0;
-  font: inherit;
-  font-size: 0.78rem;
-  font-weight: 750;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background: transparent;
-  cursor: pointer;
-}
-
-.gorod-reference-toggle button:hover,
-.gorod-reference-toggle button.is-active {
-  color: #fff8f4;
-  border-color: rgba(255, 128, 91, 0.28);
-  background: rgba(130, 34, 16, 0.6);
-}
-
-.gorod-trophy-grid,
-.gorod-challenge-grid {
+.gorod-module .gk-task-picker > h3 { margin: 0 0 .65rem; }
+.gorod-module .gk-task-picker .gk-task-selector {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: #65503f;
 }
-
-.gorod-reference-card {
-  min-height: 0;
-  display: grid;
-  grid-template-columns: 30px 1fr;
-  gap: 0.65rem;
-  align-items: start;
-  padding: 0.7rem 0.78rem;
-  border: 1px solid rgba(255, 112, 77, 0.14);
-  border-radius: 9px;
-  background: rgba(10, 7, 6, 0.78);
+.gorod-module .gk-task-picker .gk-task-selector button { border: 0; }
+@media (max-width: 640px) {
+  .gorod-module .gk-task-picker .gk-task-selector { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-.gorod-reference-number {
-  width: 28px;
-  height: 28px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #1b0904;
-  font-size: 0.64rem;
-  font-weight: 900;
-  border-radius: 50%;
-  background: #ff8b65;
-}
-
-.gorod-reference-card h3 {
-  margin: 0 0 0.18rem;
-  color: #ffb698;
-  font-size: 0.9rem;
-}
-
-.gorod-reference-card p {
-  margin: 0;
-  color: #dfcac2;
-  font-size: 0.82rem;
-  line-height: 1.4;
-}
-
-.gorod-reference-tip {
-  display: block;
-  margin-top: 0.4rem;
-  padding-top: 0.4rem;
-  color: #bc9d91;
-  font-size: 0.74rem;
-  line-height: 1.35;
-  border-top: 1px solid rgba(255, 112, 77, 0.1);
-}
-
-.gorod-challenge-note {
-  width: min(100%, 940px);
-  margin: 0 auto 0.8rem;
-  box-sizing: border-box;
-}
-
-@media (max-width: 720px) {
-  .gorod-trophies-page {
-    width: min(100% - 1rem, 700px);
-    padding-top: 0.8rem;
-  }
-
-  .gorod-trophy-grid,
-  .gorod-challenge-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 520px) {
-  .gorod-reference-toggle {
-    width: 100%;
-    border-radius: 10px;
-  }
-
-  .gorod-reference-toggle button {
-    flex: 1;
-    border-radius: 8px;
-  }
-}
-
-/* Calm pass: one column, 16px+, cards become a divided list (no box-in-box). */
-.gorod-trophy-grid, .gorod-challenge-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 0 !important; }
-.gorod-reference-card { border: 0; border-top: 1px solid rgba(255, 112, 77, 0.22); border-radius: 0; background: none; padding-left: 0; padding-right: 0; }
-.gorod-reference-number { width: 32px; height: 32px; font-size: 1rem; }
-.gorod-reference-card h3 { font-size: 1.1875rem; }
-.gorod-reference-card p { font-size: 1.0625rem; line-height: 1.5; color: #ecdcd9; }
-.gorod-reference-tip { font-size: 1rem; }
-.gorod-reference-toggle { background: none; border: 0; }
-.gorod-reference-toggle button { min-height: 44px; font-size: 1rem; }

@@ -14,6 +14,7 @@ const featureScopes = [
   ['maps/revelations/', '.revelations-module'],
   // Origins and Shadows of Evil were written with every selector already prefixed; listing them here
   // enforces that, so a future unprefixed rule cannot leak into the hub or another map.
+  ['maps/origins/og/', '.origins-classic-module'],
   ['maps/origins/', '.origins-module'],
   ['maps/shadows-of-evil/', '.shadows-module'],
 ];

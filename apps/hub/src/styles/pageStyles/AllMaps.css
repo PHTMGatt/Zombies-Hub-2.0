@@ -1,37 +1,49 @@
+@font-face {
+  font-family: 'Catalog Rajdhani';
+  src: url('@fontsource/rajdhani/files/rajdhani-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
 .maps-wrapper {
   min-height: calc(100vh - var(--hub-nav-height));
   color: var(--zh-text);
 }
 
 .maps-hero {
-  width: min(980px, calc(100% - 2rem));
+  width: min(1240px, calc(100% - 2rem));
   margin: 0 auto;
-  padding: 3.75rem 0 2.25rem;
-  text-align: center;
+  display: grid;
+  align-items: end;
+  gap: 1rem 2rem;
+  padding: clamp(1.8rem, 4vw, 3.5rem) 0 1.25rem;
+  border-bottom: 1px solid #4a585a;
 }
-
-.maps-kicker {
-  color: var(--zh-accent);
-  font-size: 0.72rem;
-  font-weight: 900;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
 .maps-wrapper .page-title {
-  margin: 0.55rem 0 0;
-  font-size: clamp(2.75rem, 6vw, 4.8rem);
-  line-height: 0.98;
-  font-weight: 900;
-  letter-spacing: -0.055em;
+  margin: 0;
+  color: var(--hub-paper);
+  font: 900 clamp(2.8rem, 5.9vw, 5.25rem)/.92 var(--hub-display);
+  text-transform: uppercase;
+  letter-spacing: -.018em;
 }
-
-.maps-wrapper .page-subtitle {
-  max-width: 700px;
-  margin: 1rem auto 0;
-  color: var(--zh-muted);
-  font-size: 1rem;
-  line-height: 1.65;
+.maps-eras { display: flex; flex-wrap: wrap; column-gap: 1.2rem; margin-top: .5rem; }
+.maps-eras a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #a7d4e8;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.maps-eras a:hover { color: white; }
+.maps-hero .map-filter { margin: .75rem 0 0; }
+.maps-hero .map-filter__legend { margin-left: 0; }
+.maps-hero .map-filter__options { justify-content: flex-start; }
+.maps-hero .map-filter__option { border-radius: 4px; padding-inline: .65rem; }
+.maps-hero .map-filter__count { border-radius: 3px; }
+@media (min-width: 980px) {
+  .maps-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .quest-hero .map-filter { margin: 0; }
 }
 
 .maps-summary-pill {
@@ -54,11 +66,11 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.75rem;
-  margin: 1.7rem auto 0;
+  margin: 0;
   padding: 0.6rem 0.75rem 0.6rem 0.9rem;
   color: var(--zh-muted);
   border: 1px solid var(--zh-border);
-  border-radius: 14px;
+  border-radius: 5px;
   background: rgba(7, 19, 29, 0.78);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
   backdrop-filter: blur(14px);
@@ -105,7 +117,8 @@
 }
 
 .game-section {
-  margin-top: 2.7rem;
+  scroll-margin-top: calc(var(--hub-pin-height) + 1rem);
+  margin-top: 1.75rem;
 }
 
 .game-header {
@@ -124,9 +137,12 @@
 }
 
 .game-title {
-  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-family: var(--hub-display);
+  text-transform: uppercase;
+  margin: 0;
+  font-size: clamp(1.65rem, 2.45vw, 2.2rem);
   line-height: 1;
-  font-weight: 850;
+  font-weight: 900;
   letter-spacing: -0.025em;
 }
 
@@ -140,8 +156,93 @@
 
 .maps-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
   gap: 1rem;
+}
+
+.maps-grid.allmaps-art-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+}
+
+/* The original catalog framed the whole illustration over a blurred copy, with the title on the art. */
+.allmaps-art-grid .map-card {
+  display: block;
+  container-type: inline-size;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.allmaps-art-grid .map-card__picture {
+  position: relative;
+  aspect-ratio: 2.36 / 1;
+  filter: none;
+}
+
+.map-card__art-backdrop {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat;
+  filter: blur(15px);
+  transform: scale(1.2);
+}
+
+.allmaps-art-grid .map-card .bg-main,
+.allmaps-art-grid .map-card__alternate {
+  background-size: contain;
+  background-position: center top;
+  background-color: transparent;
+}
+
+.map-card__art-title {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  min-height: 18.5%;
+  margin: 0;
+  padding: .2em 1.6%;
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  background: rgb(6 10 12 / 78%);
+  color: #111;
+  font: 600 3.55cqi/1 'Catalog Rajdhani', 'Arial Narrow', sans-serif;
+  text-align: left;
+}
+
+.map-card__art-title span {
+  padding: .12em .24em;
+  background: #edf0ef;
+}
+
+.map-card__accessible-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.map-card__release {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .2rem .6rem;
+  padding: .6rem .7rem;
+}
+
+.map-card__release .map-ee-chip { border: 0; padding: 0; }
+.map-card__release .map-dlc {
+  margin: 0;
+  color: #dfebf1;
+  font-size: .875rem;
+  line-height: 1.25;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .allmaps-art-grid .map-card:hover {
+    z-index: 1;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+  }
 }
 
 .maps-empty-state {
@@ -217,7 +318,12 @@
   }
 
   .map-search span {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    padding: 0;
+    clip-path: inset(50%);
   }
 
   .game-section {

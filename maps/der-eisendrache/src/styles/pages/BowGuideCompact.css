@@ -1,182 +1,243 @@
 .de-module .de-bow-guide {
-  width: min(100%, 980px);
-  margin: 0.9rem auto 2rem;
+  --guide-accent: var(--bow-ink);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
 }
-
-.de-module .de-bow-guide .zh-guide-hero {
-  margin-bottom: 0.8rem;
-}
-
-.de-module .de-bow-warning {
-  width: min(100%, 940px);
-  margin: 0 auto 0.8rem;
-}
-
-.de-module .de-bow-sheet,
-.de-module .de-bow-notes,
-.de-module .de-bow-video-reference {
-  width: min(100%, 940px);
-  margin: 0 auto 0.8rem;
-  border: 1px solid color-mix(in srgb, var(--guide-accent) 22%, transparent);
-  border-radius: 10px;
-  background: rgba(3, 10, 18, 0.74);
-}
-
-.de-module .de-bow-sheet {
-  padding: 0.85rem 1rem 0.95rem;
-}
-
-.de-module .de-bow-sheet__heading {
-  margin-bottom: 0.55rem;
-}
-
-.de-module .de-bow-sheet__heading > span {
-  display: block;
-  margin-bottom: 0.08rem;
-  color: var(--guide-accent);
-  font-size: 0.62rem;
-  font-weight: 850;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-
-.de-module .de-bow-sheet__heading h2,
-.de-module .de-bow-notes h2 {
-  margin: 0;
-  color: #eff8ff;
-  font-size: 1.25rem;
-}
-
-.de-module .de-bow-steps {
+.de-bow-banner {
+  isolation: isolate;
+  position: relative;
   display: grid;
-  gap: 0;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  min-height: 225px;
+  overflow: hidden;
+  border-block: 1px solid color-mix(in srgb, var(--bow-ink) 68%, #57514a);
+  background: #14222d;
+}
+.de-bow-banner::before,
+.de-bow-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.de-bow-banner::before {
+  background: var(--shrine-scene) center var(--scene-pos, 48%) / cover;
+}
+.de-bow-banner::after {
+  background:
+    linear-gradient(90deg, #061117ee 2%, #071318d9 31%, #0b172045 64%, #12191e85),
+    linear-gradient(0deg, #050b11ab, transparent 62%);
+}
+.de-bow-banner__copy {
+  align-self: center;
+  padding: clamp(1rem, 2.35vw, 2rem);
+  z-index: 1;
+}
+.de-bow-banner .de-caption {
+  color: var(--bow-ink);
+}
+.de-bow-banner .zh-guide-title {
+  margin: 0.3rem 0 0.5rem;
+  font: 600 clamp(2.55rem, 4.4vw, 4.25rem) / 1.08 var(--de-carved);
+  letter-spacing: -0.025em;
+}
+.de-bow-banner__copy p {
+  max-width: 53ch;
+  color: #e2eaf0;
+  font-size: 1.02rem;
+  line-height: 1.48;
+}
+.de-bow-banner__copy p.de-bow-start {
+  margin-top: 0.72rem;
+  font-size: 0.91rem;
+  color: #d6dfe3;
+}
+.de-bow-start strong {
+  color: var(--bow-ink);
+  margin-right: 0.35rem;
+}
+.de-bow-relic { display: grid; align-items: center; min-width: 0; padding: .65rem; }
+.de-bow-relic .zoom-image__open { background: #101a22d9; border-inline-start: 1px solid var(--bow-ink); }
+.de-module .de-bow-relic .de-field-photo .zoom-image__open img {
+  height: clamp(140px, 15vw, 210px); padding: .6rem 1rem; object-fit: contain;
+}
+.de-bow-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 1.2rem clamp(1.2rem, 2.1vw, 2rem);
+  margin-top: 1.35rem;
+}
+.de-bow-sheet {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  background: #0c1720eb;
+  border-block: 1px solid #58717b;
+  padding: 0.95rem clamp(0.9rem, 1.7vw, 1.4rem);
+  scroll-margin-top: var(--de-header-clearance);
+}
+.de-bow-sheet__heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 0.4rem;
+  padding: 0.1rem 0 0.55rem;
+  border-bottom: 1px solid var(--de-line);
+}
+.de-bow-sheet__heading h3,
+.de-bow-notes h3 {
+  font: 500 1.4rem/1.25 var(--de-display);
+}
+.de-bow-sheet__heading span {
+  color: var(--bow-ink);
+  font-size: 0.84rem;
+}
+.de-bow-steps {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-
-.de-module .de-bow-steps li {
+.de-bow-steps > li {
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
-  gap: 0.65rem;
-  align-items: start;
-  padding: 0.62rem 0;
-  border-top: 1px solid rgba(123, 207, 255, 0.09);
+  grid-template-columns: 1.55rem minmax(0, 1fr);
+  gap: 0.48rem;
+  padding: 0.75rem 0;
 }
-
-.de-module .de-bow-steps li:first-child {
-  border-top: 0;
+.de-bow-steps > li + li {
+  border-top: 1px solid var(--de-line);
 }
-
-.de-module .de-bow-step-number {
-  width: 26px;
-  height: 26px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  color: #06121c;
-  background: var(--guide-accent);
-  font-size: 0.7rem;
-  font-weight: 900;
+.de-bow-step-number {
+  color: var(--bow-ink);
+  font: 600 0.98rem/1.4 var(--de-carved);
 }
-
-.de-module .de-bow-steps h3 {
-  margin: 0;
-  color: #eef8ff;
-  font-size: 0.94rem;
+.de-bow-steps h4 {
+  font-size: 1.04rem;
+  line-height: 1.35;
+  color: #f7f1e7;
 }
-
-.de-module .de-bow-steps p {
-  margin: 0.18rem 0 0;
-  color: #b9cbd9;
-  font-size: 0.84rem;
-  line-height: 1.42;
+.de-bow-steps p,
+.de-bow-notes li {
+  color: var(--de-text);
+  font-size: 0.97rem;
+  line-height: 1.53;
 }
-
-.de-module .de-bow-notes {
-  padding: 0.75rem 1rem;
+.de-bow-steps p {
+  margin: 0.26rem 0 0;
 }
-
-.de-module .de-bow-notes ul {
-  margin: 0.45rem 0 0;
-  padding-left: 1.1rem;
-  color: #bdcad5;
-  font-size: 0.82rem;
+.de-bow-steps .de-bow-shot {
+  margin: 0.65rem 0 0;
 }
-
-.de-module .de-bow-notes li {
-  margin: 0.25rem 0;
-  line-height: 1.4;
+.de-bow-shot .zoom-image__open img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
-
-.de-module .de-bow-video-reference {
-  overflow: hidden;
+.de-bow-notes {
+  padding: 1rem 1.25rem;
+  background: #101a21e8;
+  border-top: 1px solid #697578;
 }
-
-.de-module .de-bow-video-reference > summary {
-  padding: 0.65rem 0.8rem;
-  color: #c8eaff;
-  font-size: 0.8rem;
-  font-weight: 750;
+.de-bow-notes ul {
+  margin: 0.5rem 0;
+  padding-left: 1.2rem;
+}
+.de-bow-notes li::marker {
+  color: var(--bow-ink);
+}
+.de-bow-notes summary,
+.de-wisp-video-reference summary {
+  color: var(--de-ice);
+  min-height: 44px;
+  padding: 0.75rem 0;
   cursor: pointer;
 }
-
-.de-module .de-bow-video-reference .de-bow-video {
-  border: 0;
-  border-top: 1px solid rgba(123, 207, 255, 0.12);
-  border-radius: 0;
-  box-shadow: none;
+.de-bow-notes .de-crypt-note {
+  margin: 0.6rem 0;
+  color: var(--de-text);
+  font-size: 0.9rem;
+  line-height: 1.45;
 }
-
-.de-module .de-bow-video-reference .de-bow-credit {
-  margin: 0;
-  padding: 0.45rem 0.7rem;
-  background: rgba(0, 0, 0, 0.2);
+.de-bow-video-reference {
+  border-top: 1px solid var(--de-line);
 }
-
-@media (max-width: 620px) {
-  .de-module .de-bow-guide {
-    width: 100%;
-    margin-top: 0.65rem;
+.de-bow-credit {
+  padding-top: 0.65rem;
+}
+@media (max-width: 900px) {
+  .de-bow-layout {
+    grid-template-columns: 1fr;
+    gap: 1rem;
   }
-
-  .de-module .de-bow-sheet {
-    padding-inline: 0.75rem;
+  .de-bow-sheet {
+    grid-column: auto;
+    grid-row: auto;
   }
-}
-
-@media (pointer: coarse), (max-width: 720px), (max-height: 500px) and (orientation: landscape) {
-  .de-module .de-bow-video-reference summary {
-    min-height: 44px;
-    display: flex;
-    align-items: center;
+  .de-bow-steps .de-bow-shot {
+    max-width: 25rem;
   }
 }
+@media (max-width: 590px) {
+  .de-bow-banner {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    padding: 0.8rem 0.8rem 0.9rem;
+  }
+  .de-bow-banner__copy {
+    display: contents;
+  }
+  .de-bow-banner .de-caption {
+    align-self: end;
+    font-size: 0.66rem;
+    grid-column: 1;
+  }
+  .de-bow-banner .zh-guide-title {
+    align-self: start;
+    grid-column: 1;
+    margin: 0.3rem 0;
+    font-size: clamp(1.9rem, 8.8vw, 2.6rem);
+  }
+  .de-bow-banner .de-bow-relic {
+    grid-column: 2;
+    grid-row: 1/3;
+    height: 85px;
+  }
+  .de-module .de-bow-relic .de-field-photo .zoom-image__open img { height: 80px; padding: .2rem; }
+  .de-bow-relic .zoom-image__hint { font-size: .65rem; }
+  .de-bow-banner__copy p {
+    grid-column: 1/-1;
+    margin-top: 0.45rem;
+    font-size: 0.97rem;
+  }
+  .de-bow-banner__copy p.de-bow-start {
+    margin-top: 0.35rem;
+    font-size: 0.87rem;
+  }
+  .de-bow-banner::after {
+    background:
+      linear-gradient(90deg, #09151be8, #0c161b5e), linear-gradient(0deg, #071319f8 4%, #07101675 75%);
+  }
+  .de-bow-layout {
+    margin-top: 0.7rem;
+  }
+}
 
-/* Calm pass (2026-11-16): bigger type, one panel, no box-in-box, no micro-caps. */
-.de-module .de-bow-guide {
-  width: min(100% - 1rem, 52rem);
-  padding: 0.5rem clamp(1rem, 3vw, 1.75rem) 1rem;
-  border-radius: 12px;
-  background: rgba(3, 10, 18, 0.92);
+/* The reference tool leads the page; the numbered route remains in view beside it on wide screens. */
+.de-bow-banner { min-height: 148px; grid-template-columns: minmax(0,1fr) minmax(130px,.35fr); }
+.de-bow-banner__copy { padding: clamp(.8rem,2vw,1.5rem); }
+.de-module .de-bow-relic .de-field-photo .zoom-image__open img { height: clamp(86px,10vw,135px); }
+.de-bow-banner .zh-guide-title { font-size: clamp(2.1rem,4.4vw,3.8rem); }
+.de-bow-jumps { display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; padding: 0 .9rem; background: #101e29; border-bottom: 1px solid var(--de-line); }
+.de-bow-jumps a { display: inline-flex; align-items: center; min-height: 44px; font-size: .88rem; text-underline-offset: .22em; }
+.de-bow-guide :is(#bow-notes,#bow-route,#bow-ritual) { scroll-margin-top: calc(var(--de-header-clearance) + 28px); }
+.de-bow-notes p { color: var(--de-text); line-height: 1.5; }
+.de-bow-layout .de-bow-sheet { background: #15232d; }
+@media (max-width: 590px) {
+  .de-bow-banner { min-height: 0; grid-template-columns: minmax(0,1fr) minmax(90px,.65fr); }
+  .de-module .de-bow-relic .de-field-photo .zoom-image__open img { height: 76px; }
+  .de-bow-jumps { column-gap: .8rem; padding: 0 .65rem; }
 }
-.de-module .de-bow-sheet,
-.de-module .de-bow-notes,
-.de-module .de-bow-video-reference {
-  width: 100%;
-  border: 0;
-  border-top: 1px solid rgba(123, 207, 255, 0.16);
-  border-radius: 0;
-  background: none;
-  padding-left: 0;
-  padding-right: 0;
-}
-.de-module .de-bow-sheet__heading > span { font-size: 1rem; letter-spacing: 0; text-transform: none; font-weight: 700; }
-.de-module .de-bow-sheet__heading h2,
-.de-module .de-bow-notes h2 { font-size: 1.5rem; }
-.de-module .de-bow-steps li { grid-template-columns: 36px minmax(0, 1fr); gap: 0.8rem; padding: 0.85rem 0; }
-.de-module .de-bow-step-number { width: 32px; height: 32px; font-size: 1rem; }
-.de-module .de-bow-steps h3 { font-size: 1.1875rem; }
-.de-module .de-bow-steps p { margin-top: 0.25rem; font-size: 1.0625rem; line-height: 1.5; color: #d6e4ee; }
-.de-module .de-bow-notes ul { font-size: 1.0625rem; color: #d6e4ee; }
-.de-module .de-bow-video-reference > summary { min-height: 44px; display: flex; align-items: center; padding-left: 0; font-size: 1.0625rem; }

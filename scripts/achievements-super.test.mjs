@@ -1,6 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
+test('broken medal entries cannot block recording or resetting a completed map', async () => {
+  const { unlockAchievement, resetMapAchievements, getUnlocked } = await import('../shared/achievements/achievements.js');
+  const records = new Map([['zh-achievements', JSON.stringify({
+    checked: {}, unlocked: { 'revelations/main': { at: null }, 'origins/main': null },
+  })]]);
+  globalThis.window = Object.assign(new EventTarget(), { localStorage: {
+    getItem: key => records.get(key),
+    setItem: (key, value) => records.set(key, value),
+  } });
+  try {
+    assert.ok(unlockAchievement('mob-of-the-dead/main'));
+    assert.ok(resetMapAchievements('mob-of-the-dead'));
+    assert.deepEqual(getUnlocked(), { 'revelations/main': { at: null } });
+  } finally {
+    delete globalThis.window;
+  }
+});
+
 test('Super Easter Egg is the only hidden medal and survives a complete seven-map run', async () => {
   const data = new Map();
   const events = [];

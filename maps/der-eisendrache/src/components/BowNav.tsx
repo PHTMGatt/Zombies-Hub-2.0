@@ -1,34 +1,28 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
-import '../styles/components/BowNav.css';
+import { Link, useLocation } from 'react-router-dom';
+import { armory, upgrades } from '../data/armory';
+import { bowLobbyRule } from '../data/bowReferences';
+import BowEntry from './BowEntry';
+import useBowNote, { useBowStage } from '../data/useBowNote';
+import { bowLandmarks } from '../data/bowLandmarks';
+import '../styles/pages/BowWorkshop.css';
 
-const bows = [
-  { path: '', label: 'Overview', accent: 'overview' },
-  { path: 'base', label: 'Base', accent: 'base' },
-  { path: 'electric', label: 'Storm', accent: 'electric' },
-  { path: 'fire', label: 'Fire', accent: 'fire' },
-  { path: 'wolf', label: 'Wolf', accent: 'wolf' },
-  { path: 'void', label: 'Void', accent: 'void' },
-];
-
-const BASE = '/maps/der-eisendrache/bows';
-
-const BowNav: React.FC = () => (
-  <nav className="de-bow-nav" aria-label="Der Eisendrache bow selection">
-    <span className="de-bow-nav__label">Bow Path</span>
-    <div className="de-bow-nav__links">
-      {bows.map(({ path, label, accent }) => (
-        <NavLink
-          key={label}
-          to={path ? `${BASE}/${path}` : BASE}
-          end={!path}
-          className={({ isActive }) => `de-bow-nav__link de-bow-nav__link--${accent}${isActive ? ' is-active' : ''}`}
-        >
-          {label}
-        </NavLink>
-      ))}
-    </div>
-  </nav>
-);
-
-export default BowNav;
+export default function BowNav() {
+  const { search } = useLocation();
+  const [baseClaimed] = useBowNote('zh-de-bow-claimed-base');
+  const baseStage = useBowStage('base', 'base');
+  const bowRoot = '/maps/der-eisendrache/bows/';
+  return <section className="castle-armory armory-head" aria-labelledby="armory-heading">
+    <header className="castle-armory__intro">
+      <h2 id="armory-heading">Bow upgrades</h2>
+      <p><strong>Quest rule:</strong> {bowLobbyRule}</p>
+    </header>
+    <nav aria-label="Bow selection" className="castle-armory__stock">
+      {upgrades.map(item => <BowEntry key={item.path} item={item} to={bowRoot + item.path + search} />)}
+      <Link className="castle-armory__base" to={{ pathname: bowRoot + 'base', search, hash: baseStage ? '#bow-' + baseStage : '' }} aria-label={armory.base.guide.shortName}>
+        <span>{baseClaimed === true ? 'Base bow collected' : 'Need the base bow?'}</span>
+        <span>{baseStage ? 'Resume · ' + bowLandmarks[baseStage] : 'Three dragon locations'}&nbsp;→</span>
+      </Link>
+    </nav>
+  </section>;
+}

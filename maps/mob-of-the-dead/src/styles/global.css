@@ -1,83 +1,99 @@
-/* ==== Mob of the Dead module shell ==== */
-
-.mob-module,
-.mob-module *,
-.mob-module *::before,
-.mob-module *::after {
-  box-sizing: border-box;
+@font-face {
+  font-family: 'Mob Condensed';
+  src: url('../assets/fonts/barlow-condensed-black-latin.woff') format('woff');
+  font-weight: 900;
+  font-display: swap;
 }
-
 .mob-module {
+  --mob-sheet: #211918;
+  --mob-ink: #f6e8dc;
+  --mob-muted: #d4c2ba;
+  --mob-rust: #ff8c74;
+  --mob-line: #63403b;
+  --mob-night: #160c0d;
+  --flat-ink: var(--mob-ink);
+  --flat-text: var(--mob-muted);
+  --flat-accent: var(--mob-rust);
+  --flat-line: var(--mob-line);
+  --mob-gold: #ffad80;
+  --mob-cyan: #a6dcec;
+  --mob-mono: 'Courier Prime', 'Courier New', monospace;
+  --mob-serif: 'STIX Two Text', Georgia, serif;
+  --mob-display: 'Mob Condensed', 'Arial Narrow', Impact, sans-serif;
+  --mob-width: 76rem;
+  --mob-gutter: clamp(.85rem, 4vw, 3rem);
+  isolation: isolate;
   position: relative;
-  min-height: calc(100vh - var(--hub-nav-height));
   display: flex;
   flex-direction: column;
-  color: #fff;
-  font-family: 'Segoe UI', sans-serif;
-  line-height: 1.6;
-  overflow-x: hidden;
-  isolation: isolate;
+  min-height: calc(100vh - var(--hub-nav-height));
+  color: var(--mob-ink);
+  background: #130c0d;
+  font-family: Inter, 'Segoe UI', sans-serif;
+  line-height: 1.48;
 }
-
+.mob-module .bg-blur {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, #310c10ed, #100d0ef5 38rem), url('../assets/images/mob-bg.webp') center top / cover;
+}
 .mob-module .app-main {
   flex: 1;
-  position: relative;
-  z-index: 2;
-  width: min(100% - 2rem, 1180px);
-  max-width: none;
+  width: min(calc(100% - 2 * var(--mob-gutter)), var(--mob-width));
   margin: 0 auto;
   padding: 0;
-  overflow: visible;
 }
-
-.mob-module .bg-blur {
-  position: fixed;
-  inset: var(--hub-nav-height) 0 0;
-  background: url('../assets/images/mob-bg.webp') center/cover no-repeat fixed;
-  filter: blur(1px);
-  transform: scale(1.005);
-  pointer-events: none;
-  z-index: -2;
+.mob-module :is(a, summary, button, select):focus-visible { outline: 3px solid #b1e9fa; outline-offset: 2px; }
+.mob-module a.guide-back-to-step {
+  margin: .7rem 0 0;
+  border: 1px solid #76514b;
+  border-radius: 0;
+  color: #edf6ed;
+  background: #281819;
 }
-
-.mob-module .bg-tint {
-  position: fixed;
-  inset: var(--hub-nav-height) 0 0;
-  background:
-    radial-gradient(circle at 18% 28%, rgba(137, 58, 25, 0.13), transparent 34%),
-    linear-gradient(to bottom, rgba(83, 43, 25, 0.2), rgba(5, 10, 17, 0.54));
-  pointer-events: none;
-  z-index: -1;
+.mob-module .guide-back-to-step + :is(.mob-section-page, .mob-step-details) { margin-top: .65rem; }
+/* Same sheet width as Plane, Retriever and Codes. The sheet pads the text itself, so the shared inner padding is dropped. */
+.mob-module .mob-step-details .step-details { padding-inline: 0; }
+.mob-module .mob-step-details {
+  width: min(100%, 64rem);
+  margin: 1.2rem auto 2rem;
+  padding: 1.4rem 1rem;
+  background: var(--mob-sheet);
+  color: var(--mob-ink);
 }
-
-.mob-module h1,
-.mob-module h2,
-.mob-module h3,
-.mob-module h4 {
-  color: #fff;
-}
-
-.mob-module a {
-  color: #d6dfeb;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.mob-module a:hover {
-  color: #f0b321;
-}
-
-.mob-module .text-center { text-align: center; }
-.mob-module .mb-sm { margin-bottom: 0.5rem; }
-.mob-module .mb-md { margin-bottom: 1rem; }
-.mob-module .mb-lg { margin-bottom: 2rem; }
-
-@media (max-width: 720px) {
-  .mob-module .app-main {
-    width: min(100% - 1rem, 680px);
+.mob-module .mob-step-details .step-details__warn strong { color: var(--mob-rust); }
+.mob-module .mob-step-details h2, .mob-module .mob-step-details h3 { font-family: var(--mob-serif); }
+@media (max-width: 700px) {
+  .mob-module .zoom-image__open .zoom-image__hint {
+    right: .2rem;
+    bottom: .2rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: 1px solid #e2d9c477;
+    border-radius: 50%;
+    font-size: 0;
   }
-
-  .mob-module .bg-blur {
-    background-attachment: scroll;
+  .mob-module .zoom-image__hint::before {
+    content: '';
+    position: absolute;
+    top: .3rem;
+    left: .32rem;
+    width: .53rem;
+    height: .53rem;
+    border: 1.5px solid white;
+    border-radius: 50%;
+  }
+  .mob-module .zoom-image__hint::after {
+    content: '';
+    position: absolute;
+    bottom: .34rem;
+    right: .24rem;
+    width: .4rem;
+    height: 1.5px;
+    background: white;
+    transform: rotate(45deg);
   }
 }

@@ -10,31 +10,48 @@ export function formatRange(start, end) {
   return Number.isFinite(end) && end > start ? `${formatTime(start)} – ${formatTime(end)}` : formatTime(start);
 }
 
-// Numbered, timestamped choices that jump the guide video. One pattern for every Revelations reference.
-function RevOptionList({ label, options, activeKey, onSelect }) {
+export function RevRegionPicker({ regions, current, onSelect }) {
   return (
-    <div className="rev-options" role="group" aria-label={label}>
-      {options.map((option, index) => {
-        const active = option.key === activeKey;
-        return (
-          <button
-            key={option.key}
-            type="button"
-            className={`rev-option${active ? ' is-active' : ''}`}
-            aria-pressed={active}
-            onClick={() => onSelect(option)}
-          >
-            <span className="rev-option__index">{index + 1}</span>
-            <span className="rev-option__body">
-              <span className="rev-option__title">{option.title}</span>
-              {option.meta && <span className="rev-option__meta">{option.meta}</span>}
-            </span>
-            <span className="rev-option__play" aria-hidden="true">▶</span>
+    <div>
+      <h3 className="rev-panel-heading">Region</h3>
+      <div className="rev-regions" role="group" aria-label="Region">
+        {regions.map((region) => (
+          <button key={region} type="button" aria-pressed={current === region} onClick={() => onSelect(region)}>
+            {region}
           </button>
-        );
-      })}
+        ))}
+      </div>
     </div>
   );
 }
 
-export default RevOptionList;
+export default function RevOptionList({ label, heading, options, activeKey, onSelect }) {
+  const selected = options.find(option => option.key === activeKey);
+  return (
+    <div>
+      <h3 className="rev-panel-heading">{heading}</h3>
+      <div className="rev-options" role="group" aria-label={label}>
+        {options.map((option, index) => {
+          const active = option.key === activeKey;
+          return (
+            <button
+              key={option.key}
+              type="button"
+              className={`rev-option${active ? ' is-active' : ''}`}
+              aria-pressed={active}
+              onClick={() => onSelect(option)}
+            >
+              <span className="rev-option__shot" aria-hidden="true">
+                {option.photo && <img src={option.photo} alt="" loading="lazy" decoding="async" />}
+                <span className="rev-option__index">{String(index + 1).padStart(2, '0')}</span>
+              </span>
+              <span className="rev-option__title">{option.title}</span>
+              <span className="rev-option__meta">{formatRange(option.start, option.end)}</span>
+            </button>
+          );
+        })}
+      </div>
+      {selected?.cue && <p className="rev-aim-note">{selected.cue}</p>}
+    </div>
+  );
+}

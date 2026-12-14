@@ -1,14 +1,369 @@
-/* Revelations main guide: a flat step list on one calm panel (list styles: shared/guide/flat-guide.css). */
-.revelations-module .rev-main-guide { padding-top: clamp(0.6rem, 1.4vw, 1rem); }
-.revelations-module .rev-run {
-  --flat-accent: #8fe3ff;
-  --flat-ink: #f2f9ff;
-  --flat-text: #d6e4ee;
-  width: min(100%, 50rem);
-  margin: 0 auto;
-  padding: 0.75rem clamp(1rem, 3vw, 2rem) 1.5rem;
-  border-radius: var(--zh-radius-panel);
-  background: rgba(3, 10, 24, 0.92);
+.revelations-module .rev-main-guide {
+  padding: 0 clamp(.8rem, 3.5vw, 2.4rem) clamp(1.2rem, 3vw, 2.4rem);
 }
-.revelations-module .rev-run .flat-guide { width: 100%; }
-.revelations-module .rev-run .flat-guide__links a { color: var(--flat-tone, var(--flat-accent)); }
+.revelations-module .rev-page.rev-main-guide { padding-bottom: .875rem; }
+.revelations-module .rev-intro {
+  margin: 0 auto;
+  padding: clamp(1.6rem, 3.1vw, 2.9rem) 0 clamp(1.45rem, 2.5vw, 2.25rem);
+  max-width: 52rem;
+  text-align: center;
+}
+.revelations-module .rev-intro h2 {
+  margin: 0 0 .62rem;
+  letter-spacing: -.035em;
+  font: 800 clamp(1.85rem, 3vw, 2.8rem)/1.08 'Poppins', sans-serif;
+  color: #e6f0ff;
+  text-shadow: 0 2px 5px #020518, 0 0 14px #9662e89c, 0 0 28px #997eea72;
+}
+.revelations-module .rev-intro h2::before,
+.revelations-module .rev-intro h2::after {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  width: clamp(1rem, 5vw, 4.5rem);
+  height: 1px;
+  margin: 0 .37em .12em;
+  background: linear-gradient(90deg, transparent, #bda6dcaa);
+}
+.revelations-module .rev-intro h2::after { rotate: 180deg;
+}
+.revelations-module .rev-intro p {
+  margin: 0;
+  color: #e5ddf8;
+  text-wrap: pretty;
+  font: 400 clamp(1rem, 1.25vw, 1.12rem)/1.5 'Poppins', sans-serif;
+  text-shadow: 0 1px 6px #000;
+}
+.revelations-module .rev-intro strong { color: #88d3ff; }
+.revelations-module .rev-intro em { color: #ffc1ed; }
+.revelations-module .rev-quest {
+  display: grid;
+  grid-template-columns: minmax(232px, .78fr) minmax(0, 2.12fr);
+  grid-template-areas: 'rail article';
+  align-items: start;
+  gap: .55rem clamp(.8rem, 1.6vw, 1.4rem);
+  width: min(100%, var(--rev-width));
+  margin: 0 auto;
+}
+.revelations-module .rev-quest-rail,
+.revelations-module .rev-current-step {
+  border: 1px solid var(--rev-metal);
+  border-radius: 12px;
+  background: var(--rev-glass);
+  box-shadow: 0 12px 35px #03061273, inset 0 1px #d8edff10;
+  overflow: hidden;
+}
+.revelations-module .rev-quest-rail { grid-area: rail; padding: .38rem; }
+.revelations-module .rev-quest-index { display: grid; gap: 2px; }
+.revelations-module .rev-quest-index a {
+  display: grid;
+  grid-template-columns: 1.85rem minmax(0, 1fr);
+  align-items: center;
+  gap: .72rem;
+  min-height: 44px;
+  padding: .3rem .65rem;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: #d6e0ec;
+  font: 600 .96rem/1.22 'Poppins', sans-serif;
+}
+.revelations-module .rev-quest-index a span {
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  aspect-ratio: 1;
+  border: 1px solid #75849b6b;
+  border-radius: 50%;
+  color: #bdcbdc;
+  font: 600 .8rem/1 ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) {
+  .revelations-module .rev-quest-index a:hover { color: #fff; border-color: #79879b80; }
+}
+.revelations-module .rev-quest-index a[aria-current] {
+  color: #fff3db;
+  border-color: #a48555;
+  background: #302a26;
+  box-shadow: inset 3px 0 #e5c48d;
+}
+.revelations-module .rev-quest-index a[aria-current] span {
+  border-color: #e3c189;
+  color: #241b12;
+  background: #e3c189;
+}
+.revelations-module .rev-quest-index a:focus-visible,
+.revelations-module .rev-quest-select:focus-visible {
+  outline: 2px solid #b8ecff;
+  outline-offset: -3px;
+}
+.revelations-module .rev-quest-select { display: none; }
+.revelations-module .rev-quest-focus {
+  grid-area: article;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .65rem;
+  min-width: 0;
+}
+.revelations-module .rev-current-step {
+  --light: #a1ecff;
+  --chapter-focus: 54%;
+  overflow-anchor: none;
+  scroll-margin-top: calc(var(--hub-pin-height, 72px) + .75rem);
+}
+.revelations-module #engines { --scene: url('../assets/chapter/engines.webp'); --chapter-focus: 90%; }
+.revelations-module #keeper { --scene: url('../assets/chapter/keeper.webp'); --chapter-focus: 75%; }
+.revelations-module #servant { --scene: url('../assets/chapter/servant.webp'); }
+.revelations-module #reel-1 { --scene: url('../assets/chapter/reel-1.webp'); }
+.revelations-module #reel-2 { --scene: url('../assets/chapter/reel-2.webp'); }
+.revelations-module #reel-3 { --scene: url('../assets/chapter/reel-3.webp'); }
+.revelations-module #sophia { --scene: url('../assets/chapter/sophia.webp'); }
+.revelations-module #eggs { --scene: url('../assets/chapter/eggs.webp'); }
+.revelations-module #runes { --scene: url('../assets/chapter/runes.webp'); --chapter-focus: 82%; }
+.revelations-module #symbols { --scene: url('../assets/chapter/symbols.webp'); }
+.revelations-module #throws { --scene: url('../assets/chapter/seven-key-throws.webp'); }
+.revelations-module #boss { --scene: url('../assets/chapter/boss.webp'); }
+.revelations-module :is(#reel-1, #reel-2, #reel-3) { --light: #ffccaa; }
+.revelations-module #sophia { --light: #ffbead; }
+.revelations-module :is(#eggs, #runes, #symbols) { --light: #d8bdff; }
+.revelations-module :is(#throws, #boss) { --light: #ffc0a4; }
+.revelations-module .rev-step-art {
+  --chapter-height: 10rem;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  height: var(--chapter-height);
+  padding: .65rem clamp(1.15rem, 3.5vw, 3rem);
+  background: #05090d;
+}
+.revelations-module .rev-step-art::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto auto;
+  height: 100%;
+  width: min(100%, calc(var(--chapter-height) * 3.03));
+  background: var(--scene) var(--chapter-focus) center / auto 100% no-repeat;
+  mask-image: linear-gradient(90deg, transparent, black 14%);
+}
+.revelations-module #keeper .rev-step-art::before,
+.revelations-module #eggs .rev-step-art::before {
+  background-size: cover;
+}
+.revelations-module .rev-step-art::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--light)) left / var(--quest-progress) 100% no-repeat, #bfdef624;
+}
+.revelations-module .rev-step-count {
+  color: var(--light);
+  font: 700 .8rem/1.3 'Poppins', sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.revelations-module .rev-step-art h3 {
+  margin: .3rem 0 0;
+  max-width: 51%;
+  text-wrap: balance;
+  letter-spacing: -.033em;
+  color: #f3fbff;
+  font: 750 clamp(1.6rem, 2.8vw, 2.45rem)/1.1 'Poppins', sans-serif;
+  text-shadow: 0 2px 12px #030913, 0 0 16px #091325;
+}
+.revelations-module .rev-step-copy { padding: 1.15rem clamp(1.15rem, 2.5vw, 2rem) .95rem; }
+.revelations-module .rev-step-lead {
+  margin: 0; font-weight: 600; font-size: clamp(1.05rem, 1.4vw, 1.18rem);
+  line-height: 1.45; color: #eef8ff;
+}
+.revelations-module .rev-sequence {
+  display: flex; align-items: center; gap: .7rem;
+  margin: .65rem 0 .42rem;
+  font: 700 clamp(1.55rem, 2.3vw, 2.1rem)/1.1 'Poppins', sans-serif;
+  color: #93eeff; font-variant-numeric: tabular-nums;
+}
+.revelations-module .rev-sequence span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(2.4rem, 3.6vw, 3rem);
+  height: clamp(2.6rem, 3.9vw, 3.3rem);
+  border: 1px solid #9fd4d994;
+  border-bottom: 2px solid #6b9b9b;
+  border-radius: 47% 47% 3px 3px / 26% 26% 3px 3px;
+  background: linear-gradient(120deg, #405969, #273c4d 51%, #1c3041);
+  box-shadow: inset 0 0 0 3px #142738, inset 0 5px 0 #b4d9da5c, 0 2px 5px #070c18;
+  color: #e0f6f9;
+  text-shadow: 0 2px 1px #0c1724;
+}
+.revelations-module .rev-sequence span + span::before {
+  content: '›';
+  position: absolute;
+  left: -.55rem;
+  font-size: .84rem;
+  color: #92a7ba;
+}
+.revelations-module .rev-step-cue { margin: .28rem 0 0; color: #b6c9db; font-size: .95rem; }
+.revelations-module .rev-step-actions { padding-left: 1.25rem; margin: .8rem 0 0; }
+.revelations-module .rev-step-actions li { padding: .18rem 0 .18rem .25rem; line-height: 1.47; color: #d8e5f0; }
+.revelations-module .rev-step-actions li::marker { color: #78a5bc; }
+.revelations-module .rev-step-tip { border-left: 2px solid var(--light); margin: .8rem 0 0; padding: .12rem 0 .12rem .75rem; color: #e2d5ee; line-height: 1.45; }
+.revelations-module .rev-step-reference { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; margin-top: .3rem; color: #98e5ff; font-weight: 650; }
+.revelations-module .rev-step-reference:hover { text-decoration: underline; }
+.revelations-module .rev-step-turn {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .5rem;
+  padding: .1rem clamp(1.15rem, 2.5vw, 2rem);
+  border-top: 1px solid #86a2c22e; background: #09121f;
+}
+.revelations-module .rev-step-turn a { display: inline-flex; min-height: 44px; align-items: center; gap: .3rem; font-size: .95rem; }
+.revelations-module .rev-step-turn [rel="next"] { color: #bce9ff; margin-left: auto; }
+.revelations-module .rev-step-turn a:hover { color: #fff; }
+.revelations-module .rev-headgear-link {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .7rem;
+  min-height: 60px;
+  padding: .3rem .85rem .3rem .65rem;
+  border: 1px solid #465d73;
+  border-radius: 7px;
+  background: #101d2b;
+}
+.revelations-module .rev-headgear-portrait {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.revelations-module .rev-headgear-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.14);
+  transform-origin: 50% 24%;
+}
+.revelations-module .rev-headgear-link b { color: #dce8f4; line-height: 1.25; }
+.revelations-module .rev-headgear-link small { display: block; color: #adbdcd; font-size: .82rem; }
+.revelations-module .rev-headgear-arrow { color: #a5c1d5; }
+.revelations-module .rev-headgear-link:hover { border-color: #7594ac; }
+.revelations-module .rev-headgear-link:focus-visible { outline: 2px solid #b8ecff; outline-offset: 2px; }
+.revelations-module .rev-rune-note {
+  max-width: 29rem;
+  margin-top: .85rem;
+}
+.revelations-module .rev-rune-cue {
+  margin: 0 0 .35rem;
+  color: #e1e8f1;
+  font-size: .94rem;
+  line-height: 1.35;
+}
+.revelations-module .rev-rune-cue span { color: #b3c0d0; }
+.revelations-module .rev-rune-choices,
+.revelations-module .rev-rune-order {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(44px, 1fr));
+}
+.revelations-module .rev-rune-choices {
+  padding: 0;
+  border-block: 1px solid #516273;
+  background: #0b1621;
+}
+.revelations-module .rev-rune-note button { cursor: pointer; }
+.revelations-module .rev-rune-choices button,
+.revelations-module .rev-rune-order :is(button, span) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 .15rem;
+  border: 0;
+  background: transparent;
+  color: #edf5ff;
+  font: 650 1rem/1.15 ui-monospace, monospace;
+}
+.revelations-module .rev-rune-choices button { position: relative; }
+.revelations-module .rev-rune-choices button + button { border-inline-start: 1px solid #38495a; }
+.revelations-module .rev-rune-choices img,
+.revelations-module .rev-rune-order img { display: block; width: 2rem; height: 2rem; object-fit: contain; flex: 0 1 auto; min-width: 0; }
+.revelations-module .rev-rune-choices small { position: absolute; top: .1rem; right: .18rem; color: #a8ded0; font-size: .68rem; }
+.revelations-module .rev-rune-choices [aria-disabled="true"] { cursor: default; }
+.revelations-module .rev-rune-toolbar { display: flex; align-items: center; gap: .3rem; }
+.revelations-module .rev-rune-caption { flex: 1; margin: 0; font-size: .9rem; font-weight: 600; color: #e1e8f1; }
+.revelations-module .rev-rune-caption small { color: #b3c0d0; font-weight: 400; white-space: nowrap; }
+.revelations-module .rev-rune-toolbar button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 .25rem;
+  border: 0;
+  background: transparent;
+  color: #bcdeee;
+  font: inherit;
+  font-size: .86rem;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.revelations-module .rev-rune-toolbar button:disabled { color: #8998a8; cursor: default; text-decoration: none; }
+.revelations-module .rev-rune-order { margin: 0; padding: 0; list-style: none; }
+.revelations-module .rev-rune-order li { position: relative; display: grid; min-width: 0; }
+.revelations-module .rev-rune-order li + li::before {
+  content: '';
+  position: absolute;
+  left: -.125rem;
+  top: 50%;
+  width: .3rem;
+  height: .3rem;
+  border: solid #8f9eaf;
+  border-width: 1px 1px 0 0;
+  transform: translateY(-50%) rotate(45deg);
+  pointer-events: none;
+}
+.revelations-module .rev-rune-order button { overflow-wrap: anywhere; }
+.revelations-module .rev-rune-order span { color: #8e9dab; }
+.revelations-module .rev-rune-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .revelations-module .rev-step-art::before { animation: rev-develop .19s ease-out; }
+}
+@media (max-width: 850px) {
+  .revelations-module .rev-main-guide { padding-inline: .7rem; }
+  .revelations-module .rev-intro { padding: 1.35rem .3rem 1.2rem; }
+  .revelations-module .rev-intro p { line-height: 1.45; }
+  .revelations-module .rev-quest { display: block; }
+  .revelations-module .rev-step-art { --chapter-height: 8rem; }
+  .revelations-module .rev-quest-rail { padding: 0; margin-bottom: .55rem; border-radius: 8px; }
+  .revelations-module .rev-quest-index { display: none; }
+  .revelations-module .rev-quest-select { display: block; width: 100%; min-height: 46px; padding: .45rem .85rem; border: 0; color: #d4f4ff; background: #0d2334; font-weight: 600; }
+  .revelations-module .rev-step-turn [rel="next"] span { display: none; }
+}
+@media (max-width: 450px) {
+  .revelations-module .rev-intro h2::before, .revelations-module .rev-intro h2::after { display: none; }
+  .revelations-module .rev-step-art { --chapter-height: 7rem; padding: .45rem .85rem; }
+  .revelations-module .rev-step-count { font-size: .72rem; }
+  .revelations-module .rev-step-art h3 { font-size: clamp(1.23rem, 5.6vw, 1.45rem); }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .revelations-module .rev-intro { padding-block: .85rem; }
+  .revelations-module .rev-intro h2 { font-size: 1.65rem; margin-bottom: .35rem; }
+  .revelations-module .rev-step-art { --chapter-height: 6rem; padding-block: .4rem; }
+  .revelations-module .rev-step-art h3 { max-width: 60%; font-size: clamp(1.35rem, 3vw, 1.7rem); }
+}
+
+
+.revelations-module .rev-print-guide { display: none; }
+@media print {
+  .revelations-module .rev-quest, .revelations-module .rev-backdrop { display: none; }
+  .revelations-module .rev-intro { padding: 0; }
+  .revelations-module .rev-intro * { color: black; text-shadow: none; }
+  .revelations-module .rev-print-guide { display: block; padding-left: 2rem; color: black; }
+  .revelations-module .rev-print-guide li { break-inside: avoid; margin-bottom: .8rem; }
+  .revelations-module .rev-print-guide p { margin: .18rem 0; }
+}

@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import GuideReferences from './GuideReferences';
 import './guide.css';
 import { stepLinkHref } from './stepLinks';
+import { fragmentId, landOn } from './useHashLanding';
 
 /*
  * An Easter Egg as one plain sequence: every step visible, in order, each addressable as #<step.id>.
@@ -171,53 +172,19 @@ export function StepItem({ step, nextStep, accordionName, collapsibleReferences 
   );
 }
 
-// A mistyped or truncated link (#100%) must never take the guide down.
-const fragmentId = (hash) => {
-  try {
-    return decodeURIComponent(hash.slice(1));
-  } catch {
-    return '';
-  }
-};
-
-// Bottom edge of whatever is pinned over the page: the hub bar and, on some maps, the map header too.
-const pinnedBottom = () => Math.max(0, ...[...document.querySelectorAll('.hub-header, .map-module header')]
-  .filter((element) => ['fixed', 'sticky'].includes(getComputedStyle(element).position))
-  .map((element) => element.getBoundingClientRect().bottom));
-
 export default function GuideSteps({ label, steps, footer, collapsibleReferences = false, compactAccordion = false, accordionName = 'origins-main-guide-steps', presentation = 'standard', activeStepId = null }) {
   const { hash, search } = useLocation();
 
-  // The map chunk loads after the app shell has already tried to scroll to #<step>; finish the job here.
-  // Wait for web fonts (a late font swap moves the step after the scroll), then jump without animating,
-  // and nudge the step clear of a pinned map header. An old ?ref=<step> link counts too: the app shell
-  // rewrites it to #<step>, but this may render first.
+  // The app shell may scroll to #<step> before this list exists; finish the job here. An old ?ref=<step> link
+  // counts too: the app shell rewrites it to #<step>, but this may render first.
   useEffect(() => {
     const id = fragmentId(hash) || new URLSearchParams(search).get('ref');
     if (!id || !steps.some((step) => step.id === id)) return undefined;
-    let cancelled = false;
-    const land = () => {
-      const target = document.getElementById(id);
-      if (cancelled || !target) return;
-      // A deep link must reveal its step even when the Origins UI is compact.
-      if (compactAccordion) {
-        const disclosure = target.querySelector('.guide-seq__step-disclosure');
-        if (disclosure) disclosure.open = true;
-      }
-      target.scrollIntoView({ block: 'start', behavior: 'instant' });
-      const overlap = pinnedBottom() + 12 - target.getBoundingClientRect().top;
-      if (overlap > 0) window.scrollBy({ top: -overlap, behavior: 'instant' });
-    };
-    land();
-    // Someone who starts scrolling or typing before the fonts arrive has moved on: don't yank them back.
-    const stop = () => { cancelled = true; };
-    const inputs = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
-    inputs.forEach((type) => window.addEventListener(type, stop, { once: true, passive: true }));
-    (document.fonts?.ready ?? Promise.resolve()).then(() => requestAnimationFrame(land));
-    return () => {
-      cancelled = true;
-      inputs.forEach((type) => window.removeEventListener(type, stop));
-    };
+    // A deep link must reveal its step even when the Origins UI is compact.
+    return landOn(id, (target) => {
+      const disclosure = compactAccordion && target.querySelector('.guide-seq__step-disclosure');
+      if (disclosure) disclosure.open = true;
+    });
   }, [hash, search, steps, compactAccordion]);
 
   return (

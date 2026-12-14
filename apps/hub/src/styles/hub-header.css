@@ -15,6 +15,10 @@
   backdrop-filter: blur(18px) saturate(125%);
 }
 
+@media (min-width: 701px) and (min-height: 501px) {
+  .hub-header { background: rgba(6, 10, 15, 0.62); }
+}
+
 .hub-header__brand {
   flex: 0 0 auto;
   display: inline-flex;
@@ -252,4 +256,21 @@
 }
 @media (max-width: 700px), (max-height: 500px) and (orientation: landscape) {
   .hub-header__brand { min-height: 44px; margin-block: -6px; }
+}
+
+/* The 44px link boxes reach up under the ZH mark on phones, so the active tab's panel touched the logo.
+   Keep the full tap box, but paint the panel only inside it. */
+@media (max-width: 700px) and (orientation: portrait) {
+  .hub-header__nav a {
+    border-block: 5px solid transparent;
+  }
+  /* Set on the painted states: their `background` shorthand resets the clip. */
+  .hub-header__nav a:hover,
+  .hub-header__nav a.active { background-clip: padding-box; }
+  .hub-header__nav a.active::after { bottom: 0.15rem; }
+}
+/* 360px phones: tighter links, so the achievements medal is not cut off at the edge. */
+@media (max-width: 380px) {
+  .hub-header__nav { gap: 0.1rem; }
+  .hub-header__nav a { padding-inline: 0.5rem; }
 }

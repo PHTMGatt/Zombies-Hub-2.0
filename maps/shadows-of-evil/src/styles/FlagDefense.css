@@ -1,0 +1,14 @@
+.soe-flag-run { min-width: 0; margin: .65rem 0 .2rem; padding: 0; border: 0; }
+.soe-flag-run legend { font-weight: 700; color: #f3d0aa; padding: 0; }
+.soe-flag-run label { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; margin: .3rem 0; }
+.soe-flag-run select { max-width: 100%; min-height: 44px; padding: .3rem .5rem; color: #f7ede3; background: #332525; border: 1px solid #926d59; border-radius: 3px; font: inherit; }
+.soe-flag-run select:disabled { opacity: .85; }
+.soe-flag-run__cue { display: grid; gap: .12rem; padding: .24rem 0 .35rem; }
+.soe-flag-run__cue strong { color: #e6b88e; }
+.soe-flag-run__cue > span { font-weight: 650; color: #fff1db; }
+.soe-flag-run__cue small, .soe-flag-run p { color: #e0ccbf; }
+.soe-flag-run p { font-size: .92rem; line-height: 1.4; margin: 0; }
+.soe-flag-run__actions, .soe-flag-run__reset { display: flex; flex-wrap: wrap; gap: 0 .8rem; }
+.soe-flag-run button { font: inherit; font-size: .95rem; min-height: 44px; padding: .25rem .1rem; color: #f1c69e; background: transparent; border: 0; text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
+.soe-flag-run button.soe-flag-run__advance { padding-inline: .85rem; border: 1px solid #e8a39f; background: #6a363e; color: #ffe5d7; font-weight: 700; text-decoration: none; }
+.soe-flag-run :is(button,select):focus-visible { outline: 2px solid #ffe1bb; outline-offset: 2px; }

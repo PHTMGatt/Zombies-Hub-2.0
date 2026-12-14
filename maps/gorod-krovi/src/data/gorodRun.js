@@ -1,3 +1,5 @@
+import { gersh, bombs, mangler, valkyrie, groph, group935 } from './challengeDirectory.js';
+
 export const gorodRun = [
   {
     title: 'Power + Dragon Network Controller',
@@ -19,9 +21,9 @@ export const gorodRun = [
   },
   {
     title: 'Warm the Dragon Egg + Earn Siegfried',
-    summary: 'Shoot down the green Dragon Egg in the Hatchery, warm it in the Dragon Command nest with dragon fire or Dragon Strike, wait one round, complete the three egg trials, then incubate it in the Hatchery basement.',
+    summary: 'Shoot down the green Dragon Egg in the Hatchery, warm it in the Dragon Command nest with dragon fire or Dragon Strike, finish that round and one full round, complete the three egg trials, then incubate it in the Hatchery basement.',
     details: [
-      'After the warm-up round, complete the three egg trials: napalm/dragon-fire zombie kills, single-shot penetration multi-kills, and melee kills.',
+      'After the full cooling round, complete the three egg trials: napalm/dragon-fire zombie kills, single-shot penetration multi-kills, and melee kills.',
       'Place the trial-complete egg in the Hatchery basement Incubator and charge it with zombie souls.',
       'When the cooled egg is ready, return it to the spawn tombstone to receive the Gauntlet of Siegfried.',
     ],
@@ -76,7 +78,7 @@ export const gorodRun = [
   },
   {
     title: 'Kill the Dragon',
-    summary: 'In the first boss phase, let Nikolai expose each dragon weak point as it lands, then damage the wounded areas with the Ray Gun Mark 3.',
+    summary: 'Fire into the glowing wound that Nikolai’s harpoon exposes. A Pack-a-Punched Ray Gun Mark 3 works well if you have one.',
     details: [
       'Use the shield to protect yourself from the dragon’s fire.',
       'Repeat the weak-point cycle across the dragon’s landing positions until the dragon dies.',
@@ -84,7 +86,7 @@ export const gorodRun = [
   },
   {
     title: 'Defeat Nikolai',
-    summary: 'Trigger In Plain Sight, destroy Nikolai’s exposed mech weak points with the Ray Gun Mark 3, then finish the center once it opens.',
+    summary: 'Take cover from the minigun and move when the screen edge glows to avoid his harpoons. In Plain Sight can give you time to line up the exposed targets.',
     details: [
       'Focus the lit mech sections and upper left/right weak points first.',
       'Once those are destroyed, the middle opens for the finishing damage.',
@@ -127,41 +129,60 @@ export const gorodTrophies = [
 
 export const gorodChallenges = [
   {
-    title: 'Gersh Orb',
+    ...gersh,
     objective: 'Find the floating orb, damage it, follow its teleports, and repeat until it returns to Dragon Command.',
     tip: 'The Pack-a-Punched Ray Gun Mark 3 makes the repeated damage windows much easier.',
+    rules: [
+      'Gersh: the orb hums and takes Pack-a-Punched damage, 3 times. About 2 minutes with no damage fails it.',
+    ],
   },
   {
-    title: 'Bomb Sequence',
+    ...bombs,
     objective: 'Watch the Dragon Command screen, memorize the flashed location order, then disable every terminal in that same order.',
     tip: 'Write or screenshot the sequence before leaving Dragon Command if needed.',
+    rules: [
+      'Bombs: the SLOW flash order is the real one. About 3:00 solo, 2:00 with two players, 1:30 with three, 1:00 with four; failing downs everyone outside the safe zones.',
+      'Bombs in co-op: wait 2-3 seconds between defuses.',
+    ],
   },
   {
-    title: 'Mangler Escort',
+    ...mangler,
     objective: 'Find the green-eyed Mangler, break the correct shoulder armor, then walk him onto the Dragon Command circle without killing him.',
     tip: 'Use a normal un-Pack-a-Punched bullet weapon for the shoulder shot and keep stray bullets away from the Mangler afterward.',
+    rules: [
+      'Mangler escort: no Monkey Bombs or Turned.',
+    ],
   },
   {
-    title: 'Valkyrie Escort',
+    ...valkyrie,
     objective: 'Find the injured Valkyrie at the back of spawn and stay with it while it travels toward Dragon Command.',
     tip: 'Avoid Widow’s Wine and Electric Cherry effects near the drone because accidental damage can fail the challenge.',
+    rules: [
+      'Valkyrie escort: one shotgun hit kills it. Open a 3rd-floor debris path first.',
+    ],
   },
   {
-    title: 'Groph Module Drop',
+    ...groph,
     objective: 'Go to the location called out on screen, defend the Groph Module, then use the Gauntlet Whelp to collect its drop and return it to S.O.P.H.I.A.',
     tip: 'The called-out module can be at Dragon Command, Tank Factory, or Supply Depot.',
+    rules: [
+      'Groph drop: the Gauntlet must be charged. Solo: no zombies spawn inside the map during the defence.',
+    ],
   },
   {
-    title: 'Group 935 Challenge',
+    ...group935,
     objective: 'Take the keycard to the Hatchery computer, survive the Mangler lockdown while the download completes, retrieve the keycard, and return it to S.O.P.H.I.A.',
     tip: 'This challenge always comes last after the other five are complete.',
+    rules: [
+      'Group 935: every player must press the Hatchery terminal. Kill all but one Mangler and train it until the download ends.',
+    ],
   },
 ];
 
 export const gorodBossPhases = [
   {
     title: 'Dragon Phase',
-    summary: 'Activate the arena and survive until Nikolai fires on the dragon. When a wounded weak point opens, focus the Ray Gun Mark 3 on that exposed area.',
+    summary: 'Press the button in the pillar ring to start. Wait for Nikolai’s harpoon, then shoot the glowing wound.',
     details: [
       'Keep the shield between you and incoming dragon fire when repositioning.',
       'Repeat the exposed-weak-point cycle as the dragon lands at its different positions.',
@@ -170,7 +191,7 @@ export const gorodBossPhases = [
   },
   {
     title: 'Nikolai Phase',
-    summary: 'Use In Plain Sight as the phase begins, destroy the exposed mech weak points, then shoot the center when it opens.',
+    summary: 'Break both yellow torso lights and both shoulder cores, then shoot the center when it opens.',
     details: [
       'Focus the lit mech sections and the upper left/right weak points first.',
       'Once those are destroyed, the middle opens for the finishing damage.',

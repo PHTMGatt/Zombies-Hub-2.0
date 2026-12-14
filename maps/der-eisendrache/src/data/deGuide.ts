@@ -1,3 +1,8 @@
+import { bowLobbyRule } from './bowReferences';
+
+export const mpdPrepGoal = 'Fit the blue Soul Canister in the empty MPD corner and gear up before entering the Keeper arena.';
+export const pyramidTileRule = 'Use the DG-4’s trap mode. In solo, plant on one blue pyramid tile. In co-op, plant together on separate tiles.';
+
 export const deGuide = {
   videoId: 'NhDv6R5YPEs',
   credit: {
@@ -8,7 +13,7 @@ export const deGuide = {
     'Turn on power and open the route through the castle.',
     'Feed all three dragon heads and collect the Wrath of the Ancients.',
     'Build the Rocket Shield when convenient and start collecting Ragnarok DG-4 parts early.',
-    'Upgrade the bow or bows required for your game. Solo normally needs one upgraded bow; co-op normally needs one per player.',
+    bowLobbyRule,
     'Activate the Death Ray at least once before the quest reaches the fuse and safe sequence.',
   ],
   phases: [
@@ -21,7 +26,7 @@ export const deGuide = {
       steps: [
         {
           title: 'Feed the three dragons',
-          detail: 'Kill zombies one at a time in front of the dragon heads in the Courtyard, Mission Control, and Undercroft. Each dragon eats eight zombies and crumbles when full.',
+          detail: 'Kill zombies one at a time in front of the dragon heads in the Courtyard, Mission Control, and Undercroft. The first kill wakes the head. Wait for each bite before the next kill, until the head crumbles.',
         },
         {
           title: 'Claim Wrath of the Ancients',
@@ -39,7 +44,7 @@ export const deGuide = {
       title: 'First Wisp Cycle & First Time Travel',
       summary: 'Prime the teleporter, find four active wisps, and raid the past laboratory for the first quest items.',
       time: '02:01',
-      warning: 'Use the BASE Wrath of the Ancients on the six teleporter prongs. The wisps themselves are shot with an upgraded bow.',
+      warning: 'Finish an elemental bow upgrade first. Use uncharged shots from the BASE Wrath of the Ancients on the six teleporter prongs. The wisps themselves are shot with an upgraded bow.',
       steps: [
         {
           title: 'Prime all six teleporter prongs',
@@ -59,7 +64,7 @@ export const deGuide = {
         },
         {
           title: 'Memorize the safe code',
-          detail: 'Read Dr. Groph’s three safe symbols from top to bottom. The combination changes between games, so record it before leaving.',
+          detail: 'Read Dr. Groph’s three safe symbols from top to bottom. Record this visit’s code. If you repeat the hunt after a failed attempt, read the new code.',
         },
       ],
     },
@@ -88,19 +93,19 @@ export const deGuide = {
         },
         {
           title: 'Install the large coils',
-          detail: 'Place the two large coils into the Death Ray pylons, switch the system back to Destroy, and use the key card at the terminal.',
+          detail: 'Place the two large coils into the Death Ray pylons, switch back to Destroy and interact with a memory terminal. Keep the key card for the past lab.',
         },
         {
           title: 'Complete both Simon Says terminals',
-          detail: 'Repeat the flashing symbol sequence at the Clock Tower terminal and again at the Rocket Platform terminal. Hellhounds may pressure you while the puzzle is active.',
+          detail: 'At each terminal, memorize the four symbols on the bottom screens. For each top-screen prompt, press the bottom screen that showed the matching symbol. Complete both Clock Tower and Rocket Platform. Hellhounds may pressure you while the puzzle is active.',
         },
         {
           title: 'Bring Dempsey’s pod down',
-          detail: 'Press the green Death Ray button after both terminals are solved. The rocket/pod crashes into the courtyard.',
+          detail: 'Press the lit green Death Ray button after both terminals are solved. The rocket/pod crashes into the courtyard.',
         },
         {
           title: 'TAKE THE VRIL GENERATOR',
-          detail: 'Pick up the Vril Generator / Golden Rod from the crashed pod wreckage. It is easy to miss because the game does not make this pickup obvious.',
+          detail: 'Pick up the Vril Generator / Golden Rod from the snow beside the rocket debris. It is easy to miss because the game does not make this pickup obvious.',
           danger: true,
         },
       ],
@@ -113,8 +118,8 @@ export const deGuide = {
       time: '03:37',
       steps: [
         {
-          title: 'Prime the teleporter again',
-          detail: 'Repeat the six-prong activation and complete another four-wisp cycle. The eight possible wisp objects are the same as the first cycle.',
+          title: 'Listen for the next-round growl',
+          detail: 'At the next-round growl, find and shoot four active wisps with an upgraded bow. The eight possible wisp objects are the same as the first cycle.',
         },
         {
           title: 'Return to the past laboratory',
@@ -172,11 +177,11 @@ export const deGuide = {
         },
         {
           title: 'Gear up before entry',
-          detail: 'Buy perks, refill ammo, repair shields, and make sure your upgraded bow is ready. Once everyone plants Ragnaroks on the pyramid tiles, the fight begins.',
+          detail: 'Buy perks, refill ammo, repair shields, and make sure your upgraded bow is ready.',
         },
         {
-          title: 'Plant the Ragnaroks together',
-          detail: 'Each player places a Ragnarok on a separate anti-gravity / pyramid tile to trigger the teleport into the Keeper boss arena.',
+          title: 'Enter the Keeper arena',
+          detail: pyramidTileRule,
         },
       ],
     },
@@ -209,12 +214,12 @@ export const deGuide = {
     {
       phase: '5',
       title: 'Final Keeper Damage Phase',
-      detail: 'Land the third successful Ragnarok stun and finish the glowing chest. In co-op, be ready for extra enemies during the final damage window.',
+      detail: 'Repeat the orb, Ragnarok stun and open-chest damage sequence until the Keeper falls. In co-op, be ready for extra enemies during the final damage window.',
       time: '06:14',
     },
   ],
   ending: [
-    'After the Keeper dies, return to the Moon Pyramid Device and collect the Summoning Key when it becomes available.',
+    'Back at the MPD, interact with the glowing blue Vril Interface on its front to reveal the Summoning Key. Interact again to pick it up.',
     'Carry the Summoning Key to the terminal outside the Clock Tower — the same general terminal area used during the safe / memory sequence.',
     'Interact with the terminal to trigger the ending and destroy Griffin Station.',
   ],

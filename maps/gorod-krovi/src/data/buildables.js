@@ -1,5 +1,6 @@
 const buildables = [
   {
+    id: 'shield-parts',
     name: 'Guard of Fafnir (Dragon Shield)',
     type: 'Required Gear',
     steps: [
@@ -11,6 +12,7 @@ const buildables = [
     note: 'The exact part spawn within each area is randomized. The shield is required for the egg progression and one of the silver trophies.',
   },
   {
+    id: 'dragon-controller',
     name: 'Dragon Network Controller',
     type: 'Quest Assembly',
     steps: [
@@ -22,6 +24,7 @@ const buildables = [
     note: 'Completing this assembly enables the dragon network so you can ride to the Hatchery / Pack-a-Punch area.',
   },
   {
+    id: 'gauntlet',
     name: 'Gauntlet of Siegfried',
     type: 'Quest Specialist',
     steps: [

@@ -1,61 +1,37 @@
-import React, { useMemo } from 'react';
-import mapData from '../data/mapData';
+import React from 'react';
+import mapData, { catalogGames } from '../data/mapData';
 import MapCard from '../components/MapCard';
 import MapFilter, { useMapFilter } from '../components/MapFilter';
 import { mainEggStatus, hasVideo } from '../data/guideStatus';
-import { applyFilter, filterCounts } from '../data/mapFilters';
+import { applyFilter, displayEditions, filterCounts } from '../data/mapFilters';
 import '../styles/pageStyles/AllMaps.css';
 
-const games = ['Black Ops 1', 'Black Ops 2', 'Black Ops 3'];
-
+const quests = mapData.filter(map => map.isEasterEgg);
+const counts = filterCounts('easter-eggs', quests, { hasVideo });
 export default function EasterEggs() {
-  const allQuests = useMemo(() => mapData.filter(map => map.isEasterEgg), []);
   const [show, setShow] = useMapFilter('easter-eggs');
-  const counts = useMemo(() => filterCounts('easter-eggs', allQuests, { hasVideo }), [allQuests]);
-  const easterEggMaps = useMemo(() => applyFilter('easter-eggs', show, allQuests, { hasVideo }), [allQuests, show]);
-
+  const cards = displayEditions(applyFilter('easter-eggs', show, quests, { hasVideo }))
+    .flatMap(map => map.videoEditions ?? [map]);
   return (
-    <div className="maps-wrapper">
-      <header className="maps-hero">
-        <span className="maps-kicker">Main quests</span>
-        <h1 className="page-title">Easter Egg Maps</h1>
-        <p className="page-subtitle">
-          Full guides walk every step; the rest link to a video or the map’s info.
-        </p>
-        <div className="maps-summary-pill">{allQuests.length} quest-enabled maps</div>
+    <div className="maps-wrapper quest-catalog">
+      <header className="maps-hero quest-hero" data-filter={show}>
+        <h1 className="page-title">Main Easter Eggs</h1>
         <MapFilter page="easter-eggs" value={show} onChange={setShow} counts={counts} />
       </header>
-
-      <div className="maps-content" aria-live="polite">
-        {games.map(game => {
-          const section = easterEggMaps.filter(map => map.game === game);
-          if (!section.length) return null;
-
-          return (
-            <section className="game-section" key={game}>
-              <div className="game-header">
-                <div>
-                  <span className="game-title">{game}</span>
-                  <span className="game-count">{section.length} quests</span>
-                </div>
-              </div>
-
-              <div className="maps-grid">
-                {section.map(map => {
-                  const status = mainEggStatus(map);
-                  return (
-                    <MapCard
-                      key={`${game}-${map.slug}`}
-                      map={{ ...map, hasEasterEgg: true }}
-                      to={status.to}
-                      badge={status.badge}
-                      badgeKind={status.kind}
-                    />
-                  );
-                })}
-              </div>
-            </section>
-          );
+      <div className="maps-content">
+        {catalogGames.map(title => {
+          const group = cards.filter(map => map.game === title);
+          if (!group.length) return null;
+          return <section className="game-section" key={title} aria-label={title}>
+            <div className="game-header"><h2 className="game-title">{title}</h2>
+              <span className="game-count">{group.length} {group.length === 1 ? 'release' : 'releases'}</span></div>
+            <div className="maps-grid">
+              {group.map(map => {
+                const status = mainEggStatus(map);
+                return <MapCard key={map.game + map.slug} map={map} to={status.to} badge={status.badge} badgeKind={status.kind} />;
+              })}
+            </div>
+          </section>;
         })}
       </div>
     </div>

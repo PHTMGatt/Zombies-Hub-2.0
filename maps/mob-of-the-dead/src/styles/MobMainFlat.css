@@ -1,12 +1,160 @@
-/* Mob of the Dead main guide: flat list on one calm panel (list styles: shared/guide/flat-guide.css). */
-.mobmain-page.mob-main-flat {
-  --flat-accent: #e8c15a;
-  --flat-ink: #fff9ea;
-  --flat-text: #e6ddc8;
-  width: min(100% - 1.5rem, var(--zh-panel-width));
-  margin: 1rem auto 2rem;
-  padding: 0.75rem clamp(1rem, 3vw, 2rem) 1.5rem;
-  border-radius: var(--zh-radius-panel);
-  background: rgba(10, 10, 12, 0.93);
+.mob-main-quest {
+  width: min(100%, 64rem);
+  margin: 0 auto 2rem;
+  --flat-ink: #fff1e5;
+  --flat-text: #e0cdc4;
+  --flat-line: #643c36;
+  --flat-accent: #ffad91;
 }
-.mob-main-flat .flat-guide { width: 100%; }
+.mob-quest-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #1a1011;
+  padding: clamp(.8rem, 1.6vw, 1.3rem) clamp(.85rem, 2vw, 1.55rem) .25rem;
+}
+.mob-quest-intro::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #1a1011 22%, #1a1011df 43%, transparent 75%),
+    url('../assets/images/alcatraz-cerberus-cellblock.webp') right 37% / auto 195% no-repeat;
+}
+.mob-quest-intro h2 { margin: 0; color: #fff0db; font: 900 clamp(2.15rem,4.4vw,4rem)/.98 var(--mob-display); }
+.mob-quest-setup { max-width: 60%; margin: .45rem 0 0; color: #e5d2c8; font-size: .95rem; line-height: 1.4; }
+.mob-quest-setup strong { color: #ffc0a8; }
+.mob-bridge-returns { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem 1.2rem; margin-top: .6rem; }
+.mob-bridge-returns > span { color: #e5d2c8; font-weight: 650; }
+.mob-bridge-returns a { display: grid; align-content: center; min-height: 44px; color: #ffe3cc; text-underline-offset: .18em; }
+.mob-bridge-returns small { color: #eeab95; font-size: .8rem; }
+/* The third column sits on the brightest part of the picture on phones: keep its words readable there. */
+.mob-bridge-returns :is(a, small) { text-shadow: 0 1px 2px #140a0a, 0 0 .6rem #140a0a; }
+@media (max-width: 570px) {
+  .mob-bridge-returns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .1rem .4rem; }
+  .mob-bridge-returns > span { grid-column: 1 / -1; }
+  .mob-bridge-returns a { font-size: .86rem; }
+}
+.mob-main-quest .flat-guide { width: 100%; margin: 0; }
+.mob-main-quest .flat-guide__step {
+  display: grid; grid-template-columns: 2.1rem minmax(0,1fr);
+  gap: .7rem; padding: .85rem 0; border: 0; border-bottom: 1px solid #603e3970;
+  scroll-margin-top: calc(var(--hub-pin-height, 0px) + .8rem);
+}
+.mob-main-quest .flat-guide__num { align-self: baseline; color: #ee8d77; font: 900 1.43rem/1.1 var(--mob-display); }
+.mob-main-quest .flat-guide__body {
+  display: grid; align-items: baseline; grid-template-columns: minmax(12rem,.63fr) minmax(0,1.55fr);
+  gap: 0 clamp(.65rem,1.8vw,1.7rem);
+}
+.mob-main-quest .flat-guide__title { margin: 0; color: var(--flat-ink); font: 700 1.09rem/1.35 var(--mob-serif); }
+.mob-main-quest .flat-guide__line { margin: 0; color: var(--flat-text); font-size: .96rem; line-height: 1.45; }
+.mob-main-quest .flat-guide__links { grid-column: 2; margin: 0; }
+.mob-main-quest .flat-guide__links a { color: #ffad91; font: 650 .84rem/1.2 'Segoe UI',sans-serif; min-height: 44px; margin: 0 0 -.45rem; }
+.mob-main-quest .flat-guide__step:target { background: #58282055; outline: 1px solid #a96956; outline-offset: 3px; }
+.mob-main-quest :is(#codes,#audio,#flight,#showdown) .flat-guide__num { color: #a2cfe2; }
+.mob-main-quest .zh-complete { margin-top: 1.2rem; }
+.mob-fuel-return { grid-column: 2; min-width: 0; margin-top: .25rem; }
+.mob-fuel-return summary {
+  align-content: center; min-height: 44px; color: var(--flat-ink);
+  font-weight: 700; cursor: pointer;
+}
+.mob-fuel-return summary span {
+  margin-inline-start: .45em; color: var(--flat-accent); white-space: nowrap;
+  font: 600 .84rem/1.4 var(--mob-mono); font-variant-numeric: tabular-nums;
+}
+.mob-fuel-return summary:focus-visible { outline: 2px solid var(--flat-accent); outline-offset: 2px; }
+.mob-fuel-return .mob-flight-check { margin: 0; }
+.mob-fuel-return .mob-flight-check__fuel { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+.mob-fuel-cue { margin: .35rem 0 .65rem; }
+@media(max-width: 700px) {
+  .mob-quest-intro::after {
+    background-image: linear-gradient(90deg,#1a1011 8%,#1a1011ef 40%,#1a10116b 68%,transparent 86%),
+      url('../assets/images/alcatraz-cerberus-cellblock.webp');
+    background-position: center, right 27%; background-size: auto, auto 115%;
+  }
+  .mob-quest-setup { max-width: 69%; font-size: .88rem; }
+  .mob-quest-intro h2 { max-width: 72%; }
+  .mob-main-quest .flat-guide__step { grid-template-columns: 1.6rem minmax(0,1fr); gap: .5rem; padding: .74rem 0; }
+  .mob-main-quest .flat-guide__body { display: block; }
+  .mob-main-quest .flat-guide__line { margin-top: .18rem; font-size: .92rem; }
+}
+
+.mob-main-quest li:has(.mob-landing) { padding-top: 0; }
+.mob-landing {
+  grid-column: 1 / -1; margin: 0; padding: .38rem .75rem .34rem;
+  color: #ffe0c6; border-left: 4px solid #fc6645; border-top: 1px solid #ad4733;
+  background: linear-gradient(90deg,#6a261e,#36191a 62%,#291518);
+  font: 700 .78rem/1.3 var(--mob-mono); text-transform: uppercase; letter-spacing: .06em;
+}
+#codes .mob-landing { color: #d5f3ff; border-color: #6faac4; background: linear-gradient(90deg,#204252,#14232c); }
+.mob-main-quest .flat-guide__step:has(.mob-sighting) {
+  grid-template-columns: 2.1rem minmax(0,1fr) minmax(10rem,30%);
+  grid-template-areas: "number info photo";
+  align-items: center;
+  gap: .4rem 1rem;
+}
+.mob-main-quest :is(#key, #codes):has(.mob-sighting) {
+  grid-template-areas: "landing landing landing" "number info photo";
+}
+.mob-main-quest #codes:has(.mob-sighting) {
+  grid-template-areas: "landing landing landing" "number title photo" ". codes photo" ". rule photo" ". tracker photo";
+  background: linear-gradient(105deg,#142831,#121416 78%);
+}
+.mob-main-quest #key { background: linear-gradient(95deg,#58261e88,#271516 78%); }
+.mob-main-quest .flat-guide__step:has(.mob-sighting) .mob-landing { grid-area: landing; }
+.mob-main-quest .flat-guide__step:has(.mob-sighting) .flat-guide__num { grid-area: number; align-self: start; }
+.mob-main-quest .flat-guide__step:has(.mob-sighting) .flat-guide__body { grid-area: info; display: block; }
+.mob-main-quest .flat-guide__step:has(.mob-sighting) .flat-guide__line { max-width: 53ch; margin-top: .35rem; }
+.mob-main-quest #key .flat-guide__title { font: 900 clamp(1.85rem,3.1vw,2.7rem)/1 var(--mob-display); }
+.mob-main-quest #codes .flat-guide__body { display: contents; }
+.mob-main-quest #codes .flat-guide__title { grid-area: title; }
+.mob-main-quest #codes .flat-guide__line { grid-area: rule; margin: 0; }
+.mob-main-quest #codes .flat-guide__links { grid-area: tracker; }
+.mob-prisoner-numbers {
+  grid-area: codes; display: flex; flex-wrap: wrap; align-items: baseline; gap: .16em;
+  margin: 0; color: #c8edff; font: 700 clamp(1.4rem,2.8vw,2.3rem)/1.1 var(--mob-mono);
+  font-variant-numeric: tabular-nums;
+}
+.mob-prisoner-numbers i { color: #81a7ba; font-style: normal; }
+.mob-sighting { grid-area: photo; margin: 0; align-self: center; }
+.mob-sighting .zoom-image__open img { aspect-ratio: 2.7; object-fit: cover; }
+.mob-sighting figcaption {
+  padding: .25rem .5rem; background: #201819; color: #eee1d6;
+  font: 600 .83rem/1.3 var(--mob-serif);
+}
+@media (max-width: 700px) {
+  .mob-main-quest .flat-guide__step:has(.mob-sighting) {
+    grid-template-columns: 1.6rem minmax(0,1fr);
+    grid-template-areas: "number info" ". photo";
+    gap: .45rem .5rem;
+  }
+  .mob-main-quest #key:has(.mob-sighting) {
+    grid-template-areas: "landing landing" "number info" ". photo";
+  }
+  .mob-main-quest #codes:has(.mob-sighting) {
+    grid-template-areas: "landing landing" "number title" ". codes" ". rule" ". tracker" ". photo";
+  }
+  .mob-sighting { width: min(100%, 23rem); }
+  .mob-sighting .zoom-image__open img { aspect-ratio: 3; }
+  .mob-landing { font-size: .82rem; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .mob-quest-intro { padding-block: .45rem 0; }
+  .mob-quest-intro h2 { font-size: 1.9rem; }
+  .mob-quest-setup { max-width: 75%; margin-top: .2rem; font-size: .88rem; }
+  .mob-main-quest #key .flat-guide__line { margin-top: .2rem; }
+  .mob-main-quest #key .mob-sighting { max-width: 12rem; justify-self: end; }
+}
+
+.mob-main-quest #codes .flat-guide__body { display: block; }
+.mob-main-quest #codes .flat-guide__links { margin-top: .15rem; }
+.mob-citadel { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.25rem; margin-top: .7rem; }
+.mob-citadel section { border-top: 1px solid #547584; padding-top: .55rem; }
+.mob-citadel h3 { margin: 0; color: #c8edff; font: 700 1.2rem var(--mob-serif); }
+.mob-citadel ul { margin: .45rem 0 0; padding-left: 1.15rem; }
+.mob-citadel li { margin-block: .35rem; }
+.mob-citadel a { padding-block: .65rem; color: #ffc6a9; text-underline-offset: .18em; }
+@media (max-width: 700px) {
+  .mob-citadel { grid-template-columns: 1fr; gap: .8rem; }
+}

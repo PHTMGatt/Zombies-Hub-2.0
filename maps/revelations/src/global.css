@@ -1,4 +1,8 @@
 .revelations-module {
+  --rev-width: 1200px;
+  --rev-accent: #98e4f1;
+  --rev-metal: #9fb7d14a;
+  --rev-glass: linear-gradient(125deg, #101e26f5, #0a1019f5 44%, #151321f7);
   --rev-cyan: #6dd6ff;
   --rev-cyan-strong: #38c4ff;
   --rev-violet: #a98bff;
@@ -51,28 +55,37 @@
   flex: 1 0 auto;
   display: flex;
   flex-direction: column;
-  overflow: clip;
+  --rev-blend: 16px;
+  clip-path: inset(calc(-1 * var(--rev-blend)) 0 0);
   isolation: isolate;
+}
+
+/* Let the actual stage photograph take over the last 16px of the masthead. */
+.revelations-module .rev-stage-art {
+  position: absolute;
+  inset: calc(-1 * var(--rev-blend)) 0 0;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / 16%) 4px,
+    rgb(0 0 0 / 84%) 12px, black var(--rev-blend));
 }
 
 .revelations-module .rev-backdrop {
   position: absolute;
-  inset: -24px;
+  inset: calc(var(--rev-blend) - 24px) -24px -24px;
   z-index: -2;
-  background: url('./assets/rev-guide/Main/Revelations.webp') center 35% / cover no-repeat;
-  filter: blur(12px) brightness(0.42) saturate(1.12);
+  background: url('./assets/rev-guide/Main/Revelations.webp') center / cover no-repeat;
+  filter: blur(12px) brightness(.5);
   pointer-events: none;
 }
 
-.revelations-module .rev-stage::before {
+.revelations-module .rev-stage-art::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(56, 196, 255, 0.12), transparent 70%),
-    linear-gradient(180deg, rgba(7, 10, 22, 0.55), rgba(5, 8, 20, 0.12) 14%, rgba(5, 8, 20, 0.5) 88%);
+  background: linear-gradient(180deg, #06081214 var(--rev-blend), #06081255);
 }
 
 .revelations-module .rev-page {
@@ -86,16 +99,16 @@
 /* Shell: a single glass surface per section instead of nested bordered boxes. */
 .revelations-module .rev-shell {
   position: relative;
-  width: min(100%, 1200px);
+  width: min(100%, var(--rev-width));
   margin: 0 auto;
   padding: 1.6rem 1.75rem 1.75rem;
-  border: 1px solid var(--rev-line);
-  border-radius: 22px;
-  background: linear-gradient(180deg, rgba(12, 20, 38, 0.74), rgba(4, 8, 18, 0.8));
+  border: 1px solid var(--rev-metal);
+  border-radius: 14px;
+  background: var(--rev-glass);
   box-shadow:
     0 30px 80px rgba(0, 0, 0, 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(18px) saturate(1.15);
+
 }
 
 .revelations-module .rev-shell::before {
@@ -169,70 +182,6 @@
   background: #000;
 }
 
-.revelations-module .rev-video__bar {
-  min-height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.9rem;
-  padding: 0.55rem 0.65rem 0.55rem 1rem;
-  border-top: 1px solid rgba(109, 214, 255, 0.12);
-  background: linear-gradient(90deg, rgba(8, 22, 40, 0.95), rgba(4, 9, 20, 0.95));
-}
-
-.revelations-module .rev-video__now {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: -webkit-box;
-  overflow: hidden;
-  color: var(--rev-ink);
-  font-size: 0.86rem;
-  font-weight: 650;
-  line-height: 1.35;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-.revelations-module .rev-video__label {
-  margin-right: 0.55rem;
-  color: var(--rev-cyan);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.revelations-module .rev-video__hint {
-  color: var(--rev-muted);
-  font-weight: 500;
-}
-
-.revelations-module .rev-video__warning {
-  color: #ffcf8a;
-  font-weight: 600;
-}
-
-.revelations-module .rev-video__external {
-  flex: 0 0 auto;
-  min-height: 34px;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0.8rem;
-  border: 1px solid rgba(109, 214, 255, 0.25);
-  border-radius: 999px;
-  color: #bfeaff;
-  font-size: 0.76rem;
-  font-weight: 700;
-  white-space: nowrap;
-  transition: background 0.18s ease, border-color 0.18s ease;
-}
-
-.revelations-module .rev-video__external:hover {
-  border-color: rgba(109, 214, 255, 0.6);
-  background: rgba(56, 196, 255, 0.12);
-}
-
 @media (max-width: 980px) {
   .revelations-module .rev-section-head {
     display: block;
@@ -275,14 +224,6 @@
     border-radius: 12px;
   }
 
-  .revelations-module .rev-video__bar {
-    min-height: 44px;
-    padding-left: 0.75rem;
-  }
-
-  .revelations-module .rev-video__now {
-    font-size: 0.8rem;
-  }
 }
 
 @media (max-height: 500px) and (orientation: landscape) {
@@ -309,4 +250,9 @@
     font-size: 0.74rem;
     text-align: right;
   }
+}
+
+@keyframes rev-develop {
+  from { opacity: .64; }
+  to { opacity: 1; }
 }

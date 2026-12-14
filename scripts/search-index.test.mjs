@@ -30,6 +30,13 @@ test('search results for a guide step link straight to that step (#step-id), not
   }
 });
 
+test('Zetsubou equipment searches open the corresponding photographed parts list', () => {
+  for (const [term, anchor] of [['gas mask', 'gas-mask'], ['shield', 'shield'], ['KT-4 parts', 'kt4'], ['masamune', 'masamune']]) {
+    assert.equal(search('zns ' + term)[0]?.to, '/maps/zetsubou-no-shima/buildables#' + anchor);
+  }
+  assert.equal(search('zns pack a punch')[0]?.to, '/maps/zetsubou-no-shima#bunker');
+});
+
 test('the Lightning switch-board search result opens the board itself', () => {
   const entry = SEARCH_ENTRIES.find((item) => item.title.startsWith('Lightning switch board'));
   assert.equal(entry.to, '/maps/origins/lightning-staff#switches');
@@ -41,15 +48,19 @@ test('player-language queries land on the right reference first', () => {
     ['ice staff code', 'origins', 'Ice Staff'],
     ['staff upgrades', 'origins', 'Secure the Keys (upgrade the staffs)'],
     ['gorod valves', 'gorod-krovi', 'Valve Solver'],
+    ['mob trip 3 fuel', 'mob-of-the-dead', 'Fuel for trip three'],
+    ['mob trip 2 fuel', 'mob-of-the-dead', 'Fuel for trip two'],
     ['mob plane parts', 'mob-of-the-dead', 'Plane parts'],
     ['DE wisps', 'der-eisendrache', 'Wisps'],
-    ['soe train symbols', 'shadows-of-evil', 'Train symbols notepad + rituals'],
+    ['soe train symbols', 'shadows-of-evil', 'Train symbol notepad'],
+    ['soe speedrun', 'shadows-of-evil', 'Shadows of Evil Speed Run'],
+    ['origins speedrun', 'origins', 'Speedrun route'],
     ['gk trophies', 'gorod-krovi', 'Six trophies'],
-    ['zetsubou gas mask', 'zetsubou-no-shima', 'Shield + Gas Mask parts'],
+    ['zetsubou gas mask', 'zetsubou-no-shima', 'Gas Mask parts'],
     ['revelations bones', 'revelations', 'Six bones'],
     ['mob codes', 'mob-of-the-dead', 'Afterlife codes 101 · 386 · 872 · 481'],
     ['where are the dog heads', 'mob-of-the-dead', 'Cerberus heads + Hell’s Retriever'],
-    ['void bow', 'der-eisendrache', 'Bow upgrades (Storm · Fire · Wolf · Void)'],
+    ['void bow', 'der-eisendrache', 'Void Bow'],
     ['kino reels', 'kino', 'Film reels + radios'],
     ['verrückt servant', 'revelations', 'Apothicon Servant blue rocks'],
   ];
@@ -60,19 +71,30 @@ test('player-language queries land on the right reference first', () => {
   }
 });
 
-// Hub-only maps (no dedicated step guide), the World at War originals, the Coming Soon / small-card maps and each
+// Hub-only maps, their Black Ops editions, the Coming Soon / small-card maps and each
 // map's Step details tab are searchable (2026-11-16).
-test('new entries, empty maps, World at War and Step details tabs are found', () => {
+test('Black Ops editions, pending guides and Step details tabs are found', () => {
   const top = (query) => search(query)[0]?.title;
   const cases = [
     ['ascension', /^Ascension · Black Ops 1/], ['tranzit', /^TranZit/], ['die rise', /^Die Rise/], ['buried', /^Buried/],
-    ['the giant', /^The Giant/], ['der riese', /^Der Riese/], ['waw nacht', /^Nacht der Untoten · World at War/],
-    ['verruckt world at war', /^Verrückt · World at War/], ['shangri la bo3', /^Shangri-La · Black Ops 3/],
+    ['the giant', /^The Giant/], ['der riese', /^Der Riese/], ['bo1 nacht', /^Nacht der Untoten · Black Ops 1/],
+    ['verruckt chronicles', /^Verrückt · Black Ops 3/], ['shangri la bo3', /^Shangri-La · Black Ops 3/],
     ['gorod step details', /^Step details — Love and War/], ['five pentagon', /^Five$/], ['cotd', /^Call of the Dead/],
   ];
   for (const [query, expected] of cases) assert.match(top(query) ?? '', expected, `"${query}"`);
-  const everything = search('world at war').map((entry) => entry.title).join('|');
-  for (const name of ['Nacht der Untoten', 'Verrückt', 'Shi No Numa', 'Der Riese']) assert(everything.includes(`${name} · World at War`), `world at war lists ${name}`);
+  for (const query of ['world at war', 'waw nacht', 'verruckt world at war']) assert.deepEqual(search(query), [], query);
+});
+
+test('edition searches find the correct guide or release page', () => {
+  for (const [query, target] of [
+    ['kino BO1', '/info/kino-der-toten?game=Black%20Ops%201'],
+    ['kino Black Ops III', '/info/kino-der-toten-chronicles'],
+    ['ascension BO III', '/easter-eggs/ascension?game=Black%20Ops%203'],
+    ['mob Black Ops II', '/maps/mob-of-the-dead'],
+    ['shadows bo3', '/maps/shadows-of-evil'], ['der eisendrache bo3', '/maps/der-eisendrache'],
+    ['zetsubou bo3', '/maps/zetsubou-no-shima'], ['gorod bo3', '/maps/gorod-krovi'],
+    ['revelations bo3', '/maps/revelations'],
+  ]) assert.equal(search(query)[0]?.to, target, query);
 });
 
 test('a map name alone lists that map, guide first among its results', () => {
@@ -85,4 +107,48 @@ test('a map name alone lists that map, guide first among its results', () => {
 test('nonsense finds nothing', () => {
   assert.deepEqual(search('zzqx'), []);
   assert.deepEqual(search(''), []);
+});
+
+test('a mid-run lookup lands on the corresponding tool or room reference in all seven guides', () => {
+  const targets = [
+    ['origins piano chords', '/maps/origins/lightning-staff?from=upgrade-staffs#puzzle'],
+    ['mob plane parts', '/maps/mob-of-the-dead/plane?from=plane#plane'],
+    ['soe train symbols', '/maps/shadows-of-evil#sword'],
+    ['soe gateworms', '/maps/shadows-of-evil#rituals'],
+    ['DE safe code', '/maps/der-eisendrache#past-lab-1'],
+    ['DE open safe', '/maps/der-eisendrache#death-ray-safe'],
+    ['DE simon says', '/maps/der-eisendrache#simon-vril'],
+    ['DE terminal symbols', '/maps/der-eisendrache#simon-vril'],
+    ['zets plant cycles', '/maps/zetsubou-no-shima#plant-cycles'],
+    ['zets blue water plant', '/maps/zetsubou-no-shima/cogs/2?from=cog-2#plant-cycles'],
+    ['zets rainbow water plant', '/maps/zetsubou-no-shima/buildables?from=masamune#plant-cycles'],
+    ['gorod valves', '/maps/gorod-krovi/valves?from=valves#valve-network'],
+    ['rev rune locations', '/maps/revelations/sound-step?from=runes#rune-spots'],
+  ];
+  for (const [query, target] of targets) assert.equal(search(query)[0]?.to, target, query);
+});
+
+test('Der bow and puzzle searches open the matching bow with its quest return', () => {
+  const base = '/maps/der-eisendrache';
+  for (const query of ['bows', 'DE bow upgrades', 'upgrade bow']) {
+    assert.equal(search(query)[0]?.to, base + '#upgrade-bow', query);
+  }
+  assert.equal(search('DE feed dragons')[0]?.to, base + '#base-bow');
+  for (const [query, path] of [
+    ['base bow', 'base?from=base-bow'], ['Wrath of the Ancients', 'base?from=base-bow'],
+    ['storm bow', 'electric?from=upgrade-bow'], ['lightning bow', 'electric?from=upgrade-bow'],
+    ['electric bow', 'electric?from=upgrade-bow'], ['fire bow', 'fire?from=upgrade-bow'],
+    ['wolf bow', 'wolf?from=upgrade-bow'], ['void bow', 'void?from=upgrade-bow'],
+    ['storm bonfires', 'electric?from=upgrade-bow&lookup=1#bow-bonfires'],
+    ['fire fireplace', 'fire?from=upgrade-bow&lookup=1#bow-fireplace'],
+    ['Wolf paintings', 'wolf?from=upgrade-bow&lookup=1#bow-paintings'],
+    ['void skulls', 'void?from=upgrade-bow&lookup=1#bow-skulls'],
+    ['fire bow rings', 'fire?from=upgrade-bow&lookup=1#bow-airborne-rings'],
+    ['urn shots', 'electric?from=upgrade-bow&lookup=1#bow-electrify'],
+    ['wolf bones', 'wolf?from=upgrade-bow&lookup=1#bow-dig-sites'],
+    ['knight crests', 'void?from=upgrade-bow&lookup=1#bow-crests'],
+    ['void name', 'void?from=upgrade-bow&lookup=1#bow-name'],
+  ]) {
+    assert.equal(search(query)[0]?.to, base + '/bows/' + path, query);
+  }
 });

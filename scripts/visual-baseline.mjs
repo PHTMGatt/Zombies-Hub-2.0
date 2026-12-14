@@ -20,7 +20,7 @@ const TOLERANCE = Number(process.env.ZH_VISUAL_TOLERANCE ?? 0.01);
 const update = process.argv.includes('--update');
 const routes = ['', 'allmaps', 'easter-eggs', 'side-easter-eggs', 'achievements', 'maps/shangri-la', 'coming-soon?map=shangri-la&guide=main',
   'maps/origins', 'maps/origins/ice-staff', 'maps/origins/lightning-staff', 'maps/origins/step-details',
-  'maps/revelations', 'maps/revelations/apothicon-upgrade', 'maps/revelations/egg-locations', 'maps/revelations/step-details',
+  'maps/revelations', 'maps/revelations/apothicon-upgrade', 'maps/revelations/egg-locations', 'maps/revelations/summoning-key', 'maps/revelations/sound-step',
   'maps/der-eisendrache', 'maps/der-eisendrache/bows/fire', 'maps/der-eisendrache/parts', 'maps/der-eisendrache/wisps',
   'maps/zetsubou-no-shima', 'maps/zetsubou-no-shima/cogs/1', 'maps/zetsubou-no-shima/buildables',
   'maps/shadows-of-evil', 'maps/shadows-of-evil/step-details',

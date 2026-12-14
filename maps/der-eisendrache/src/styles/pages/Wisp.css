@@ -1,223 +1,90 @@
 .de-wisp-page {
-  --guide-accent: #7bcfff;
-  --guide-accent-soft: rgba(76, 167, 231, 0.13);
-  --guide-panel: rgba(4, 12, 22, 0.74);
-  --guide-panel-strong: rgba(2, 8, 15, 0.92);
-  --guide-border: rgba(123, 207, 255, 0.16);
-  --guide-text: #eef8ff;
-  --guide-muted: #b8cad7;
-
-  width: min(980px, calc(100% - 1.5rem));
+  color-scheme: dark; /* same as Quest and Bows: the small hunt picker matches the styled one beside it */
+  width: min(100%, 1140px);
   margin: 0 auto;
-  padding: 1rem 0 2.4rem;
+  color: var(--de-text);
+  background: #101b23fa;
+  border: 1px solid var(--de-line);
+  border-top: 2px solid #a58d63;
+  padding: clamp(16px, 2.5vw, 34px);
+  line-height: 1.5;
 }
-
-.de-wisp-page .zh-guide-hero {
-  margin-bottom: 0.8rem;
-  background: linear-gradient(90deg, rgba(76, 167, 231, 0.14), transparent 48%);
-}
-
-.de-wisp-sheet {
+.de-wisp-hunt {
   display: grid;
-  gap: 0.75rem;
-}
-
-.de-wisp-section,
-.de-wisp-trip-grid > section,
-.de-wisp-video-reference {
-  border: 1px solid rgba(123, 207, 255, 0.15);
-  border-radius: 10px;
-  background: rgba(3, 10, 18, 0.74);
-}
-
-.de-wisp-section,
-.de-wisp-trip-grid > section {
-  padding: 0.8rem 0.95rem;
-}
-
-.de-wisp-section h2,
-.de-wisp-trip-grid h2 {
-  margin: 0 0 0.5rem;
-  color: #eaf7ff;
-  font-size: 1.15rem;
-}
-
-.de-wisp-rules {
-  margin: 0;
-  padding-left: 1.25rem;
-  color: #bed0dc;
-  font-size: 0.85rem;
-}
-
-.de-wisp-rules li {
-  margin: 0.3rem 0;
-  line-height: 1.42;
-}
-
-.de-wisp-rules strong {
-  color: #8bd7ff;
-}
-
-.de-wisp-warning {
-  margin: 0.55rem 0 0;
-  padding: 0.48rem 0.6rem;
-  color: #ffd7b7;
-  font-size: 0.8rem;
-  border-left: 3px solid #ffad66;
-  background: rgba(94, 42, 9, 0.2);
-}
-
-.de-wisp-timestamp {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-top: 0.6rem;
-  padding: 0.48rem 0.62rem;
-  border: 1px solid rgba(123, 207, 255, 0.25);
-  border-radius: 8px;
-  color: #dff4ff;
-  background: rgba(63, 159, 216, 0.08);
-  text-decoration: none;
-}
-
-.de-wisp-timestamp span {
-  color: #8fb0c3;
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 800;
-}
-
-.de-wisp-timestamp strong {
-  color: #8bd7ff;
-  font-size: 0.8rem;
-  text-align: right;
-}
-
-.de-wisp-timestamp:hover,
-.de-wisp-timestamp:focus-visible {
-  border-color: rgba(123, 207, 255, 0.55);
-  background: rgba(63, 159, 216, 0.14);
-}
-
-.de-wisp-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.35rem 0.7rem;
-}
-
-.de-wisp-location {
-  display: grid;
-  grid-template-columns: 24px minmax(0, 1fr);
-  gap: 0.5rem;
+  grid-template-columns: minmax(0, .83fr) minmax(0, 1.2fr);
+  grid-template-areas: 'cue atlas' 'sequence atlas';
+  grid-template-rows: auto 1fr; /* the tall picture column must not stretch the first row and open a hole under the intro */
+  gap: 1.25rem clamp(20px, 3vw, 42px);
   align-items: start;
-  padding: 0.38rem 0;
-  border-top: 1px solid rgba(123, 207, 255, 0.08);
 }
-
-.de-wisp-location:nth-child(-n+2) {
-  border-top: 0;
+.de-wisp-cue { grid-area: cue; }
+.de-wisp-cue .de-wisp-action {
+  margin-top: .65rem;
+  color: #f1e7cf;
+  font: 500 clamp(1.15rem, 1.8vw, 1.45rem)/1.24 var(--de-display);
 }
-
-.de-wisp-location > span {
-  width: 22px;
-  height: 22px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  color: #06131d;
-  background: #7bcfff;
-  font-size: 0.64rem;
-  font-weight: 900;
-}
-
-.de-wisp-location strong,
-.de-wisp-location small {
+.de-wisp-atlas { grid-area: atlas; min-width: 0; padding: clamp(10px, 1.25vw, 18px); border: 1px solid #4b5b64; background: #192630; }
+.de-wisp-page h3 { color: var(--de-paper); font: 500 1.45rem/1.2 var(--de-display); }
+.de-wisp-atlas select {
   display: block;
-}
-
-.de-wisp-location strong {
-  color: #eef8ff;
-  font-size: 0.82rem;
-}
-
-.de-wisp-location small {
-  margin-top: 0.1rem;
-  color: #9fb5c4;
-  font-size: 0.73rem;
-  line-height: 1.32;
-}
-
-.de-wisp-trip-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-
-.de-wisp-trip-grid ul {
-  margin: 0;
-  padding-left: 1.1rem;
-  color: #b9cbd8;
-  font-size: 0.82rem;
-}
-
-.de-wisp-trip-grid li {
-  margin: 0.25rem 0;
-  line-height: 1.4;
-}
-
-.de-wisp-video-reference {
-  overflow: hidden;
-}
-
-.de-wisp-video-reference > summary {
-  padding: 0.62rem 0.8rem;
-  color: #c8eaff;
-  font-size: 0.8rem;
-  font-weight: 750;
-  cursor: pointer;
-}
-
-.de-wisp-video {
-  position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-top: 1px solid rgba(123, 207, 255, 0.12);
-  background: #000;
+  min-height: 44px;
+  margin-block: .6rem;
+  padding: .45rem .65rem;
+  border: 1px solid #82919a;
+  color: #f7f0df;
+  background: #101a22;
+  font: inherit;
+}
+.de-wisp-atlas select:focus-visible { outline: 2px solid #ffedbc; outline-offset: 2px; }
+.de-hunt-position, .de-wisp-log { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem .7rem; }
+.de-hunt-position { justify-content: space-between; color: #e0d4bd; font-variant-numeric: tabular-nums; }
+.de-hunt-position select { width: auto; margin: 0; border: 0; padding-inline: 0 .25rem; background: #152630; font-weight: 600; }
+.de-hunt-position + select { margin-top: 0; }
+.de-wisp-log { padding-block: .3rem; }
+.de-wisp-log button {
+  min-height: 44px; padding: .25rem .2rem; border: 0; background: transparent; color: #daeaf3;
+  font: inherit; text-decoration: underline; text-underline-offset: .18em; cursor: pointer;
+}
+.de-wisp-log .de-wisp-log-hit {
+  margin-right: auto; padding-inline: .7rem; background: #dfe8e8; color: #17252d;
+  font-weight: 650; text-decoration: none;
+}
+.de-wisp-log button:disabled { color: #adbac0; text-decoration: none; cursor: default; }
+.de-wisp-log .de-wisp-log-hit[aria-disabled="true"] { background: #293c45; color: #d1dcde; cursor: default; }
+.de-wisp-log button:focus-visible { outline: 2px solid #ffedbc; outline-offset: 2px; }
+.de-wisp-plate > p { margin: .5rem 0; line-height: 1.4; }
+.de-wisp-plate .zoom-image__open img { width: 100%; height: auto; }
+.de-wisp-plate figcaption { display: grid; gap: .12rem; padding-block: .65rem; }
+.de-wisp-plate figcaption strong { color: #f4e5c6; font: 600 1.1rem/1.3 var(--de-carved); }
+.de-wisp-sources { display: flex; flex-wrap: wrap; gap: .1rem 1rem; border-top: 1px solid #475761; }
+.de-wisp-sources a { display: inline-flex; align-items: center; min-height: 44px; font-size: .85rem; text-underline-offset: .18em; }
+.de-wisp-sequence { grid-area: sequence; border-top: 1px solid var(--de-line); padding-top: .8rem; }
+.de-wisp-sequence ol { margin: .6rem 0 .2rem; padding-inline-start: 1.4rem; }
+.de-wisp-sequence li { padding-left: .12rem; margin-block: .45rem; }
+.de-wisp-sequence li::marker { color: var(--de-gold); }
+.de-wisp-sequence strong { color: var(--de-paper); }
+.de-wisp-trips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 3vw, 40px); margin-block: 1.45rem; }
+.de-wisp-trips section { border-top: 1px solid #71808a; padding-top: .8rem; scroll-margin-top: var(--de-header-clearance); }
+.de-wisp-trips :target { outline: 2px solid var(--de-gold); outline-offset: 4px; }
+.de-wisp-trips ul { padding-inline-start: 1.25rem; margin: .6rem 0; }
+.de-wisp-page .de-safe-deadline { margin-top: .6rem; }
+.de-wisp-video-reference { border-top: 1px solid var(--de-line); }
+.de-wisp-video-reference summary { min-height: 44px; padding-block: .75rem; cursor: pointer; }
+@media (max-width: 760px) {
+  .de-wisp-hunt { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'cue' 'atlas' 'sequence'; gap: 1rem; }
+  .de-wisp-trips { grid-template-columns: minmax(0, 1fr); }
 }
 
-.de-wisp-video iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
+.de-wisp-trip-links { display: flex; flex-wrap: wrap; gap: .15rem .9rem; margin-top: .25rem; }
+.de-wisp-trip-links a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .22em; font-size: .9rem; }
+.de-wisp-atlas .de-wisp-warning { padding: .65rem .85rem; margin: .35rem 0; border-left: 3px solid #d1af75; background: #282c2c; color: #f1dfbf; }
+.de-wisp-atlas .de-wisp-warning p { line-height: 1.45; color: #dedfd9; }
+.de-wisp-plate figcaption { border-bottom: 1px solid #4c6570; padding-inline: .35rem; }
+.de-wisp-hunt .de-wisp-atlas { background: #152630; border-top: 2px solid #89a7b4; }
+@media (max-width: 760px) { .de-wisp-cue .de-wisp-action { margin-top: .2rem; } }
 
-@media (max-width: 700px) {
-  .de-wisp-page {
-    width: calc(100% - 1rem);
-    padding-top: 0.75rem;
-  }
-
-  .de-wisp-grid,
-  .de-wisp-trip-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .de-wisp-location:nth-child(2) {
-    border-top: 1px solid rgba(123, 207, 255, 0.08);
-  }
-
-  .de-wisp-timestamp {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 0.2rem;
-  }
-
-  .de-wisp-timestamp strong {
-    text-align: left;
-  }
-}
+.de-wisp-bearing { display: flex; gap: .8rem; align-items: center; padding-block: .65rem; }
+.de-wisp-bearing p { margin: 0; line-height: 1.4; }
+.de-wisp-detail { position: relative; flex: 0 0 4.75rem; aspect-ratio: 1; overflow: hidden; }
+.de-wisp-detail img { position: absolute; width: 850%; max-width: none; height: auto; }

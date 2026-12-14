@@ -1,3 +1,11 @@
+// docs/sources/zetsubou-no-shima.md, Cog 3 [S1, S6, S9]. The panel timing changes in co-op.
+export const ziplineDrop = {
+  goal: 'Bring a charged shield to the Docks. Solo, shock the panel first and melee over the pier. Co-op, shock when the rider is over the pier.',
+  approach: 'Board at the Docks and ride toward Lab A. The small wooden pier is just beyond the start.',
+  solo: 'Strike the fare box with the electrified shield before boarding. Melee again when directly over the pier.',
+  team: 'One player rides. The shield holder stays at the controls and strikes the panel only when the rider is directly over the pier.',
+};
+
 export const zetsRun = [
   {
     title: 'Complete all three Trials',
@@ -19,7 +27,7 @@ export const zetsRun = [
     title: 'Open the Bunker + Pack-a-Punch',
     summary: 'Power both lab sides, open the bunker, complete the underwater power lockdown, and collect the three Pack-a-Punch parts.',
     details: [
-      'Use green and blue water to power the two exterior laboratory generators.',
+      'Fill your bucket at any Element 115 pool. Pour water into the generator funnels at Lab A and Lab B, then open the bunker while both have power.',
       'The bunker contains the underwater power sequence and the remaining Pack-a-Punch setup.',
       'Build the gas mask and Zombie Shield during this setup so later quest steps are ready.',
     ],
@@ -67,10 +75,10 @@ export const zetsRun = [
   },
   {
     title: 'Collect Cog 3 — Electrified Zipline',
-    summary: 'After every player completes all three of their Trials, charge the Zombie Shield with the challenge lightning, electrify the zipline panel, and drop onto the hidden dock to collect the third cog.',
+    summary: 'Finish all three Trials for every player. Hold the shield out at the altar when lightning strikes, then take it to the Docks zipline.',
     details: [
-      'Solo: ride the zipline and melee at the correct point to drop.',
-      'Co-op: another player can activate the electrified panel for the rider.',
+      'Solo: ' + ziplineDrop.solo,
+      'Co-op: ' + ziplineDrop.team,
     ],
   },
   {
