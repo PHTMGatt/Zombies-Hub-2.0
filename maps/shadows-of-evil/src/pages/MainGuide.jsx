@@ -2,16 +2,13 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { FiArrowLeft, FiArrowRight } from 'react-icons/fi';
 import ZoomImage from '../../../../shared/ui/ZoomImage';
-import QuestReferenceLink from '../../../../shared/guide/QuestReferenceLink';
-import { stepLinkHref } from '../../../../shared/guide/stepLinks';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
 import SymbolPicker from '../components/SymbolPicker';
+import { pages, ThingPage } from '../components/ThingPages';
 import TramLine, { SHORT } from '../components/TramLine';
 import steps from '../data/soeGuideSteps';
 import references from '../data/stepDetails';
-import quickCards from '../data/quickCards';
-import station from '../assets/station-box.webp';
 import city from '../assets/morg-city.webp';
 import street from '../assets/morg-street.webp';
 import { districts } from '../data/districts';
@@ -25,7 +22,8 @@ const stepTool = id => references.find(step => step.id === id).refs.find(ref => 
 const paintings = import.meta.glob('../assets/stage/*.webp', { eager: true, import: 'default' });
 const scenes = steps.map(({ id }) => id === 'rituals' ? city : paintings[`../assets/stage/${id}.webp`] ?? street);
 // Older links point at a tool inside a step.
-const inside = { districts: 0, 'district-flags': 4, 'flag-defense': 4 };
+const inside = { districts: 0, 'flag-defense': 4 };
+const moved = { 'district-flags': 'flag-spots' };
 
 function RitualItems() {
   const [selected, setSelected] = useState(() => {
@@ -56,53 +54,13 @@ function RitualItems() {
   );
 }
 
-function FlagPlacements() {
-  return (
-    <section className="soe-flag-spots" id="district-flags" aria-labelledby="soe-flag-spots-title">
-      <h3 id="soe-flag-spots-title" className="soe-sr">Flag placements</h3>
-      <dl>
-        {districts.map(({ name, flagSpots, room }) => (
-          <div key={name}>
-            <dt>{name} <small>Altar: {room}</small></dt>
-            <dd><ol>{flagSpots.map(spot => <li key={spot}>{spot}</li>)}</ol></dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-  );
-}
-
-const tramPosts = [
-  ['Canals', 'Human caller', 'Call the tram', 'Step off, turn Beast and shock the station box.'],
-  ['Waterfront', 'Beast', 'Hold the rail blue', 'Shock the station box as the tram moves.'],
-  ['Footlight', 'Beast', 'Hold the rail blue', 'Shock the station box as the tram moves.'],
-  ['Junction', 'Fourth player in Beast', 'Wait for the Gateworm to disappear.', 'Shock all three Keepers.'],
-];
-
-function TramPosts() {
-  return (
-    <div className="soe-tram">
-      <ZoomImage className="soe-landmark" src={station} alt="The station electrical box for the final tram sequence" width={960} height={475} />
-      <ul>
-        {tramPosts.map(([stop, player, task, how]) => (
-          <li key={stop}><div><h3>{stop}</h3><span>{player}</span></div><p><strong>{task}</strong> {how}</p></li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-const sides = {
-  rituals: <RitualItems />,
-  flag: <FlagPlacements />,
-  finale: <TramPosts />,
-};
 const extras = {
   pap: <p className="soe-counts"><span><strong>4</strong> Gateworms</span> <span><strong>~30 s</strong> Ritual</span></p>,
   shadowman: <p className="soe-counts"><span>Solo <strong>1 Keeper</strong></span> <span>Co-op <strong>4 Keepers</strong></span></p>,
 };
 
 function StepText({ index }) {
+  const { search } = useLocation();
   const step = steps[index];
   return (
     <>
@@ -111,16 +69,11 @@ function StepText({ index }) {
       <p className="soe-step-goal">{step.goal}</p>
       {extras[step.id]}
       {step.id === 'flag' && stepTool('flag')}
-      <div className="soe-step-links">
-        {step.id === 'upgrade' && <Link to="/maps/shadows-of-evil/sword#upgrade">All four circles <FiArrowRight aria-hidden="true" /></Link>}
-        {step.links.map(link => (
-          <QuestReferenceLink key={link.section} reference={quickCards[step.id]} map="shadows-of-evil"
-            to={stepLinkHref(link, step.id)} data-step-link={link.section}
-            aria-label={link.label + ', step ' + (index + 1) + ': ' + step.title}>
-            {link.label} <FiArrowRight aria-hidden="true" />
-          </QuestReferenceLink>
+      {step.links.length > 0 && <div className="soe-step-links">
+        {step.links.map(({ section, label }) => (
+          <Link key={section} to={{ search, hash: '#' + section }} data-step-link={section}>{label} <FiArrowRight aria-hidden="true" /></Link>
         ))}
-      </div>
+      </div>}
     </>
   );
 }
@@ -130,8 +83,9 @@ export default function MainGuide() {
   const { hash, search } = useLocation();
   const navigate = useNavigate();
   const stage = useRef(null);
-  const id = hash.slice(1);
-  const index = Math.max(0, inside[id] ?? steps.findIndex(step => step.id === id));
+  const id = moved[hash.slice(1)] ?? hash.slice(1);
+  const thing = Object.hasOwn(pages, id) ? pages[id] : null;
+  const index = Math.max(0, inside[id] ?? steps.findIndex(step => step.id === (thing?.step ?? id)));
   const step = steps[index];
   // A step changes in place: the address follows, the page does not jump.
   const stop = i => ({ to: { search, hash: '#' + steps[i].id }, replace: true, state: { inPlaceSelection: true } });
@@ -142,6 +96,8 @@ export default function MainGuide() {
   useEffect(() => {
     const keys = event => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || document.querySelector('dialog[open]') || event.target.closest?.('input, select, textarea, iframe')) return;
+      if (thing && event.key === 'Escape') { const { to, ...options } = stop(index); navigate(to, options); return; }
+      if (thing) return;
       const next = event.key === 'ArrowRight' ? index + 1 : event.key === 'ArrowLeft' ? index - 1 : -1;
       if (!steps[next]) return;
       const { to, ...options } = stop(next);
@@ -160,23 +116,23 @@ export default function MainGuide() {
   }, []);
 
   return (
-    <div className="soe-stage" ref={stage} data-step={step.id}>
+    <div className="soe-stage" ref={stage} data-step={step.id} data-thing={thing ? id : undefined}>
       <div className="soe-stage__scenes" aria-hidden="true">
         {scenes.map((src, i) => (shown.has(i) || i === index + 1) && <img key={steps[i].id} src={src} alt="" data-at={i === index ? 'here' : i < index ? 'past' : 'ahead'} />)}
       </div>
-      <section key={step.id} id={step.id} className="soe-stage__step" aria-label={'Step ' + (index + 1) + ': ' + step.title}>
+      {thing ? <ThingPage key={id} id={id} /> : <section key={step.id} id={step.id} className="soe-stage__step" aria-label={'Step ' + (index + 1) + ': ' + step.title}>
         {step.id === 'sword'
           ? <SymbolPicker>
             <StepText index={index} />
-            <Link className="soe-to-sword" to="/maps/shadows-of-evil/sword#find">Where to find each symbol <FiArrowRight aria-hidden="true" /></Link>
           </SymbolPicker>
           : <><div className="soe-stage__text"><StepText index={index} />
             {step.id === 'finale' && <div className="soe-guide-end"><CompleteEasterEgg mapId="shadows-of-evil" /><Link to="/side-easter-eggs/soe">Side Easter Egg video <FiArrowRight aria-hidden="true" /></Link></div>}
-          </div>{sides[step.id] && <div className={step.id === 'rituals' ? 'soe-stage__side' : 'soe-stage__strip'}>{sides[step.id]}</div>}</>}
-      </section>
+          </div>{step.id === 'rituals' && <div className="soe-stage__side"><RitualItems /></div>}</>}
+      </section>}
       <div className="soe-stage__go">
-        {index > 0 && <Link {...stop(index - 1)} aria-label={'Back to ' + steps[index - 1].title}><FiArrowLeft aria-hidden="true" /> <span>Back</span></Link>}
-        {steps[index + 1] && <Link className="soe-stage__next" {...stop(index + 1)} aria-label={'Next: ' + steps[index + 1].title}><span>Next: {SHORT[steps[index + 1].id]}</span> <FiArrowRight aria-hidden="true" /></Link>}
+        {thing && <Link className="soe-stage__back" {...stop(index)}><FiArrowLeft aria-hidden="true" /> <span>Back to step {index + 1}: {SHORT[step.id]}</span></Link>}
+        {!thing && index > 0 && <Link {...stop(index - 1)} aria-label={'Back to ' + steps[index - 1].title}><FiArrowLeft aria-hidden="true" /> <span>Back</span></Link>}
+        {!thing && steps[index + 1] && <Link className="soe-stage__next" {...stop(index + 1)} aria-label={'Next: ' + steps[index + 1].title}><span>Next: {SHORT[steps[index + 1].id]}</span> <FiArrowRight aria-hidden="true" /></Link>}
       </div>
       <TramLine steps={steps} index={index} stop={stop} />
     </div>

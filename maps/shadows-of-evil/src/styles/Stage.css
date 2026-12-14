@@ -1,12 +1,11 @@
 /* The main guide: one scene per step, filling the screen. The tram line at the foot is the way through. */
-.soe-stage { --line: 92px; --edge: clamp(1rem,5vw,5.5rem); position: relative; isolation: isolate; display: grid; grid-template-rows: 1fr auto; min-height: calc(100svh - var(--hub-nav-height) - 65px); padding-bottom: var(--line); overflow: hidden; background: #09080c; }
+.soe-stage { --line: 92px; --edge: clamp(1rem,5vw,5.5rem); position: relative; isolation: isolate; display: grid; grid-template-rows: 1fr auto; min-height: calc(100svh - var(--hub-nav-height) - 65px); padding-bottom: var(--line); overflow: clip; background: #09080c; }
 .soe-stage__scenes { position: absolute; inset: 0 0 calc(var(--line) - 22px); z-index: -2; overflow: hidden; }
 .soe-stage__scenes img { position: absolute; inset: -2% -2%; width: 104%; height: 104%; max-width: none; object-fit: cover; object-position: 50% 50%; transform: translateX(calc(var(--mx,0) * -9px)); transition: opacity .6s, translate .8s cubic-bezier(.2,.75,.2,1), transform .5s ease-out; }
 .soe-stage__scenes img[data-at="past"] { opacity: 0; translate: -9% 0; }
 .soe-stage__scenes img[data-at="ahead"] { opacity: 0; translate: 9% 0; }
 .soe-stage::before { content: ''; position: absolute; inset: 0 0 calc(var(--line) - 22px); z-index: -1; background: linear-gradient(90deg, #09080ce8, #09080cc4 30%, #09080c57 52%, transparent 70%), linear-gradient(transparent 66%, #09080c); }
 .soe-stage:is([data-step="rituals"],[data-step="sword"])::before { background: linear-gradient(90deg, #09080ceb, #09080cc9 34%, #09080c8c 60%, #09080c66), linear-gradient(transparent 66%, #09080c); }
-.soe-stage:is([data-step="flag"],[data-step="finale"])::before { background: linear-gradient(90deg, #09080ce8, #09080c9e 34%, transparent 62%), linear-gradient(transparent 38%, #09080ceb 64%, #09080c); }
 
 .soe-stage__step { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.08fr); align-items: center; gap: 2rem clamp(2rem,5vw,5rem); padding: clamp(1.4rem,4vh,3.2rem) var(--edge) 1rem; animation: soe-arrive .55s .08s both; scroll-margin-top: 20rem; }
 @keyframes soe-arrive { from { opacity: 0; translate: 2.2rem 0; } }
@@ -34,29 +33,66 @@
 .soe-stage .soe-altar { padding: 0; border: 0; }
 
 /* Step 2: the wall itself. */
-.soe-stage[data-step="sword"] .soe-stage__step { display: block; align-self: center; }
+.soe-stage[data-step="sword"]:not([data-thing]) .soe-stage__step { display: block; align-self: center; }
 .soe-stage .soe-symbols { grid-template-columns: minmax(0,1fr) minmax(0,1.08fr); align-items: center; gap: 2rem clamp(2rem,5vw,5rem); margin: 0; }
 .soe-stage .soe-symbols__pick > .soe-stage__text { margin-bottom: 1.2rem; }
 .soe-stage .soe-symbols__slots { max-width: 34rem; }
 .soe-stage .soe-symbols__list { max-width: 34rem; }
 .soe-stage .soe-wall { width: min(100%, 74svh); }
 
-/* Steps 5 and 7: one column per district, under the scene. */
-.soe-stage__strip { grid-column: 1 / -1; padding-top: .9rem; border-top: 1px solid #ffffff40; }
-.soe-stage__strip :is(dl, ul) { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1rem clamp(1rem,2.4vw,2.4rem); margin: 0; padding: 0; list-style: none; }
-.soe-stage__strip :is(dt, h3) { margin: 0; color: #fff0d9; font: normal 1.45rem/1.15 var(--soe-serif); }
-.soe-stage__strip dt small, .soe-stage__strip li span { display: block; margin-top: .2rem; color: var(--soe-mint); font: 500 1rem/1.35 Inter,system-ui,sans-serif; }
-.soe-stage__strip :is(dl > div, ul > li) { display: block; padding: 0; border: 0; }
-.soe-stage__strip dd { margin: .4rem 0 0; }
-.soe-stage__strip ol { margin: 0; padding-inline-start: 1.2rem; }
-.soe-stage__strip ol li { margin-top: .15rem; }
-.soe-stage__strip ol li::marker { color: var(--soe-gold); }
-.soe-stage__strip :is(dd, li p) { color: #f0e4dc; font-size: 1rem; line-height: 1.45; text-shadow: 0 1px 8px #000; }
-.soe-stage__strip li p { margin: .4rem 0 0; }
-.soe-stage__strip li p strong { display: block; color: #fff0d9; }
-.soe-stage__strip :is(.soe-tram, .soe-flag-spots) { margin: 0; }
-.soe-stage__strip .soe-tram { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,4fr); align-items: start; gap: clamp(1rem,2.4vw,2.4rem); }
-.soe-stage .soe-tram .soe-landmark img { display: block; width: 100%; height: auto; aspect-ratio: 1.5; object-fit: cover; }
+/* One page per thing: the words on the left, the one thing on the right. */
+.soe-stage[data-thing]::before { background: #09080cd9; }
+.soe-stage[data-thing="pick-symbols"] .soe-stage__step { display: block; align-self: center; }
+
+/* Step 5: the tracker says the one spot to go to now. */
+.soe-stage .soe-flag-run { max-width: 30rem; margin: 1.4rem 0 0; }
+.soe-stage .soe-flag-run legend { display: none; }
+.soe-stage .soe-flag-run label { gap: .9rem; margin: 0; font-size: 1.1rem; }
+.soe-stage .soe-flag-run select { min-height: 50px; padding-inline: 1rem; border-radius: 0; font-size: 1.1rem; }
+.soe-stage .soe-flag-run__cue { gap: .3rem; padding: 1.1rem 0; }
+.soe-stage .soe-flag-run__cue strong { font-size: 1.05rem; font-weight: 500; }
+.soe-stage .soe-flag-run__cue > span { font: normal 1.7rem/1.25 var(--soe-serif); }
+.soe-stage .soe-flag-run__cue small { font-size: 1rem; }
+.soe-stage .soe-flag-run button.soe-flag-run__advance { min-height: 50px; padding-inline: 1.4rem; font-size: 1.05rem; }
+.soe-stage__back { padding: 0 1.5rem 0 1.2rem; background: #ffc36b; }
+.soe-stage__go .soe-stage__back { color: #17100c; font-weight: 700; }
+.soe-stage__go .soe-stage__back:hover { background: #ffdba3; }
+.soe-stage .soe-choose .soe-district-picker { grid-template-columns: repeat(var(--n),minmax(0,1fr)); }
+.soe-choose__one { background: #120e13eb; animation: soe-fade .25s both; }
+@keyframes soe-fade { from { opacity: 0; } }
+.soe-choose__media { display: block; width: 100%; aspect-ratio: 16/9; max-height: 50svh; border: 0; background: #000 50% 50% / cover; }
+.soe-choose__play { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; }
+.soe-choose__play button { display: inline-flex; align-items: center; gap: .7rem; min-height: 60px; padding: 0 1.9rem; border: 0; background: #ffc36b; color: #17100c; font: inherit; font-size: 1.25rem; font-weight: 700; cursor: pointer; }
+.soe-choose__play button:hover { background: #ffdba3; }
+.soe-choose__play .soe-choose__slow { min-height: 46px; background: none; color: #fff0d9; font-size: 1.05rem; font-weight: 500; text-decoration: underline; text-underline-offset: .25em; }
+.soe-choose__play .soe-choose__slow:hover { background: none; color: #ffc36b; }
+.soe-stage .soe-choose__say { margin: 0; padding: 1.3rem 1.5rem 1.5rem; color: #f7eadf; font-size: clamp(1.15rem,1.4vw,1.4rem); line-height: 1.5; }
+.soe-choose__say :is(h3, p) { margin: 0; } .soe-choose__say h3 { margin-bottom: .4rem; color: #fff0d9; font: normal 1.8rem/1.15 var(--soe-serif); }
+.soe-choose__say a { color: var(--soe-gold); }
+.soe-choose__steps { margin: 0; padding: .6rem 1.5rem; list-style: none; counter-reset: n; }
+.soe-choose__steps li { display: grid; grid-template-columns: 2.6rem 1fr; align-items: baseline; padding: 1.1rem 0; color: #f7eadf; font-size: clamp(1.2rem,1.5vw,1.5rem); line-height: 1.4; counter-increment: n; }
+.soe-choose__steps li + li { border-top: 1px solid #3b3037; }
+.soe-choose__steps li::before { content: counter(n); color: #ffc36b; font: normal 1.9rem/1 var(--soe-serif); }
+.soe-rows { margin: 0; padding: .5rem 1.7rem; background: #120e13eb; }
+.soe-rows > div { padding: 1.1rem 0; } .soe-rows > div + div { border-top: 1px solid #3b3037; }
+.soe-rows dt { color: #ffd08a; font: normal 1.6rem/1.2 var(--soe-serif); }
+.soe-rows dd { margin: .25rem 0 0; color: #f7eadf; font-size: clamp(1.1rem,1.3vw,1.3rem); line-height: 1.45; }
+.soe-thing .soe-switch { margin-bottom: 1rem; } .soe-thing .soe-switch button { min-height: 50px; padding-inline: 1.5rem; }
+
+/* Red circles: who you are, then four photos to tick. */
+.soe-circles .soe-stage__side .gref__label { display: block; margin: 0 0 .5rem; color: #f7eadf; font: inherit; font-size: 1.1rem; letter-spacing: 0; text-transform: none; }
+.soe-stage .soe-circles .soe-circle-record { margin-top: 1.2rem; }
+.soe-circles .soe-circle-record :is(legend, legend + p) { display: none; }
+.soe-circles .soe-circle-record__locations { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem 1.2rem; margin: 0; }
+.soe-circles .soe-circle-record__locations .zoom-image__open img { aspect-ratio: 2.1; }
+.soe-circles .soe-circle-record strong { font-size: 1.15rem; } .soe-circles .soe-circle-record small { font-size: 1rem; }
+
+/* The sword tab: the same pages, picked from a row. */
+.soe-stage__main { display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.soe-parts { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin: 0 var(--edge); border-bottom: 1px solid #6b4c43; }
+.soe-parts a { display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 58px; color: #d9cbc3; font-size: 1.1rem; text-align: center; text-decoration: none; }
+.soe-parts b { color: #ffc36b; font: normal 1.4rem/1 var(--soe-serif); }
+.soe-parts a:hover { color: #fff; } .soe-parts a[aria-current] { color: #fff; box-shadow: inset 0 -3px #ffc36b; }
 
 .soe-stage__go { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 60px; padding: 0 var(--edge) .9rem; }
 .soe-stage__go a { display: inline-flex; align-items: center; gap: .7rem; min-height: 52px; color: #f3e2d5; font-size: 1.05rem; }
@@ -78,7 +114,7 @@
 .soe-stage a:focus-visible { outline: 3px solid #ffe3bc; outline-offset: 2px; }
 
 @media(max-width:740px) {
-  .soe-stage { --line: 74px; padding-bottom: 0; grid-template-rows: auto; overflow: clip; }
+  .soe-stage { --line: 74px; padding-bottom: 0; grid-template-rows: auto; }
   .soe-stage__scenes, .soe-stage::before { inset: 0 0 auto; height: 25rem; }
   .soe-stage::before, .soe-stage[data-step]::before { background: linear-gradient(#09080c4d, #09080c8c 45%, #09080c 99%); }
   .soe-stage__scenes img { object-position: 78% 50%; }
@@ -87,8 +123,12 @@
   .soe-stage .soe-symbols { grid-template-columns: minmax(0,1fr); gap: 1.4rem; }
   .soe-stage h2 { font-size: clamp(2.5rem,11.5vw,3.6rem); }
   .soe-stage__side { margin-inline: calc(-1 * var(--edge)); }
-  .soe-stage__strip :is(dl, ul), .soe-stage__strip .soe-tram { grid-template-columns: minmax(0,1fr); gap: 1.1rem; }
-  .soe-stage .soe-tram .soe-landmark img { aspect-ratio: 1.9; }
+  .soe-stage[data-thing] .soe-stage__step { padding-top: 1.6rem; }
+  .soe-stage[data-thing] h2 { font-size: 2.3rem; }
+  .soe-thing .soe-switch { width: auto; margin-inline: var(--edge); } .soe-circles .soe-stage__side { margin-inline: 0; }
+  .soe-circles .soe-circle-record__locations { gap: .9rem .7rem; }
+  .soe-stage__go .soe-stage__back { flex: 1; justify-content: center; }
+  .soe-parts { margin: 0; } .soe-parts a { flex-direction: column; gap: .15rem; min-height: 62px; padding: .3rem; font-size: .95rem; line-height: 1.15; }
   .soe-stage .soe-district-picker button { font-size: 1.05rem; }
   .soe-stage__go { position: sticky; bottom: var(--line); z-index: 2; min-height: 0; padding: .5rem var(--edge); background: #0b090df2; }
   .soe-stage__go a { min-height: 48px; }
@@ -104,10 +144,11 @@
   .soe-stage { --line: 64px; min-height: 0; }
   .soe-stage__step { gap: 1rem 1.6rem; padding-top: 1rem; }
   .soe-stage h2 { font-size: 2.3rem; }
+  .soe-stage .soe-district-picker button { font-size: 1rem; }
   .soe-line a { padding-bottom: .6rem; font-size: .9rem; } .soe-line__tram { width: 62px; height: 27px; }
   .soe-line li::before { top: 24px; } .soe-line a::before { top: 18px; }
 }
 @media(prefers-reduced-motion: reduce) {
-  .soe-stage__step { animation: none; }
+  .soe-stage__step, .soe-choose__one { animation: none; }
   .soe-stage__scenes img, .soe-line__tram, .soe-line li::before { transition: none; }
 }
