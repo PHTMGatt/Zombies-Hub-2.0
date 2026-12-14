@@ -70,7 +70,7 @@ try {
   });
 
   await check('Der safe code choice clear of the pinned bars', phone, async (page) => {
-    await page.goto(base + '/maps/der-eisendrache/wisp');
+    await page.goto(base + '/maps/der-eisendrache/wisps#first-lab-visit');
     const note = page.locator('.de-safe-note').first();
     await note.locator('.de-safe-slot').first().click();
     const choices = note.locator('.de-safe-choice');
