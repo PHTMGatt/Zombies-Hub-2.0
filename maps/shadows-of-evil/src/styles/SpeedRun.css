@@ -98,6 +98,12 @@
     url('../../../../apps/hub/src/assets/images/Featured/Ruby-Rabbit.webp') center 44% / cover;
 }
 .soe-speed .soe-intro p { max-width: 34ch; color: #f5e9df; }
+/* Sideways phone: the intro took 140 of 390px and pushed the Solo / Four players switch off the first screen. */
+@media (max-height: 510px) and (orientation: landscape) {
+  .soe-speed .soe-intro { padding-block: .55rem; }
+  .soe-speed .soe-intro p { max-width: none; margin-top: .15rem; }
+  .soe-speed .soe-route-picker { margin-block: .5rem .8rem; }
+}
 @media (max-width: 540px) {
   .soe-speed .soe-split-selector { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
