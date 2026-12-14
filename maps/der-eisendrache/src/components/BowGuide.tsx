@@ -118,6 +118,7 @@ function BowRoute({ guide }: { guide: Guide }) {
           {field}
           {personalName && <VoidName key={stage.id} stage={stage.id} name={name} onChange={setName} />}
         </div>}
+        {!field && !personalName && <img className="castle-task__bow" src={item.art} alt="" width="500" height="300" />}
         {stage.recovery && <p className="castle-task__retry">{stage.recovery}</p>}
       </section>
       <nav className="castle-turn" aria-label="Continue the bow route">
