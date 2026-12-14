@@ -141,6 +141,8 @@
 .soe-step-details .step-details__ref > ul:has(> li > strong) { padding: 0; list-style: none; }
 .soe-step-details .step-details__ref > ul > li:has(> strong) { display: grid; grid-template-columns: 11rem minmax(0,1fr); gap: .1rem .9rem; margin: 0; padding: .5rem 0; border-top: 1px solid #5d4849; color: #ece0d9; line-height: 1.45; }
 .soe-step-details .step-details__ref > ul > li > strong { color: var(--soe-mint); font-weight: 600; }
+/* The symbols note: on a narrow panel its hint drops under the label instead of squeezing beside it. */
+.soe-step-details .gref__label { flex-wrap: wrap; }
 
 @media(min-width: 690px) {
   /* The flag tool and every flag spot sit side by side. */
@@ -166,8 +168,9 @@
   .soe-act-title { display: none; }
   .soe-act-short { display: inline; }
   .shadows-module .soe-step-details { display: block; }
-  .soe-step-details .soe-playbill { position: static; margin-bottom: .95rem; padding: .85rem; }
-  .soe-step-details .soe-playbill > p { margin-bottom: .6rem; }
+  /* Like the main guide here: the title and intro stand free, no box, so the first step starts as high as before. */
+  .soe-step-details .soe-playbill { position: static; margin: 0 0 .55rem; padding: 0; border: 0; background: none; }
+  .soe-step-details .soe-playbill > p { margin-bottom: .35rem; }
   .soe-detail-index { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
   .soe-detail-index a { min-height: 44px; padding-inline: .35rem; font-size: .95rem; }
   .soe-detail-index a:nth-child(2) { border-top: 0; }
