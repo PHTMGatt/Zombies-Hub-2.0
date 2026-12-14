@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import StepDetails from '../../../../shared/guide/StepDetails';
 import soeStepDetails from '../data/stepDetails';
 import { returnToRun } from '../data/speedRun';
+import '../styles/MainGuideFlat.css';
 
 export default function SoeStepDetails() {
   const { search } = useLocation();

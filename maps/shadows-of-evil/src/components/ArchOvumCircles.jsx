@@ -3,6 +3,7 @@ import PickTool from '../../../../shared/guide/PickTool';
 import ZoomImage from '../../../../shared/ui/ZoomImage';
 import { read, write } from '../../../../shared/storage';
 import { districts } from '../data/districts';
+import '../styles/MainGuideFlat.css';
 import '../styles/ArchOvumCircles.css';
 
 const pickChanged = 'zh-pick-tool-change';

@@ -1,33 +1,21 @@
-/* Morg City by Astra, in three planes: the far city, the two near buildings, and the title sign hung between them. */
-.shadows-module .soe-header { background: #0d0f16; border-bottom-color: #d79a5b; }
-.shadows-module .soe-header::before { inset: 0; z-index: -1; background: radial-gradient(36% 70% at 50% 54%, #0c0a10bf, #0c0a1038 70%, transparent), linear-gradient(transparent 62%, #17121ae0); }
-.shadows-module .soe-header::after { display: none; }
-.soe-city { position: absolute; inset: -14px -18px; z-index: -2; }
-.soe-city img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 34%; transition: transform .35s ease-out; will-change: transform; }
-.soe-city__far { transform: translate3d(calc(var(--mx,0) * 4px), calc(var(--sy,0) * 26px), 0); }
-.soe-city__near--left { clip-path: inset(0 50% 0 0); transform-origin: 0 60%; transform: translate3d(calc(var(--mx,0) * -9px), calc(var(--sy,0) * -16px), 0) scale(1.075); }
-.soe-city__near--right { clip-path: inset(0 0 0 50%); transform-origin: 100% 60%; transform: translate3d(calc(var(--mx,0) * -9px), calc(var(--sy,0) * -16px), 0) scale(1.075); }
-.soe-city__flash {
-  opacity: 0; mix-blend-mode: screen; filter: brightness(1.5) saturate(1.2);
-  -webkit-mask: radial-gradient(34% 62% at 51% 22%, #000 10%, transparent); mask: radial-gradient(34% 62% at 51% 22%, #000 10%, transparent);
-  transform: translate3d(calc(var(--mx,0) * 4px), calc(var(--sy,0) * 26px), 0); animation: soe-storm 13s 2.5s infinite;
-}
-@keyframes soe-storm { 0%, 5%, 100% { opacity: 0; } 1% { opacity: .85; } 2.2% { opacity: .35; } }
-.shadows-module .soe-header__content { display: grid; place-items: center; min-height: clamp(11.5rem,25vw,21rem); padding-block: 1.1rem; }
-.shadows-module .soe-title-sign { transform: translate3d(calc(var(--mx,0) * -3px), calc(var(--sy,0) * 10px), 0); transition: transform .35s ease-out; filter: drop-shadow(0 10px 22px #000c) drop-shadow(0 0 .5rem #c8743b55); }
+/* A thin playbill strip above the scene. */
+.soe-bill { position: relative; z-index: 3; display: flex; align-items: stretch; justify-content: space-between; gap: 1rem 2rem; min-height: 62px; padding-inline: clamp(1rem,3.4vw,3.2rem); border-bottom: 3px double #a77a5f; background: #120e13; }
+.soe-bill h1 { align-self: center; margin: 0; color: #fff0cb; font: normal clamp(1.6rem,2.3vw,2.1rem)/1.1 var(--soe-serif); letter-spacing: -.045em; white-space: nowrap; }
+.soe-bill h1 i { color: #fac9ac; font-size: .7em; }
+.map-module.shadows-module .soe-bill .soe-nav-band { display: flex; border: 0; background: none; }
+.map-module.shadows-module .soe-bill .soe-nav-band .soe-tabs { width: auto; margin: 0; }
+.map-module.shadows-module .soe-bill .soe-nav-band .soe-tabs a { display: flex; align-items: center; min-height: 100%; border: 0; background: none; padding-inline: clamp(.8rem,1.6vw,1.5rem); }
+.map-module.shadows-module .soe-bill .soe-nav-band .soe-tabs a:last-child { border: 0; }
+.map-module.shadows-module .soe-bill .soe-nav-band .soe-tabs a[aria-current] { background: #3a262b !important; }
 @media(max-width:740px) {
-  .soe-city img { object-position: 50% 40%; }
-  .shadows-module .soe-header__content { min-height: 11.5rem; padding-block: .9rem; }
+  .soe-bill { display: block; padding: 0; }
+  .soe-bill h1 { padding: .55rem 1rem .4rem; font-size: 1.65rem; }
+  .map-module.shadows-module .soe-bill .soe-nav-band .soe-tabs { width: 100%; }
+  .map-module.shadows-module .soe-bill .soe-nav-band .soe-tabs a { min-height: 46px; border-top: 1px solid #4b373a; }
 }
-@media(max-height:510px) and (orientation:landscape) {
-  .shadows-module .soe-header__content { min-height: 8.6rem; padding-block: .5rem; }
-}
-@media(prefers-reduced-motion: reduce) {
-  .soe-city img, .shadows-module .soe-title-sign { transition: none; }
-  .soe-city__flash { animation: none; }
-}
+@media(max-height:510px) and (orientation:landscape) { .soe-bill { min-height: 48px; } .soe-bill h1 { font-size: 1.5rem; } }
 
-/* The page sits in a side street off the same block, also painted by Astra. The middle stays dark for reading. */
+/* The other tabs sit in a side street off the same block. The middle stays dark for reading. */
 .map-module.shadows-module { background: #0d0d14; }
 .shadows-module::before {
   content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;

@@ -17,7 +17,8 @@ export function savedSymbols() {
   return SLOTS.map((_, index) => Array.isArray(saved) && symbolOf(saved[index]) ? saved[index] : '');
 }
 
-export default function SymbolPicker() {
+// `children` sit above the slots, beside the wall.
+export default function SymbolPicker({ children }) {
   const [picked, setPicked] = useState(savedSymbols);
   const [open, setOpen] = useState(null);
   const slots = useRef([]);
@@ -45,6 +46,7 @@ export default function SymbolPicker() {
   return (
     <div className="soe-symbols">
       <div className="soe-symbols__pick" onKeyDown={event => { if (event.key === 'Escape' && open !== null) close(open); }}>
+        {children && <div className="soe-stage__text">{children}</div>}
         <div className="soe-symbols__slots">
           {SLOTS.map((name, index) => {
             const symbol = symbolOf(picked[index]);
