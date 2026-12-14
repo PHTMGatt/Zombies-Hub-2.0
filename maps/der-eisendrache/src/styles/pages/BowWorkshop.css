@@ -197,5 +197,7 @@
   .castle-task__bow { height: 132px; padding: .4rem; }
 }
 @media (max-height: 500px) and (min-width: 661px) {
-  .castle-task__bow { height: 128px; padding: .3rem .6rem; }
+  /* Sideways phones: a narrow bow column, so the words keep their full width and Next stays where it was. */
+  .castle-task:has(.castle-task__bow) { grid-template-columns: minmax(0,1fr) 11rem; }
+  .castle-task__bow { height: 104px; padding: .3rem .5rem; }
 }
