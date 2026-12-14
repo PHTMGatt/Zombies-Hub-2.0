@@ -272,7 +272,7 @@
 .side-reference .gref-facts { display: block; }
 .side-reference .gref-facts > div {
   display: grid;
-  grid-template-columns: minmax(5.2rem, 23%) 1fr;
+  grid-template-columns: minmax(6.9rem, 23%) 1fr; /* wide enough for one long word such as XENOMATTER on a phone */
   gap: .8rem;
   padding: .65rem 0;
   border: 0;
@@ -280,7 +280,7 @@
   border-radius: 0;
   background: transparent;
 }
-.side-reference .gref-facts dt { margin: 0; color: var(--secret-ink); }
+.side-reference .gref-facts dt { margin: 0; color: var(--secret-ink); overflow-wrap: anywhere; }
 .side-reference .gref-facts dd { margin: 0; line-height: 1.45; }
 @media (min-width: 780px) {
   .side-reference .side-ee-info__body:has(.egg-film) {
