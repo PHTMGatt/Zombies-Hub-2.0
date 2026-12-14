@@ -86,7 +86,13 @@ test('Ice gravestones are any order and the pillar order follows the game', () =
   assert.match(staffPages.ice.puzzle.note, /Follow the order the game shows/);
 });
 
-test('staff pages keep every line they had', () => {
+// Bryen's December 14 facts approval, row 24: the game script counts 32 kills on each grate. The new line must be there instead.
+const approvedLines = {
+  'In the Crazy Place, kill about 30 zombies with the Fire Staff while they stand on the metal grates, until all four cauldrons are lit.':
+    'In the Crazy Place, kill 32 zombies with the Fire Staff on each metal grate, until all four cauldrons are lit.',
+};
+
+test('staff pages keep every line they had, or the approved line in its place', () => {
   for (const [id, { lines }] of Object.entries(staffBaseline).filter(([key]) => !key.startsWith('_'))) {
     const page = staffPages[id];
     const text = JSON.stringify(page);
@@ -96,7 +102,8 @@ test('staff pages keep every line they had', () => {
         assert(page.puzzle.pianoCode.includes(line.text), `${id}: piano chord ${line.text}`);
         continue;
       }
-      assert(text.includes(JSON.stringify(line.text).slice(1, -1)), `${id} lost "${line.text}"`);
+      const expected = approvedLines[line.text] ?? line.text;
+      assert(text.includes(JSON.stringify(expected).slice(1, -1)), `${id} lost "${expected}"`);
       if (line.label && line.label !== 'Excavation') assert(labels.includes(line.label), `${id} lost the label "${line.label}"`);
     }
   }

@@ -75,6 +75,7 @@ const runeSource = {
   'Jump Pad Toward Origins': ['Near the jump pad to Origins', false],
   'Jump Pad Toward Shangri-La': ['Near the jump pad to Shangri-La', false],
   'Next to Quick Revive': ['Left of Quick Revive', false],
+  // Three guides prove the next three places. Matching them to our three labels is ours.
   'Back Wall by Corruption Engine': ['Face the back wall by the engine and look down at the fallen board.', false],
   'Wall Next to Cell Block': ['Leave the cell block through the doorway and check the wooden wall ahead.', false],
   'Tunnel Between Origins and Mob': ['In the tunnel, check the timber opposite the KN-44 wall buy, under the lamp.', false],

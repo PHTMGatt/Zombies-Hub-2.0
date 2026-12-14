@@ -8,7 +8,7 @@ const soeGuide = [
       'Ride Waterfront → Footlight and record the first two train symbols; they change every game.',
       'Waterfront / Boxing Gym: expose the championship belt, open the gym, complete the ritual, and collect the Gateworm.',
       'Ride Footlight → Canals and record the remaining third symbol.',
-      'Footlight / Black Lace: expose the ritual item and room, complete the fourth ritual, collect the Gateworm, and kill the Margwa that spawns.',
+      'Footlight / Black Lace: expose the ritual item and room, take the toupee to the club altar, complete the fourth ritual, and collect the Gateworm.',
     ],
   },
   {
@@ -74,7 +74,7 @@ const soeGuide = [
       'Kill Margwas until the Beast Mode stones activate; cleanse the pink aura in the white cleansing wisps/circles whenever it returns.',
       'Place one player at each Waterfront, Canals, and Footlight train station; the two non-callers can enter Beast Mode first and keep their station boxes shocked so the rails stay blue.',
       'The train caller stays human long enough to call the train, then immediately enters Beast Mode and shocks the electrical box at that same station.',
-      'The fourth player waits near the center Gateworm, enters Beast Mode, and shocks all three Keepers as the train reaches and destroys the Gateworm.',
+      'The fourth player waits near the center Gateworm, enters Beast Mode, and shocks all three Keepers after the worm vanishes.',
       'If the timing is correct, the final cutscene begins and the full Shadows of Evil Easter Egg is complete.',
     ],
   },

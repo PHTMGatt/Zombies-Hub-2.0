@@ -15,7 +15,7 @@ import '../styles/pageStyles/AllMaps.css';
 const eraId = game => game.toLowerCase().replaceAll(' ', '-');
 const eraIds = games.map(eraId);
 
-const gameTerms = { 'Black Ops 1': 'bo1', 'Black Ops 2': 'bo2', 'Black Ops 3': 'bo3' };
+const gameTerms = { 'World at War': 'waw', 'Black Ops 1': 'bo1', 'Black Ops 2': 'bo2', 'Black Ops 3': 'bo3' };
 // Catalog slugs and search keys differ for some releases, including Nacht der Untoten.
 const aliasesByName = new Map(Object.entries(MAP_NAMES).map(([key, name]) => [normalize(name), MAP_ALIASES[key]]));
 const shortNames = new Set(Object.values(MAP_ALIASES).flat().filter(alias => alias.length <= 2));

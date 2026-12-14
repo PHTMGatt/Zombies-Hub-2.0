@@ -60,8 +60,8 @@ export default [
     name: 'Margwa Head',
     effect: 'Purple Stamin-Up. Margwas: 50% less damage taken, 33% more dealt. Hidden: no damage or stun from void skulls or purple marks.',
     steps: [
-      'Use an upgraded sniper to break all three mouths of one Margwa. Aim for one shot per open mouth.',
-      'Defeat both a fire and a void Margwa. The second reel brings rounds of each type.',
+      'Use an upgraded sniper to break all three mouths of one Margwa (PC script). Aim for one shot per open mouth.',
+      'Defeat both a fire and a void Margwa. The second reel brings rounds of each type. Wiki: one regular, one fire and one void Margwa, one shot per head.',
       'Chime: take it from the Kino stage, left side, next to the Fury Head.',
     ],
     notes: [
@@ -77,12 +77,12 @@ export default [
     name: 'Fury Head',
     effect: 'Purple Jugg: +1 hit from zombies. Furies: 33% less melee damage taken, 50% more dealt.',
     steps: [
-      'Finish the four Corruption Engines. Kill Furies with a bullet weapon, aiming for headshots, until the chime.',
+      'Finish the four Corruption Engines. Kill Furies with a bullet weapon, aiming for headshots, until the chime. PC script: 40 kills. Wiki: about 15 headshots.',
       'Chime: take it from the Kino stage, left side.',
     ],
     notes: [
-      'The wiki and video guides report about 15 headshots.',
       'The community PC script counts 40 Fury bullet kills after all four engines are powered. Its counter does not check hit location.',
+      'The wiki and video guides report about 15 headshots.',
       'ToPro (2016) guessed about 50 kills with normal guns.',
     ],
     sources: ['S3', 'S12', 'S13', 'S14'],
@@ -93,8 +93,8 @@ export default [
     effect: 'Purple Jugg: +1 hit from zombies. Enslaved Keepers: 50% less damage taken, 33% more dealt. Keeper Protector lasts 30 s longer.',
     steps: [
       'Build the Summoning Altar and summon the Keeper Protector.',
-      'Let it get about 30 kills; a chime plays.',
-      'Complete the Dire Wolf Head challenge. Listen for the Keeper Skull unlock chime after both parts.',
+      'Let it get 30 kills; a chime plays.',
+      'Second part, either way: complete the Dire Wolf Head challenge, or kill about seven Enslaved Keepers with a Corruption Turret (wiki). Listen for the unlock chime after both parts.',
       'Take it from the Kino stage, back centre, right of the Dire Wolf Head.',
     ],
     notes: [
@@ -110,7 +110,7 @@ export default [
     steps: [
       'Any order:',
       'Kill about 50 zombies with traps: Verrückt electric trap or Origins flogger.',
-      'For the Panzer weapon cue, the video guides shoot the chest core. If you still need the cue, target the arm gun.',
+      'Break a Panzer’s arm gun (PC script). The wiki and video guides shoot its chest core instead.',
       'Shoot off a Panzer’s face plate.',
       'Final cue: take it from the Kino stage, right side, at the back.',
     ],
@@ -130,7 +130,7 @@ export default [
       'Go to the Giant Apothicon stomach (Pack-a-Punch room).',
       'Wait for the rumble and thick green mist (about every 3 min).',
       'Keep yourself and the target in the stomach acid during green mist. Listen for a chime as each enemy group is complete.',
-      'PC script counters: 50 zombies, 10 Furies, 10 Enslaved Keepers, 5 Parasites, 5 spiders, 3 Margwas.',
+      'PC script counters: 50 zombies, 10 Furies, 10 Enslaved Keepers, 5 Parasites, 5 spiders, 3 Margwas. Wiki: 5 Enslaved Keepers, 15 Parasites, 15 spiders.',
       'The wiki and Ray recommend including at least two Margwa types.',
       'Final chime: take it from the Kino stage, middle.',
     ],

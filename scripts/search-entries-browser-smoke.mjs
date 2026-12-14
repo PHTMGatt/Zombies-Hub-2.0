@@ -45,11 +45,12 @@ try {
     await settled(page);
     await page.locator('body').filter({ hasText: shows }).waitFor({ timeout: 10000 }).catch(() => assert.fail(`"${query}" opens a page that shows ${shows}`));
   }
-  // Retired releases stay outside the active search index.
+  // The World at War originals are in the search index.
   await page.goto(`${base}/search`, { waitUntil: 'networkidle' });
   await page.getByRole('searchbox').fill('world at war');
-  assert.match(await page.locator('.zh-search__empty').innerText(), /Nothing matches/);
-  assert.equal(await page.locator('.zh-search__results li').count(), 0);
+  for (const name of ['Nacht der Untoten', 'Verrückt', 'Shi No Numa', 'Der Riese']) {
+    await page.locator('.zh-search__results li').filter({ hasText: `${name} · World at War` }).first().waitFor();
+  }
   assert.deepEqual(errors, [], 'no page errors');
   console.log(`${cases.length + 1} search coverage checks passed.`);
 } finally {

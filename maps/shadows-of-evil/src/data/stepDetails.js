@@ -105,7 +105,7 @@ const soeGuideSteps = [
     ],
     // added 2026-12-07
     tips: [
-      { k: 'District order', v: 'You can complete the four district rituals in any order. The four Gateworms open the Sacred Place, and sword charging can overlap the rituals.' },
+      { k: 'District order', v: 'You can complete the four district rituals in any order. Their four Gateworms open the last ritual. Sword charging can overlap the rituals; its upgrade comes after.' },
       { k: 'Spawns', v: 'Every ritual spawns Keepers. The 2nd and 4th also spawn a Margwa' },
     ],
     checklist: [{ k: 'Junction — Nero', v: 'Truck crate: Summoning Key. Crane crate outside Easy Street: Lawyer’s Pen' }, { k: 'Canals — Ruby Rabbit', v: 'Expose the police badge' }, { k: 'Waterfront — Boxing Gym', v: 'Expose the championship belt' }, { k: 'Footlight — Black Lace', v: 'Take the producer’s toupee to the club altar' }],
@@ -236,7 +236,7 @@ const soeGuideSteps = [
   {
     id: 'finale',
     title: 'Four-player train finale',
-    goal: 'Everyone takes a post. The train caller starts the train; the centre player shocks the three Keepers as it hits the Gateworm.',
+    goal: 'Everyone takes a post. The train caller starts the train; the centre player shocks the three Keepers after the worm vanishes.',
     refs: [
       { type: 'facts', label: 'Team setup', items: [
         { k: 'Waterfront station', v: 'One player — keep the box shocked' },

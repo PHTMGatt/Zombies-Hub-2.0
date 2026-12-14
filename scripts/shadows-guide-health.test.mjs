@@ -20,10 +20,12 @@ test('Shadows finale separates the train caller from the central Keeper player',
   assert.doesNotMatch(source, /fourth player starts the train[^\n]*That player[^\n]*three Keepers/is);
 });
 
-test('Shadows opening identifies both pickups; the Margwa line keeps the live wording until Bryen approves a change', () => {
+test('Shadows opening identifies both pickups; no Margwa is tied to Footlight', () => {
   const details = readFileSync(resolve(root, 'maps/shadows-of-evil/src/data/stepDetails.js'), 'utf8');
   assert.match(source, /Summoning Key from the truck and the pen from the crane crate/);
-  assert.match(source, /complete the fourth ritual, collect the Gateworm, and kill the Margwa that spawns/);
+  assert.match(source, /take the toupee to the club altar, complete the fourth ritual, and collect the Gateworm/);
+  assert.doesNotMatch(source, /Footlight \/ Black Lace:[^\n]*Margwa/);
+  assert.match(details, /shocks the three Keepers after the worm vanishes/);
   assert.match(details, /Truck crate: Summoning Key\. Crane crate outside Easy Street: Lawyer’s Pen/);
   assert.match(details, /Footlight — Black Lace', v: 'Take the producer’s toupee to the club altar/);
 });

@@ -15,7 +15,7 @@ export const staffFieldNotes = {
     caution: 'The bloodstain marks 4. It is always one of the four torches.',
     partsTitle: 'Three part drops', parts: ['Power Generator 6. Open its reward chest.', 'Kill the first Panzer, usually on round 8.', 'Open the Church path. Shoot the orange plane and pick up the part at the mound.'],
     record: 'Church / Generator 6', tunnel: 'Near spawn, toward Generator 3',
-    before: 'Kill about 30 zombies on the metal grates with the Fire Staff until all four cauldrons light. Leaving early resets them.',
+    before: 'Kill 32 zombies on each metal grate with the Fire Staff until all four cauldrons light. Leaving early resets them.',
   },
   wind: {
     chart: 'Ceiling ring alignment',

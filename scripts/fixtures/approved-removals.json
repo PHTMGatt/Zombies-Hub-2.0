@@ -966,17 +966,16 @@
       "/"
     ],
     "texts": [
-      "36",
       "maps indexed",
       "main EE maps"
     ],
     "replacedBy": [
-      "32",
+      "36",
       "map releases",
       "main EE releases"
     ],
-    "reason": "WaW is retired from the active catalog. Home reports active Black Ops releases.",
-    "spec": "Bryen’s approved Hub restoration and active catalog direction, December 10."
+    "reason": "Home counts releases, because a map can appear in several games. The count still includes the four World at War originals.",
+    "spec": "Bryen’s approved Hub restoration, December 10; World at War maps stay visible, December 14."
   },
   {
     "layer": "rendered",
@@ -1292,7 +1291,7 @@
       "Kill zombies around the pedestal until the staff is fully charged, then pick it up."
     ],
     "replacedBy": [
-      "about 30 zombies on the metal grates",
+      "32 zombies on each metal grate",
       "all four cauldrons",
       "four lit symbols upstairs",
       "bloodstain marks 4",
@@ -4580,23 +4579,6 @@
   {
     "layer": "rendered",
     "routes": [
-      "/allmaps"
-    ],
-    "texts": [
-      "36"
-    ],
-    "replacedBy": [
-      "32 releases",
-      "11 releases",
-      "6 releases",
-      "15 releases"
-    ],
-    "reason": "The four World at War entries are retired from the catalog, as on Home.",
-    "spec": "50344b7d, Curate the Black Ops catalog by release and restore phone artwork"
-  },
-  {
-    "layer": "rendered",
-    "routes": [
       "/easter-eggs"
     ],
     "texts": [
@@ -5499,6 +5481,18 @@
     "text": "Footlight / Black Lace: expose the ritual item and room, complete the fourth ritual, collect the Gateworm, and kill the Margwa that spawns.",
     "reason": "Name the Footlight item and keep the second and fourth ritual spawn rule independent of district.",
     "spec": "Dec 9 local guide-correction candidate; docs/sources/shadows-of-evil.md, Rituals (S3, S5, S7, S9)."
+  },
+  {
+    "layer": "data",
+    "text": "Everyone takes a post. The train caller starts the train; the centre player shocks the three Keepers as it hits the Gateworm.",
+    "reason": "In the game script, shocking the Keepers while the Gateworm is there only hits the worm. Both lines now say to shock them after it vanishes.",
+    "spec": "Bryen’s December 14 approval of the Zombies facts list, row 22 (game script and the wiki)."
+  },
+  {
+    "layer": "data",
+    "text": "The fourth player waits near the center Gateworm, enters Beast Mode, and shocks all three Keepers as the train reaches and destroys the Gateworm.",
+    "reason": "In the game script, shocking the Keepers while the Gateworm is there only hits the worm. Both lines now say to shock them after it vanishes.",
+    "spec": "Bryen’s December 14 approval of the Zombies facts list, row 22 (game script and the wiki)."
   },
   {
     "layer": "rendered",

@@ -4,7 +4,6 @@ import AppRoutes from './AppRoutes';
 import HubHeader from '../components/HubHeader';
 import HubFooter from '../components/HubFooter';
 import { isDedicatedMapPath } from '../data/dedicatedGuides';
-import { isRetiredGame } from '../data/mapVariant';
 import { routeDescription, routeTitle } from './routeMetadata';
 import { rememberGuide } from './lastGuide';
 import { plainGuideAddress } from './guideAddress';
@@ -56,15 +55,6 @@ function GuideVisit() {
   return null;
 }
 
-// The World at War entries left the catalogue, but readers still hold their addresses. Without the game, the same
-// address opens the map's Black Ops page.
-function RetiredEdition() {
-  const { pathname, search, hash } = useLocation();
-  const params = new URLSearchParams(search);
-  params.delete('game');
-  return <Navigate replace to={{ pathname, search: params.toString(), hash }} />;
-}
-
 // Every guide renders under its plain address only, so nothing below has to decode or fold one.
 function PlainAddress({ to }) {
   const { search, state } = useLocation();
@@ -76,9 +66,7 @@ function RootLayout() {
   const navigate = useNavigate();
   const plainAddress = plainGuideAddress({ pathname, hash });
   const isDedicatedMapRoute = isDedicatedMapPath(plainAddress?.pathname ?? pathname);
-  const retiredEdition = /^\/(maps|info|easter-eggs|side-easter-eggs)\//.test(pathname)
-    && isRetiredGame(new URLSearchParams(search).get('game'));
-  const movingOn = Boolean(plainAddress) || retiredEdition;
+  const movingOn = Boolean(plainAddress);
   const mainRef = useRef(null);
   const cardVisits = useRef(new Map());
   const navigationType = useNavigationType();
@@ -188,7 +176,7 @@ function RootLayout() {
         <div className={isDedicatedMapRoute ? 'map-route-host' : 'hub-content'}>
           <RouteBoundary key={pathname}>
             <Suspense fallback={<RouteLoading onShow={setRouteLoading} />}>
-              {plainAddress ? <PlainAddress to={plainAddress} /> : retiredEdition ? <RetiredEdition /> : <Outlet />}
+              {plainAddress ? <PlainAddress to={plainAddress} /> : <Outlet />}
               {isDedicatedMapRoute && !movingOn && <GuideVisit />}
             </Suspense>
           </RouteBoundary>

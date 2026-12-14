@@ -10,15 +10,21 @@ const sheetText = readFileSync(new URL('../docs/sources/revelations.md', import.
 const table = sheetText.split('\n## Sources\n')[1].split('\n## ')[0];
 const known = new Set([...table.matchAll(/^\| (S\d+) \|/gm)].map((m) => m[1]));
 
-// The Hub list keeps the live wording until Bryen approves the proposal in zh-fact-proposals-1213.md.
-test('the mask guide attributes disputed Keeper and Fury counts; the Hub list keeps the live wording', () => {
+// Bryen approved both numbers on December 14: the game script and the wiki disagree, so each count names its source, script first.
+test('the mask guide and the Hub list give both counts for the disputed helmets, game script first', () => {
   const hub = revSteps.find(step => step.id === 'hats').refs.flatMap(ref => ref.items);
   const item = name => hub.find(fact => fact.k === name).v;
   const mask = id => helmets.find(helmet => helmet.id === id);
-  assert.match(item('Apothicon mask'), /50 zombies, 10 Furies, 5 Keepers/);
-  assert.match(mask('apothicon').steps.join(' '), /PC script counters:.*10 Enslaved Keepers/);
-  assert.match(item('Fury head'), /About 15 Fury headshots/);
-  assert.match(mask('fury').notes.join(' '), /15 headshots.*40 Fury bullet kills/);
+  assert.match(item('Apothicon mask'), /10 Furies, 10 Keepers.*\(PC script\)\. Wiki: 5 Keepers/);
+  assert.match(mask('apothicon').steps.join(' '), /PC script counters: .*10 Enslaved Keepers.*Wiki: 5 Enslaved Keepers/);
+  assert.match(item('Fury head'), /PC script: 40 bullet kills.*Wiki: about 15 headshots/);
+  assert.match(mask('fury').steps.join(' '), /PC script: 40 kills\. Wiki: about 15 headshots/);
+  assert.match(item('Margwa head'), /PC script: .*all three mouths of one Margwa.*Wiki: one-shot every head/);
+  assert.match(mask('margwa').steps.join(' '), /all three mouths of one Margwa \(PC script\).*Wiki: one regular, one fire and one void Margwa, one shot per head/);
+  assert.match(item('Helmet of the King'), /PC script: break its gun and face plate\. Wiki: shoot its chest core/);
+  assert.match(mask('king').steps.join(' '), /arm gun \(PC script\)\. The wiki and video guides shoot its chest core/);
+  assert.match(item('Keeper'), /30 zombie kills/);
+  assert.match(mask('keeper-skull').steps.join(' '), /30 kills.*Dire Wolf Head challenge, or kill about seven Enslaved Keepers/);
 });
 
 test('the Sources table parses', () => {

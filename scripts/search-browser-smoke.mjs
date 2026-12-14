@@ -122,8 +122,7 @@ try {
       results.push(`${viewport.name}: "${query}" → ${expected}`);
     }
     await page.goto(`${base}/search?q=${encodeURIComponent('world at war')}`, { waitUntil: 'networkidle' });
-    assert.match(await page.locator('.zh-search__empty').innerText(), /Nothing matches/);
-    assert.equal(await page.locator('.zh-search__results a').count(), 0);
+    assert.match(await page.locator('.zh-search__results').innerText(), /Nacht der Untoten · World at War/);
 
     // Unknown words say so instead of showing junk.
     await page.goto(`${base}/search?q=zzqx`, { waitUntil: 'networkidle' });

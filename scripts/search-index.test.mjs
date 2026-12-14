@@ -82,7 +82,10 @@ test('Black Ops editions, pending guides and Step details tabs are found', () =>
     ['gorod step details', /^Step details — Love and War/], ['five pentagon', /^Five$/], ['cotd', /^Call of the Dead/],
   ];
   for (const [query, expected] of cases) assert.match(top(query) ?? '', expected, `"${query}"`);
-  for (const query of ['world at war', 'waw nacht', 'verruckt world at war']) assert.deepEqual(search(query), [], query);
+  assert.match(top('waw nacht') ?? '', /^Nacht der Untoten · World at War/);
+  assert.match(top('verruckt world at war') ?? '', /^Verrückt · World at War/);
+  const everything = search('world at war').map(entry => entry.title).join('|');
+  for (const name of ['Nacht der Untoten', 'Verrückt', 'Shi No Numa', 'Der Riese']) assert(everything.includes(`${name} · World at War`), `world at war lists ${name}`);
 });
 
 test('edition searches find the correct guide or release page', () => {

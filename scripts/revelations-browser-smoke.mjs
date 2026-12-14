@@ -414,6 +414,8 @@ try {
     assert.equal(await page.locator('.rev-exhibit').getAttribute('data-item'), 'apothicon');
     assert.equal(await page.locator('.rev-exhibit__photo img').getAttribute('src'), headgearCover);
     assert.equal(await page.locator('.rev-mask-kills li').count(), 6);
+    assert.equal(await page.locator('.rev-mask-kills li').last().textContent(), '3 Margwas', 'the script counts end where the wiki line begins');
+    assert(await page.getByText('Wiki: 5 Enslaved Keepers, 15 Parasites, 15 spiders.').isVisible(), 'the wiki counts follow the script counts');
     for (const helmet of helmets) {
       const choice = items.getByRole('link', { name: helmet.name, exact: true });
       await choice.click();

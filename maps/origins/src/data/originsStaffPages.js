@@ -90,7 +90,7 @@ const originsStaffPages = {
       // the torches in its basement. "before the puzzle resets" is kept as it was: the audit could neither
       // confirm nor rule out a reset.
       steps: [
-        'In the Crazy Place, kill about 30 zombies with the Fire Staff while they stand on the metal grates, until all four cauldrons are lit.',
+        'In the Crazy Place, kill 32 zombies with the Fire Staff on each metal grate, until all four cauldrons are lit.',
         'Go upstairs in the Church: four symbols are lit on the far wall. Turn each into a number with the chart.',
         'In the Church basement (where the tank parks), light the four matching numbered torches with the Fire Staff before the puzzle resets. 4 is always one of them; its torch has a bloodstain instead of a chalk number.',
       ],

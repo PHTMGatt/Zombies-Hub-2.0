@@ -35,11 +35,10 @@ test('Zombies Chronicles lists all eight of its remastered maps', async () => {
   for (const map of mapData.filter((entry) => entry.dlc === 'Zombies Chronicles')) assert(map.layoutImage, `${map.slug} has BO3 art`);
 });
 
-test('only Black Ops releases are active and retired edition bookmarks do not resolve to another game', () => {
-  assert.deepEqual([...new Set(mapData.map(map => map.game))].sort(), ['Black Ops 1', 'Black Ops 2', 'Black Ops 3']);
+test('the four World at War maps are in the catalog and their addresses open their own edition', () => {
+  assert.deepEqual([...new Set(mapData.map(map => map.game))].sort(), ['Black Ops 1', 'Black Ops 2', 'Black Ops 3', 'World at War']);
   for (const slug of ['nacht-der-untoten', 'verrückt', 'shi-no-numa', 'der-riese']) {
-    assert.equal(mapVariant(mapData, slug, 'World at War').slug, undefined);
-    assert.equal(mapVariant(mapData, slug, 'WaW').slug, undefined);
+    assert.equal(mapVariant(mapData, slug, 'World at War').game, 'World at War');
     assert.equal(mapVariant(mapData, slug, 'Black Ops 1').slug, slug);
   }
 });

@@ -115,7 +115,7 @@ test('All Maps identifies the edition once and keeps DLC details beneath the ill
     assert.match(card, /class="map-card__art-backdrop"/);
     assert.match(card, /class="bg-main"/);
     assert.match(card, /class="map-card__release"/);
-    assert.match(card, /aria-label="[^"]+Black Ops/);
+    assert.match(card, /aria-label="[^"]+(?:Black Ops|World at War)/);
     assert.doesNotMatch(card, /class="map-game-chip"/);
     assert.match(card, /class="map-dlc"[^>]*>[^<]+</);
   }

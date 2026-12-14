@@ -55,7 +55,7 @@ export default function Home() {
               <span>main EE releases</span>
             </div>
             <div>
-              <strong>{catalogGames.length}</strong>
+              <strong>{catalogGames.filter(game => game.startsWith('Black Ops')).length}</strong>
               <span>Black Ops eras</span>
             </div>
           </div>

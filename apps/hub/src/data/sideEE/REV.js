@@ -60,7 +60,7 @@ export const revSteps = [
       label: 'Challenges',
       items: [
         { k: 'Wolf', v: 'Der Eisendrache low gravity on: grenade the high wall hole by the Kuda wall-buy, then kill zombies near the skull that drops' },
-        { k: 'Keeper', v: 'Let your summoned Keeper Protector kill zombies' },
+        { k: 'Keeper', v: 'Let your summoned Keeper Protector get 30 zombie kills' },
         { k: 'Viking', v: 'Shoot the Der Eisendrache clock 9-3-5, then get headshot kills next to the 4 urns: Der Eisendrache, Kino projector room, Verrückt kitchen, Origins' },
       ],
     }, {
@@ -69,10 +69,10 @@ export const revSteps = [
       items: [
         { k: 'Wolf kills', v: '15 near the floating skull' },
         { k: 'Keeper, step 2', v: 'About 7 Enslaved Keepers with a Corruption Turret (skipped if you already have the Wolf head)' },
-        { k: 'Margwa head', v: 'One-shot every head of a regular, fire and void Margwa; wonder weapons don’t count' },
-        { k: 'Fury head', v: 'About 15 Fury headshots; Furies from the engines don’t count (wiki)' },
-        { k: 'Helmet of the King', v: 'About 50 trap kills (Verrückt electric trap or Origins flogger), plus shoot off a Panzer’s face plate and power core, any order' },
-        { k: 'Apothicon mask', v: 'During the green mist, kills in the acid pool: 50 zombies, 10 Furies, 5 Keepers, 5 Parasites, 5 spiders, 3 Margwas (wiki says 15 Parasites and 15 spiders)' },
+        { k: 'Margwa head', v: 'PC script: a sniper on all three mouths of one Margwa, plus a fire and a void kill. Wiki: one-shot every head of a regular, fire and void Margwa; wonder weapons don’t count' },
+        { k: 'Fury head', v: 'PC script: 40 bullet kills after all four engines. Wiki: about 15 headshots; Furies from the engines don’t count' },
+        { k: 'Helmet of the King', v: 'About 50 trap kills (Verrückt electric trap or Origins flogger), plus a Panzer, any order. PC script: break its gun and face plate. Wiki: shoot its chest core and face plate' },
+        { k: 'Apothicon mask', v: 'During the green mist, kills in the acid pool: 50 zombies, 10 Furies, 10 Keepers, 5 Parasites, 5 spiders, 3 Margwas (PC script). Wiki: 5 Keepers, 15 Parasites and 15 spiders' },
         { k: 'Al’s Hat', v: 'No challenge: in an upstairs Mob of the Dead cell; cosmetic only, not on the stage' },
       ],
     }],

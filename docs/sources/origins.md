@@ -34,6 +34,7 @@ section names. BO2 = Black Ops II, BO3 = the Zombies Chronicles remaster.
 | S19 | side-ee | AceOfSpades, "Origins: Ultimate Guide" (BO2 and BO3, 21:41) | https://www.youtube.com/watch?v=aWjhvP1nGCo | 2026-12-07 |
 | S20 | side-ee | MrWilliamThor, "Origins - All Easter Eggs and Secrets" (BO3, 25:32; gameplay and in-game audio only, no narration, not cited) | https://www.youtube.com/watch?v=SFc7NvzvfJE | 2026-12-07 |
 | S21 | other | Game script: Shipped EE script `zm_tomb_ee_main_step_4` (BO2 plutoniummod/t6-scripts, BO3 shiversoftdev/t7-source; identical): spawns while fewer than 8 have spawned, at most 4 alive, Max Ammo on kill 4, Nuke on kill 8 ends the step | https://github.com/plutoniummod/t6-scripts | 2026-12-07 |
+| S22 | other | Game script: Fire Staff quest `zm_tomb_quest_fire` (BO2 plutoniummod/t6-scripts): each grate fills at 32 kills | https://github.com/plutoniummod/t6-scripts | 2026-12-14 |
 
 No CodeNamePizza full Origins EE guide with narration was found by search; S13 (staff puzzles) is his only tutorial-style Origins EE video found. His other Origins uploads are multi-hour livestreams (not pulled).
 
@@ -84,7 +85,7 @@ No CodeNamePizza full Origins EE guide with narration was found by search; S13 (
 - Parts (any order): Gen 6 reward box opens when Gen 6 is powered; first Panzer (round 8) drops one; an orange glowing plane appears the round after the church path opens, shoot it with a bullet gun (not Boomhilda), part lands by the Excavation between two footprints. [S4 §How to obtain] [S15 02:42]
 - Red record: church basement boxes between the tank and stairs; upstairs burning pew; boxes by Gen 6. [S4 §How to obtain] [S15 02:01]
 - Tunnel: Fire tunnel near spawn on the way to Gen 3. [S4 §How to obtain] [S15 02:42]
-- Puzzle 1: about 30 Fire Staff kills on the metal grates in the Fire area of the Crazy Place lights the four cauldrons. [S4 §How to upgrade to Kagutsuchi's Blood] [S18 16:06]
+- Puzzle 1: 32 Fire Staff kills on each metal grate in the Fire area of the Crazy Place light the four cauldrons. [S22] The wiki and a video say about 30. [S4 §How to upgrade to Kagutsuchi's Blood] [S18 16:06]
 - Leaving midway puts the cauldrons out; you must refill them. [S15 04:47]
 - Puzzle 2: upstairs in the church four wall symbols are lit; convert them (ternary) to numbers. Left to right the fixed symbols read 11, 5, 9, 7, 6, 3, 4; which ones light up changes per game, 4 is always one. [S4 §How to upgrade to Kagutsuchi's Blood] [S15 06:07]
 - Downstairs seven torches carry numbers; 4 is a bloodstain. Light the four matching torches with the Fire Staff fast, before they burn out. [S4 §How to upgrade to Kagutsuchi's Blood] [S19 09:12] [S15 06:47]
@@ -251,7 +252,7 @@ No CodeNamePizza full Origins EE guide with narration was found by search; S13 (
 - G-Strike: only one player needs it; lost on bleed-out/Monkeys, Box can return it; no kills underground or in the Crazy Place. [S11 03:03] [S18 06:45] [S18 07:14] **Applied 2026-12-07.**
 - Ice puzzle: a wrong tile resets all flipped tiles (guide silent). [S3 §How to upgrade to Ull's Arrow] [S14 06:48] **Applied 2026-12-07.**
 - Fire cauldrons go out if you leave midway. [S15 04:47] **Applied 2026-12-07.**
-- Fire grates: og/Pages/FireStaff.tsx says 32 kills on each of four grates; sources say about 30 Fire Staff kills in total. [S4 §How to upgrade to Kagutsuchi's Blood] [S18 16:06] Already right on main: originsStaffPages.js says about 30 (32 was only on the og page).
+- Fire grates: og/Pages/FireStaff.tsx says 32 kills on each of four grates; sources say about 30 Fire Staff kills in total. [S4 §How to upgrade to Kagutsuchi's Blood] [S18 16:06] The game script counts 32 on each grate. [S22] **Applied 2026-12-14** (Bryen approved it, row 24; the script is the only source).
 - Fire torches: og page's "within 15 seconds" has no source here; sources only say quickly. [S15 06:47] [S19 09:12] Already right on main: no 15 s claim outside the og page.
 - Crystal rule: crystal only from the matching tunnel; parts not needed for it. [S3 §How to obtain] [S18 09:25] **Applied 2026-12-07.**
 - Charging counts (about 20; 25 for Lightning) and HUD outline colour (BO2 red, BO3 white). [S3 §How to upgrade to Ull's Arrow] [S6 §How to upgrade to Kimat's Bite] [S18 10:45] Not applied: the kill counts are under Conflicts.

@@ -28,7 +28,8 @@ const kingReference = 'https://www.youtube.com/watch?v=SzuDfrqBiLk';
 const research = 'https://github.com/PHTMGatt/Zombies-Hub-2.0/blob/d26a72606d21dc88a040a85d34b07335870cfbaa/docs/sources/revelations.md#hats-and-helmets';
 
 function MaskKills({ text }) {
-  const [condition, counts] = text.split(': ');
+  const [script, wiki] = text.split('. Wiki: ');
+  const [condition, counts] = script.split(': ');
   return <>{condition}
     <ul className="rev-mask-kills" aria-label="PC script counters during green mist">
       {counts.replace(/\.$/, '').split(', ').map(entry => {
@@ -36,6 +37,7 @@ function MaskKills({ text }) {
         return <li key={entry}><strong>{entry.slice(0, space)}</strong> {entry.slice(space + 1)}</li>;
       })}
     </ul>
+    {wiki && 'Wiki: ' + wiki}
   </>;
 }
 
