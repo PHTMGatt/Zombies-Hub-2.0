@@ -92,6 +92,13 @@ try {
 
     // Each photo sits at the step that needs it: ritual items in step 1, red circles in step 4.
     const loaded = image => image.evaluate(async element => { element.loading = 'eager'; await element.decode(); return element.naturalWidth > 0; });
+    // Step details has no tab of its own: the tab the player came from stays lit.
+    for (const [query, tab] of [['', 'Main guide'], ['?from=speed-run', 'Speed Run']]) {
+      await page.goto(`${base}${route}/step-details${query}`, { waitUntil: 'domcontentloaded' });
+      const lit = page.locator('.soe-tabs a[aria-current]');
+      await lit.waitFor();
+      assert.deepEqual(await lit.allTextContents(), [tab], `Step details${query} lights ${tab}`);
+    }
     await page.goto(`${base}${route}#rituals`, { waitUntil: 'networkidle' });
     const picker = page.getByRole('group', { name: 'Choose a district' });
     const items = new Set();

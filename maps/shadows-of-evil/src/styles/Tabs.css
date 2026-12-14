@@ -8,7 +8,7 @@
   font-size: .97rem !important; color: #e4d9d5 !important; background: #221d22;
 }
 .map-module.shadows-module .soe-nav-band .soe-tabs a:last-child { border-inline-end: 1px solid #6d534d; }
-.map-module.shadows-module .soe-nav-band .soe-tabs a[aria-current="page"] {
+.map-module.shadows-module .soe-nav-band .soe-tabs a[aria-current] {
   background: #423032 !important; color: #ffe0ad !important; box-shadow: inset 0 -3px #edaf7b;
 }
 .map-module.shadows-module .soe-nav-band .soe-tabs a:focus-visible { outline-offset: -4px; }

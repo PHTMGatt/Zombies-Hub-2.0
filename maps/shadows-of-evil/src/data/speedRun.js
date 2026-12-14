@@ -112,3 +112,14 @@ export const speedSources = {
   canals: 'https://docs.google.com/document/d/1ApN4ZICatufv0JJ8SWZp564-Sb14J1-cDsFwINJZsZs/edit',
   rules: 'https://www.speedrun.com/bo3zombies',
 };
+
+/**
+ * Which tab is lit: 'page' on the tab's own address; on Step details, 'true' for the tab the player came from
+ * (Speed Run when the address remembers a run, otherwise Main guide), so that page is never without a lit tab.
+ */
+export function soeTabCurrent(tab, pathname, search = '') {
+  const page = pathname.replace(/\/+$/, '').slice('/maps/shadows-of-evil'.length);
+  if (page === (tab === 'speed' ? '/speed-run' : '')) return 'page';
+  if (page !== '/step-details') return undefined;
+  return (returnToRun(search) ? 'speed' : 'main') === tab ? 'true' : undefined;
+}

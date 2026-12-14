@@ -73,7 +73,7 @@
 .soe-fields { margin: .65rem 0 0; }
 .soe-fields > div + div { border-top: 1px solid #5d4849; }
 .soe-fields > div { padding: .6rem 0; }
-.soe-fields dt { color: var(--soe-mint); font-size: .74rem; line-height: 1.35; font-weight: 750; letter-spacing: .075em; text-transform: uppercase; }
+.soe-fields dt { color: var(--soe-mint); font-size: .8rem; line-height: 1.35; font-weight: 750; letter-spacing: .075em; text-transform: uppercase; }
 .soe-fields dd { margin: .2rem 0 0; color: #ece0d9; line-height: 1.48; }
 .shadows-module .soe-footer { position: relative; margin-top: auto; overflow: hidden; isolation: isolate; border-top: 3px double #a77a5f; background: #160f17; }
 .soe-footer__image { position: absolute; object-fit: cover; object-position: 50% 78%; z-index: -2; height: 100%; width: 100%; opacity: .55; }
