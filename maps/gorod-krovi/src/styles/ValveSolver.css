@@ -122,6 +122,8 @@
   .gorod-module:has(.gorod-valve-page) .gorod-mast__identity { display: flex; align-items: baseline; gap: 1rem; }
   .gorod-module:has(.gorod-valve-page) .gorod-mast__identity h1 { margin: 0; font-size: 2rem; }
   .gorod-module:has(.gorod-valve-page) .gorod-mast__quest { margin: 0; }
+  /* On this one-line header the title sits over the orange dragon: darken the picture behind it so KROVI can be read. */
+  .gorod-module:has(.gorod-valve-page) .gorod-header::before { background: linear-gradient(90deg,#1b140fe6,#1b140fcc 72%,#1b140f73); }
   .gorod-module .gorod-valve-page { padding: .65rem 1rem; grid-template-columns: minmax(10rem,.65fr) minmax(0,1.35fr); }
   .gorod-module .gorod-valve-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
