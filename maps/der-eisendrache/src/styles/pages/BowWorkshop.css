@@ -185,9 +185,12 @@
 .castle-lookup { display: flex; flex-wrap: wrap; gap: 1rem; }
 .castle-lookup a { display: inline-flex; align-items: center; min-height: 44px; }
 
-/* A step with only text: the bow leaves the corner and stands beside the words, on a line in its own colour. */
-.castle-bow__route:has(.castle-task__bow) .castle-bow__weapon { display: none; }
-.castle-task:has(.castle-task__bow) { grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); }
+/* A step with only text: the bow leaves the corner and stands beside the words, on a line in its own colour.
+   Not on a sideways phone: there the words need the whole width, so the page stays as it is today. */
+@media (min-height: 501px), (max-width: 660px) {
+  .castle-bow__route:has(.castle-task__bow) .castle-bow__weapon { display: none; }
+  .castle-task:has(.castle-task__bow) { grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); }
+}
 .castle-task__bow {
   width: 100%; height: clamp(180px,19vw,270px); padding: .6rem 1rem; object-fit: contain;
   border-bottom: 2px solid var(--bow-accent); background: color-mix(in srgb, var(--bow-accent) 7%, transparent);
@@ -197,7 +200,5 @@
   .castle-task__bow { height: 132px; padding: .4rem; }
 }
 @media (max-height: 500px) and (min-width: 661px) {
-  /* Sideways phones: a narrow bow column, so the words keep their full width and Next stays where it was. */
-  .castle-task:has(.castle-task__bow) { grid-template-columns: minmax(0,1fr) 11rem; }
-  .castle-task__bow { height: 104px; padding: .3rem .5rem; }
+  .castle-task__bow { display: none; }
 }
