@@ -114,12 +114,11 @@ export function distServer(distDir, { maxMemory = MAX_MEMORY } = {}) {
       url = new URL(request.url, 'http://local');
       pathname = decodeURIComponent(url.pathname);
     } catch { pathname = '/'; }
-    // However the address was written (%2F, %5C, //, ..), normalize leaves one leading slash and encoding each part
-    // leaves nothing that could break the header or name another site.
-    const page = path.posix.normalize(`/${pathname.replaceAll('\\', '/')}`);
-    if (page.endsWith('.html')) {
-      const clean = page.replace(/(\/index)?\.html$/, '').split('/').map(encodeURIComponent).join('/');
-      response.writeHead(301, { Location: `${clean || '/'}${url.search}` });
+    if (pathname.endsWith('.html')) {
+      // Read the decoded address the way a browser would (an encoded ? starts a query, a tab disappears), then keep
+      // single slashes: every spelling reaches its page, and none can break the header or name another site.
+      const page = new URL(`http://local/${pathname.replace(/([/\\]index)?\.html$/, '')}${url.search}`);
+      response.writeHead(301, { Location: `${page.pathname.replace(/\/{2,}/g, '/')}${page.search}${page.hash}` });
       return response.end();
     }
 
