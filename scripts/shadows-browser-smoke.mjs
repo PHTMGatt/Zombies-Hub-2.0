@@ -122,7 +122,7 @@ try {
       assert(Math.abs((await button.boundingBox()).y - before.y) < 1, name + ' stays under the cursor');
     }
     assert.equal(items.size, 4, 'every district has its own item photo');
-    await page.goto(`${base}${route}#upgrade`, { waitUntil: 'networkidle' });
+    await page.goto(`${base}${route}/sword#upgrade`, { waitUntil: 'networkidle' });
     const circles = page.locator('#upgrade .soe-circle-record__locations .zoom-image__open img');
     assert.equal(await circles.count(), 4);
     for (const photo of await circles.all()) assert(await loaded(photo));

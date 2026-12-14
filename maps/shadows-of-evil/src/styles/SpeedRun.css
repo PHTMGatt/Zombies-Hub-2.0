@@ -47,9 +47,6 @@
   .soe-kit { padding-block: .25rem; }
 }
 .soe-kit .soe-fields a { color: var(--soe-gold); text-decoration: underline; text-underline-offset: .2em; }
-.shadows-module .soe-header--speed .soe-header__image { object-position: 63% 45%; }
-.soe-header--speed .soe-title-sign { padding-block: .48rem; }
-.shadows-module .soe-header--speed h1 { font-size: clamp(2.3rem,4vw,3.7rem); }
 .soe-speed .soe-intro { align-items: center; }
 .soe-speed .soe-intro h2 { color: #ffdfb5; }
 .soe-speed .soe-route-picker { gap: 0; margin: .9rem 0 1.15rem; }

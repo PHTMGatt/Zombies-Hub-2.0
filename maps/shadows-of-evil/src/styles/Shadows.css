@@ -24,7 +24,6 @@
   background: #1a181c;
   border-bottom: 1px solid #c09063;
 }
-.shadows-module .soe-header__image { position: absolute; inset: 0 0 0 auto; z-index: -3; width: 85%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 .soe-header::before {
   position: absolute; content: ''; inset: 0; z-index: -2;
   background: linear-gradient(90deg, #17161b 3%, #21191feb 21%, #1b151b9e 41%, transparent 65%),
@@ -89,7 +88,6 @@
 @media(max-width:740px) {
   .soe-columns { grid-template-columns: 1fr; }
   .soe-intro, .soe-rulebook__heading { align-items: start; flex-direction: column; gap: .3rem; }
-  .shadows-module .soe-header__image { width: 100%; object-position: 67% 47%; }
   .shadows-module .soe-header__content { padding-block: 1.1rem; }
   .soe-title-sign { padding: .65rem 1.35rem .45rem; }
   .soe-title-sign p { gap: .35rem; font-size: .75rem; letter-spacing: .01em; }
@@ -105,10 +103,8 @@
   .soe-marquee-rule { display: none; }
   .shadows-module .soe-shell { padding-top: 1rem; }
 }
-.shadows-module .soe-header__image { width: 70%; object-position: 50% 34%; }
 .soe-title-sign { filter: drop-shadow(0 1px 3px #291917) drop-shadow(0 0 .38rem #a5574735); }
 @media(max-width:740px) {
-  .shadows-module .soe-header__image { width: 100%; object-position: 78% 39%; }
   .shadows-module .soe-header__content { padding-block: 1rem; }
   .shadows-module .soe-title-sign { padding: .5rem 1.25rem .4rem; }
   .shadows-module .soe-header h1 { font-size: clamp(1.85rem,6.1vw,2.75rem); }
