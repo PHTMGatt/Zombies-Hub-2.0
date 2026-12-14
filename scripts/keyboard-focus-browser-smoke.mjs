@@ -2,7 +2,8 @@
  * Keyboard focus after a jump or a step change. Three places where it was lost or hidden:
  * - Origins: the Speed Run "Locked" link scrolls to the switch panel; focus has to arrive there too.
  * - Revelations: Next onto the last step (and Previous onto the first) removes the link that was focused.
- * - Der Eisendrache safe code: a focused symbol choice must not sit behind the pinned bars on a phone.
+ * - Der Eisendrache safe code: after a pick, focus goes back to the slot; on a phone scrolled down to the
+ *   symbols, the slot must not stay behind the pinned bars.
  * Every check runs even when an earlier one fails.
  */
 import './smoke-ready.mjs';
@@ -69,26 +70,35 @@ try {
     await walk('prev');
   });
 
-  await check('Der safe code choice clear of the pinned bars', phone, async (page) => {
+  await check('Der safe code slot clear of the pinned bars after a pick', phone, async (page) => {
     await page.goto(base + '/maps/der-eisendrache/wisps#first-lab-visit');
     const note = page.locator('.de-safe-note').first();
     await note.locator('.de-safe-slot').first().click();
-    const choices = note.locator('.de-safe-choice');
-    await choices.first().waitFor();
-    await page.keyboard.press('End');
-    // Bring the first choice under the pinned bars, then move the keyboard to it.
-    await page.evaluate(() => window.scrollBy({ top: document.querySelector('.de-safe-choice').getBoundingClientRect().top - 4, behavior: 'instant' }));
-    await page.keyboard.press('Home');
-    const measured = await page.evaluate((selector) => {
-      const choice = document.querySelector('.de-safe-choice');
+    await note.locator('.de-safe-choice').first().waitFor();
+    const measure = () => page.evaluate((selector) => {
+      const slot = document.querySelector('.de-safe-slot');
+      const choice = [...document.querySelectorAll('.de-safe-choice')].at(-1).getBoundingClientRect();
       const pinned = Math.max(0, ...[...document.querySelectorAll(selector)]
         .filter((element) => ['fixed', 'sticky'].includes(getComputedStyle(element).position))
         .map((element) => element.getBoundingClientRect().bottom));
-      return { top: Math.round(choice.getBoundingClientRect().top), pinned: Math.round(pinned), focused: document.activeElement === choice };
+      return { slot: Math.round(slot.getBoundingClientRect().top), pinned: Math.round(pinned),
+        choice: { x: choice.x + choice.width / 2, y: choice.y + choice.height / 2 } };
     }, PINNED);
-    console.log(`Der safe code at ${phone.width}x${phone.height}: focused choice top ${measured.top}px, pinned bars end at ${measured.pinned}px`);
-    assert(measured.focused, 'Home did not focus the first choice');
-    assert(measured.top >= measured.pinned, `the focused choice starts at ${measured.top}px, behind bars that end at ${measured.pinned}px`);
+    // Scroll down to the symbols the way a reader does, until the slot sits under the bars, then pick the last symbol.
+    const start = await measure();
+    await page.mouse.move(phone.width / 2, phone.height / 2);
+    await page.mouse.wheel(0, start.slot - 20);
+    await page.waitForTimeout(400);
+    const scrolled = await measure();
+    assert(scrolled.slot < scrolled.pinned, `setup: the slot is at ${scrolled.slot}px, not under the bars (${scrolled.pinned}px)`);
+    assert(scrolled.choice.y > scrolled.pinned && scrolled.choice.y < phone.height, 'setup: the last symbol is not on screen');
+    await page.mouse.click(scrolled.choice.x, scrolled.choice.y);
+    await page.waitForFunction(() => !document.querySelector('.de-safe-choice'));
+    const focused = await page.evaluate(() => document.activeElement === document.querySelector('.de-safe-slot'));
+    const top = await page.evaluate(() => Math.round(document.querySelector('.de-safe-slot').getBoundingClientRect().top));
+    console.log(`Der safe code at ${phone.width}x${phone.height}: slot at ${scrolled.slot}px before the pick, ${top}px after it, pinned bars end at ${scrolled.pinned}px`);
+    assert(focused, 'focus did not go back to the slot');
+    assert(top >= scrolled.pinned, `the focused slot starts at ${top}px, behind bars that end at ${scrolled.pinned}px`);
   });
 } finally {
   await browser.close();
