@@ -37,7 +37,8 @@ test('memory screens, crash pickup, MPD and Plunger each name the actionable obj
   assert.match(memory, /bottom screen that showed the matching symbol/);
   assert.match(memory, /snow beside the rocket debris/);
   assert.match(guide.deGuide.ending[0], /Vril Interface.*reveal the Summoning Key.*again to pick it up/);
-  assert.match(side.deSteps.find(item => item.id === 'plunger').goal, /ignite the weapon for one minute/);
+  // Live wording until Bryen approves the proposal in zh-fact-proposals-1213.md.
+  assert.match(side.deSteps.find(item => item.id === 'plunger').goal, /burns for 60 seconds and kills in one hit/);
 });
 
 test('feeding uses the crumble cue and the matching SBZ chapter', () => {

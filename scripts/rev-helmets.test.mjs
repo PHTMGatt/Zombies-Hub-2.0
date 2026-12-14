@@ -10,13 +10,14 @@ const sheetText = readFileSync(new URL('../docs/sources/revelations.md', import.
 const table = sheetText.split('\n## Sources\n')[1].split('\n## ')[0];
 const known = new Set([...table.matchAll(/^\| (S\d+) \|/gm)].map((m) => m[1]));
 
-test('the Hub and mask guides attribute disputed Keeper and Fury counts', () => {
+// The Hub list keeps the live wording until Bryen approves the proposal in zh-fact-proposals-1213.md.
+test('the mask guide attributes disputed Keeper and Fury counts; the Hub list keeps the live wording', () => {
   const hub = revSteps.find(step => step.id === 'hats').refs.flatMap(ref => ref.items);
   const item = name => hub.find(fact => fact.k === name).v;
   const mask = id => helmets.find(helmet => helmet.id === id);
-  assert.match(item('Apothicon mask'), /PC script counts.*10 Keepers/);
+  assert.match(item('Apothicon mask'), /50 zombies, 10 Furies, 5 Keepers/);
   assert.match(mask('apothicon').steps.join(' '), /PC script counters:.*10 Enslaved Keepers/);
-  assert.match(item('Fury head'), /Guides report about 15 headshots.*PC script counts 40 bullet kills/);
+  assert.match(item('Fury head'), /About 15 Fury headshots/);
   assert.match(mask('fury').notes.join(' '), /15 headshots.*40 Fury bullet kills/);
 });
 

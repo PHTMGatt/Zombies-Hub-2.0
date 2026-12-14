@@ -8,7 +8,7 @@ const soeGuide = [
       'Ride Waterfront → Footlight and record the first two train symbols; they change every game.',
       'Waterfront / Boxing Gym: expose the championship belt, open the gym, complete the ritual, and collect the Gateworm.',
       'Ride Footlight → Canals and record the remaining third symbol.',
-      'Footlight / Black Lace: knock down the toupee crate, open the club and complete the ritual. Take its Gateworm. A Margwa spawns after the second and fourth completed rituals, whichever districts you chose.',
+      'Footlight / Black Lace: expose the ritual item and room, complete the fourth ritual, collect the Gateworm, and kill the Margwa that spawns.',
     ],
   },
   {
