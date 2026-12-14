@@ -91,7 +91,8 @@
   .soe-stage__scenes, .soe-stage::before { inset: 0 0 auto; height: 25rem; }
   .soe-stage::before, .soe-stage[data-step]::before { background: linear-gradient(#09080c4d, #09080c8c 45%, #09080c 99%); }
   .soe-stage__scenes img { object-position: 78% 50%; }
-  .soe-stage__step { grid-template-columns: minmax(0,1fr); align-items: start; gap: 1.5rem; padding-top: 9.5rem; padding-bottom: 1.5rem; }
+  .soe-stage__step { grid-template-columns: minmax(0,1fr); align-items: start; gap: 1.5rem; padding-top: 5.5rem; padding-bottom: 1.5rem; }
+  .soe-places { gap: .55rem; margin-top: 1.3rem; }
   .soe-stage[data-step="sword"] .soe-stage__step { padding-top: 5rem; }
   .soe-stage .soe-symbols { grid-template-columns: minmax(0,1fr); gap: 1.4rem; }
   .soe-stage h2 { font-size: clamp(2.5rem,11.5vw,3.6rem); }
