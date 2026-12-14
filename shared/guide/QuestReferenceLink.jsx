@@ -50,7 +50,7 @@ export default function QuestReferenceLink({ reference, photo, map, ...link }) {
           </header>
           <div className="quest-reference__scroll">
             {photo && <img className="quest-reference__photo" src={photo.src} alt={photo.alt} />}
-            <p className="quest-reference__goal">{reference.goal}</p>
+            {reference.goal && <p className="quest-reference__goal">{reference.goal}</p>}
             {reference.critical?.map(text => <p className="quest-reference__caution" key={text}>{text}</p>)}
             {primary.length ? <GuideReferences refs={primary} /> : reference.how?.length > 0 &&
               <ol>{reference.how.map(line => <li key={line}>{line}</li>)}</ol>}

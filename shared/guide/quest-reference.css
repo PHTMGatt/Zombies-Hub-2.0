@@ -25,25 +25,47 @@
 @media(max-height:510px) and (orientation:landscape) { .quest-reference { max-height:calc(100dvh - 1rem); } }
 .quest-reference[data-map="mob-of-the-dead"] { --ref-light: #a9dbd8; }
 
-/* Shadows of Evil: the same wine panel and hairline rows as its guide. */
+/* Shadows of Evil: a quiet card. One flat dark surface, one text size, room between rows. */
 .quest-reference[data-map="shadows-of-evil"] {
-  --soe-serif: Georgia, 'Times New Roman', serif;
-  border-color: #8a6a5d; border-top: 3px double #be9173; border-radius: 0; background: linear-gradient(113deg,#312329,#1d1a1f 74%);
+  --ref-light: #e3bd8c;
+  width: min(34rem, calc(100% - 1.5rem)); border: 0; border-radius: 0; color: #d9cfc8; background: #16131a; box-shadow: 0 24px 80px #000;
 }
-.quest-reference[data-map="shadows-of-evil"] header { border-bottom-color: #5d4849; }
-.quest-reference[data-map="shadows-of-evil"] header h2 { color: #ffead7; font-weight: 400; letter-spacing: -.03em; }
-.quest-reference[data-map="shadows-of-evil"] .quest-reference__caution { padding: 0; border: 0; }
-.quest-reference[data-map="shadows-of-evil"] .gref__label { margin-bottom: .15rem; color: #fff0d9; font: normal 1.2rem/1.25 var(--soe-serif); letter-spacing: -.02em; text-transform: none; }
-.quest-reference[data-map="shadows-of-evil"] .gref__label small { color: #e1d3ce; font: 500 .9rem/1.3 system-ui,sans-serif; letter-spacing: 0; text-transform: none; }
-.quest-reference[data-map="shadows-of-evil"] .gref-facts { display: block; }
-.quest-reference[data-map="shadows-of-evil"] .gref-facts > div { display: grid; grid-template-columns: 7rem minmax(0,1fr); gap: .1rem .8rem; padding: .5rem 0; border: 0; border-top: 1px solid #5d4849; border-radius: 0; background: none; }
-.quest-reference[data-map="shadows-of-evil"] .gref-facts dt { color: var(--ref-light); font-size: .95rem; font-weight: 650; letter-spacing: 0; line-height: 1.45; text-transform: none; }
-.quest-reference[data-map="shadows-of-evil"] .gref-facts dd { margin: 0; font-size: 1rem; font-weight: 400; line-height: 1.45; }
-.quest-reference[data-map="shadows-of-evil"] .gref-chips { display: block; padding-inline-start: 1.15rem; list-style: square; }
-.quest-reference[data-map="shadows-of-evil"] .gref-chips li { display: list-item; padding: .15rem 0; border: 0; border-radius: 0; background: none; font-size: 1rem; font-weight: 400; }
-.quest-reference[data-map="shadows-of-evil"] .gref-chips li::marker { color: var(--ref-light); }
-.quest-reference[data-map="shadows-of-evil"] .gref-sequence span { min-height: 0; padding: .1rem 0; border: 0; background: none; color: #fff0d9; font: normal 1.1rem/1.3 var(--soe-serif); }
-.quest-reference[data-map="shadows-of-evil"] .run-note__slots { grid-template-columns: repeat(3,minmax(0,1fr)); }
-.quest-reference[data-map="shadows-of-evil"] .run-note__slots input { border-color: #8a6a5d; border-radius: 0; }
-.quest-reference[data-map="shadows-of-evil"] .gref--warning { padding: 0; border: 0; background: none; color: #f3d6aa; }
-.quest-reference[data-map="shadows-of-evil"] .gref--warning strong { font-size: 1rem; letter-spacing: 0; text-transform: none; }
+.quest-reference[data-map="shadows-of-evil"]::backdrop { background: #060508b3; backdrop-filter: blur(6px); }
+.quest-reference[data-map="shadows-of-evil"] header { padding: 1.3rem 1.2rem .2rem 1.7rem; border: 0; }
+.quest-reference[data-map="shadows-of-evil"] header h2 { color: #f0e2d0; font: 400 clamp(1.8rem,5vw,2.2rem)/1.15 Georgia,'Times New Roman',serif; letter-spacing: -.035em; }
+.quest-reference[data-map="shadows-of-evil"] header button { border: 0; background: #262029; color: #d9cfc8; }
+.quest-reference[data-map="shadows-of-evil"] .quest-reference__scroll { padding: .4rem 1.7rem 1.5rem; }
+.quest-reference[data-map="shadows-of-evil"] .gref-stack { gap: 1rem; margin: 0; }
+.quest-reference[data-map="shadows-of-evil"] .gref-facts { display: block; margin: 0; }
+.quest-reference[data-map="shadows-of-evil"] .gref-facts > div { display: block; padding: .85rem 0; border: 0; border-radius: 0; background: none; }
+.quest-reference[data-map="shadows-of-evil"] .gref-facts > div + div { border-top: 1px solid #2e2731; }
+.quest-reference[data-map="shadows-of-evil"] .gref-facts dt { color: var(--ref-light); font-size: 1.1rem; font-weight: 600; letter-spacing: 0; line-height: 1.35; text-transform: none; }
+.quest-reference[data-map="shadows-of-evil"] .gref-facts dd { margin: .2rem 0 0; color: #d9cfc8; font-size: 1.1rem; font-weight: 400; line-height: 1.5; }
+.quest-reference[data-map="shadows-of-evil"] .gref-list { gap: .5rem; margin: .5rem 0 0; }
+.quest-reference[data-map="shadows-of-evil"] .gref-list li { padding: .2rem 0 .2rem 2.1rem; border-radius: 0; background: none; color: #d9cfc8; font-size: 1.1rem; font-weight: 400; line-height: 1.5; }
+.quest-reference[data-map="shadows-of-evil"] .gref-list li::before { top: .2rem; left: 0; width: auto; height: auto; border-radius: 0; background: none; color: var(--ref-light); font: 400 1.35rem/1.25 Georgia,serif; }
+.quest-reference__go { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.3rem; background: #e3bd8c; color: #1a1210; font-size: 1.05rem; font-weight: 650; }
+.quest-reference__go:hover { background: #f0d0a6; color: #1a1210; }
+.quest-reference[data-map="shadows-of-evil"] .quest-reference__source { margin-top: 1rem; color: #a99c96; font-weight: 500; }
+.quest-reference[data-map="shadows-of-evil"] .quest-reference__source:hover { color: #f0e2d0; }
+/* The guide's own sheets only reach inside the guide, and this pop-up sits outside it. */
+.quest-reference[data-map="shadows-of-evil"] .soe-circle-record { min-width: 0; margin: 1.2rem 0 0; padding: 0; border: 0; }
+.quest-reference[data-map="shadows-of-evil"] .soe-circle-record legend { padding: 0; font-size: 1.1rem; }
+.quest-reference[data-map="shadows-of-evil"] .soe-circle-record p { margin: .2rem 0 .8rem; }
+.quest-reference[data-map="shadows-of-evil"] .soe-circle-record__locations { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.quest-reference[data-map="shadows-of-evil"] .soe-circle-record__locations figure { margin: 0; }
+.quest-reference[data-map="shadows-of-evil"] .soe-circle-record__locations img { display: block; width: 100%; height: auto; aspect-ratio: 1.7; object-fit: cover; }
+.quest-reference[data-map="shadows-of-evil"] .soe-circle-record label { display: flex; gap: .6rem; min-height: 44px; padding-top: .5rem; cursor: pointer; }
+.quest-reference[data-map="shadows-of-evil"] .soe-circle-record input { flex: none; width: 1.35rem; height: 1.35rem; margin: .1rem 0 0; accent-color: var(--ref-light); }
+.quest-reference[data-map="shadows-of-evil"] .soe-circle-record :is(strong, small) { display: block; }
+.quest-reference[data-map="shadows-of-evil"] .soe-circle-record__foot { margin-top: .8rem; }
+.quest-reference[data-map="shadows-of-evil"] .soe-circle-record__foot button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ref-light); font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.quest-reference[data-map="shadows-of-evil"] .soe-circle-record__locations .zoom-image__open { border: 0; }
+.quest-reference[data-map="shadows-of-evil"] .soe-circle-record :is(legend, strong) { color: var(--ref-light); font-weight: 600; }
+.quest-reference[data-map="shadows-of-evil"] .soe-circle-record :is(p, small) { color: #d9cfc8; font-size: 1rem; line-height: 1.45; }
+.quest-reference[data-map="shadows-of-evil"] .pick-tool__options { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.quest-reference[data-map="shadows-of-evil"] .pick-tool__options button { border: 1px solid #3a313d; border-radius: 0; background: #201b24; color: #d9cfc8; font-weight: 500; }
+.quest-reference[data-map="shadows-of-evil"] .pick-tool__options button[aria-pressed="true"] { border-color: var(--ref-light); background: #33282b; color: #fff; }
+.quest-reference[data-map="shadows-of-evil"] .pick-tool__answer { border: 0; border-radius: 0; background: none; padding: .3rem 0 0; color: #d9cfc8; }
+.quest-reference[data-map="shadows-of-evil"] .quest-reference__scroll { scrollbar-color: #4b404e transparent; }
+.quest-reference[data-map="shadows-of-evil"] .gref__label { margin: .3rem 0 .1rem; color: var(--ref-light); font-size: 1.1rem; font-weight: 600; letter-spacing: 0; text-transform: none; }

@@ -10,6 +10,7 @@ import SymbolPicker from '../components/SymbolPicker';
 import TramLine, { SHORT } from '../components/TramLine';
 import steps from '../data/soeGuideSteps';
 import references from '../data/stepDetails';
+import quickCards from '../data/quickCards';
 import station from '../assets/station-box.webp';
 import city from '../assets/morg-city.webp';
 import street from '../assets/morg-street.webp';
@@ -17,11 +18,9 @@ import { districts } from '../data/districts';
 import '../styles/Sword.css';
 import '../styles/Stage.css';
 
-// Tools that stay open inside their step, so the step's reference does not repeat them.
+// Tools that stay open inside their step.
 const stepTools = { flag: 'flag-defense' };
-const stepReferences = references.map(step => ({ ...step, refs: step.refs?.filter(ref => !ref.key || ref.key !== stepTools[step.id]) }));
 const stepTool = id => references.find(step => step.id === id).refs.find(ref => ref.key === stepTools[id]).render();
-const stationPhoto = { src: station, alt: 'The station electrical box for the final tram sequence' };
 
 const paintings = import.meta.glob('../assets/stage/*.webp', { eager: true, import: 'default' });
 const scenes = steps.map(({ id }) => id === 'rituals' ? city : paintings[`../assets/stage/${id}.webp`] ?? street);
@@ -83,7 +82,7 @@ const tramPosts = [
 function TramPosts() {
   return (
     <div className="soe-tram">
-      <ZoomImage className="soe-landmark" src={station} alt={stationPhoto.alt} width={960} height={475} />
+      <ZoomImage className="soe-landmark" src={station} alt="The station electrical box for the final tram sequence" width={960} height={475} />
       <ul>
         {tramPosts.map(([stop, player, task, how]) => (
           <li key={stop}><div><h3>{stop}</h3><span>{player}</span></div><p><strong>{task}</strong> {how}</p></li>
@@ -115,8 +114,7 @@ function StepText({ index }) {
       <div className="soe-step-links">
         {step.id === 'upgrade' && <Link to="/maps/shadows-of-evil/sword#upgrade">All four circles <FiArrowRight aria-hidden="true" /></Link>}
         {step.links.map(link => (
-          <QuestReferenceLink key={link.section} reference={stepReferences[index]} map="shadows-of-evil"
-            photo={step.id === 'finale' ? stationPhoto : undefined}
+          <QuestReferenceLink key={link.section} reference={quickCards[step.id]} map="shadows-of-evil"
             to={stepLinkHref(link, step.id)} data-step-link={link.section}
             aria-label={link.label + ', step ' + (index + 1) + ': ' + step.title}>
             {link.label} <FiArrowRight aria-hidden="true" />
