@@ -225,8 +225,13 @@
   font-family: var(--de-display);
   font-weight: 500;
 }
+/* Each credit stays whole: on a phone the line used to break between "Gameplay via" and its link. */
 .de-footer__credits {
   flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 1.25rem;
 }
 .de-footer__credits a {
   display: inline-flex;
