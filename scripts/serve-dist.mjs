@@ -117,8 +117,12 @@ export function distServer(distDir, { maxMemory = MAX_MEMORY } = {}) {
     if (pathname.endsWith('.html')) {
       // Read the decoded address the way a browser would (an encoded ? starts a query, a tab disappears), then keep
       // single slashes: every spelling reaches its page, and none can break the header or name another site.
-      const page = new URL(`http://local/${pathname.replace(/([/\\]index)?\.html$/, '')}${url.search}`);
-      response.writeHead(301, { Location: `${page.pathname.replace(/\/{2,}/g, '/')}${page.search}${page.hash}` });
+      // \index is dropped like /index, but not from a query or fragment: there it is what the visitor typed.
+      const ending = /[?#]/.test(pathname) ? /(\/index)?\.html$/ : /([/\\]index)?\.html$/;
+      const page = new URL(`http://local/${pathname.replace(ending, '')}${url.search}`);
+      // Cut from href, not search and hash: those lose a bare ?, or the bare # that clears a typed fragment.
+      const extras = page.href.slice(page.origin.length + page.pathname.length);
+      response.writeHead(301, { Location: `${page.pathname.replace(/\/{2,}/g, '/')}${extras}` });
       return response.end();
     }
 

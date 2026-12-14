@@ -80,7 +80,7 @@ test('odd addresses never stop the server or send a visitor to another site', as
 test('a page written oddly with .html opens that page', async () => {
   const dist = await mkdtemp(path.join(tmpdir(), 'zh-spelling-'));
   await mkdir(path.join(dist, 'maps'));
-  for (const file of ['index', '404', 'allmaps', 'maps/origins']) await writeFile(path.join(dist, `${file}.html`), file);
+  for (const file of ['index', '404', 'allmaps', 'search', 'maps/origins']) await writeFile(path.join(dist, `${file}.html`), file);
   const server = distServer(dist);
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const { port } = server.address();
@@ -101,6 +101,14 @@ test('a page written oddly with .html opens that page', async () => {
       ['/all%09maps.html', '/allmaps'],
       ['/allmaps%3Fx=1.html?y=2', '/allmaps?x=1?y=2'],
       ['/maps%2Forigins%23top.html', '/maps/origins#top'],
+      ['/search%3Fq=ice%2F..%2Ffire.html', '/search?q=ice/../fire'],
+      // \index is the folder's own page in the path, but plain text in a query or fragment.
+      ['/allmaps%5Cindex.html', '/allmaps'],
+      ['/%5Cindex.html', '/'],
+      ['/search%3Fq=ice%5Cindex.html', '/search?q=ice\\index'],
+      ['/search%23top%5Cindex.html', '/search#top\\index'],
+      // The bare # stays: without it a browser would carry over the #old of /allmaps%23.html#old.
+      ['/allmaps%23.html', '/allmaps#'],
     ]) {
       const answer = await rawGet(port, target);
       assert.match(answer, /^HTTP\/1\.1 301 /, target);
