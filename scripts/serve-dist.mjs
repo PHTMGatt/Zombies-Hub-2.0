@@ -40,7 +40,7 @@ const TYPES = {
 const COMPRESSIBLE = /^(text\/|application\/(json|xml|manifest\+json)|image\/svg\+xml)/;
 
 export function cacheControl(urlPath, file) {
-  if (urlPath.startsWith('/assets/')) return 'public, max-age=31536000, immutable'; // content-hashed names
+  if (file.startsWith('/assets/')) return 'public, max-age=31536000, immutable'; // content-hashed names, only when found
   if (file.endsWith('.html') || ['/build-info.json', '/sw.js'].includes(urlPath)) return 'no-cache';
   return 'public, max-age=3600';
 }
@@ -57,32 +57,72 @@ export function resolvePath(pathname, isFile) {
   return isFile('/404.html') ? { status: 404, file: '/404.html' } : { status: 200, file: '/index.html' };
 }
 
-export function distServer(distDir) {
+// The same list as render.yaml, which Render only reads for a static site. The live one runs this server.
+const PROTECTION = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Strict-Transport-Security': 'max-age=31536000',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Content-Security-Policy': "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'",
+};
+
+// Room for every file of today's build (39 MB) and its compressed copies.
+const MAX_MEMORY = 64 * 2 ** 20;
+
+export function distServer(distDir, { maxMemory = MAX_MEMORY } = {}) {
   const fileFor = (urlPath) => path.join(distDir, ...urlPath.split('/').filter(Boolean));
   const isFile = (urlPath) => {
     const file = fileFor(urlPath);
     if (file !== distDir && !file.startsWith(distDir + path.sep)) return false; // no climbing out of dist
     try { return statSync(file).isFile(); } catch { return false; }
   };
-  const cache = new Map(); // file → { body, etag, gzip?, br? } (dist does not change while the server runs)
-  const load = async (file) => {
-    if (!cache.has(file)) {
-      const body = await readFile(fileFor(file));
-      cache.set(file, { body, etag: `"${createHash('sha1').update(body).digest('hex')}"` });
+  // The file on disk → { body, etag, gzip?, br? }, least recently asked for first (dist does not change while the
+  // server runs). Keyed by the file, not the address: /assets//x.webp and /assets/x.webp are the same one.
+  const cache = new Map();
+  const sizeOf = ({ body, gzip, br }) => body.length + (gzip?.length ?? 0) + (br?.length ?? 0);
+  const keep = (file, entry) => {
+    cache.delete(file);
+    cache.set(file, entry);
+    let total = [...cache.values()].reduce((sum, kept) => sum + sizeOf(kept), 0);
+    for (const [oldest, kept] of cache) {
+      if (total <= maxMemory) break;
+      cache.delete(oldest);
+      total -= sizeOf(kept);
     }
-    return cache.get(file);
+  };
+  const load = async (urlPath) => {
+    const file = fileFor(urlPath);
+    let entry = cache.get(file);
+    if (!entry) {
+      const body = await readFile(file);
+      // Another request may have read it meanwhile.
+      entry = cache.get(file) ?? { body, etag: `"${createHash('sha1').update(body).digest('hex')}"` };
+    }
+    keep(file, entry);
+    return entry;
   };
 
-  return createServer(async (request, response) => {
+  const answer = async (request, response) => {
+    for (const [name, value] of Object.entries(PROTECTION)) response.setHeader(name, value);
     if (!['GET', 'HEAD'].includes(request.method)) {
       response.writeHead(405, { Allow: 'GET, HEAD' });
       return response.end();
     }
+    let url;
     let pathname;
-    try { pathname = decodeURIComponent(new URL(request.url, 'http://local').pathname); } catch { pathname = '/'; }
-    if (/\.html$/.test(pathname)) {
-      const query = new URL(request.url, 'http://local').search;
-      response.writeHead(301, { Location: `${pathname.replace(/(\/index)?\.html$/, '') || '/'}${query}` });
+    try {
+      url = new URL(request.url, 'http://local');
+      pathname = decodeURIComponent(url.pathname);
+    } catch { pathname = '/'; }
+    if (pathname.endsWith('.html')) {
+      // Read the decoded address the way a browser would (an encoded ? starts a query, a tab disappears), then keep
+      // single slashes: every spelling reaches its page, and none can break the header or name another site.
+      // \index is dropped like /index, but not from a query or fragment: there it is what the visitor typed.
+      const ending = /[?#]/.test(pathname) ? /(\/index)?\.html$/ : /([/\\]index)?\.html$/;
+      const page = new URL(`http://local/${pathname.replace(ending, '')}${url.search}`);
+      // Cut from href, not search and hash: those lose a bare ?, or the bare # that clears a typed fragment.
+      const extras = page.href.slice(page.origin.length + page.pathname.length);
+      response.writeHead(301, { Location: `${page.pathname.replace(/\/{2,}/g, '/')}${extras}` });
       return response.end();
     }
 
@@ -95,7 +135,7 @@ export function distServer(distDir) {
     const type = TYPES[path.extname(file)] ?? 'application/octet-stream';
     const headers = {
       'Content-Type': type, 'Cache-Control': cacheControl(pathname, file), ETag: entry.etag, 'Accept-Ranges': 'bytes',
-      'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', Vary: 'Accept-Encoding',
+      Vary: 'Accept-Encoding',
     };
     if (status === 200 && request.headers['if-none-match'] === entry.etag) {
       response.writeHead(304, headers);
@@ -124,12 +164,22 @@ export function distServer(distDir) {
         entry[encoding] ??= encoding === 'br'
           ? brotliCompressSync(body, { params: { [constants.BROTLI_PARAM_QUALITY]: 5, [constants.BROTLI_PARAM_SIZE_HINT]: body.length } })
           : gzipSync(body, { level: 6 });
+        keep(fileFor(file), entry);
         body = entry[encoding];
         headers['Content-Encoding'] = encoding;
       }
     }
     response.writeHead(status, { ...headers, 'Content-Length': body.length });
     response.end(request.method === 'HEAD' ? undefined : body);
+  };
+
+  return createServer((request, response) => {
+    // One request that goes wrong must never stop the site for everybody else.
+    answer(request, response).catch((error) => {
+      console.error('serve-dist:', error);
+      if (!response.headersSent) response.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+      response.end();
+    });
   });
 }
 
