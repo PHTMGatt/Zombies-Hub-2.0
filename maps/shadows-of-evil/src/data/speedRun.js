@@ -118,7 +118,7 @@ export const speedSources = {
  * (Speed Run when the address remembers a run, otherwise Main guide), so that page is never without a lit tab.
  */
 export function soeTabCurrent(tab, pathname, search = '') {
-  const page = pathname.replace(/\/+$/, '').slice('/maps/shadows-of-evil'.length);
+  const page = pathname.toLowerCase().replace(/\/+$/, '').slice('/maps/shadows-of-evil'.length); // the pages load in any letter case
   if (page === (tab === 'speed' ? '/speed-run' : '')) return 'page';
   if (page !== '/step-details') return undefined;
   return (returnToRun(search) ? 'speed' : 'main') === tab ? 'true' : undefined;

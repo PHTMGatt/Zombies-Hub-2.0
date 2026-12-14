@@ -10,9 +10,9 @@ const tabs = [['', 'Overview'], ['prerequisites', 'Prerequisites'], ['skull', 'S
 // 'page' on the tab's own address; 'true' when the open page belongs to the tab. The three cog pages belong to Cogs.
 // Extras and Step details have no tab: they are pages of the overview, so Overview stays lit and no page lacks one.
 function current(tab, pathname) {
-  const page = pathname.replace(/\/+$/, '').slice(base.length + 1);
+  const page = pathname.toLowerCase().replace(/\/+$/, '').slice(base.length + 1); // the pages load in any letter case
   if (page === tab) return 'page';
-  const owner = page.startsWith('cogs/') ? 'cogs' : ['extras', 'step-details'].includes(page) ? '' : null;
+  const owner = /^cogs\/[123]$/.test(page) ? 'cogs' : ['extras', 'step-details'].includes(page) ? '' : null;
   return owner === tab ? 'true' : undefined;
 }
 

@@ -10,7 +10,7 @@ const mainQuestPages = ['/codes', '/final-step', '/step-details'];
 
 /** 'page' when the tab is the open page, 'true' when the open page belongs to it, undefined otherwise. */
 export function mobTabCurrent(tabPath, pathname) {
-  const page = pathname.replace(/\/+$/, '').slice(mobBase.length);
+  const page = pathname.toLowerCase().replace(/\/+$/, '').slice(mobBase.length); // the pages load in any letter case
   if (page === tabPath) return 'page';
   return tabPath === '' && mainQuestPages.includes(page) ? 'true' : undefined;
 }

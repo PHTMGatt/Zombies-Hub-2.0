@@ -42,3 +42,16 @@ test('Zetsubou No Shima: cog pages light Cogs; Extras and Step details keep Over
   for (const page of ['/cogs/1', '/cogs/2', '/cogs/3']) assert.deepEqual(await lit(nav, base + page), ['Cogs=true'], page);
   for (const page of ['/extras', '/step-details']) assert.deepEqual(await lit(nav, base + page), ['Overview=true'], page);
 });
+
+test('an address typed in capitals lights the same tab (the pages load there too)', async () => {
+  assert.deepEqual(await lit('/maps/mob-of-the-dead/src/components/Nav.jsx', '/maps/mob-of-the-dead/PLANE'), ['Icarus plane=page']);
+  assert.deepEqual(await lit('/maps/mob-of-the-dead/src/components/Nav.jsx', '/MAPS/Mob-Of-The-Dead/Codes'), ['Main guide=true']);
+  assert.deepEqual(await lit('/maps/shadows-of-evil/src/components/Tabs.jsx', '/maps/shadows-of-evil/SPEED-RUN'), ['Speed Run=page']);
+  assert.deepEqual(await lit('/maps/shadows-of-evil/src/components/Tabs.jsx', '/maps/shadows-of-evil/Step-Details'), ['Main guide=true']);
+  assert.deepEqual(await lit('/maps/zetsubou-no-shima/src/components/Nav.jsx', '/maps/zetsubou-no-shima/SKULL'), ['Skull of Nan Sapwe=page']);
+  assert.deepEqual(await lit('/maps/zetsubou-no-shima/src/components/Nav.jsx', '/maps/zetsubou-no-shima/COGS/2'), ['Cogs=true']);
+});
+
+test('Zetsubou: a cog page that does not exist lights nothing', async () => {
+  assert.deepEqual(await lit('/maps/zetsubou-no-shima/src/components/Nav.jsx', '/maps/zetsubou-no-shima/cogs/4'), []);
+});
