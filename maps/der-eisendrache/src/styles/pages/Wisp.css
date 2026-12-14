@@ -12,6 +12,7 @@
   display: grid;
   grid-template-columns: minmax(0, .83fr) minmax(0, 1.2fr);
   grid-template-areas: 'cue atlas' 'sequence atlas';
+  grid-template-rows: auto 1fr; /* the tall picture column must not stretch the first row and open a hole under the intro */
   gap: 1.25rem clamp(20px, 3vw, 42px);
   align-items: start;
 }
