@@ -225,6 +225,11 @@
   font-family: var(--de-display);
   font-weight: 500;
 }
+/* Step titles use the guide's serif like every other Der heading (they fell back to the heavy sans). */
+.de-step-details .step-details__step h3 {
+  font-family: var(--de-display);
+  font-weight: 500;
+}
 /* Each credit stays whole: on a phone the line used to break between "Gameplay via" and its link. */
 .de-footer__credits {
   flex-basis: 100%;
