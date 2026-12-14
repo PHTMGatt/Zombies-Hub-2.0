@@ -3,30 +3,22 @@ import { FiChevronDown } from 'react-icons/fi';
 import { PROGRESS_RESET_EVENT } from '../../../../shared/achievements/achievements';
 import { read, write } from '../../../../shared/storage';
 import { symbols } from '../data/symbols';
+import RiftWall from './RiftWall';
+import SymbolMark from './SymbolMark';
 
 // Same record as the old typed note, so "Reset map" still clears it. Anything that is not a symbol is ignored.
 const KEY = 'zh-soe-train-symbols';
 const SLOTS = ['Canals', 'Footlight', 'Waterfront'];
 const EMPTY = ['', '', ''];
-const symbolOf = id => symbols.find(symbol => symbol.id === id);
+export const symbolOf = id => symbols.find(symbol => symbol.id === id);
 
-function load() {
+export function savedSymbols() {
   const saved = read(KEY, EMPTY);
   return SLOTS.map((_, index) => Array.isArray(saved) && symbolOf(saved[index]) ? saved[index] : '');
 }
 
-export function SymbolMark({ symbol }) {
-  return (
-    <svg className="soe-symbol" viewBox={'0 0 60 ' + symbol.height} aria-hidden="true">
-      {symbol.cross
-        ? [0, 90, 180, 270].map(turn => <path key={turn} d={symbol.cross} transform={`rotate(${turn} 30 30)`} />)
-        : <path d={symbol.path} />}
-    </svg>
-  );
-}
-
 export default function SymbolPicker() {
-  const [picked, setPicked] = useState(load);
+  const [picked, setPicked] = useState(savedSymbols);
   const [open, setOpen] = useState(null);
   const slots = useRef([]);
   const count = picked.filter(Boolean).length;
@@ -79,19 +71,10 @@ export default function SymbolPicker() {
             );
           })}
         </div>
-        <p role="status">{count === 3 ? 'Shock the three lit symbols in the Rift, as the Beast.' : 'Tap a district and pick the symbol you saw.'}</p>
+        <p role="status">{count === 3 ? 'Turn Beast in the Rift and shock the three lit symbols. The wall opens.' : 'Tap a district and pick the symbol you saw.'}</p>
         {count > 0 && <button type="button" className="soe-symbols__clear" onClick={() => { save(EMPTY); close(0); }}>New game, clear them</button>}
       </div>
-      <figure className="soe-wall">
-        <div className="soe-wall__arch">
-          {symbols.map(symbol => (
-            <span key={symbol.id} data-lit={picked.includes(symbol.id) || undefined} style={{ left: symbol.x + '%', top: symbol.y + '%' }}>
-              <SymbolMark symbol={symbol} />
-            </span>
-          ))}
-        </div>
-        <figcaption>The Rift wall, by the Mystery Box</figcaption>
-      </figure>
+      <RiftWall picked={picked} />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { FiPlay } from 'react-icons/fi';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
+import SkipPlayer, { playHere } from '../components/SkipPlayer';
 import SymbolPicker from '../components/SymbolPicker';
 import { speedSources } from '../data/speedRun';
 import references from '../data/stepDetails';
@@ -12,6 +13,8 @@ const upgrade = references.find(step => step.id === 'upgrade').refs.find(ref => 
 export default function SwordPage() {
   useHashFocus();
   const [train, setTrain] = useState(false);
+  const [clip, setClip] = useState(null);
+  const show = ride => { setTrain(ride); setClip(null); };
   return (
     <div className="soe-shell soe-sword-page">
       <section id="symbols" aria-labelledby="soe-symbols-title">
@@ -22,20 +25,22 @@ export default function SwordPage() {
         <div className="soe-find-head">
           <h2 id="soe-find-title">Find them</h2>
           <div className="soe-switch" role="group" aria-label="How to read the symbols">
-            <button type="button" aria-pressed={!train} onClick={() => setTrain(false)}>Skip the train</button>
-            <button type="button" aria-pressed={train} onClick={() => setTrain(true)}>Ride the train</button>
+            <button type="button" aria-pressed={!train} onClick={() => show(false)}>Skip the train</button>
+            <button type="button" aria-pressed={train} onClick={() => show(true)}>Ride the train</button>
           </div>
         </div>
         <ul className="soe-find">
-          {(train ? rides : skips).map(({ name, how, clip }) => (
+          {(train ? rides : skips).map(({ name, how, clip: skip }) => (
             <li key={name}>
               <h3>{name}</h3>
               <p>{how}</p>
-              {clip && <a className="soe-clip" href={clip.href} target="_blank" rel="noreferrer" aria-label={'Watch the ' + name + ' skip at ' + clip.time}>
-                <FiPlay aria-hidden="true" /> Watch at {clip.time}</a>}
+              {skip && <a className="soe-clip" href={skip.href} target="_blank" rel="noreferrer" onClick={playHere(skip, setClip)}
+                data-playing={skip === clip || undefined} aria-label={'Watch the ' + name + ' skip at ' + skip.time}>
+                <FiPlay aria-hidden="true" /> Watch at {skip.time}</a>}
             </li>
           ))}
         </ul>
+        <SkipPlayer clip={clip} onClose={() => setClip(null)} />
         <p className="soe-find-note">{train
           ? 'One ride shows two symbols. Solo, pause to note them.'
           : <>Hard to tell apart? <a href={speedSources.canals} target="_blank" rel="noreferrer">See the Canals window photos</a></>}</p>

@@ -19,17 +19,18 @@ export const symbols = [
   { id: '9', name: 'Arrow, long fork, arrow', path: arrow(15) + fork(43) + arrow(71), height: 86, x: 90, y: 83 },
 ];
 
-const at = seconds => speedSources.tutorial + '&t=' + seconds + 's';
-const clip = (time) => {
+const videoId = new URL(speedSources.tutorial).searchParams.get('v');
+const clip = (time, label) => {
   const [minutes, seconds] = time.split(':').map(Number);
-  return { time, href: at(minutes * 60 + seconds) };
+  const start = minutes * 60 + seconds;
+  return { time, label, videoId, seconds: start, href: speedSources.tutorial + '&t=' + start + 's' };
 };
 
 // Freckleston's tutorial reads all three without the tram.
 export const skips = [
-  { name: 'Canals', how: 'As the Beast, stop on the Canals ledge and look at the red window. Jump for a clearer view.', clip: clip('2:36') },
-  { name: 'Footlight', how: 'Grapple up, walk along the wire and jump from its middle onto the roof.', clip: clip('4:45') },
-  { name: 'Waterfront', how: 'Knock the belt down, then look from the roof or jump on the stone ledge.', clip: clip('5:52') },
+  { name: 'Canals', how: 'As the Beast, stop on the Canals ledge and look at the red window. Jump for a clearer view.', clip: clip('2:36', 'Canals symbol') },
+  { name: 'Footlight', how: 'Grapple up, walk along the wire and jump from its middle onto the roof.', clip: clip('4:45', 'Footlight symbol') },
+  { name: 'Waterfront', how: 'Knock the belt down, then look from the roof or jump on the stone ledge.', clip: clip('5:52', 'Waterfront symbol') },
 ];
 
 export const rides = [
@@ -66,4 +67,4 @@ export const beastRuns = [
     ['5:52', 'Knock the belt down'],
     ['5:58', 'Read the Waterfront symbol', true],
   ] },
-].map(run => ({ ...run, steps: run.steps.map(([time, text, symbol]) => ({ ...clip(time), text, symbol })) }));
+].map(run => ({ ...run, steps: run.steps.map(([time, text, symbol]) => ({ ...clip(time, text), symbol })) }));

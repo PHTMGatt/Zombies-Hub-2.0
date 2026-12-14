@@ -10,16 +10,17 @@ after(() => server.close());
 const { soeTabCurrent } = await server.ssrLoadModule('/maps/shadows-of-evil/src/data/speedRun.js');
 
 const BASE = '/maps/shadows-of-evil';
-const lit = (page, search = '') => ['main', 'speed'].map((tab) => soeTabCurrent(tab, BASE + page, search));
+const lit = (page, search = '') => ['main', 'sword', 'speed'].map((tab) => soeTabCurrent(tab, BASE + page, search));
 
 test('each Shadows tab is the current page on its own address', () => {
-  assert.deepEqual(lit(''), ['page', undefined]);
-  assert.deepEqual(lit('/'), ['page', undefined]);
-  assert.deepEqual(lit('/speed-run'), [undefined, 'page']);
+  assert.deepEqual(lit(''), ['page', undefined, undefined]);
+  assert.deepEqual(lit('/'), ['page', undefined, undefined]);
+  assert.deepEqual(lit('/sword'), [undefined, 'page', undefined]);
+  assert.deepEqual(lit('/speed-run'), [undefined, undefined, 'page']);
 });
 
 test('Step details keeps a tab lit: Main guide, or Speed Run when the player came from a run', () => {
-  assert.deepEqual(lit('/step-details'), ['true', undefined]);
-  assert.deepEqual(lit('/step-details', '?from=speed-run&split=2'), [undefined, 'true']);
-  assert.deepEqual(lit('/step-details', '?via=speed-run'), [undefined, 'true']);
+  assert.deepEqual(lit('/step-details'), ['true', undefined, undefined]);
+  assert.deepEqual(lit('/step-details', '?from=speed-run&split=2'), [undefined, undefined, 'true']);
+  assert.deepEqual(lit('/step-details', '?via=speed-run'), [undefined, undefined, 'true']);
 });

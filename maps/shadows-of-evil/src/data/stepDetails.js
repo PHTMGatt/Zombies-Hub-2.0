@@ -6,7 +6,7 @@
 import React from 'react';
 import ArchOvumCircles from '../components/ArchOvumCircles';
 import FlagDefense from '../components/FlagDefense';
-import RunNote from '../../../../shared/guide/RunNote';
+import { Link } from 'react-router-dom';
 import soeGuide from './soeGuide';
 
 /*
@@ -17,7 +17,6 @@ import soeGuide from './soeGuide';
  * removed or reordered. Where the two sources disagree, the existing wording stays and the other version is labelled.
  */
 const MAP = 'shadows-of-evil';
-const TRAIN_NOTE_KEY = 'zh-soe-train-symbols';
 const CHARACTER_KEY = 'zh-soe-character';
 
 // Look phases up by title and lines by content; a missing match fails loudly (and in the smoke test).
@@ -41,13 +40,9 @@ const FLAG = 'Complete the Flag Step';
 const SHADOWMAN = 'Defeat the Shadowman';
 const FINALE = 'Four-Player Final Train Sequence';
 
-const trainNote = () => React.createElement(RunNote, {
-  storageKey: TRAIN_NOTE_KEY,
-  mapId: MAP,
-  label: 'Train symbols · this game',
-  hint: 'in the order you see them',
-  slots: ['Symbol 1', 'Symbol 2', 'Symbol 3'],
-});
+// The symbols are picked from pictures on their own tab, never typed.
+const trainNote = () => React.createElement('p', null,
+  React.createElement(Link, { to: '/maps/shadows-of-evil/sword', className: 'soe-to-sword' }, 'Pick your three symbols →'));
 
 // From the Arch-Ovum note: "Nero: Nero’s room. Jackie Vincent: Ruby Rabbit. Floyd: Boxing Gym. Jessica: Black Lace."
 const keeperPicker = () => React.createElement(ArchOvumCircles, {

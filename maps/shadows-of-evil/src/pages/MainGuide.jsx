@@ -6,6 +6,8 @@ import QuestReferenceLink from '../../../../shared/guide/QuestReferenceLink';
 import { stepLinkHref } from '../../../../shared/guide/stepLinks';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
+import { savedSymbols, symbolOf } from '../components/SymbolPicker';
+import SymbolMark from '../components/SymbolMark';
 import soeGuideSteps from '../data/soeGuideSteps';
 import references from '../data/stepDetails';
 import station from '../assets/station-box.webp';
@@ -66,10 +68,29 @@ function FlagPlacements() {
   );
 }
 
+// The sword step shows this game's symbols, so the list answers "which three?" without leaving the page.
+function YourSymbols() {
+  const [picked] = useState(savedSymbols);
+  return (
+    <Link className="soe-step-art soe-step-art--symbols" to="/maps/shadows-of-evil/sword" aria-label="Your three symbols, pick or change them">
+      {['Canals', 'Footlight', 'Waterfront'].map((name, index) => (
+        <span key={name}>{picked[index] ? <SymbolMark symbol={symbolOf(picked[index])} /> : <em aria-hidden="true">?</em>}{name}</span>
+      ))}
+    </Link>
+  );
+}
+
+function RedCircle() {
+  const { photo, photoHeight } = districts.find(({ name }) => name === 'Waterfront');
+  return <div className="soe-step-art"><ZoomImage className="soe-landmark" src={photo} width={960} height={photoHeight} alt="The Arch-Ovum circle in front of the Anvil Boxing Gym" /></div>;
+}
+
+const stepArt = { sword: <YourSymbols />, upgrade: <RedCircle /> };
+
 function Step({ index, children }) {
   const step = soeGuideSteps[index];
   return (
-    <li id={step.id} className={'flat-guide__step soe-step soe-' + step.id}>
+    <li id={step.id} className={'flat-guide__step soe-step soe-' + step.id + (stepArt[step.id] ? ' soe-step--art' : '')}>
       <div className="soe-step-head">
         <span className="flat-guide__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
         <h2 className="flat-guide__title"><span className="flat-guide__sr soe-sr">Step {index + 1}: </span>{step.title}</h2>
@@ -87,6 +108,7 @@ function Step({ index, children }) {
           </QuestReferenceLink>
         ))}
       </div>}
+      {stepArt[step.id]}
     </li>
   );
 }

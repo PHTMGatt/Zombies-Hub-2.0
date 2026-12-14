@@ -99,7 +99,7 @@ export const SEARCH_ENTRIES = [
   // Shadows of Evil
   { map: 'shadows-of-evil', kind: 'page', title: 'Shadows of Evil Speed Run', to: '/maps/shadows-of-evil/speed-run', keywords: ['speedrun', 'speed run', 'solo', 'four player', 'route', 'megas', 'classics'] },
   { map: 'shadows-of-evil', kind: 'guide', title: 'Shadows of Evil — tracked guide', to: '/maps/shadows-of-evil', keywords: ['bo3', 'main easter egg', 'main quest', 'ee', 'walkthrough', 'steps'] },
-  { map: 'shadows-of-evil', kind: 'tool', title: 'Train symbol notepad', stepId: 'sword', to: ref('shadows-of-evil', 'sword'), keywords: ['train symbols', 'symbols', 'train', 'tram symbols'] },
+  { map: 'shadows-of-evil', kind: 'tool', title: 'Symbol picker and sword', to: '/maps/shadows-of-evil/sword', keywords: ['train symbols', 'symbols', 'train', 'tram symbols'] },
   { map: 'shadows-of-evil', kind: 'ref', title: 'Four district rituals', stepId: 'rituals', to: ref('shadows-of-evil', 'rituals'), keywords: ['rituals', 'gateworms', 'beast mode', 'ritual items'] },
   { map: 'shadows-of-evil', kind: 'ref', title: 'Apothicon Sword egg + statues', stepId: 'sword', to: ref('shadows-of-evil', 'sword'), keywords: ['sword', 'apothicon sword', 'egg', 'statues', 'sword egg'] },
   { map: 'shadows-of-evil', kind: 'tool', title: 'Your Keeper + Margwa challenges', stepId: 'upgrade', to: ref('shadows-of-evil', 'upgrade'), keywords: ['keeper', 'arch ovum', 'archovum', 'margwa', 'upgrade sword', 'character', 'nero', 'jackie', 'floyd', 'jessica'] },
