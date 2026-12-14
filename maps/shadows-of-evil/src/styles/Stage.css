@@ -17,6 +17,13 @@
 .soe-places > div { display: grid; grid-template-columns: 8.2rem 1fr; align-items: baseline; }
 .soe-places dt { color: var(--soe-gold); font: normal 1.35rem/1.2 var(--soe-serif); }
 .soe-places dd { margin: 0; color: #f7eadf; font-size: clamp(1.05rem,1.25vw,1.2rem); line-height: 1.4; text-shadow: 0 1px 10px #000; }
+/* Speed Run: who is running, the clip times and the record. */
+.soe-speed-stage .soe-switch { display: inline-flex; margin: 0 0 1.4rem; }
+.soe-speed-stage .soe-switch a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.2rem; border-bottom: 3px solid #6b4c43; background: #120e13e0; color: #eadbd0; text-decoration: none; }
+.soe-speed-stage .soe-switch a[aria-pressed="true"] { border-color: #ffc36b; background: #3d262b; color: #fff; }
+.soe-speed-stage .soe-places > div:has(.soe-places__watch) { grid-template-columns: 8.2rem 1fr auto; gap: 1rem; }
+.soe-watch { display: inline-flex; align-items: center; gap: .3rem; color: var(--soe-gold); font-weight: 600; white-space: nowrap; }
+.soe-record { margin: 1.6rem 0 0; color: #d9cbc3; font-size: 1.1rem; } .soe-record a { margin-left: .5rem; color: var(--soe-gold); font: normal 1.6rem/1 var(--soe-serif); }
 .soe-stage .soe-guide-end { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.8rem; margin-top: .2rem; padding: 0; border: 0; }
 
 /* Symbols & sword: pick a place, see that one. */
@@ -99,6 +106,9 @@
   .soe-stage__side { margin-inline: calc(-1 * var(--edge)); }
   .soe-places > div { grid-template-columns: 6.6rem 1fr; }
   .soe-places dt { font-size: 1.15rem; }
+  .soe-speed-stage .soe-places > div:has(.soe-places__watch) { grid-template-columns: 6.6rem 1fr auto; gap: .6rem; }
+  .soe-speed-stage .soe-switch { margin-bottom: 1rem; }
+  .soe-speed-stage .soe-stage__step { padding-top: 2.4rem; }
   .soe-stage[data-thing] .soe-stage__step { padding-top: 1.6rem; }
   .soe-stage[data-thing] h2 { font-size: 2.3rem; }
   .soe-thing .soe-switch { width: auto; margin-inline: var(--edge); }
