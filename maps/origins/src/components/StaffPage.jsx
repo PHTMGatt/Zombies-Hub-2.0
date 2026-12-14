@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import PlateHeading from './PlateHeading';
 import ZoomImage from '../../../../shared/ui/ZoomImage';
 import useHashLanding from '../../../../shared/guide/useHashLanding';
+import useHashFocus from '../../../../shared/guide/useHashFocus';
 import { staffFieldNotes } from '../data/staffFieldNotes';
 import '../Styles/PageStyles/StaffPage.css';
 
@@ -70,6 +71,8 @@ export default function StaffPage({ staff, tools = null }) {
   const { id, puzzle } = staff;
   const notes = staffFieldNotes[id];
   useHashLanding(['build','map','puzzle','upgrade','switches']);
+  // The Speed Run's "Locked" link lands on #switches: the keyboard has to arrive there with the page.
+  useHashFocus();
   return <article className="staff-sheet origins-width" data-staff={id}>
     <section id="puzzle" className="staff-plate origins-surface">
       <PlateHeading element={id}>{notes.chart}</PlateHeading>

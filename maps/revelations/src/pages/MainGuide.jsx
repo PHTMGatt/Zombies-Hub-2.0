@@ -32,6 +32,19 @@ export default function MainGuide() {
   const sequence = step.id === 'engines' && tombstones;
   const note = refs.find(ref => ref.type === 'custom');
 
+  // Next onto the last step and Previous onto the first remove the link the keyboard was on.
+  // Focus then falls to the page, so hand it to the step that just opened.
+  useEffect(() => {
+    if (!state?.inPlaceSelection || document.activeElement !== document.body) return;
+    const article = document.getElementById(step.id);
+    if (!article) return;
+    if (!article.hasAttribute('tabindex')) {
+      article.setAttribute('tabindex', '-1');
+      article.style.outline = 'none';
+    }
+    article.focus({ preventScroll: true });
+  }, [state, step.id]);
+
   useEffect(() => {
     if (legacyRef) return; // The app converts the old ?ref link to an explicit step fragment.
     if (!hash && state?.revQuestStep !== step.id) {

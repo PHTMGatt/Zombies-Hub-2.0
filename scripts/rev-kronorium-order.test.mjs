@@ -25,9 +25,21 @@ test('the four BO3 inventory positions are distinct from the randomized book ord
 test('earlier numeric and color notes keep their inventory positions; personal nicknames stay readable', () => {
   assert.deepEqual(readSymbolSlots([3, ' 1 ', 'Icy Blue', 'pale cyan']), ['3', '1', '2', '4']);
   assert.deepEqual(readSymbolSlots([' GOLD ', 'moon', '', 'blue']), ['3', 'moon', '', 'blue']);
-  assert.deepEqual(readSymbolSlots(['pink', 'magenta', 'Cyan loops', {}]), ['1', '', '4', '']);
+  assert.deepEqual(readSymbolSlots(['pink', 'magenta', 'Cyan loops', {}]), ['1', 'magenta', '4', '']);
   assert.deepEqual(readSymbolSlots({}), ['', '', '', '']);
   assert.deepEqual(readSymbolSlots(null), ['', '', '', '']);
+});
+
+test('a note saved on the live site with two words for one rune keeps both words on screen', () => {
+  // The live version stored four free-text callouts. "pink" and "purple" both name rune 1 here.
+  assert.deepEqual(readSymbolSlots(['pink', 'purple', 'gold', 'cyan']), ['1', 'purple', '3', '4']);
+  assert.deepEqual(readSymbolSlots(['Purple', 'Pink', '', '']), ['1', 'Pink', '', '']);
+  // A number saved twice has nothing more to say: the second stays empty, as before.
+  assert.deepEqual(readSymbolSlots(['1', '1', '2', 1]), ['1', '', '2', '']);
+  // The repeated word is a note, not a rune: rune 1 is entered once and no open slot is invented.
+  const slots = readSymbolSlots(['pink', 'purple', '', '']);
+  assert.strictEqual(enterRune(slots, '1'), slots);
+  assert.deepEqual(enterRune(slots, '2'), ['1', 'purple', '2', '']);
 });
 
 test('a correction fills the first open position without shifting any other callout', () => {

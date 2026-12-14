@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { read, remove, write } from '../../../../shared/storage';
 import { PROGRESS_RESET_EVENT } from '../../../../shared/achievements/achievements';
+import { pinnedBottom } from '../../../../shared/guide/pinnedBottom';
 
 import { Mark, symbols } from '../data/terminalMarks';
 
@@ -27,11 +28,17 @@ function saveSlots(slots) {
 
 // Keep an already visible control in place. On a short screen, reveal a choice
 // only when the player would otherwise be typing into an off-screen picker.
+// The bars pinned over the page hide a control as surely as the screen edge does.
 function focusControl(node) {
   if (!node) return;
   node.focus({ preventScroll: true });
-  const rect = node.getBoundingClientRect();
-  if (rect.bottom > window.innerHeight || rect.top < 0) node.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  const top = pinnedBottom();
+  let rect = node.getBoundingClientRect();
+  if (rect.bottom > window.innerHeight || rect.top < 0) {
+    node.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    rect = node.getBoundingClientRect();
+  }
+  if (rect.top < top) window.scrollBy({ top: rect.top - top - 8, behavior: 'instant' });
 }
 
 export default function SafeCodeNote({ readOnly = false } = {}) {

@@ -22,7 +22,8 @@ export function readSymbolSlots(saved) {
       key === number || key === name.toLowerCase() || aliases.includes(key));
     // Old free-text notes may be personal nicknames. Keep them in their original slots.
     if (!rune) return typeof value === 'string' ? text : '';
-    if (seen.has(rune.number)) return '';
+    // A second word for a rune already entered (a live-site note with "pink" and "purple") stays as written.
+    if (seen.has(rune.number)) return typeof value === 'string' && key !== rune.number ? text : '';
     seen.add(rune.number);
     return rune.number;
   });

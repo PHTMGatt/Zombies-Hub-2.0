@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { pinnedBottom } from './pinnedBottom.js';
 
 // A mistyped or truncated link (#100%) must never take the guide down.
 export const fragmentId = (hash) => {
@@ -9,12 +10,6 @@ export const fragmentId = (hash) => {
     return '';
   }
 };
-
-// Bottom edge of whatever is pinned over the page: the hub bar, a pinned map header, or any element a
-// map marks with data-pinned (e.g. a map nav row that stays under the hub bar).
-const pinnedBottom = () => Math.max(0, ...[...document.querySelectorAll('.hub-header, .origins-classic-module .site-header, .map-module header, .map-module [data-pinned]')]
-  .filter((element) => ['fixed', 'sticky'].includes(getComputedStyle(element).position))
-  .map((element) => element.getBoundingClientRect().bottom));
 
 function scrollToTarget(target) {
   target.scrollIntoView({ block: 'start', behavior: 'instant' });
