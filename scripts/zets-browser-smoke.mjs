@@ -173,6 +173,20 @@ try {
   assert.deepEqual(await marked(behind), [false, true, true], 'full storage: both marks stay on screen');
   results.push({ route: '/maps/zetsubou-no-shima/cogs', tabs: 2, passed: true });
   await tabs.close();
+
+  // On a phone the tab row is wider than the screen: the lit tab is brought into view on every page,
+  // and pages without a tab of their own keep their owner lit.
+  const phoneTabs = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const tabPage = await phoneTabs.newPage();
+  for (const [path, tab] of [['/cogs/2', 'Cogs'], ['/elevator-battle', 'Boss Fight'], ['/extras', 'Overview'], ['/step-details', 'Overview']]) {
+    await tabPage.goto(`${base}/maps/zetsubou-no-shima${path}`, { waitUntil: 'domcontentloaded' });
+    const lit = tabPage.locator('.zets-nav a[aria-current]');
+    await lit.waitFor();
+    assert.deepEqual(await lit.allTextContents(), [tab], `${path} lights ${tab}`);
+    const box = await lit.boundingBox();
+    assert(box.x >= 0 && box.x + box.width <= 390, `${path}: the lit tab is on screen (${Math.round(box.x)} to ${Math.round(box.x + box.width)}px of 390)`);
+  }
+  await phoneTabs.close();
 } finally {
   await browser.close();
 }

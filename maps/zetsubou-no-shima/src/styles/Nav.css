@@ -7,7 +7,7 @@
   justify-content: flex-start;
 }
 .map-module.zets-module .zets-nav-wrap > nav.zets-nav a,
-.map-module.zets-module .zets-nav-wrap > nav.zets-nav a[aria-current="page"] {
+.map-module.zets-module .zets-nav-wrap > nav.zets-nav a[aria-current] {
   padding: .22rem 0;
   min-width: 44px;
   min-height: 3.1rem;
@@ -18,7 +18,7 @@
   color: #c3cbbd !important;
   font: 700 1.06rem/1 var(--is-display) !important;
 }
-.map-module.zets-module .zets-nav-wrap > nav.zets-nav a[aria-current="page"] { color: var(--is-accent) !important; box-shadow: inset 0 -3px var(--is-accent); }
+.map-module.zets-module .zets-nav-wrap > nav.zets-nav a[aria-current] { color: var(--is-accent) !important; box-shadow: inset 0 -3px var(--is-accent); }
 .map-module.zets-module .zets-nav-wrap > nav.zets-nav a:hover { color: #fff7ce !important; }
 .zets-module .zets-nav a:focus-visible { outline-offset: -3px; }
 @media(max-width:700px) {

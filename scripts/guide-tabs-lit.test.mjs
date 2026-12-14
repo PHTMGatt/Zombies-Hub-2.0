@@ -33,3 +33,12 @@ test('Shadows of Evil: Step details lights the tab the player came from', async 
   assert.deepEqual(await lit(nav, base + '/step-details'), ['Main guide=true']);
   assert.deepEqual(await lit(nav, base + '/step-details?from=speed-run'), ['Speed Run=true']);
 });
+
+test('Zetsubou No Shima: cog pages light Cogs; Extras and Step details keep Overview lit', async () => {
+  const nav = '/maps/zetsubou-no-shima/src/components/Nav.jsx', base = '/maps/zetsubou-no-shima';
+  assert.deepEqual(await lit(nav, base), ['Overview=page']);
+  assert.deepEqual(await lit(nav, base + '/skull'), ['Skull of Nan Sapwe=page']);
+  assert.deepEqual(await lit(nav, base + '/cogs'), ['Cogs=page']);
+  for (const page of ['/cogs/1', '/cogs/2', '/cogs/3']) assert.deepEqual(await lit(nav, base + page), ['Cogs=true'], page);
+  for (const page of ['/extras', '/step-details']) assert.deepEqual(await lit(nav, base + page), ['Overview=true'], page);
+});
