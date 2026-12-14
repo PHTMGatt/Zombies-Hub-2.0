@@ -28,13 +28,13 @@ const soeGuideSteps = [
     id: 'upgrade',
     title: 'Upgrade the sword',
     goal: 'Get your Arch-Ovum from your Keeper. Each player can finish one red-circle challenge per round and needs all four.',
-    links: [{ to: BASE, section: 'circles', label: 'The four red circles' }],
+    links: [],
   },
   {
     id: 'flag',
     title: 'The flag',
     goal: 'Use Nero’s book. Defend the Rift flag at two lightning spots until each chimes. Deliver it to the district altar. Do one district per round.',
-    links: [{ to: BASE, section: 'flag-spots', label: 'Where to take the flag' }],
+    links: [],
   },
   {
     id: 'shadowman',

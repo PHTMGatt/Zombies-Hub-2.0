@@ -5,7 +5,7 @@
 .soe-stage__scenes img[data-at="past"] { opacity: 0; translate: -9% 0; }
 .soe-stage__scenes img[data-at="ahead"] { opacity: 0; translate: 9% 0; }
 .soe-stage::before { content: ''; position: absolute; inset: 0 0 calc(var(--line) - 22px); z-index: -1; background: linear-gradient(90deg, #09080ce8, #09080cc4 30%, #09080c57 52%, transparent 70%), linear-gradient(transparent 66%, #09080c); }
-.soe-stage:is([data-step="rituals"],[data-step="sword"])::before { background: linear-gradient(90deg, #09080ceb, #09080cc9 34%, #09080c8c 60%, #09080c66), linear-gradient(transparent 66%, #09080c); }
+.soe-stage:is([data-step="rituals"],[data-step="sword"],[data-step="upgrade"])::before { background: linear-gradient(90deg, #09080ceb, #09080cc9 34%, #09080c8c 60%, #09080c66), linear-gradient(transparent 66%, #09080c); }
 
 .soe-stage__step { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.08fr); align-items: center; gap: 2rem clamp(2rem,5vw,5rem); padding: clamp(1.4rem,4vh,3.2rem) var(--edge) 1rem; animation: soe-arrive .55s .08s both; scroll-margin-top: 20rem; }
 @keyframes soe-arrive { from { opacity: 0; translate: 2.2rem 0; } }
@@ -69,23 +69,11 @@
 .soe-stage .soe-choose__say { margin: 0; padding: 1.3rem 1.5rem 1.5rem; color: #f7eadf; font-size: clamp(1.15rem,1.4vw,1.4rem); line-height: 1.5; }
 .soe-choose__say :is(h3, p) { margin: 0; } .soe-choose__say h3 { margin-bottom: .4rem; color: #fff0d9; font: normal 1.8rem/1.15 var(--soe-serif); }
 .soe-choose__say a { color: var(--soe-gold); }
-.soe-choose__steps { margin: 0; padding: .6rem 1.5rem; list-style: none; counter-reset: n; }
-.soe-choose__steps li { display: grid; grid-template-columns: 2.6rem 1fr; align-items: baseline; padding: 1.1rem 0; color: #f7eadf; font-size: clamp(1.2rem,1.5vw,1.5rem); line-height: 1.4; counter-increment: n; }
-.soe-choose__steps li + li { border-top: 1px solid #3b3037; }
-.soe-choose__steps li::before { content: counter(n); color: #ffc36b; font: normal 1.9rem/1 var(--soe-serif); }
 .soe-rows { margin: 0; padding: .5rem 1.7rem; background: #120e13eb; }
 .soe-rows > div { padding: 1.1rem 0; } .soe-rows > div + div { border-top: 1px solid #3b3037; }
 .soe-rows dt { color: #ffd08a; font: normal 1.6rem/1.2 var(--soe-serif); }
 .soe-rows dd { margin: .25rem 0 0; color: #f7eadf; font-size: clamp(1.1rem,1.3vw,1.3rem); line-height: 1.45; }
 .soe-thing .soe-switch { margin-bottom: 1rem; } .soe-thing .soe-switch button { min-height: 50px; padding-inline: 1.5rem; }
-
-/* Red circles: who you are, then four photos to tick. */
-.soe-circles .soe-stage__side .gref__label { display: block; margin: 0 0 .5rem; color: #f7eadf; font: inherit; font-size: 1.1rem; letter-spacing: 0; text-transform: none; }
-.soe-stage .soe-circles .soe-circle-record { margin-top: 1.2rem; }
-.soe-circles .soe-circle-record :is(legend, legend + p) { display: none; }
-.soe-circles .soe-circle-record__locations { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem 1.2rem; margin: 0; }
-.soe-circles .soe-circle-record__locations .zoom-image__open img { aspect-ratio: 2.1; }
-.soe-circles .soe-circle-record strong { font-size: 1.15rem; } .soe-circles .soe-circle-record small { font-size: 1rem; }
 
 /* The sword tab: the same pages, picked from a row. */
 .soe-stage__main { display: grid; grid-template-rows: auto 1fr; min-width: 0; }
@@ -125,8 +113,7 @@
   .soe-stage__side { margin-inline: calc(-1 * var(--edge)); }
   .soe-stage[data-thing] .soe-stage__step { padding-top: 1.6rem; }
   .soe-stage[data-thing] h2 { font-size: 2.3rem; }
-  .soe-thing .soe-switch { width: auto; margin-inline: var(--edge); } .soe-circles .soe-stage__side { margin-inline: 0; }
-  .soe-circles .soe-circle-record__locations { gap: .9rem .7rem; }
+  .soe-thing .soe-switch { width: auto; margin-inline: var(--edge); }
   .soe-stage__go .soe-stage__back { flex: 1; justify-content: center; }
   .soe-parts { margin: 0; } .soe-parts a { flex-direction: column; gap: .15rem; min-height: 62px; padding: .3rem; font-size: .95rem; line-height: 1.15; }
   .soe-stage .soe-district-picker button { font-size: 1.05rem; }

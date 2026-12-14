@@ -3,7 +3,6 @@ import { FiPlay } from 'react-icons/fi';
 import ZoomImage from '../../../../shared/ui/ZoomImage';
 import { districts } from '../data/districts';
 import { speedSources } from '../data/speedRun';
-import references from '../data/stepDetails';
 import { rides, skips, statues } from '../data/symbols';
 import station from '../assets/station-box.webp';
 import city from '../assets/morg-city.webp';
@@ -59,13 +58,6 @@ function FindSymbols() {
 
 const Rows = ({ items }) => <dl className="soe-rows">{items.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>;
 
-const order = ['Canals', 'Waterfront', 'Footlight', 'Junction'].map(name => districts.find(district => district.name === name));
-const FlagSpots = () => (
-  <Choose label="Choose a district" items={order}>{({ flagSpots, room }) => (
-    <ol className="soe-choose__steps">{flagSpots.map(spot => <li key={spot}>{spot}</li>)}<li>Altar: {room}</li></ol>
-  )}</Choose>
-);
-
 const posts = [
   { name: 'Canals', who: 'You call the tram', how: 'Call it as a human and step off. Then turn Beast and shock the station box.', box: true },
   { name: 'Waterfront', who: 'You keep the rail blue', how: 'As the Beast, shock the station box while the tram moves.', box: true },
@@ -79,14 +71,18 @@ const Posts = () => (
   )}</Choose>
 );
 
-const circles = references.find(step => step.id === 'upgrade').refs.find(ref => ref.key === 'keeper');
+// Where the four red circles are. Sits on step 4 itself: a page of its own was one trip too many (Bryen, 2026-12-14).
+export const Circles = () => (
+  <Choose label="Choose a red circle" items={districts}>{({ name, photo, photoHeight, circle }) => (
+    <><ZoomImage className="soe-landmark" src={photo} width={960} height={photoHeight} alt={'The red circle in ' + name} /><p className="soe-choose__say">{circle}</p></>
+  )}</Choose>
+);
 
 export const pages = {
   'find-symbols': { step: 'rituals', title: 'Find your three symbols', say: 'One each in Canals, Footlight and Waterfront, in a red-lit window. You need all three for the sword.', Panel: FindSymbols },
   'pick-symbols': { step: 'sword', title: 'Your three symbols', Panel: SymbolPicker, whole: true },
   egg: { step: 'sword', title: 'Charge the egg', say: 'Take the egg from the open wall. Get 12 kills beside each statue, in any order, then trade it for your sword in the Rift.', Panel: () => <Rows items={statues} /> },
-  circles: { step: 'upgrade', title: 'The four red circles', say: 'One circle a round. Put the egg in, kill its Margwas, tick it off.', Panel: circles.render, className: 'soe-circles' },
-  'flag-spots': { step: 'flag', title: 'Where to take the flag', say: 'Two spots, then the altar. About 30 seconds at each spot. If the flag breaks, pick it up again in the Rift by Widow’s Wine.', Panel: FlagSpots },
+  circles: { step: 'upgrade', title: 'The four red circles', say: 'One circle a round, all four. Put the egg in and kill its Margwas, then go back to your Keeper.', Panel: Circles },
   fight: { step: 'shadowman', title: 'Fight tips', Panel: () => <Rows items={[
     ['Best weapons', 'Death Machine, or an upgraded Dingo or Ray Gun'],
     ['Using the table', 'Put the Death Machine away first'],
@@ -103,11 +99,11 @@ export const pages = {
 };
 
 export function ThingPage({ id, eyebrow }) {
-  const { title, say, Panel, whole, className = '' } = pages[id];
+  const { title, say, Panel, whole } = pages[id];
   const text = <>{eyebrow}<h2>{title}</h2>{say && <p className="soe-step-goal">{say}</p>}</>;
   if (whole) return <section key={id} id={id} className="soe-stage__step soe-thing" data-whole aria-label={title}><Panel>{text}</Panel></section>;
   return (
-    <section key={id} id={id} className={'soe-stage__step soe-thing ' + className} aria-label={title}>
+    <section key={id} id={id} className="soe-stage__step soe-thing" aria-label={title}>
       <div className="soe-stage__text">{text}</div>
       <div className="soe-stage__side"><Panel /></div>
     </section>

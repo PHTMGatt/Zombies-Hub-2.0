@@ -5,7 +5,7 @@ import ZoomImage from '../../../../shared/ui/ZoomImage';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
 import SymbolPicker from '../components/SymbolPicker';
-import { pages, ThingPage } from '../components/ThingPages';
+import { Circles, pages, ThingPage } from '../components/ThingPages';
 import TramLine, { SHORT } from '../components/TramLine';
 import steps from '../data/soeGuideSteps';
 import references from '../data/stepDetails';
@@ -23,7 +23,8 @@ const paintings = import.meta.glob('../assets/stage/*.webp', { eager: true, impo
 const scenes = steps.map(({ id }) => id === 'rituals' ? city : paintings[`../assets/stage/${id}.webp`] ?? street);
 // Older links point at a tool inside a step.
 const inside = { districts: 0, 'flag-defense': 4 };
-const moved = { 'district-flags': 'flag-spots' };
+const moved = { 'district-flags': 'flag', 'flag-spots': 'flag', circles: 'upgrade' };
+const sides = { rituals: RitualItems, upgrade: Circles };
 
 function RitualItems() {
   const [selected, setSelected] = useState(() => {
@@ -87,6 +88,7 @@ export default function MainGuide() {
   const thing = Object.hasOwn(pages, id) ? pages[id] : null;
   const index = Math.max(0, inside[id] ?? steps.findIndex(step => step.id === (thing?.step ?? id)));
   const step = steps[index];
+  const Side = sides[step.id];
   // A step changes in place: the address follows, the page does not jump.
   const stop = i => ({ to: { search, hash: '#' + steps[i].id }, replace: true, state: { inPlaceSelection: true } });
   // Keep every scene already shown, so going back is instant, and have the next one ready.
@@ -127,7 +129,7 @@ export default function MainGuide() {
           </SymbolPicker>
           : <><div className="soe-stage__text"><StepText index={index} />
             {step.id === 'finale' && <div className="soe-guide-end"><CompleteEasterEgg mapId="shadows-of-evil" /><Link to="/side-easter-eggs/soe">Side Easter Egg video <FiArrowRight aria-hidden="true" /></Link></div>}
-          </div>{step.id === 'rituals' && <div className="soe-stage__side"><RitualItems /></div>}</>}
+          </div>{Side && <div className="soe-stage__side"><Side /></div>}</>}
       </section>}
       <div className="soe-stage__go">
         {thing && <Link className="soe-stage__back" {...stop(index)}><FiArrowLeft aria-hidden="true" /> <span>Back to step {index + 1}: {SHORT[step.id]}</span></Link>}
