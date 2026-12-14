@@ -1,52 +1,25 @@
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { FiArrowRight } from 'react-icons/fi';
 import ZoomImage from '../../../../shared/ui/ZoomImage';
 import QuestReferenceLink from '../../../../shared/guide/QuestReferenceLink';
 import { stepLinkHref } from '../../../../shared/guide/stepLinks';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
-import { fragmentId, useRepeatHashLanding } from '../../../../shared/guide/useHashLanding';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
 import soeGuideSteps from '../data/soeGuideSteps';
-import { actFor, acts } from '../data/acts';
 import references from '../data/stepDetails';
 import station from '../assets/station-box.webp';
 import { districts } from '../data/districts';
 import '../styles/MainGuideFlat.css';
+import '../styles/Sword.css';
 
 // Tools that stay open inside their step, so the step's reference does not repeat them.
-const stepTools = { sword: 'train-note', upgrade: 'keeper', flag: 'flag-defense' };
+const stepTools = { flag: 'flag-defense' };
 const stepReferences = references.map(step => ({ ...step, refs: step.refs?.filter(ref => !ref.key || ref.key !== stepTools[step.id]) }));
 const stepTool = id => references.find(step => step.id === id).refs.find(ref => ref.key === stepTools[id]).render();
+// The sword has its own tab; its two steps here only point to it.
+const swordParts = { sword: { hash: '', label: 'Pick your symbols and get the sword' }, upgrade: { hash: '#upgrade', label: 'Red circles and your Keeper' } };
 const stationPhoto = { src: station, alt: 'The station electrical box for the final tram sequence' };
-
-// The playbill is the guide's switch: the act in the address (#sword, #flag...) is the one on stage.
-function useAct() {
-  const { hash } = useLocation();
-  const wanted = actFor(fragmentId(hash));
-  const [act, setAct] = useState(wanted ?? 0);
-  // A link to something outside the quest leaves the current act on stage.
-  if (wanted !== null && wanted !== act) setAct(wanted);
-  return wanted ?? act;
-}
-
-function Playbill({ act, repeatJump }) {
-  return (
-    <aside className="soe-playbill">
-      <div className="soe-playbill__bill">
-        <h2>Apocalypse Averted</h2>
-        <p>Main Easter Egg. Four players for the tram finale and Summoning Key icon.</p>
-      </div>
-      <nav className="soe-acts" aria-label="Quest acts" data-pinned>
-        {acts.map(({ number, title, shortTitle, steps: [first] }, index) => (
-          <Link to={'#' + first} key={first} aria-current={index === act ? 'step' : undefined} onClick={event => repeatJump(first, event)}>
-            <i aria-hidden="true">{number}</i><span className="soe-act-title">{title}</span><span className="soe-act-short">{shortTitle}</span>
-          </Link>
-        ))}
-      </nav>
-    </aside>
-  );
-}
 
 function RitualItems() {
   const [selected, setSelected] = useState(() => {
@@ -93,17 +66,18 @@ function FlagPlacements() {
   );
 }
 
-function Step({ index, act, children }) {
+function Step({ index, children }) {
   const step = soeGuideSteps[index];
   return (
-    <li id={step.id} className={'flat-guide__step soe-step soe-' + step.id} hidden={!acts[act].steps.includes(step.id)}>
+    <li id={step.id} className={'flat-guide__step soe-step soe-' + step.id}>
       <div className="soe-step-head">
         <span className="flat-guide__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
         <h2 className="flat-guide__title"><span className="flat-guide__sr soe-sr">Step {index + 1}: </span>{step.title}</h2>
       </div>
       <p className="soe-step-goal">{step.goal}</p>
       {children}
-      <div className="soe-step-links">
+      {swordParts[step.id] ? <Link className="soe-to-sword" to={'/maps/shadows-of-evil/sword' + swordParts[step.id].hash}>{swordParts[step.id].label} <FiArrowRight aria-hidden="true" /></Link>
+      : <div className="soe-step-links">
         {step.links.map(link => (
           <QuestReferenceLink key={link.section} reference={stepReferences[index]} map="shadows-of-evil"
             photo={step.id === 'finale' ? stationPhoto : undefined}
@@ -112,7 +86,7 @@ function Step({ index, act, children }) {
             {link.label} <FiArrowRight aria-hidden="true" />
           </QuestReferenceLink>
         ))}
-      </div>
+      </div>}
     </li>
   );
 }
@@ -139,37 +113,25 @@ function TramPosts() {
 
 export default function MainGuide() {
   useHashFocus();
-  const repeatJump = useRepeatHashLanding();
-  const act = useAct();
-  const next = acts[act + 1];
   return (
-    <div className="soe-shell soe-main">
-      <Playbill act={act} repeatJump={repeatJump} />
+    <div className="soe-shell soe-main soe-main--flat">
+      <div className="soe-quest-title"><h2>Apocalypse Averted</h2><p>Solo through step six. The tram finale needs four players.</p></div>
       <div className="soe-main-route flat-guide">
         <ol className="soe-route" aria-label="Shadows of Evil">
-          <Step index={0} act={act}><RitualItems /></Step>
-          <Step index={1} act={act}>
-            <div className="soe-tram-line">
-              <p><span className="soe-sr">Symbols 1 and 2: </span>Waterfront → Footlight</p>
-              <p><span className="soe-sr">Symbol 3: </span>Footlight → Canals</p>
-            </div>
-            {stepTool('sword')}
-            <p className="soe-charge"><strong>12 souls per statue</strong> Rift · Footlight alley · Ruby Rabbit stairs · Waterfront ruined building</p>
-          </Step>
-          <Step index={2} act={act}>
+          <Step index={0}><RitualItems /></Step>
+          <Step index={1} />
+          <Step index={2}>
             <p className="soe-counts"><span><strong>4</strong> Gateworms</span> <span><strong>~30 s</strong> Ritual</span></p>
           </Step>
-          <Step index={3} act={act}>{stepTool('upgrade')}</Step>
-          <Step index={4} act={act}>{stepTool('flag')}<FlagPlacements /></Step>
-          <Step index={5} act={act}><p className="soe-counts"><span>Solo <strong>1 Keeper</strong></span> <span>Co-op <strong>4 Keepers</strong></span></p></Step>
-          <Step index={6} act={act}><TramPosts /></Step>
+          <Step index={3} />
+          <Step index={4}>{stepTool('flag')}<FlagPlacements /></Step>
+          <Step index={5}><p className="soe-counts"><span>Solo <strong>1 Keeper</strong></span> <span>Co-op <strong>4 Keepers</strong></span></p></Step>
+          <Step index={6}><TramPosts /></Step>
         </ol>
-        {next
-          ? <Link className="soe-next-act" to={'#' + next.steps[0]}><span>Next act</span> {next.title} <FiArrowRight aria-hidden="true" /></Link>
-          : <div className="soe-guide-end">
-            <CompleteEasterEgg mapId="shadows-of-evil" />
-            <Link to="/side-easter-eggs/soe">Side Easter Egg video <FiArrowRight aria-hidden="true" /></Link>
-          </div>}
+        <div className="soe-guide-end">
+          <CompleteEasterEgg mapId="shadows-of-evil" />
+          <Link to="/side-easter-eggs/soe">Side Easter Egg video <FiArrowRight aria-hidden="true" /></Link>
+        </div>
       </div>
     </div>
   );

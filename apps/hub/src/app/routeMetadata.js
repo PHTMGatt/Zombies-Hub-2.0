@@ -22,7 +22,7 @@ const labels = {
 };
 // Tab names as the guides' own navigation calls them (so a title matches what the page says), keyed by the path after the map.
 const tabNames = {
-  'step-details': 'Step Details', og: 'Original Guide', 'speed-run': 'Speed Run', 'speed-run/prep': 'Speed Run Prep', 'speed-run/lightning': 'Speed Run Lightning',
+  'step-details': 'Step Details', og: 'Original Guide', 'speed-run': 'Speed Run', sword: 'Symbols & Sword', 'speed-run/prep': 'Speed Run Prep', 'speed-run/lightning': 'Speed Run Lightning',
   'retriever-skulls': 'Retriever + Skulls', 'final-step': 'Final Fight', parts: 'Gear', boss: 'Boss Fight', 'elevator-battle': 'Boss Fight',
   bows: 'Bows', 'bows/base': 'Base Bow', 'bows/electric': 'Storm Bow', 'bows/fire': 'Fire Bow', 'bows/wolf': 'Wolf Bow', 'bows/void': 'Void Bow',
   valves: 'Valve Solver',

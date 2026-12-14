@@ -119,7 +119,7 @@ export const speedSources = {
  */
 export function soeTabCurrent(tab, pathname, search = '') {
   const page = pathname.toLowerCase().replace(/\/+$/, '').slice('/maps/shadows-of-evil'.length); // the pages load in any letter case
-  if (page === (tab === 'speed' ? '/speed-run' : '')) return 'page';
+  if (page === { main: '', sword: '/sword', speed: '/speed-run' }[tab]) return 'page';
   if (page !== '/step-details') return undefined;
   return (returnToRun(search) ? 'speed' : 'main') === tab ? 'true' : undefined;
 }
