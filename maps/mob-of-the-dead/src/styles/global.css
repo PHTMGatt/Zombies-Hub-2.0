@@ -54,7 +54,10 @@
   background: #281819;
 }
 .mob-module .guide-back-to-step + :is(.mob-section-page, .mob-step-details) { margin-top: .65rem; }
+/* Same sheet width as Plane, Retriever and Codes. The sheet pads the text itself, so the shared inner padding is dropped. */
+.mob-module .mob-step-details .step-details { padding-inline: 0; }
 .mob-module .mob-step-details {
+  width: min(100%, 64rem);
   margin: 1.2rem auto 2rem;
   padding: 1.4rem 1rem;
   background: var(--mob-sheet);
