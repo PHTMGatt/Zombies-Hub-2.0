@@ -90,7 +90,7 @@ try {
     await page.route(/youtube-nocookie\.com/, request => request.fulfill({ contentType: 'text/html', body: '<p>video</p>' }));
     assert.equal(await page.locator('.soe-player').count(), 0);
     await page.getByRole('link', { name: 'Footlight symbol, watch at 1:16' }).click();
-    assert.match(await page.locator('.soe-player iframe').getAttribute('src'), /_KblXMlhddU\?start=285&/);
+    assert.match(await page.locator('.soe-player iframe').getAttribute('src'), /zvFchLlilS4\?start=76&/);
     await page.getByRole('button', { name: 'Ride the train' }).click();
     assert.equal(await page.locator('.soe-player').count(), 0, 'changing the route closes the video');
     await page.getByRole('button', { name: 'New game, clear them' }).click();
