@@ -30,13 +30,17 @@ export default function SwordPage() {
           </div>
         </div>
         <ul className="soe-find">
-          {(train ? rides : skips).map(({ name, how, clip: skip }) => (
+          {(train ? rides : skips).map(({ name, how, clip: quick, slow }) => (
             <li key={name}>
               <h3>{name}</h3>
               <p>{how}</p>
-              {skip && <a className="soe-clip" href={skip.href} target="_blank" rel="noreferrer" onClick={playHere(skip, setClip)}
-                data-playing={skip === clip || undefined} aria-label={'Watch the ' + name + ' skip at ' + skip.time}>
-                <FiPlay aria-hidden="true" /> Watch at {skip.time}</a>}
+              {quick && <div className="soe-clips">
+                {[[quick, 'Watch at '], [slow, 'Slower, ']].map(([skip, word]) => (
+                  <a className="soe-clip" key={skip.time} href={skip.href} target="_blank" rel="noreferrer" onClick={playHere(skip, setClip)}
+                    data-playing={skip === clip || undefined} aria-label={skip.label + ', watch at ' + skip.time}>
+                    <FiPlay aria-hidden="true" /> {word}{skip.time}</a>
+                ))}
+              </div>}
             </li>
           ))}
         </ul>

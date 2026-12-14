@@ -8,29 +8,29 @@ const smallFork = c => `M5 ${c - 12}V${c + 12}L20 ${c}ZM20 ${c}H45`;
 const arm = 'M30 30L19 5L30 12L41 5Z';
 
 export const symbols = [
-  { id: '1', name: 'Cross', cross: arm, height: 60, x: 10, y: 82 },
-  { id: '2', name: 'One arrow', path: arrow(30), height: 60, x: 9, y: 59 },
-  { id: '3', name: 'One fork', path: fork(30), height: 60, x: 13, y: 36 },
-  { id: '4', name: 'Arrow over fork', path: arrow(16) + fork(44), height: 60, x: 28, y: 18 },
+  { id: '1', name: 'Cross', cross: arm, height: 60, x: 10, y: 66 },
+  { id: '2', name: 'One arrow', path: arrow(30), height: 60, x: 10, y: 48 },
+  { id: '3', name: 'One fork', path: fork(30), height: 60, x: 15, y: 30 },
+  { id: '4', name: 'Arrow over fork', path: arrow(16) + fork(44), height: 60, x: 30, y: 16 },
   { id: '5', name: 'Two forks', path: fork(16) + fork(44), height: 60, x: 50, y: 11 },
-  { id: '6', name: 'Fork, arrow, fork', path: fork(15) + arrow(43) + fork(71), height: 86, x: 72, y: 18 },
-  { id: '7', name: 'Two arrows', path: arrow(16) + arrow(44), height: 60, x: 87, y: 36 },
-  { id: '8', name: 'Arrow, short fork, arrow', path: arrow(15) + smallFork(43) + arrow(71), height: 86, x: 91, y: 59 },
-  { id: '9', name: 'Arrow, long fork, arrow', path: arrow(15) + fork(43) + arrow(71), height: 86, x: 90, y: 83 },
+  { id: '6', name: 'Fork, arrow, fork', path: fork(15) + arrow(43) + fork(71), height: 86, x: 70, y: 16 },
+  { id: '7', name: 'Two arrows', path: arrow(16) + arrow(44), height: 60, x: 85, y: 30 },
+  { id: '8', name: 'Arrow, short fork, arrow', path: arrow(15) + smallFork(43) + arrow(71), height: 86, x: 90, y: 48 },
+  { id: '9', name: 'Arrow, long fork, arrow', path: arrow(15) + fork(43) + arrow(71), height: 86, x: 90, y: 66 },
 ];
 
-const videoId = new URL(speedSources.tutorial).searchParams.get('v');
-const clip = (time, label) => {
+const clip = (time, label, videoId = 'zvFchLlilS4') => {
   const [minutes, seconds] = time.split(':').map(Number);
   const start = minutes * 60 + seconds;
-  return { time, label, videoId, seconds: start, href: speedSources.tutorial + '&t=' + start + 's' };
+  return { time, label, videoId, seconds: start, href: 'https://www.youtube.com/watch?v=' + videoId + '&t=' + start + 's' };
 };
+const tutorial = new URL(speedSources.tutorial).searchParams.get('v');
 
-// Freckleston's tutorial reads all three without the tram.
+// Freckleston's two videos read all three without the tram: a short one, and a longer walk-through.
 export const skips = [
-  { name: 'Canals', how: 'As the Beast, stop on the Canals ledge and look at the red window. Jump for a clearer view.', clip: clip('2:36', 'Canals symbol') },
-  { name: 'Footlight', how: 'Grapple up, walk along the wire and jump from its middle onto the roof.', clip: clip('4:45', 'Footlight symbol') },
-  { name: 'Waterfront', how: 'Knock the belt down, then look from the roof or jump on the stone ledge.', clip: clip('5:52', 'Waterfront symbol') },
+  { name: 'Canals', how: 'As the Beast, stop on the Canals ledge and look at the red window. Jump for a clearer view.', clip: clip('1:43', 'Canals symbol'), slow: clip('2:36', 'Canals symbol, slower', tutorial) },
+  { name: 'Footlight', how: 'Grapple up, walk along the wire and jump from its middle onto the roof.', clip: clip('1:16', 'Footlight symbol'), slow: clip('4:29', 'Footlight symbol, slower', tutorial) },
+  { name: 'Waterfront', how: 'Knock the belt down, then look from the roof or jump on the stone ledge.', clip: clip('1:30', 'Waterfront symbol'), slow: clip('5:36', 'Waterfront symbol, slower', tutorial) },
 ];
 
 export const rides = [
@@ -46,25 +46,19 @@ export const statues = [
   ['Canals', 'Behind the Ruby Rabbit front stairs'],
 ];
 
+// One unbroken run in Freckleston's short video: four Beast Modes, about 90 seconds.
 export const beastRuns = [
-  { title: 'Junction into Canals', when: 'Round 1', steps: [
-    ['1:53', 'Shock the power box by the first gate'],
-    ['2:16', 'Smash the truck crate for the Summoning Key'],
-    ['2:19', 'Shock the crane box for the pen'],
-    ['2:25', 'Jump the railing into Canals'],
-    ['2:36', 'Read the Canals symbol', true],
-    ['3:12', 'Smash the badge crate and the Rift door'],
-    ['3:18', 'Shock the box at the far end'],
+  { title: 'Junction and Canals', clip: clip('1:49', 'Junction and Canals'), steps: [
+    ['Shock the power box by the first gate'], ['Smash the truck crate for the Summoning Key'], ['Shock the crane box for the pen'],
+    ['Jump the railing into Canals'], ['Read the Canals symbol', true], ['Smash the badge crate and the Rift door'], ['Shock the box at the far end'],
   ] },
-  { title: 'Footlight', when: 'Round 3', steps: [
-    ['4:36', 'Open the ritual door'],
-    ['4:38', 'Grapple out and take the wire to the roof'],
-    ['5:20', 'Read the Footlight symbol', true],
+  { title: 'Waterfront', clip: clip('2:15', 'Waterfront'), steps: [
+    ['Shock the power box'], ['Smash the Rift door'], ['Grapple up and knock the belt down'], ['Read the Waterfront symbol from the roof', true],
   ] },
-  { title: 'Waterfront', when: 'Round 3', steps: [
-    ['5:41', 'Shock the power box'],
-    ['5:45', 'Smash the Rift door'],
-    ['5:52', 'Knock the belt down'],
-    ['5:58', 'Read the Waterfront symbol', true],
+  { title: 'Footlight', clip: clip('2:34', 'Footlight'), steps: [
+    ['Open the ritual door'], ['Grapple up and take the wire to the roof'], ['Read the Footlight symbol on the way down', true],
   ] },
-].map(run => ({ ...run, steps: run.steps.map(([time, text, symbol]) => ({ ...clip(time, text), symbol })) }));
+  { title: 'The Rift', clip: clip('2:58', 'The Rift'), steps: [
+    ['Shock your three symbols on the wall', true], ['Smash the statue box'], ['Go up the stairs and shock the box at the top'],
+  ] },
+];

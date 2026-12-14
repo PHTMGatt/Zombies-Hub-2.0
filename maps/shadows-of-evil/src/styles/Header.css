@@ -27,9 +27,12 @@
   .soe-city__flash { animation: none; }
 }
 
-/* The page sits in the same street, after the rain. */
-.map-module.shadows-module { background: #130f14; }
+/* The page sits in a side street off the same block, also painted by Astra. The middle stays dark for reading. */
+.map-module.shadows-module { background: #0d0d14; }
 .shadows-module::before {
   content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(90deg, #130f1473, #130f14e6 22%, #130f14e6 78%, #130f1473), linear-gradient(#130f1459, #130f14b3), url('../assets/morg-city.webp') 50% 60% / cover;
+  background: linear-gradient(90deg, transparent, #120e14b8 16%, #120e14b8 84%, transparent), linear-gradient(#0d0d1426, #0d0d1466), url('../assets/morg-street.webp') 50% 50% / cover;
+}
+@media(max-width:740px) {
+  .shadows-module::before { background: linear-gradient(#120e14b8, #120e14d1), url('../assets/morg-street.webp') 4% 50% / cover; }
 }

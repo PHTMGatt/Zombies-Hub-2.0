@@ -89,7 +89,7 @@ try {
     // A skip plays on the page at its own second, and nothing is asked of YouTube before that.
     await page.route(/youtube-nocookie\.com/, request => request.fulfill({ contentType: 'text/html', body: '<p>video</p>' }));
     assert.equal(await page.locator('.soe-player').count(), 0);
-    await page.getByRole('link', { name: 'Watch the Footlight skip at 4:45' }).click();
+    await page.getByRole('link', { name: 'Footlight symbol, watch at 1:16' }).click();
     assert.match(await page.locator('.soe-player iframe').getAttribute('src'), /_KblXMlhddU\?start=285&/);
     await page.getByRole('button', { name: 'Ride the train' }).click();
     assert.equal(await page.locator('.soe-player').count(), 0, 'changing the route closes the video');
