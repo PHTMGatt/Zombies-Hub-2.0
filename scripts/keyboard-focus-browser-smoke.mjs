@@ -2,8 +2,8 @@
  * Keyboard focus after a jump or a step change. Three places where it was lost or hidden:
  * - Origins: the Speed Run "Locked" link scrolls to the switch panel; focus has to arrive there too.
  * - Revelations: Next onto the last step (and Previous onto the first) removes the link that was focused.
- * - Der Eisendrache safe code: after a pick, focus goes back to the slot; on a phone scrolled down to the
- *   symbols, the slot must not stay behind the pinned bars.
+ * - Der Eisendrache safe code: after a pick, focus goes back to the slot, and Home goes to the first symbol;
+ *   on a small phone (320x568) scrolled down to the symbols, neither may stay behind the pinned bars.
  * Every check runs even when an earlier one fails.
  */
 import './smoke-ready.mjs';
@@ -14,6 +14,7 @@ import { VIEWPORTS } from './smoke-viewports.mjs';
 const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
 const phone = VIEWPORTS.find(({ name }) => name === 'phone');
 const desktop = VIEWPORTS.find(({ name }) => name === 'desktop');
+const small = { width: 320, height: 568 }; // the smallest phone the walk covers
 const browser = await chromium.launch();
 const failures = [];
 let passed = 0;
@@ -70,35 +71,59 @@ try {
     await walk('prev');
   });
 
-  await check('Der safe code slot clear of the pinned bars after a pick', phone, async (page) => {
-    await page.goto(base + '/maps/der-eisendrache/wisps#first-lab-visit');
-    const note = page.locator('.de-safe-note').first();
-    await note.locator('.de-safe-slot').first().click();
-    await note.locator('.de-safe-choice').first().waitFor();
+  // Only a small phone can scroll far enough for this: at 390x844 and wider the page ends before the slot
+  // reaches the bars. Measured on the build before the fix (7c0925d4) at 320x568: slot at 20px after a pick,
+  // first symbol at 4px after Home, both behind bars that end at 90px.
+  await check('Der safe code clear of the pinned bars on a small phone', small, async (page) => {
+    const open = async () => {
+      await page.goto(base + '/maps/der-eisendrache/wisps#first-lab-visit');
+      await page.locator('.de-safe-slot').first().click();
+      await page.locator('.de-safe-choice').first().waitFor();
+      await page.waitForTimeout(200);
+    };
     const measure = () => page.evaluate((selector) => {
-      const slot = document.querySelector('.de-safe-slot');
-      const choice = [...document.querySelectorAll('.de-safe-choice')].at(-1).getBoundingClientRect();
-      const pinned = Math.max(0, ...[...document.querySelectorAll(selector)]
+      const top = (element) => Math.round(element.getBoundingClientRect().top);
+      const choices = [...document.querySelectorAll('.de-safe-choice')];
+      const pinned = Math.round(Math.max(0, ...[...document.querySelectorAll(selector)]
         .filter((element) => ['fixed', 'sticky'].includes(getComputedStyle(element).position))
-        .map((element) => element.getBoundingClientRect().bottom));
-      return { slot: Math.round(slot.getBoundingClientRect().top), pinned: Math.round(pinned),
-        choice: { x: choice.x + choice.width / 2, y: choice.y + choice.height / 2 } };
+        .map((element) => element.getBoundingClientRect().bottom)));
+      const seen = choices.map((element) => element.getBoundingClientRect())
+        .filter((box) => box.top > pinned + 4 && box.bottom < innerHeight - 4).at(-1);
+      return { pinned, slot: top(document.querySelector('.de-safe-slot')), first: choices.length ? top(choices[0]) : null,
+        click: seen ? { x: seen.x + seen.width / 2, y: seen.y + seen.height / 2 } : null };
     }, PINNED);
-    // Scroll down to the symbols the way a reader does, until the slot sits under the bars, then pick the last symbol.
-    const start = await measure();
-    await page.mouse.move(phone.width / 2, phone.height / 2);
-    await page.mouse.wheel(0, start.slot - 20);
-    await page.waitForTimeout(400);
+    // Scroll the way a reader does. A wheel turn does not move focus, so the page keeps the position.
+    const wheel = async (distance) => {
+      await page.mouse.move(small.width / 2, small.height / 2);
+      await page.mouse.wheel(0, distance);
+      await page.waitForTimeout(400);
+    };
+
+    // Keyboard: focus on the last symbol, the first one scrolled under the bars, then Home.
+    await open();
+    await page.keyboard.press('End');
+    await wheel((await measure()).first - 4);
+    const beforeHome = await measure();
+    assert(beforeHome.first < beforeHome.pinned, `setup: the first symbol is at ${beforeHome.first}px, not under the bars (${beforeHome.pinned}px)`);
+    await page.keyboard.press('Home');
+    await page.waitForTimeout(150);
+    const afterHome = await measure();
+    assert(await page.evaluate(() => document.activeElement === document.querySelector('.de-safe-choice')), 'Home did not focus the first symbol');
+    assert(afterHome.first >= afterHome.pinned, `after Home the focused symbol starts at ${afterHome.first}px, behind bars that end at ${afterHome.pinned}px`);
+
+    // Pointer: scroll down to the symbols until the slot is under the bars, pick a symbol; focus returns to the slot.
+    await open();
+    await wheel((await measure()).slot - 20);
     const scrolled = await measure();
     assert(scrolled.slot < scrolled.pinned, `setup: the slot is at ${scrolled.slot}px, not under the bars (${scrolled.pinned}px)`);
-    assert(scrolled.choice.y > scrolled.pinned && scrolled.choice.y < phone.height, 'setup: the last symbol is not on screen');
-    await page.mouse.click(scrolled.choice.x, scrolled.choice.y);
+    assert(scrolled.click, 'setup: no symbol is fully on screen to pick');
+    await page.mouse.click(scrolled.click.x, scrolled.click.y);
     await page.waitForFunction(() => !document.querySelector('.de-safe-choice'));
     const focused = await page.evaluate(() => document.activeElement === document.querySelector('.de-safe-slot'));
-    const top = await page.evaluate(() => Math.round(document.querySelector('.de-safe-slot').getBoundingClientRect().top));
-    console.log(`Der safe code at ${phone.width}x${phone.height}: slot at ${scrolled.slot}px before the pick, ${top}px after it, pinned bars end at ${scrolled.pinned}px`);
+    const afterPick = await measure();
+    console.log(`Der safe code at ${small.width}x${small.height}: first symbol ${beforeHome.first}px -> ${afterHome.first}px after Home, slot ${scrolled.slot}px -> ${afterPick.slot}px after a pick, pinned bars end at ${afterPick.pinned}px`);
     assert(focused, 'focus did not go back to the slot');
-    assert(top >= scrolled.pinned, `the focused slot starts at ${top}px, behind bars that end at ${scrolled.pinned}px`);
+    assert(afterPick.slot >= afterPick.pinned, `after a pick the focused slot starts at ${afterPick.slot}px, behind bars that end at ${afterPick.pinned}px`);
   });
 } finally {
   await browser.close();
