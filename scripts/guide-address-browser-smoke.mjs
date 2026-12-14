@@ -50,8 +50,15 @@ async function check(name, run) {
 }
 
 // What the reader gets: the address after any redirect, the tab title, the page and whether it sits in a guide's frame.
+// The app saves each guide it shows. An old staff link passes through two guides, so a slow machine is read only once the
+// saved guide is the one in the address bar. An address that never gets there is read as it is, and the comparison says
+// what is wrong with it.
 async function open(page, address) {
   await page.goto(maps + address, { waitUntil: 'networkidle' });
+  await page.waitForFunction(() => {
+    const saved = JSON.parse(localStorage.getItem('zh-last-guide-location'));
+    return saved?.split(/[?#]/)[0] === location.pathname;
+  }, null, { timeout: 10_000 }).catch(() => {});
   await settled(page);
   return page.evaluate(() => ({
     address: location.pathname + location.search + location.hash,
@@ -67,6 +74,8 @@ async function open(page, address) {
 async function resumeAddress(page) {
   await page.getByRole('navigation').getByRole('link', { name: 'Home', exact: true }).first().click();
   await page.waitForURL(base + '/');
+  // The address changes before Home replaces the guide on screen. Resume is drawn together with this link, or not at all.
+  await page.locator('[data-home-entry="hero-catalog"]').waitFor();
   const link = page.locator('.home-resume');
   return (await link.count()) ? link.getAttribute('href') : null;
 }
