@@ -1,0 +1,35 @@
+// Every page of a guide keeps one tab lit, rendered through the real tab bars.
+import assert from 'node:assert/strict';
+import { after, test } from 'node:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { createServer } from 'vite';
+
+const server = await createServer({
+  configFile: false, envFile: false, appType: 'custom', server: { middlewareMode: true, ws: false },
+  optimizeDeps: { noDiscovery: true, include: [] },
+  ssr: { noExternal: ['react-router-dom', 'react-router'], resolve: { conditions: ['node', 'module-sync', 'module', 'development'] } },
+});
+after(() => server.close());
+const { MemoryRouter } = await server.ssrLoadModule('react-router-dom');
+
+async function lit(component, address) {
+  const { default: Tabs } = await server.ssrLoadModule(component);
+  const html = renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [address] }, createElement(Tabs)));
+  return [...html.matchAll(/<a\b[^>]*aria-current="([^"]+)"[^>]*>([^<]*)</g)].map(([, current, name]) => `${name}=${current}`);
+}
+
+test('Mob of the Dead: the main quest pages keep Main guide lit', async () => {
+  const nav = '/maps/mob-of-the-dead/src/components/Nav.jsx', base = '/maps/mob-of-the-dead';
+  assert.deepEqual(await lit(nav, base), ['Main guide=page']);
+  assert.deepEqual(await lit(nav, base + '/plane'), ['Icarus plane=page']);
+  for (const page of ['/codes', '/final-step', '/step-details']) assert.deepEqual(await lit(nav, base + page), ['Main guide=true'], page);
+});
+
+test('Shadows of Evil: Step details lights the tab the player came from', async () => {
+  const nav = '/maps/shadows-of-evil/src/components/Tabs.jsx', base = '/maps/shadows-of-evil';
+  assert.deepEqual(await lit(nav, base), ['Main guide=page']);
+  assert.deepEqual(await lit(nav, base + '/speed-run'), ['Speed Run=page']);
+  assert.deepEqual(await lit(nav, base + '/step-details'), ['Main guide=true']);
+  assert.deepEqual(await lit(nav, base + '/step-details?from=speed-run'), ['Speed Run=true']);
+});

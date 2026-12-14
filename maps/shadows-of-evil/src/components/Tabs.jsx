@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { returnToRun, soeTabCurrent } from '../data/speedRun';
 import { guideTabLinks } from '../../../../shared/guide/stepLinks';
 import steps from '../data/soeGuideSteps';
@@ -16,8 +16,8 @@ export default function Tabs() {
   return (
     <div className="soe-nav-band">
       <nav className="soe-tabs" aria-label="Shadows of Evil guide navigation">
-        <NavLink to={tabLink(BASE)} end aria-current={soeTabCurrent('main', pathname, search)}>Main guide</NavLink>
-        <NavLink to={speedLink} aria-current={soeTabCurrent('speed', pathname, search)}>Speed Run</NavLink>
+        <Link to={tabLink(BASE)} aria-current={soeTabCurrent('main', pathname, search)}>Main guide</Link>
+        <Link to={speedLink} aria-current={soeTabCurrent('speed', pathname, search)}>Speed Run</Link>
       </nav>
     </div>
   );
