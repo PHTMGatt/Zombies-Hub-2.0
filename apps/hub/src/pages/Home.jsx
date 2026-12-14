@@ -73,7 +73,7 @@ export default function Home() {
           </div>
 
           <div className="home-grid">
-            {[...featuredRoutes, { ...allMapsEntry, context: 'Every release' }].map(({ name, route, image, context }) => (
+            {featuredRoutes.map(({ name, route, image, context }) => (
               <Link
                 key={name}
                 to={route}

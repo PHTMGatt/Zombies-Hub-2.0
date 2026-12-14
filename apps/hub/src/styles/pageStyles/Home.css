@@ -167,14 +167,19 @@
   background-color: #11191c;
 }
 
-.home-card::before {
+.home-card::before, .home-card::after {
   content: '';
   position: absolute;
   inset: 0;
 }
 .home-card::before {
+  z-index: -3;
+  background: var(--card-art) center / cover;
+  filter: blur(12px) brightness(.45);
+}
+.home-card::after {
   z-index: -2;
-  background: var(--card-art) center / cover no-repeat;
+  background: var(--card-art) center top / contain no-repeat;
 }
 
 .home-card-overlay {
