@@ -72,3 +72,5 @@
 .des-line__wisp { position: absolute; z-index: 1; top: 6px; left: calc(var(--edge) + (100% - 2 * var(--edge)) * var(--at)); width: 22px; height: 22px; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle, #f2fbff 0 22%, #8fd8f4 45%, #3aa6d966 70%, transparent 72%); box-shadow: 0 0 18px 6px #6cc8ee66; transition: left .9s cubic-bezier(.35,.05,.2,1); pointer-events: none; }
 @media(max-width:740px) { .des-line__wisp { top: 10px; width: 18px; height: 18px; } }
 @media(prefers-reduced-motion: reduce) { .des-line__wisp { transition: none; } }
+
+.des-stage .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
