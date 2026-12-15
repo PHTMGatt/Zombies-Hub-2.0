@@ -34,13 +34,11 @@ test('Shadows of Evil: Step details lights the tab the player came from', async 
   assert.deepEqual(await lit(nav, base + '/step-details?from=speed-run'), ['Speed Run=true']);
 });
 
-test('Zetsubou No Shima: cog pages light Cogs; Extras and Step details keep Overview lit', async () => {
+test('Zetsubou No Shima: four tabs; the step pages that lost their tab keep Main guide lit', async () => {
   const nav = '/maps/zetsubou-no-shima/src/components/Nav.jsx', base = '/maps/zetsubou-no-shima';
-  assert.deepEqual(await lit(nav, base), ['Overview=page']);
+  assert.deepEqual(await lit(nav, base), ['Main guide=page']);
   assert.deepEqual(await lit(nav, base + '/skull'), ['Skull of Nan Sapwe=page']);
-  assert.deepEqual(await lit(nav, base + '/cogs'), ['Cogs=page']);
-  for (const page of ['/cogs/1', '/cogs/2', '/cogs/3']) assert.deepEqual(await lit(nav, base + page), ['Cogs=true'], page);
-  for (const page of ['/extras', '/step-details']) assert.deepEqual(await lit(nav, base + page), ['Overview=true'], page);
+  for (const page of ['/cogs', '/cogs/1', '/cogs/2', '/cogs/3', '/prerequisites', '/reveal-blueprint', '/extras', '/step-details']) assert.deepEqual(await lit(nav, base + page), ['Main guide=true'], page);
 });
 
 test('an address typed in capitals lights the same tab (the pages load there too)', async () => {
@@ -49,7 +47,7 @@ test('an address typed in capitals lights the same tab (the pages load there too
   assert.deepEqual(await lit('/maps/shadows-of-evil/src/components/Tabs.jsx', '/maps/shadows-of-evil/SPEED-RUN'), ['Speed Run=page']);
   assert.deepEqual(await lit('/maps/shadows-of-evil/src/components/Tabs.jsx', '/maps/shadows-of-evil/Step-Details'), ['Main guide=true']);
   assert.deepEqual(await lit('/maps/zetsubou-no-shima/src/components/Nav.jsx', '/maps/zetsubou-no-shima/SKULL'), ['Skull of Nan Sapwe=page']);
-  assert.deepEqual(await lit('/maps/zetsubou-no-shima/src/components/Nav.jsx', '/maps/zetsubou-no-shima/COGS/2'), ['Cogs=true']);
+  assert.deepEqual(await lit('/maps/zetsubou-no-shima/src/components/Nav.jsx', '/maps/zetsubou-no-shima/COGS/2'), ['Main guide=true']);
 });
 
 test('Zetsubou: a cog page that does not exist lights nothing', async () => {

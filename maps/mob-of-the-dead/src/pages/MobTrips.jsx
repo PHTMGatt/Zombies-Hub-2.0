@@ -1,3 +1,4 @@
+import React from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
 import useHashFocus from '../../../../shared/guide/useHashFocus';

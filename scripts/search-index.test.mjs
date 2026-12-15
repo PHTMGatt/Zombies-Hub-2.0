@@ -119,7 +119,7 @@ test('a mid-run lookup lands on the corresponding tool or room reference in all 
     ['DE open safe', '/maps/der-eisendrache#death-ray-safe'],
     ['DE simon says', '/maps/der-eisendrache#simon-vril'],
     ['DE terminal symbols', '/maps/der-eisendrache#simon-vril'],
-    ['zets plant cycles', '/maps/zetsubou-no-shima#plant-cycles'],
+    ['zets plant cycles', '/maps/zetsubou-no-shima/buildables?from=masamune#plant-cycles'],
     ['zets blue water plant', '/maps/zetsubou-no-shima/cogs/2?from=cog-2#plant-cycles'],
     ['zets rainbow water plant', '/maps/zetsubou-no-shima/buildables?from=masamune#plant-cycles'],
     ['gorod valves', '/maps/gorod-krovi/valves?from=valves#valve-network'],

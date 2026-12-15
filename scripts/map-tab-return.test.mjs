@@ -19,7 +19,6 @@ for (const [map, file, step, tab] of [
   ['mob-of-the-dead', 'Nav.jsx', 'skulls', 'retriever-skulls'],
   ['gorod-krovi', 'Header.jsx', 'valves', 'valves'],
   ['zetsubou-no-shima', 'Nav.jsx', 'kt4', 'buildables'],
-  ['zetsubou-no-shima', 'Nav.jsx', 'elevator-cogs', 'cogs'],
   ['shadows-of-evil', 'Tabs.jsx', 'flag', 'speed-run'],
 ]) {
   test(map + ' rail keeps the return to ' + step + ' across reference tabs', async () => {

@@ -4,7 +4,8 @@ import { stepLinkHref, stepOrigin } from '../../../../shared/guide/stepLinks';
 import zetsGuideSteps from '../data/zetsGuideSteps';
 
 export const BASE = '/maps/zetsubou-no-shima';
-export const fieldTools = new Map([['plant-cycles', 'plant cycles'], ['elevator-cogs', 'elevator cogs']]);
+// The cog tracker and the plant box left the main guide (Bryen 2026-12-14), so nothing returns to them there.
+export const fieldTools = new Map();
 
 export function IslandReferenceLink({ to, fallbackOrigin, ...props }) {
   const { search } = useLocation();

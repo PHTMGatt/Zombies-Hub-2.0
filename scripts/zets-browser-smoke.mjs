@@ -48,7 +48,7 @@ try {
     assert.match(mainText, /every player/i);
     assert.match(mainText, /all three.*Trials/i);
     await assertCssImageLoaded(page, mainRoute, '.zets-module');
-    await assertCssImageLoaded(page, mainRoute, '.zets-header', '::before');
+    await assertCssImageLoaded(page, mainRoute, '.zets-quest-hero', '::before'); // the map picture is the quest hero now (option 4)
     await assertNoHorizontalOverflow(page, mainRoute);
 
     // One sequence: 11 steps, the Trials listed as facts on the first step, nothing to tick.
@@ -65,8 +65,8 @@ try {
       // One tab bar on every map: on phones the Zetsubou tabs are a single scrolling row, always shown (no menu toggle).
       assert.equal(await page.getByRole('button', { name: 'Toggle Zetsubou guide navigation' }).isVisible(), false, 'no menu toggle on phones');
       assert(await page.locator('.zets-nav').isVisible(), 'Zetsubou tabs are visible on phones');
-      await page.locator('.zets-nav').getByRole('link', { name: 'Prerequisites' }).click();
-      await page.waitForURL('**/maps/zetsubou-no-shima/prerequisites');
+      await page.locator('.zets-nav').getByRole('link', { name: 'Buildables' }).click();
+      await page.waitForURL('**/maps/zetsubou-no-shima/buildables');
     }
     results.push({ width, route: mainRoute, passed: true });
 
@@ -178,7 +178,7 @@ try {
   // and pages without a tab of their own keep their owner lit.
   const phoneTabs = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const tabPage = await phoneTabs.newPage();
-  for (const [path, tab] of [['/cogs/2', 'Cogs'], ['/elevator-battle', 'Boss Fight'], ['/extras', 'Overview'], ['/step-details', 'Overview']]) {
+  for (const [path, tab] of [['/cogs/2', 'Main guide'], ['/elevator-battle', 'Boss Fight'], ['/extras', 'Main guide'], ['/step-details', 'Main guide'], ['/prerequisites', 'Main guide']]) {
     await tabPage.goto(`${base}/maps/zetsubou-no-shima${path}`, { waitUntil: 'domcontentloaded' });
     const lit = tabPage.locator('.zets-nav a[aria-current]');
     await lit.waitFor();
