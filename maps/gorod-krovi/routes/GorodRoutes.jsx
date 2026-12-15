@@ -3,7 +3,7 @@ import NotFound from '../../../shared/ui/NotFound';
 import { Route, Routes, useMatch } from 'react-router-dom';
 import Header from '../src/components/Header';
 import Footer from '../src/components/Footer';
-import MainGuide from '../src/pages/MainGuide';
+import LeanGuide from '../src/pages/LeanGuide';
 import TrophyChallenges from '../src/pages/TrophyChallenges';
 import ValveSolver from '../src/pages/ValveSolver';
 import BossFight from '../src/pages/BossFight';
@@ -22,7 +22,7 @@ export default function GorodRoutes() {
       <div className="gorod-content">
         {!onBuildables && back}
         <Routes>
-          <Route index element={<MainGuide />} />
+          <Route index element={<LeanGuide />} />
           <Route path="trophies" element={<TrophyChallenges />} />
           <Route path="valves" element={<ValveSolver />} />
           <Route path="boss" element={<BossFight />} />
