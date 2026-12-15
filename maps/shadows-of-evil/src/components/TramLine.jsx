@@ -15,7 +15,7 @@ export default function TramLine({ steps, index, stop, label = 'Quest steps' }) 
       <ol>
         {steps.map((step, i) => (
           <li key={step.id} data-past={i < index || undefined}>
-            <Link {...stop(i)} aria-current={i === index ? 'step' : undefined} aria-label={'Step ' + (i + 1) + ': ' + step.title}>{step.label ?? SHORT[step.id]}</Link>
+            <Link {...stop(i)} aria-current={i === index ? 'step' : undefined} aria-description={'Step ' + (i + 1) + ': ' + step.title}>{step.label ?? SHORT[step.id]}</Link>
           </li>
         ))}
       </ol>

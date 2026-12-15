@@ -1,7 +1,8 @@
 // Main guide shape (Bryen, 2026-11-16): the main guide is a FLAT, simple list of the Easter Egg steps:
 // number, title, one short explanation, an optional small "details" link to the tab that owns the depth.
 // No expanding cards, chips, staff blocks, images or maps. These checks hold that line:
-// - a flat step is { id, title, goal (≤ GOAL_MAX characters, about two short lines), links (≤ 2) };
+// - a flat step is { id, title, goal (≤ GOAL_MAX characters, about two short lines), links (≤ 2),
+//   list (≤ LIST_MAX always-shown [place, what] rows, `what` ≤ ROW_MAX; Bryen, 2026-12-14) };
 //   anything else a step still carries is listed in fixtures/main-guide-flat.json and may only shrink;
 // - every step link goes to a real tab route of that map, with a well-formed section id;
 // - stepLinkHref / stepOrigin build and read the step ↔ tab round trip safely.
