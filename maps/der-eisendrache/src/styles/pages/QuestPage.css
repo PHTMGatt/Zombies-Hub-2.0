@@ -1,0 +1,21 @@
+.deq { max-width: 1180px; margin: 0 auto; padding: clamp(1rem,3vw,2rem); }
+.deq__quest { background: #0d1218f2; border: 1px solid #dabf8c33; border-radius: 4px; padding: 1.2rem clamp(1rem,2.5vw,1.8rem) 1.6rem; }
+.deq h2 { margin: 0 0 .6rem; color: #efdcb6; font: normal 1.6rem/1.2 var(--de-display, serif); }
+.deq ol { list-style: none; margin: 0; padding: 0; }
+.deq li { display: grid; grid-template-columns: 2.6rem 15rem minmax(0,1fr); gap: .2rem 1rem; align-items: baseline; padding: .85rem 0; border-top: 1px solid #ffffff14; }
+.deq__n { color: #dabf8c; font-weight: 700; font-variant-numeric: tabular-nums; }
+.deq h3 { margin: 0; color: #efdcb6; font: normal 1.15rem/1.3 var(--de-display, serif); }
+.deq li p { margin: 0; color: #e8e2d8; line-height: 1.5; }
+.deq dl { display: grid; grid-template-columns: max-content 1fr; gap: .15rem 1rem; margin: .45rem 0 0; font-size: .95rem; }
+.deq dl div { display: contents; }
+.deq dt { color: #dabf8c; }
+.deq dd { margin: 0; color: #cfc8bc; }
+.deq__bows { display: flex; gap: .4rem 1rem; flex-wrap: wrap; margin-top: .4rem !important; }
+.deq__bows a { color: #9fd0ff; }
+.deq li:target, .deq li:focus-within { background: #dabf8c0f; }
+@media (max-width: 760px) {
+  .deq li { grid-template-columns: 2.2rem minmax(0,1fr); }
+  .deq li > div { grid-column: 2; }
+  .deq dl { grid-template-columns: 1fr; gap: 0; }
+  .deq dd { margin-bottom: .3rem; }
+}

@@ -3,7 +3,7 @@ import NotFound from '../../../shared/ui/NotFound';
 import { Route, Routes } from 'react-router-dom';
 import Header from '../src/components/Header';
 import Footer from '../src/components/Footer';
-import Home from '../src/pages/Home';
+import QuestPage from '../src/pages/QuestPage';
 import Parts from '../src/pages/Parts';
 import Wisp from '../src/pages/Wisp';
 import BossFight from '../src/pages/BossFight';
@@ -27,7 +27,7 @@ export default function DerEisendracheRoutes() {
       <div className="de-page-shell">
         <BackToStep guidePath="/maps/der-eisendrache" steps={deGuideSteps} />
         <Routes>
-          <Route index element={<Home />} />
+          <Route index element={<QuestPage />} />
           <Route path="parts" element={<Parts />} />
           <Route path="wisps" element={<Wisp />} />
           <Route path="boss" element={<BossFight />} />
