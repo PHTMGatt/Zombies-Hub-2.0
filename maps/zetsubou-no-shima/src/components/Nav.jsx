@@ -5,14 +5,16 @@ import { BASE as base, fieldTools } from './IslandField';
 import steps from '../data/zetsGuideSteps';
 import '../styles/Nav.css';
 
-const tabs = [['', 'Overview'], ['prerequisites', 'Prerequisites'], ['skull', 'Skull of Nan Sapwe'], ['reveal-blueprint', 'Reveal Blueprint'], ['cogs', 'Cogs'], ['buildables', 'Buildables'], ['elevator-battle', 'Boss Fight']];
+// Main guide plus a few tabs for the big things (Bryen 2026-12-14). Prerequisites, Reveal Blueprint and Cogs are steps of the
+// main guide: their pages still open from old links and light Main guide.
+const tabs = [['', 'Main guide'], ['skull', 'Skull of Nan Sapwe'], ['buildables', 'Buildables'], ['elevator-battle', 'Boss Fight']];
 
 // 'page' on the tab's own address; 'true' when the open page belongs to the tab. The three cog pages belong to Cogs.
 // Extras and Step details have no tab: they are pages of the overview, so Overview stays lit and no page lacks one.
 function current(tab, pathname) {
   const page = pathname.toLowerCase().replace(/\/+$/, '').slice(base.length + 1); // the pages load in any letter case
   if (page === tab) return 'page';
-  const owner = /^cogs\/[123]$/.test(page) ? 'cogs' : ['extras', 'step-details'].includes(page) ? '' : null;
+  const owner = /^cogs(\/[123])?$/.test(page) || ['extras', 'step-details', 'prerequisites', 'reveal-blueprint'].includes(page) ? '' : null;
   return owner === tab ? 'true' : undefined;
 }
 

@@ -1,0 +1,4 @@
+.island-chapter--finale { position: relative; }
+.island-finale-art { grid-column: 1 / -1; aspect-ratio: 21 / 7; margin-bottom: 1rem; border-radius: 6px; overflow: hidden; border: 1px solid #ffffff1f; background: #071012; }
+.island-finale-art img { width: 100%; height: 100%; object-fit: cover; object-position: 72% 45%; display: block; }
+@media (max-width: 640px) { .island-finale-art { aspect-ratio: 16 / 8; } }
