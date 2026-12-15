@@ -54,7 +54,7 @@ const places: Record<string, string> = {
 const inPlace = { inPlaceSelection: true };
 
 export default function Home() {
-  const { run, toggleStep, bookmarkStep, recordHit, undoHit, retryHunt, selectTint, selectTerminal, changeLayout, resetRun } = useQuestRun();
+  const { run, bookmarkStep, recordHit, undoHit, retryHunt, selectTint, selectTerminal, changeLayout, resetRun } = useQuestRun();
   const { hash, search, state } = useLocation();
   const navigate = useNavigate();
   const navigationType = useNavigationType();
@@ -71,7 +71,6 @@ export default function Home() {
   const reference = link && id === 'base-bow' && baseBowStage ? { ...link, section: 'bow-' + baseBowStage } : link;
   const previous = steps[index - 1];
   const next = steps[index + 1];
-  const done = run.done.includes(id);
   const target = (stepId: string) => ({ pathname: base, search, hash: '#' + stepId });
   useHashFocus(navigationType === 'POP' || state?.questStepPicker !== true);
   const visit = id === 'first-wisps' ? 'first' : id === 'second-wisps' ? 'second' : null;
@@ -144,9 +143,6 @@ export default function Home() {
         </div>
       </div>
       <div className="dq-progress">
-        <label><input type="checkbox" checked={done} onChange={() => toggleStep(id)}
-          aria-label={'Step ' + (index + 1) + ' complete'} />Step complete</label>
-        <span className="dq-count" role="status">{run.done.length} / 12 complete</span>
         {id === 'ending' && <CompleteEasterEgg mapId="der-eisendrache" />}
         {previous && <Link rel="prev" to={target(previous.id)} state={inPlace} preventScrollReset aria-label={'Previous step: ' + previous.title}>← Previous</Link>}
       </div>
