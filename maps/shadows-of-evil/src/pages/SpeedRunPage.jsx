@@ -65,8 +65,8 @@ export default function SpeedRunPage() {
         </div>
       </section>
       <div className="soe-stage__go">
-        {current > 0 && <Link {...at(current - 1)} aria-label={'Back to ' + stages[current - 1].title}><FiArrowLeft aria-hidden="true" /> <span>Back</span></Link>}
-        {stages[current + 1] && <Link className="soe-stage__next" {...at(current + 1)} aria-label={'Next: ' + stages[current + 1].title}><span>Next: {stages[current + 1].label}</span> <FiArrowRight aria-hidden="true" /></Link>}
+        {current > 0 && <Link {...at(current - 1)} aria-description={'Back to ' + stages[current - 1].title}><FiArrowLeft aria-hidden="true" /> <span>Back</span></Link>}
+        {stages[current + 1] && <Link className="soe-stage__next" {...at(current + 1)} aria-description={'Next: ' + stages[current + 1].title}><span>Next: {stages[current + 1].label}</span> <FiArrowRight aria-hidden="true" /></Link>}
       </div>
       <TramLine steps={stages} index={current} stop={i => at(i)} label="Speed run steps" />
     </div>

@@ -75,8 +75,8 @@ export default function MainGuide() {
           </div>}
       </section>
       <div className="soe-stage__go">
-        {index > 0 && <Link {...stop(index - 1)} aria-label={'Back to ' + steps[index - 1].title}><FiArrowLeft aria-hidden="true" /> <span>Back</span></Link>}
-        {steps[index + 1] && <Link className="soe-stage__next" {...stop(index + 1)} aria-label={'Next: ' + steps[index + 1].title}><span>Next: {SHORT[steps[index + 1].id]}</span> <FiArrowRight aria-hidden="true" /></Link>}
+        {index > 0 && <Link {...stop(index - 1)} aria-description={'Back to ' + steps[index - 1].title}><FiArrowLeft aria-hidden="true" /> <span>Back</span></Link>}
+        {steps[index + 1] && <Link className="soe-stage__next" {...stop(index + 1)} aria-description={'Next: ' + steps[index + 1].title}><span>Next: {SHORT[steps[index + 1].id]}</span> <FiArrowRight aria-hidden="true" /></Link>}
       </div>
       <TramLine steps={steps} index={index} stop={stop} />
     </div>
