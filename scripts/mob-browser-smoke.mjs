@@ -113,7 +113,7 @@ try {
     const ids = ['key', 'plane', 'trip-1', 'retriever', 'trip-2', 'skulls', 'spoon', 'trip-3', 'codes', 'audio', 'flight', 'showdown'];
     const stage = page.locator('.mob-stage');
     const stops = stage.getByRole('navigation', { name: 'Quest steps' }).getByRole('link');
-    const back = stage.getByRole('link', { name: /^Back to / });
+    const back = stage.getByRole('link', { name: 'Back', exact: true });
     const next = stage.getByRole('link', { name: /^Next: / });
     const paintings = new Set();
     const atStep = async id => {

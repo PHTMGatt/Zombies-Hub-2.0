@@ -84,10 +84,10 @@ function MainGuide({ index, search }) {
         </dl>}
       </section>
       <div className="mob-stage__go">
-        {index > 0 && <Link {...stop(index - 1)} aria-label={'Back to ' + steps[index - 1].title}>
+        {index > 0 && <Link {...stop(index - 1)} aria-description={'Back to ' + steps[index - 1].title}>
           <FiArrowLeft aria-hidden="true" /> Back
         </Link>}
-        {steps[index + 1] && <Link className="mob-stage__next" {...stop(index + 1)} aria-label={'Next: ' + steps[index + 1].title}>
+        {steps[index + 1] && <Link className="mob-stage__next" {...stop(index + 1)} aria-description={'Next: ' + steps[index + 1].title}>
           <span>Next: {steps[index + 1].label}</span> <FiArrowRight aria-hidden="true" />
         </Link>}
       </div>
