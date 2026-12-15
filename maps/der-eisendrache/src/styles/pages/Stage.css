@@ -1,0 +1,74 @@
+/* Der main guide, copied from the approved Shadows stage (2026-12-14). The step line at the foot is the way through; a wisp rides it. */
+.des-stage { --line: 92px; --edge: clamp(1rem,5vw,5.5rem); position: relative; isolation: isolate; display: grid; grid-template-rows: 1fr auto; min-height: calc(100svh - var(--hub-nav-height) - 65px); padding-bottom: var(--line); overflow: clip; background: #09080c; }
+.des-stage__scenes { position: absolute; inset: 0 0 calc(var(--line) - 22px); z-index: -2; overflow: hidden; }
+.des-stage__scenes img { position: absolute; inset: -2% -2%; width: 104%; height: 104%; max-width: none; object-fit: cover; object-position: 50% 50%; transform: translateX(calc(var(--mx,0) * -9px)); transition: opacity .6s, translate .8s cubic-bezier(.2,.75,.2,1), transform .5s ease-out; }
+.des-stage__scenes img[data-at="past"] { opacity: 0; translate: -9% 0; }
+.des-stage__scenes img[data-at="ahead"] { opacity: 0; translate: 9% 0; }
+.des-stage::before { content: ''; position: absolute; inset: 0 0 calc(var(--line) - 22px); z-index: -1; background: linear-gradient(90deg, #09080ce8, #09080cc4 30%, #09080c57 52%, transparent 70%), linear-gradient(transparent 66%, #09080c); }
+
+.des-stage__step { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.08fr); align-items: center; gap: 2rem clamp(2rem,5vw,5rem); padding: clamp(1.4rem,4vh,3.2rem) var(--edge) 1rem; animation: des-arrive .55s .08s both; scroll-margin-top: 20rem; }
+@keyframes des-arrive { from { opacity: 0; translate: 2.2rem 0; } }
+.des-stage__count { margin: 0; color: var(--de-gold); font-size: 1.05rem; }
+.des-stage h2 { margin: .35rem 0 0; color: #fff3dc; font: normal clamp(2.7rem,5vw,5.2rem)/1 var(--de-display); letter-spacing: -.05em; text-wrap: balance; text-shadow: 0 2px 24px #000c; }
+.des-stage .des-step-goal { max-width: 34rem; margin: 1.1rem 0 0; color: #f7eadf; font-size: clamp(1.1rem,1.35vw,1.35rem); line-height: 1.5; text-shadow: 0 1px 10px #000; }
+/* One line per district. */
+.des-places { display: grid; gap: .75rem; max-width: 36rem; margin: 1.8rem 0 0; }
+.des-places > div { display: grid; grid-template-columns: 8.2rem 1fr; align-items: baseline; }
+.des-places dt { color: var(--de-gold); font: normal 1.35rem/1.2 var(--de-display); }
+.des-places dd { margin: 0; color: #f7eadf; font-size: clamp(1.05rem,1.25vw,1.2rem); line-height: 1.4; text-shadow: 0 1px 10px #000; }
+.des-stage .des-guide-end { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.8rem; margin-top: .2rem; padding: 0; border: 0; }
+
+
+
+
+
+
+.des-stage__go { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 60px; padding: 0 var(--edge) .9rem; }
+.des-stage__go a { display: inline-flex; align-items: center; gap: .7rem; min-height: 52px; color: #f3e2d5; font-size: 1.05rem; }
+.des-stage__go .des-stage__next { margin-left: auto; padding: 0 1.5rem; background: #dabf8c; color: #17100c; font-weight: 700; }
+.des-stage__go .des-stage__next:hover { background: #efdcb6; }
+
+.des-line { position: absolute; inset: auto 0 0; height: var(--line); padding-inline: var(--edge); background: #0b090d; }
+.des-line ol { display: grid; grid-template-columns: repeat(var(--n,12),minmax(0,1fr)); margin: 0; padding: 0; list-style: none; }
+.des-line li { position: relative; }
+.des-line li::before { content: ''; position: absolute; top: 33px; left: -50%; width: 100%; height: 3px; background: #4d3d3f; transition: background .6s; }
+.des-line li:first-child::before { display: none; }
+.des-line li[data-past] + li::before { background: #7fd0ff; box-shadow: 0 0 10px #3aa8ffb3; }
+.des-line a { position: relative; display: flex; align-items: end; justify-content: center; height: var(--line); padding-bottom: 1.15rem; color: #cbbdb7; font-size: 1rem; text-align: center; line-height: 1.1; }
+.des-line a::before { content: ''; position: absolute; top: 27px; left: 50%; width: 15px; height: 15px; border: 3px solid #0b090d; border-radius: 50%; background: #8b7168; translate: -50% 0; }
+.des-line li[data-past] a::before { background: #7fd0ff; }
+.des-line a:hover, .des-line a[aria-current] { color: #fff; }
+.des-line a[aria-current] { font-weight: 700; }
+.des-stage a:focus-visible { outline: 3px solid #ffe3bc; outline-offset: 2px; }
+
+@media(max-width:740px) {
+  .des-stage { --line: 74px; padding-bottom: 0; grid-template-rows: auto; }
+  .des-stage__scenes, .des-stage::before { inset: 0 0 auto; height: 25rem; }
+  .des-stage::before, .des-stage[data-step]::before { background: linear-gradient(#09080c4d, #09080c8c 45%, #09080c 99%); }
+  .des-stage__scenes img { object-position: 78% 50%; }
+  .des-stage__step { grid-template-columns: minmax(0,1fr); align-items: start; gap: 1.5rem; padding-top: 5.5rem; padding-bottom: 1.5rem; }
+  .des-places { gap: .55rem; margin-top: 1.3rem; }
+  .des-stage h2 { font-size: clamp(2.5rem,11.5vw,3.6rem); }
+  .des-places > div { grid-template-columns: 6.6rem 1fr; }
+  .des-places dt { font-size: 1.15rem; }
+  .des-stage__go { position: sticky; bottom: var(--line); z-index: 2; min-height: 0; padding: .5rem var(--edge); background: #0b090df2; }
+  .des-stage__go a { min-height: 48px; }
+  .des-line { position: sticky; bottom: 0; z-index: 2; inset-inline: auto; padding-inline: .5rem; --edge: .5rem; }
+  .des-line a { padding-bottom: .5rem; font-size: 0; }
+  .des-line li a[aria-current] { font-size: .95rem; white-space: nowrap; }
+  .des-line li:first-child a[aria-current] { justify-content: start; padding-left: .6rem; }
+  .des-line li:last-child a[aria-current] { justify-content: end; padding-right: .6rem; }
+  .des-line li::before { top: 32px; } .des-line a::before { top: 26px; }
+}
+@media(max-height:510px) and (orientation:landscape) {
+  .des-stage { --line: 64px; min-height: 0; }
+  .des-stage__step { gap: 1rem 1.6rem; padding-top: 1rem; }
+  .des-stage h2 { font-size: 2.3rem; }
+  .des-line li::before { top: 24px; } .des-line a::before { top: 18px; }
+}
+@media(prefers-reduced-motion: reduce) {
+}
+
+.des-line__wisp { position: absolute; z-index: 1; top: 6px; left: calc(var(--edge) + (100% - 2 * var(--edge)) * var(--at)); width: 22px; height: 22px; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle, #f2fbff 0 22%, #8fd8f4 45%, #3aa6d966 70%, transparent 72%); box-shadow: 0 0 18px 6px #6cc8ee66; transition: left .9s cubic-bezier(.35,.05,.2,1); pointer-events: none; }
+@media(max-width:740px) { .des-line__wisp { top: 10px; width: 18px; height: 18px; } }
+@media(prefers-reduced-motion: reduce) { .des-line__wisp { transition: none; } }

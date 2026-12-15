@@ -67,22 +67,34 @@ test('Shadows speed-run references still return to the chosen crew and split', a
   const base = '/maps/shadows-of-evil';
   const { default: Tabs } = await server.ssrLoadModule(base + '/src/components/Tabs.jsx');
   const html = render(Tabs, base + '/step-details?from=speed-run&crew=4&split=5#step-7');
-  assert.ok(html.includes('href="' + base + '/speed-run?crew=4&amp;split=5#soe-route-title"'));
+  // The run page has no route-title anchor any more (2026-12-14): the way back is the bare run address.
+  assert.ok(html.includes('href="' + base + '/speed-run?crew=4&amp;split=5"'));
 });
 
+// The run no longer links out to full instructions (2026-12-14); older Step details links that came from it
+// (via=speed-run) still lead back, and every step stop on the run keeps the quest step and the crew.
 test('Shadows round trip through full instructions retains the quest step and split', async t => {
   globalThis.window = { matchMedia: () => ({ matches: false }) };
   t.after(() => { delete globalThis.window; });
   const base = '/maps/shadows-of-evil';
   const { default: SpeedRun } = await server.ssrLoadModule(base + '/src/pages/SpeedRunPage.jsx');
   const { default: Tabs } = await server.ssrLoadModule(base + '/src/components/Tabs.jsx');
-  const start = base + '/speed-run?from=flag&crew=4&split=5';
-  const full = render(SpeedRun, start).match(/href="([^"]+step-details[^"]*#step-7)"/)[1].replaceAll('&amp;', '&');
+  const full = base + '/step-details?from=flag&via=speed-run&crew=4&split=5#step-7';
   const resume = render(Tabs, full).match(/href="([^"]+speed-run[^"]*)"/)[1].replaceAll('&amp;', '&');
   const url = new URL(resume, 'https://local.test');
+  assert.equal(url.pathname, base + '/speed-run');
   assert.equal(url.searchParams.get('crew'), '4');
   assert.equal(url.searchParams.get('split'), '5');
+  assert.equal(url.searchParams.get('from'), 'flag');
   assert.ok(render(Tabs, resume).includes('href="' + base + '#flag"'));
+  const stops = [...render(SpeedRun, resume).matchAll(/aria-description="Step (\d+): [^"]*" href="([^"]+)"/g)];
+  assert.equal(stops.length, 5);
+  for (const [, n, href] of stops) {
+    const stop = new URL(href.replaceAll('&amp;', '&'), 'https://local.test');
+    assert.equal(stop.searchParams.get('from'), 'flag', 'stop ' + n);
+    assert.equal(stop.searchParams.get('crew'), '4', 'stop ' + n);
+    assert.equal(stop.searchParams.get('split'), n === '1' ? null : n, 'stop ' + n);
+  }
 });
 
 for (const [map, routes, data] of [

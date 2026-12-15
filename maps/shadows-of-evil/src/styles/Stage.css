@@ -80,7 +80,7 @@
 .soe-stage__go .soe-stage__next:hover { background: #ffdba3; }
 
 .soe-line { position: absolute; inset: auto 0 0; height: var(--line); padding-inline: var(--edge); background: #0b090d; }
-.soe-line ol { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); margin: 0; padding: 0; list-style: none; }
+.soe-line ol { display: grid; grid-template-columns: repeat(var(--n,7),minmax(0,1fr)); margin: 0; padding: 0; list-style: none; }
 .soe-line li { position: relative; }
 .soe-line li::before { content: ''; position: absolute; top: 33px; left: -50%; width: 100%; height: 3px; background: #4d3d3f; transition: background .6s; }
 .soe-line li:first-child::before { display: none; }
