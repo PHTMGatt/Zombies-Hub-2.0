@@ -137,3 +137,5 @@
   .soe-stage__step, .soe-choose__one { animation: none; }
   .soe-stage__scenes img, .soe-line__tram, .soe-line li::before { transition: none; }
 }
+
+.soe-stage .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
