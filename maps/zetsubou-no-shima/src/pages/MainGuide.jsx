@@ -1,9 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
-import { useRepeatHashLanding } from '../../../../shared/guide/useHashLanding';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
-import PlantCycles from '../components/PlantCycles';
 import bossArt from '../assets/stage/thrasher.webp';
 import '../styles/MainClean.css';
 import zetsGuideSteps from '../data/zetsGuideSteps';
@@ -28,15 +26,11 @@ function QuestStep({ step, number }) {
 
 export default function MainGuide() {
   useHashFocus();
-  const repeatJump = useRepeatHashLanding();
   return (
     <div className="zets-main-guide island-frame">
       <header className="island-brief">
         <h2 className="zh-guide-title">Seeds of Doubt</h2>
         <p>Equip <strong>Anywhere But Here!</strong> before the match. Bring a bucket and at least two seeds.</p>
-        <div className="island-jumps">
-          <Link to="#plant-cycles" onClick={event => repeatJump('plant-cycles', event)}>Plant cycles <span aria-hidden="true">↓</span></Link>
-        </div>
       </header>
       <div className="island-sequence">
         {phases.map(({ title, start, end }) => (
@@ -49,7 +43,6 @@ export default function MainGuide() {
               <ol start={start + 1} aria-label={title}>
                 {zetsGuideSteps.slice(start, end).map((step, i) => <QuestStep key={step.id} step={step} number={start + i + 1} />)}
               </ol>
-              {start === 0 && <PlantCycles compact />}
               {end === zetsGuideSteps.length && <CompleteEasterEgg mapId="zetsubou-no-shima" />}
             </div>
           </section>
