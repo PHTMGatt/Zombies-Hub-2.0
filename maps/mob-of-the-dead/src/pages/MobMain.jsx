@@ -74,8 +74,8 @@ function MainGuide({ index, search }) {
       <h2 id="mob-quest-title">Pop Goes the Weasel</h2>
       <section key={step.id} id={step.id} className="mob-stage__step" aria-labelledby="mob-step-title">
         <div className="mob-stage__text">
-          <p className="mob-stage__count">Step {index + 1} of {steps.length}</p>
-          <h3 id="mob-step-title" aria-label={'Step ' + (index + 1) + ': ' + step.title}>{step.title}</h3>
+          <p className="mob-stage__count" aria-hidden="true">Step {index + 1} of {steps.length}</p>
+          <h3 id="mob-step-title"><span className="visually-hidden">Step {index + 1}: </span>{step.title}</h3>
           <p className="mob-step-goal">{step.goal}</p>
           {step.id === 'showdown' && <CompleteEasterEgg mapId="mob-of-the-dead" />}
         </div>

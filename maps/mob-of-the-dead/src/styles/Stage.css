@@ -185,3 +185,13 @@
   .mob-stage__step { animation: none; }
   .mob-stage__scenes img, .mob-line__plane, .mob-line li::before { transition: none; }
 }
+
+/* The "Step N: " heading prefix is for screen readers only; the visible count line says the same. */
+.mob-stage .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
