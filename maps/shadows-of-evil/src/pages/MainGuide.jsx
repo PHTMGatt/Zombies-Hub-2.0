@@ -20,8 +20,8 @@ function StepText({ index }) {
   const step = steps[index];
   return (
     <>
-      <p className="soe-stage__count">Step {index + 1} of {steps.length}</p>
-      <h2>{step.title}</h2>
+      <p className="soe-stage__count" aria-hidden="true">Step {index + 1} of {steps.length}</p>
+      <h2><span className="visually-hidden">Step {index + 1}: </span>{step.title}</h2>
       <p className="soe-step-goal">{step.goal}</p>
       {step.list && <dl className="soe-places">{step.list.map(([place, what]) => <div key={place}><dt>{place}</dt><dd>{what}</dd></div>)}</dl>}
     </>
