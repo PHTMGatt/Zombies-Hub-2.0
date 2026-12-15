@@ -2,3 +2,17 @@
 .island-finale-art { grid-column: 1 / -1; aspect-ratio: 21 / 7; margin-bottom: 1rem; border-radius: 6px; overflow: hidden; border: 1px solid #ffffff1f; background: #071012; }
 .island-finale-art img { width: 100%; height: 100%; object-fit: cover; object-position: 72% 45%; display: block; }
 @media (max-width: 640px) { .island-finale-art { aspect-ratio: 16 / 8; } }
+
+/* Quest hero (option 4): the map picture carries the quest name and the prep. */
+.zets-module .zets-quest-hero { position: relative; isolation: isolate; overflow: hidden; margin: 1.3rem 0 1.8rem; min-height: clamp(13rem, 22vw, 18rem); display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(1.2rem, 3vw, 2.2rem); border: 1px solid #667252; border-radius: 6px; background: #13201b; }
+.zets-module .zets-quest-hero::before { content: ''; position: absolute; inset: 0; z-index: -2; background: linear-gradient(90deg, #0a1511eb 0%, #0a15119e 38%, transparent 64%), url('../assets/images/Zetsubou.webp') 55% 44% / cover no-repeat; }
+.zets-module .zets-quest-hero::after { content: ''; position: absolute; inset: 0 0 0 60%; z-index: -1; background: url('../assets/images/Zets_banner.webp') 50% 40% / cover; mask-image: linear-gradient(90deg, transparent, #000 30%); }
+.zets-module .zets-quest-hero .island-label { color: #d4dda1; margin: 0; }
+.zets-module .zets-quest-hero h2 { margin: .35rem 0 .7rem; color: #f4f1dc; font: normal clamp(2.6rem, 5vw, 4.4rem)/1 var(--is-serif); letter-spacing: -.05em; text-shadow: 0 2px 12px #05120b; }
+.zets-module .zets-quest-prep { max-width: 44ch; margin: 0; color: #dce3d0; font-size: 1rem; line-height: 1.5; text-shadow: 0 1px 6px #05120b; }
+.zets-module .zets-quest-prep strong { color: #f4f1dc; }
+@media (max-width: 680px) {
+  .zets-module .zets-quest-hero { min-height: 12rem; margin-top: 1rem; }
+  .zets-module .zets-quest-hero::after { left: 42%; opacity: .7; }
+  .zets-module .zets-quest-hero h2 { font-size: 2.5rem; }
+}

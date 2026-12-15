@@ -1,0 +1,11 @@
+.zets-module .zets-bar { background: #151e17; border-bottom: 1px solid var(--is-line); }
+.zets-module .zets-bar-inner { width: var(--is-width); margin: 0 auto; display: flex; align-items: center; gap: 1.6rem; }
+.zets-module .zets-bar-title { margin: 0; color: #f4f1dc; font: normal 1.45rem/1 var(--is-serif); letter-spacing: -.03em; white-space: nowrap; }
+.zets-module .zets-bar-title span { font-style: italic; }
+.zets-module .zets-bar .zets-nav-wrap { background: none; border: 0; margin-left: auto; min-width: 0; }
+.map-module.zets-module .zets-bar .zets-nav-wrap > nav.zets-nav { width: auto; overflow-x: auto; scrollbar-width: none; }
+@media (max-width: 700px) {
+  .zets-module .zets-bar-inner { width: 100%; flex-direction: column; align-items: stretch; gap: 0; }
+  .zets-module .zets-bar-title { padding: .8rem 1rem 0; font-size: 1.3rem; }
+  .zets-module .zets-bar .zets-nav-wrap { margin-left: 0; }
+}

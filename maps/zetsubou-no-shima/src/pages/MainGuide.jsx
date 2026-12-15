@@ -28,9 +28,10 @@ export default function MainGuide() {
   useHashFocus();
   return (
     <div className="zets-main-guide island-frame">
-      <header className="island-brief">
+      <header className="zets-quest-hero">
+        <p className="island-label">Black Ops III <span>/</span> Main Easter Egg</p>
         <h2 className="zh-guide-title">Seeds of Doubt</h2>
-        <p>Equip <strong>Anywhere But Here!</strong> before the match. Bring a bucket and at least two seeds.</p>
+        <p className="zets-quest-prep">Equip <strong>Anywhere But Here!</strong> before the match. Bring a bucket and at least two seeds.</p>
       </header>
       <div className="island-sequence">
         {phases.map(({ title, start, end }) => (
