@@ -11,7 +11,7 @@ import { VIEWPORTS } from './smoke-viewports.mjs';
  */
 const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
 const REV = `${base}/maps/revelations`;
-const MOB = `${base}/maps/mob-of-the-dead`;
+const MOB = `${base}/maps/mob-of-the-dead#showdown`;
 const SHELF = `${base}/achievements`;
 const COMPLETE = 'I completed this Easter Egg';
 
@@ -202,7 +202,7 @@ try {
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(MOB, { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: COMPLETE }).click();
-    await page.locator(':is(.guide-seq__footer, .flat-guide)').getByText('Completed').waitFor();
+    await page.locator('#showdown').getByText('Completed').waitFor();
     assert.deepEqual(errors, [], `page errors with blocked storage: ${errors.join('; ')}`);
     check('blocked storage: completion shows as earned, no errors');
     await context.close();

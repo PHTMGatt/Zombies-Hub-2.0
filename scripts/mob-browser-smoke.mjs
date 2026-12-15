@@ -1,6 +1,6 @@
 import './smoke-ready.mjs'; // first: waits for the app to render after each navigation
 import { chromium } from 'playwright';
-import { settled, stepDetails, visibleTitle, saveReport } from './smoke-helpers.mjs';
+import { settled, stepDetails, saveReport } from './smoke-helpers.mjs';
 import assert from 'node:assert/strict';
 
 const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173';
@@ -109,31 +109,81 @@ try {
     await page.goto(`${base}/maps/mob-of-the-dead`, { waitUntil: 'networkidle' });
     const nav = page.getByRole('navigation', { name: 'Mob of the Dead guide navigation' });
     assert.deepEqual(await nav.getByRole('link').allTextContents(), ['Main guide', 'Icarus plane', 'Hell’s Retriever']);
-    const key = await page.locator('#key .flat-guide__line').boundingBox();
-    assert(key && key.y >= 0 && key.y + key.height <= height, 'Cold view includes the full Warden’s Key instruction');
-    await page.getByRole('link', { name: /Back from trip two/ }).click();
-    await page.waitForFunction(() => document.activeElement.id === 'skulls');
-    assert.match(await page.locator('#skulls .mob-landing').innerText(), /second bridge trip/i);
-    const steps = page.locator('.mob-main-quest li.flat-guide__step:visible');
-    const stepIds = await steps.evaluateAll(items => items.map(item => item.id));
-    assert.deepEqual(stepIds, ['key', 'plane', 'trip-1', 'retriever', 'trip-2', 'skulls', 'spoon', 'trip-3', 'codes', 'audio', 'flight', 'showdown']);
-    assert.equal(await visibleTitle(page.locator('#codes').getByRole('heading', { name: /^Step 9:/ })), 'Afterlife codes');
-    assert.match(await page.locator('#trip-3').innerText(), /three round-trips, the free Blundergat and the spoon/);
-    assert.match(await page.locator('#showdown').innerText(), /break the cycle.*continue it/s);
-    assert.deepEqual(await page.locator('#codes .mob-code span').allTextContents(), ['101', '386', '872', '481']);
-    for (const id of ['plane', 'skulls', 'trip-2', 'trip-3']) {
-      await page.locator(`[data-step-link="${id}"]`).click();
-      const back = page.locator(`[data-back-to-step="${id}"]`);
-      await back.click();
-      await page.waitForURL(`**/maps/mob-of-the-dead#${id}`);
+    const route = '/maps/mob-of-the-dead';
+    const ids = ['key', 'plane', 'trip-1', 'retriever', 'trip-2', 'skulls', 'spoon', 'trip-3', 'codes', 'audio', 'flight', 'showdown'];
+    const stage = page.locator('.mob-stage');
+    const stops = stage.getByRole('navigation', { name: 'Quest steps' }).getByRole('link');
+    const back = stage.getByRole('link', { name: 'Back', exact: true });
+    const next = stage.getByRole('link', { name: /^Next: / });
+    const paintings = new Set();
+    const atStep = async id => {
+      await page.waitForURL(base + route + '#' + id);
       await page.waitForFunction(target => document.activeElement.id === target, id);
+      await stage.locator('#' + id).waitFor();
+    };
+    assert.deepEqual(await stops.evaluateAll(links => links.map(link => link.hash.slice(1))), ids);
+    for (const [i, id] of ids.entries()) {
+      if (i > 0) {
+        await next.click();
+        await atStep(id);
+      }
+      await settled(page);
+      const step = stage.locator('.mob-stage__step');
+      assert.equal(await step.count(), 1);
+      assert.equal(await step.getAttribute('id'), id);
+      assert.equal(await stops.nth(i).getAttribute('aria-current'), 'step');
+      assert.equal(await back.count(), Number(i > 0));
+      assert.equal(await next.count(), Number(i < ids.length - 1));
+      assert.equal(await step.locator('input, select, details, dialog, fieldset, img, [data-step-link]').count(), 0);
+      assert.equal(await step.locator('.zh-complete').count(), Number(id === 'showdown'));
+      const here = stage.locator('img[data-at="here"]');
+      assert.equal(await here.count(), 1, id + ' needs its stage painting');
+      paintings.add(await here.evaluate(async image => { await image.decode(); return image.currentSrc; }));
+      const layout = await step.evaluate(async section => {
+        await Promise.all(section.getAnimations().map(animation => animation.finished));
+        const controls = document.querySelector('.mob-stage__go').getBoundingClientRect();
+        const words = [...section.children].map(child => child.getBoundingClientRect());
+        return {
+          top: Math.min(...words.map(rect => rect.top)),
+          bottom: Math.max(...words.map(rect => rect.bottom)),
+          bar: controls.top,
+          clipped: words.some(rect => rect.left < -1 || rect.right > innerWidth + 1),
+        };
+      });
+      assert(!layout.clipped && layout.bottom <= layout.bar + 1, `${width}×${height} #${id}: words clear Back/Next ${JSON.stringify(layout)}`);
+      if (i === 0) assert(layout.top >= 0 && layout.bottom <= height, 'Cold view includes the full key instruction');
+      await assertNoHorizontalOverflow(page, route + '#' + id);
     }
-    await page.locator('[data-step-link="codes"]').click();
+    assert.equal(paintings.size, ids.length, 'each step has its own painting');
+    await stage.getByRole('button', { name: 'I completed this Easter Egg' }).click();
+    await stage.getByRole('link', { name: 'View achievement' }).waitFor();
+    await back.click();
+    await atStep('flight');
+    await page.keyboard.press('ArrowLeft');
+    await atStep('audio');
+    await page.keyboard.press('ArrowRight');
+    await atStep('flight');
+    await stops.nth(5).click();
+    await atStep('skulls');
+    await page.goto(base);
+    await page.locator('[data-home-entry="resume"]').click();
+    await atStep('skulls');
+    await nav.getByRole('link', { name: 'Hell’s Retriever' }).click();
+    await page.locator('[data-back-to-step="skulls"]').click();
+    await atStep('skulls');
+    await nav.getByRole('link', { name: 'Icarus plane' }).click();
+    await nav.getByRole('link', { name: 'Main guide' }).click();
+    await atStep('skulls');
+
+    await page.goto(base + route + '/codes?from=codes#codes');
     await page.getByRole('checkbox', { name: 'Code 101 accepted' }).check();
     await page.locator('[data-back-to-step="codes"]').click();
-    await page.waitForURL('**/maps/mob-of-the-dead#codes');
-    await page.goto(`${base}/maps/mob-of-the-dead?crossing=3`);
-    await page.waitForURL('**/maps/mob-of-the-dead#skulls');
+    await atStep('codes');
+    assert.match(await stage.locator('#codes').innerText(), /101.*386.*872.*481/);
+    for (const [address, id] of [['?crossing=3', 'skulls'], ['?ref=codes', 'codes'], ['#trip-3', 'trip-3']]) {
+      await page.goto(base + route + address);
+      await atStep(id);
+    }
     const codesText = await (await stepDetails(page, base, '/maps/mob-of-the-dead', 'codes')).innerText();
     for (const code of ['101', '386', '872', '481']) assert.match(codesText, new RegExp(`\\b${code}\\b`), `Afterlife codes step shows ${code}`);
     assert.match(await (await stepDetails(page, base, '/maps/mob-of-the-dead', 'audio')).innerText(), /walkway, Warden.s Office ↔ Cafeteria/i);
