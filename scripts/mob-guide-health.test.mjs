@@ -6,8 +6,8 @@ import { icarusParts, mobRun, prisonerNumbers } from '../maps/mob-of-the-dead/sr
 
 const root = resolve(import.meta.dirname, '..');
 const read = path => readFileSync(resolve(root, path), 'utf8');
-// The step module is plain data in a .jsx file. Read it without starting Vite.
-const source = read('maps/mob-of-the-dead/src/data/mobGuideSteps.jsx');
+// The lean step module is plain data. Read it without starting Vite.
+const source = read('maps/mob-of-the-dead/src/data/mobLeanSteps.js');
 const { default: steps } = await import('data:text/javascript,' + encodeURIComponent(source));
 const byId = Object.fromEntries(steps.map(step => [step.id, step]));
 

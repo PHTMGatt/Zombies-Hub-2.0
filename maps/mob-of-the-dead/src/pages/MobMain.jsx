@@ -5,7 +5,7 @@ import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg
 import useHashFocus from '../../../../shared/guide/useHashFocus';
 import { fragmentId } from '../../../../shared/guide/useHashLanding';
 import TramLine from '../components/TramLine';
-import steps from '../data/mobGuideSteps';
+import steps from '../data/mobLeanSteps';
 import '../styles/Stage.css';
 
 const paintings = import.meta.glob('../assets/stage/*.webp', { eager: true, import: 'default' });
@@ -17,9 +17,11 @@ export default function MobMain() {
   const params = new URLSearchParams(search);
   // The hub rewrites ?ref= to a hash. Select the same scene even on the first render.
   const id = params.get('ref') || fragmentId(hash);
-  if (params.has('crossing')) {
+  // Old ?crossing=N and ?ref=<id> links become #<id> through the router, so the step's focus follows them too.
+  if (params.has('crossing') || params.has('ref')) {
     const crossing = params.get('crossing');
     params.delete('crossing');
+    params.delete('ref');
     const target = id || (Object.hasOwn(oldCrossings, crossing) && oldCrossings[crossing]);
     return <Navigate replace to={{ pathname, search: params.toString(), hash: target ? '#' + target : '' }} />;
   }
