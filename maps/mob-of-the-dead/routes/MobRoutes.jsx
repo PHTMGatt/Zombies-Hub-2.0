@@ -3,7 +3,7 @@ import NotFound from '../../../shared/ui/NotFound';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Header from '../src/components/Header';
 import Footer from '../src/components/Footer';
-import MobMain from '../src/pages/MobMain';
+import MobRows from '../src/pages/MobRows';
 import Plane from '../src/pages/Plane';
 import RetrieverSkulls from '../src/pages/RetrieverSkulls';
 import Codes from '../src/pages/Codes';
@@ -24,7 +24,7 @@ export default function MobRoutes() {
       <Header />
       <div className="app-main">
         <Routes>
-          <Route index element={<MobMain />} />
+          <Route index element={<MobRows />} />
           <Route path="plane" element={<Plane />} />
           <Route path="retriever-skulls" element={<RetrieverSkulls />} />
           <Route path="codes" element={<Codes />} />
