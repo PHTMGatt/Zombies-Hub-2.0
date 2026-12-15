@@ -29,8 +29,7 @@
   .deq dd { margin-bottom: .35rem; }
 }
 
-/* The tab's castle backdrop stops in a hard line just under part 1: fade it out instead. */
-.deq { position: relative; isolation: isolate; }
-.deq::before { content: ''; position: absolute; z-index: -1; top: -6rem; left: 50%; width: 100vw; height: calc(max(100vw, 900px) * .49); transform: translateX(-50%); background: linear-gradient(transparent 35%, rgb(9 18 25) 94%); pointer-events: none; }
+/* The tab's castle backdrop ends in a hard line under part 1. On this page only, fade it to the page colour well before it ends. */
+.de-module:has(.deq) { background-image: linear-gradient(rgba(6, 16, 24, .52), rgb(9 18 25) 34vw), url('../../assets/images/castle-ravine.webp'); background-size: auto, max(100%, 900px) auto; background-position: 0 0, 50% 0; background-repeat: no-repeat; }
 .deq ol li:last-child { border-bottom: 1px solid #dabf8c26; }
 .deq__steps { padding-bottom: 1.2rem; }
