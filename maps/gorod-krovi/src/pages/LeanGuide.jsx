@@ -44,8 +44,8 @@ export default function LeanGuide() {
       </div>
       <section key={step.id} id={step.id} className="gks-stage__step" aria-label={'Step ' + (index + 1) + ': ' + step.title}>
         <div className="gks-stage__text">
-          <p className="gks-stage__count">Step {index + 1} of {steps.length}</p>
-          <h2>{step.title}</h2>
+          <p className="gks-stage__count" aria-hidden="true">Step {index + 1} of {steps.length}</p>
+          <h2><span className="visually-hidden">Step {index + 1}: </span>{step.title}</h2>
           <p className="gks-step-goal">{step.goal}</p>
           {step.list && <dl className="gks-places">{step.list.map(([place, what]) => <div key={place}><dt>{place}</dt><dd>{what}</dd></div>)}</dl>}
           {step.id === 'nikolai' && <div className="gks-guide-end"><CompleteEasterEgg mapId="gorod-krovi" /></div>}

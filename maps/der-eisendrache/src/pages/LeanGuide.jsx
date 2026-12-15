@@ -54,8 +54,8 @@ export default function LeanGuide() {
       </div>
       <section key={step.id} id={step.id} className="des-stage__step" aria-label={'Step ' + (index + 1) + ': ' + step.title}>
         <div className="des-stage__text">
-          <p className="des-stage__count">Step {index + 1} of {steps.length}</p>
-          <h2>{step.title}</h2>
+          <p className="des-stage__count" aria-hidden="true">Step {index + 1} of {steps.length}</p>
+          <h2><span className="visually-hidden">Step {index + 1}: </span>{step.title}</h2>
           <p className="des-step-goal">{step.goal}</p>
           {step.list && <dl className="des-places">{step.list.map(([place, what]) => <div key={place}><dt>{place}</dt><dd>{what}</dd></div>)}</dl>}
           {step.id === 'ending' && <div className="des-guide-end"><CompleteEasterEgg mapId="der-eisendrache" /></div>}
