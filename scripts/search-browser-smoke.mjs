@@ -81,7 +81,8 @@ try {
     // Searching for the same main-guide step again brings it back into view.
     await page.goto(`${base}/maps/mob-of-the-dead#skulls`, { waitUntil: 'networkidle' });
     await assertStepInView('skulls');
-    await page.evaluate(() => document.getElementById('codes').scrollIntoView({ block: 'start', behavior: 'instant' }));
+    await page.getByRole('navigation', { name: 'Quest steps' }).getByRole('link', { name: 'Step 9: Afterlife codes' }).click();
+    await assertStepInView('codes');
     await page.getByRole('link', { name: 'Search' }).click();
     await page.waitForURL('**/search');
     await page.waitForFunction(() => document.querySelectorAll('input[type="search"]').length === 1);

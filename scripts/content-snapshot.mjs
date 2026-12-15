@@ -106,6 +106,14 @@ export async function captureSegments(page, route) {
   } else {
     await visitTabs();
   }
+  if (route === '/maps/mob-of-the-dead') {
+    const stops = page.getByRole('navigation', { name: 'Quest steps' }).getByRole('link');
+    for (const stop of await stops.all()) {
+      await stop.click();
+      await stop.and(page.locator('[aria-current="step"]')).waitFor();
+      await collect();
+    }
+  }
   // Shadows step 1 shows one district's ritual item at a time.
   if (route === '/maps/shadows-of-evil') {
     for (const district of await page.getByRole('group', { name: 'Choose a district' }).getByRole('button').all()) {

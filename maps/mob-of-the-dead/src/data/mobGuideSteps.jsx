@@ -1,76 +1,104 @@
-const BASE = '/maps/mob-of-the-dead';
-
+// Short directions from mobGuide.js and the original Mob main guide.
+// Keep the ids stable for old bookmarks, tab returns and Resume.
 const mobGuideSteps = [
   {
     id: 'key',
     title: 'Warden’s Key',
-    goal: 'Cafeteria entrance or outside the Warden’s Office. Shock the generator in Afterlife, then collect the key.',
-    links: [{ to: BASE + '/plane', section: 'key', label: 'Cafeteria key photo' }],
+    label: 'Key',
+    goal: 'Original difficulty. Find the key at either spot, then shock the generator in Afterlife to drop it.',
+    list: [
+      ['Cafeteria', 'Above the entrance'],
+      ['Warden’s Office', 'Outside, near the Citadel entrance'],
+    ],
   },
   {
     id: 'plane',
     title: 'Build the Plane',
-    goal: 'Unlock the five Icarus parts with the key. Fit them to the plane on the Infirmary roof.',
-    links: [{ to: BASE + '/plane', section: 'plane', label: 'Five part locations' }],
+    label: 'Plane',
+    goal: 'Unlock five Icarus parts with the key. Fit them on the Infirmary roof.',
+    list: [
+      ['Showers', 'Uniforms'],
+      ['Citadel Tunnels', 'Rigging'],
+      ['Docks', 'Tanks'],
+      ['Warden’s Office', 'Engine'],
+      ['Infirmary', 'Control Valve'],
+    ],
   },
   {
     id: 'trip-1',
     title: 'First bridge trip',
+    label: 'Trip 1',
     goal: 'Return by electric chair. Fuel appears next round.',
   },
   {
     id: 'retriever',
     title: 'Refuel + Hell’s Retriever',
-    goal: 'Take five fuel cans to the roof. Feed each of the three heads six zombies, one at a time. Claim the Retriever in the Citadel Tunnels.',
-    links: [{ to: BASE + '/retriever-skulls', section: 'retriever', label: 'Hound locations' }],
+    label: 'Retriever',
+    goal: 'Five fuel cans to the roof. Six zombies per head, one at a time. Take the Retriever in the Citadel Tunnels.',
+    list: [
+      ['Broadway Cell Block', 'Upstairs from spawn, by the B23R'],
+      ['Infirmary', 'By the Afterlife box'],
+      ['Lower Docks', 'Beside the workbench'],
+    ],
   },
   {
     id: 'trip-2',
     title: 'Second bridge trip',
-    goal: 'Fly back to the bridge and return by chair. Advance the round for the next five fuel cans.',
-    links: [{ to: BASE + '/plane', section: 'trip-2', label: 'Fuel for trip two' }],
+    label: 'Trip 2',
+    goal: 'Fly to the bridge and return by chair. Five more fuel cans next round.',
   },
   {
     id: 'skulls',
     title: 'Five blue skulls',
-    goal: 'Throw the Retriever through all five skulls while alive. Take the free Blundergat from the Warden’s desk. You can get the spoon first.',
-    links: [{ to: BASE + '/retriever-skulls', section: 'skulls', label: 'Skull locations' }],
+    label: 'Skulls',
+    goal: 'Throw the Retriever through all five while alive for the free Blundergat on the Warden’s desk. The spoon can come first.',
+    list: [
+      ['Cell Block', 'Open cell toilet'],
+      ['Docks', 'Third wooden pier pillar'],
+      ['Juggernog', 'Lamp post outside'],
+      ['Rooftop', 'Far edge behind the plane'],
+      ['Warden’s Office', 'Power-line pole outside'],
+    ],
   },
   {
     id: 'spoon',
     title: 'The spoon',
+    label: 'Spoon',
     goal: 'After a bridge trip with the Retriever, hit the Warden’s poster with it. Shock the spoon in Afterlife. Retrieve the Cafeteria spoon alive.',
-    links: [{ to: BASE + '/retriever-skulls', section: 'spoon', label: 'Spoon pickups' }],
   },
   {
     id: 'trip-3',
     title: 'Third bridge trip',
-    goal: 'Refuel, fly and return by chair. With three round-trips, the free Blundergat and the spoon complete, the Citadel number panel will cycle.',
-    links: [{ to: BASE + '/plane', section: 'trip-3', label: 'Fuel for trip three' }],
+    label: 'Trip 3',
+    goal: 'Refuel, fly and return by chair. The Citadel panel cycles after three round-trips, the free Blundergat and the Cafeteria spoon.',
   },
   {
     id: 'codes',
     title: 'Afterlife codes',
-    goal: 'Check the three-digit panel in the Citadel Tunnels.',
-    links: [{ to: BASE + '/codes', section: 'codes', label: 'Find the Citadel panel' }],
+    label: 'Codes',
+    goal: 'In Afterlife, enter 101, 386, 872 and 481 at the Citadel Tunnels panel in any order. Let Ferguson finish speaking.',
   },
   {
     id: 'audio',
     title: 'Audio trail',
-    goal: 'Take each headset after the last tape ends: Citadel stairs → Double Tap → Cell Block walkway → Infirmary → roof stairs.',
-    links: [{ to: BASE + '/codes', section: 'audio', label: 'Five headphone locations' }],
+    label: 'Audio',
+    goal: 'Let each tape finish before the next headset. Citadel stairs → Double Tap → Cell Block walkway → Infirmary → roof stairs.',
   },
   {
     id: 'flight',
     title: 'Final Afterlife flight',
-    goal: 'In Afterlife, one player presses Use on the rooftop plane. No fuel or prompt. Everyone boards. Revive yourselves in the bridge chairs.',
-    links: [{ to: BASE + '/final-step', section: 'flight', label: 'Boarding without a prompt' }],
+    label: 'Flight',
+    goal: 'Co-op with Weasel. Everyone boards in Afterlife.',
+    list: [
+      ['Rooftop plane', 'One player presses Use. No fuel or prompt.'],
+      ['Bridge', 'Revive in the electric chairs.'],
+    ],
   },
   {
     id: 'showdown',
     title: 'Break or continue the cycle',
-    goal: 'Weasel kills the other mobsters to break the cycle. The mobsters kill Weasel to continue it. Either ending completes the quest.',
-    links: [{ to: BASE + '/final-step', section: 'showdown', label: 'Bridge showdown' }],
+    label: 'Showdown',
+    goal: 'Weasel kills the other mobsters to break the cycle. They kill Weasel to continue it. Either ending completes the quest.',
   },
 ];
 
