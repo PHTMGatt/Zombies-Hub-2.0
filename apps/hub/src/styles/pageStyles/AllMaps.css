@@ -360,3 +360,81 @@
 }
 .map-search__clear:hover { color: #fff; }
 .map-search:has(.map-search__clear) { grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 0.5rem; }
+
+/* Maps page, 2026-12-19: image hero (Gorod-style) and one collapsible colour strip per game. */
+.maps-hero--art {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: clamp(2rem, 3.4vw, 2.9rem) max(1rem, calc((100% - 1240px) / 2)) clamp(1.5rem, 2.6vw, 2.2rem);
+  border-bottom: 1px solid #3c4c55;
+  background:
+    linear-gradient(90deg, #08111aeb 0%, #08111aa8 32%, #08111a40 62%, #08111a1a),
+    linear-gradient(0deg, #08111acc 0%, transparent 50%),
+    var(--maps-hero-art) center 62% / cover no-repeat #08111a;
+}
+.maps-hero--art .maps-intro { align-self: center; }
+.maps-hero__stamp {
+  margin: 0 0 .55rem;
+  color: #8fc9ee;
+  font: 700 .78rem/1.2 'Catalog Rajdhani', 'Arial Narrow', sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.maps-wrapper .maps-hero--art .page-title {
+  font-size: clamp(2.5rem, 4.2vw, 3.7rem);
+  text-shadow: 0 2px 18px #000a;
+}
+.maps-hero__meta { margin: .6rem 0 0; color: #c9d8e1; font-size: .92rem; line-height: 1.35; }
+.maps-hero--art .maps-controls { align-self: end; }
+
+.maps-era {
+  --era: #5aa7d6;
+  margin-top: 1.9rem;
+}
+.maps-era--bo2 { --era: #d3a54f; }
+.maps-era--bo3 { --era: #e27b43; }
+.maps-strip {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  min-height: 3.2rem;
+  margin-bottom: 1rem;
+  padding: .3rem .4rem .3rem 1rem;
+  border-left: 3px solid var(--era);
+  border-radius: 4px;
+  background: linear-gradient(95deg, color-mix(in srgb, var(--era) 26%, #0b151c), #0e1920 72%);
+}
+.maps-strip .game-title { font-size: clamp(1.35rem, 1.9vw, 1.7rem); line-height: 1.05; }
+.maps-strip .game-count { color: color-mix(in srgb, var(--era) 55%, #dfe8ee); }
+.maps-strip--sub {
+  margin-top: 1.6rem;
+  min-height: 2.9rem;
+  border-left-width: 2px;
+  background: linear-gradient(95deg, color-mix(in srgb, var(--era) 14%, #0b151c), #0e1920 72%);
+}
+.maps-strip--sub .game-title { font-size: clamp(1.1rem, 1.5vw, 1.3rem); }
+.maps-fold {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: color-mix(in srgb, var(--era) 70%, #fff);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+.maps-fold:hover { background: #ffffff10; color: #fff; }
+.maps-fold:focus-visible { outline: 2px solid var(--zh-accent); outline-offset: -3px; }
+.maps-fold svg { transition: transform .15s; }
+.maps-fold[aria-expanded='false'] svg { transform: rotate(-90deg); }
+@media (prefers-reduced-motion: reduce) { .maps-fold svg { transition: none; } }
+@media (max-width: 560px) {
+  .maps-hero--art { width: 100%; padding: 1.7rem .75rem 1.3rem; background-position: 0 0, 0 0, 62% 40%; }
+  .maps-wrapper .maps-hero--art .page-title { font-size: clamp(2.3rem, 11vw, 3rem); }
+  .maps-strip { gap: .6rem; padding-left: .8rem; }
+}

@@ -53,7 +53,7 @@ export function routeTitle(pathname) {
 
 export const SITE_DESCRIPTION = 'Zombies Hub 2.0 covers World at War to Black Ops 3 map guides, Easter eggs, side quests and speedrun references.';
 const pageDescriptions = {
-  '/allmaps': 'Browse the Zombies map index from World at War through Black Ops 3. Find dedicated guides, video references and maps still in progress.',
+  '/allmaps': 'Browse the Zombies map index from Black Ops 1 through Black Ops 3. Find dedicated guides, video references and maps still in progress.',
   '/easter-eggs': 'Find Call of Duty Zombies main Easter Egg walkthroughs and video guides. See which maps have complete guides and which are coming soon.',
   '/side-easter-eggs': 'Side Easter Egg guides for Call of Duty Zombies: smaller quests, songs and secrets map by map.',
   '/achievements': 'Your Zombies Hub 2.0 achievements: Easter Eggs you have marked complete, saved on this device.',

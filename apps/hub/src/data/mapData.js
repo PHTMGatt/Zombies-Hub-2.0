@@ -436,5 +436,6 @@ const mapData = [
   },
 ];
 
-export const catalogGames = ['World at War', 'Black Ops 1', 'Black Ops 2', 'Black Ops 3'];
+// World at War is out of scope for the hub (Bryen, 2026-12-19). Its four maps stay in the data for their info pages and search.
+export const catalogGames = ['Black Ops 1', 'Black Ops 2', 'Black Ops 3'];
 export default mapData;

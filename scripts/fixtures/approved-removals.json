@@ -5705,5 +5705,19 @@
     "replacedBy": [],
     "reason": "Bryen 2026-12-19: the round tracker is \"just adding more clutter to details we don't need. If you put it in on round 10 and it's round 10, it's not too hard to track.\" The wait itself stays in check 2 (that round + one full round).",
     "spec": "docs/sources/gorod-krovi.md, Dragon Egg and Gauntlet of Siegfried (Cooling)"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/allmaps"
+    ],
+    "texts": [
+      "All Zombies Maps"
+    ],
+    "replacedBy": [
+      "All Maps"
+    ],
+    "reason": "Bryen 2026-12-19: the big title and the four jump links on the left \"just don't seem in place\"; the Maps hero became an image hero with a shorter title. World at War left the catalog the same day: \"We're not doing anything for World at War.\"",
+    "spec": "apps/hub/src/pages/AllMaps.jsx, Maps hero"
   }
 ]
