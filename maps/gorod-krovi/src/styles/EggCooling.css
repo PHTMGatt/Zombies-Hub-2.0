@@ -5,3 +5,4 @@
 .gk-egg-cooling strong { color: #ffcaa5; }
 .gk-egg-cooling button { min-height: 44px; padding: .1rem 0; border: 0; background: transparent; color: #ffcaa5; font: inherit; font-size: .85rem; cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }
 .gk-egg-cooling :is(input,button):focus-visible { outline: 2px solid #ffcea8; outline-offset: 2px; }
+.gk-egg-cooling > p:empty { display: none; }

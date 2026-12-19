@@ -30,11 +30,10 @@ const buildables = [
     type: 'Quest Specialist',
     steps: [
       'Shoot down the Dragon Egg in the Hatchery and place it in a nest.',
-      'Let the dragon breathe on the egg, wait the required rounds, then pick it back up.',
+      'Let the dragon breathe on the egg, finish that round and one full round, then pick it back up.',
       'Fill the egg with Napalm Zombie kills, penetration multi-kills, then melee kills.',
       'Complete the Hatchery egg lockdown, wait the required rounds, then place the finished egg at spawn to receive the Gauntlet.',
     ],
-    note: 'The Gauntlet is used later for the final trophy and the Groph Module drop challenge.',
   },
 ];
 

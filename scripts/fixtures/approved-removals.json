@@ -5654,5 +5654,32 @@
     "text": "Collect the final shield part from the Operations Bunker / Department Store area.",
     "reason": "Bryen 2026-12-19: fold the shield checklist and the parts list into one short list; each row names the area and part, with its three spots as a sub-line. Same three areas, same facts.",
     "spec": "docs/sources/gorod-krovi.md, Guard of Fafnir parts"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "texts": [
+      "The Gauntlet is used later for the final trophy and the Groph Module drop challenge.",
+      "Let the dragon breathe on the egg, wait the required rounds, then pick it back up."
+    ],
+    "replacedBy": [
+      "Let the dragon breathe on the egg, finish that round and one full round, then pick it back up."
+    ],
+    "reason": "Bryen 2026-12-19: trim dead info from the Gauntlet checklist (reached from main-guide step 4). The later-use note is reference, not an action; 'the required rounds' is replaced by the actual wait (that round + one full round, docs/sources Cooling line).",
+    "spec": "docs/sources/gorod-krovi.md, Dragon Egg and Gauntlet of Siegfried"
+  },
+  {
+    "layer": "data",
+    "text": "The Gauntlet is used later for the final trophy and the Groph Module drop challenge.",
+    "reason": "Bryen 2026-12-19: trim dead info from the Gauntlet checklist (reached from main-guide step 4). The later-use note is reference, not an action; 'the required rounds' is replaced by the actual wait (that round + one full round, docs/sources Cooling line).",
+    "spec": "docs/sources/gorod-krovi.md, Dragon Egg and Gauntlet of Siegfried"
+  },
+  {
+    "layer": "data",
+    "text": "Let the dragon breathe on the egg, wait the required rounds, then pick it back up.",
+    "reason": "Bryen 2026-12-19: trim dead info from the Gauntlet checklist (reached from main-guide step 4). The later-use note is reference, not an action; 'the required rounds' is replaced by the actual wait (that round + one full round, docs/sources Cooling line).",
+    "spec": "docs/sources/gorod-krovi.md, Dragon Egg and Gauntlet of Siegfried"
   }
 ]

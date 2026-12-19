@@ -31,7 +31,7 @@ export default function Buildables({ back }) {
           <div className="gk-assembly-count"><span aria-live="polite">{complete} / {item.steps.length} complete</span><div className="gk-meter" aria-hidden="true">{item.steps.map(step => <span key={step} className={done.includes(step) ? 'is-on' : ''} />)}</div></div>
           <ul>{item.steps.map((step, i) => <li key={step} data-part={item.parts?.[i]?.id}><label><input type="checkbox" checked={done.includes(step)}
             onChange={event => save(event.target.checked ? [...done,step] : done.filter(value => value !== step))} /><span>{step}{item.parts?.[i]?.hint && <small className="gk-step-hint">{item.parts[i].hint}</small>}</span></label></li>)}</ul>
-          <p>{item.note}</p>
+          {item.note && <p>{item.note}</p>}
           {item.id === 'gauntlet' && <EggCooling />}
           {selected === item && back}
         </section>

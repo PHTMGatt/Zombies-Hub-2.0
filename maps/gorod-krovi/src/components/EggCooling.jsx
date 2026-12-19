@@ -34,7 +34,7 @@ export default function EggCooling() {
       placeholder="Round" value={value} onChange={event => setRound(event.target.value)} />
     <p role="status">{value
       ? <>Collect from the nest on <strong>round {Number(value) + 2}</strong>. Let round {Number(value) + 1} finish first.</>
-      : 'After the dragon breath ends, finish this round and the next full round.'}</p>
+      : null}</p>
     {value && <button type="button" onClick={() => { setRound(''); document.getElementById(field)?.focus(); }}>Clear round</button>}
   </div>;
 }

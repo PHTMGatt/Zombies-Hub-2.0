@@ -4,7 +4,6 @@ import { useRepeatHashLanding } from '../../../../shared/guide/useHashLanding';
 import { FiArrowUpRight } from 'react-icons/fi';
 import FlatGuide from '../../../../shared/guide/FlatGuide';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
-import EggCooling from '../components/EggCooling';
 import gorodGuideSteps from '../data/gorodGuideSteps';
 import steps from '../data/stepDetails';
 import controller from '../assets/gk-dragon-network-controller.webp';
@@ -67,8 +66,7 @@ export default function MainGuide() {
         {chapters.map(({ title, start, end }) => <section className="gk-chapter" key={title}>
           <header><span className="gk-label">Steps {String(start + 1).padStart(2,'0')}–{String(end).padStart(2,'0')}</span><h3>{title}</h3></header>
           <FlatGuide label={title} start={start + 1} steps={gorodGuideSteps.slice(start, end)}
-            references={steps} map="gorod-krovi" detailRoute={base + '/step-details'} photos={photos}
-            renderStepTools={step => step.id === 'egg' && <EggCooling />} />
+            references={steps} map="gorod-krovi" detailRoute={base + '/step-details'} photos={photos} />
         </section>)}
         <div className="gk-quest-end"><CompleteEasterEgg mapId="gorod-krovi" /><Link to="/side-easter-eggs/gk">Side Easter Egg video <FiArrowUpRight aria-hidden="true" /></Link></div>
       </section>
