@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
 import useRunList from '../components/useRunList';
-import EggCooling from '../components/EggCooling';
 import buildables from '../data/buildables';
 import '../styles/Buildables.css';
 
@@ -32,7 +31,6 @@ export default function Buildables({ back }) {
           <ul>{item.steps.map((step, i) => <li key={step} data-part={item.parts?.[i]?.id}><label><input type="checkbox" checked={done.includes(step)}
             onChange={event => save(event.target.checked ? [...done,step] : done.filter(value => value !== step))} /><span>{step}{item.parts?.[i]?.hint && <small className="gk-step-hint">{item.parts[i].hint}</small>}</span></label></li>)}</ul>
           {item.note && <p>{item.note}</p>}
-          {item.id === 'gauntlet' && <EggCooling />}
           {selected === item && back}
         </section>
       </section>;
