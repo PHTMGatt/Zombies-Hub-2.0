@@ -1,6 +1,5 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { useRepeatHashLanding } from '../../../../shared/guide/useHashLanding';
+import { Link } from 'react-router-dom';
 import { FiArrowUpRight } from 'react-icons/fi';
 import FlatGuide from '../../../../shared/guide/FlatGuide';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
@@ -48,20 +47,11 @@ function CommandReferences() {
 }
 
 export default function MainGuide() {
-  const navigate = useNavigate();
-  const repeatJump = useRepeatHashLanding();
   return <div className="gorod-main-guide">
     <div className="gk-mission-layout">
       <section className="gk-mission" aria-label="Quest sequence">
         <header className="gk-order-head">
           <h2>Quest sequence</h2>
-          <select className="gk-select" aria-label="Jump to quest step" value="" onChange={event => {
-            const id = event.target.value;
-            if (id && !repeatJump(id)) navigate('#' + id);
-          }}>
-            <option value="">Jump to step</option>
-            {gorodGuideSteps.map((step, i) => <option key={step.id} value={step.id}>{i + 1}. {step.title}</option>)}
-          </select>
         </header>
         {chapters.map(({ title, start, end }) => <section className="gk-chapter" key={title}>
           <header><span className="gk-label">Steps {String(start + 1).padStart(2,'0')}–{String(end).padStart(2,'0')}</span><h3>{title}</h3></header>

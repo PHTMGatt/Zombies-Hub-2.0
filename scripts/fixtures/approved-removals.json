@@ -5681,5 +5681,17 @@
     "text": "Let the dragon breathe on the egg, wait the required rounds, then pick it back up.",
     "reason": "Bryen 2026-12-19: trim dead info from the Gauntlet checklist (reached from main-guide step 4). The later-use note is reference, not an action; 'the required rounds' is replaced by the actual wait (that round + one full round, docs/sources Cooling line).",
     "spec": "docs/sources/gorod-krovi.md, Dragon Egg and Gauntlet of Siegfried"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi"
+    ],
+    "texts": [
+      "Jump to step"
+    ],
+    "replacedBy": [],
+    "reason": "Bryen 2026-12-19: \"Get rid of that whole jump to step thing. It's terrible. Don't need it.\" The quest list is short enough to scroll; deep links (#step-id) still land on each step.",
+    "spec": "maps/gorod-krovi/src/pages/MainGuide.jsx, Quest sequence header"
   }
 ]

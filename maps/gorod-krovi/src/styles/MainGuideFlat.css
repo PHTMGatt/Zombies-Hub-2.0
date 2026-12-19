@@ -5,7 +5,6 @@
 .gorod-module .gk-order-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; }
 .gorod-module .gk-order-head h2, .gorod-module .gk-command > h2 { font: 900 clamp(1.95rem, 3.2vw, 3rem)/1 var(--gk-display); text-transform: uppercase; letter-spacing: -.015em; }
 .gorod-module .gk-order-head h2 { margin: 0; }
-.gorod-module .gk-order-head .gk-select { width: 8.8rem; font: 700 .98rem var(--gk-label); background: #37281e; }
 .gorod-module .gk-chapter > header { display: flex; align-items: center; gap: .85rem; padding: .63rem clamp(1rem, 2vw, 1.8rem); background: linear-gradient(95deg,#613321df,#40291ddc 65%,#35271e); border-block: 1px solid var(--gk-rule); }
 .gorod-module .gk-chapter > header h3 { margin: 0; font: 700 1.25rem/1.13 var(--gk-label); }
 .gorod-module .gk-chapter > header .gk-label { flex: none; color: #ffc69e; font-size: .82rem; letter-spacing: .04em; }
@@ -41,7 +40,6 @@
 @media(max-width:440px) {
   .gorod-module .gk-order-head { gap: .4rem; }
   .gorod-module .gk-order-head h2 { font-size: 1.85rem; }
-  .gorod-module .gk-order-head .gk-select { width: 8.2rem; }
   .gorod-module .gk-chapter > header { gap: .55rem; }
   .gorod-module .gk-chapter > header h3 { font-size: 1.1rem; }
 }
