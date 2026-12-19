@@ -50,6 +50,8 @@ export default function MainGuide() {
   // Step groups can be folded away; all open on every visit. A link to a step opens its group.
   const [closed, setClosed] = useState({});
   const { hash, key } = useLocation();
+  const allClosed = chapters.every(({ title }) => closed[title]);
+  const setAll = shut => setClosed(Object.fromEntries(chapters.map(({ title }) => [title, shut])));
   useEffect(() => {
     const id = decodeURIComponent(hash.slice(1));
     const at = gorodGuideSteps.findIndex(step => step.id === id);
@@ -63,6 +65,8 @@ export default function MainGuide() {
       <section className="gk-mission" aria-label="Quest sequence">
         <header className="gk-order-head">
           <h2>Quest sequence</h2>
+          <button type="button" className="gk-fold-all" aria-expanded={!allClosed} aria-controls={chapters.map((_, i) => 'gk-group-' + i).join(' ')}
+            onClick={() => setAll(!allClosed)}><FiChevronDown aria-hidden="true" />{allClosed ? 'Expand all' : 'Collapse all'}</button>
         </header>
         {chapters.map(({ title, start, end }, i) => <section className="gk-chapter" key={title}>
           <header><span className="gk-label">Steps {String(start + 1).padStart(2,'0')}–{String(end).padStart(2,'0')}</span><h3>{title}</h3>

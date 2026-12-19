@@ -12,6 +12,11 @@
 .gorod-module .gk-fold svg { transition: transform .15s; }
 .gorod-module .gk-fold[aria-expanded='false'] svg { transform: rotate(-90deg); }
 .gorod-module .gk-fold:hover { color: #fff0dd; }
+.gorod-module .gk-fold-all { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; padding: 0 .2rem; border: 0; background: transparent; color: #ffc69e; font: 700 .95rem var(--gk-label); cursor: pointer; }
+.gorod-module .gk-fold-all svg { font-size: 1.15rem; transition: transform .15s; }
+.gorod-module .gk-fold-all[aria-expanded='false'] svg { transform: rotate(-90deg); }
+.gorod-module .gk-fold-all:hover { color: #fff0dd; }
+.gorod-module .gk-fold-all:focus-visible { outline: 2px solid #ffcea8; outline-offset: 2px; }
 .gorod-module .gk-fold:focus-visible { outline: 2px solid #ffcea8; outline-offset: -4px; }
 .gorod-module .gk-chapter .flat-guide { width: 100%; padding: 0 clamp(.9rem, 2vw, 1.8rem); }
 .gorod-module .gk-chapter .flat-guide__step { grid-template-columns: 2.15rem minmax(0,1fr); gap: .7rem; padding: .8rem 0 .72rem; scroll-margin-top: calc(var(--hub-pin-height) + .75rem); }
