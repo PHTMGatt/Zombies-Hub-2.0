@@ -473,3 +473,8 @@
   .maps-hero--art .map-filter__options { display: flex; width: 100%; }
   .maps-hero--art .map-filter__option { flex: 1; justify-content: center; padding-inline: .4rem; gap: .35rem; }
 }
+
+/* Main EEs quest scenes (2026-12-19): the scene fills the card (no blurred letterbox); its dark lower quarter sits
+   under the catalog name band, so the name reads on the art like the labeled covers. */
+.allmaps-art-grid .map-card--scene .bg-main { background-size: cover; background-position: center 18%; }
+.allmaps-art-grid .map-card--scene .map-card__art-backdrop { display: none; }

@@ -26,13 +26,13 @@ function useNearViewport() {
   return [ref, near];
 }
 
-export default function MapCard({ map, isPreview = true, disableLink = false, to, badge, badgeKind, catalogState, artworkOnly = false }) {
+export default function MapCard({ map, isPreview = true, disableLink = false, to, badge, badgeKind, catalogState, artworkOnly = false, scene }) {
   const dlcId = useId();
   const [cardRef, near] = useNearViewport();
   const [preview, setPreview] = useState(null);
   const [decoded, setDecoded] = useState(null);
   const isOriginal = map.slug === 'origins' && map.game === 'Black Ops 2';
-  const { src, alternate } = catalogCardArtwork(map);
+  const { src, alternate } = scene ? { src: scene, alternate: null } : catalogCardArtwork(map);
   const game = map.videoEditions ? map.videoEditions.map(edition => edition.game.replace('Black Ops ', '')).join(' / ') : null;
   const gameLabel = game ? 'Black Ops ' + game : map.game;
   const dlcLabel = game ? map.dlc + ' · Chronicles' : map.dlc;
@@ -61,7 +61,7 @@ export default function MapCard({ map, isPreview = true, disableLink = false, to
   const target = to ?? `/info/${map.slug}?game=${encodeURIComponent(map.game)}`;
   const link = disableLink ? {} : { to: target, state: to ? undefined : catalogState, 'aria-label': [map.name, gameLabel, isOriginal && 'Original guide', detail].filter(Boolean).join(' — ') };
   return (
-    <Wrapper {...link} ref={cardRef} className={`map-card ${artworkOnly ? 'map-card--art' : isPreview ? 'preview-card' : 'lore-card'}`}
+    <Wrapper {...link} ref={cardRef} className={`map-card ${artworkOnly ? 'map-card--art' : isPreview ? 'preview-card' : 'lore-card'}${scene ? ' map-card--scene' : ''}`}
       aria-describedby={dlcId} data-map={map.slug} data-game={map.game}
       onPointerEnter={event => setPreview(event.pointerType === 'touch' ? null : 'scene')}
       onPointerLeave={() => setPreview(null)}
