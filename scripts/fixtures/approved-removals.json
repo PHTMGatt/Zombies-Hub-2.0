@@ -5719,5 +5719,41 @@
     ],
     "reason": "Bryen 2026-12-19: the big title and the four jump links on the left \"just don't seem in place\"; the Maps hero became an image hero with a shorter title. World at War left the catalog the same day: \"We're not doing anything for World at War.\"",
     "spec": "apps/hub/src/pages/AllMaps.jsx, Maps hero"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/easter-eggs"
+    ],
+    "texts": [
+      "Main quests",
+      "Easter Egg Maps",
+      "19",
+      "quest-enabled maps",
+      "BO1",
+      "BO2",
+      "5",
+      "10",
+      "BO3"
+    ],
+    "replacedBy": [
+      "Main Easter Eggs",
+      "Full guides",
+      "Video guides",
+      "Black Ops 2",
+      "DLC 4 – Apocalypse",
+      "Black Ops 3",
+      "Zombies Chronicles",
+      "quests",
+      "Origins"
+    ],
+    "reason": "Bryen 2026-12-19: Main EEs uses the same rectangle art card, image hero and game strips as Maps (\"It went from a rectangle card to more of a square card, and I don't like that\"), and its Show filter is one clean control (All / Full guides / Video guides; the one map-info quest stays under All). Same counts, worded per game strip.",
+    "spec": "apps/hub/src/pages/EasterEggs.jsx, Main EEs card pass",
+    "keptOn": {
+      "/": [
+        "19",
+        "main EE releases"
+      ]
+    }
   }
 ]

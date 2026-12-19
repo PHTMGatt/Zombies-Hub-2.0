@@ -5,10 +5,9 @@ const fullGuide = map => dedicatedGuideSet.has(map.slug);
 
 export const MAP_FILTERS = {
   'easter-eggs': [
-    { id: 'all', label: 'All quests', matches: () => true },
+    { id: 'all', label: 'All', matches: () => true },
     { id: 'full-guides', label: 'Full guides', matches: fullGuide },
     { id: 'video-guides', label: 'Video guides', matches: (map, { hasVideo } = {}) => !fullGuide(map) && Boolean(hasVideo?.(map.slug, map)) },
-    { id: 'map-info', label: 'Map info', matches: (map, { hasVideo } = {}) => !fullGuide(map) && !hasVideo?.(map.slug, map) },
   ],
 };
 

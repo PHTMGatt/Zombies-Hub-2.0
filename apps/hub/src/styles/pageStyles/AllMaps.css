@@ -438,3 +438,38 @@
   .maps-wrapper .maps-hero--art .page-title { font-size: clamp(2.3rem, 11vw, 3rem); }
   .maps-strip { gap: .6rem; padding-left: .8rem; }
 }
+
+/* Main EEs Show filter, 2026-12-19: one segmented control on the image hero (the page's only extra navigation). */
+.maps-hero--art .map-filter { margin: 0; max-width: none; }
+.maps-hero--art .map-filter__legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.maps-hero--art .map-filter__options {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #3c4c55;
+  border-radius: 6px;
+  background: #08111ad9;
+}
+.maps-hero--art .map-filter__option {
+  border: 0;
+  border-radius: 4px;
+  padding-inline: .9rem;
+  color: #c9d8e1;
+  white-space: nowrap;
+}
+.maps-hero--art .map-filter__option:hover { background: #ffffff0d; }
+.maps-hero--art .map-filter__option:has(input:checked) { color: #fff; background: #1d3a4f; }
+.maps-hero--art .map-filter__count { color: #8fc9ee; background: transparent; padding: 0; }
+@media (min-width: 980px) { .quest-hero.maps-hero--art .maps-controls { justify-self: end; } }
+@media (max-width: 560px) {
+  .maps-hero--art .map-filter__options { display: flex; width: 100%; }
+  .maps-hero--art .map-filter__option { flex: 1; justify-content: center; padding-inline: .4rem; gap: .35rem; }
+}

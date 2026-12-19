@@ -45,7 +45,9 @@ test('the Full guides chip counts guides, not cards', () => {
 
 test('the other chips count the cards they show', () => {
   const eggs = filterCounts('easter-eggs', quests, { hasVideo });
-  assert.equal(eggs.all, eggs['full-guides'] + eggs['video-guides'] + eggs['map-info']);
+  // The one quest with neither a guide nor a video ("Map info") shows under All only (Bryen, 2026-12-19: one clean control).
+  assert(eggs.all >= eggs['full-guides'] + eggs['video-guides']);
+  assert.equal(eggs['map-info'], undefined);
   assert.equal(eggs['video-guides'], applyFilter('easter-eggs', 'video-guides', quests, { hasVideo }).length);
 });
 
