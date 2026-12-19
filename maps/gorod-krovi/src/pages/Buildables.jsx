@@ -4,9 +4,12 @@ import useHashFocus from '../../../../shared/guide/useHashFocus';
 import useRunList from '../components/useRunList';
 import buildables from '../data/buildables';
 import '../styles/Buildables.css';
+import shieldArt from '../assets/gk-item-shield-parts.webp';
+import controllerArt from '../assets/gk-item-dragon-controller.webp';
+import gauntletArt from '../assets/gk-item-gauntlet.webp';
 
 // One item picture per card (the item itself, not a spawn spot). Art is pending: see the item-art brief.
-const itemArt = {};
+const itemArt = { 'shield-parts': shieldArt, 'dragon-controller': controllerArt, gauntlet: gauntletArt };
 const steps = buildables.flatMap(item => item.steps);
 
 export default function Buildables({ back }) {
