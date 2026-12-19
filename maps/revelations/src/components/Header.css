@@ -73,3 +73,8 @@
 @media (prefers-reduced-motion: reduce) {
   .revelations-module .rev-nav-link { transition: none; }
 }
+
+/* Bryen, 2026-12-19: the tab row stays on the LEFT, under the title, at every desktop width. */
+@media (min-width: 769px) {
+  .revelations-module .rev-header { flex-direction: column; align-items: flex-start; }
+}

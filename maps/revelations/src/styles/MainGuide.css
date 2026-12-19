@@ -367,3 +367,21 @@
   .revelations-module .rev-print-guide li { break-inside: avoid; margin-bottom: .8rem; }
   .revelations-module .rev-print-guide p { margin: .18rem 0; }
 }
+
+/* Bryen, 2026-12-19: the 1-12 step list on the RIGHT ("changes the feel"). One line; phones keep their stacked order. */
+@media (min-width: 769px) {
+  .revelations-module .rev-quest { grid-template-columns: minmax(0, 2.12fr) minmax(232px, .78fr); grid-template-areas: 'article rail'; }
+}
+
+/* Bryen, 2026-12-19 (option A): Masks & Helmets stays its own card, but lines up with the step card: same column,
+   same border, corners, glass and side padding, so the two read as a pair without touching. */
+.revelations-module .rev-quest-focus { gap: .8rem; }
+.revelations-module .rev-headgear-link {
+  min-height: 68px;
+  padding: .55rem clamp(1.15rem, 2.5vw, 2rem);
+  border: 1px solid var(--rev-metal);
+  border-radius: 12px;
+  background: var(--rev-glass);
+  box-shadow: 0 12px 35px #03061273, inset 0 1px #d8edff10;
+}
+.revelations-module .rev-headgear-link:hover { border-color: #7594ac; }
