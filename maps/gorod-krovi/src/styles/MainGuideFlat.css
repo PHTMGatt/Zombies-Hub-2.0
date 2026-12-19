@@ -45,11 +45,3 @@
   .gorod-module .gk-chapter > header { gap: .55rem; }
   .gorod-module .gk-chapter > header h3 { font-size: 1.1rem; }
 }
-/* Dragon Egg route, inside step 04: six stops in order, wraps to a column on a phone. */
-.gorod-module .gk-egg-route { display: flex; flex-wrap: wrap; gap: .4rem; margin: .55rem 0 .3rem; padding: 0; list-style: none; counter-reset: egg; }
-.gorod-module .gk-egg-route li { counter-increment: egg; position: relative; display: flex; flex-direction: column; gap: .12rem; padding: .42rem .7rem .42rem 1.85rem; border: 1px solid #7a5640; border-radius: 3px; background: #3a271c; font: 600 .95rem/1.3 var(--gk-label); color: #f6e2cd; }
-.gorod-module .gk-egg-route li::before { content: counter(egg); position: absolute; left: .6rem; top: .42rem; color: #f0a274; font: 900 .95rem/1.3 var(--gk-display); }
-.gorod-module .gk-egg-route strong { color: #ffcaa5; }
-.gorod-module .gk-egg-route span { font: 500 .88rem/1.35 inherit; font-family: inherit; color: #e8cdb5; }
-.gorod-module .gk-egg-route .gk-egg-route__note { color: var(--gk-muted); font-size: .82rem; }
-@media(max-width:440px) { .gorod-module .gk-egg-route { flex-direction: column; } }

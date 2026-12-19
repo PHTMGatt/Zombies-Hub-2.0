@@ -19,10 +19,6 @@ import '../styles/MainGuideFlat.css';
 const base = '/maps/gorod-krovi';
 const terminals = steps.find(step => step.id === 'dragon-network').refs.find(ref => ref.label === 'Code cylinder → terminal').items;
 const wheels = steps.find(step => step.id === 'kronos').refs.find(ref => ref.label === 'Letter wheels').items;
-const eggRefs = steps.find(step => step.id === 'egg').refs;
-const eggRoute = eggRefs.find(ref => ref.type === 'sequence').items;
-const eggTrials = eggRefs.find(ref => ref.label === 'Three trials').items;
-const eggCount = eggRefs.find(ref => ref.type === 'facts').items.find(item => item.k.startsWith('Trial counts')).v;
 const chapters = [
   { title: 'Open the dragon network', start: 0, end: 4 },
   { title: 'Activate S.O.P.H.I.A.', start: 4, end: 6 },
@@ -38,15 +34,6 @@ const photos = {
   'dragon-boss': { src: dragon, alt: 'The dragon’s exposed wound in the boss arena' },
   nikolai: { src: mech, alt: 'The four glowing targets on Nikolai’s mech' },
 };
-
-// The egg route lives in the step itself (stepDetails.js data), so the player never leaves the guide for it.
-function EggRoute() {
-  return <ol className="gk-egg-route" aria-label="Dragon Egg route">
-    {eggRoute.map(item => <li key={item}>{item === '3 trials'
-      ? <><strong>3 trials</strong><span>{eggTrials.join(' · ')}</span><span className="gk-egg-route__note">{eggCount}</span></>
-      : item}</li>)}
-  </ol>;
-}
 
 function CommandReferences() {
   return <aside className="gk-command" aria-label="Dragon Command references">
@@ -81,7 +68,7 @@ export default function MainGuide() {
           <header><span className="gk-label">Steps {String(start + 1).padStart(2,'0')}–{String(end).padStart(2,'0')}</span><h3>{title}</h3></header>
           <FlatGuide label={title} start={start + 1} steps={gorodGuideSteps.slice(start, end)}
             references={steps} map="gorod-krovi" detailRoute={base + '/step-details'} photos={photos}
-            renderStepTools={step => step.id === 'egg' && <><EggRoute /><EggCooling /></>} />
+            renderStepTools={step => step.id === 'egg' && <EggCooling />} />
         </section>)}
         <div className="gk-quest-end"><CompleteEasterEgg mapId="gorod-krovi" /><Link to="/side-easter-eggs/gk">Side Easter Egg video <FiArrowUpRight aria-hidden="true" /></Link></div>
       </section>

@@ -28,7 +28,7 @@ const gorodGuideSteps = [
   {
     id: 'egg',
     title: 'Dragon Egg → Gauntlet',
-    goal: 'Let dragon breath heat the egg. Finish that round and one full round, then collect it for the three trials and Hatchery incubation.',
+    goal: 'Shoot it down in the Hatchery → heat it in the Dragon Command nest, wait that round + 1 → napalm, multi-kill and melee trials (about 10 each) → Hatchery basement incubator → spawn tombstone.',
     links: [{ to: `${BASE}/buildables`, section: 'gauntlet', label: 'Gauntlet checklist' }, { to: DETAILS, section: 'step-4', label: 'Step details' }],
   },
   {
