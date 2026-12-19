@@ -114,6 +114,28 @@
 }
 
 .revelations-module .rev-regions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; }
+
+/* Egg Locations (sample for Bryen, 2026-12-19: "region cards a bit small... maybe a bit of colour").
+   Taller cards, larger names, and a thin colour edge per region so the four read apart at a glance. */
+.revelations-module .egg-locations-page .rev-regions { gap: .5rem; }
+.revelations-module .egg-locations-page .rev-regions__part { white-space: nowrap; }
+.revelations-module .egg-locations-page .rev-regions button {
+  --region-tint: #b8c8fe;
+  min-height: 60px;
+  padding: .55rem .5rem .55rem .8rem;
+  font-size: .97rem;
+  border-left: 3px solid color-mix(in srgb, var(--region-tint) 70%, transparent);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--region-tint) 9%, rgb(2 9 21 / 55%)), rgb(2 9 21 / 45%) 70%);
+}
+.revelations-module .egg-locations-page .rev-regions button:nth-child(1) { --region-tint: #e58b6b; }
+.revelations-module .egg-locations-page .rev-regions button:nth-child(2) { --region-tint: #7fd6a4; }
+.revelations-module .egg-locations-page .rev-regions button:nth-child(3) { --region-tint: #e7c46e; }
+.revelations-module .egg-locations-page .rev-regions button:nth-child(4) { --region-tint: #8fb8ff; }
+.revelations-module .egg-locations-page .rev-regions button[aria-pressed="true"] {
+  border-left-color: var(--region-tint);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--region-tint) 22%, #0a1421), #162339);
+  box-shadow: none;
+}
 .revelations-module .rev-regions button {
   min-height: 44px;
   padding: .35rem .55rem;

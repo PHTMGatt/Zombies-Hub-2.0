@@ -17,7 +17,9 @@ export function RevRegionPicker({ regions, current, onSelect }) {
       <div className="rev-regions" role="group" aria-label="Region">
         {regions.map((region) => (
           <button key={region} type="button" aria-pressed={current === region} onClick={() => onSelect(region)}>
-            {region}
+            {String(region).split(' / ').map((part, i) => (
+              <React.Fragment key={part}>{i > 0 && ' / '}<span className="rev-regions__part">{part}</span></React.Fragment>
+            ))}
           </button>
         ))}
       </div>
