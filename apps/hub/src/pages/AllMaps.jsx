@@ -3,7 +3,7 @@ import { useNavigationType } from 'react-router-dom';
 import useSearchQuery from '../../../../shared/search/useSearchQuery';
 import { MAP_ALIASES, MAP_NAMES, normalize, normalizeQuery } from '../../../../shared/search/searchIndex';
 import { IoSearchOutline } from 'react-icons/io5';
-import heroArt from '../assets/images/Featured/remastered/revelations.webp';
+import heroArt from '../assets/images/Featured/heroes/hero-maps.webp';
 import useHashFocus from '../../../../shared/guide/useHashFocus';
 import useHashLanding from '../../../../shared/guide/useHashLanding';
 import mapData, { catalogGames as games } from '../data/mapData';

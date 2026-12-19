@@ -8,7 +8,7 @@ import sideEEArtwork from '../data/sideShelfArtwork';
 import HubHero from '../components/HubHero';
 import GameStrips from '../components/GameStrips';
 import { catalogGames } from '../data/mapData';
-import heroArt from '../assets/images/Featured/remastered/frozen-clocktower.webp';
+import heroArt from '../assets/images/Featured/heroes/hero-side-ee.webp';
 import '../styles/pageStyles/AllMaps.css';
 import '../styles/SideEE/SideEasterEggList.css';
 
@@ -29,7 +29,7 @@ export default function SideEasterEggList() {
   const { unlocked } = useSpeedrunUnlock();
   return (
     <div className="maps-wrapper side-ee-wrapper">
-      {/* Same image hero as Maps and Main EEs; the art is a placeholder until Astra's purpose-made Side EEs hero. */}
+      {/* Same image hero as Maps and Main EEs (purpose-made set, 2026-12-19). */}
       <HubHero art={heroArt} className="side-ee-hero" stamp="Call of Duty Zombies · Side quests" title="Side Easter Eggs"
         meta="Music eggs, secret weapons and speedrun routes by map." />
     <div className="ee-page-wrapper side-ee-list-page">

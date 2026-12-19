@@ -11,3 +11,5 @@ Game artwork and screenshots depict Treyarch’s Call of Duty Zombies maps. Thes
 - Mob of the Dead shows [Anthony Saunders’ Alcatraz docks environment](https://www.anthonysaundersdesigns.com/new-page). Shadows of Evil shows the [Ruby Rabbit reveal image](https://zfrr.me/hub/shadows-of-evil-beast-and-districts/).
 
 - The projection-booth masthead is an original atmospheric illustration. The side quest chapter stills in `Secrets/` are in-game captures from [COD Zombies Guides](https://github.com/PlagueFPS/cod-zombies/tree/master/public/content). Their filenames retain the map and subject.
+
+- The All Maps, Main Easter Eggs and Side Easter Eggs page banners in `Featured/heroes/` are original illustrations made for the Hub (2026-12-19); they copy no game screenshot.

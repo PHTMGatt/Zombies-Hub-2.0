@@ -240,7 +240,6 @@
 
 /* Image hero above the list (2026-12-19), like Maps and Main EEs. */
 .side-ee-wrapper .side-ee-list-page { padding-top: clamp(1.6rem, 3vw, 2.4rem); }
-.side-ee-hero.maps-hero--art { background-position: 0 0, 0 0, center 38%; }
 
 /* Version B: cards sit under the game strips, left-aligned like Maps (no centring of short rows). */
 .side-ee-strips .maps-era:first-child { margin-top: 0; }

@@ -369,9 +369,9 @@
   padding: clamp(2rem, 3.4vw, 2.9rem) max(1rem, calc((100% - 1240px) / 2)) clamp(1.5rem, 2.6vw, 2.2rem);
   border-bottom: 1px solid #3c4c55;
   background:
-    linear-gradient(90deg, #08111aeb 0%, #08111aa8 32%, #08111a40 62%, #08111a1a),
+    linear-gradient(90deg, #08111acc 0%, #08111a73 30%, #08111a14 58%, transparent),
     linear-gradient(0deg, #08111acc 0%, transparent 50%),
-    var(--maps-hero-art) center 62% / cover no-repeat #08111a;
+    var(--maps-hero-art, linear-gradient(120deg, #0d1a22, #08111a 60%)) center / cover no-repeat #08111a;
 }
 .maps-hero--art .maps-intro { align-self: center; }
 .maps-hero__stamp {
@@ -434,7 +434,7 @@
 .maps-fold[aria-expanded='false'] svg { transform: rotate(-90deg); }
 @media (prefers-reduced-motion: reduce) { .maps-fold svg { transition: none; } }
 @media (max-width: 560px) {
-  .maps-hero--art { width: 100%; padding: 1.7rem .75rem 1.3rem; background-position: 0 0, 0 0, 62% 40%; }
+  .maps-hero--art { width: 100%; padding: 1.7rem .75rem 1.3rem; background-position: 0 0, 0 0, var(--maps-hero-focus, 60% 50%); }
   .maps-wrapper .maps-hero--art .page-title { font-size: clamp(2.3rem, 11vw, 3rem); }
   .maps-strip { gap: .6rem; padding-left: .8rem; }
 }

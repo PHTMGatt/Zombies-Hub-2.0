@@ -6,7 +6,7 @@ import GameStrips from '../components/GameStrips';
 import HubHero from '../components/HubHero';
 import { mainEggStatus, hasVideo } from '../data/guideStatus';
 import { applyFilter, displayEditions, filterCounts } from '../data/mapFilters';
-import heroArt from '../assets/images/Featured/Origins-trenches.webp';
+import heroArt from '../assets/images/Featured/heroes/hero-main-ee.webp';
 import '../styles/pageStyles/AllMaps.css';
 
 const quests = mapData.filter(map => map.isEasterEgg && catalogGames.includes(map.game));
@@ -20,7 +20,7 @@ export default function EasterEggs() {
     .flatMap(map => map.videoEditions ?? [map]);
   return (
     <div className="maps-wrapper quest-catalog">
-      <HubHero art={heroArt} className="quest-hero" stamp="Call of Duty Zombies · Main quests" title="Main Easter Eggs"
+      <HubHero art={heroArt} phoneFocus="65% 50%" className="quest-hero" stamp="Call of Duty Zombies · Main quests" title="Main Easter Eggs"
         meta={`${counts['full-guides']} full guides · ${counts['video-guides']} video guides`}>
         <MapFilter page="easter-eggs" value={show} onChange={setShow} counts={counts} />
       </HubHero>
