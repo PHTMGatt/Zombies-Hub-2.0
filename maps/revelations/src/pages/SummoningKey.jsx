@@ -4,7 +4,6 @@ import GuideVideoPlayer from '../components/GuideVideoPlayer';
 import RevReferenceDesk from '../components/RevReferenceDesk';
 import RevSectionHeader from '../components/RevSectionHeader';
 import ThrowJumpList from '../components/ThrowJumpList';
-import filmPoster from '../assets/rev-ref/codenamepizza-tt3mpH7Rrfo.jpg';
 import { HUNT_VIDEO, throwsTargets } from '../data/huntData';
 import '../styles/Reference.css';
 
@@ -47,7 +46,7 @@ export default function SummoningKey() {
         <RevReferenceDesk media={
           <div className="rev-throw-film">
             <GuideVideoPlayer ref={videoRef} title="Revelations Summoning Key throws"
-              poster={target.photo} filmPoster={filmPoster} clip={target} />
+              poster={target.photo} clip={target} />
             <a className="rev-throw-credit" href={`https://www.youtube.com/watch?v=${HUNT_VIDEO.id}&t=${target.start}s`}
               target="_blank" rel="noreferrer">Film by {HUNT_VIDEO.author}<span aria-hidden="true"> ↗</span></a>
           </div>

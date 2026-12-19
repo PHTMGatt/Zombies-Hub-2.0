@@ -32,3 +32,7 @@ All 46 armory originals are retained. The three phase landmarks on Main Quest le
 | Boss / step details | The ground orb and exposed orange chest are separate frames with different actions. The occupied Double Tap bridge still is a Theatre location reference. |
 
 Independent footage and caption audit: active Der source record, independentArtEditionVerification20261209.fixes. SBZ’s feeding chapter (05:04) replaces the conflicting base-bow clip. The guide leaves the disputed teleporter cost and gondola grenade count unspecified. Public image rights and Bryen’s live design review remain separate from this local comparison.
+
+## Removed 2026-12-19 (Tier 3 image audit)
+
+Unused third-party frames removed from the repo: `boss-electrical-ball.webp`, `electrified-bonfire.webp`, `panzer-ragnarok-part.webp`, `storm-bow-anti-gravity-panel.webp` (armory) and `keeper-charge-illustration.webp`, `keeper-ground-orb.webp`, `keeper-open-chest.webp`, `double-tap-bridge-ritual.webp` (images). No page loaded them. See `D:/Code/_handoff/zombies-tier3-removal-2026-12-19.md`.

@@ -299,7 +299,7 @@ S20 is a public community transcription of PC game logic. S21 documents what a m
 
 ## Chapter illustrations and mannequin portraits
 
-- The film card uses CodeNamePizza’s original cover for [the S4 guide](https://www.youtube.com/watch?v=tt3mpH7Rrfo). [Creator thumbnail](https://i.ytimg.com/vi/tt3mpH7Rrfo/maxresdefault.jpg)
+- The film card shows the selected target's location photo; the creator's YouTube thumbnail is no longer stored in the repo. The film itself is [CodeNamePizza's S4 guide](https://www.youtube.com/watch?v=tt3mpH7Rrfo), credited under the player.
 - The chapter illustration shows the Key in flight beneath the Kino chandelier. CodeNamePizza shows the Key and chandelier together at [9:56](https://www.youtube.com/watch?v=tt3mpH7Rrfo&t=596s) and reaches the red barrel at Nacht seventh in his route. The Photo control uses the original credited landmark images.
 
 - The other eleven chapter illustrations follow the corresponding quest actions in the S4 film. The eight new portraits depict the headgear on studio mannequins. Al’s Hat still has its original pickup instructions.

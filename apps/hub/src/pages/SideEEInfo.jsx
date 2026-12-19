@@ -18,7 +18,7 @@ import { revSteps, revSources } from '../data/sideEE/REV';
 import '../styles/SideEE/SideEEInfo.css';
 
 import castle from '../assets/images/Featured/DE.webp';
-import docks from '../assets/images/Featured/Alcatraz-docks.webp';
+import docks from '../assets/images/Catalog/clean/BO2/mob-of-the-dead.webp';
 import city from '../assets/images/Featured/Ruby-Rabbit.webp';
 import dragon from '../assets/images/Featured/GK.webp';
 import islands from '../assets/images/Featured/Rev.webp';
