@@ -18,3 +18,6 @@
 .gorod-module .gk-item-art.is-placeholder span { color: #8f7a68; font: 700 .85rem var(--gk-label); letter-spacing: .12em; text-transform: uppercase; }
 .gorod-module .gk-step-hint { display: block; margin: .15rem 0 0 .9rem; color: #b39c88; font-size: .85rem; line-height: 1.35; }
 @media(max-width:710px) { .gorod-module .gk-workbench { grid-template-columns: 1fr; gap: 1rem; } }
+/* Stand-in item art (2026-12-19): marked until Bryen's own screenshots replace it. */
+.gorod-module .gk-item-figure { position: relative; margin: 0; }
+.gorod-module .gk-item-figure.is-stand-in figcaption { position: absolute; top: .55rem; left: .55rem; padding: .2rem .5rem; border: 1px dashed #c79b7c; background: #1a1512e6; color: #f2d2b8; font: 700 .72rem var(--gk-label); letter-spacing: .12em; text-transform: uppercase; }
