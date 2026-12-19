@@ -8,6 +8,11 @@
 .gorod-module .gk-chapter > header { display: flex; align-items: center; gap: .85rem; padding: .63rem clamp(1rem, 2vw, 1.8rem); background: linear-gradient(95deg,#613321df,#40291ddc 65%,#35271e); border-block: 1px solid var(--gk-rule); }
 .gorod-module .gk-chapter > header h3 { margin: 0; font: 700 1.25rem/1.13 var(--gk-label); }
 .gorod-module .gk-chapter > header .gk-label { flex: none; color: #ffc69e; font-size: .82rem; letter-spacing: .04em; }
+.gorod-module .gk-fold { margin-left: auto; flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-block: -.5rem; margin-right: -.6rem; border: 0; background: transparent; color: #ffc69e; font-size: 1.25rem; cursor: pointer; }
+.gorod-module .gk-fold svg { transition: transform .15s; }
+.gorod-module .gk-fold[aria-expanded='false'] svg { transform: rotate(-90deg); }
+.gorod-module .gk-fold:hover { color: #fff0dd; }
+.gorod-module .gk-fold:focus-visible { outline: 2px solid #ffcea8; outline-offset: -4px; }
 .gorod-module .gk-chapter .flat-guide { width: 100%; padding: 0 clamp(.9rem, 2vw, 1.8rem); }
 .gorod-module .gk-chapter .flat-guide__step { grid-template-columns: 2.15rem minmax(0,1fr); gap: .7rem; padding: .8rem 0 .72rem; scroll-margin-top: calc(var(--hub-pin-height) + .75rem); }
 .gorod-module .gk-chapter .flat-guide__step:target { box-shadow: inset 3px 0 #f68e62; background: #492b1d; padding-inline: .65rem; }

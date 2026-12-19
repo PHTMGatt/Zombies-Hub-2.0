@@ -1,6 +1,6 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { FiArrowUpRight } from 'react-icons/fi';
+import React, { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { FiArrowUpRight, FiChevronDown } from 'react-icons/fi';
 import FlatGuide from '../../../../shared/guide/FlatGuide';
 import CompleteEasterEgg from '../../../../shared/achievements/CompleteEasterEgg';
 import gorodGuideSteps from '../data/gorodGuideSteps';
@@ -47,16 +47,32 @@ function CommandReferences() {
 }
 
 export default function MainGuide() {
+  // Step groups can be folded away; all open on every visit. A link to a step opens its group.
+  const [closed, setClosed] = useState({});
+  const { hash, key } = useLocation();
+  useEffect(() => {
+    const id = decodeURIComponent(hash.slice(1));
+    const at = gorodGuideSteps.findIndex(step => step.id === id);
+    const group = chapters.find(({ start, end }) => at >= start && at < end);
+    if (!group || !closed[group.title]) return;
+    setClosed(now => ({ ...now, [group.title]: false }));
+    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }));
+  }, [hash, key]); // eslint-disable-line react-hooks/exhaustive-deps
   return <div className="gorod-main-guide">
     <div className="gk-mission-layout">
       <section className="gk-mission" aria-label="Quest sequence">
         <header className="gk-order-head">
           <h2>Quest sequence</h2>
         </header>
-        {chapters.map(({ title, start, end }) => <section className="gk-chapter" key={title}>
-          <header><span className="gk-label">Steps {String(start + 1).padStart(2,'0')}–{String(end).padStart(2,'0')}</span><h3>{title}</h3></header>
-          <FlatGuide label={title} start={start + 1} steps={gorodGuideSteps.slice(start, end)}
-            references={steps} map="gorod-krovi" detailRoute={base + '/step-details'} photos={photos} />
+        {chapters.map(({ title, start, end }, i) => <section className="gk-chapter" key={title}>
+          <header><span className="gk-label">Steps {String(start + 1).padStart(2,'0')}–{String(end).padStart(2,'0')}</span><h3>{title}</h3>
+            <button type="button" className="gk-fold" aria-expanded={!closed[title]} aria-controls={'gk-group-' + i}
+              aria-label={(closed[title] ? 'Expand ' : 'Collapse ') + title}
+              onClick={() => setClosed(now => ({ ...now, [title]: !now[title] }))}><FiChevronDown aria-hidden="true" /></button></header>
+          <div id={'gk-group-' + i} hidden={closed[title]}>
+            <FlatGuide label={title} start={start + 1} steps={gorodGuideSteps.slice(start, end)}
+              references={steps} map="gorod-krovi" detailRoute={base + '/step-details'} photos={photos} />
+          </div>
         </section>)}
         <div className="gk-quest-end"><CompleteEasterEgg mapId="gorod-krovi" /><Link to="/side-easter-eggs/gk">Side Easter Egg video <FiArrowUpRight aria-hidden="true" /></Link></div>
       </section>
