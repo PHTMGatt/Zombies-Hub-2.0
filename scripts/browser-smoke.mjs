@@ -164,7 +164,7 @@ try {
     assert.deepEqual(brokenArt, [], `map card art fails to load: ${brokenArt.join(', ')}`);
 
     await page.goto(`${base}/allmaps`);
-    assert.deepEqual(await page.locator('.game-section .game-title').allTextContents(), ['World at War', 'Black Ops 1', 'Black Ops 2', 'Black Ops 3']);
+    assert.deepEqual(await page.locator('.game-section .game-title').allTextContents(), ['Black Ops 1', 'Black Ops 2', 'Black Ops 3', 'Zombies Chronicles']);
     await page.getByRole('searchbox').fill('Black Ops 2');
     await page.waitForURL(url => url.searchParams.get('q') === 'Black Ops 2');
     assert((await page.locator('.map-card').evaluateAll(items => items.map(item => item.dataset.game))).every(game => game === 'Black Ops 2'));
