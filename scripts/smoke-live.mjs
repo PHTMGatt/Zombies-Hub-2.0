@@ -30,7 +30,7 @@ async function warmProduction() {
 
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     try {
-      const response = await fetchWithTimeout(url, 20_000);
+      const response = await fetchWithTimeout(url, 60_000);
       if (response.ok) {
         console.log(`Production warm-up passed on attempt ${attempt}/2.`);
         return;
