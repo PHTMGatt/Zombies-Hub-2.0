@@ -33,11 +33,28 @@ export const skips = [
   { name: 'Waterfront', how: 'Knock the belt down, then look from the roof or jump on the stone ledge.', clip: clip('1:30', 'Waterfront symbol'), slow: clip('5:36', 'Waterfront symbol, slower', tutorial) },
 ];
 
+// Ride the train (Bryen, 2026-12-19: it must carry every tram fact, in the form "start at X, set the tram toward Y,
+// look out ..."). Two routes from docs/sources/shadows-of-evil.md (S1/S3 and the video route); the guide keeps both.
+// The Bootlegger wall-buy is the anchor where the sources give one. The left/right on the window lines are the
+// sources' own words: they are not yet mapped to the station side or the far side (flagged to Bryen, 2026-12-19).
 export const rides = [
-  { name: 'Leaving Canals', how: 'Left side, after the Devil-O Donuts and Hotel signs.' },
-  { name: 'Leaving Footlight', how: 'Left side, after Peep Show, Rooster’s Pipe and Celeste’s.' },
-  { name: 'Leaving Waterfront', how: 'Right side, just past the shack on the overpass. Top-right window of the square building.' },
+  { name: 'Waterfront first', legs: [
+    ['Ride 1', 'Start at Waterfront, set the tram toward Footlight District. Symbols 1 and 2: look out the windows facing away from the Bootlegger wall-buy.'],
+    ['Ride 2', 'Start at Footlight, set the tram toward Canals. Symbol 3: Bootlegger side, as you near the Canals station.'],
+  ] },
+  { name: 'Canals first', legs: [
+    ['Ride 1', 'Start at Canals, set the tram toward Waterfront. Two symbols: one just after leaving, one nearing Waterfront.'],
+    ['Ride 2', 'Start at Waterfront, set the tram toward Footlight District. The third, on the right.'],
+  ] },
 ];
+
+// The red-lit windows, by the station you leave from. Always shown under the routes.
+export const rideWindows = [
+  ['Leaving Waterfront', 'Just past the shack on the overpass: top-right window of the square building (right side).'],
+  ['Leaving Footlight', 'After the Peep Show, Rooster’s Pipe and Celeste’s signs (left side).'],
+  ['Leaving Canals', 'After the Devil-O Donuts and Hotel signs (left side).'],
+];
+export const rideTips = 'Symbols change every game. The tram has a cooldown between rides; you can change its destination from inside. Solo, pause to write them down.';
 
 export const statues = [
   ['Rift', 'Across from the egg statue'],

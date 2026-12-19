@@ -139,3 +139,36 @@
 }
 
 .soe-stage .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Ride the train: the two routes, then the windows and tips, always shown (2026-12-19). */
+.soe-ride-windows { margin-top: 1rem; padding: 1rem 1.7rem 1.2rem; background: #120e13eb; border-left: 3px solid var(--neon, #ffc36b); }
+.soe-ride-windows h3 { margin: 0; color: #fff0d9; font: normal 1.5rem/1.2 var(--soe-serif); }
+.soe-ride-windows .soe-rows { padding: 0; background: none; }
+.soe-ride-windows .soe-rows dt { font-size: 1.25rem; }
+.soe-ride-windows p { margin: .6rem 0 0; color: #d9cbc3; font-size: 1.02rem; line-height: 1.45; }
+
+/* Morg City neon (2026-12-19, Bryen: the main page is "a little bland"). Each stop has its own sign colour:
+   the step count, the place names, the panel edge, the Next button and the lit track take it. One idea, no glow spam. */
+.soe-stage { --neon: #ffc36b; }
+.soe-stage[data-step="rituals"] { --neon: #ff7ab8; }
+.soe-stage[data-step="sword"] { --neon: #ff7a5c; }
+.soe-stage[data-step="pap"] { --neon: #74e0ff; }
+.soe-stage[data-step="upgrade"] { --neon: #ff5d6c; }
+.soe-stage[data-step="flag"] { --neon: #ffc36b; }
+.soe-stage[data-step="shadowman"] { --neon: #b996ff; }
+.soe-stage[data-step="finale"] { --neon: #7fd0ff; }
+.soe-stage .soe-stage__count { color: var(--neon); letter-spacing: .14em; text-transform: uppercase; font-size: .9rem; font-weight: 700; text-shadow: 0 0 14px color-mix(in srgb, var(--neon) 55%, transparent); }
+.soe-stage .soe-places { padding: 1rem 1.3rem; border-left: 3px solid var(--neon); background: linear-gradient(90deg, #0d0a10e6, #0d0a10a6 70%, transparent); }
+.soe-stage .soe-places dt { color: var(--neon); }
+.soe-stage__go .soe-stage__next { background: var(--neon); transition: background .4s; }
+.soe-stage__go .soe-stage__next:hover { background: color-mix(in srgb, var(--neon) 70%, #fff); }
+.soe-line li[data-past] + li::before { background: var(--neon); box-shadow: 0 0 10px color-mix(in srgb, var(--neon) 70%, transparent); transition: background .6s, box-shadow .6s; }
+.soe-line li[data-past] a::before, .soe-line a[aria-current]::before { background: var(--neon); }
+.soe-line a[aria-current]::before { box-shadow: 0 0 0 3px #0b090d, 0 0 0 5px var(--neon); }
+.soe-line__tram { filter: drop-shadow(0 0 12px color-mix(in srgb, var(--neon) 50%, transparent)); }
+/* The sign flickers on once as a step arrives. */
+@media (prefers-reduced-motion: no-preference) {
+  .soe-stage__step .soe-stage__count { animation: soe-neon .9s .15s both; }
+}
+@keyframes soe-neon { 0% { opacity: 0; } 12% { opacity: 1; } 20% { opacity: .25; } 30% { opacity: 1; } 38% { opacity: .5; } 48%, 100% { opacity: 1; } }
+@media (max-width: 740px) { .soe-stage .soe-places { padding: .8rem 1rem; } .soe-ride-windows { padding: .9rem var(--edge) 1rem; } }

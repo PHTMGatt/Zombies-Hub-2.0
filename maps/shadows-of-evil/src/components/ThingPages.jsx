@@ -3,7 +3,7 @@ import { FiPlay } from 'react-icons/fi';
 import ZoomImage from '../../../../shared/ui/ZoomImage';
 import { districts } from '../data/districts';
 import { speedSources } from '../data/speedRun';
-import { rides, skips, statues } from '../data/symbols';
+import { rides, rideTips, rideWindows, skips, statues } from '../data/symbols';
 import city from '../assets/morg-city.webp';
 import SymbolPicker from './SymbolPicker';
 
@@ -44,7 +44,14 @@ function FindSymbols() {
         <button type="button" aria-pressed={train} onClick={() => setTrain(true)}>Ride the train</button>
       </div>
       {train
-        ? <Choose key="ride" label="Choose a ride" items={rides}>{place => <p className="soe-choose__say">{place.how}</p>}</Choose>
+        ? <>
+          <Choose key="ride" label="Choose a ride" items={rides}>{route => <Rows items={route.legs} />}</Choose>
+          <div className="soe-ride-windows">
+            <h3>The red windows</h3>
+            <Rows items={rideWindows} />
+            <p>{rideTips}</p>
+          </div>
+        </>
         : <Choose key="skip" label="Choose a district" items={skips}>{place => <><Clip place={place} /><p className="soe-choose__say">{place.how}
           {place.name === 'Canals' && <> <a href={speedSources.canals} target="_blank" rel="noreferrer">Window photos</a></>}</p></>}</Choose>}
     </>

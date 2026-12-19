@@ -139,7 +139,7 @@ export async function captureSegments(page, route) {
     };
     await visitPlaces('Choose a district', 3);
     await page.getByRole('button', { name: 'Ride the train', exact: true }).click();
-    await visitPlaces('Choose a ride', 3);
+    await visitPlaces('Choose a ride', 2);
     await visitStops('Sword parts', 4, 'true');
     await visitPlaces('Choose a red circle', 4);
   }
