@@ -6,7 +6,6 @@
 import React from 'react';
 import ArchOvumCircles from '../components/ArchOvumCircles';
 import FlagDefense from '../components/FlagDefense';
-import RunNote from '../../../../shared/guide/RunNote';
 import soeGuide from './soeGuide';
 
 /*
@@ -17,7 +16,6 @@ import soeGuide from './soeGuide';
  * removed or reordered. Where the two sources disagree, the existing wording stays and the other version is labelled.
  */
 const MAP = 'shadows-of-evil';
-const TRAIN_NOTE_KEY = 'zh-soe-train-symbols';
 const CHARACTER_KEY = 'zh-soe-character';
 
 // Look phases up by title and lines by content; a missing match fails loudly (and in the smoke test).
@@ -41,13 +39,9 @@ const FLAG = 'Complete the Flag Step';
 const SHADOWMAN = 'Defeat the Shadowman';
 const FINALE = 'Four-Player Final Train Sequence';
 
-const trainNote = () => React.createElement(RunNote, {
-  storageKey: TRAIN_NOTE_KEY,
-  mapId: MAP,
-  label: 'Train symbols · this game',
-  hint: 'in the order you see them',
-  slots: ['Symbol 1', 'Symbol 2', 'Symbol 3'],
-});
+// The symbols are picked from pictures on their own tab, never typed. A plain link: this file also loads without a router.
+const symbolPicker = { type: 'custom', key: 'symbols', render: () => React.createElement('p', null,
+  React.createElement('a', { href: '/maps/shadows-of-evil/sword' }, 'Pick your three symbols from pictures →')) };
 
 // From the Arch-Ovum note: "Nero: Nero’s room. Jackie Vincent: Ruby Rabbit. Floyd: Boxing Gym. Jessica: Black Lace."
 const keeperPicker = () => React.createElement(ArchOvumCircles, {
@@ -70,7 +64,7 @@ const soeGuideSteps = [
     goal: 'In Beast Mode, open each ritual room and item, finish the ritual, take its Gateworm. Note the train symbols on the way.',
     refs: [
       { type: 'sequence', label: 'Train rides for the symbols', items: ['Waterfront → Footlight (symbols 1–2)', 'Footlight → Canals (symbol 3)'] },
-      { type: 'custom', key: 'train-note', render: trainNote },
+      symbolPicker,
       // added 2026-12-07
       { type: 'facts', label: 'Where to look from the tram', items: [
         { k: 'Waterfront → Footlight', v: 'Look out the side opposite the Bootlegger wall-buy. Two symbols' },
@@ -116,7 +110,7 @@ const soeGuideSteps = [
     title: 'Apothicon Sword',
     goal: 'In the Rift by the Mystery Box, shock your three train symbols in Beast Mode, then charge the egg at all four statues.',
     refs: [
-      { type: 'custom', key: 'train-note', render: trainNote },
+      symbolPicker,
       { type: 'facts', label: 'Numbers', items: [
         { k: 'Symbol wall', v: '9 symbols by the Rift doorway (by the Mystery Box)' },
         { k: 'Egg souls', v: '12 at each statue, every player’s own egg' },

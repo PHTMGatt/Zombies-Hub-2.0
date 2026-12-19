@@ -50,7 +50,7 @@ export default function StepDetails({ steps, guidePath, returnLink, title = 'Ste
   useHashFocus(navigationType === 'POP' || !state?.inPlaceSelection);
   return (
     <div className="step-details">
-      <h2 className="step-details__title">{title}</h2>
+      {title && <h2 className="step-details__title">{title}</h2>}
       {steps.map((step, position) => {
         // An individual reference retains its number in the full quest.
         const i = step.number == null ? position : step.number - 1;

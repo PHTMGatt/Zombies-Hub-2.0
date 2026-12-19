@@ -227,22 +227,34 @@ test('the shield checklist link keeps its quest step', async () => {
   }
 });
 
-function textButtonName(html, label) {
-  for (const [, attrs, text] of html.matchAll(/<button\b([^>]*)>([^<]*)<\/button>/g)) {
+// The accessible name of the button or link whose whole visible text is `label`.
+function textControlName(html, label) {
+  for (const [, , attrs, text] of html.matchAll(/<(button|a)\b([^>]*)>([^<]*)<\/\1>/g)) {
     if (text === label) return attrs.match(/\baria-label="([^"]*)"/)?.[1] ?? text;
   }
 }
 
 test('the valve map button is named Enlarge full map', async () => {
   const html = await render('/maps/gorod-krovi/src/components/ValveSolverTool.jsx', '/maps/gorod-krovi/valves');
-  assert.equal(textButtonName(html, 'Enlarge full map'), 'Enlarge full map');
+  assert.equal(textControlName(html, 'Enlarge full map'), 'Enlarge full map');
 });
 
+// The split buttons became the tram-line step links (2026-12-14); each is still called what it says.
 test('the solo Boss split is named Boss', async t => {
   globalThis.window = { matchMedia: () => ({ matches: true }) };
   t.after(() => { delete globalThis.window; });
   const html = await render('/maps/shadows-of-evil/src/pages/SpeedRunPage.jsx', '/maps/shadows-of-evil/speed-run');
-  assert.equal(textButtonName(html, 'Boss'), 'Boss');
+  assert.equal(textControlName(html, 'Boss'), 'Boss');
+});
+
+test('every Shadows speed-run step, solo and four-player, is named what it says', async t => {
+  globalThis.window = { matchMedia: () => ({ matches: true }) };
+  t.after(() => { delete globalThis.window; });
+  const { soloStages, crewStages } = await server.ssrLoadModule('/maps/shadows-of-evil/src/data/speedRun.js');
+  for (const [query, stages] of [['', soloStages], ['?crew=4', crewStages]]) {
+    const html = await render('/maps/shadows-of-evil/src/pages/SpeedRunPage.jsx', '/maps/shadows-of-evil/speed-run' + query);
+    for (const { label } of stages) assert.equal(textControlName(html, label), label, (query || 'solo') + ': ' + label);
+  }
 });
 
 for (const [crossing, label] of [['plane', 'Clear parts'], ['trip-2', 'Clear fuel']]) {

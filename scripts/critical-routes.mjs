@@ -33,6 +33,7 @@ export const criticalRoutes = [
 
   ['shadows-speedrun', '/maps/shadows-of-evil/speed-run'],
   ['shadows-main', '/maps/shadows-of-evil'],
+  ['soe-sword', '/maps/shadows-of-evil/sword'],
   ['soe-step-details', '/maps/shadows-of-evil/step-details'],
 
   ['de-main', '/maps/der-eisendrache'],

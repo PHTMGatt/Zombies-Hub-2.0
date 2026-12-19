@@ -1,71 +1,33 @@
 import { stepOrigin } from '../../../../shared/guide/stepLinks';
 import questSteps from './soeGuideSteps';
 
-// Freckleston's solo Megas tutorial and the board snapshot in docs/sources/shadows-of-evil-speedrun.md.
+// The Speed Run tab, for people who know the map (Bryen, 2026-12-14): one step per stretch of rounds, a few words each.
+// Facts from Freckleston's solo Megas tutorial, the beast-mode clips in symbols.js and the board snapshot below.
+// `list` rows are [place, what]; `record` is [time, run id] from `boards`.
+const run = (time, id) => [time, id];
+
 export const soloStages = [
-  {
-    marker: 'R1–2', label: 'Ritual', title: 'Junction ritual',
-    action: 'As the Beast, open the truck for the Summoning Key and shock the crane meter for the pen. Cross into Canals to read the symbol and open the badge crate and Rift door.',
-    cue: 'Take the key and pen. Start Nero’s ritual, then use the Reign Drops and Nukes to advance the rounds.',
-  },
-  {
-    marker: 'R3', label: 'Symbols', title: 'Read the other two symbols',
-    action: 'Open the Black Lace as the Beast. Use the Footlight roof for its symbol, then set up Waterfront’s belt and portal. Read the Waterfront symbol from the roof or stone ledge.',
-    cue: 'Enter the Rift from Waterfront. Shock the three matching symbols and break the statue crate. Take your egg and charge it at the Rift statue.',
-  },
-  {
-    marker: 'R4–5', label: 'Eggs', title: 'Pair eggs with district rituals',
-    action: 'At Footlight, charge the egg near the alley wall and finish round four during the ritual. At Canals, place the egg behind the Ruby Rabbit stairs before starting the ritual. Nearby Keeper kills can charge it.',
-    cue: 'Finish the last egg in Waterfront and take the gym’s Gateworm. Hold round five while you place the four Gateworms, open Pack-a-Punch and claim your sword.',
-  },
-  {
-    marker: 'R5–8', label: 'Circles', title: 'One Arch-Ovum circle per round',
-    action: 'Take the Arch-Ovum from Nero’s Keeper. Clear Junction on round five, Canals on six, Footlight on seven and Waterfront on eight. Finish your circle before advancing.',
-    cue: 'Return to Nero’s Keeper for the upgraded sword. Use the book on the floor, then collect the flag beside Widow’s Wine in the Rift.',
-  },
-  {
-    marker: 'Flag', label: 'Flag', title: 'Start in Junction, finish in Waterfront',
-    action: 'Defend both lightning spots until each one chimes, then deliver the flag to the district’s ritual table. Run one district per round. After Junction, take Canals on a meatball round or Footlight on a zombie round. Do the remaining district next.',
-    cue: 'Leave Waterfront for last. In this route, using Anywhere But Here after the final Keeper turns red takes you to the boss arena.',
-  },
-  {
-    marker: 'Finish', label: 'Boss', title: 'Capture the Shadowman',
-    action: 'Activate one Keeper. From behind the table, face Pack-a-Punch and fire until the Shadowman is above the table. Put away a Death Machine before using the table to trap him.',
-    cue: 'Stop the solo Easter Egg timer when the Shadowman fight ends. Duos and trios share this endpoint.',
-  },
+  { id: 'setup', label: 'Setup', title: 'Setup', goal: 'Play as Nero. His Keeper shares a room with the flag book.',
+    list: [['Gums', 'Reign Drops, Nukes, Wall Power, Perkaholic, Anywhere But Here'], ['Gun', 'KRM, no laser sight']] },
+  { id: 'open', label: 'Rounds 1–3', title: 'Open it up, no train', goal: 'Four Beast Modes back to back, about 25 seconds each. Start Nero’s ritual, then Reign Drops and Nukes.',
+    clips: true, // each row gets its beast-mode clip from symbols.js (which imports this file, so it is joined on the page)
+    list: [['Junction & Canals', 'Key, pen, Canals symbol, Rift door'], ['Waterfront', 'Belt, symbol from the roof'], ['Footlight', 'Ritual door, symbol from the roof'], ['The Rift', 'Shock your three, take the egg']] },
+  { id: 'eggs', label: 'Rounds 4–5', title: 'Eggs and sword', goal: 'Charge the egg during each district ritual. Place the four Gateworms, open Pack-a-Punch and take your sword.' },
+  { id: 'circles', label: 'Rounds 5–8', title: 'Red circles', goal: 'Arch-Ovum from Nero’s Keeper. One circle a round, then back to the Keeper.',
+    list: [['Round 5', 'Junction'], ['Round 6', 'Canals'], ['Round 7', 'Footlight'], ['Round 8', 'Waterfront']] },
+  { id: 'flag', label: 'Flag', title: 'The flag', goal: 'Use the book, grab the flag. One district a round: Junction first, Waterfront last. After the last Keeper turns red, Anywhere But Here takes you to the boss.' },
+  { id: 'boss', label: 'Boss', title: 'Shadowman', goal: 'One Keeper. Shoot him over the table and trap him. Death Machine away first. The clock stops when the fight ends.',
+    record: run('19:26.35', 'y44l00ky') },
 ];
 
 export const crewStages = [
-  {
-    marker: 'Rituals', label: 'Rituals', title: 'Open the four ritual rooms',
-    action: 'Take the Summoning Key and finish the rituals in Junction, Canals, Waterfront and Footlight. Bring all four Gateworms to the Sacred Place to open Pack-a-Punch.',
-    cue: 'Record the three symbols for this game. Each player needs their own egg. The same statue can charge everyone’s eggs together.',
-  },
-  {
-    marker: 'Swords', label: 'Swords', title: 'Bring back four upgraded swords',
-    action: 'Charge each egg in the Rift and the three outer districts. Claim the swords, then have each player collect their Arch-Ovum from their own character’s Keeper.',
-    cue: 'Each player can clear one circle per round. Finish one player’s Margwas before starting the next player’s circle. Each player trades their egg at their Keeper. Once everyone has upgraded, use the book in Nero’s room.',
-  },
-  {
-    marker: 'Flag', label: 'Flag', title: 'Protect the carrier through four deliveries',
-    action: 'Use the book, take the flag from the Rift and cover it at two lightning spots per district. Move after each chime and carry the charged flag to the local ritual table.',
-    cue: 'A delivery completes one district for the round. If the flag breaks, back away from its spawn so the carrier can collect it in the Rift and retry.',
-  },
-  {
-    marker: 'Boss', label: 'Boss', title: 'Capture the Shadowman together',
-    action: 'Activate the four Keepers in the Sacred Place. Shoot the Shadowman until he reaches the table and interact to trap him. Put away any Death Machine before the interaction.',
-    cue: 'Keep the four-player Easter Egg timer running. The giant Gateworm in Junction signals the tram finale.',
-  },
-  {
-    marker: 'Tram', label: 'Tram', title: 'Call the tram and keep three rails blue',
-    action: 'Kill purple Margwas to relight Beast pedestals and cleanse at white wisps. Send one player to each station and the fourth to Junction. The two non-callers shock their station boxes.',
-    cue: 'The Canals caller stays human to call the tram, steps off, then enters Beast Mode to shock the Canals box. All three stations need blue rails.',
-  },
-  {
-    marker: 'Finish', label: 'Finish', title: 'Wait for the Gateworm to disappear',
-    action: 'The Junction player waits in Beast Mode. After the tram removes the Gateworm, shock all three Keepers. If the worm returns, recharge the stations and call the tram again.',
-    cue: 'Stop the four-player Easter Egg timer as the ending cutscene begins.',
-  },
+  { id: 'rituals', label: 'Rituals', title: 'Rituals', goal: 'All four rituals, four Gateworms, Pack-a-Punch. Note this game’s three symbols.' },
+  { id: 'swords', label: 'Swords', title: 'Four swords', goal: 'Everyone charges their own egg; one statue can charge them all together. Each player upgrades at their own Keeper, one circle a round.' },
+  { id: 'flag', label: 'Flag', title: 'The flag', goal: 'Cover the carrier at two spots a district, one district a round. Broken flag? Grab it again in the Rift.' },
+  { id: 'boss', label: 'Boss', title: 'Shadowman', goal: 'Four Keepers. Shoot him over the table and trap him. Keep the clock running.' },
+  { id: 'tram', label: 'Tram', title: 'Tram finale', goal: 'One player per post. The clock stops when the cutscene starts.',
+    list: [['Canals', 'Call the tram as a human, then shock the box'], ['Waterfront', 'Keep the box shocked'], ['Footlight', 'Keep the box shocked'], ['Junction', 'Worm gone? Shock all three Keepers']],
+    record: run('20:35.60', 'yjrrxeoz') },
 ];
 
 export function readRun(params) {
@@ -86,7 +48,7 @@ export function returnToRun(search) {
   if (params.get('from') !== 'speed-run' && params.get('via') !== 'speed-run') return null;
   const { crew, current, query } = readRun(params);
   return {
-    to: { pathname: '/maps/shadows-of-evil/speed-run', search: query.toString(), hash: '#soe-route-title' },
+    to: { pathname: '/maps/shadows-of-evil/speed-run', search: query.toString(), hash: '' },
     label: 'Back to ' + (crew ? 'four-player' : 'solo') + ' split ' + (current + 1),
   };
 }
@@ -119,7 +81,7 @@ export const speedSources = {
  */
 export function soeTabCurrent(tab, pathname, search = '') {
   const page = pathname.toLowerCase().replace(/\/+$/, '').slice('/maps/shadows-of-evil'.length); // the pages load in any letter case
-  if (page === (tab === 'speed' ? '/speed-run' : '')) return 'page';
+  if (page === { main: '', sword: '/sword', speed: '/speed-run' }[tab]) return 'page';
   if (page !== '/step-details') return undefined;
   return (returnToRun(search) ? 'speed' : 'main') === tab ? 'true' : undefined;
 }

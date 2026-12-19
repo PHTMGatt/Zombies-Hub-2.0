@@ -6,6 +6,7 @@
  *   node scripts/content-snapshot.mjs                    # every critical route (needs the preview on :4173)
  *   node scripts/content-snapshot.mjs --route /maps/x    # one route
  */
+import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -106,18 +107,41 @@ export async function captureSegments(page, route) {
   } else {
     await visitTabs();
   }
-  // Shadows shows one act of the quest at a time.
-  if (route === '/maps/shadows-of-evil') {
-    for (const act of await page.getByRole('navigation', { name: 'Quest acts' }).getByRole('link').all()) {
-      await act.click();
-      await act.and(page.locator('[aria-current="step"]')).waitFor();
+  // Shadows walks its quest on a tram line: each stop swaps the step in place (astra/hub-review-1217).
+  const visitStops = async (name, expected, current = 'step') => {
+    const links = page.getByRole('navigation', { name, exact: true }).getByRole('link');
+    assert.equal(await links.count(), expected, `${route}: all ${name} are present`);
+    for (const link of await links.all()) {
+      await link.click();
+      await link.and(page.locator(`[aria-current="${current}"]`)).waitFor();
       await collect();
-      // Act I shows one district's ritual item at a time.
-      for (const district of await page.getByRole('group', { name: 'Choose a district' }).getByRole('button').all()) {
-        await district.click();
+    }
+  };
+  if (route === '/maps/shadows-of-evil') await visitStops('Quest steps', 7);
+  if (route === '/maps/shadows-of-evil/speed-run') {
+    const runners = page.getByRole('group', { name: 'Who is running' });
+    for (const [name, count] of [['Solo', 6], ['Four players', 5]]) {
+      await runners.getByRole('button', { name, exact: true }).click();
+      await runners.getByRole('button', { name, exact: true, pressed: true }).waitFor();
+      await visitStops('Speed run steps', count);
+    }
+  }
+  if (route === '/maps/shadows-of-evil/sword') {
+    // The district and train hints live on the first sword page, the circle photos on the last.
+    const visitPlaces = async (label, count) => {
+      const buttons = page.getByRole('group', { name: label, exact: true }).getByRole('button');
+      assert.equal(await buttons.count(), count, `${label}: all locations are present`);
+      for (const button of await buttons.all()) {
+        await button.click();
+        await button.and(page.locator('[aria-pressed="true"]')).waitFor();
         await collect();
       }
-    }
+    };
+    await visitPlaces('Choose a district', 3);
+    await page.getByRole('button', { name: 'Ride the train', exact: true }).click();
+    await visitPlaces('Choose a ride', 3);
+    await visitStops('Sword parts', 4, 'true');
+    await visitPlaces('Choose a red circle', 4);
   }
   // Der's quest and bow guides show one stage at a time.
   if (route === '/maps/der-eisendrache') {

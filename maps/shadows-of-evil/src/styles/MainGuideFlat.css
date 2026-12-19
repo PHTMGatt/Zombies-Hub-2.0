@@ -118,15 +118,31 @@
 .soe-next-act:focus-visible { outline: 2px solid #ffe3bc; outline-offset: 2px; }
 .soe-guide-end { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1.4rem; margin-top: .9rem; }
 
-/* Step details page. */
-.shadows-module .soe-step-details { flex: 1; }
-.shadows-module .soe-step-details > p { margin: 0 0 1rem; color: var(--soe-muted); }
-.soe-detail-index { display: flex; flex-wrap: wrap; gap: .1rem 1.15rem; }
-.soe-detail-index a { display: inline-flex; min-height: 44px; align-items: center; color: var(--soe-gold); font-weight: 650; text-decoration: underline; text-underline-offset: .24em; }
-.soe-step-details .step-details { width: min(100%,59rem); margin: 1rem 0 0; padding: 0; }
-.soe-step-details .step-details__step { padding-block: 1.45rem; }
-.soe-step-details .step-details__step h3 { font: normal 1.65rem/1.2 var(--soe-serif); }
-.soe-step-details .step-details__ref h4 { color: var(--soe-mint); }
+/* Step details page: the main guide's playbill and step panels, around the full reference. */
+.shadows-module .soe-step-details { flex: 1; display: grid; grid-template-columns: minmax(13rem,.65fr) minmax(0,2.35fr); align-items: start; gap: clamp(1.2rem,2.8vw,2.5rem); }
+.soe-step-details .soe-playbill { display: block; }
+.soe-step-details .soe-playbill > p { margin: 0 0 .95rem; color: #e1d3ce; font-size: .96rem; }
+.soe-detail-index { border-block: 3px double #795e51; }
+.soe-detail-index a { display: flex; align-items: center; min-height: 48px; padding: .45rem .5rem; color: #f1dfc8; font-weight: 600; text-decoration: none; }
+.soe-detail-index a + a { border-top: 1px solid #554348; }
+.soe-detail-index a:hover { color: #fff; background: #4a3136; }
+.soe-detail-index a:focus-visible { outline: 2px solid #ffe3bc; outline-offset: -3px; }
+.soe-step-details .step-details { display: grid; gap: .95rem; width: 100%; margin: 0; padding: 0; }
+.soe-step-details .step-details__step {
+  min-width: 0; padding: clamp(1rem,1.6vw,1.4rem);
+  border: 1px solid #715952; border-top: 3px double #be9173;
+  background: linear-gradient(113deg,#312329,#211d22 74%);
+}
+.soe-step-details .step-details__step h3 { display: flex; align-items: center; gap: .8rem; margin: 0; color: #ffead7; font: normal clamp(1.55rem,2.7vw,2.45rem)/1.12 var(--soe-serif); letter-spacing: -.045em; }
+.soe-step-details .step-details__num { display: grid; flex: none; place-items: center; min-width: 2.7rem; min-height: 2.55rem; margin: 0; color: #f0b79f; border-block: 1px solid #a97969; font: italic 1.6rem/1 var(--soe-serif); letter-spacing: 0; }
+.soe-step-details .step-details__step > :is(p,ol) { max-width: 80ch; color: #eaded7; }
+.soe-step-details .step-details__step li::marker { color: var(--soe-gold); }
+.soe-step-details .step-details__ref h4 { margin-top: 1.3rem; color: #fff0d9; font: normal 1.3rem/1.15 var(--soe-serif); letter-spacing: -.02em; }
+.soe-step-details .step-details__ref > ul:has(> li > strong) { padding: 0; list-style: none; }
+.soe-step-details .step-details__ref > ul > li:has(> strong) { display: grid; grid-template-columns: 11rem minmax(0,1fr); gap: .1rem .9rem; margin: 0; padding: .5rem 0; border-top: 1px solid #5d4849; color: #ece0d9; line-height: 1.45; }
+.soe-step-details .step-details__ref > ul > li > strong { color: var(--soe-mint); font-weight: 600; }
+/* The symbols note: on a narrow panel its hint drops under the label instead of squeezing beside it. */
+.soe-step-details .gref__label { flex-wrap: wrap; }
 
 @media(min-width: 690px) {
   /* The flag tool and every flag spot sit side by side. */
@@ -151,6 +167,14 @@
   .soe-acts i { width: auto; font-size: 1rem; }
   .soe-act-title { display: none; }
   .soe-act-short { display: inline; }
+  .shadows-module .soe-step-details { display: block; }
+  /* Like the main guide here: the title and intro stand free, no box, so the first step starts as high as before. */
+  .soe-step-details .soe-playbill { position: static; margin: 0 0 .55rem; padding: 0; border: 0; background: none; }
+  .soe-step-details .soe-playbill > p { margin-bottom: .35rem; }
+  .soe-detail-index { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .soe-detail-index a { min-height: 44px; padding-inline: .35rem; font-size: .95rem; }
+  .soe-detail-index a:nth-child(2) { border-top: 0; }
+  .soe-detail-index a:nth-child(even) { border-left: 1px solid #554348; }
 }
 @media(max-width: 600px) {
   .shadows-module .soe-route .soe-step { padding: .85rem; }
@@ -163,6 +187,10 @@
   .soe-district-scene, .soe-tram { grid-template-columns: minmax(0,1fr); gap: .75rem; }
   .soe-district-scene { margin-top: .5rem; }
   .soe-tram li { grid-template-columns: 6.4rem minmax(0,1fr); padding: .5rem 0; }
+  .soe-step-details .step-details__step { padding: .85rem; }
+  .soe-step-details .step-details__step h3 { gap: .65rem; }
+  .soe-step-details .step-details__num { min-width: 2rem; min-height: 2.1rem; font-size: 1.28rem; }
+  .soe-step-details .step-details__ref > ul > li:has(> strong) { grid-template-columns: minmax(0,1fr); }
 }
 /* Phones held sideways: the playbill comes back as a side column. */
 @media(max-height: 510px) and (orientation: landscape) and (min-width: 690px) {
@@ -175,6 +203,11 @@
   .soe-acts a + a { border-top: 1px solid #554348; border-left: 0; }
   .soe-acts i { width: 1.3rem; }
   .soe-district-picker button { font-size: 1.05rem; }
+  .shadows-module .soe-step-details { display: grid; grid-template-columns: minmax(11rem,.7fr) minmax(0,2.3fr); gap: .9rem; }
+  .soe-step-details .soe-playbill { position: sticky; margin: 0; padding: 0; }
+  .soe-detail-index { display: block; }
+  .soe-detail-index a:nth-child(2) { border-top: 1px solid #554348; }
+  .soe-detail-index a:nth-child(even) { border-left: 0; }
 }
 
 /* On paper there is no act to switch to: print the whole quest, in ink that shows without backgrounds. */
