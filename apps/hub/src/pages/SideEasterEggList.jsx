@@ -5,6 +5,9 @@ import { Link } from 'react-router-dom';
 import { SWITCHES_PATH, useSpeedrunUnlock } from '../../../../maps/origins/src/components/speedrunUnlock';
 import SpeedRunLock from '../../../../shared/ui/SpeedRunLock';
 import sideEEArtwork from '../data/sideShelfArtwork';
+import HubHero from '../components/HubHero';
+import heroArt from '../assets/images/Featured/remastered/frozen-clocktower.webp';
+import '../styles/pageStyles/AllMaps.css';
 import '../styles/SideEE/SideEasterEggList.css';
 
 const MAPS = [
@@ -21,11 +24,11 @@ const MAPS = [
 export default function SideEasterEggList() {
   const { unlocked } = useSpeedrunUnlock();
   return (
+    <div className="maps-wrapper side-ee-wrapper">
+      {/* Same image hero as Maps and Main EEs; the art is a placeholder until Astra's purpose-made Side EEs hero. */}
+      <HubHero art={heroArt} className="side-ee-hero" stamp="Call of Duty Zombies · Side quests" title="Side Easter Eggs"
+        meta="Music eggs, secret weapons and speedrun routes by map." />
     <div className="ee-page-wrapper side-ee-list-page">
-      <header className="side-ee-list-heading">
-        <h1>Side Easter Eggs</h1>
-        <p>Music eggs, secret weapons and speedrun routes by map.</p>
-      </header>
 
       <section className="side-ee-grid">
         {MAPS.map(({ key, label, count, cover, to }) => (
@@ -56,6 +59,7 @@ export default function SideEasterEggList() {
         ))}
       </section>
       <p><Link to="/maps/shadows-of-evil/speed-run">Shadows of Evil Speed Run</Link></p>
+    </div>
     </div>
   );
 }

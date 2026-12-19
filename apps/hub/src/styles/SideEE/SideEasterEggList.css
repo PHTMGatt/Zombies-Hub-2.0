@@ -237,3 +237,7 @@
   }
 }
 .side-ee-list-page > p a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Image hero above the list (2026-12-19), like Maps and Main EEs. */
+.side-ee-wrapper .side-ee-list-page { padding-top: clamp(1.6rem, 3vw, 2.4rem); }
+.side-ee-hero.maps-hero--art { background-position: 0 0, 0 0, center 38%; }
