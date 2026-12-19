@@ -30,7 +30,9 @@ function go(list, from, step, current) {
   // The page may rebuild the row; find the link again by what marks it current (aria-current) once it lands.
   const nav = next.closest('nav');
   const label = nav.getAttribute('aria-label');
-  keep = { find: () => document.querySelector(`.map-module nav[aria-label="${label}"] a[aria-current="${current}"]`) ?? (next.isConnected ? next : null),
+  // The link itself while it lives; if the page rebuilt the row, the new row's current link (aria-current lags
+  // a render behind, so it is only the fallback: preferring it bounced quick repeat presses back a step).
+  keep = { find: () => (next.isConnected ? next : document.querySelector(`.map-module nav[aria-label="${label}"] a[aria-current="${current}"]`)),
     until: performance.now() + 1500 };
   next.focus({ preventScroll: true });
   next.click();

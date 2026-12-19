@@ -27,6 +27,9 @@ try {
     await page.goto(base + from, { waitUntil: 'networkidle' });
     await page.keyboard.press('ArrowRight');
     await page.waitForURL(url => url.pathname === to);
+    // A player can't press faster than the new page draws its tab row; wait for it like they would.
+    await page.waitForFunction(path => [...document.querySelectorAll('.map-module nav[aria-label$="guide navigation"] a[aria-current="page"]')]
+      .some(link => new URL(link.href).pathname === path), to);
     await page.keyboard.press('ArrowLeft');
     await page.waitForURL(url => url.pathname === from);
     await page.waitForTimeout(1300);
@@ -44,6 +47,7 @@ try {
   await page.waitForURL(url => url.hash === '#keeper');
   await page.keyboard.press('ArrowDown');
   await page.waitForURL(url => url.hash === '#servant');
+  await page.locator('nav[aria-label="Quest steps"] a[aria-current="step"][href$="#servant"]').waitFor();
   await page.keyboard.press('ArrowUp');
   await page.waitForURL(url => url.hash === '#keeper');
 
