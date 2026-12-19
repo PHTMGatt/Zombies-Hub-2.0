@@ -32,7 +32,7 @@
 }
 .gorod-module::before {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(#261a153b, #211a16a8), url('../assets/GK_BG.webp') center top / cover fixed;
+  background: linear-gradient(#261a153b, #211a16a8), url('../assets/GK_BG_body_blur.webp') center top / cover fixed;
 }
 .gorod-module .gorod-content { flex: 1 0 auto; width: var(--gk-width); margin-inline: auto; min-width: 0; }
 .gorod-module .gorod-content > :not(.guide-back-to-step) { margin: clamp(1rem, 2.6vw, 2.4rem) 0 clamp(2rem, 5vw, 4.5rem); }
