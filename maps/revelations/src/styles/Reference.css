@@ -412,3 +412,10 @@
 }
 
 .revelations-module .rev-egg-sighting:focus-visible { outline: 2px solid var(--rev-accent); outline-offset: 3px; }
+
+/* Summoning Key only (Bryen, 2026-12-19): the throw list a touch more spacious, text a touch bigger. */
+.revelations-module .summoning-key-page .rev-throw-list__heading { margin-bottom: .8rem; font-size: .9rem; }
+.revelations-module .summoning-key-page .rev-throw-list__row { min-height: 50px; padding: .7rem .8rem; }
+.revelations-module .summoning-key-page .rev-throw-list__name { font-size: 1rem; line-height: 1.3; }
+.revelations-module .summoning-key-page .rev-throw-list__time { font-size: .86rem; }
+.revelations-module .summoning-key-page .rev-aim-note { margin-top: .9rem; font-size: 1.02rem; line-height: 1.5; }
