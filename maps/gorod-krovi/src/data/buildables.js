@@ -3,16 +3,12 @@ const buildables = [
     id: 'shield-parts',
     name: 'Guard of Fafnir (Dragon Shield)',
     type: 'Required Gear',
-    steps: [
-      'Collect 1 shield part: Armory (Maw)',
-      'Collect 1 shield part: Infirmary (Visage)',
-      'Collect 1 shield part: Bunker / Dept. Store (Core)',
-    ],
-    // Where the part can be, one short sub-line per step (same order as steps).
-    hints: [
-      'wall by the Wunderfizz · upstairs wall · top-floor crate',
-      'top of the Bunker stairs · right bunk bed · debris by Stamin-Up',
-      'Juggernog room chair · truck door · shelf by the trap switch',
+    // One row per part. `image` stays null until we have our own part photos; then the card's
+    // single image slot shows the selected part (see Buildables.jsx).
+    parts: [
+      { id: 'maw', step: 'Collect 1 shield part: Armory (Maw)', hint: 'wall by the Wunderfizz · upstairs wall · top-floor crate', image: null },
+      { id: 'visage', step: 'Collect 1 shield part: Infirmary (Visage)', hint: 'top of the Bunker stairs · right bunk bed · debris by Stamin-Up', image: null },
+      { id: 'core', step: 'Collect 1 shield part: Bunker / Dept. Store (Core)', hint: 'Juggernog room chair · truck door · shelf by the trap switch', image: null },
     ],
     note: 'The exact part spawn within each area is randomized. The shield is required for the egg progression and one of the silver trophies.',
   },
@@ -41,5 +37,8 @@ const buildables = [
     note: 'The Gauntlet is used later for the final trophy and the Groph Module drop challenge.',
   },
 ];
+
+// Cards with parts take their checklist from them.
+for (const item of buildables) if (item.parts) item.steps = item.parts.map(part => part.step);
 
 export default buildables;
