@@ -19,8 +19,8 @@
 .gorod-module .gorod-mast__quest { margin: .9rem 0 0; color: #ffe8c8; font: italic clamp(1.3rem,2.45vw,2.2rem)/1.12 var(--gk-serif); }
 .gorod-module .gorod-mast__meta { font-size: .82rem; letter-spacing: .06em; margin-top: 1.25rem; }
 .gorod-module .gorod-mast__meta i { background: #e99a70; width: 3px; height: 3px; }
-.gorod-module .is-interior { background-position: center 32%; }
-.gorod-module .is-interior .gorod-mast { min-height: clamp(5.5rem,9vw,8rem); padding-block: .7rem; }
+.gorod-module .is-interior { background-position: 50% 26%; }
+.gorod-module .is-interior .gorod-mast { min-height: clamp(5.5rem,9vw,8rem); padding-top: 2rem; padding-bottom: 2rem; }
 .gorod-module .is-interior .gorod-mast h1 { font-size: clamp(3.1rem,5.3vw,5.3rem); line-height: .89; }
 .gorod-module .is-interior .gorod-mast h1 span { display: inline; }
 .gorod-module .is-interior .gorod-mast__quest { font-size: 1.25rem; margin-top: .58rem; }
@@ -40,6 +40,7 @@
   .gorod-module .gorod-header { background-position: 57% 32%; }
   .gorod-module .gorod-mast { width: calc(100% - 2.4rem); }
   .gorod-module .is-cover .gorod-mast { min-height: 12.8rem; padding-top: 1rem; }
+  .gorod-module .is-interior .gorod-mast { padding-block: 1.2rem; }
   .gorod-module .gorod-header::before { background: linear-gradient(90deg,#1b140fa8,#1b140f4a 47%,transparent 80%),linear-gradient(0deg,#26190ee3,transparent 55%); }
   .gorod-module .gorod-mast__meta { margin-top: 1rem; letter-spacing: .04em; }
   .gorod-module .gorod-mast__stamp { font-size: .82rem; letter-spacing: .1em; }
