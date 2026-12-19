@@ -9,6 +9,9 @@
 :root {
   --hub-display: 'Hub Display', 'Arial Narrow', sans-serif;
   --hub-paper: #f5f0e6;
+  /* One card frame for every hub card (Bryen, 2026-12-19: "uniform across everything"); taken from Home's featured cards. */
+  --hub-card-radius: 4px;
+  --hub-card-border: #455253;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   color: #f7fbff;
   background: #071019;

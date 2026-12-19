@@ -55,8 +55,8 @@
   color: #fff;
   text-decoration: none;
   background: rgba(11, 24, 36, 0.82);
-  border: 1px solid rgba(109, 194, 255, 0.16);
-  border-radius: 5px;
+  border: 1px solid var(--hub-card-border);
+  border-radius: var(--hub-card-radius);
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
   isolation: isolate;
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
@@ -72,8 +72,8 @@
 
 .side-ee-card:hover,
 .side-ee-card:focus-visible {
-  transform: translateY(-4px);
-  border-color: rgba(109, 194, 255, 0.55);
+  transform: translateY(-3px);
+  border-color: var(--zh-accent);
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(109, 194, 255, 0.14);
 }
 

@@ -162,8 +162,8 @@
   aspect-ratio: 16 / 9;
   overflow: hidden;
   isolation: isolate;
-  border: 1px solid #455253;
-  border-radius: 4px;
+  border: 1px solid var(--hub-card-border);
+  border-radius: var(--hub-card-radius);
   background-color: #11191c;
 }
 
@@ -217,7 +217,7 @@
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .home-card { transition: transform .16s ease-out, box-shadow .16s ease-out, border-color .16s ease-out; }
-  .home-card:hover { transform: translateY(-3px) scale(1.015); }
+  .home-card:hover { transform: translateY(-3px); }
 }
 
 .home-utility-strip {

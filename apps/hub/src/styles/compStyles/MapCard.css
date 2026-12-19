@@ -8,13 +8,13 @@
   isolation: isolate;
   color: #eef1ee;
   text-decoration: none;
-  border: 1px solid #384349;
-  border-radius: 8px;
+  border: 1px solid var(--hub-card-border);
+  border-radius: var(--hub-card-radius);
   overflow: hidden;
   background: linear-gradient(135deg, #1a2328, #0e1419);
   transition: border-color .22s ease;
 }
-.map-card:hover, .map-card:focus-visible { border-color: #8fabae; }
+.map-card:hover, .map-card:focus-visible { border-color: var(--zh-accent); }
 .map-card:focus-visible { outline: 2px solid var(--zh-accent); outline-offset: 2px; }
 .map-card__picture {
   position: relative;
@@ -149,4 +149,10 @@
   .preview-card .map-info h2 { font-size: 1.04rem; }
   .preview-card .map-dlc { font-size: .75rem; }
   .preview-card .map-card__arrow { display: none; }
+}
+
+/* Same lift as the Home and Side EE cards (one card frame, 2026-12-19). */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .map-card { transition: border-color .16s ease-out, transform .16s ease-out; }
+  a.map-card:hover { transform: translateY(-3px); }
 }
