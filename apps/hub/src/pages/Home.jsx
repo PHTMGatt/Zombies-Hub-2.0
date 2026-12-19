@@ -10,7 +10,9 @@ import '../styles/pageStyles/Home.css';
 export default function Home() {
   const resume = useLastGuide();
   const [allMapsEntry, ...featuredRoutes] = featuredMaps;
-  const easterEggCount = mapData.filter(map => map.isEasterEgg).length;
+  // World at War is out of the hub (Bryen, 2026-12-19): count only the Black Ops 1–3 catalog.
+  const catalog = mapData.filter(map => catalogGames.includes(map.game));
+  const easterEggCount = catalog.filter(map => map.isEasterEgg).length;
 
   return (
     <section className="home">
@@ -47,7 +49,7 @@ export default function Home() {
 
           <div className="home-stats" aria-label="Zombies Hub coverage summary">
             <div>
-              <strong>{mapData.length}</strong>
+              <strong>{catalog.length}</strong>
               <span>map releases</span>
             </div>
             <div>
@@ -55,7 +57,7 @@ export default function Home() {
               <span>main EE releases</span>
             </div>
             <div>
-              <strong>{catalogGames.filter(game => game.startsWith('Black Ops')).length}</strong>
+              <strong>{catalogGames.length}</strong>
               <span>Black Ops eras</span>
             </div>
           </div>
@@ -73,7 +75,7 @@ export default function Home() {
           </div>
 
           <div className="home-grid">
-            {featuredRoutes.map(({ name, route, image, context }) => (
+            {featuredRoutes.map(({ name, route, image, game, context }) => (
               <Link
                 key={name}
                 to={route}
@@ -82,7 +84,7 @@ export default function Home() {
               >
                 <div className="home-card-overlay" />
                 <div className="home-card-content">
-                  <span>{context}</span>
+                  <span>{[game, context].filter(Boolean).join(' · ')}</span>
                   <h3>{name}</h3>
                   <IoArrowForward aria-hidden="true" />
                 </div>
