@@ -63,7 +63,7 @@ export default function MainGuide() {
   }, []);
 
   return (
-    <div className="soe-stage" ref={stage} data-step={step.id}>
+    <div className="soe-stage" ref={stage} data-step={step.id} data-own-arrows>
       <div className="soe-stage__scenes" aria-hidden="true">
         {scenes.map((src, i) => (shown.has(i) || i === index + 1) && <img key={steps[i].id} src={src} alt="" data-at={i === index ? 'here' : i < index ? 'past' : 'ahead'} />)}
       </div>

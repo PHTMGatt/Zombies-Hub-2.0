@@ -2,6 +2,7 @@ import React, { lazy } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import Home from '../pages/Home';
 import NotFound from '../../../../shared/ui/NotFound';
+import GuideKeys from '../../../../shared/guide/GuideKeys';
 
 const AllMaps = lazy(() => import('../pages/AllMaps'));
 const EasterEggs = lazy(() => import('../pages/EasterEggs'));
@@ -41,13 +42,16 @@ export default function AppRoutes({ RootLayout }) {
 
         {/* Dedicated guide applications now mount inside the Hub shell. */}
         <Route path="maps/origins/og/*" element={<ClassicOrigins />} />
-        <Route path="maps/origins/*" element={<OriginsRoutes />} />
-        <Route path="maps/mob-of-the-dead/*" element={<MobRoutes />} />
-        <Route path="maps/shadows-of-evil/*" element={<ShadowsRoutes />} />
-        <Route path="maps/der-eisendrache/*" element={<DerEisendracheRoutes />} />
-        <Route path="maps/zetsubou-no-shima/*" element={<ZetsubouRoutes />} />
-        <Route path="maps/gorod-krovi/*" element={<GorodRoutes />} />
-        <Route path="maps/revelations/*" element={<RevelationsRoutes />} />
+        {/* Left / Right walk a guide's tab row, Up / Down its step list (shared/guide/GuideKeys.jsx). */}
+        <Route element={<GuideKeys />}>
+          <Route path="maps/origins/*" element={<OriginsRoutes />} />
+          <Route path="maps/mob-of-the-dead/*" element={<MobRoutes />} />
+          <Route path="maps/shadows-of-evil/*" element={<ShadowsRoutes />} />
+          <Route path="maps/der-eisendrache/*" element={<DerEisendracheRoutes />} />
+          <Route path="maps/zetsubou-no-shima/*" element={<ZetsubouRoutes />} />
+          <Route path="maps/gorod-krovi/*" element={<GorodRoutes />} />
+          <Route path="maps/revelations/*" element={<RevelationsRoutes />} />
+        </Route>
 
         {/* Non-dedicated maps keep the original Hub details behavior. */}
         <Route path="maps/:slug" element={<MapDetails />} />
