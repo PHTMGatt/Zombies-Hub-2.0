@@ -4,14 +4,15 @@ const buildables = [
     name: 'Guard of Fafnir (Dragon Shield)',
     type: 'Required Gear',
     steps: [
-      'Collect one shield part from the Armory area.',
-      'Collect one shield part from the Infirmary area.',
-      'Collect the final shield part from the Operations Bunker / Department Store area.',
+      'Collect 1 shield part: Armory (Maw)',
+      'Collect 1 shield part: Infirmary (Visage)',
+      'Collect 1 shield part: Bunker / Dept. Store (Core)',
     ],
-    parts: [
-      ['Visage', 'Infirmary', 'top of the Bunker stairs · right bunk bed · debris by Stamin-Up'],
-      ['Core', 'Bunker / Dept. Store', 'chair in the Juggernog room · door of the truck · shelf by the trap switch'],
-      ['Maw', 'Armory', 'wall by the Wunderfizz · upstairs wall · top-floor crate'],
+    // Where the part can be, one short sub-line per step (same order as steps).
+    hints: [
+      'wall by the Wunderfizz · upstairs wall · top-floor crate',
+      'top of the Bunker stairs · right bunk bed · debris by Stamin-Up',
+      'Juggernog room chair · truck door · shelf by the trap switch',
     ],
     note: 'The exact part spawn within each area is randomized. The shield is required for the egg progression and one of the silver trophies.',
   },

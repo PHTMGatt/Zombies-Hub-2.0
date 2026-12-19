@@ -5618,5 +5618,41 @@
     "text": "Build the completed Guard of Fafnir at the Operations Bunker workbench.",
     "reason": "Bryen 2026-12-19: drop the build-bench line from the shield card; players hunt the parts, not the bench. The bench location stays on the main guide's Step details and in the sources file (where its location is disputed).",
     "spec": "docs/sources/gorod-krovi.md, Buildables (shield bench dispute)"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "texts": [
+      "Collect one shield part from the Armory area.",
+      "Collect one shield part from the Infirmary area.",
+      "Collect the final shield part from the Operations Bunker / Department Store area."
+    ],
+    "replacedBy": [
+      "Collect 1 shield part: Armory (Maw)",
+      "Collect 1 shield part: Infirmary (Visage)",
+      "Collect 1 shield part: Bunker / Dept. Store (Core)"
+    ],
+    "reason": "Bryen 2026-12-19: fold the shield checklist and the parts list into one short list; each row names the area and part, with its three spots as a sub-line. Same three areas, same facts.",
+    "spec": "docs/sources/gorod-krovi.md, Guard of Fafnir parts"
+  },
+  {
+    "layer": "data",
+    "text": "Collect one shield part from the Armory area.",
+    "reason": "Bryen 2026-12-19: fold the shield checklist and the parts list into one short list; each row names the area and part, with its three spots as a sub-line. Same three areas, same facts.",
+    "spec": "docs/sources/gorod-krovi.md, Guard of Fafnir parts"
+  },
+  {
+    "layer": "data",
+    "text": "Collect one shield part from the Infirmary area.",
+    "reason": "Bryen 2026-12-19: fold the shield checklist and the parts list into one short list; each row names the area and part, with its three spots as a sub-line. Same three areas, same facts.",
+    "spec": "docs/sources/gorod-krovi.md, Guard of Fafnir parts"
+  },
+  {
+    "layer": "data",
+    "text": "Collect the final shield part from the Operations Bunker / Department Store area.",
+    "reason": "Bryen 2026-12-19: fold the shield checklist and the parts list into one short list; each row names the area and part, with its three spots as a sub-line. Same three areas, same facts.",
+    "spec": "docs/sources/gorod-krovi.md, Guard of Fafnir parts"
   }
 ]

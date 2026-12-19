@@ -26,9 +26,8 @@ export default function Buildables({ back }) {
           : <div className="gk-item-art is-placeholder" role="img" aria-label={`${item.name}: item art placeholder`}><span>Item art</span></div>}
         <section className="gk-assembly" id={item.id} tabIndex={-1} aria-labelledby={item.id + '-title'}><header><p className="gk-label">{item.type}</p><h3 id={item.id + '-title'}>{item.name}</h3></header>
           <div className="gk-assembly-count"><span aria-live="polite">{complete} / {item.steps.length} complete</span><div className="gk-meter" aria-hidden="true">{item.steps.map(step => <span key={step} className={done.includes(step) ? 'is-on' : ''} />)}</div></div>
-          <ul>{item.steps.map(step => <li key={step}><label><input type="checkbox" checked={done.includes(step)}
-            onChange={event => save(event.target.checked ? [...done,step] : done.filter(value => value !== step))} /><span>{step}</span></label></li>)}</ul>
-          {item.parts && <dl className="gk-parts">{item.parts.map(([name, area, spots]) => <div key={name}><dt>{name} <span>{area}</span></dt><dd>{spots}</dd></div>)}</dl>}
+          <ul>{item.steps.map((step, i) => <li key={step}><label><input type="checkbox" checked={done.includes(step)}
+            onChange={event => save(event.target.checked ? [...done,step] : done.filter(value => value !== step))} /><span>{step}{item.hints?.[i] && <small className="gk-step-hint">{item.hints[i]}</small>}</span></label></li>)}</ul>
           <p>{item.note}</p>
           {item.id === 'gauntlet' && <EggCooling />}
           {selected === item && back}
