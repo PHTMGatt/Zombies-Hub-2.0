@@ -4,11 +4,6 @@ import { dedicatedGuideSet } from './dedicatedGuides.js';
 const fullGuide = map => dedicatedGuideSet.has(map.slug);
 
 export const MAP_FILTERS = {
-  allmaps: [
-    { id: 'all', label: 'All maps', matches: () => true },
-    { id: 'easter-eggs', label: 'Easter Eggs', matches: map => Boolean(map.isEasterEgg) },
-    { id: 'full-guides', label: 'Full guides', matches: fullGuide },
-  ],
   'easter-eggs': [
     { id: 'all', label: 'All quests', matches: () => true },
     { id: 'full-guides', label: 'Full guides', matches: fullGuide },

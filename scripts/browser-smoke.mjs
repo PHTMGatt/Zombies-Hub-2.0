@@ -183,52 +183,25 @@ try {
     assert((await page.locator('.map-card').allTextContents()).every(text => text.includes('Origins')));
     await page.getByRole('searchbox').fill('asylum');
     await page.waitForURL(url => url.searchParams.get('q') === 'asylum');
-    assert.equal(await page.locator('.map-card').count(), 3, 'Asylum finds its World at War, BO1 and Chronicles releases');
+    assert.equal(await page.locator('.map-card').count(), 2, 'Asylum finds its BO1 and Chronicles releases (World at War is out of the hub)');
     await page.getByRole('searchbox').fill('no-map-can-match-this');
     await page.getByText(/No maps matched/).waitFor();
 
-    // Show filter: All / Easter Eggs / Full guides. It filters the cards, lives in the link (?show=), is
-    // remembered on this device, works with arrow keys, and every option is a 44px target.
-    await page.goto(`${base}/allmaps`, { waitUntil: 'networkidle' });
-    assert.equal(await page.getByRole('group', { name: 'Show' }).count(), 1, 'the Show options are one named group');
+    // Maps has no Show filter (Bryen, 2026-12-19: one navigation level; the header already splits Maps / Main EEs / Side EEs).
+    // Main EEs keeps its own Show filter, checked below: it lives in the link (?show=), is remembered on this device,
+    // works with arrow keys, and every option is a 44px target.
+    await page.goto(`${base}/allmaps?show=full-guides`, { waitUntil: 'networkidle' });
+    assert.equal(await page.locator('.map-filter').count(), 0, 'the Maps page has no Show options');
     const cards = page.locator('.map-card');
-    const allCount = await cards.count();
-    const optionHeights = await page.locator('.map-filter__option').evaluateAll((options) => options.map((option) => option.getBoundingClientRect().height));
-    assert(optionHeights.length === 3 && optionHeights.every((h) => h >= 44), `Show options are 44px targets: ${optionHeights.join(', ')}`);
-    // The radios follow the URL, and React Router applies ?show= as a transition: on a slow machine (CI) the
-    // new choice is checked, and the cards filtered, a moment after the click or key press. So wait for the
-    // checked radio (same render as the cards) instead of reading it at once; Playwright's check() would
-    // also throw on the brief flip back.
+    assert(await cards.count() > 30, 'a stale ?show= link still lists every release');
+    // The radios follow the URL, and React Router applies ?show= as a transition: wait for the checked radio.
     const showIs = (value, message) => page.waitForFunction((id) => document.querySelector(`.map-filter input[value="${id}"]`)?.checked, value, { timeout: 15000 })
       .catch(() => assert.fail(message ?? `Show: ${value} is chosen`));
     const choose = async (name, value) => { await page.getByRole('radio', { name }).click(); await showIs(value); };
-    await choose(/Full guides/, 'full-guides');
-    await page.waitForURL(/[?&]show=full-guides/);
-    assert.equal(await cards.count(), 8, 'Full guides shows eight playable editions');
-    assert.equal(new Set(await cards.evaluateAll(nodes => nodes.map(node => node.dataset.map))).size, 7);
-    assert.equal(await page.locator('a.map-card[data-game="Black Ops 2"][href="/maps/origins/og"]').count(), 1);
-    assert.equal(await page.locator('a.map-card[data-game="Black Ops 3"][href="/maps/origins"]').count(), 1);
-    assert((await cards.allTextContents()).every((text) => !/Nacht|Five|TranZit/i.test(text)), 'Full guides hides maps without one');
-    await page.reload({ waitUntil: 'networkidle' });
-    await showIs('full-guides', 'the link keeps the choice');
-    await page.goto(`${base}/allmaps`, { waitUntil: 'networkidle' });
-    await page.waitForURL(/[?&]show=full-guides/);
-    await showIs('full-guides', 'the choice is remembered on this device');
-    await page.getByRole('radio', { name: /Full guides/ }).focus();
-    await page.keyboard.press('ArrowLeft');
-    await showIs('easter-eggs', 'arrow keys move the choice');
-    await page.waitForURL(/[?&]show=easter-eggs/);
-    const eggCount = await cards.count();
-    assert(eggCount > 8 && eggCount < allCount, `Easter Eggs shows the quest maps (${eggCount} of ${allCount})`);
-    await choose(/All maps/, 'all');
-    await page.waitForURL((url) => !url.searchParams.has('show'));
-    assert.equal(await cards.count(), allCount, 'All maps brings every card back');
-    assert.equal(await page.evaluate(() => localStorage.getItem('zh-map-filter:allmaps')), null, 'All is the default, nothing stored');
-    await page.goto(`${base}/allmaps?show=not-a-filter`, { waitUntil: 'networkidle' });
-    await page.waitForURL((url) => !url.searchParams.has('show'));
-    await showIs('all', 'an unknown ?show= falls back to All');
     await page.goto(`${base}/easter-eggs?show=video-guides`, { waitUntil: 'networkidle' });
     await showIs('video-guides');
+    const optionHeights = await page.locator('.map-filter__option').evaluateAll((options) => options.map((option) => option.getBoundingClientRect().height));
+    assert(optionHeights.length > 1 && optionHeights.every((h) => h >= 44), `Show options are 44px targets: ${optionHeights.join(', ')}`);
     const badges = await page.locator('.map-card .map-ee-chip').allTextContents();
     assert(badges.length > 0 && badges.every((badge) => badge === 'Video guide'), `Video guides shows only video-guide cards: ${[...new Set(badges)].join(', ')}`);
     await choose(/Full guides/, 'full-guides');

@@ -36,18 +36,14 @@ test('every full guide has a catalog card and a main quest (Mob of the Dead incl
   }
 });
 
-test('the Full guides chip counts guides, not cards, on both pages', () => {
+test('the Full guides chip counts guides, not cards', () => {
   const guides = dedicatedGuideSlugs.length;
-  assert.equal(filterCounts('allmaps', mapData)['full-guides'], guides, '/allmaps chip');
   assert.equal(filterCounts('easter-eggs', quests, { hasVideo })['full-guides'], guides, '/easter-eggs chip');
   // Both versions have destinations on the one Origins guide card.
-  assert.equal(applyFilter('allmaps', 'full-guides', mapData).length, guides);
+  assert.equal(applyFilter('easter-eggs', 'full-guides', quests, { hasVideo }).length, guides);
 });
 
 test('the other chips count the cards they show', () => {
-  const all = filterCounts('allmaps', mapData);
-  assert.equal(all.all, mapData.length);
-  assert.equal(all['easter-eggs'], quests.length);
   const eggs = filterCounts('easter-eggs', quests, { hasVideo });
   assert.equal(eggs.all, eggs['full-guides'] + eggs['video-guides'] + eggs['map-info']);
   assert.equal(eggs['video-guides'], applyFilter('easter-eggs', 'video-guides', quests, { hasVideo }).length);

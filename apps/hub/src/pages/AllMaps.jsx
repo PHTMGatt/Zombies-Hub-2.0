@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { useLocation, useNavigationType } from 'react-router-dom';
+import { useNavigationType } from 'react-router-dom';
 import useSearchQuery from '../../../../shared/search/useSearchQuery';
 import { MAP_ALIASES, MAP_NAMES, normalize, normalizeQuery } from '../../../../shared/search/searchIndex';
 import { IoSearchOutline } from 'react-icons/io5';
@@ -10,8 +10,7 @@ import useHashLanding from '../../../../shared/guide/useHashLanding';
 import mapData, { catalogGames as games } from '../data/mapData';
 import MapCard from '../components/MapCard';
 import { getDedicatedGuideRoute } from '../data/dedicatedGuides';
-import MapFilter, { useMapFilter } from '../components/MapFilter';
-import { applyFilter, displayEditions, filterCounts, guideInventoryLabel, MAP_FILTERS, DEFAULT_FILTER, FILTER_PARAM } from '../data/mapFilters';
+import { displayEditions } from '../data/mapFilters';
 import '../styles/pageStyles/AllMaps.css';
 
 const eraId = game => game.toLowerCase().replaceAll(' ', '-');
@@ -38,22 +37,18 @@ export default function AllMaps() {
   const navigationType = useNavigationType();
   useHashFocus(navigationType === 'PUSH');
   const [query, setQuery] = useSearchQuery();
-  const [show, setShow] = useMapFilter('allmaps');
-  const { search } = useLocation();
   const searchedMaps = useMemo(() => searchMaps(query), [query]);
-  const counts = useMemo(() => filterCounts('allmaps', searchedMaps), [searchedMaps]);
-  const filteredMaps = useMemo(() => applyFilter('allmaps', show, searchedMaps), [searchedMaps, show]);
+  // One navigation level: the header already splits Maps / Main EEs / Side EEs, so this page lists every release.
+  const filteredMaps = searchedMaps;
   const editions = displayEditions(filteredMaps);
   const groups = games.map(game => ({ game, releases: editions.filter(map => map.game === game) }))
     .filter(group => group.releases.length);
   const catalogParams = new URLSearchParams();
   if (query) catalogParams.set('q', query);
-  if (show !== DEFAULT_FILTER || new URLSearchParams(search).has(FILTER_PARAM)) catalogParams.set(FILTER_PARAM, show);
   const catalogState = catalogParams.size ? { catalogSearch: catalogParams.toString() } : undefined;
   const mapCount = searchMaps('').length;
   const [closed, setClosed] = useState({});
   const toggle = key => setClosed(now => ({ ...now, [key]: !now[key] }));
-  const showLabel = MAP_FILTERS.allmaps.find(option => option.id === show)?.label;
 
   return (
     <div className="maps-wrapper">
@@ -75,7 +70,7 @@ export default function AllMaps() {
               placeholder="Search maps, games, or DLC..."
               autoComplete="off"
             />
-            <span role="status">{show === 'full-guides' ? guideInventoryLabel(filteredMaps) : filteredMaps.length + (filteredMaps.length === 1 ? ' release' : ' releases')}</span>
+            <span role="status">{filteredMaps.length + (filteredMaps.length === 1 ? ' release' : ' releases')}</span>
             {query && (
               <button
                 type="button"
@@ -88,7 +83,6 @@ export default function AllMaps() {
             )}
           </div>
 
-          <MapFilter page="allmaps" value={show} onChange={setShow} counts={counts} />
         </div>
       </header>
 
@@ -131,10 +125,9 @@ export default function AllMaps() {
 
         {filteredMaps.length === 0 && (
           <div className="maps-empty-state">
-            <strong>{query ? `No maps matched “${query}”` : 'No maps here'}{show !== 'all' ? ` in ${showLabel}` : ''}.</strong>
-            <span>Try a map name, game title, or DLC name{show !== 'all' ? ', or show all maps' : ''}.</span>
+            <strong>{query ? `No maps matched “${query}”` : 'No maps here'}.</strong>
+            <span>Try a map name, game title, or DLC name.</span>
             {query && <button type="button" onClick={() => setQuery('')}>Clear search</button>}
-            {show !== 'all' && <button type="button" onClick={() => setShow('all')}>Show all maps</button>}
           </div>
         )}
       </div>

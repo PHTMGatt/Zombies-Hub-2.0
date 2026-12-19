@@ -11,11 +11,9 @@ const [{ default: mapData }, filters, { dedicatedGuideSlugs }, { hasVideo, mainE
 const { MAP_FILTERS, applyFilter, filterCounts, resolveFilter } = filters;
 const quests = mapData.filter((map) => map.isEasterEgg);
 
-test('map catalog Show filters: All, Easter Eggs, Full guides', () => {
-  assert.deepEqual(MAP_FILTERS.allmaps.map((filter) => filter.id), ['all', 'easter-eggs', 'full-guides']);
-  assert.equal(applyFilter('allmaps', 'all', mapData).length, mapData.length);
-  assert.deepEqual(applyFilter('allmaps', 'easter-eggs', mapData), quests);
-  const full = applyFilter('allmaps', 'full-guides', mapData).map((map) => map.slug);
+test('only Main EEs has a Show filter; the Maps page repeats nothing the header nav does (Bryen, 2026-12-19)', () => {
+  assert.deepEqual(Object.keys(MAP_FILTERS), ['easter-eggs']);
+  const full = applyFilter('easter-eggs', 'full-guides', quests, { hasVideo }).flatMap((map) => (map.editions ?? [map]).map((edition) => edition.slug));
   // Origins is listed twice (Black Ops 2 and its Black Ops 3 Chronicles remaster); both lead to the full guide.
   assert.deepEqual([...new Set(full)].sort(), [...dedicatedGuideSlugs].sort(), 'every dedicated guide and nothing else');
 });
@@ -43,8 +41,8 @@ test('Moon cards open the video for their own game', () => {
 });
 
 test('only filters a page offers are trusted from the URL or storage', () => {
-  assert.equal(resolveFilter('allmaps', 'full-guides'), 'full-guides');
-  assert.equal(resolveFilter('allmaps', 'video-guides', 'easter-eggs'), 'easter-eggs', 'an id from the other page is skipped');
-  assert.equal(resolveFilter('allmaps', null, undefined), 'all');
+  assert.equal(resolveFilter('easter-eggs', 'full-guides'), 'full-guides');
+  assert.equal(resolveFilter('easter-eggs', 'easter-eggs', 'video-guides'), 'video-guides', 'an id the page does not offer is skipped');
+  assert.equal(resolveFilter('easter-eggs', null, undefined), 'all');
   assert.equal(resolveFilter('easter-eggs', '<script>', 'nope'), 'all');
 });
