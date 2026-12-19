@@ -8,7 +8,7 @@ export const eraId = game => game.toLowerCase().replaceAll(' ', '-');
 const eraTerm = { 'Black Ops 1': 'bo1', 'Black Ops 2': 'bo2', 'Black Ops 3': 'bo3' };
 const plural = (count, one, many = one + 's') => `${count} ${count === 1 ? one : many}`;
 
-export default function GameStrips({ games, items, renderCard, noun = 'release', subNoun = 'remastered map', isChronicles = item => item.dlc === CHRONICLES }) {
+export default function GameStrips({ games, items, renderCard, noun = 'release', subNoun = 'remastered map', isChronicles = item => item.dlc === CHRONICLES, gridClassName = 'maps-grid allmaps-art-grid' }) {
   const [closed, setClosed] = useState({});
   const toggle = key => setClosed(now => ({ ...now, [key]: !now[key] }));
   return games.map(game => {
@@ -36,7 +36,7 @@ export default function GameStrips({ games, items, renderCard, noun = 'release',
                 aria-label={(closed[key] ? 'Expand ' : 'Collapse ') + title} onClick={() => toggle(key)}><FiChevronDown aria-hidden="true" /></button>
             </header>}
             <div id={key + '-grid'} hidden={Boolean(title && closed[key])}>
-              <div className="maps-grid allmaps-art-grid">{list.map(renderCard)}</div>
+              <div className={gridClassName}>{list.map(renderCard)}</div>
             </div>
           </div>
         ))}
