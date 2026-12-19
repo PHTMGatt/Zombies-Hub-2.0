@@ -181,3 +181,4 @@ A second CodeNamePizza guide (XKAkVUR3fUw, 14:21) was found but not pulled.
 ## Guide changes
 - 2026-12-07: `maps/gorod-krovi/src/data/stepDetails.js`: egg facts, nest before the breath, about 10 per trial, MG42 counts and the Mk3 does not (#2, #3); Group 935 terminal and one-Mangler tip, Groph Gauntlet charge and solo spawns (#6, #7); grate corner warning and speech skip (#9); shoulder cores only during R.A.P.S. (#10).
 - 2026-12-07: `apps/hub/src/data/sideEE/GK.js`: Tiamat’s Maw symbol on the fallen robot’s shoulder, not its arm (#12); SBZ helmet tasks and mannequins (#11, #13); new Upgraded Monkey Bombs and Time-trial melee weapons entries (#13).
+- Shield part names: Visage (Infirmary), Core (Operations Bunker / Dept. Store), Maw (Armory), per PlagueFPS cod-zombies love-and-war.mdx §Building the Guard of Fafnir (commit d42dfa36, the credited photo source). Added 2026-12-19.

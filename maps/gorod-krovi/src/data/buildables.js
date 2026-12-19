@@ -9,6 +9,11 @@ const buildables = [
       'Collect the final shield part from the Operations Bunker / Department Store area.',
       'Build the completed Guard of Fafnir at the Operations Bunker workbench.',
     ],
+    parts: [
+      ['Visage', 'Infirmary', 'top of the Bunker stairs · right bunk bed · debris by Stamin-Up'],
+      ['Core', 'Bunker / Dept. Store', 'chair in the Juggernog room · door of the truck · shelf by the trap switch'],
+      ['Maw', 'Armory', 'wall by the Wunderfizz · upstairs wall · top-floor crate'],
+    ],
     note: 'The exact part spawn within each area is randomized. The shield is required for the egg progression and one of the silver trophies.',
   },
   {
