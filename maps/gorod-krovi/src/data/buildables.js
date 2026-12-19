@@ -7,7 +7,6 @@ const buildables = [
       'Collect one shield part from the Armory area.',
       'Collect one shield part from the Infirmary area.',
       'Collect the final shield part from the Operations Bunker / Department Store area.',
-      'Build the completed Guard of Fafnir at the Operations Bunker workbench.',
     ],
     parts: [
       ['Visage', 'Infirmary', 'top of the Bunker stairs · right bunk bed · debris by Stamin-Up'],

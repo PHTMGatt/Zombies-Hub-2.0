@@ -5600,5 +5600,23 @@
     ],
     "reason": "Bryen approved this correction on 2026-12-12 if it was fact-checked. The label now names the bonfire and where to stand to see it.",
     "spec": "docs/sources/der-eisendrache.md, Storm Bow bonfires [S4] [S12] [S17]; codzombiesguides.com Der Eisendrache main quest [S21]"
+  },
+  {
+    "layer": "rendered",
+    "routes": [
+      "/maps/gorod-krovi/buildables"
+    ],
+    "texts": [
+      "Build the completed Guard of Fafnir at the Operations Bunker workbench."
+    ],
+    "replacedBy": [],
+    "reason": "Bryen 2026-12-19: drop the build-bench line from the shield card; players hunt the parts, not the bench. The bench location stays on the main guide's Step details and in the sources file (where its location is disputed).",
+    "spec": "docs/sources/gorod-krovi.md, Buildables (shield bench dispute)"
+  },
+  {
+    "layer": "data",
+    "text": "Build the completed Guard of Fafnir at the Operations Bunker workbench.",
+    "reason": "Bryen 2026-12-19: drop the build-bench line from the shield card; players hunt the parts, not the bench. The bench location stays on the main guide's Step details and in the sources file (where its location is disputed).",
+    "spec": "docs/sources/gorod-krovi.md, Buildables (shield bench dispute)"
   }
 ]
