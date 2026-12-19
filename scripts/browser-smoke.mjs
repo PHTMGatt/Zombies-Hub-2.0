@@ -234,9 +234,11 @@ try {
       assert.deepEqual(backdrop, [true, 'cover', true, true, true], `${label}: a blurred copy fills the rest of the card`);
       assert(source >= 2.3 && source <= 2.4, `${label}: unexpected source aspect ratio ${source}`);
     }
-    // Count cards in the first visual row (the grid uses extra tracks to center a short last row).
-    // offsetTop ignores the hover lift, so a pointer left over a card cannot skew the row count.
-    const sideColumns = await sideCards.evaluateAll(cards => {
+    // Count cards in the first visual row of the fullest game strip (BO3; the grid uses extra tracks to center a
+    // short last row, and BO1/BO2 hold one card each). offsetTop ignores the hover lift, so a pointer left over a
+    // card cannot skew the row count.
+    const sideColumns = await page.locator('.side-ee-grid').evaluateAll(grids => {
+      const cards = [...grids.reduce((most, grid) => (grid.children.length > most.children.length ? grid : most)).children];
       const firstTop = cards[0].offsetTop;
       return cards.filter(card => card.offsetTop === firstTop).length;
     });
